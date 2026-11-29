@@ -105,6 +105,70 @@ MODULE_CONFIGS: dict[int, dict[str, Any]] = {
             "gageRrStudy": "workshop_m9_gage_rr_study.csv",
         },
     },
+    4: {
+        "moduleId": "M4",
+        "slug": "module-04",
+        "moduleTitle": "Process Variation and Capability",
+        "moduleTitleTh": "จุดเชื่อมก่อนเข้า SPC",
+        "lessonTitles": {
+            "M4-L1": "Understanding Process Variation — VOP vs VOC",
+            "M4-L2": "Specification vs Process",
+            "M4-L3": "Process Capability Indices — Cp, Cpk, Pp, Ppk",
+            "M4-L4": "AIAG/VDA & JEDEC JESD557C + Capability Workshop",
+        },
+        "workshops": {
+            "capabilitySubgroups": "workshop_m4_capability_subgroups.csv",
+        },
+    },
+    7: {
+        "moduleId": "M7",
+        "slug": "module-07",
+        "moduleTitle": "SPC for Manufacturing Process",
+        "moduleTitleTh": "SPC ในโรงงาน",
+        "lessonTitles": {
+            "M7-L1": "SPC Implementation Roadmap",
+            "M7-L2": "SPC in 4 Core Manufacturing Processes",
+            "M7-L3": "Process Monitoring, Reaction Plan & Escalation",
+            "M7-L4": "Layered Process Audit (LPA) & Control Plan Workshop",
+        },
+        "workshops": {
+            "controlPlanLine": "workshop_m7_control_plan_line.csv",
+        },
+    },
+    8: {
+        "moduleId": "M8",
+        "slug": "module-08",
+        "moduleTitle": "SPC Problem Solving",
+        "moduleTitleTh": "กระบวนการแก้ปัญหาด้วยเครื่องมือ SPC",
+        "lessonTitles": {
+            "M8-L1": "Out of Control Action Plan (OCAP)",
+            "M8-L2": "SPC + 7 QC Tools",
+            "M8-L3": "Deep Root Cause Analysis (5 Why, Is/Is-Not, FTA & Poka-Yoke)",
+            "M8-L4": "PDCA / Kaizen / DMAIC / 8D & Production OOC Workshop",
+        },
+        "workshops": {
+            "defectPareto": "workshop_m8_defect_pareto.csv",
+            "oocCaseStudy": "workshop_m8_ooc_case_study.csv",
+        },
+    },
+    10: {
+        "moduleId": "M10",
+        "slug": "module-10",
+        "moduleTitle": "Industrial Case Study (AIAG-Based)",
+        "moduleTitleTh": "กรณีศึกษาจริงในโรงงานตามมาตรฐาน AIAG",
+        "lessonTitles": {
+            "M10-L1": "Case 1 — Machining Process (X̄-R Chart + Cp / Cpk)",
+            "M10-L2": "Case 2 — Assembly Process (I-MR Torque Monitoring)",
+            "M10-L3": "Case 3 — Defect Monitoring (p Chart & u Chart)",
+            "M10-L4": "Case 4 — PPAP Process Release Study (เกณฑ์สมมติ Ppk ≥ 1.67) & Graduation",
+        },
+        "workshops": {
+            "case1MachiningXbarR": "case1_machining_xbar_r.csv",
+            "case2AssemblyImrTorque": "case2_assembly_imr_torque.csv",
+            "case3DefectPuChart": "case3_defect_p_u_chart.csv",
+            "case4PpapReleasePpk": "case4_ppap_release_ppk.csv",
+        },
+    },
 }
 
 

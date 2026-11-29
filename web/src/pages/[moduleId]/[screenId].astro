@@ -7,6 +7,10 @@ import module03Data from '../../data/module-03.json';
 import module05Data from '../../data/module-05.json';
 import module06Data from '../../data/module-06.json';
 import module09Data from '../../data/module-09.json';
+import module04Data from '../../data/module-04.json';
+import module07Data from '../../data/module-07.json';
+import module08Data from '../../data/module-08.json';
+import module10Data from '../../data/module-10.json';
 import type { ModulePayload, ScreenItem } from '../../lib/types';
 
 export function getStaticPaths() {
@@ -17,6 +21,10 @@ export function getStaticPaths() {
     { slug: 'module-05', payload: module05Data as unknown as ModulePayload },
     { slug: 'module-06', payload: module06Data as unknown as ModulePayload },
     { slug: 'module-09', payload: module09Data as unknown as ModulePayload },
+    { slug: 'module-04', payload: module04Data as unknown as ModulePayload },
+    { slug: 'module-07', payload: module07Data as unknown as ModulePayload },
+    { slug: 'module-08', payload: module08Data as unknown as ModulePayload },
+    { slug: 'module-10', payload: module10Data as unknown as ModulePayload },
   ];
 
   return modules.flatMap(({ slug, payload }) =>

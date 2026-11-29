@@ -1,0 +1,2361 @@
+{
+  "moduleId": "M10",
+  "moduleTitle": "Industrial Case Study (AIAG-Based)",
+  "moduleTitleTh": "กรณีศึกษาจริงในโรงงานตามมาตรฐาน AIAG",
+  "totalScreens": 24,
+  "lessons": [
+    {
+      "id": "M10-L1",
+      "title": "Case 1 — Machining Process (X̄-R Chart + Cp / Cpk)",
+      "screens": [
+        "M10L1-S01",
+        "M10L1-S02",
+        "M10L1-S03",
+        "M10L1-S04",
+        "M10L1-S05",
+        "M10L1-S06"
+      ]
+    },
+    {
+      "id": "M10-L2",
+      "title": "Case 2 — Assembly Process (I-MR Torque Monitoring)",
+      "screens": [
+        "M10L2-S01",
+        "M10L2-S02",
+        "M10L2-S03",
+        "M10L2-S04",
+        "M10L2-S05"
+      ]
+    },
+    {
+      "id": "M10-L3",
+      "title": "Case 3 — Defect Monitoring (p Chart & u Chart)",
+      "screens": [
+        "M10L3-S01",
+        "M10L3-S02",
+        "M10L3-S03",
+        "M10L3-S04",
+        "M10L3-S05"
+      ]
+    },
+    {
+      "id": "M10-L4",
+      "title": "Case 4 — PPAP Process Release Study (เกณฑ์สมมติ Ppk ≥ 1.67) & Graduation",
+      "screens": [
+        "M10L4-S01",
+        "M10L4-S02",
+        "M10L4-S03",
+        "M10L4-S04",
+        "M10L4-S05",
+        "M10L4-S06",
+        "M10L4-S07",
+        "M10L4-S08"
+      ]
+    }
+  ],
+  "screens": [
+    {
+      "index": 1,
+      "screenId": "M10L1-S01",
+      "lessonId": "M10-L1",
+      "lessonTitle": "Case 1 — Machining Process (X̄-R Chart + Cp / Cpk)",
+      "title": "Welcome to the Capstone: From Theory to 4 AIAG Industrial Cases",
+      "markdown": "- **บทส่งท้ายหลักสูตร (`Module 1–9` Integration):** ตลอด 9 Modules ที่ผ่านมา คุณได้สะสมเครื่องมือครบชุดตั้งแต่ **Data & Probability (M1–2) → Hypothesis Testing (M3) → Capability (M4) → SPC Rules (M5) → Chart Selection (M6) → Shop-Floor Control Plan & LPA (M7) → OCAP & RCA (M8) → MSA (M9)**\n- **ภารกิจใน Module 10:** ลงสนามวิเคราะห์ **4 กรณีศึกษาอุตสาหกรรมมาตรฐาน AIAG** ด้วยชุดข้อมูล CSV จริง พร้อมตัดสินใจเชิงวิศวกรรมครบวงจร!",
+      "interactiveIds": [],
+      "assetIds": [
+        "AST-M10-001"
+      ],
+      "voiceover": {
+        "audioId": "AUD-M10L1-S01",
+        "audioFile": "/audio/module-10/AUD-M10L1-S01.mp3",
+        "duration": "25 sec",
+        "displayScriptTh": "ยินดีต้อนรับสู่ Module 10 บทส่งท้าย ! วันนี้เราจะนำความรู้ทั้งหมดตั้งแต่ Module 1 ถึง 9 มาลงสนามจริงใน 4 กรณีศึกษาอุตสาหกรรมมาตรฐาน AIAG ทั้งงานกลึง, งานประกอบ, งานคุมของเสีย, และงานอนุมัติ PPAP",
+        "ttsCleanTh": "ยินดีต้อนรับสู่ โมดูล 10 บทส่งท้าย, วันนี้เราจะนำความรู้ทั้งหมดตั้งแต่ โมดูล 1 ถึง 9 มาลงสนามจริงใน 4 กรณีศึกษาอุตสาหกรรมมาตรฐาน เอไอเอจี ทั้งงานกลึง งานประกอบ งานคุมของเสีย และงานอนุมัติ พีแพป",
+        "enReference": "Welcome to Module 10, the final capstone! Today we apply everything from Modules 1 through 9 across four real AIAG-based industrial case studies."
+      },
+      "prevScreenId": null,
+      "nextScreenId": "M10L1-S02"
+    },
+    {
+      "index": 2,
+      "screenId": "M10L1-S02",
+      "lessonId": "M10-L1",
+      "lessonTitle": "Case 1 — Machining Process (X̄-R Chart + Cp / Cpk)",
+      "title": "Case 1 Brief: CNC Shaft Turning (`30.000 ± 0.050 mm`)",
+      "markdown": "- **โจทย์โรงงาน:** สายการกลึงเพลา CNC (`Shaft OD`) — Spec **`30.000 ± 0.050 mm`** (`LSL = 29.950`, `USL = 30.050`)\n- **ความพร้อม MSA:** ผ่าน Gage R&R ด้วยไมโครมิเตอร์ `0.001 mm` (`%GRR = 6.5% < 10%`, `ndc = 18`)\n- **แผนสุ่มตัวอย่าง:** เก็บ `n = 5` ชิ้นต่อเนื่องทุก 30 นาที (`20 Subgroups = 100 ชิ้น`) → ใช้ **`X̄-R` Chart** ([data/case1_machining_xbar_r.csv](data/case1_machining_xbar_r.csv))",
+      "interactiveIds": [],
+      "assetIds": [
+        "AST-M10-002"
+      ],
+      "voiceover": {
+        "audioId": "AUD-M10L1-S02",
+        "audioFile": "/audio/module-10/AUD-M10L1-S02.mp3",
+        "duration": "30 sec",
+        "displayScriptTh": "เริ่มที่ Case 1 งานกลึงเพลา CNC Spec `30.000 ± 0.050 mm` ผ่าน MSA เรียบร้อยที่ `%GRR = 6.5%` เก็บ `n = 5` ชิ้นต่อเนื่องทุก 30 นาที รวม 20 กลุ่ม ใช้ `X̄-R` Chart",
+        "ttsCleanTh": "เริ่มที่ เคส 1 งานกลึงเพลา ซีเอ็นซี สเปก 30.000 บวกลบ 0.050 มิลลิเมตร ผ่าน เอ็มเอสเอ เรียบร้อยที่ เปอร์เซ็นต์ จีอาร์อาร์ 6.5 เปอร์เซ็นต์ เก็บ เอ็น เท่ากับ 5 ชิ้นต่อเนื่องทุก 30 นาที รวม 20 กลุ่ม ใช้ เอ็กซ์บาร์ อาร์ ชาร์ท",
+        "enReference": "Case 1 covers CNC shaft turning at 30.000 plus or minus 0.050 millimeters, MSA-verified at 6.5 percent GRR, tracked with an X-bar R chart of 20 subgroups."
+      },
+      "prevScreenId": "M10L1-S01",
+      "nextScreenId": "M10L1-S03"
+    },
+    {
+      "index": 3,
+      "screenId": "M10L1-S03",
+      "lessonId": "M10-L1",
+      "lessonTitle": "Case 1 — Machining Process (X̄-R Chart + Cp / Cpk)",
+      "title": "Case 1 Analysis: Baseline Limits, Tool Wear Drift & Capability",
+      "markdown": "- **Phase I Baseline (`SG-01..15`):**\n  - $\\bar{\\bar{X}} = 30.0000\\text{ mm}$, $\\bar{R} = 0.0048\\text{ mm}$\n  - `UCL_X` $= 30.0000 + 0.577(0.0048) = \\mathbf{30.0028\\text{ mm}}$ | `LCL_X` $= \\mathbf{29.9972\\text{ mm}}$\n  - `UCL_R` $= 2.114(0.0048) = \\mathbf{0.0101\\text{ mm}}$ | `LCL_R = 0`\n  - **Capability ช่วงเสถียร:** $\\hat{\\sigma}_{\\text{within}} = 0.0048 / 2.326 = 0.00206\\text{ mm}$ → **`Cp = 8.08`, `Cpk = 8.08`**!\n- **สิ่งที่เกิดขึ้นใน `SG-16..20`:** `R` Chart ยังนิ่งอยู่ในเส้นควบคุม แต่ `X̄` ไหลขึ้นต่อเนื่อง (**Tool Wear Drift**) จนทะลุ `UCL_X` ตั้งแต่ `SG-16..20` (`30.0040 → 30.0150 mm`)!",
+      "interactiveIds": [],
+      "assetIds": [
+        "AST-M10-003"
+      ],
+      "voiceover": {
+        "audioId": "AUD-M10L1-S03",
+        "audioFile": "/audio/module-10/AUD-M10L1-S03.mp3",
+        "duration": "40 sec",
+        "displayScriptTh": "จากช่วงเสถียร `SG-01` ถึง `15` ได้ `UCL_X = 30.0028` และ `Cpk = 8.08` แต่พอถึง `SG-16` ถึง `20` แม้ `R` Chart จะยังนิ่ง แต่ `X̄` ไหลขึ้นต่อเนื่องจาก มีดกลึงสึกหรอ จนทะลุ `UCL_X` ชัดเจน",
+        "ttsCleanTh": "จากช่วงเสถียร เอสจี 01 ถึง 15 ได้ ยูซีแอล เอ็กซ์ 30.0028 และ ซีพีเค 8.08 แต่พอถึง เอสจี 16 ถึง 20 แม้ อาร์ ชาร์ท จะยังนิ่ง แต่ เอ็กซ์บาร์ ไหลขึ้นต่อเนื่องจาก มีดกลึงสึกหรอ จนทะลุ ยูซีแอล เอ็กซ์ ชัดเจน",
+        "enReference": "Baseline subgroups yield UCL X of 30.0028 and Cpk 8.08, while subgroups 16 through 20 drift steadily above UCL X due to progressive tool wear."
+      },
+      "prevScreenId": "M10L1-S02",
+      "nextScreenId": "M10L1-S04"
+    },
+    {
+      "index": 4,
+      "screenId": "M10L1-S04",
+      "lessonId": "M10-L1",
+      "lessonTitle": "Case 1 — Machining Process (X̄-R Chart + Cp / Cpk)",
+      "title": "Case 1 OCAP & Tool-Life Preventive Action",
+      "markdown": "- **การตัดสินใจเชิงวิศวกรรม:**\n  - แม้ค่าที่ `30.0150 mm` ยังไม่หลุด `USL (30.050)` แต่ `X̄` **หลุด `UCL_X` แล้ว!** → ต้องปฏิบัติตาม **OCAP** เปลี่ยนเม็ดมีดกลึง (`Tool Insert`), ลง **Event Log**, และตั้งรอบเปลี่ยนมีดเชิงป้องกัน (`Tool Life Counter`) ก่อนถึง Subgroup ที่ 16!",
+      "interactiveIds": [],
+      "assetIds": [
+        "AST-M10-004"
+      ],
+      "voiceover": {
+        "audioId": "AUD-M10L1-S04",
+        "audioFile": "/audio/module-10/AUD-M10L1-S04.mp3",
+        "duration": "30 sec",
+        "displayScriptTh": "แม้ `30.0150 mm` ยังไม่หลุด `USL` แต่ `X̄` หลุด `UCL_X` แล้ว! ต้องทำตาม OCAP เปลี่ยนเม็ดมีด, ลง Event Log, และตั้ง Tool Life Counter เปลี่ยนก่อนถึงกลุ่มที่ 16",
+        "ttsCleanTh": "แม้ 30.0150 มิลลิเมตร ยังไม่หลุด ยูเอสแอล แต่ เอ็กซ์บาร์ หลุด ยูซีแอล เอ็กซ์ แล้ว ต้องทำตาม โอแค็ป เปลี่ยนเม็ดมีด ลง อีเวนต์ ล็อก และตั้ง ทูล ไลฟ์ เคาน์เตอร์ เปลี่ยนก่อนถึงกลุ่มที่ 16",
+        "enReference": "Even before breaching USL, violating UCL X triggers OCAP: replace the cutting insert, log the event, and set a preventive tool-life counter."
+      },
+      "prevScreenId": "M10L1-S03",
+      "nextScreenId": "M10L1-S05"
+    },
+    {
+      "index": 5,
+      "screenId": "M10L1-S05",
+      "lessonId": "M10-L1",
+      "lessonTitle": "Case 1 — Machining Process (X̄-R Chart + Cp / Cpk)",
+      "title": "Interactive Case 1 Dashboard (`X̄-R + Cpk`)",
+      "markdown": "- โหลดข้อมูล `case1_machining_xbar_r.csv` → ตรวจจุด OOC บน `X̄-R` Chart, เช็ก `Cp/Cpk`, และเลือก OCAP Action ที่ถูกต้อง (`+15 pts`)",
+      "interactiveIds": [
+        "INT-M10-L1-01"
+      ],
+      "assetIds": [],
+      "voiceover": {
+        "audioId": "AUD-M10L1-S05",
+        "audioFile": "/audio/module-10/AUD-M10L1-S05.mp3",
+        "duration": "30 sec",
+        "displayScriptTh": "ลองคลิกตรวจจุด OOC บนกราฟ Case 1 และเลือกมาตรการ OCAP ที่ถูกต้องใน Dashboard ด้านล่าง",
+        "ttsCleanTh": "ลองคลิกตรวจจุด โอโอซี บนกราฟ เคส 1 และเลือกมาตรการ โอแค็ป ที่ถูกต้องใน แดชบอร์ด ด้านล่าง",
+        "enReference": "Inspect the out-of-control points on the Case 1 dashboard below and select the proper OCAP action."
+      },
+      "prevScreenId": "M10L1-S04",
+      "nextScreenId": "M10L1-S06"
+    },
+    {
+      "index": 6,
+      "screenId": "M10L1-S06",
+      "lessonId": "M10-L1",
+      "lessonTitle": "Case 1 — Machining Process (X̄-R Chart + Cp / Cpk)",
+      "title": "Lesson 1 Knowledge Check (`KC-M10-L1`)",
+      "markdown": "- ทบทวน 2 ข้อ (`M10-Q001`, `M10-Q008`) จาก [06_assessment_bank.md](06_assessment_bank.md)",
+      "interactiveIds": [],
+      "assetIds": [],
+      "voiceover": {
+        "audioId": "AUD-M10L1-S06",
+        "audioFile": "/audio/module-10/AUD-M10L1-S06.mp3",
+        "duration": "20 sec",
+        "displayScriptTh": "เช็คความเข้าใจ Case 1 งาน Machining จำนวน 2 ข้อ",
+        "ttsCleanTh": "เช็คความเข้าใจ เคส 1 งาน แมชชีนนิ่ง จำนวน 2 ข้อ",
+        "enReference": "Complete two review questions on Case 1 Machining SPC. ---"
+      },
+      "prevScreenId": "M10L1-S05",
+      "nextScreenId": "M10L2-S01"
+    },
+    {
+      "index": 7,
+      "screenId": "M10L2-S01",
+      "lessonId": "M10-L2",
+      "lessonTitle": "Case 2 — Assembly Process (I-MR Torque Monitoring)",
+      "title": "Case 2 Brief: Automated Bolt Torque (`25.0 ± 3.0 Nm`)",
+      "markdown": "- **โจทย์โรงงาน:** สถานีขันสกรูอัตโนมัติ (`Automated Torque Driver`) — Spec **`25.0 ± 3.0 Nm`** (`LSL = 22.0`, `USL = 28.0`)\n- **เหตุผลที่เลือก `I-MR` Chart:** PLC อ่านค่าทุกชิ้น (`n = 1`, `25` จุดต่อเนื่อง) ([data/case2_assembly_imr_torque.csv](data/case2_assembly_imr_torque.csv))",
+      "interactiveIds": [],
+      "assetIds": [
+        "AST-M10-005"
+      ],
+      "voiceover": {
+        "audioId": "AUD-M10L2-S01",
+        "audioFile": "/audio/module-10/AUD-M10L2-S01.mp3",
+        "duration": "30 sec",
+        "displayScriptTh": "มาต่อที่ Case 2 สถานีขันสกรูอัตโนมัติ Spec `25.0 ± 3.0 Nm` PLC อ่านค่าแรงบิด 100 เปอร์เซ็นต์ทีละชิ้น (`n = 1`) จึงใช้ `I-MR` Chart เฝ้าระวัง",
+        "ttsCleanTh": "มาต่อที่ เคส 2 สถานีขันสกรูอัตโนมัติ สเปก 25.0 บวกลบ 3.0 นิวตันเมตร พีแอลซี อ่านค่าแรงบิด 100 เปอร์เซ็นต์ทีละชิ้น เอ็น เท่ากับ 1 จึงใช้ ไอ เอ็มอาร์ ชาร์ท เฝ้าระวัง",
+        "enReference": "Case 2 monitors automated bolt torque at 25.0 plus or minus 3.0 Newton-meters using an I-MR chart for 100 percent single-piece PLC readings."
+      },
+      "prevScreenId": "M10L1-S06",
+      "nextScreenId": "M10L2-S02"
+    },
+    {
+      "index": 8,
+      "screenId": "M10L2-S02",
+      "lessonId": "M10-L2",
+      "lessonTitle": "Case 2 — Assembly Process (I-MR Torque Monitoring)",
+      "title": "Case 2 Analysis: Detecting Sudden Clutch Slippage",
+      "markdown": "- **Phase I Baseline (`PT-01..20`):**\n  - $\\bar{I} = 25.01\\text{ Nm}$, $\\overline{MR} = 0.305\\text{ Nm}$\n  - `UCL_I` $= 25.01 + 2.660(0.305) = \\mathbf{25.82\\text{ Nm}}$ | `LCL_I` $= 25.01 - 2.660(0.305) = \\mathbf{24.19\\text{ Nm}}$\n  - `UCL_MR` $= 3.267(0.305) = \\mathbf{1.00\\text{ Nm}}$\n- **สัญญาณ OOC (`PT-21..25`):** ค่าแรงบิดตกลงมาอยู่ที่ **`22.4 – 22.8 Nm` ต่ำกว่า `LCL_I (24.19)`** ถึง `5` จุดติด! (และ `MR` ตรงรอยต่อ `PT-21` พุ่งเป็น `2.30 > 1.00`)",
+      "interactiveIds": [],
+      "assetIds": [
+        "AST-M10-006"
+      ],
+      "voiceover": {
+        "audioId": "AUD-M10L2-S02",
+        "audioFile": "/audio/module-10/AUD-M10L2-S02.mp3",
+        "duration": "40 sec",
+        "displayScriptTh": "ช่วง 20 ชิ้นแรกนิ่งมากที่ `25.01 Nm` (`LCL_I = 24.19`) แต่พอถึงจุด `PT-21` ถึง `25` แรงบิดร่วงลงเหลือ `22.4` ถึง `22.8 Nm` ต่ำกว่า `LCL_I` ทันที และ `MR` พุ่งทะลุ `UCL_MR` ด้วย!",
+        "ttsCleanTh": "ช่วง 20 ชิ้นแรกนิ่งมากที่ 25.01 นิวตันเมตร แอลซีแอล ไอ 24.19 แต่พอถึงจุด พีที 21 ถึง 25 แรงบิดร่วงลงเหลือ 22.4 ถึง 22.8 นิวตันเมตร ต่ำกว่า แอลซีแอล ไอ ทันที และ เอ็มอาร์ พุ่งทะลุ ยูซีแอล เอ็มอาร์ ด้วย",
+        "enReference": "After 20 stable readings around 25.01 Newton-meters, points 21 through 25 drop below LCL I at 24.19 with a sharp Moving Range spike."
+      },
+      "prevScreenId": "M10L2-S01",
+      "nextScreenId": "M10L2-S03"
+    },
+    {
+      "index": 9,
+      "screenId": "M10L2-S03",
+      "lessonId": "M10-L2",
+      "lessonTitle": "Case 2 — Assembly Process (I-MR Torque Monitoring)",
+      "title": "Case 2 Root Cause & PLC Interlock Solution",
+      "markdown": "- **ข้อสังเกตสำคัญ:** ค่า `22.4 Nm` **ยังไม่หลุด `LSL (22.0)`** — ถ้าไม่มี SPC คุม ไลน์จะปล่อยงานหลุดไปเรื่อยๆ จนสกรูคลาย!\n- **การแก้ไข:** ตรวจพบ **Clutch ของปืนขันสกรูสึก** → เปลี่ยนชุด Clutch + ตั้ง **PLC Auto-Interlock** หยุดสายพานทันทีเมื่อต่ำกว่า `LCL_I`!",
+      "interactiveIds": [],
+      "assetIds": [
+        "AST-M10-007"
+      ],
+      "voiceover": {
+        "audioId": "AUD-M10L2-S03",
+        "audioFile": "/audio/module-10/AUD-M10L2-S03.mp3",
+        "duration": "30 sec",
+        "displayScriptTh": "สังเกตว่า `22.4 Nm` ยังไม่หลุด `LSL (22.0)` แต่ SPC จับได้ก่อน! เราพบว่า Clutch ปืนขันสกรูสึก จึงเปลี่ยน Clutch และตั้ง PLC Auto-Interlock หยุดสายพานทันทีเมื่อต่ำกว่า `LCL_I`",
+        "ttsCleanTh": "สังเกตว่า 22.4 นิวตันเมตร ยังไม่หลุด แอลเอสแอล 22.0 แต่ เอสพีซี จับได้ก่อน เราพบว่า คลัตช์ ปืนขันสกรูสึก จึงเปลี่ยน คลัตช์ และตั้ง พีแอลซี ออโต้ อินเตอร์ล็อก หยุดสายพานทันทีเมื่อต่ำกว่า แอลซีแอล ไอ",
+        "enReference": "Control limits caught the worn driver clutch before breaching LSL 22.0—replace the clutch and enable a PLC auto-interlock at LCL I."
+      },
+      "prevScreenId": "M10L2-S02",
+      "nextScreenId": "M10L2-S04"
+    },
+    {
+      "index": 10,
+      "screenId": "M10L2-S04",
+      "lessonId": "M10-L2",
+      "lessonTitle": "Case 2 — Assembly Process (I-MR Torque Monitoring)",
+      "title": "Interactive Case 2 Dashboard (`I-MR` Torque)",
+      "markdown": "- โหลดข้อมูล `case2_assembly_imr_torque.csv` → ชี้จุด OOC บน `I` & `MR` Chart และสั่ง PLC Interlock (`+15 pts`)",
+      "interactiveIds": [
+        "INT-M10-L2-01"
+      ],
+      "assetIds": [],
+      "voiceover": {
+        "audioId": "AUD-M10L2-S04",
+        "audioFile": "/audio/module-10/AUD-M10L2-S04.mp3",
+        "duration": "30 sec",
+        "displayScriptTh": "ตรวจสอบกราฟ `I-MR` ของ Case 2 และเปิดใช้งาน PLC Interlock ใน Dashboard ด้านล่าง",
+        "ttsCleanTh": "ตรวจสอบกราฟ ไอ เอ็มอาร์ ของ เคส 2 และเปิดใช้งาน พีแอลซี อินเตอร์ล็อก ใน แดชบอร์ด ด้านล่าง",
+        "enReference": "Analyze the Case 2 I-MR dashboard below and activate the PLC interlock."
+      },
+      "prevScreenId": "M10L2-S03",
+      "nextScreenId": "M10L2-S05"
+    },
+    {
+      "index": 11,
+      "screenId": "M10L2-S05",
+      "lessonId": "M10-L2",
+      "lessonTitle": "Case 2 — Assembly Process (I-MR Torque Monitoring)",
+      "title": "Lesson 2 Knowledge Check (`KC-M10-L2`)",
+      "markdown": "- ทบทวน 2 ข้อ (`M10-Q016`, `M10-Q023`)",
+      "interactiveIds": [],
+      "assetIds": [],
+      "voiceover": {
+        "audioId": "AUD-M10L2-S05",
+        "audioFile": "/audio/module-10/AUD-M10L2-S05.mp3",
+        "duration": "20 sec",
+        "displayScriptTh": "เช็คความเข้าใจ Case 2 งาน Assembly Torque จำนวน 2 ข้อ",
+        "ttsCleanTh": "เช็คความเข้าใจ เคส 2 งาน แอสเซมบลี ทอร์ก จำนวน 2 ข้อ",
+        "enReference": "Answer two review questions on Case 2 Assembly Torque SPC. ---"
+      },
+      "prevScreenId": "M10L2-S04",
+      "nextScreenId": "M10L3-S01"
+    },
+    {
+      "index": 12,
+      "screenId": "M10L3-S01",
+      "lessonId": "M10-L3",
+      "lessonTitle": "Case 3 — Defect Monitoring (p Chart & u Chart)",
+      "title": "Case 3 Brief: Surface Defective (`p`) vs Assembly Defects (`u`)",
+      "markdown": "- **โจทย์โรงงาน:** ตรวจสอบชิ้นงาน **`20 Lots` (`∑n = 2,835` ชิ้น)** ที่ขนาด Lot (`n_i`) ไม่เท่ากัน (`100–180` ชิ้น) ([data/case3_defect_p_u_chart.csv](data/case3_defect_p_u_chart.csv))\n  - **`p` Chart:** ติดตามสัดส่วน **ชิ้นเสีย (Defective Units)** ต่อ Lot\n  - **`u` Chart:** ติดตามค่าเฉลี่ย **จุดตำหนิ (Total Defects per Unit)** ต่อ Lot",
+      "interactiveIds": [],
+      "assetIds": [
+        "AST-M10-008"
+      ],
+      "voiceover": {
+        "audioId": "AUD-M10L3-S01",
+        "audioFile": "/audio/module-10/AUD-M10L3-S01.mp3",
+        "duration": "30 sec",
+        "displayScriptTh": "Case 3 เป็นการคุมของเสีย 20 Lots (`∑n = 2,835` ชิ้น) ที่ขนาด Lot เปลี่ยนไปมา เราใช้ `p` Chart คุมสัดส่วนชิ้นเสีย และ `u` Chart คุมจุดตำหนิต่อชิ้น",
+        "ttsCleanTh": "เคส 3 เป็นการคุมของเสีย 20 ล็อต รวม 2835 ชิ้น ที่ขนาด ล็อต เปลี่ยนไปมา เราใช้ พี ชาร์ท คุมสัดส่วนชิ้นเสีย และ ยู ชาร์ท คุมจุดตำหนิต่อชิ้น",
+        "enReference": "Case 3 monitors 20 varying-size lots totaling 2,835 units using a p chart for defective units and a u chart for defects per unit."
+      },
+      "prevScreenId": "M10L2-S05",
+      "nextScreenId": "M10L3-S02"
+    },
+    {
+      "index": 13,
+      "screenId": "M10L3-S02",
+      "lessonId": "M10-L3",
+      "lessonTitle": "Case 3 — Defect Monitoring (p Chart & u Chart)",
+      "title": "Case 3 Analysis: Staircase Limits & Dual OOC Signals",
+      "markdown": "- **ค่าเฉลี่ยรวม:** $\\bar{p} = \\mathbf{0.0282}$ (`2.82%`), $\\bar{u} = \\mathbf{0.0519}$ จุด/ชิ้น *(`LOT-13` ใช้ `Total_Defects = 14` เป็นข้อมูลตัวอย่าง)*\n- **เส้นควบคุมแบบขั้นบันได (Staircase Limits):** เปลี่ยนตาม $n_i$ ของแต่ละ Lot!\n- **ผลการตรวจจับ OOC:**\n  - **`LOT-13` (`n = 160`):** พบ `14` ชิ้นเสีย → $p = 0.0875 > \\text{UCL}_p (0.0675)$ (**`OOC บน p Chart`**)\n  - **`LOT-17` (`n = 120`):** พบ `18` จุดตำหนิ (จาก `3` ชิ้นเสีย) → $u = 0.1500 > \\text{UCL}_u (0.1142)$ (**`OOC บน u Chart`**)",
+      "interactiveIds": [],
+      "assetIds": [
+        "AST-M10-009"
+      ],
+      "voiceover": {
+        "audioId": "AUD-M10L3-S02",
+        "audioFile": "/audio/module-10/AUD-M10L3-S02.mp3",
+        "duration": "40 sec",
+        "displayScriptTh": "เส้นควบคุมจะหยักเป็น ขั้นบันได ตามขนาด Lot ผลคือ `LOT-13` ทะลุ `UCL_p` ที่ `0.0875` ส่วน `LOT-17` ทะลุ `UCL_u` ที่ `0.1500`",
+        "ttsCleanTh": "เส้นควบคุมจะหยักเป็น ขั้นบันได ตามขนาด ล็อต ผลคือ ล็อต 13 ทะลุ ยูซีแอล พี ที่ 0.0875 ส่วน ล็อต 17 ทะลุ ยูซีแอล ยู ที่ 0.1500",
+        "enReference": "With staircase control limits adjusting to each lot size, LOT-13 triggers an OOC signal on the p chart while LOT-17 triggers an OOC signal on the u chart."
+      },
+      "prevScreenId": "M10L3-S01",
+      "nextScreenId": "M10L3-S03"
+    },
+    {
+      "index": 14,
+      "screenId": "M10L3-S03",
+      "lessonId": "M10-L3",
+      "lessonTitle": "Case 3 — Defect Monitoring (p Chart & u Chart)",
+      "title": "Case 3 Insight: Why Both `p` and `u` Matter Together",
+      "markdown": "- **บทเรียนสำคัญ:** ที่ `LOT-17` มีชิ้นเสียแค่ `3` ชิ้น (`p = 0.0250` ปกติ!) แต่แต่ละชิ้นมีรอยขีดข่วนเฉลี่ยชิ้นละ `6` จุด (`18` จุดรวม) ทำให้ **`u` Chart ร้องเตือนทันที!** → การแยก `Defective` ออกจาก `Defect` ช่วยจับปัญหาคุณภาพผิวได้ไวกว่า `p` Chart อย่างเดียว",
+      "interactiveIds": [],
+      "assetIds": [
+        "AST-M10-010"
+      ],
+      "voiceover": {
+        "audioId": "AUD-M10L3-S03",
+        "audioFile": "/audio/module-10/AUD-M10L3-S03.mp3",
+        "duration": "30 sec",
+        "displayScriptTh": "ที่ `LOT-17` มีชิ้นเสียแค่ `3` ชิ้น (`p` ปกติ) แต่มีรอยขีดข่วนรวมถึง `18` จุด (`u` OOC ทันที)! การใช้ทั้ง `p` และ `u` คู่กันจึงไม่พลาดปัญหาคุณภาพผิว",
+        "ttsCleanTh": "ที่ ล็อต 17 มีชิ้นเสียแค่ 3 ชิ้น พี ปกติ แต่มีรอยขีดข่วนรวมถึง 18 จุด ยู โอโอซี ทันที การใช้ทั้ง พี และ ยู คู่กันจึงไม่พลาดปัญหาคุณภาพผิว",
+        "enReference": "LOT-17 had only 3 defective units but 18 total scratches—proving why pairing p and u charts catches surface defect spikes early."
+      },
+      "prevScreenId": "M10L3-S02",
+      "nextScreenId": "M10L3-S04"
+    },
+    {
+      "index": 15,
+      "screenId": "M10L3-S04",
+      "lessonId": "M10-L3",
+      "lessonTitle": "Case 3 — Defect Monitoring (p Chart & u Chart)",
+      "title": "Interactive Case 3 Dashboard (`p` & `u` Chart)",
+      "markdown": "- โหลดข้อมูล `case3_defect_p_u_chart.csv` → สลับมุมมอง `p Chart` vs `u Chart` เพื่อจับ `LOT-13` และ `LOT-17` (`+15 pts`)",
+      "interactiveIds": [
+        "INT-M10-L3-01"
+      ],
+      "assetIds": [],
+      "voiceover": {
+        "audioId": "AUD-M10L3-S04",
+        "audioFile": "/audio/module-10/AUD-M10L3-S04.mp3",
+        "duration": "30 sec",
+        "displayScriptTh": "ลองสลับดู `p Chart` และ `u Chart` ใน Dashboard ด้านล่างเพื่อจับ `LOT-13` และ `LOT-17`",
+        "ttsCleanTh": "ลองสลับดู พี ชาร์ท และ ยู ชาร์ท ใน แดชบอร์ด ด้านล่างเพื่อจับ ล็อต 13 และ ล็อต 17",
+        "enReference": "Switch between the p and u charts below to flag LOT-13 and LOT-17."
+      },
+      "prevScreenId": "M10L3-S03",
+      "nextScreenId": "M10L3-S05"
+    },
+    {
+      "index": 16,
+      "screenId": "M10L3-S05",
+      "lessonId": "M10-L3",
+      "lessonTitle": "Case 3 — Defect Monitoring (p Chart & u Chart)",
+      "title": "Lesson 3 Knowledge Check (`KC-M10-L3`)",
+      "markdown": "- ทบทวน 2 ข้อ (`M10-Q031`, `M10-Q038`)",
+      "interactiveIds": [],
+      "assetIds": [],
+      "voiceover": {
+        "audioId": "AUD-M10L3-S05",
+        "audioFile": "/audio/module-10/AUD-M10L3-S05.mp3",
+        "duration": "20 sec",
+        "displayScriptTh": "เช็คความเข้าใจ Case 3 งาน Defect Monitoring จำนวน 2 ข้อ",
+        "ttsCleanTh": "เช็คความเข้าใจ เคส 3 งาน ดีเฟกต์ มอนิเตอริ่ง จำนวน 2 ข้อ",
+        "enReference": "Complete two review questions on Case 3 Attribute Defect Monitoring. ---"
+      },
+      "prevScreenId": "M10L3-S04",
+      "nextScreenId": "M10L4-S01"
+    },
+    {
+      "index": 17,
+      "screenId": "M10L4-S01",
+      "lessonId": "M10-L4",
+      "lessonTitle": "Case 4 — PPAP Process Release Study (เกณฑ์สมมติ Ppk ≥ 1.67) & Graduation",
+      "title": "Case 4 Brief: PPAP Run-at-Rate (`100` Parts)",
+      "markdown": "- **โจทย์โรงงาน:** ทดสอบเดินเครื่องผลิตจริงก่อนส่งมอบลูกค้า (**PPAP Initial Process Study / Run-at-Rate**) งาน `Bracket Width` — Spec **`50.000 ± 0.100 mm`** (`LSL = 49.900`, `USL = 50.100`), เก็บ `20 Subgroups × 5 = 100` ชิ้น ([data/case4_ppap_release_ppk.csv](data/case4_ppap_release_ppk.csv))",
+      "interactiveIds": [],
+      "assetIds": [
+        "AST-M10-011"
+      ],
+      "voiceover": {
+        "audioId": "AUD-M10L4-S01",
+        "audioFile": "/audio/module-10/AUD-M10L4-S01.mp3",
+        "duration": "30 sec",
+        "displayScriptTh": "Case 4 บททดสอบสุดท้าย คือการทำ PPAP Initial Process Study งาน `Bracket Width` (`50.000 ± 0.100 mm`) เก็บ 100 ชิ้น (`20 × 5`) เพื่อตัดสินใจเสนอขออนุมัติเปิดสายผลิต",
+        "ttsCleanTh": "เคส 4 บททดสอบสุดท้าย คือการทำ พีแพป อินิเชียล โพรเซส สตัดดี้ งาน แบร็กเกต วิดธ์ 50.000 บวกลบ 0.100 มิลลิเมตร เก็บ 100 ชิ้น 20 คูณ 5 เพื่อตัดสินใจเสนอขออนุมัติเปิดสายผลิต",
+        "enReference": "Case 4 evaluates a 100-piece PPAP Initial Process Study for Bracket Width at 50.000 plus or minus 0.100 millimeters."
+      },
+      "prevScreenId": "M10L3-S05",
+      "nextScreenId": "M10L4-S02"
+    },
+    {
+      "index": 18,
+      "screenId": "M10L4-S02",
+      "lessonId": "M10-L4",
+      "lessonTitle": "Case 4 — PPAP Process Release Study (เกณฑ์สมมติ Ppk ≥ 1.67) & Graduation",
+      "title": "Checking the 3 Prerequisite Gates Before Releasing `Ppk`",
+      "markdown": "- ก่อนคำนวณ $P_{pk}$ ส่งลูกค้า ต้องผ่าน **3 ด่านบังคับสำหรับ PPAP** ตามข้อกำหนดลูกค้า ซึ่งยังไม่ได้ยืนยันจากต้นฉบับ:\n  1. **MSA Gate:** `%GRR < 10%` (ผ่าน!)\n  2. **Stability Gate:** พล็อต `X̄-R` Chart ทั้ง `20` กลุ่มต้อง **`0` OOC** (ผ่าน!)\n  3. **Normality Gate:** ข้อมูล `100` ชิ้นแจกแจงปกติ (ผ่าน!)",
+      "interactiveIds": [],
+      "assetIds": [
+        "AST-M10-012"
+      ],
+      "voiceover": {
+        "audioId": "AUD-M10L4-S02",
+        "audioFile": "/audio/module-10/AUD-M10L4-S02.mp3",
+        "duration": "35 sec",
+        "displayScriptTh": "ก่อนคำนวณ `Ppk` ส่งลูกค้า ต้องผ่าน 3 ด่านบังคับ ก่อน: หนึ่ง MSA `< 10%`, สอง Stability `0` OOC, และสาม Normality ผ่านทั้งหมด!",
+        "ttsCleanTh": "ก่อนคำนวณ พีพีเค ส่งลูกค้า ต้องผ่าน 3 ด่านบังคับ ก่อน หนึ่ง เอ็มเอสเอ น้อยกว่า 10 เปอร์เซ็นต์ สอง สเตบิลิตี้ 0 โอโอซี และสาม นอร์มอลลิตี้ ผ่านทั้งหมด",
+        "enReference": "Before calculating Ppk, verify all three prerequisite gates: MSA under 10 percent, zero out-of-control points, and normality."
+      },
+      "prevScreenId": "M10L4-S01",
+      "nextScreenId": "M10L4-S03"
+    },
+    {
+      "index": 19,
+      "screenId": "M10L4-S03",
+      "lessonId": "M10-L4",
+      "lessonTitle": "Case 4 — PPAP Process Release Study (เกณฑ์สมมติ Ppk ≥ 1.67) & Graduation",
+      "title": "Case 4 Calculation & Release Decision (`Ppk = 2.474`)",
+      "markdown": "- **ผลคำนวณจาก `100` ชิ้น:**\n  - $\\bar{X} = \\mathbf{50.0019\\text{ mm}}$, $s_{\\text{overall}} = \\mathbf{0.01322\\text{ mm}}$\n  - $P_{pu} = \\frac{50.100 - 50.0019}{3 \\times 0.01322} = 2.474$, $\\quad P_{pl} = \\frac{50.0019 - 49.900}{3 \\times 0.01322} = 2.569$\n  - **$P_{pk} = \\mathbf{2.474} \\ge 1.67$** → **ถึงเกณฑ์สมมติของ Case เสนอขออนุมัติ PPAP Release** · เกณฑ์ `1.67` สมมติตามข้อกำหนดลูกค้า ยังไม่ได้ยืนยันจากคู่มือ PPAP · เมื่อได้รับอนุมัติจึงผลิตจริง และติดตาม Ongoing `Cpk >= 1.33` ตาม Control Plan",
+      "interactiveIds": [],
+      "assetIds": [
+        "AST-M10-013"
+      ],
+      "voiceover": {
+        "audioId": "AUD-M10L4-S03",
+        "audioFile": "/audio/module-10/AUD-M10L4-S03.mp3",
+        "duration": "35 sec",
+        "displayScriptTh": "จากข้อมูล 100 ชิ้น ได้ค่าเฉลี่ย `50.0019 mm`, `s_overall = 0.01322` คำนวณได้ `Ppk = 2.474` ซึ่งสูงกว่าเกณฑ์ `1.67` ที่สมมติตามข้อกำหนดลูกค้า → เสนอขออนุมัติ PPAP Release ได้",
+        "ttsCleanTh": "จากข้อมูล 100 ชิ้น ได้ค่าเฉลี่ย 50.0019 มิลลิเมตร เอส โอเวอร์ออล 0.01322 คำนวณได้ พีพีเค เท่ากับ 2.474 ซึ่งสูงกว่าเกณฑ์ 1.67 ที่สมมติตามข้อกำหนดลูกค้า จึงเสนอขออนุมัติ พีแพป รีลีส ได้",
+        "enReference": "With a mean of 50.0019 and an overall standard deviation of 0.01322, Ppk equals 2.474, above the assumed 1.67 customer threshold, so the study can be submitted for PPAP approval."
+      },
+      "prevScreenId": "M10L4-S02",
+      "nextScreenId": "M10L4-S04"
+    },
+    {
+      "index": 20,
+      "screenId": "M10L4-S04",
+      "lessonId": "M10-L4",
+      "lessonTitle": "Case 4 — PPAP Process Release Study (เกณฑ์สมมติ Ppk ≥ 1.67) & Graduation",
+      "title": "Interactive Capstone Case 4 Dashboard (`PPAP Release`)",
+      "markdown": "- โหลดข้อมูล `case4_ppap_release_ppk.csv` → ตรวจ 3 Gates, ยืนยัน `Ppk = 2.474`, และกดส่งขออนุมัติ **PPAP Release** (`+15 pts`)",
+      "interactiveIds": [
+        "INT-M10-L4-01"
+      ],
+      "assetIds": [],
+      "voiceover": {
+        "audioId": "AUD-M10L4-S04",
+        "audioFile": "/audio/module-10/AUD-M10L4-S04.mp3",
+        "duration": "30 sec",
+        "displayScriptTh": "ตรวจ 3 Gates และกดส่งขออนุมัติ PPAP Release ใน Capstone Console ด้านล่าง",
+        "ttsCleanTh": "ตรวจ 3 เกตส์ และกดส่งขออนุมัติ พีแพป รีลีส ใน แคปสโตน คอนโซล ด้านล่าง",
+        "enReference": "Verify the three gates and submit for PPAP approval in the Capstone Console below."
+      },
+      "prevScreenId": "M10L4-S03",
+      "nextScreenId": "M10L4-S05"
+    },
+    {
+      "index": 21,
+      "screenId": "M10L4-S05",
+      "lessonId": "M10-L4",
+      "lessonTitle": "Case 4 — PPAP Process Release Study (เกณฑ์สมมติ Ppk ≥ 1.67) & Graduation",
+      "title": "Capstone Summary: Your Complete 10-Module SPC Playbook",
+      "markdown": "- ยินดีด้วยครับ! คุณได้เชื่อมต่อครบทั้ง **10 Modules** ตั้งแต่พื้นฐานสถิติ (`M1–M3`) → Capability (`M4`) → SPC Rules & Chart Selection (`M5–M6`) → Shop-Floor Deployment & LPA (`M7`) → Problem Solving (`M8`) → MSA (`M9`) → **4 AIAG Industrial Cases (`M10`)**!",
+      "interactiveIds": [],
+      "assetIds": [
+        "AST-M10-014"
+      ],
+      "voiceover": {
+        "audioId": "AUD-M10L4-S05",
+        "audioFile": "/audio/module-10/AUD-M10L4-S05.mp3",
+        "duration": "35 sec",
+        "displayScriptTh": "ขอแสดงความยินดีด้วย! คุณได้เชื่อมโยงความรู้ครบทั้ง 10 Modules ตั้งแต่สถิติพื้นฐาน, Capability, Control Chart, OCAP, และ MSA จนถึง 4 กรณีศึกษาโรงงานจริงแล้ว!",
+        "ttsCleanTh": "ขอแสดงความยินดีด้วย, คุณได้เชื่อมโยงความรู้ครบทั้ง 10 โมดูล ตั้งแต่สถิติพื้นฐาน คาพาบิลิตี้ คอนโทรล ชาร์ท โอแค็ป และ เอ็มเอสเอ จนถึง 4 กรณีศึกษาโรงงานจริงแล้ว",
+        "enReference": "Congratulations! You have mastered the complete 10-module SPC playbook from foundational statistics and MSA to real-world industrial deployment."
+      },
+      "prevScreenId": "M10L4-S04",
+      "nextScreenId": "M10L4-S06"
+    },
+    {
+      "index": 22,
+      "screenId": "M10L4-S06",
+      "lessonId": "M10-L4",
+      "lessonTitle": "Case 4 — PPAP Process Release Study (เกณฑ์สมมติ Ppk ≥ 1.67) & Graduation",
+      "title": "Lesson 4 Knowledge Check (`KC-M10-L4`)",
+      "markdown": "- ทบทวน 2 ข้อ (`M10-Q046`, `M10-Q052`)",
+      "interactiveIds": [],
+      "assetIds": [],
+      "voiceover": {
+        "audioId": "AUD-M10L4-S06",
+        "audioFile": "/audio/module-10/AUD-M10L4-S06.mp3",
+        "duration": "20 sec",
+        "displayScriptTh": "เช็คความเข้าใจ Case 4 งาน PPAP Release จำนวน 2 ข้อ",
+        "ttsCleanTh": "เช็คความเข้าใจ เคส 4 งาน พีแพป รีลีส จำนวน 2 ข้อ",
+        "enReference": "Answer two review questions on Case 4 PPAP Release."
+      },
+      "prevScreenId": "M10L4-S05",
+      "nextScreenId": "M10L4-S07"
+    },
+    {
+      "index": 23,
+      "screenId": "M10L4-S07",
+      "lessonId": "M10-L4",
+      "lessonTitle": "Case 4 — PPAP Process Release Study (เกณฑ์สมมติ Ppk ≥ 1.67) & Graduation",
+      "title": "Course Resources & Final Master Checklist",
+      "markdown": "- ดาวน์โหลด [08_cheatsheet_and_glossary.md](08_cheatsheet_and_glossary.md) และทบทวนสูตรทั้ง 4 Cases ก่อนเข้าสู่ Final Exam",
+      "interactiveIds": [],
+      "assetIds": [
+        "AST-M10-015"
+      ],
+      "voiceover": {
+        "audioId": "AUD-M10L4-S07",
+        "audioFile": "/audio/module-10/AUD-M10L4-S07.mp3",
+        "duration": "20 sec",
+        "displayScriptTh": "ทบทวนสูตรทั้ง 4 Cases ใน Cheat Sheet ให้พร้อมก่อนเข้าสู่การสอบปลายหลักสูตร",
+        "ttsCleanTh": "ทบทวนสูตรทั้ง 4 เคส ใน ชีตชีต ให้พร้อมก่อนเข้าสู่การสอบปลายหลักสูตร",
+        "enReference": "Review the four-case master checklist before starting the final assessment."
+      },
+      "prevScreenId": "M10L4-S06",
+      "nextScreenId": "M10L4-S08"
+    },
+    {
+      "index": 24,
+      "screenId": "M10L4-S08",
+      "lessonId": "M10-L4",
+      "lessonTitle": "Case 4 — PPAP Process Release Study (เกณฑ์สมมติ Ppk ≥ 1.67) & Graduation",
+      "title": "Module 10 Final Assessment (`EXAM-M10`) & Graduation",
+      "markdown": "- แบบทดสอบปลาย Module 10 แบบสุ่มแยกบท **20 ข้อ (`M10-Q001`–`M10-Q060`)** — เกณฑ์ผ่าน **`>= 80%` (`16/20`)** เพื่อรับ **Certificate of Completion (SPC & Manufacturing Statistics)**!",
+      "interactiveIds": [],
+      "assetIds": [
+        "AST-M10-016"
+      ],
+      "voiceover": {
+        "audioId": "AUD-M10L4-S08",
+        "audioFile": "/audio/module-10/AUD-M10L4-S08.mp3",
+        "duration": "20 sec",
+        "displayScriptTh": "พร้อมแล้วเริ่มทำแบบทดสอบปลาย Module 10 จำนวน 20 ข้อ เกณฑ์ผ่าน 80 เปอร์เซ็นต์ เพื่อรับใบประกาศจบหลักสูตร!",
+        "ttsCleanTh": "พร้อมแล้วเริ่มทำแบบทดสอบปลาย โมดูล 10 จำนวน 20 ข้อ เกณฑ์ผ่าน 80 เปอร์เซ็นต์ เพื่อรับใบประกาศจบหลักสูตร",
+        "enReference": "Begin the 20-question Module 10 Final Assessment. Score at least 80 percent to earn your course completion certificate! ---"
+      },
+      "prevScreenId": "M10L4-S07",
+      "nextScreenId": null
+    }
+  ],
+  "questions": [
+    {
+      "id": "M10-Q001",
+      "lo": "LO-M10-01",
+      "bloom": "Understand",
+      "difficulty": "Easy",
+      "type": "MC",
+      "question": "ใน **Case 1 (CNC Shaft Turning)** เหตุใดจึงต้องตรวจสอบว่า **`%GRR = 6.5% < 10%`** ก่อนเริ่มเก็บข้อมูล `X̄-R` Chart",
+      "choices": {
+        "A": "เพื่อลดราคาเครื่องวัด",
+        "B": "**เพื่อให้มั่นใจว่าความแปรปรวนจากระบบวัดไม่ปะปนจนบิดเบือน Control Limits และค่า `Cpk`**",
+        "C": "เพื่อเพิ่มความเร็วรอบ Spindle",
+        "D": "เพื่อเปลี่ยน Spec Drawing"
+      },
+      "correct": "B",
+      "explanation": "กฎทอง MSA Before SPC จาก Module 9"
+    },
+    {
+      "id": "M10-Q002",
+      "lo": "LO-M10-01",
+      "bloom": "Apply",
+      "difficulty": "Medium",
+      "type": "MC",
+      "question": "ใน **Case 1** เก็บตัวอย่าง **`n = 5` ชิ้นต่อเนื่องทุก 30 นาที** เหตุใดจึงเลือกใช้ **`X̄-R` Chart**",
+      "choices": {
+        "A": "เพราะ `n = 1`",
+        "B": "**เพราะข้อมูลเป็น Variable Data ต่อเนื่อง และขนาดกลุ่ม `n = 5` อยู่ในช่วง `2–10` ซึ่ง `X̄-R` คำนวณง่ายและแม่นยำ**",
+        "C": "เพราะ `n > 10`",
+        "D": "เพราะเป็นข้อมูลนับจำนวนตำหนิ"
+      },
+      "correct": "B",
+      "explanation": "`n = 2..10` Variable Data ใช้ `X̄-R`"
+    },
+    {
+      "id": "M10-Q003",
+      "lo": "LO-M10-01",
+      "bloom": "Apply",
+      "difficulty": "Medium",
+      "type": "MC",
+      "question": "จากข้อมูลช่วงเสถียร `SG-01..15` ใน **Case 1** ($\\bar{\\bar{X}} = 30.0000$, $\\bar{R} = 0.0048$, $n=5$) ค่า **`UCL_X`** และ **`LCL_X`** คือเท่าใด",
+      "choices": {
+        "A": "`30.0500` และ `29.9500`",
+        "B": "**`30.0028` และ `29.9972` mm**",
+        "C": "`30.0101` และ `0`",
+        "D": "`30.1000` และ `29.9000`"
+      },
+      "correct": "B",
+      "explanation": "$30.0000 \\pm 0.577(0.0048)$"
+    },
+    {
+      "id": "M10-Q004",
+      "lo": "LO-M10-01",
+      "bloom": "Analyze",
+      "difficulty": "Medium",
+      "type": "MC",
+      "question": "ใน **Case 1** ช่วง `SG-16..20` พบว่า **`R` Chart ยังนิ่งอยู่ในเส้นควบคุม แต่ `X̄` ไหลขึ้นต่อเนื่องจนทะลุ `UCL_X`** อาการนี้ชี้ถึงสาเหตุใด",
+      "choices": {
+        "A": "เกจวัดพัง",
+        "B": "**การสึกหรอของคมมีดกลึง (Tool Wear Drift) ทำให้เส้นผ่านศูนย์กลางเพลาโตขึ้นเรื่อยๆ ขณะที่ความแกว่งภายในกลุ่มยังปกติ**",
+        "C": "พนักงานสลับกะ",
+        "D": "ไฟโรงงานดับ"
+      },
+      "correct": "B",
+      "explanation": "`R` นิ่ง + `X̄` ไหลทางเดียว = Tool Wear คลาสสิก"
+    },
+    {
+      "id": "M10-Q005",
+      "lo": "LO-M10-01",
+      "bloom": "Evaluate",
+      "difficulty": "Medium",
+      "type": "MC",
+      "question": "ที่ `SG-20` ใน **Case 1** ค่าเฉลี่ย `X̄ = 30.0150 mm` ซึ่ง **ยังไม่หลุด `USL (30.050)`** วิศวกรควรทำอย่างไร",
+      "choices": {
+        "A": "ปล่อยเดินเครื่องต่อจนกว่าจะหลุด `USL`",
+        "B": "**ปฏิบัติตาม OCAP หยุดเปลี่ยนเม็ดมีดกลึงทันทีเพราะ `X̄` ทะลุ `UCL_X (30.0028)` แล้ว!**",
+        "C": "ขยาย `UCL_X` ออก",
+        "D": "ลบ `SG-20` ทิ้ง"
+      },
+      "correct": "B",
+      "explanation": "Control Limit เตือนก่อนเกิดของเสียจริง"
+    },
+    {
+      "id": "M10-Q006",
+      "lo": "LO-M10-01",
+      "bloom": "Apply",
+      "difficulty": "Easy",
+      "type": "MC",
+      "question": "หลังเปลี่ยนเม็ดมีดกลึงใน **Case 1** สิ่งที่ Operator ต้องทำบน Control Chart ทันทีคือข้อใด",
+      "choices": {
+        "A": "ไม่ต้องจดอะไร",
+        "B": "**บันทึก Event Log (\"Tool Insert Replaced\") ณ จุดเวลานั้นและเก็บ Confirmation Subgroup**",
+        "C": "เปลี่ยนเป็น `p Chart`",
+        "D": "ลด `n` เหลือ 1"
+      },
+      "correct": "B",
+      "explanation": "Event Log ช่วยอธิบายการกระโดดกลับเข้า `CL`"
+    },
+    {
+      "id": "M10-Q007",
+      "lo": "LO-M10-01",
+      "bloom": "Understand",
+      "difficulty": "Medium",
+      "type": "MC",
+      "question": "มาตรการป้องกันระยะยาว (**Systemic Prevention**) ที่เหมาะสมที่สุดสำหรับ **Case 1** คือข้อใด",
+      "choices": {
+        "A": "ตักเตือนพนักงาน",
+        "B": "**ตั้ง Tool Life Counter เปลี่ยนเม็ดมีดเชิงป้องกันก่อนถึงรอบสึกหรอ (เช่น ก่อน Subgroup ที่ 16)**",
+        "C": "ปิดเครื่องทุก 5 นาที",
+        "D": "เพิ่ม `USL`"
+      },
+      "correct": "B",
+      "explanation": "ป้องกันไม่ให้เกิด OOC ซ้ำ"
+    },
+    {
+      "id": "M10-Q008",
+      "lo": "LO-M10-01",
+      "bloom": "Remember",
+      "difficulty": "Easy",
+      "type": "TF",
+      "question": "ใน **Case 1** ค่า `Cp = 8.08` และ `Cpk = 8.08` ช่วง `SG-01..15` เท่ากันเพราะค่าเฉลี่ย $\\bar{\\bar{X}} = 30.0000$ อยู่ตรงกลาง Target พอดี",
+      "choices": {
+        "A": "**ถูก (True)**",
+        "B": "ผิด (False)",
+        "C": "-",
+        "D": "-"
+      },
+      "correct": "A",
+      "explanation": "เมื่อ Process Centered, $C_{pk} = C_p$"
+    },
+    {
+      "id": "M10-Q009",
+      "lo": "LO-M10-01",
+      "bloom": "Understand",
+      "difficulty": "Easy",
+      "type": "MC",
+      "question": "ค่าคงที่ $A_2$ และ $D_4$ สำหรับ `n = 5` ใน **Case 1** คือเท่าใด",
+      "choices": {
+        "A": "$A_2 = 1.023, D_4 = 2.574$",
+        "B": "**$A_2 = 0.577, D_4 = 2.114$**",
+        "C": "$A_2 = 0.729, D_4 = 2.282$",
+        "D": "$E_2 = 2.660$"
+      },
+      "correct": "B",
+      "explanation": "ค่ามาตรฐานสำหรับ `n = 5`"
+    },
+    {
+      "id": "M10-Q010",
+      "lo": "LO-M10-01",
+      "bloom": "Analyze",
+      "difficulty": "Medium",
+      "type": "MC",
+      "question": "หากใน **Case 1** พนักงานเก็บตัวอย่างแบบกระจายชั่วโมงละ 1 ชิ้น (`08:10, 08:25, 08:40...`) แทนการหยิบ 5 ชิ้นติดกัน จะเกิดผลเสียใด",
+      "choices": {
+        "A": "กราฟแม่นขึ้น",
+        "B": "**Tool Wear ระหว่างชั่วโมงจะปนเข้าไปใน `R` ทำให้ `UCL_X` ถ่างกว้างจนจับการสึกหรอของมีดไม่เจอ**",
+        "C": "`Cpk` จะเพิ่มขึ้น",
+        "D": "ไม่มีผล"
+      },
+      "correct": "B",
+      "explanation": "ผิดหลัก Rational Subgroup"
+    },
+    {
+      "id": "M10-Q011",
+      "lo": "LO-M10-01",
+      "bloom": "Understand",
+      "difficulty": "Easy",
+      "type": "MC",
+      "question": "ถ้าสายกลึง CNC เดิน `120 pcs/hr` และสุ่มตรวจทุก `30 min` ปริมาณสินค้าเสี่ยงกักกันสูงสุด (`Containment Risk`) คือเท่าใด",
+      "choices": {
+        "A": "`120` ชิ้น",
+        "B": "**`60` ชิ้น**",
+        "C": "`30` ชิ้น",
+        "D": "`300` ชิ้น"
+      },
+      "correct": "B",
+      "explanation": "$120 \\times (30/60) = 60$ ชิ้น"
+    },
+    {
+      "id": "M10-Q012",
+      "lo": "LO-M10-01",
+      "bloom": "Apply",
+      "difficulty": "Medium",
+      "type": "MC",
+      "question": "ใน **Case 1** เปรียบเทียบเฉพาะ **Rule 1** (1 จุดนอกเส้นควบคุม) กับ **Trend rule** (6 จุดเพิ่มขึ้นต่อเนื่อง) บน X̄ chart โดย `SG-14 = 30.0002`, `SG-15 = 30.0000`, `SG-16 = 30.0040`, `SG-17 = 30.0060`, `SG-18 = 30.0080`, `SG-19 = 30.0110`, `SG-20 = 30.0150` และ `UCL_X = 30.0028` ข้อใดถูกต้อง",
+      "choices": {
+        "A": "Trend rule แจ้งเตือนที่ `SG-16` ก่อน Rule 1",
+        "B": "**Rule 1 แจ้งเตือนก่อนที่ `SG-16` ส่วน Trend rule ครบ 6 จุดที่ `SG-20`**",
+        "C": "ทั้งสองกฎแจ้งเตือนพร้อมกันที่ `SG-20`",
+        "D": "ไม่มีกฎใดแจ้งเตือนจนกว่าจะมีชิ้นงานเกิน `USL`"
+      },
+      "correct": "B",
+      "explanation": "`SG-16` เกิน `UCL` ทันที ส่วนชุดที่เพิ่มต่อเนื่องเริ่มที่ `SG-15` จึงครบ 6 จุดที่ `SG-20` ช้ากว่า 4 กลุ่ม · เคสนี้ Trend rule ไม่ได้ช่วยให้รู้เร็วขึ้น และการเปิดกฎเสริมมีต้นทุนเรื่อง False Alarm"
+    },
+    {
+      "id": "M10-Q013",
+      "lo": "LO-M10-01",
+      "bloom": "Remember",
+      "difficulty": "Easy",
+      "type": "MC",
+      "question": "สูตรคำนวณ $\\hat{\\sigma}_{\\text{within}}$ จาก $\\bar{R}$ สำหรับ `n = 5` ($d_2 = 2.326$) คือข้อใด",
+      "choices": {
+        "A": "$\\bar{R} \\times 2.326$",
+        "B": "**$\\bar{R} / 2.326$**",
+        "C": "$\\bar{R} + 2.326$",
+        "D": "$\\bar{R}^2$"
+      },
+      "correct": "B",
+      "explanation": "$\\hat{\\sigma}_{\\text{within}} = \\bar{R}/d_2$"
+    },
+    {
+      "id": "M10-Q014",
+      "lo": "LO-M10-01",
+      "bloom": "Understand",
+      "difficulty": "Medium",
+      "type": "MC",
+      "question": "เหตุใด **Case 1** จึงต้องอ่าน **`R` Chart ก่อน `X̄` Chart** เสมอ",
+      "choices": {
+        "A": "เพราะ `R` อยู่ข้างบน",
+        "B": "**เพราะถ้า `R` ไม่นิ่ง เส้น `UCL_X/LCL_X` ที่คำนวณจาก $\\bar{R}$ จะเชื่อถือไม่ได้**",
+        "C": "เพราะ `R` คำนวณยากกว่า",
+        "D": "ไม่มีเหตุผล"
+      },
+      "correct": "B",
+      "explanation": "กฎเหล็กการอ่าน Control Chart"
+    },
+    {
+      "id": "M10-Q015",
+      "lo": "LO-M10-01",
+      "bloom": "Evaluate",
+      "difficulty": "Medium",
+      "type": "MC",
+      "question": "ข้อใดสรุปบทเรียนจาก **Case 1** ได้ดีที่สุด",
+      "choices": {
+        "A": "รอให้หลุด Spec ก่อนค่อยเปลี่ยนมีด",
+        "B": "**ใช้ `X̄-R` (อ่าน `R` ก่อน) เมื่อ `X̄` หลุด `UCL` ให้ทำตาม OCAP ทันทีแม้ยังอยู่ใน Spec แล้วใช้สิ่งที่พบกำหนด Tool Life Counter**",
+        "C": "ใช้ `p Chart` แทน",
+        "D": "ไม่ต้องทำ MSA"
+      },
+      "correct": "B",
+      "explanation": "ใน Case 1 `R` ยังอยู่ในเส้น แต่ `X̄` หลุด `UCL` ตั้งแต่ `SG-16` ขณะที่ค่ารายชิ้นยังไม่เกิน `USL` เส้นควบคุมจึงให้โอกาสแก้ก่อนเกิดของเสีย (Tool Life Counter เป็นมาตรการป้องกันที่ต้องติดตามผล)"
+    },
+    {
+      "id": "M10-Q016",
+      "lo": "LO-M10-02",
+      "bloom": "Understand",
+      "difficulty": "Easy",
+      "type": "MC",
+      "question": "ใน **Case 2 (Automated Bolt Torque)** เหตุใดจึงเลือกใช้ **`I-MR` Chart**",
+      "choices": {
+        "A": "เพราะ `n = 5`",
+        "B": "**เพราะ PLC อ่านค่าแรงบิดทุกชิ้นแบบ 100% (`n = 1` ต่อ 1 การสังเกต)**",
+        "C": "เพราะเป็นข้อมูลนับตำหนิ",
+        "D": "เพราะ `n = 20`"
+      },
+      "correct": "B",
+      "explanation": "`n = 1` Continuous Data ใช้ `I-MR`"
+    },
+    {
+      "id": "M10-Q017",
+      "lo": "LO-M10-02",
+      "bloom": "Apply",
+      "difficulty": "Medium",
+      "type": "MC",
+      "question": "จากข้อมูลช่วงเสถียร `PT-01..20` ใน **Case 2** ($\\bar{I} = 25.01$, $\\overline{MR} = 0.305$) ค่า **`LCL_I`** ที่คำนวณได้คือเท่าใด",
+      "choices": {
+        "A": "`22.00 Nm`",
+        "B": "**`24.19 Nm`**",
+        "C": "`25.82 Nm`",
+        "D": "`1.00 Nm`"
+      },
+      "correct": "B",
+      "explanation": "$25.01 - 2.660(0.305) = 24.19$"
+    },
+    {
+      "id": "M10-Q018",
+      "lo": "LO-M10-02",
+      "bloom": "Analyze",
+      "difficulty": "Medium",
+      "type": "MC",
+      "question": "ใน **Case 2** เกิดอะไรขึ้นที่จุด **`PT-21` ถึง `PT-25`**",
+      "choices": {
+        "A": "แรงบิดพุ่งเกิน `USL`",
+        "B": "**แรงบิดตกลงมาอยู่ที่ `22.4–22.8 Nm` ต่ำกว่า `LCL_I (24.19)` ถึง 5 จุดติด และ `MR` พุ่งทะลุ `UCL_MR (1.00)`**",
+        "C": "กราฟนิ่งปกติ",
+        "D": "ข้อมูลหาย"
+      },
+      "correct": "B",
+      "explanation": "ชี้ถึง Sudden Step Shift ลงด้านล่าง"
+    },
+    {
+      "id": "M10-Q019",
+      "lo": "LO-M10-02",
+      "bloom": "Evaluate",
+      "difficulty": "Medium",
+      "type": "MC",
+      "question": "จุด `PT-21..25` (`22.4–22.8 Nm`) **ยังไม่หลุด `LSL (22.0 Nm)`** — ทำไมเราถึงต้องหยุดสายพานทันที",
+      "choices": {
+        "A": "เพื่อประหยัดไฟ",
+        "B": "**เพราะค่าหลุด `LCL_I` แล้ว แสดงว่าชุด Clutch ปืนขันสกรูเริ่มลื่น/สึก หากปล่อยต่อชิ้นถัดไปจะหลุด `LSL` และสกรูคลายได้**",
+        "C": "เพราะครบเวลาพัก",
+        "D": "เพื่อเปลี่ยน Spec"
+      },
+      "correct": "B",
+      "explanation": "Control Limit เตือนภัยก่อนเกิด Defect"
+    },
+    {
+      "id": "M10-Q020",
+      "lo": "LO-M10-02",
+      "bloom": "Apply",
+      "difficulty": "Medium",
+      "type": "MC",
+      "question": "มาตรการ **Poka-Yoke** ที่ดีที่สุดสำหรับ **Case 2** เพื่อป้องกันไม่ให้สกรูขันไม่แน่นหลุดไปสถานีถัดไปคือข้อใด",
+      "choices": {
+        "A": "ติดป้ายเตือน",
+        "B": "**เปิดใช้งาน PLC Auto-Interlock หยุดสายพานอัตโนมัติทันทีที่ค่าแรงบิดต่ำกว่า `LCL_I`**",
+        "C": "ให้พนักงานจำค่าเอง",
+        "D": "ตรวจวันละ 1 ชิ้น"
+      },
+      "correct": "B",
+      "explanation": "Preventive Engineering Control"
+    },
+    {
+      "id": "M10-Q021",
+      "lo": "LO-M10-02",
+      "bloom": "Remember",
+      "difficulty": "Easy",
+      "type": "MC",
+      "question": "ค่าคงที่ $E_2$ และ $D_4$ (สำหรับ `n = 2` Moving Range) ใน `I-MR` Chart คือเท่าใด",
+      "choices": {
+        "A": "$A_2 = 0.577, D_4 = 2.114$",
+        "B": "**$E_2 = 2.660, D_4 = 3.267$**",
+        "C": "$B_3 = 0, B_4 = 1.572$",
+        "D": "$K_1 = 0.5908$"
+      },
+      "correct": "B",
+      "explanation": "ค่าคงที่มาตรฐาน `I-MR`"
+    },
+    {
+      "id": "M10-Q022",
+      "lo": "LO-M10-02",
+      "bloom": "Understand",
+      "difficulty": "Medium",
+      "type": "MC",
+      "question": "ค่า **`MR` (Moving Range)** ใน **Case 2** คำนวณจากอะไร",
+      "choices": {
+        "A": "ค่าสูงสุดลบต่ำสุดของ 25 ชิ้น",
+        "B": "**ผลต่างสัมบูรณ์ระหว่าง 2 จุดติดกัน ($\\lvert I_i - I_{i-1} \\rvert$)**",
+        "C": "ค่าเฉลี่ยคูณ 3",
+        "D": "ส่วนเบี่ยงเบนมาตรฐาน"
+      },
+      "correct": "B",
+      "explanation": "Moving Range ใช้วัดความแกว่งช็อตต่อช็อต"
+    },
+    {
+      "id": "M10-Q023",
+      "lo": "LO-M10-02",
+      "bloom": "Remember",
+      "difficulty": "Easy",
+      "type": "TF",
+      "question": "`I-MR` Chart มีความไวต่อการแจกแจงที่ไม่เป็นปกติ (Non-Normal) มากกว่า $\\bar{X}$-$R$ Chart เพราะไม่ได้เฉลี่ยเป็น Subgroup",
+      "choices": {
+        "A": "**ถูก (True)**",
+        "B": "ผิด (False)",
+        "C": "-",
+        "D": "-"
+      },
+      "correct": "A",
+      "explanation": "ไม่มี Central Limit Theorem ช่วยปรับให้ Normal"
+    },
+    {
+      "id": "M10-Q024",
+      "lo": "LO-M10-02",
+      "bloom": "Analyze",
+      "difficulty": "Medium",
+      "type": "MC",
+      "question": "ใน **Case 2** จุด **`PT-21`** ทำให้ `MR` พุ่งเป็น `2.30 > 1.00` แต่ `PT-22..25` ค่า `MR` กลับมาเล็กเหมือนเดิมเพราะอะไร",
+      "choices": {
+        "A": "เครื่องซ่อมตัวเองได้",
+        "B": "**เพราะ `PT-21` เป็นรอยต่อของการก้าวกระโดด (Step Shift) จาก 25.1 ลงมา 22.8 ส่วน `PT-22..25` แกว่งอยู่แถว 22.6 ใกล้ๆ กัน**",
+        "C": "เกจวัดพัง",
+        "D": "คีย์เลขผิด"
+      },
+      "correct": "B",
+      "explanation": "Step Shift มักทำให้ `MR` กระโดดแค่จุดรอยต่อ"
+    },
+    {
+      "id": "M10-Q025",
+      "lo": "LO-M10-02",
+      "bloom": "Understand",
+      "difficulty": "Easy",
+      "type": "MC",
+      "question": "ใน **Case 2** หาก `LCL_I` คำนวณได้ `24.19 Nm` สามารถเกิดเหตุการณ์ `LCL_I < 0` ได้หรือไม่",
+      "choices": {
+        "A": "ได้เสมอ",
+        "B": "**ไม่ได้ในเคสนี้ (24.19 > 0) และแรงบิดขันสกรูมี Target กลางอยู่ที่ 25.0 Nm**",
+        "C": "ได้ถ้า `n=100`",
+        "D": "เป็น 0 เสมอ"
+      },
+      "correct": "B",
+      "explanation": "Two-sided specification around 25.0 Nm"
+    },
+    {
+      "id": "M10-Q026",
+      "lo": "LO-M10-02",
+      "bloom": "Apply",
+      "difficulty": "Medium",
+      "type": "MC",
+      "question": "เมื่อ PLC Interlock สั่งหยุดสายพานที่ `PT-21` ปริมาณสินค้าที่ต้องกักกัน (**Containment**) คือเท่าใด",
+      "choices": {
+        "A": "`1,200` ชิ้น",
+        "B": "**`1` ชิ้น (Single-Piece Containment) เพราะตรวจ 100% ทุกชิ้น!**",
+        "C": "`500` ชิ้น",
+        "D": "`100` ชิ้น"
+      },
+      "correct": "B",
+      "explanation": "100% Inline Inspection ลด Containment เหลือ 1 ชิ้น"
+    },
+    {
+      "id": "M10-Q027",
+      "lo": "LO-M10-02",
+      "bloom": "Understand",
+      "difficulty": "Medium",
+      "type": "MC",
+      "question": "หลังเปลี่ยนชุด Clutch ของปืนขันสกรูใน **Case 2** ควรทำสิ่งใดก่อนปล่อยเดินเครื่องผลิตจริง",
+      "choices": {
+        "A": "เดินเครื่องทันที",
+        "B": "**ทดสอบขันยืนยัน (Verification) และตรวจสอบว่า PLC Interlock ทำงานถูกต้อง**",
+        "C": "ปิด PLC Interlock",
+        "D": "ลบกราฟเก่า"
+      },
+      "correct": "B",
+      "explanation": "ยืนยันความพร้อมหลังซ่อม"
+    },
+    {
+      "id": "M10-Q028",
+      "lo": "LO-M10-02",
+      "bloom": "Remember",
+      "difficulty": "Easy",
+      "type": "MC",
+      "question": "ข้อใดเป็นตัวอย่างอื่นที่เหมาะกับ **`I-MR` Chart** เหมือน **Case 2**",
+      "choices": {
+        "A": "เก็บเพลา 5 ชิ้น/ชม.",
+        "B": "**อุณหภูมิเตาอบต่อ Batch, การทดสอบทำลายชิ้นงานราคาแพง, หรือค่าจาก Sensor 100%**",
+        "C": "นับรอยตำหนิบน PCB",
+        "D": "ตรวจ Go/No-Go 100 ชิ้น"
+      },
+      "correct": "B",
+      "explanation": "`n = 1` Continuous Data"
+    },
+    {
+      "id": "M10-Q029",
+      "lo": "LO-M10-02",
+      "bloom": "Analyze",
+      "difficulty": "Medium",
+      "type": "MC",
+      "question": "หาก **Case 2** ใช้ `LSL = 22.0` เป็นเส้นหยุดเครื่องแทน `LCL_I = 24.19` จะเกิดผลเสียใด",
+      "choices": {
+        "A": "ดีกว่าเดิม",
+        "B": "**จะไม่เห็นสัญญาณเตือนล่วงหน้าเมื่อ Clutch เริ่มลื่นที่ 22.4–22.8 Nm ทำให้เสี่ยงหลุด Spec สูงมาก**",
+        "C": "ประหยัดค่าซ่อม",
+        "D": "กราฟสวยขึ้น"
+      },
+      "correct": "B",
+      "explanation": "ใช้ Spec Limit แทน Control Limit เป็นความผิดพลาดใหญ่"
+    },
+    {
+      "id": "M10-Q030",
+      "lo": "LO-M10-02",
+      "bloom": "Evaluate",
+      "difficulty": "Easy",
+      "type": "MC",
+      "question": "ข้อใดสรุปบทเรียนจาก **Case 2** ได้ดีที่สุด",
+      "choices": {
+        "A": "รอให้สกรูหลุดก่อน",
+        "B": "**ใช้ `I-MR` ร่วมกับ PLC Auto-Interlock เพื่อจับ Clutch Slippage ก่อนหลุด `LSL` และคุม Containment เหลือ 1 ชิ้น**",
+        "C": "ใช้ `np Chart`",
+        "D": "ปิด Sensor ทิ้ง"
+      },
+      "correct": "B",
+      "explanation": "Smart Manufacturing SPC"
+    },
+    {
+      "id": "M10-Q031",
+      "lo": "LO-M10-03",
+      "bloom": "Understand",
+      "difficulty": "Easy",
+      "type": "MC",
+      "question": "ใน **Case 3** เหตุใดจึงต้องใช้ทั้ง **`p` Chart** และ **`u` Chart** โดยไม่ใช้ `np` หรือ `c` Chart",
+      "choices": {
+        "A": "เพราะ `n` คงที่ทุก Lot",
+        "B": "**เพราะขนาด Lot (`n_i`) เปลี่ยนไปมาไม่เท่ากัน (`100–180` ชิ้น) จึงต้องหารด้วย `n_i` เป็นสัดส่วน (`p`) และต่อหน่วย (`u`)**",
+        "C": "เพราะข้อมูลเป็นมิลลิเมตร",
+        "D": "เพราะง่ายกว่า"
+      },
+      "correct": "B",
+      "explanation": "Varying Sample Size ต้องใช้ `p` และ `u`"
+    },
+    {
+      "id": "M10-Q032",
+      "lo": "LO-M10-03",
+      "bloom": "Understand",
+      "difficulty": "Easy",
+      "type": "MC",
+      "question": "ความแตกต่างระหว่าง **`p` Chart** กับ **`u` Chart** ใน **Case 3** คือข้อใด",
+      "choices": {
+        "A": "ทั้งคู่เหมือนกัน",
+        "B": "**`p` Chart คุมสัดส่วน \"ชิ้นเสีย (Defective)\" ส่วน `u` Chart คุมค่าเฉลี่ย \"จุดตำหนิ (Defects) ต่อชิ้น\"**",
+        "C": "`p` ใช้กับความยาว",
+        "D": "`u` ใช้กับน้ำหนัก"
+      },
+      "correct": "B",
+      "explanation": "Defective (`p`) vs Defect (`u`)"
+    },
+    {
+      "id": "M10-Q033",
+      "lo": "LO-M10-03",
+      "bloom": "Analyze",
+      "difficulty": "Medium",
+      "type": "MC",
+      "question": "จากข้อมูล `20 Lots` ใน **Case 3** เส้น `UCL_p` และ `UCL_u` มีลักษณะเป็น **\"ขั้นบันได (Staircase)\"** เพราะอะไร",
+      "choices": {
+        "A": "พนักงานวาดเบี้ยว",
+        "B": "**เพราะขนาด Lot ($n_i$) ในแต่ละวันไม่เท่ากัน ยิ่ง $n_i$ ใหญ่ เส้น `UCL` ยิ่งแคบลง**",
+        "C": "ค่า $\\bar{p}$ เปลี่ยนทุกวัน",
+        "D": "เครื่องวัดพัง"
+      },
+      "correct": "B",
+      "explanation": "ตัวหาร $n_i$ อยู่ในรากที่สองของสูตร `UCL`"
+    },
+    {
+      "id": "M10-Q034",
+      "lo": "LO-M10-03",
+      "bloom": "Apply",
+      "difficulty": "Medium",
+      "type": "MC",
+      "question": "ใน **Case 3** Lot ใดที่เกิด OOC บน **`p` Chart**",
+      "choices": {
+        "A": "`LOT-01`",
+        "B": "**`LOT-13` (`n=160`, พบ `14` ชิ้นเสีย → `p = 0.0875 > UCL_p`)**",
+        "C": "`LOT-17`",
+        "D": "`LOT-20`"
+      },
+      "correct": "B",
+      "explanation": "`LOT-13` มีสัดส่วนชิ้นเสียพุ่งสูงกว่า 3 เท่าของค่าเฉลี่ย"
+    },
+    {
+      "id": "M10-Q035",
+      "lo": "LO-M10-03",
+      "bloom": "Apply",
+      "difficulty": "Medium",
+      "type": "MC",
+      "question": "ใน **Case 3** Lot ใดที่เกิด OOC บน **`u` Chart**",
+      "choices": {
+        "A": "`LOT-13`",
+        "B": "**`LOT-17` (`n=120`, พบ `18` จุดตำหนิ → `u = 0.1500 > UCL_u`)**",
+        "C": "`LOT-05`",
+        "D": "`LOT-10`"
+      },
+      "correct": "B",
+      "explanation": "`LOT-17` มีจุดตำหนิเฉลี่ยสูงผิดปกติ"
+    },
+    {
+      "id": "M10-Q036",
+      "lo": "LO-M10-03",
+      "bloom": "Analyze",
+      "difficulty": "Hard",
+      "type": "MC",
+      "question": "เหตุใด **`LOT-17`** จึง **ผ่าน `p` Chart (`p = 0.0250` ปกติ)** แต่กลับ **OOC บน `u` Chart (`u = 0.1500`)**",
+      "choices": {
+        "A": "คำนวณผิด",
+        "B": "**เพราะมีชิ้นเสียแค่ `3` ชิ้น แต่แต่ละชิ้นมีรอยขีดข่วนเฉลี่ยชิ้นละ `6` จุด รวม `18` จุด — `u` Chart จึงจับความรุนแรงของตำหนิได้ไวกว่า!**",
+        "C": "`LOT-17` มีขนาดเล็กสุด",
+        "D": "`p` Chart เสีย"
+      },
+      "correct": "B",
+      "explanation": "พิสูจน์คุณค่าของการติดตามทั้ง `p` และ `u` คู่กัน"
+    },
+    {
+      "id": "M10-Q037",
+      "lo": "LO-M10-03",
+      "bloom": "Remember",
+      "difficulty": "Easy",
+      "type": "MC",
+      "question": "ค่าเฉลี่ยรวม $\\bar{p}$ และ $\\bar{u}$ ใน **Case 3** (`∑n = 2,835`) คือเท่าใด",
+      "choices": {
+        "A": "`0.50` และ `1.00`",
+        "B": "**`0.0282` (`2.82%`) และ `0.0519` จุด/ชิ้น**",
+        "C": "`0.10` และ `0.20`",
+        "D": "`0.00` และ `0.00`"
+      },
+      "correct": "B",
+      "explanation": "คำนวณจากผลรวมทั้งหมดหารด้วย `2,835`"
+    },
+    {
+      "id": "M10-Q038",
+      "lo": "LO-M10-03",
+      "bloom": "Remember",
+      "difficulty": "Easy",
+      "type": "TF",
+      "question": "หาก `LCL_p` หรือ `LCL_u` คำนวณออกมาติดลบ ให้ปัดเป็น `0` และไม่จำเป็นต้องตั้งกฎตรวจสอบต่ำกว่า `LCL`",
+      "choices": {
+        "A": "**ถูก (True)**",
+        "B": "ผิด (False)",
+        "C": "-",
+        "D": "-"
+      },
+      "correct": "A",
+      "explanation": "Zero-bound rule สำหรับ Attribute Chart"
+    },
+    {
+      "id": "M10-Q039",
+      "lo": "LO-M10-03",
+      "bloom": "Understand",
+      "difficulty": "Medium",
+      "type": "MC",
+      "question": "เมื่อ `LOT-13` และ `LOT-17` เกิด OOC บนกราฟ Attribute ขั้นตอน OCAP ที่ถูกต้องคือข้อใด",
+      "choices": {
+        "A": "ปล่อยส่งลูกค้า",
+        "B": "**กักกัน Lot นั้น (`Hold Lot`), ทำ Pareto แยกประเภทตำหนิ, และสืบหา Special Cause (เช่น Stencil ตัน / รอยขีดข่วนจากถาด)**",
+        "C": "ลบ Lot ทิ้ง",
+        "D": "ขยาย `UCL`"
+      },
+      "correct": "B",
+      "explanation": "เชื่อมเข้าสู่ OCAP Module 8"
+    },
+    {
+      "id": "M10-Q040",
+      "lo": "LO-M10-03",
+      "bloom": "Understand",
+      "difficulty": "Medium",
+      "type": "MC",
+      "question": "ก่อนเชื่อถือผล `p` และ `u` Chart ที่ตรวจด้วยสายตาใน **Case 3** ควรทำ MSA แบบใด",
+      "choices": {
+        "A": "`X̄-R` Gage R&R",
+        "B": "**Attribute MSA (`Kappa >= 0.75`) โดยใช้ชิ้นงาน `50` ชิ้น (Good/Bad/Borderline)**",
+        "C": "Linearity",
+        "D": "Stability"
+      },
+      "correct": "B",
+      "explanation": "ป้องกันมาตรฐานสายตาคนตรวจไม่ตรงกัน"
+    },
+    {
+      "id": "M10-Q041",
+      "lo": "LO-M10-03",
+      "bloom": "Apply",
+      "difficulty": "Medium",
+      "type": "MC",
+      "question": "หากต้องการลดความผันผวนของเส้น Staircase ให้ง่ายต่อการดูหน้าไลน์ สามารถใช้เงื่อนไขใดได้บ้างเมื่อ `n_i` ต่างกันไม่เกิน `±20%`",
+      "choices": {
+        "A": "ห้ามใช้ `p Chart`",
+        "B": "**ใช้ค่าเฉลี่ย $\\bar{n}$ คำนวณเส้นควบคุมชั่วคราว (แต่จุดที่ใกล้เส้นต้องเช็กด้วย $n_i$ จริงเสมอ!)**",
+        "C": "ใช้ `I-MR`",
+        "D": "ใช้ `X̄-S`"
+      },
+      "correct": "B",
+      "explanation": "แนวทางปฏิบัติ AIAG สำหรับ `p/u` Chart"
+    },
+    {
+      "id": "M10-Q042",
+      "lo": "LO-M10-03",
+      "bloom": "Analyze",
+      "difficulty": "Medium",
+      "type": "MC",
+      "question": "หากขนาด Lot ใหญ่มากๆ (เช่น `n = 5,000` ชิ้น/วัน) แล้วพบว่า `p` Chart ร้องเตือนถี่เกินจริงทั้งที่กระบวนการปกติ เกิดจากปัญหาใด",
+      "choices": {
+        "A": "`p` Chart แม่นเกิน",
+        "B": "**Overdispersion — ควรพิจารณาใช้ `Laney p'` หรือ `Laney u'` Chart**",
+        "C": "`n` เล็กเกินไป",
+        "D": "เครื่องวัดเสีย"
+      },
+      "correct": "B",
+      "explanation": "เชื่อมโยงความรู้จาก Module 6"
+    },
+    {
+      "id": "M10-Q043",
+      "lo": "LO-M10-03",
+      "bloom": "Remember",
+      "difficulty": "Easy",
+      "type": "MC",
+      "question": "การแจกแจงความน่าจะเป็นพื้นฐานของ **`p` Chart** และ **`u` Chart** คือข้อใด",
+      "choices": {
+        "A": "Normal ทั้งคู่",
+        "B": "**`p` Chart ใช้ Binomial, `u` Chart ใช้ Poisson**",
+        "C": "`p` ใช้ Poisson, `u` ใช้ Binomial",
+        "D": "Uniform ทั้งคู่"
+      },
+      "correct": "B",
+      "explanation": "เชื่อมโยงจาก Module 2 & 6"
+    },
+    {
+      "id": "M10-Q044",
+      "lo": "LO-M10-03",
+      "bloom": "Understand",
+      "difficulty": "Easy",
+      "type": "MC",
+      "question": "ข้อเสียของ Attribute Chart (`p/u`) เมื่อเทียบกับ Variable Chart (`X̄-R`) คือข้อใด",
+      "choices": {
+        "A": "วาดยากกว่า",
+        "B": "**ต้องใช้ขนาดตัวอย่าง (`n`) ใหญ่กว่ามาก (`50–200+`) และไม่บอกทิศทางการไหลของค่าก่อนหลุด Spec**",
+        "C": "ใช้กับโรงงานไม่ได้",
+        "D": "คำนวณไม่ได้"
+      },
+      "correct": "B",
+      "explanation": "Variable Data ให้ข้อมูลเชิงลึกกว่าเสมอ"
+    },
+    {
+      "id": "M10-Q045",
+      "lo": "LO-M10-03",
+      "bloom": "Evaluate",
+      "difficulty": "Easy",
+      "type": "MC",
+      "question": "ข้อใดสรุปบทเรียนจาก **Case 3** ได้ดีที่สุด",
+      "choices": {
+        "A": "ใช้ `p Chart` ตัวเดียวพอ",
+        "B": "**แยก Defective (`p`) กับ Defect (`u`) ให้ขาด ใช้ Staircase Limits ตาม `n_i` และใช้คู่กันเพื่อไม่พลาดปัญหาคุณภาพผิว**",
+        "C": "ใช้ `np` เมื่อ `n` เปลี่ยน",
+        "D": "ไม่ต้องตรวจ `LOT-17`"
+      },
+      "correct": "B",
+      "explanation": "ครบถ้วนตาม AIAG Attribute SPC"
+    },
+    {
+      "id": "M10-Q046",
+      "lo": "LO-M10-04",
+      "bloom": "Remember",
+      "difficulty": "Easy",
+      "type": "MC",
+      "question": "ใน **Case 4 (PPAP Initial Process Study)** เกณฑ์ `Ppk` ที่ใช้ตัดสินอนุมัติกระบวนการ ต้องยึดจากแหล่งใด",
+      "choices": {
+        "A": "ค่า `Ppk` สูงสุดที่เครื่องจักรเคยทำได้",
+        "B": "**ข้อกำหนดของลูกค้าและเอกสาร PPAP ฉบับที่ตกลงใช้ ซึ่งต้องทราบก่อนประเมิน (Case นี้สมมติ `Ppk ≥ 1.67`)**",
+        "C": "ตัวเลขที่ฝ่ายผลิตเลือกหลังเห็นผลคำนวณแล้ว",
+        "D": "ใช้ `USL` และ `LSL` แทนเกณฑ์ `Ppk`"
+      },
+      "correct": "B",
+      "explanation": "เกณฑ์อนุมัติเป็นข้อกำหนดที่ต้องตกลงกับลูกค้า · ค่า `1.67` ที่ใช้ใน Case นี้ (ยังไม่ได้ยืนยันจากคู่มือ PPAP) ตำรา Montgomery มีค่าขั้นต่ำแนะนำของตัวเองซึ่งต่างกันตามประเภทกระบวนการ จึงไม่ใช่เกณฑ์เดียวใช้ทุกงาน"
+    },
+    {
+      "id": "M10-Q047",
+      "lo": "LO-M10-04",
+      "bloom": "Understand",
+      "difficulty": "Medium",
+      "type": "MC",
+      "question": "ก่อนจะคำนวณค่า **`Ppk`** ส่งลูกค้าใน **Case 4** ต้องผ่าน **3 Prerequisite Gates** ใดบ้าง",
+      "choices": {
+        "A": "ราคา, ยอดขาย, กำไร",
+        "B": "**1) MSA (`%GRR < 10%`), 2) Stability (`0` OOC บน Control Chart), และ 3) Normality**",
+        "C": "Pareto, Fishbone, 5 Why",
+        "D": "`p, np, c`"
+      },
+      "correct": "B",
+      "explanation": "หากไม่เสถียรหรือวัดเพี้ยน ค่า `Ppk` จะไร้ความหมาย"
+    },
+    {
+      "id": "M10-Q048",
+      "lo": "LO-M10-04",
+      "bloom": "Apply",
+      "difficulty": "Medium",
+      "type": "MC",
+      "question": "จากข้อมูล `100` ชิ้นใน **Case 4** (`50.000 ± 0.100 mm`) ได้ $\\bar{X} = 50.0019$, $s_{\\text{overall}} = 0.01322$ ค่า **`Ppk`** ที่คำนวณได้คือเท่าใด",
+      "choices": {
+        "A": "`1.20`",
+        "B": "**`2.474`**",
+        "C": "`0.85`",
+        "D": "`5.00`"
+      },
+      "correct": "B",
+      "explanation": "$\\min((50.100-50.0019)/(3\\times 0.01322), \\dots) = 2.474$ · ถึงเกณฑ์ที่ Case นี้สมมติ `Ppk ≥ 1.67` (ยังไม่ได้ยืนยันจากคู่มือ PPAP)"
+    },
+    {
+      "id": "M10-Q049",
+      "lo": "LO-M10-04",
+      "bloom": "Evaluate",
+      "difficulty": "Medium",
+      "type": "MC",
+      "question": "**Case 4** ได้ `Ppk = 2.474` ซึ่งถึงเกณฑ์ลูกค้าที่สมมติ `Ppk ≥ 1.67` (ยังไม่ได้ยืนยันจากคู่มือ PPAP) และผ่าน 3 ด่าน (MSA, Stability, Normality) การดำเนินการขั้นถัดไปคือข้อใด",
+      "choices": {
+        "A": "ปิดโรงงาน",
+        "B": "**เสนอผลเพื่อขออนุมัติ PPAP ตามข้อกำหนดลูกค้า เมื่อได้รับอนุมัติจึงผลิตจริง และติดตามต่อเนื่องด้วย SPC ตาม Control Plan**",
+        "C": "ยกเลิก Control Plan",
+        "D": "เปลี่ยน Spec ให้แคบลงเอง"
+      },
+      "correct": "B",
+      "explanation": "ค่าดัชนีที่ถึงเกณฑ์เป็นหลักฐานประกอบ การอนุมัติเป็นไปตามข้อกำหนดลูกค้า หลังอนุมัติยังต้องติดตามความเสถียรและความสามารถ (Case นี้สมมติ Ongoing `Cpk ≥ 1.33`)"
+    },
+    {
+      "id": "M10-Q050",
+      "lo": "LO-M10-04",
+      "bloom": "Analyze",
+      "difficulty": "Hard",
+      "type": "MC",
+      "question": "สมมติลูกค้ากำหนดว่า `Ppk ≥ 1.67` ผ่าน และช่วง `1.33` ถึงต่ำกว่า `1.67` เป็น \"มีเงื่อนไข\" (ยังไม่ได้ยืนยันจากคู่มือ PPAP) ถ้า **Case 4** ได้ `Ppk = 1.45` โดยกระบวนการเสถียร ต้องทำอย่างไร",
+      "choices": {
+        "A": "ทิ้งเครื่องจักรทันที",
+        "B": "**แจ้งลูกค้า เสนอแผนปรับปรุงและการควบคุมระหว่างนั้น แล้วดำเนินการตามที่ลูกค้าอนุมัติ ห้ามถือว่าผ่านเอง**",
+        "C": "อนุมัติ 100% โดยไม่ต้องทำอะไร",
+        "D": "เปลี่ยนตัวเลขในรายงาน"
+      },
+      "correct": "B",
+      "explanation": "ตามเงื่อนไขในโจทย์ ค่า `1.45` ยังไม่ผ่านเต็มรูปแบบ จึงต้องมีแผนปรับปรุงและการควบคุมที่ลูกค้าเห็นชอบ รายละเอียดมาตรการขึ้นกับข้อกำหนดลูกค้า"
+    },
+    {
+      "id": "M10-Q051",
+      "lo": "LO-M10-04",
+      "bloom": "Understand",
+      "difficulty": "Medium",
+      "type": "MC",
+      "question": "เหตุใด PPAP Study จึงใช้ **`Ppk` (`s_overall`)** แทน `Cpk` (`sigma_within`)",
+      "choices": {
+        "A": "เพราะ `Ppk` สูงกว่าเสมอ",
+        "B": "**เพราะ `Ppk` รวมความแปรปรวนทั้งหมดทั้ง Within และ Between-subgroup ในช่วง Run-at-Rate เพื่อสะท้อนสิ่งที่ลูกค้าจะได้รับจริง**",
+        "C": "เพราะ `Cpk` คำนวณไม่ได้",
+        "D": "ไม่มีเหตุผล"
+      },
+      "correct": "B",
+      "explanation": "`Ppk` = Overall Performance"
+    },
+    {
+      "id": "M10-Q052",
+      "lo": "LO-M10-04",
+      "bloom": "Remember",
+      "difficulty": "Easy",
+      "type": "TF",
+      "question": "หากข้อมูลใน **Case 4** เกิดจุด OOC บน `X̄-R` Chart ระหว่างทดสอบ Run-at-Rate จะต้องแก้ไข Special Cause ให้จบก่อนจึงจะคำนวณ `Ppk` ส่ง PPAP ได้",
+      "choices": {
+        "A": "**ถูก (True)**",
+        "B": "ผิด (False)",
+        "C": "-",
+        "D": "-"
+      },
+      "correct": "A",
+      "explanation": "Stability Gate เป็นข้อบังคับก่อน Capability"
+    },
+    {
+      "id": "M10-Q053",
+      "lo": "LO-M10-04",
+      "bloom": "Understand",
+      "difficulty": "Medium",
+      "type": "MC",
+      "question": "ตาม **JEDEC `JESD557C`** หากข้อมูลไม่เป็น Normal การคำนวณ Capability มาตรฐานระบุแนวทางใด",
+      "choices": {
+        "A": "ใช้ `LCL` ติดลบ",
+        "B": "**ใช้แนวทาง log-normal หรือ quantile**",
+        "C": "ใช้ `Cp` 2 ด้านเสมอ",
+        "D": "ไม่ต้องทำ SPC"
+      },
+      "correct": "B",
+      "explanation": "`JESD557C` p.8 ระบุแนวทาง log-normal และ quantile สำหรับข้อมูลที่ไม่ปกติ"
+    },
+    {
+      "id": "M10-Q054",
+      "lo": "LO-M10-04",
+      "bloom": "Analyze",
+      "difficulty": "Medium",
+      "type": "MC",
+      "question": "เชื่อมโยงทั้ง 4 Cases: หาก **Case 1** เกิด OOC, **Case 2** เกิด OOC, และ **Case 3** เกิด OOC เครื่องมือแรกที่ต้องทำงานเหมือนกันทุกเคสคืออะไร",
+      "choices": {
+        "A": "5 Why ทันที",
+        "B": "**OCAP (Out of Control Action Plan): Pause → Containment Backtrack → Verify Data/Gage → RCA**",
+        "C": "เปลี่ยน Spec",
+        "D": "ลบกราฟ"
+      },
+      "correct": "B",
+      "explanation": "มาตรฐานการโต้ตอบเดียวกันทั้งโรงงาน"
+    },
+    {
+      "id": "M10-Q055",
+      "lo": "LO-M10-04",
+      "bloom": "Understand",
+      "difficulty": "Easy",
+      "type": "MC",
+      "question": "เอกสารใดที่เชื่อมโยง **PFMEA → Control Plan → Live SPC → LPA** ให้ทำงานเป็นวงจรปิด (`Closed-Loop`)",
+      "choices": {
+        "A": "ใบเสร็จรับเงิน",
+        "B": "**Living Quality Ecosystem (Module 7 & 8)**",
+        "C": "ใบลาพักร้อน",
+        "D": "โบรชัวร์สินค้า"
+      },
+      "correct": "B",
+      "explanation": "ระบบคุณภาพที่ยั่งยืน"
+    },
+    {
+      "id": "M10-Q056",
+      "lo": "LO-M10-04",
+      "bloom": "Apply",
+      "difficulty": "Medium",
+      "type": "MC",
+      "question": "หาก **Case 1** พบว่าค่าเฉลี่ยยังอยู่ตรงกลาง แต่ **`R̄` พุ่งสูงขึ้นเรื่อยๆ** เมื่อตรวจเครื่องกลึงแล้วปกติ ควรกลับไปตรวจเรื่องใดจาก **Module 9**",
+      "choices": {
+        "A": "เปลี่ยนโรงงาน",
+        "B": "**ตรวจ MSA (`Gage R&R` / `Stability` ของไมโครมิเตอร์และคนวัด)**",
+        "C": "เปลี่ยน `A2`",
+        "D": "ลด `n` เหลือ 1"
+      },
+      "correct": "B",
+      "explanation": "เชื่อม Module 9 กลับเข้าหน้างาน"
+    },
+    {
+      "id": "M10-Q057",
+      "lo": "LO-M10-04",
+      "bloom": "Remember",
+      "difficulty": "Easy",
+      "type": "MC",
+      "question": "ในการเลือกใช้ **Optional SPC Rules** (Module 5) หลักการพิจารณาเลือกต้องอาศัย 2 เหตุผลใดเป็นสำคัญ",
+      "choices": {
+        "A": "ดวงชะตาและวันเกิด",
+        "B": "**1) Engineering Judgement (เหตุผลทางวิศวกรรม) และ 2) Process Characteristic (พฤติกรรมกระบวนการ)**",
+        "C": "ความชอบส่วนตัว",
+        "D": "สีของกราฟ"
+      },
+      "correct": "B",
+      "explanation": "ทบทวนหัวใจ Module 5"
+    },
+    {
+      "id": "M10-Q058",
+      "lo": "LO-M10-04",
+      "bloom": "Understand",
+      "difficulty": "Easy",
+      "type": "MC",
+      "question": "การทำ **Layered Process Audit (`LPA CQI-8`)** ช่วยป้องกันปัญหาใดในสายการผลิต",
+      "choices": {
+        "A": "เครื่องจักรเก่า",
+        "B": "**ป้องกัน \"Wallpaper SPC\" (รอจดปลายกะ) และการทำผิดวิธีเก็บ Rational Subgroup**",
+        "C": "ป้องกันไฟดับ",
+        "D": "ลดภาษี"
+      },
+      "correct": "B",
+      "explanation": "ทบทวนหัวใจ Module 7"
+    },
+    {
+      "id": "M10-Q059",
+      "lo": "LO-M10-04",
+      "bloom": "Evaluate",
+      "difficulty": "Medium",
+      "type": "MC",
+      "question": "ข้อใดคือลำดับที่ถูกต้องที่สุดในการวางระบบ SPC ลงสายการผลิตใหม่ตั้งแต่ศูนย์จนยั่งยืน",
+      "choices": {
+        "A": "วาดกราฟ → ซื้อเกจ → หา CTQ",
+        "B": "**1) คัด CTQ (PFMEA) → 2) ตรวจ MSA ผ่าน → 3) เลือก Chart & Rational Subgroup → 4) ตั้ง Rules, Reaction/OCAP & LPA**",
+        "C": "ซื้อซอฟต์แวร์อย่างเดียว",
+        "D": "ทำเฉพาะ PPAP แล้วเลิก"
+      },
+      "correct": "B",
+      "explanation": "สรุป Roadmap ทั้งหลักสูตร"
+    },
+    {
+      "id": "M10-Q060",
+      "lo": "LO-M10-04",
+      "bloom": "Understand",
+      "difficulty": "Easy",
+      "type": "MC",
+      "question": "เป้าหมายสูงสุดของการเรียนหลักสูตร **SPC & Manufacturing Statistics (Modules 1–10)** คืออะไร",
+      "choices": {
+        "A": "ท่องจำสูตรเพื่อสอบอย่างเดียว",
+        "B": "**ใช้ข้อมูลจริงและสถิติอย่างถูกต้องเพื่อป้องกันของเสีย (Prevention) ลดความแปรปรวน และยกระดับคุณภาพอย่างยั่งยืน**",
+        "C": "วาดกราฟให้สวย",
+        "D": "ปรับเครื่องทุกชั่วโมง"
+      },
+      "correct": "B",
+      "explanation": "ขอแสดงความยินดีกับการจบหลักสูตรครับ!"
+    }
+  ],
+  "workshops": {
+    "case1MachiningXbarR": [
+      {
+        "Subgroup_ID": "SG-01",
+        "X1": "29.998",
+        "X2": "30.002",
+        "X3": "30.001",
+        "X4": "29.997",
+        "X5": "30.002",
+        "Xbar_mm": "30.0000",
+        "Range_mm": "0.0050",
+        "Status": "In_Control"
+      },
+      {
+        "Subgroup_ID": "SG-02",
+        "X1": "30.001",
+        "X2": "29.999",
+        "X3": "30.003",
+        "X4": "29.998",
+        "X5": "29.999",
+        "Xbar_mm": "30.0000",
+        "Range_mm": "0.0050",
+        "Status": "In_Control"
+      },
+      {
+        "Subgroup_ID": "SG-03",
+        "X1": "29.997",
+        "X2": "30.0",
+        "X3": "30.002",
+        "X4": "30.001",
+        "X5": "29.998",
+        "Xbar_mm": "29.9996",
+        "Range_mm": "0.0050",
+        "Status": "In_Control"
+      },
+      {
+        "Subgroup_ID": "SG-04",
+        "X1": "30.002",
+        "X2": "29.998",
+        "X3": "29.999",
+        "X4": "30.003",
+        "X5": "30.0",
+        "Xbar_mm": "30.0004",
+        "Range_mm": "0.0050",
+        "Status": "In_Control"
+      },
+      {
+        "Subgroup_ID": "SG-05",
+        "X1": "29.999",
+        "X2": "30.001",
+        "X3": "29.997",
+        "X4": "30.002",
+        "X5": "30.001",
+        "Xbar_mm": "30.0000",
+        "Range_mm": "0.0050",
+        "Status": "In_Control"
+      },
+      {
+        "Subgroup_ID": "SG-06",
+        "X1": "30.0",
+        "X2": "29.998",
+        "X3": "30.003",
+        "X4": "29.999",
+        "X5": "30.001",
+        "Xbar_mm": "30.0002",
+        "Range_mm": "0.0050",
+        "Status": "In_Control"
+      },
+      {
+        "Subgroup_ID": "SG-07",
+        "X1": "29.998",
+        "X2": "30.002",
+        "X3": "30.0",
+        "X4": "29.997",
+        "X5": "30.001",
+        "Xbar_mm": "29.9996",
+        "Range_mm": "0.0050",
+        "Status": "In_Control"
+      },
+      {
+        "Subgroup_ID": "SG-08",
+        "X1": "30.001",
+        "X2": "29.999",
+        "X3": "30.002",
+        "X4": "30.0",
+        "X5": "29.998",
+        "Xbar_mm": "30.0000",
+        "Range_mm": "0.0040",
+        "Status": "In_Control"
+      },
+      {
+        "Subgroup_ID": "SG-09",
+        "X1": "29.997",
+        "X2": "30.001",
+        "X3": "30.003",
+        "X4": "29.999",
+        "X5": "30.0",
+        "Xbar_mm": "30.0000",
+        "Range_mm": "0.0060",
+        "Status": "In_Control"
+      },
+      {
+        "Subgroup_ID": "SG-10",
+        "X1": "30.002",
+        "X2": "30.0",
+        "X3": "29.998",
+        "X4": "30.001",
+        "X5": "29.999",
+        "Xbar_mm": "30.0000",
+        "Range_mm": "0.0040",
+        "Status": "In_Control"
+      },
+      {
+        "Subgroup_ID": "SG-11",
+        "X1": "29.999",
+        "X2": "30.003",
+        "X3": "30.001",
+        "X4": "29.998",
+        "X5": "30.0",
+        "Xbar_mm": "30.0002",
+        "Range_mm": "0.0050",
+        "Status": "In_Control"
+      },
+      {
+        "Subgroup_ID": "SG-12",
+        "X1": "30.0",
+        "X2": "29.997",
+        "X3": "30.002",
+        "X4": "30.001",
+        "X5": "29.999",
+        "Xbar_mm": "29.9998",
+        "Range_mm": "0.0050",
+        "Status": "In_Control"
+      },
+      {
+        "Subgroup_ID": "SG-13",
+        "X1": "29.998",
+        "X2": "30.001",
+        "X3": "29.999",
+        "X4": "30.002",
+        "X5": "30.0",
+        "Xbar_mm": "30.0000",
+        "Range_mm": "0.0040",
+        "Status": "In_Control"
+      },
+      {
+        "Subgroup_ID": "SG-14",
+        "X1": "30.001",
+        "X2": "29.999",
+        "X3": "30.003",
+        "X4": "29.998",
+        "X5": "30.0",
+        "Xbar_mm": "30.0002",
+        "Range_mm": "0.0050",
+        "Status": "In_Control"
+      },
+      {
+        "Subgroup_ID": "SG-15",
+        "X1": "29.999",
+        "X2": "30.002",
+        "X3": "30.0",
+        "X4": "30.001",
+        "X5": "29.998",
+        "Xbar_mm": "30.0000",
+        "Range_mm": "0.0040",
+        "Status": "In_Control"
+      },
+      {
+        "Subgroup_ID": "SG-16",
+        "X1": "30.003",
+        "X2": "30.005",
+        "X3": "30.002",
+        "X4": "30.004",
+        "X5": "30.006",
+        "Xbar_mm": "30.0040",
+        "Range_mm": "0.0040",
+        "Status": "OOC_Xbar"
+      },
+      {
+        "Subgroup_ID": "SG-17",
+        "X1": "30.005",
+        "X2": "30.007",
+        "X3": "30.004",
+        "X4": "30.006",
+        "X5": "30.008",
+        "Xbar_mm": "30.0060",
+        "Range_mm": "0.0040",
+        "Status": "OOC_Xbar"
+      },
+      {
+        "Subgroup_ID": "SG-18",
+        "X1": "30.007",
+        "X2": "30.009",
+        "X3": "30.006",
+        "X4": "30.008",
+        "X5": "30.01",
+        "Xbar_mm": "30.0080",
+        "Range_mm": "0.0040",
+        "Status": "OOC_Xbar"
+      },
+      {
+        "Subgroup_ID": "SG-19",
+        "X1": "30.01",
+        "X2": "30.012",
+        "X3": "30.009",
+        "X4": "30.011",
+        "X5": "30.013",
+        "Xbar_mm": "30.0110",
+        "Range_mm": "0.0040",
+        "Status": "OOC_Xbar"
+      },
+      {
+        "Subgroup_ID": "SG-20",
+        "X1": "30.014",
+        "X2": "30.016",
+        "X3": "30.013",
+        "X4": "30.015",
+        "X5": "30.017",
+        "Xbar_mm": "30.0150",
+        "Range_mm": "0.0040",
+        "Status": "OOC_Xbar"
+      }
+    ],
+    "case2AssemblyImrTorque": [
+      {
+        "Sample_ID": "PT-01",
+        "Torque_Nm": "25.1",
+        "MR_Nm": "",
+        "Status": "In_Control"
+      },
+      {
+        "Sample_ID": "PT-02",
+        "Torque_Nm": "24.8",
+        "MR_Nm": "0.30",
+        "Status": "In_Control"
+      },
+      {
+        "Sample_ID": "PT-03",
+        "Torque_Nm": "25.2",
+        "MR_Nm": "0.40",
+        "Status": "In_Control"
+      },
+      {
+        "Sample_ID": "PT-04",
+        "Torque_Nm": "24.9",
+        "MR_Nm": "0.30",
+        "Status": "In_Control"
+      },
+      {
+        "Sample_ID": "PT-05",
+        "Torque_Nm": "25.0",
+        "MR_Nm": "0.10",
+        "Status": "In_Control"
+      },
+      {
+        "Sample_ID": "PT-06",
+        "Torque_Nm": "25.3",
+        "MR_Nm": "0.30",
+        "Status": "In_Control"
+      },
+      {
+        "Sample_ID": "PT-07",
+        "Torque_Nm": "24.7",
+        "MR_Nm": "0.60",
+        "Status": "In_Control"
+      },
+      {
+        "Sample_ID": "PT-08",
+        "Torque_Nm": "25.1",
+        "MR_Nm": "0.40",
+        "Status": "In_Control"
+      },
+      {
+        "Sample_ID": "PT-09",
+        "Torque_Nm": "24.9",
+        "MR_Nm": "0.20",
+        "Status": "In_Control"
+      },
+      {
+        "Sample_ID": "PT-10",
+        "Torque_Nm": "25.2",
+        "MR_Nm": "0.30",
+        "Status": "In_Control"
+      },
+      {
+        "Sample_ID": "PT-11",
+        "Torque_Nm": "25.0",
+        "MR_Nm": "0.20",
+        "Status": "In_Control"
+      },
+      {
+        "Sample_ID": "PT-12",
+        "Torque_Nm": "24.8",
+        "MR_Nm": "0.20",
+        "Status": "In_Control"
+      },
+      {
+        "Sample_ID": "PT-13",
+        "Torque_Nm": "25.1",
+        "MR_Nm": "0.30",
+        "Status": "In_Control"
+      },
+      {
+        "Sample_ID": "PT-14",
+        "Torque_Nm": "25.3",
+        "MR_Nm": "0.20",
+        "Status": "In_Control"
+      },
+      {
+        "Sample_ID": "PT-15",
+        "Torque_Nm": "24.9",
+        "MR_Nm": "0.40",
+        "Status": "In_Control"
+      },
+      {
+        "Sample_ID": "PT-16",
+        "Torque_Nm": "25.0",
+        "MR_Nm": "0.10",
+        "Status": "In_Control"
+      },
+      {
+        "Sample_ID": "PT-17",
+        "Torque_Nm": "24.7",
+        "MR_Nm": "0.30",
+        "Status": "In_Control"
+      },
+      {
+        "Sample_ID": "PT-18",
+        "Torque_Nm": "25.2",
+        "MR_Nm": "0.50",
+        "Status": "In_Control"
+      },
+      {
+        "Sample_ID": "PT-19",
+        "Torque_Nm": "24.8",
+        "MR_Nm": "0.40",
+        "Status": "In_Control"
+      },
+      {
+        "Sample_ID": "PT-20",
+        "Torque_Nm": "25.1",
+        "MR_Nm": "0.30",
+        "Status": "In_Control"
+      },
+      {
+        "Sample_ID": "PT-21",
+        "Torque_Nm": "22.8",
+        "MR_Nm": "2.30",
+        "Status": "OOC_I"
+      },
+      {
+        "Sample_ID": "PT-22",
+        "Torque_Nm": "22.5",
+        "MR_Nm": "0.30",
+        "Status": "OOC_I"
+      },
+      {
+        "Sample_ID": "PT-23",
+        "Torque_Nm": "22.7",
+        "MR_Nm": "0.20",
+        "Status": "OOC_I"
+      },
+      {
+        "Sample_ID": "PT-24",
+        "Torque_Nm": "22.4",
+        "MR_Nm": "0.30",
+        "Status": "OOC_I"
+      },
+      {
+        "Sample_ID": "PT-25",
+        "Torque_Nm": "22.6",
+        "MR_Nm": "0.20",
+        "Status": "OOC_I"
+      }
+    ],
+    "case3DefectPuChart": [
+      {
+        "Lot_ID": "LOT-01",
+        "Inspected_n": "120",
+        "Defective_Units": "3",
+        "p_Rate": "0.0250",
+        "UCL_p": "0.0736",
+        "p_Status": "In_Control",
+        "Total_Defects": "5",
+        "u_Per_Unit": "0.0417",
+        "UCL_u": "0.1142",
+        "u_Status": "In_Control"
+      },
+      {
+        "Lot_ID": "LOT-02",
+        "Inspected_n": "150",
+        "Defective_Units": "4",
+        "p_Rate": "0.0267",
+        "UCL_p": "0.0688",
+        "p_Status": "In_Control",
+        "Total_Defects": "7",
+        "u_Per_Unit": "0.0467",
+        "UCL_u": "0.1076",
+        "u_Status": "In_Control"
+      },
+      {
+        "Lot_ID": "LOT-03",
+        "Inspected_n": "100",
+        "Defective_Units": "2",
+        "p_Rate": "0.0200",
+        "UCL_p": "0.0779",
+        "p_Status": "In_Control",
+        "Total_Defects": "4",
+        "u_Per_Unit": "0.0400",
+        "UCL_u": "0.1202",
+        "u_Status": "In_Control"
+      },
+      {
+        "Lot_ID": "LOT-04",
+        "Inspected_n": "180",
+        "Defective_Units": "5",
+        "p_Rate": "0.0278",
+        "UCL_p": "0.0652",
+        "p_Status": "In_Control",
+        "Total_Defects": "9",
+        "u_Per_Unit": "0.0500",
+        "UCL_u": "0.1028",
+        "u_Status": "In_Control"
+      },
+      {
+        "Lot_ID": "LOT-05",
+        "Inspected_n": "140",
+        "Defective_Units": "3",
+        "p_Rate": "0.0214",
+        "UCL_p": "0.0702",
+        "p_Status": "In_Control",
+        "Total_Defects": "6",
+        "u_Per_Unit": "0.0429",
+        "UCL_u": "0.1096",
+        "u_Status": "In_Control"
+      },
+      {
+        "Lot_ID": "LOT-06",
+        "Inspected_n": "160",
+        "Defective_Units": "4",
+        "p_Rate": "0.0250",
+        "UCL_p": "0.0675",
+        "p_Status": "In_Control",
+        "Total_Defects": "8",
+        "u_Per_Unit": "0.0500",
+        "UCL_u": "0.1059",
+        "u_Status": "In_Control"
+      },
+      {
+        "Lot_ID": "LOT-07",
+        "Inspected_n": "110",
+        "Defective_Units": "3",
+        "p_Rate": "0.0273",
+        "UCL_p": "0.0756",
+        "p_Status": "In_Control",
+        "Total_Defects": "5",
+        "u_Per_Unit": "0.0455",
+        "UCL_u": "0.1170",
+        "u_Status": "In_Control"
+      },
+      {
+        "Lot_ID": "LOT-08",
+        "Inspected_n": "130",
+        "Defective_Units": "3",
+        "p_Rate": "0.0231",
+        "UCL_p": "0.0718",
+        "p_Status": "In_Control",
+        "Total_Defects": "6",
+        "u_Per_Unit": "0.0462",
+        "UCL_u": "0.1118",
+        "u_Status": "In_Control"
+      },
+      {
+        "Lot_ID": "LOT-09",
+        "Inspected_n": "170",
+        "Defective_Units": "4",
+        "p_Rate": "0.0235",
+        "UCL_p": "0.0663",
+        "p_Status": "In_Control",
+        "Total_Defects": "7",
+        "u_Per_Unit": "0.0412",
+        "UCL_u": "0.1042",
+        "u_Status": "In_Control"
+      },
+      {
+        "Lot_ID": "LOT-10",
+        "Inspected_n": "150",
+        "Defective_Units": "4",
+        "p_Rate": "0.0267",
+        "UCL_p": "0.0688",
+        "p_Status": "In_Control",
+        "Total_Defects": "8",
+        "u_Per_Unit": "0.0533",
+        "UCL_u": "0.1076",
+        "u_Status": "In_Control"
+      },
+      {
+        "Lot_ID": "LOT-11",
+        "Inspected_n": "125",
+        "Defective_Units": "3",
+        "p_Rate": "0.0240",
+        "UCL_p": "0.0727",
+        "p_Status": "In_Control",
+        "Total_Defects": "5",
+        "u_Per_Unit": "0.0400",
+        "UCL_u": "0.1130",
+        "u_Status": "In_Control"
+      },
+      {
+        "Lot_ID": "LOT-12",
+        "Inspected_n": "145",
+        "Defective_Units": "4",
+        "p_Rate": "0.0276",
+        "UCL_p": "0.0695",
+        "p_Status": "In_Control",
+        "Total_Defects": "6",
+        "u_Per_Unit": "0.0414",
+        "UCL_u": "0.1086",
+        "u_Status": "In_Control"
+      },
+      {
+        "Lot_ID": "LOT-13",
+        "Inspected_n": "160",
+        "Defective_Units": "14",
+        "p_Rate": "0.0875",
+        "UCL_p": "0.0675",
+        "p_Status": "OOC_p",
+        "Total_Defects": "14",
+        "u_Per_Unit": "0.0875",
+        "UCL_u": "0.1059",
+        "u_Status": "In_Control"
+      },
+      {
+        "Lot_ID": "LOT-14",
+        "Inspected_n": "135",
+        "Defective_Units": "3",
+        "p_Rate": "0.0222",
+        "UCL_p": "0.0710",
+        "p_Status": "In_Control",
+        "Total_Defects": "6",
+        "u_Per_Unit": "0.0444",
+        "UCL_u": "0.1106",
+        "u_Status": "In_Control"
+      },
+      {
+        "Lot_ID": "LOT-15",
+        "Inspected_n": "150",
+        "Defective_Units": "4",
+        "p_Rate": "0.0267",
+        "UCL_p": "0.0688",
+        "p_Status": "In_Control",
+        "Total_Defects": "7",
+        "u_Per_Unit": "0.0467",
+        "UCL_u": "0.1076",
+        "u_Status": "In_Control"
+      },
+      {
+        "Lot_ID": "LOT-16",
+        "Inspected_n": "140",
+        "Defective_Units": "3",
+        "p_Rate": "0.0214",
+        "UCL_p": "0.0702",
+        "p_Status": "In_Control",
+        "Total_Defects": "5",
+        "u_Per_Unit": "0.0357",
+        "UCL_u": "0.1096",
+        "u_Status": "In_Control"
+      },
+      {
+        "Lot_ID": "LOT-17",
+        "Inspected_n": "120",
+        "Defective_Units": "3",
+        "p_Rate": "0.0250",
+        "UCL_p": "0.0736",
+        "p_Status": "In_Control",
+        "Total_Defects": "18",
+        "u_Per_Unit": "0.1500",
+        "UCL_u": "0.1142",
+        "u_Status": "OOC_u"
+      },
+      {
+        "Lot_ID": "LOT-18",
+        "Inspected_n": "165",
+        "Defective_Units": "4",
+        "p_Rate": "0.0242",
+        "UCL_p": "0.0669",
+        "p_Status": "In_Control",
+        "Total_Defects": "8",
+        "u_Per_Unit": "0.0485",
+        "UCL_u": "0.1050",
+        "u_Status": "In_Control"
+      },
+      {
+        "Lot_ID": "LOT-19",
+        "Inspected_n": "130",
+        "Defective_Units": "3",
+        "p_Rate": "0.0231",
+        "UCL_p": "0.0718",
+        "p_Status": "In_Control",
+        "Total_Defects": "6",
+        "u_Per_Unit": "0.0462",
+        "UCL_u": "0.1118",
+        "u_Status": "In_Control"
+      },
+      {
+        "Lot_ID": "LOT-20",
+        "Inspected_n": "155",
+        "Defective_Units": "4",
+        "p_Rate": "0.0258",
+        "UCL_p": "0.0681",
+        "p_Status": "In_Control",
+        "Total_Defects": "7",
+        "u_Per_Unit": "0.0452",
+        "UCL_u": "0.1067",
+        "u_Status": "In_Control"
+      }
+    ],
+    "case4PpapReleasePpk": [
+      {
+        "Subgroup_ID": "PPAP-01",
+        "X1": "49.9988",
+        "X2": "49.9984",
+        "X3": "49.9993",
+        "X4": "50.0115",
+        "X5": "49.9991",
+        "Xbar_mm": "50.0014",
+        "Range_mm": "0.0131"
+      },
+      {
+        "Subgroup_ID": "PPAP-02",
+        "X1": "49.9785",
+        "X2": "50.006",
+        "X3": "49.997",
+        "X4": "49.9977",
+        "X5": "50.0027",
+        "Xbar_mm": "49.9964",
+        "Range_mm": "0.0275"
+      },
+      {
+        "Subgroup_ID": "PPAP-03",
+        "X1": "50.0045",
+        "X2": "50.0185",
+        "X3": "50.0108",
+        "X4": "50.0027",
+        "X5": "49.9899",
+        "Xbar_mm": "50.0053",
+        "Range_mm": "0.0286"
+      },
+      {
+        "Subgroup_ID": "PPAP-04",
+        "X1": "49.9858",
+        "X2": "50.0047",
+        "X3": "50.0207",
+        "X4": "50.0016",
+        "X5": "49.9994",
+        "Xbar_mm": "50.0024",
+        "Range_mm": "0.0349"
+      },
+      {
+        "Subgroup_ID": "PPAP-05",
+        "X1": "50.009",
+        "X2": "49.9792",
+        "X3": "49.9963",
+        "X4": "50.0084",
+        "X5": "50.0141",
+        "Xbar_mm": "50.0014",
+        "Range_mm": "0.0349"
+      },
+      {
+        "Subgroup_ID": "PPAP-06",
+        "X1": "49.9974",
+        "X2": "50.0066",
+        "X3": "50.0047",
+        "X4": "50.0127",
+        "X5": "49.9843",
+        "Xbar_mm": "50.0011",
+        "Range_mm": "0.0284"
+      },
+      {
+        "Subgroup_ID": "PPAP-07",
+        "X1": "50.0095",
+        "X2": "49.9783",
+        "X3": "49.9617",
+        "X4": "49.9919",
+        "X5": "49.9873",
+        "Xbar_mm": "49.9857",
+        "Range_mm": "0.0478"
+      },
+      {
+        "Subgroup_ID": "PPAP-08",
+        "X1": "50.0141",
+        "X2": "50.011",
+        "X3": "49.9827",
+        "X4": "50.0137",
+        "X5": "49.986",
+        "Xbar_mm": "50.0015",
+        "Range_mm": "0.0314"
+      },
+      {
+        "Subgroup_ID": "PPAP-09",
+        "X1": "49.9997",
+        "X2": "49.9966",
+        "X3": "50.0027",
+        "X4": "50.0133",
+        "X5": "50.0106",
+        "Xbar_mm": "50.0046",
+        "Range_mm": "0.0167"
+      },
+      {
+        "Subgroup_ID": "PPAP-10",
+        "X1": "50.0062",
+        "X2": "50.0107",
+        "X3": "50.0082",
+        "X4": "49.9916",
+        "X5": "49.9902",
+        "Xbar_mm": "50.0014",
+        "Range_mm": "0.0205"
+      },
+      {
+        "Subgroup_ID": "PPAP-11",
+        "X1": "49.994",
+        "X2": "50.0085",
+        "X3": "49.9972",
+        "X4": "50.036",
+        "X5": "49.9887",
+        "Xbar_mm": "50.0049",
+        "Range_mm": "0.0473"
+      },
+      {
+        "Subgroup_ID": "PPAP-12",
+        "X1": "49.9845",
+        "X2": "50.0125",
+        "X3": "50.0223",
+        "X4": "50.0086",
+        "X5": "50.0135",
+        "Xbar_mm": "50.0083",
+        "Range_mm": "0.0378"
+      },
+      {
+        "Subgroup_ID": "PPAP-13",
+        "X1": "50.0224",
+        "X2": "49.9996",
+        "X3": "49.9797",
+        "X4": "49.993",
+        "X5": "50.0153",
+        "Xbar_mm": "50.0020",
+        "Range_mm": "0.0427"
+      },
+      {
+        "Subgroup_ID": "PPAP-14",
+        "X1": "49.9793",
+        "X2": "50.0015",
+        "X3": "50.0048",
+        "X4": "49.9963",
+        "X5": "50.0119",
+        "Xbar_mm": "49.9988",
+        "Range_mm": "0.0326"
+      },
+      {
+        "Subgroup_ID": "PPAP-15",
+        "X1": "50.0097",
+        "X2": "50.0358",
+        "X3": "50.0103",
+        "X4": "49.9919",
+        "X5": "49.9926",
+        "Xbar_mm": "50.0081",
+        "Range_mm": "0.0439"
+      },
+      {
+        "Subgroup_ID": "PPAP-16",
+        "X1": "49.9885",
+        "X2": "50.0153",
+        "X3": "49.9925",
+        "X4": "49.9999",
+        "X5": "50.0122",
+        "Xbar_mm": "50.0017",
+        "Range_mm": "0.0268"
+      },
+      {
+        "Subgroup_ID": "PPAP-17",
+        "X1": "49.9901",
+        "X2": "49.9966",
+        "X3": "49.9734",
+        "X4": "49.9848",
+        "X5": "49.9925",
+        "Xbar_mm": "49.9875",
+        "Range_mm": "0.0232"
+      },
+      {
+        "Subgroup_ID": "PPAP-18",
+        "X1": "50.0072",
+        "X2": "50.0189",
+        "X3": "50.0007",
+        "X4": "50.0049",
+        "X5": "50.0035",
+        "Xbar_mm": "50.0070",
+        "Range_mm": "0.0182"
+      },
+      {
+        "Subgroup_ID": "PPAP-19",
+        "X1": "50.0173",
+        "X2": "50.0144",
+        "X3": "50.0051",
+        "X4": "49.9858",
+        "X5": "50.0146",
+        "Xbar_mm": "50.0074",
+        "Range_mm": "0.0315"
+      },
+      {
+        "Subgroup_ID": "PPAP-20",
+        "X1": "50.0067",
+        "X2": "50.0194",
+        "X3": "50.0006",
+        "X4": "50.0303",
+        "X5": "49.9956",
+        "Xbar_mm": "50.0105",
+        "Range_mm": "0.0347"
+      }
+    ]
+  },
+  "resourcesMarkdown": "# Module 10 Quick Reference: Capstone Master Cheat Sheet\n\nเอกสารสรุปสำหรับปุ่ม **`Resources`** ประจำ Module 10 (สรุปรวม 4 กรณีศึกษา AIAG และสูตรสำคัญทั้งหลักสูตร)\n\n---\n\n## 1. ตารางสรุป 4 กรณีศึกษาอุตสาหกรรม (AIAG-Based)\n\n| Case | กระบวนการ | ข้อมูล & ขนาดกลุ่ม | Chart ที่ใช้ | เกณฑ์ / ผลลัพธ์สำคัญ |\n|---|---|---|---|---|\n| **Case 1** | **Machining** (`Shaft OD`) | Variable, `n = 5` | **`X̄-R` + `Cp/Cpk`** | `UCL_X = 30.0028`, `Cpk = 8.08` → จับ Tool Wear `SG-16..20` |\n| **Case 2** | **Assembly** (`Bolt Torque`) | Variable, `n = 1` (PLC) | **`I-MR`** | `LCL_I = 24.19` → จับ Clutch Slippage `PT-21..25` ก่อนหลุด `LSL` |\n| **Case 3** | **Defect Monitoring** | Attribute (`n_i` เปลี่ยน) | **`p` & `u` Chart** | `LOT-13` OOC `p` (`0.0875`), `LOT-17` OOC `u` (`0.1500`) |\n| **Case 4** | **PPAP Release** (`Bracket`) | `100` ชิ้น (`20 × 5`) | **3 Gates + `Ppk`** | `Ppk = 2.474 >= 1.67` → **ถึงเกณฑ์สมมติ เสนอขออนุมัติ PPAP Release** · เกณฑ์ `1.67` ยังไม่ได้ยืนยันจากคู่มือ PPAP |\n\n---\n\n## 2. Master SPC Deployment Checklist (10-Module Integration)\n1. **CTQ & MSA First:** คัด CTQ จาก PFMEA → ตรวจ `10-to-1` Resolution, Bias/Linearity, และ Gage R&R (`%GRR < 10%`, `ndc >= 5`)\n2. **Chart & Subgroup:** เลือก Chart ให้ถูก (`I-MR`, `X̄-R`, `X̄-S`, `p, np, c, u`) และเก็บ Rational Subgroup ต่อเนื่องไม่ผสม Stream\n3. **Rules & OCAP:** ตั้ง `Mandatory Rules` + `>= 1 Optional Rule` → เกิด OOC ให้ **Pause → Contain Backtrack → Verify Gage/Data → 7 QC + 5 Why + Poka-Yoke**\n4. **Sustain:** ตรวจวินัยหน้างานด้วย **LPA (`AIAG CQI-8`)** และอัปเดต **PFMEA / Control Plan** แบบวงจรปิด\n"
+}

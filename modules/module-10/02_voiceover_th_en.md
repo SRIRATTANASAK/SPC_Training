@@ -146,15 +146,15 @@
 
 ---
 
-## LESSON M10-L4: Case 4 — PPAP Release (`Ppk >= 1.67`) & Graduation
+## LESSON M10-L4: Case 4 — PPAP Release (เกณฑ์สมมติ Ppk ≥ 1.67) & Graduation
 
-### AUD-M10L4-S01 (30 sec) — Case 4 Brief: AIAG PPAP Run-at-Rate
+### AUD-M10L4-S01 (30 sec) — Case 4 Brief: PPAP Run-at-Rate
 - **Display Script (TH):**  
-  **Case 4 บททดสอบสุดท้าย** คือการทำ **PPAP Initial Process Study** งาน `Bracket Width` (`50.000 ± 0.100 mm`) เก็บ 100 ชิ้น (`20 × 5`) เพื่อตัดสินใจอนุมัติเปิดสายผลิต
+  **Case 4 บททดสอบสุดท้าย** คือการทำ **PPAP Initial Process Study** งาน `Bracket Width` (`50.000 ± 0.100 mm`) เก็บ 100 ชิ้น (`20 × 5`) เพื่อตัดสินใจเสนอขออนุมัติเปิดสายผลิต
 - **TTS Clean Script (TH):**  
-  เคส 4 บททดสอบสุดท้าย คือการทำ พีแพป อินิเชียล โพรเซส สตัดดี้ งาน แบร็กเกต วิดธ์ 50.000 บวกลบ 0.100 มิลลิเมตร เก็บ 100 ชิ้น 20 คูณ 5 เพื่อตัดสินใจอนุมัติเปิดสายผลิต
+  เคส 4 บททดสอบสุดท้าย คือการทำ พีแพป อินิเชียล โพรเซส สตัดดี้ งาน แบร็กเกต วิดธ์ 50.000 บวกลบ 0.100 มิลลิเมตร เก็บ 100 ชิ้น 20 คูณ 5 เพื่อตัดสินใจเสนอขออนุมัติเปิดสายผลิต
 - **EN Reference:**  
-  Case 4 evaluates a 100-piece AIAG PPAP Initial Process Study for Bracket Width at 50.000 plus or minus 0.100 millimeters.
+  Case 4 evaluates a 100-piece PPAP Initial Process Study for Bracket Width at 50.000 plus or minus 0.100 millimeters.
 
 ### AUD-M10L4-S02 (35 sec) — Checking the 3 Prerequisite Gates
 - **Display Script (TH):**  
@@ -166,19 +166,19 @@
 
 ### AUD-M10L4-S03 (35 sec) — Case 4 Calculation & Release Decision
 - **Display Script (TH):**  
-  จากข้อมูล 100 ชิ้น ได้ค่าเฉลี่ย `50.0019 mm`, `s_overall = 0.01322` [ANIM: ppap_approved] คำนวณได้ **`Ppk = 2.474`** ซึ่งสูงกว่าเกณฑ์ `1.67` ตามข้อกำหนดลูกค้าหรือ PPAP → **อนุมัติ Release สายการผลิตได้ 100 เปอร์เซ็นต์!**
+  จากข้อมูล 100 ชิ้น ได้ค่าเฉลี่ย `50.0019 mm`, `s_overall = 0.01322` [ANIM: ppap_approved] คำนวณได้ **`Ppk = 2.474`** ซึ่งสูงกว่าเกณฑ์ `1.67` ที่สมมติตามข้อกำหนดลูกค้า → **เสนอขออนุมัติ PPAP Release ได้**
 - **TTS Clean Script (TH):**  
-  จากข้อมูล 100 ชิ้น ได้ค่าเฉลี่ย 50.0019 มิลลิเมตร เอส โอเวอร์ออล 0.01322 คำนวณได้ พีพีเค เท่ากับ 2.474 ซึ่งสูงกว่าเกณฑ์ 1.67 ตามข้อกำหนดลูกค้าหรือ พีแพป อนุมัติ รีลีส สายการผลิตได้ 100 เปอร์เซ็นต์
+  จากข้อมูล 100 ชิ้น ได้ค่าเฉลี่ย 50.0019 มิลลิเมตร เอส โอเวอร์ออล 0.01322 คำนวณได้ พีพีเค เท่ากับ 2.474 ซึ่งสูงกว่าเกณฑ์ 1.67 ที่สมมติตามข้อกำหนดลูกค้า จึงเสนอขออนุมัติ พีแพป รีลีส ได้
 - **EN Reference:**  
-  With a mean of 50.0019 and overall standard deviation of 0.01322, Ppk equals 2.474—exceeding the 1.67 customer or PPAP threshold for full production release.
+  With a mean of 50.0019 and an overall standard deviation of 0.01322, Ppk equals 2.474, above the assumed 1.67 customer threshold, so the study can be submitted for PPAP approval.
 
 ### AUD-M10L4-S04 (30 sec) — Interactive Case 4 Dashboard
 - **Display Script (TH):**  
-  ตรวจ 3 Gates และกดอนุมัติ **PPAP Release** ใน Capstone Console ด้านล่าง
+  ตรวจ 3 Gates และกดส่งขออนุมัติ **PPAP Release** ใน Capstone Console ด้านล่าง
 - **TTS Clean Script (TH):**  
-  ตรวจ 3 เกตส์ และกดอนุมัติ พีแพป รีลีส ใน แคปสโตน คอนโซล ด้านล่าง
+  ตรวจ 3 เกตส์ และกดส่งขออนุมัติ พีแพป รีลีส ใน แคปสโตน คอนโซล ด้านล่าง
 - **EN Reference:**  
-  Verify the three gates and approve PPAP release in the Capstone Console below.
+  Verify the three gates and submit for PPAP approval in the Capstone Console below.
 
 ### AUD-M10L4-S05 (35 sec) — Capstone Summary: 10-Module Playbook
 - **Display Script (TH):**  

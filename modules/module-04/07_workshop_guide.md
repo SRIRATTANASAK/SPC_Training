@@ -8,7 +8,7 @@
 - **ไฟล์ข้อมูล:** [data/workshop_m4_capability_subgroups.csv](data/workshop_m4_capability_subgroups.csv)
 - **บริบทหน้างาน:** วัดความยาวขาพิน (`Pin_Length_mm`) จากเครื่อง Stamping อัตโนมัติ จำนวน **`100` ชิ้น** (`20 Subgroups × 5 ชิ้น`, ค่าคงที่สำหรับ `n = 5` คือ **`d2 = 2.326`**)
 - **สเปกลูกค้า (VOC):** `10.00 ± 0.15 mm` → **`LSL = 9.85 mm`**, **`Target = 10.00 mm`**, **`USL = 10.15 mm`** (`Tolerance Width = 0.30 mm`)
-- **เกณฑ์ตัดสิน (Initial Process Study ตามข้อกำหนดลูกค้า/PPAP (ยังไม่ได้ยืนยันจากต้นฉบับ)):** ต้องการ **`>= 1.67`** สำหรับ Release เต็มรูปแบบ (`1.33–1.66` Conditional, `< 1.33` Fail/Reject)
+- **เกณฑ์ตัดสิน Initial Process Study** สมมติตามข้อกำหนดลูกค้า ซึ่งยังไม่ได้ยืนยันจากคู่มือ PPAP: ต้องการ **`>= 1.67`** สำหรับ Release เต็มรูปแบบ (`1.33–1.66` Conditional, `< 1.33` Fail/Reject)
 
 ---
 

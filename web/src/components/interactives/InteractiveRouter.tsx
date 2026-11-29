@@ -33,6 +33,19 @@ export const KC_SCREEN_LESSONS: Record<string, string> = {
   'M9L2-S10': 'M9-L2',
   'M9L3-S06': 'M9-L3',
   'M9L4-S07': 'M9-L4',
+  'M4L1-S05': 'M4-L1',
+  'M4L2-S05': 'M4-L2',
+  'M4L3-S09': 'M4-L3',
+  'M7L1-S06': 'M7-L1',
+  'M7L2-S06': 'M7-L2',
+  'M7L3-S05': 'M7-L3',
+  'M8L1-S06': 'M8-L1',
+  'M8L2-S07': 'M8-L2',
+  'M8L3-S06': 'M8-L3',
+  'M10L1-S06': 'M10-L1',
+  'M10L2-S05': 'M10-L2',
+  'M10L3-S05': 'M10-L3',
+  'M10L4-S06': 'M10-L4',
 };
 
 export const EXAM_SCREEN_IDS: Record<string, string> = {
@@ -40,6 +53,10 @@ export const EXAM_SCREEN_IDS: Record<string, string> = {
   'M5L4-S10': 'EXAM-M5',
   'M6L4-S08': 'EXAM-M6',
   'M9L4-S09': 'EXAM-M9',
+  'M4L4-S08': 'EXAM-M4',
+  'M7L4-S09': 'EXAM-M7',
+  'M8L4-S09': 'EXAM-M8',
+  'M10L4-S08': 'EXAM-M10',
 };
 
 // หน้าตัวจำลองที่ยังไม่มีในเฟส 1 (แสดงเนื้อหา + ข้อความเฟส 2; spec_m3_10_web §3.6)
@@ -48,6 +65,10 @@ export const PHASE2_SIMULATOR_SCREENS = new Set([
   'M5L2-S05', 'M5L3-S06', 'M5L4-S04', 'M5L4-S06', 'M5L4-S07',
   'M6L1-S07', 'M6L2-S06', 'M6L3-S04', 'M6L4-S01', 'M6L4-S04',
   'M9L1-S04', 'M9L2-S06', 'M9L3-S05', 'M9L4-S03',
+  'M4L2-S04', 'M4L3-S07', 'M4L3-S08', 'M4L4-S05', 'M4L4-S06',
+  'M7L1-S04', 'M7L1-S05', 'M7L2-S05', 'M7L3-S04', 'M7L4-S04', 'M7L4-S06',
+  'M8L1-S05', 'M8L2-S05', 'M8L2-S06', 'M8L3-S05', 'M8L4-S04', 'M8L4-S06',
+  'M10L1-S05', 'M10L2-S04', 'M10L3-S04', 'M10L4-S04',
 ]);
 
 interface Props {

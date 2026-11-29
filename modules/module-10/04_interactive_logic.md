@@ -39,7 +39,7 @@
 
 ### INT-M10-L4-01 — Case 4 PPAP Release Console (`M10L4-S04`)
 - **Data Source:** `data/case4_ppap_release_ppk.csv` (`50.000 ± 0.100 mm`, `100` parts)
-- **Tasks (`+15 pts`):** Verify 3 Gates (`MSA < 10%`, `Stability 0 OOC`, `Normality`), confirm **`Ppk = 2.474 >= 1.67`** (เกณฑ์ตามข้อกำหนดลูกค้า/PPAP (ยังไม่ได้ยืนยันจากต้นฉบับ)), and click **Approve PPAP Release** (`var_case4_ppap_approved = true`).
+- **Tasks (`+15 pts`):** Verify 3 Gates (`MSA < 10%`, `Stability 0 OOC`, `Normality`), confirm **`Ppk = 2.474 >= 1.67`**, threshold assumed from customer/PPAP requirements, not verified against the source, and click **ส่งขออนุมัติ PPAP** (`var_case4_ppap_approved = true`).
 
 ---
 
