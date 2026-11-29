@@ -54,7 +54,10 @@ export const CURRICULUM_MODULES: CurriculumModuleConfig[] = [
     title: 'Process Variation and Capability',
     titleTh: 'จุดเชื่อมก่อนเข้า SPC',
     screens: 27,
-    webStatus: 'roadmap',
+    webStatus: 'ready',
+    startScreen: 'M4L1-S01',
+    examScreen: 'M4L4-S08',
+    storageKey: 'spc_training_m4_progress_v1',
   },
   {
     id: 'M5',
@@ -84,7 +87,10 @@ export const CURRICULUM_MODULES: CurriculumModuleConfig[] = [
     title: 'SPC for Manufacturing Process',
     titleTh: 'SPC ในโรงงาน',
     screens: 26,
-    webStatus: 'roadmap',
+    webStatus: 'ready',
+    startScreen: 'M7L1-S01',
+    examScreen: 'M7L4-S09',
+    storageKey: 'spc_training_m7_progress_v1',
   },
   {
     id: 'M8',
@@ -92,7 +98,10 @@ export const CURRICULUM_MODULES: CurriculumModuleConfig[] = [
     title: 'SPC Problem Solving',
     titleTh: 'กระบวนการแก้ปัญหาด้วยเครื่องมือ SPC',
     screens: 28,
-    webStatus: 'roadmap',
+    webStatus: 'ready',
+    startScreen: 'M8L1-S01',
+    examScreen: 'M8L4-S09',
+    storageKey: 'spc_training_m8_progress_v1',
   },
   {
     id: 'M9',
@@ -111,12 +120,15 @@ export const CURRICULUM_MODULES: CurriculumModuleConfig[] = [
     title: 'Industrial Case Study (AIAG-Based)',
     titleTh: 'กรณีศึกษาจริงในโรงงานตามมาตรฐาน AIAG',
     screens: 24,
-    webStatus: 'roadmap',
+    webStatus: 'ready',
+    startScreen: 'M10L1-S01',
+    examScreen: 'M10L4-S08',
+    storageKey: 'spc_training_m10_progress_v1',
   },
 ];
 
 // โมดูลที่อนุญาตให้เปิดการ์ดบนหน้าแรก (spec_m3_10_web §3.8) — โมดูลอื่นคงสถานะ roadmap
-const WEB_OPEN_MODULE_IDS = ['M1', 'M2', 'M3', 'M5', 'M6', 'M9'];
+const WEB_OPEN_MODULE_IDS = ['M1', 'M2', 'M3', 'M4', 'M5', 'M6', 'M7', 'M8', 'M9', 'M10'];
 
 const totalCurriculumScreens = CURRICULUM_MODULES.reduce((sum, m) => sum + m.screens, 0);
 ---
