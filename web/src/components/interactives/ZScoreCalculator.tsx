@@ -15,7 +15,11 @@ export function normalCdf(z: number): number {
   return 0.5 * (1.0 + sign * erf);
 }
 
-export const ZScoreCalculator: React.FC = () => {
+interface Props {
+  compact?: boolean;
+}
+
+export const ZScoreCalculator: React.FC<Props> = ({ compact = false }) => {
   const [mu, setMu] = useState(20.04);
   const [sigma, setSigma] = useState(0.03);
   const [lsl, setLsl] = useState(19.90);
@@ -94,15 +98,21 @@ export const ZScoreCalculator: React.FC = () => {
   }, [calc.zUsl, calc.zLsl]);
 
   return (
-    <div className="rounded-xl border border-slate-300 bg-white p-4 shadow-sm space-y-3">
+    <div
+      className={`rounded-xl border border-slate-300 bg-white ${
+        compact ? 'p-3 space-y-2' : 'p-4 space-y-3'
+      } shadow-sm`}
+    >
       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 pb-2">
         <div>
-          <h3 className="text-sm sm:text-base font-extrabold text-slate-900">
+          <h3 className={`${compact ? 'text-xs sm:text-sm' : 'text-sm sm:text-base'} font-extrabold text-slate-900`}>
             Z-Score &amp; Tail Area Defect Calculator (INT-M2-L3-01)
           </h3>
-          <p className="text-xs text-slate-600">
-            คำนวณ Z-Score และพื้นที่ของเสียใต้โค้งปกติเทียบเกณฑ์ LSL / USL
-          </p>
+          {!compact && (
+            <p className="text-xs text-slate-600">
+              คำนวณ Z-Score และพื้นที่ของเสียใต้โค้งปกติเทียบเกณฑ์ LSL / USL
+            </p>
+          )}
         </div>
         <div className="flex gap-1.5">
           <button
@@ -114,7 +124,7 @@ export const ZScoreCalculator: React.FC = () => {
               setUsl(20.10);
               recordInteraction();
             }}
-            className="rounded-md border border-sky-300 bg-sky-50 px-2.5 py-1 text-xs font-bold text-sky-900 hover:bg-sky-100 cursor-pointer"
+            className="rounded-md border border-sky-300 bg-sky-50 px-2 py-1 text-[11px] font-bold text-sky-900 hover:bg-sky-100 cursor-pointer"
           >
             ค่าตัวอย่างตั้งต้น (Z = +2.00)
           </button>
@@ -127,14 +137,14 @@ export const ZScoreCalculator: React.FC = () => {
               setUsl(20.10);
               recordInteraction();
             }}
-            className="rounded-md border border-emerald-300 bg-emerald-50 px-2.5 py-1 text-xs font-bold text-emerald-900 hover:bg-emerald-100 cursor-pointer"
+            className="rounded-md border border-emerald-300 bg-emerald-50 px-2 py-1 text-[11px] font-bold text-emerald-900 hover:bg-emerald-100 cursor-pointer"
           >
             จำลองกระบวนการตรงเป้า (Centered)
           </button>
         </div>
       </div>
 
-      <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+      <div className={`grid grid-cols-2 sm:grid-cols-4 ${compact ? 'gap-2' : 'gap-3'}`}>
         <label className="block space-y-1 text-xs">
           <span className="font-bold text-slate-700">Process Mean (μ):</span>
           <input
@@ -145,7 +155,9 @@ export const ZScoreCalculator: React.FC = () => {
               setMu(parseFloat(e.target.value) || 0);
               recordInteraction();
             }}
-            className="w-full rounded-lg border border-slate-300 px-2.5 py-1.5 font-mono font-bold text-slate-900"
+            className={`w-full rounded-lg border border-slate-300 ${
+              compact ? 'px-2 py-1 text-xs' : 'px-2.5 py-1.5'
+            } font-mono font-bold text-slate-900`}
           />
         </label>
         <label className="block space-y-1 text-xs">
@@ -159,7 +171,9 @@ export const ZScoreCalculator: React.FC = () => {
               setSigma(Math.max(0.001, parseFloat(e.target.value) || 0.001));
               recordInteraction();
             }}
-            className="w-full rounded-lg border border-slate-300 px-2.5 py-1.5 font-mono font-bold text-slate-900"
+            className={`w-full rounded-lg border border-slate-300 ${
+              compact ? 'px-2 py-1 text-xs' : 'px-2.5 py-1.5'
+            } font-mono font-bold text-slate-900`}
           />
         </label>
         <label className="block space-y-1 text-xs">
@@ -172,7 +186,9 @@ export const ZScoreCalculator: React.FC = () => {
               setLsl(parseFloat(e.target.value) || 0);
               recordInteraction();
             }}
-            className="w-full rounded-lg border border-rose-300 bg-rose-50/40 px-2.5 py-1.5 font-mono font-bold text-rose-950"
+            className={`w-full rounded-lg border border-rose-300 bg-rose-50/40 ${
+              compact ? 'px-2 py-1 text-xs' : 'px-2.5 py-1.5'
+            } font-mono font-bold text-rose-950`}
           />
         </label>
         <label className="block space-y-1 text-xs">
@@ -185,14 +201,16 @@ export const ZScoreCalculator: React.FC = () => {
               setUsl(parseFloat(e.target.value) || 0);
               recordInteraction();
             }}
-            className="w-full rounded-lg border border-rose-300 bg-rose-50/40 px-2.5 py-1.5 font-mono font-bold text-rose-950"
+            className={`w-full rounded-lg border border-rose-300 bg-rose-50/40 ${
+              compact ? 'px-2 py-1 text-xs' : 'px-2.5 py-1.5'
+            } font-mono font-bold text-rose-950`}
           />
         </label>
       </div>
 
       {/* Shaded Normal Bell Curve */}
-      <div className="rounded-xl border border-slate-200 bg-slate-950 p-3 text-white">
-        <svg viewBox="0 0 520 175" className="w-full max-w-2xl mx-auto">
+      <div className={`rounded-xl border border-slate-200 bg-slate-950 ${compact ? 'p-2' : 'p-3'} text-white`}>
+        <svg viewBox="0 0 520 175" className={`w-full ${compact ? 'max-h-[145px]' : 'max-w-2xl'} mx-auto`}>
           <line x1="30" y1={svgCurve.baseY} x2="490" y2={svgCurve.baseY} stroke="#475569" strokeWidth="1.5" />
           {/* Shaded Tails */}
           <polygon points={svgCurve.lowerPoly} fill="#f43f5e" opacity="0.55" />

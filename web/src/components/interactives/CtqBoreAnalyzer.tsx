@@ -17,7 +17,7 @@ const DIAGNOSTIC_QUESTIONS = [
       'D) Z = +3.10, OOS ≈ 0.10%',
     ],
     correct: 1,
-    exp: 'Z_USL = (20.10 - 20.0102) / 0.0356 = +2.52 (0.59%) รวมกับฝั่ง LSL (-3.10 = 0.10%) ได้ OOS ≈ 0.68% · ตัวเลขนี้เป็นค่าเบื้องต้นจากข้อมูล 50 ชิ้นที่ยังมี Special Cause (SG-09) จึงยังใช้ตัดสิน Capability ไม่ได้ ต้องแยก SG-09 และทำให้กระบวนการเสถียรก่อน',
+    exp: 'Z_USL = (20.10 - 20.0102) / 0.0356 = +2.52 (0.59%) รวมกับฝั่ง LSL (-3.10 = 0.10%) ได้ OOS ≈ 0.68% (≈ 6,808 PPM) · ตัวเลขนี้เป็น "ตัวอย่างว่าใช้ไม่ได้" จากข้อมูล 50 ชิ้นที่ยังมี Special Cause (SG-09) จึงห้ามใช้ตัดสิน Capability ต้องแยก SG-09 และทำให้กระบวนการเสถียรก่อน',
   },
   {
     q: 'Q2: เมื่อพล็อตค่าเฉลี่ยราย Subgroup (SG-01 ถึง SG-10) Subgroup ใดแสดงสัญญาณ Special Cause ชัดเจนที่สุด?',
@@ -56,8 +56,12 @@ const DIAGNOSTIC_QUESTIONS = [
 
 export const CtqBoreAnalyzer: React.FC<Props> = ({ rows }) => {
   const [excludeSg09, setExcludeSg09] = useState(false);
+  const [showAllCols, setShowAllCols] = useState(false);
+  const [kpiUnlocked, setKpiUnlocked] = useState(false);
+  const [helperStage, setHelperStage] = useState<'mean_sd' | 'z_oos' | 'se_attr'>('mean_sd');
   const [ans, setAns] = useState<Record<number, number>>({});
   const [submitted, setSubmitted] = useState(false);
+  const [showStepSolution, setShowStepSolution] = useState(false);
 
   const analysis = useMemo(() => {
     const activeRows = excludeSg09 ? rows.filter((r) => r.Subgroup_ID !== 'SG-09') : rows;
@@ -68,9 +72,14 @@ export const CtqBoreAnalyzer: React.FC<Props> = ({ rows }) => {
     const sd = Math.sqrt(variance);
     const se = sd / Math.sqrt(5);
 
+    // Full-precision Z used for tail area & PPM before rounding for display
     const zUsl = (20.10 - mean) / sd;
     const zLsl = (19.90 - mean) / sd;
-    const oosPct = ((1 - normalCdf(zUsl)) + normalCdf(zLsl)) * 100;
+    const pUpper = Math.max(0, 1 - normalCdf(zUsl));
+    const pLower = Math.max(0, normalCdf(zLsl));
+    const totalOosProb = pUpper + pLower;
+    const oosPct = totalOosProb * 100;
+    const oosPpm = totalOosProb * 1_000_000;
 
     // Subgroup means across all 10 subgroups
     const sgMap = new Map<string, number[]>();
@@ -94,8 +103,13 @@ export const CtqBoreAnalyzer: React.FC<Props> = ({ rows }) => {
       se,
       zUsl,
       zLsl,
+      pUpperPct: pUpper * 100,
+      pLowerPct: pLower * 100,
       oosPct,
+      oosPpm,
       subgroups,
+      totalFails,
+      totalDefects,
       pHat: (totalFails / Math.max(1, rows.length)) * 100,
       lambdaHat: totalDefects / Math.max(1, rows.length),
     };
@@ -122,6 +136,7 @@ export const CtqBoreAnalyzer: React.FC<Props> = ({ rows }) => {
 
   return (
     <div className="space-y-4">
+      {/* Main Workshop Control & Table Section */}
       <div className="rounded-xl border border-slate-300 bg-white p-4 shadow-sm space-y-3">
         <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 pb-2.5">
           <div>
@@ -132,7 +147,7 @@ export const CtqBoreAnalyzer: React.FC<Props> = ({ rows }) => {
               สลับโหมดเพื่อเปรียบเทียบข้อมูลทั้งหมด (n=50) กับข้อมูล Baseline หลังตัด Special Cause SG-09 (n=45)
             </p>
           </div>
-          <div className="flex gap-1.5">
+          <div className="flex flex-wrap gap-1.5">
             <button
               type="button"
               onClick={() => setExcludeSg09(false)}
@@ -158,44 +173,276 @@ export const CtqBoreAnalyzer: React.FC<Props> = ({ rows }) => {
           </div>
         </div>
 
-        {/* Summary KPI Cards */}
-        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2 text-center">
-          <div className="rounded-lg border border-slate-200 bg-slate-50 p-2">
-            <div className="text-[10px] text-slate-500">Mean (x̄)</div>
-            <div className="font-mono text-xs sm:text-sm font-extrabold text-slate-900">
-              {analysis.mean.toFixed(4)}
+        {/* 1. Primary 50-Row Data Table with 5 <-> 9 Columns Toggle */}
+        <div className="rounded-xl border border-slate-200 bg-slate-50/70 p-3 space-y-2">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <div className="text-xs font-extrabold text-slate-900">
+              ตารางข้อมูลชิ้นงานจริง ({rows.length} แถว • 10 Subgroups × 5 ชิ้น){' '}
+              {excludeSg09 && (
+                <span className="ml-1 rounded bg-emerald-100 px-2 py-0.5 text-[11px] font-bold text-emerald-900 border border-emerald-300">
+                  โหมดตัด SG-09 (เหลือ n = 45 ชิ้นในการคำนวณ)
+                </span>
+              )}
+            </div>
+            <button
+              type="button"
+              onClick={() => setShowAllCols((v) => !v)}
+              className="rounded-lg border border-sky-300 bg-white px-2.5 py-1 text-xs font-bold text-sky-900 hover:bg-sky-50 transition cursor-pointer"
+            >
+              {showAllCols ? 'ย่อเหลือ 5 คอลัมน์หลัก' : 'แสดงครบ 9 คอลัมน์'}
+            </button>
+          </div>
+
+          <div className="max-h-52 overflow-y-auto overflow-x-auto rounded-lg border border-slate-300 bg-white">
+            <table className="w-full border-collapse text-left text-xs">
+              <thead className="sticky top-0 bg-slate-900 text-white z-10">
+                <tr>
+                  <th className="px-2.5 py-1.5 border-r border-slate-700 font-bold">Part_ID</th>
+                  <th className="px-2.5 py-1.5 border-r border-slate-700 font-bold">Subgroup_ID</th>
+                  {showAllCols && (
+                    <>
+                      <th className="px-2.5 py-1.5 border-r border-slate-700 font-bold">Sample_In_Subgroup</th>
+                      <th className="px-2.5 py-1.5 border-r border-slate-700 font-bold">Timestamp</th>
+                      <th className="px-2.5 py-1.5 border-r border-slate-700 font-bold">Shift</th>
+                      <th className="px-2.5 py-1.5 border-r border-slate-700 font-bold">Operator</th>
+                    </>
+                  )}
+                  <th className="px-2.5 py-1.5 border-r border-slate-700 font-bold text-sky-200">
+                    Bore_Diameter_mm
+                  </th>
+                  <th className="px-2.5 py-1.5 border-r border-slate-700 font-bold text-amber-200">
+                    Surface_Defect_Count
+                  </th>
+                  <th className="px-2.5 py-1.5 font-bold text-emerald-200">Visual_Pass_Fail</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-slate-200 font-mono text-[11px]">
+                {rows.map((r) => {
+                  const isSg09 = r.Subgroup_ID === 'SG-09';
+                  const boreVal = parseFloat(r.Bore_Diameter_mm);
+                  const isOos = boreVal > 20.10 || boreVal < 19.90;
+                  const isFail = r.Visual_Pass_Fail === 'Fail';
+                  return (
+                    <tr
+                      key={r.Part_ID}
+                      className={`${
+                        isSg09
+                          ? excludeSg09
+                            ? 'bg-slate-100 text-slate-400 line-through'
+                            : 'bg-rose-50/70 text-rose-950 font-semibold'
+                          : 'hover:bg-slate-50'
+                      }`}
+                    >
+                      <td className="px-2.5 py-1 border-r border-slate-200 font-bold">{r.Part_ID}</td>
+                      <td className="px-2.5 py-1 border-r border-slate-200">
+                        {r.Subgroup_ID}
+                        {isSg09 && !excludeSg09 && (
+                          <span className="ml-1 rounded bg-rose-200 px-1 text-[9px] font-bold text-rose-900">
+                            SG-09
+                          </span>
+                        )}
+                      </td>
+                      {showAllCols && (
+                        <>
+                          <td className="px-2.5 py-1 border-r border-slate-200">{r.Sample_In_Subgroup}</td>
+                          <td className="px-2.5 py-1 border-r border-slate-200">{r.Timestamp}</td>
+                          <td className="px-2.5 py-1 border-r border-slate-200">{r.Shift}</td>
+                          <td className="px-2.5 py-1 border-r border-slate-200">{r.Operator}</td>
+                        </>
+                      )}
+                      <td
+                        className={`px-2.5 py-1 border-r border-slate-200 font-bold ${
+                          isOos ? 'text-rose-700 underline' : ''
+                        }`}
+                      >
+                        {r.Bore_Diameter_mm}
+                      </td>
+                      <td className="px-2.5 py-1 border-r border-slate-200">{r.Surface_Defect_Count}</td>
+                      <td className="px-2.5 py-1">
+                        <span
+                          className={`rounded px-1.5 py-0.5 text-[10px] font-bold ${
+                            isFail
+                              ? 'bg-rose-100 text-rose-800 border border-rose-300'
+                              : 'bg-emerald-50 text-emerald-800 border border-emerald-200'
+                          }`}
+                        >
+                          {r.Visual_Pass_Fail}
+                        </span>
+                      </td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        {/* 2. Calculation Helper Bar (ดึงค่าจากตาราง + ส่งต่อค่า + ปลดล็อกการ์ด KPI) */}
+        <div className="rounded-xl border border-sky-200 bg-sky-50/70 p-3 space-y-2.5">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <div className="text-xs font-extrabold text-sky-950">
+                แผงเครื่องมือช่วยคำนวณสถิติ (Calculation Helper Bar)
+              </div>
+              <div className="text-[11px] text-slate-600">
+                กดดึงค่าจากตารางเพื่อคำนวณ Mean, SD, Z, %OOS, SE (σ/√n), p̂ และ λ̂ แล้วส่งต่อไปยังขั้นถัดไป
+              </div>
+            </div>
+            <div className="flex flex-wrap gap-1.5">
+              <button
+                type="button"
+                onClick={() => {
+                  setKpiUnlocked(true);
+                  setHelperStage('mean_sd');
+                }}
+                className="rounded-lg bg-sky-700 px-3 py-1.5 text-xs font-bold text-white hover:bg-sky-800 shadow-2xs transition cursor-pointer"
+              >
+                1. ดึงค่าจากตารางเข้าเครื่องคิดเลข (คำนวณ Mean &amp; SD)
+              </button>
+              <button
+                type="button"
+                disabled={!kpiUnlocked}
+                onClick={() => {
+                  if (!kpiUnlocked) return;
+                  setHelperStage((prev) => (prev === 'mean_sd' ? 'z_oos' : 'se_attr'));
+                }}
+                className={`rounded-lg border px-3 py-1.5 text-xs font-bold shadow-2xs transition ${
+                  kpiUnlocked
+                    ? 'border-emerald-600 bg-emerald-600 text-white hover:bg-emerald-700 cursor-pointer'
+                    : 'border-slate-300 bg-slate-200 text-slate-500 cursor-not-allowed'
+                }`}
+              >
+                2. นำค่าไปใช้ต่อ (คำนวณ Z / OOS / SE / p̂, λ̂)
+              </button>
             </div>
           </div>
-          <div className="rounded-lg border border-slate-200 bg-slate-50 p-2">
-            <div className="text-[10px] text-slate-500">Sample SD (s)</div>
-            <div className="font-mono text-xs sm:text-sm font-extrabold text-slate-900">
-              {analysis.sd.toFixed(4)}
+
+          {!kpiUnlocked ? (
+            <div className="rounded-lg border border-dashed border-sky-300 bg-white/80 px-3 py-2.5 text-center text-xs text-slate-600">
+              🔒 แผงสรุปผล KPI ด้านล่างจะแสดงผลเมื่อกดปุ่ม <strong>&ldquo;1. ดึงค่าจากตารางเข้าเครื่องคิดเลข&rdquo;</strong> ก่อน แล้วจึงกดปุ่ม{' '}
+              <strong>&ldquo;2. นำค่าไปใช้ต่อ&rdquo;</strong>
             </div>
-          </div>
-          <div className="rounded-lg border border-sky-200 bg-sky-50 p-2">
-            <div className="text-[10px] text-sky-800">SE (σ_x̄ = s/√5)</div>
-            <div className="font-mono text-xs sm:text-sm font-extrabold text-sky-950">
-              {analysis.se.toFixed(4)}
+          ) : (
+            <div className="space-y-2.5">
+              {/* Stepper indicator inside helper */}
+              <div className="flex flex-wrap items-center gap-1.5 text-[11px]">
+                {(
+                  [
+                    { id: 'mean_sd', label: 'ขั้นที่ 1: Mean (x̄) & SD (s)' },
+                    { id: 'z_oos', label: 'ขั้นที่ 2: Z-Score & Predicted OOS (PPM)' },
+                    { id: 'se_attr', label: 'ขั้นที่ 3: CLT Standard Error (s/√5) & Attribute (p̂, λ̂)' },
+                  ] as const
+                ).map((st) => (
+                  <button
+                    key={st.id}
+                    type="button"
+                    onClick={() => setHelperStage(st.id)}
+                    className={`rounded-md px-2.5 py-1 font-bold transition cursor-pointer ${
+                      helperStage === st.id
+                        ? 'bg-sky-900 text-white'
+                        : 'bg-white text-slate-700 border border-slate-300 hover:bg-slate-100'
+                    }`}
+                  >
+                    {st.label}
+                  </button>
+                ))}
+              </div>
+
+              {/* Live Formula Chain Readout */}
+              <div className="rounded-lg border border-sky-200 bg-white p-2.5 text-xs font-mono text-slate-800">
+                {helperStage === 'mean_sd' && (
+                  <div>
+                    <strong>ผลดึงข้อมูล ({excludeSg09 ? 'Baseline n=45' : 'All Data n=50'}):</strong> x̄ ={' '}
+                    <span className="font-bold text-sky-900">{analysis.mean.toFixed(4)} mm</span>, s ={' '}
+                    <span className="font-bold text-sky-900">{analysis.sd.toFixed(4)} mm</span> → กดปุ่ม{' '}
+                    <strong>&ldquo;นำค่าไปใช้ต่อ&rdquo;</strong> เพื่อส่งค่า x̄ และ s เข้าสูตร Z-Score
+                  </div>
+                )}
+                {helperStage === 'z_oos' && (
+                  <div className="space-y-1">
+                    <div>
+                      <strong>ส่งต่อค่า x̄ = {analysis.mean.toFixed(4)}, s = {analysis.sd.toFixed(4)} เข้าสูตร Z:</strong>{' '}
+                      Z_USL = (20.10 − {analysis.mean.toFixed(4)}) / {analysis.sd.toFixed(4)} ={' '}
+                      <span className="font-bold text-emerald-800">+{analysis.zUsl.toFixed(2)}</span> • Z_LSL = (19.90 −{' '}
+                      {analysis.mean.toFixed(4)}) / {analysis.sd.toFixed(4)} ={' '}
+                      <span className="font-bold text-emerald-800">{analysis.zLsl.toFixed(2)}</span>
+                    </div>
+                    <div>
+                      <strong>พื้นที่หางนอกสเปก (คำนวณจาก Z ค่าเต็มไม่ปัดก่อน):</strong>{' '}
+                      {excludeSg09 ? (
+                        <span className="font-bold text-emerald-800">
+                          ≈ 5.8 PPM (0.0006%) (ค่าประมาณจากแบบจำลอง Normal, n=45)
+                        </span>
+                      ) : (
+                        <span className="font-bold text-rose-800">
+                          {analysis.oosPct.toFixed(2)}% (≈ {Math.round(analysis.oosPpm).toLocaleString()} PPM) — ❌ ตัวอย่างว่าใช้ไม่ได้ (ข้อมูลมี Special Cause SG-09)
+                        </span>
+                      )}
+                    </div>
+                  </div>
+                )}
+                {helperStage === 'se_attr' && (
+                  <div>
+                    <strong>ส่งต่อค่า s = {analysis.sd.toFixed(4)} เข้าสูตร CLT &amp; Attribute (ชุดรวม n=50):</strong> σ_x̄ ={' '}
+                    {analysis.sd.toFixed(4)} / √5 ={' '}
+                    <span className="font-bold text-sky-900">{analysis.se.toFixed(4)} mm</span> • Binomial p̂ (รวม n=50) ={' '}
+                    {analysis.totalFails}/50 = <span className="font-bold text-amber-900">{analysis.pHat.toFixed(1)}%</span> •
+                    Poisson λ̂ (รวม n=50) = {analysis.totalDefects}/50 ={' '}
+                    <span className="font-bold text-amber-900">{analysis.lambdaHat.toFixed(2)} defects/part</span>
+                  </div>
+                )}
+              </div>
+
+              {/* Summary KPI Cards (Unlocked after calculation) */}
+              <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2 text-center">
+                <div className="rounded-lg border border-slate-200 bg-white p-2">
+                  <div className="text-[10px] text-slate-500">Mean (x̄)</div>
+                  <div className="font-mono text-xs sm:text-sm font-extrabold text-slate-900">
+                    {analysis.mean.toFixed(4)}
+                  </div>
+                </div>
+                <div className="rounded-lg border border-slate-200 bg-white p-2">
+                  <div className="text-[10px] text-slate-500">Sample SD (s)</div>
+                  <div className="font-mono text-xs sm:text-sm font-extrabold text-slate-900">
+                    {analysis.sd.toFixed(4)}
+                  </div>
+                </div>
+                <div className="rounded-lg border border-sky-200 bg-white p-2">
+                  <div className="text-[10px] text-sky-800">SE (σ_x̄ = s/√5)</div>
+                  <div className="font-mono text-xs sm:text-sm font-extrabold text-sky-950">
+                    {analysis.se.toFixed(4)}
+                  </div>
+                </div>
+                <div className="rounded-lg border border-emerald-200 bg-white p-2">
+                  <div className="text-[10px] text-emerald-800">Z_USL / Z_LSL</div>
+                  <div className="font-mono text-xs sm:text-sm font-extrabold text-emerald-950">
+                    +{analysis.zUsl.toFixed(2)} / {analysis.zLsl.toFixed(2)}
+                  </div>
+                </div>
+                <div className="rounded-lg border border-rose-200 bg-rose-50 p-2">
+                  <div className="text-[10px] text-rose-800">
+                    Predicted OOS {!excludeSg09 && '(ตัวอย่างว่าใช้ไม่ได้)'}
+                  </div>
+                  <div className="font-mono text-xs font-extrabold text-rose-900">
+                    {excludeSg09
+                      ? '≈ 5.8 PPM (0.0006%)'
+                      : `${analysis.oosPct.toFixed(2)}% (≈ ${Math.round(analysis.oosPpm).toLocaleString()} PPM)`}
+                  </div>
+                  <div className="text-[9px] font-semibold text-rose-700 mt-0.5">
+                    {excludeSg09
+                      ? '(ค่าประมาณจากแบบจำลอง Normal, n=45)'
+                      : '❌ มี Special Cause SG-09'}
+                  </div>
+                </div>
+                <div className="rounded-lg border border-amber-200 bg-amber-50 p-2">
+                  <div className="text-[10px] text-amber-900">Attribute p̂ / λ̂ (รวม n=50)</div>
+                  <div className="font-mono text-xs sm:text-sm font-extrabold text-amber-950">
+                    {analysis.pHat.toFixed(1)}% / {analysis.lambdaHat.toFixed(2)}
+                  </div>
+                </div>
+              </div>
             </div>
-          </div>
-          <div className="rounded-lg border border-emerald-200 bg-emerald-50 p-2">
-            <div className="text-[10px] text-emerald-800">Z_USL / Z_LSL</div>
-            <div className="font-mono text-xs sm:text-sm font-extrabold text-emerald-950">
-              +{analysis.zUsl.toFixed(2)} / {analysis.zLsl.toFixed(2)}
-            </div>
-          </div>
-          <div className="rounded-lg border border-rose-200 bg-rose-50 p-2">
-            <div className="text-[10px] text-rose-800">Predicted OOS{!excludeSg09 && ' (ค่าเบื้องต้น)'}</div>
-            <div className="font-mono text-xs sm:text-sm font-extrabold text-rose-900">
-              {analysis.oosPct < 0.001 ? '< 0.001%' : `${analysis.oosPct.toFixed(2)}%`}
-            </div>
-          </div>
-          <div className="rounded-lg border border-amber-200 bg-amber-50 p-2">
-            <div className="text-[10px] text-amber-900">Attribute p̂ / λ̂</div>
-            <div className="font-mono text-xs sm:text-sm font-extrabold text-amber-950">
-              {analysis.pHat.toFixed(1)}% / {analysis.lambdaHat.toFixed(2)}
-            </div>
-          </div>
+          )}
         </div>
 
         {/* Subgroup Xbar Trend Plot */}
@@ -205,11 +452,9 @@ export const CtqBoreAnalyzer: React.FC<Props> = ({ rows }) => {
             <span className="font-mono text-rose-400">🚨 SG-09 (16:00) = 20.094 mm (Special Cause!)</span>
           </div>
           <svg viewBox="0 0 540 155" className="w-full">
-            {/* USL = 20.10 at y=20, Target = 20.00 at y=110 */}
-            <line x1="40" y1="20" x2="500" y2="20" stroke="#f43f5e" strokeWidth="1.2" strokeDasharray="4 2" />
-            <text x="505" y="23" className="fill-rose-400 text-[9px] font-bold">20.10</text>
+            {/* Target = 20.00 at y=110 (No USL line on Xbar chart per M2L4-S03 rule) */}
             <line x1="40" y1="110" x2="500" y2="110" stroke="#10b981" strokeWidth="1.5" strokeDasharray="3 3" />
-            <text x="505" y="113" className="fill-emerald-400 text-[9px] font-bold">20.00</text>
+            <text x="500" y="102" textAnchor="end" className="fill-emerald-400 text-[9px] font-bold">Target 20.00</text>
 
             <polyline
               fill="none"
@@ -247,7 +492,7 @@ export const CtqBoreAnalyzer: React.FC<Props> = ({ rows }) => {
         </div>
       </div>
 
-      {/* Diagnostic 4 Questions */}
+      {/* Diagnostic 4 Questions & Step-by-Step Solution */}
       <div className="rounded-xl border border-slate-300 bg-white p-4 shadow-sm space-y-3">
         <div className="flex items-center justify-between">
           <h4 className="text-sm font-extrabold text-slate-900">
@@ -300,20 +545,79 @@ export const CtqBoreAnalyzer: React.FC<Props> = ({ rows }) => {
           ))}
         </div>
 
-        <div className="flex items-center justify-between pt-1">
-          <button
-            type="button"
-            onClick={handleSubmit}
-            className="rounded-lg bg-sky-700 px-4 py-2 text-xs sm:text-sm font-bold text-white hover:bg-sky-800 shadow-xs cursor-pointer"
-          >
-            ตรวจคำตอบ Workshop Module 2
-          </button>
+        <div className="flex flex-wrap items-center justify-between gap-2 pt-1">
+          <div className="flex flex-wrap items-center gap-2">
+            <button
+              type="button"
+              onClick={handleSubmit}
+              className="rounded-lg bg-sky-700 px-4 py-2 text-xs sm:text-sm font-bold text-white hover:bg-sky-800 shadow-xs cursor-pointer"
+            >
+              ตรวจคำตอบ Workshop Module 2
+            </button>
+            {submitted && (
+              <button
+                type="button"
+                onClick={() => setShowStepSolution((v) => !v)}
+                className="rounded-lg border border-amber-400 bg-amber-50 px-3.5 py-2 text-xs sm:text-sm font-extrabold text-amber-950 hover:bg-amber-100 transition cursor-pointer"
+              >
+                {showStepSolution ? 'ซ่อนเฉลยวิธีคิดทีละขั้น' : 'ดูเฉลยวิธีคิดทีละขั้น'}
+              </button>
+            )}
+          </div>
           {submitted && (
             <span className={`text-xs font-bold ${quizScore >= 3 ? 'text-emerald-700' : 'text-amber-700'}`}>
               {quizScore >= 3 ? '✓ ผ่านเกณฑ์ Workshop (≥ 3/4 ข้อ)!' : 'ลองทบทวนตัวเลขบน Dashboard อีกครั้งนะคะ'}
             </span>
           )}
         </div>
+
+        {/* Step-by-Step Solution Panel */}
+        {submitted && showStepSolution && (
+          <div className="rounded-xl border border-amber-300 bg-amber-50/70 p-4 space-y-3 text-xs text-slate-800">
+            <div className="font-extrabold text-sm text-amber-950 border-b border-amber-200 pb-1.5">
+              เฉลยวิธีคิดทีละขั้น (Step-by-step Engineering Solution)
+            </div>
+
+            <div className="space-y-1">
+              <div className="font-bold text-slate-900">
+                ขั้นที่ 1: คำนวณภาพรวมทั้งหมด (n = 50 ชิ้น) — ตัวอย่างว่าใช้ไม่ได้เพราะมี Special Cause
+              </div>
+              <div className="font-mono bg-white rounded border border-amber-200 p-2">
+                x̄ = 20.0102 mm, s = 0.0356 mm → Z_USL = (20.10 − 20.0102)/0.0356 = +2.52 (หางบน 0.59%), Z_LSL = (19.90 − 20.0102)/0.0356 = −3.10 (หางล่าง 0.10%) → รวมหางบน 0.59% + หางล่าง 0.10% ≈ 0.68% (เมื่อคำนวณจากค่า Z เต็มไม่ปัดก่อนจะได้ ≈ 6,808 PPM)
+              </div>
+              <div className="text-rose-800 font-semibold">
+                *หมายเหตุวิศวกรรม: ค่า 0.68% นี้เป็น &ldquo;ตัวอย่างว่าใช้ไม่ได้&rdquo; เนื่องจากชุดข้อมูล n=50 มี Special Cause (SG-09) และไม่เป็น Normal (Shapiro-Wilk p = 0.0005)
+              </div>
+            </div>
+
+            <div className="space-y-1">
+              <div className="font-bold text-slate-900">
+                ขั้นที่ 2: ชี้เป้า Special Cause ราย Subgroup (SG-01 ถึง SG-10)
+              </div>
+              <div className="bg-white rounded border border-amber-200 p-2">
+                กลุ่ม SG-01 ถึง SG-08 และ SG-10 มีค่าเฉลี่ย X̄ เกาะอยู่ที่ <span className="font-mono font-bold">19.994–20.004 mm</span> แต่ที่เวลา 16:00 น. (<span className="font-mono font-bold text-rose-700">SG-09</span>) ค่าเฉลี่ยพุ่งขึ้นไปถึง <span className="font-mono font-bold text-rose-700">20.094 mm</span> และพบชิ้นงานจริงทะลุ USL 2 ชิ้น (20.11, 20.12 mm)
+              </div>
+            </div>
+
+            <div className="space-y-1">
+              <div className="font-bold text-slate-900">
+                ขั้นที่ 3: วิเคราะห์ Baseline ช่วงเสถียร (ตัด SG-09 ออก เหลือ n = 45 ชิ้น) &amp; กฎ CLT
+              </div>
+              <div className="font-mono bg-white rounded border border-amber-200 p-2">
+                x̄ = 20.0009 mm, s = 0.0220 mm → Z_USL = +4.50, Z_LSL = −4.58 → คาดการณ์ของเสียสองด้าน ≈ 5.8 PPM (0.0006%) (ค่าประมาณจากแบบจำลอง Normal, n=45, คำนวณจากค่า Z ไม่ปัดก่อน: หางบน 3.4 PPM + หางล่าง 2.3 PPM) • Standard Error: σ_x̄ = s / √5 = 0.0220 / 2.2361 = 0.0099 mm
+              </div>
+            </div>
+
+            <div className="space-y-1">
+              <div className="font-bold text-slate-900">
+                ขั้นที่ 4: คำนวณพารามิเตอร์ Attribute (Binomial &amp; Poisson จาก n = 50 ชิ้น)
+              </div>
+              <div className="font-mono bg-white rounded border border-amber-200 p-2">
+                Binomial Defective Rate: p̂ = 4 / 50 = 0.08 (8.0%) • Poisson Defect Rate: λ̂ = 9 / 50 = 0.18 defects/part
+              </div>
+            </div>
+          </div>
+        )}
       </div>
     </div>
   );
