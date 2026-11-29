@@ -1454,17 +1454,17 @@ export const ScreenStage: React.FC<Props> = ({ screen, moduleData }) => {
                   const s05Intro = s05Lines.slice(0, splitIdx).join('\n').trim();
                   const s05Details = s05Lines.slice(splitIdx).join('\n').trim();
                   return (
-                    <div className="flex flex-col gap-2 h-full w-full">
+                    <div className="flex flex-col gap-2 h-full w-full min-h-0">
                       {s05Intro && (
                         <div className="w-full shrink-0 [&_p]:mb-0.5 [&_ul]:my-0 [&_li]:my-0 text-xs sm:text-sm">
                           <MarkdownContent markdown={s05Intro} />
                         </div>
                       )}
-                      <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start w-full grow">
+                      <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch w-full grow min-h-0">
                         <div className="lg:col-span-5 [&_div.my-2\.5]:!mt-0 [&_div.my-2\.5]:!mb-1.5 [&_th]:!px-2 [&_th]:!py-1.5 [&_th]:!text-xs [&_td]:!px-2 [&_td]:!py-1 [&_td]:!text-xs [&_td]:!leading-tight [&_p]:mb-0 [&_li]:text-xs [&_li]:leading-snug">
                           {s05Details && <MarkdownContent markdown={s05Details} />}
                         </div>
-                        <div className="lg:col-span-7 [&>div]:!p-3 [&>div]:!space-y-2 [&_div.h-56]:!h-40 [&>div>p]:!p-2 [&>div>p]:!text-xs [&>div>p]:!leading-snug">
+                        <div className="lg:col-span-7 h-full min-h-0 flex flex-col [&>div]:!p-3 [&>div]:!space-y-2 [&>div>p]:!p-2 [&>div>p]:!text-xs [&>div>p]:!leading-snug">
                           <ScatterPlotChart rows={moduleData.workshops.dimensionsAndDefects ?? []} />
                         </div>
                       </div>
@@ -1472,11 +1472,11 @@ export const ScreenStage: React.FC<Props> = ({ screen, moduleData }) => {
                   );
                 })()
               ) : screen.screenId === 'M1L4-S06' ? (
-                <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start h-full w-full">
+                <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch h-full w-full min-h-0">
                   <div className="lg:col-span-5">
                     {cleanMarkdown && <MarkdownContent markdown={cleanMarkdown} />}
                   </div>
-                  <div className="lg:col-span-7">
+                  <div className="lg:col-span-7 h-full min-h-0 flex flex-col">
                     <RunChart rows={moduleData.workshops.dimensionsAndDefects ?? []} />
                   </div>
                 </div>
