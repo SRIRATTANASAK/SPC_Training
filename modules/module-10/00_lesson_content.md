@@ -101,13 +101,13 @@
 
 # LESSON M10-L4: Case 4 — PPAP Process Release Study (`Ppk >= 1.67`) & Graduation (`10.4`)
 
-## M10L4-S01 — Case 4 Brief: PPAP ตามข้อกำหนดลูกค้า (ยังไม่ได้ยืนยันจากต้นฉบับ) Run-at-Rate (`100` Parts)
+## M10L4-S01 — Case 4 Brief: PPAP Run-at-Rate (`100` Parts)
 `<Asset id="AST-M10-011" />`
 - **โจทย์โรงงาน:** ทดสอบเดินเครื่องผลิตจริงก่อนส่งมอบลูกค้า (**PPAP Initial Process Study / Run-at-Rate**) งาน `Bracket Width` — Spec **`50.000 ± 0.100 mm`** (`LSL = 49.900`, `USL = 50.100`), เก็บ `20 Subgroups × 5 = 100` ชิ้น ([data/case4_ppap_release_ppk.csv](data/case4_ppap_release_ppk.csv))
 
 ## M10L4-S02 — Checking the 3 Prerequisite Gates Before Releasing `Ppk`
 `<Asset id="AST-M10-012" />`
-- ก่อนคำนวณ $P_{pk}$ ส่งลูกค้า ต้องผ่าน **3 ด่านบังคับ (PPAP ตามข้อกำหนดลูกค้า (ยังไม่ได้ยืนยันจากต้นฉบับ))**:
+- ก่อนคำนวณ $P_{pk}$ ส่งลูกค้า ต้องผ่าน **3 ด่านบังคับสำหรับ PPAP** ตามข้อกำหนดลูกค้า ซึ่งยังไม่ได้ยืนยันจากต้นฉบับ:
   1. **MSA Gate:** `%GRR < 10%` (ผ่าน!)
   2. **Stability Gate:** พล็อต `X̄-R` Chart ทั้ง `20` กลุ่มต้อง **`0` OOC** (ผ่าน!)
   3. **Normality Gate:** ข้อมูล `100` ชิ้นแจกแจงปกติ (ผ่าน!)
@@ -117,7 +117,7 @@
 - **ผลคำนวณจาก `100` ชิ้น:**
   - $\bar{X} = \mathbf{50.0019\text{ mm}}$, $s_{\text{overall}} = \mathbf{0.01322\text{ mm}}$
   - $P_{pu} = \frac{50.100 - 50.0019}{3 \times 0.01322} = 2.474$, $\quad P_{pl} = \frac{50.0019 - 49.900}{3 \times 0.01322} = 2.569$
-  - **$P_{pk} = \mathbf{2.474} \ge 1.67$** → **APPROVED FOR PPAP RELEASE!** *(เกณฑ์ `1.67` ตามข้อกำหนดลูกค้า/PPAP (ยังไม่ได้ยืนยันจากต้นฉบับ))* (ส่งมอบไลน์ผลิตจริงและลดความถี่คุมเป็น Ongoing `Cpk >= 1.33` บน Control Plan)
+  - **$P_{pk} = \mathbf{2.474} \ge 1.67$** → **APPROVED FOR PPAP RELEASE!** สมมติว่าลูกค้าอนุมัติ · เกณฑ์ `1.67` เป็นข้อกำหนดลูกค้าสำหรับ PPAP ซึ่งยังไม่ได้ยืนยันจากต้นฉบับ · ส่งมอบเข้าไลน์ผลิตจริงและติดตาม Ongoing `Cpk >= 1.33` ตาม Control Plan
 
 ## M10L4-S04 — Interactive Capstone Case 4 Dashboard (`PPAP Release`)
 `<Interactive id="INT-M10-L4-01" />`

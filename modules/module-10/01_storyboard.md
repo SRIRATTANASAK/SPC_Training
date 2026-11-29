@@ -112,7 +112,7 @@
 
 # LESSON M10-L4: Case 4 — PPAP Release (`Ppk >= 1.67`) & Graduation (`10.4`)
 
-## Screen M10L4-S01 — Case 4 Brief: PPAP ตามข้อกำหนดลูกค้า (ยังไม่ได้ยืนยันจากต้นฉบับ) Run-at-Rate (`100` Parts)
+## Screen M10L4-S01 — Case 4 Brief: PPAP Run-at-Rate (`100` Parts)
 - **Learning Objective:** เข้าใจโจทย์ PPAP Release (`Bracket Width 50.000 ± 0.100 mm`)
 - **Duration:** 30s | **Asset ID:** `AST-M10-011` | **Voice Over:** `AUD-M10L4-S01`
 - **Layout:** PPAP Brief + CSV Preview
@@ -123,7 +123,7 @@
 - **Layout:** 3-Gate Checklist
 
 ## Screen M10L4-S03 — Case 4 Calculation & Release Decision (`Ppk = 2.474`)
-- **Learning Objective:** คำนวณ `Ppk = 2.474 >= 1.67` และอนุมัติ **PPAP Release** (เกณฑ์ตามข้อกำหนดลูกค้า/PPAP (ยังไม่ได้ยืนยันจากต้นฉบับ))
+- **Learning Objective:** คำนวณ `Ppk = 2.474 >= 1.67` และอนุมัติ **PPAP Release** · เกณฑ์ตามข้อกำหนดลูกค้าหรือ PPAP ซึ่งยังไม่ได้ยืนยันจากต้นฉบับ
 - **Duration:** 35s | **Asset ID:** `AST-M10-013` | **Voice Over:** `AUD-M10L4-S03`
 - **Layout:** PPAP Approval Scorecard
 

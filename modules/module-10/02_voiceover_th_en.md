@@ -148,13 +148,13 @@
 
 ## LESSON M10-L4: Case 4 — PPAP Release (`Ppk >= 1.67`) & Graduation
 
-### AUD-M10L4-S01 (30 sec) — Case 4 Brief: PPAP ตามข้อกำหนดลูกค้า (ยังไม่ได้ยืนยันจากต้นฉบับ) Run-at-Rate
+### AUD-M10L4-S01 (30 sec) — Case 4 Brief: PPAP Run-at-Rate
 - **Display Script (TH):**  
   **Case 4 บททดสอบสุดท้าย** คือการทำ **PPAP Initial Process Study** งาน `Bracket Width` (`50.000 ± 0.100 mm`) เก็บ 100 ชิ้น (`20 × 5`) เพื่อตัดสินใจอนุมัติเปิดสายผลิต
 - **TTS Clean Script (TH):**  
   เคส 4 บททดสอบสุดท้าย คือการทำ พีแพป อินิเชียล โพรเซส สตัดดี้ งาน แบร็กเกต วิดธ์ 50.000 บวกลบ 0.100 มิลลิเมตร เก็บ 100 ชิ้น 20 คูณ 5 เพื่อตัดสินใจอนุมัติเปิดสายผลิต
 - **EN Reference:**  
-  Case 4 evaluates a 100-piece AIAG PPAP Initial Process Study for Bracket Width at 50.000 plus or minus 0.100 millimeters.
+  Case 4 evaluates a 100-piece PPAP Initial Process Study for Bracket Width at 50.000 plus or minus 0.100 millimeters.
 
 ### AUD-M10L4-S02 (35 sec) — Checking the 3 Prerequisite Gates
 - **Display Script (TH):**  

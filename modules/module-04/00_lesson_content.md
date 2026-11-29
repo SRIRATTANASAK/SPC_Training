@@ -157,7 +157,7 @@ $$P_p = \frac{\text{USL} - \text{LSL}}{6 s_{\text{overall}}}, \qquad P_{pk} = \m
 ## M4L4-S02 — เกณฑ์ Capability ตามข้อกำหนดลูกค้า/PPAP (Automotive)
 `<Asset id="AST-M4-015" />`
 
-| ช่วงการประเมิน (ตามข้อกำหนดลูกค้า/PPAP (ยังไม่ได้ยืนยันจากต้นฉบับ)) | ดัชนีที่ใช้ | เกณฑ์ (ลูกค้า/PPAP) | การดำเนินการเมื่อไม่ผ่าน |
+| ตามข้อกำหนดลูกค้าหรือ PPAP ซึ่งยังไม่ได้ยืนยันจากต้นฉบับ | ดัชนีที่ใช้ | เกณฑ์ (ลูกค้า/PPAP) | การดำเนินการเมื่อไม่ผ่าน |
 |---|---|---|---|
 | **Initial Process Study / PPAP Release** (Short-term 25+ Subgroups / ≥ 100 ชิ้น) | **$P_{pk}$** | **≥ 1.67** (ผ่าน)<br>`1.33 – 1.67` (มีเงื่อนไข)<br>`< 1.33` (ไม่ผ่าน) | ถ้า `1.33–1.67` หรือ `< 1.33`: ต้องทำ Containment (เช่น 100% Sorting / Poka-Yoke) + Corrective Action Plan ส่งลูกค้าอนุมัติ |
 | **Ongoing Production Monitoring** (กระบวนการเดินเสถียรแล้ว) | **$C_{pk}$** | **≥ 1.33** (ทั่วไป)<br>**≥ 1.67** (CC / SC สำคัญ) | ปรับปรุง Centering / ลดความแปรปรวน + คงความถี่ SPC ใน Control Plan |
@@ -191,7 +191,7 @@ $$P_p = \frac{\text{USL} - \text{LSL}}{6 s_{\text{overall}}}, \qquad P_{pk} = \m
 | **เมื่อออกนอกการควบคุม / ไม่ผ่านเกณฑ์** | Containment + Action Plan ตามข้อกำหนดลูกค้า | OCAP + สืบสาเหตุ + แก้ไขตามความเหมาะสม (p.9) |
 
 - **เกณฑ์อ้างอิง** — ISQC p.354: กระบวนการเดิม `1.33` · กระบวนการใหม่หรือ critical เดิม `1.50` · critical ใหม่ `1.67` · สเปกด้านเดียว `1.25 / 1.45 / 1.60`
-- **Traffic Light (ตามข้อกำหนดลูกค้า/PPAP (ยังไม่ได้ยืนยันจากต้นฉบับ)):** **`≥ 1.67` (Release / Green)** | **`1.33 – 1.66` (Conditional: Containment + Action / Amber)** | **`< 1.33` (Hold / Reject & OCAP / Red)**
+- **Traffic Light** ตามข้อกำหนดลูกค้าหรือ PPAP ซึ่งยังไม่ได้ยืนยันจากต้นฉบับ: **`≥ 1.67` (Release / Green)** | **`1.33 – 1.66` (Conditional: Containment + Action / Amber)** | **`< 1.33` (Hold / Reject & OCAP / Red)**
 
 ## M4L4-S05 — Interactive Release Gate Decision Simulator
 `<Interactive id="INT-M4-L4-01" />`

@@ -405,7 +405,7 @@
       "screenId": "M10L4-S01",
       "lessonId": "M10-L4",
       "lessonTitle": "Case 4 — PPAP Process Release Study (Ppk >= 1.67) & Graduation",
-      "title": "Case 4 Brief: PPAP ตามข้อกำหนดลูกค้า (ยังไม่ได้ยืนยันจากต้นฉบับ) Run-at-Rate (`100` Parts)",
+      "title": "Case 4 Brief: PPAP Run-at-Rate (`100` Parts)",
       "markdown": "- **โจทย์โรงงาน:** ทดสอบเดินเครื่องผลิตจริงก่อนส่งมอบลูกค้า (**PPAP Initial Process Study / Run-at-Rate**) งาน `Bracket Width` — Spec **`50.000 ± 0.100 mm`** (`LSL = 49.900`, `USL = 50.100`), เก็บ `20 Subgroups × 5 = 100` ชิ้น ([data/case4_ppap_release_ppk.csv](data/case4_ppap_release_ppk.csv))",
       "interactiveIds": [],
       "assetIds": [
@@ -417,7 +417,7 @@
         "duration": "30 sec",
         "displayScriptTh": "Case 4 บททดสอบสุดท้าย คือการทำ PPAP Initial Process Study งาน `Bracket Width` (`50.000 ± 0.100 mm`) เก็บ 100 ชิ้น (`20 × 5`) เพื่อตัดสินใจอนุมัติเปิดสายผลิต",
         "ttsCleanTh": "เคส 4 บททดสอบสุดท้าย คือการทำ พีแพป อินิเชียล โพรเซส สตัดดี้ งาน แบร็กเกต วิดธ์ 50.000 บวกลบ 0.100 มิลลิเมตร เก็บ 100 ชิ้น 20 คูณ 5 เพื่อตัดสินใจอนุมัติเปิดสายผลิต",
-        "enReference": "Case 4 evaluates a 100-piece AIAG PPAP Initial Process Study for Bracket Width at 50.000 plus or minus 0.100 millimeters."
+        "enReference": "Case 4 evaluates a 100-piece PPAP Initial Process Study for Bracket Width at 50.000 plus or minus 0.100 millimeters."
       },
       "prevScreenId": "M10L3-S05",
       "nextScreenId": "M10L4-S02"
@@ -428,7 +428,7 @@
       "lessonId": "M10-L4",
       "lessonTitle": "Case 4 — PPAP Process Release Study (Ppk >= 1.67) & Graduation",
       "title": "Checking the 3 Prerequisite Gates Before Releasing `Ppk`",
-      "markdown": "- ก่อนคำนวณ $P_{pk}$ ส่งลูกค้า ต้องผ่าน **3 ด่านบังคับ (PPAP ตามข้อกำหนดลูกค้า (ยังไม่ได้ยืนยันจากต้นฉบับ))**:\n  1. **MSA Gate:** `%GRR < 10%` (ผ่าน!)\n  2. **Stability Gate:** พล็อต `X̄-R` Chart ทั้ง `20` กลุ่มต้อง **`0` OOC** (ผ่าน!)\n  3. **Normality Gate:** ข้อมูล `100` ชิ้นแจกแจงปกติ (ผ่าน!)",
+      "markdown": "- ก่อนคำนวณ $P_{pk}$ ส่งลูกค้า ต้องผ่าน **3 ด่านบังคับสำหรับ PPAP** ตามข้อกำหนดลูกค้า ซึ่งยังไม่ได้ยืนยันจากต้นฉบับ:\n  1. **MSA Gate:** `%GRR < 10%` (ผ่าน!)\n  2. **Stability Gate:** พล็อต `X̄-R` Chart ทั้ง `20` กลุ่มต้อง **`0` OOC** (ผ่าน!)\n  3. **Normality Gate:** ข้อมูล `100` ชิ้นแจกแจงปกติ (ผ่าน!)",
       "interactiveIds": [],
       "assetIds": [
         "AST-M10-012"
@@ -450,7 +450,7 @@
       "lessonId": "M10-L4",
       "lessonTitle": "Case 4 — PPAP Process Release Study (Ppk >= 1.67) & Graduation",
       "title": "Case 4 Calculation & Release Decision (`Ppk = 2.474`)",
-      "markdown": "- **ผลคำนวณจาก `100` ชิ้น:**\n  - $\\bar{X} = \\mathbf{50.0019\\text{ mm}}$, $s_{\\text{overall}} = \\mathbf{0.01322\\text{ mm}}$\n  - $P_{pu} = \\frac{50.100 - 50.0019}{3 \\times 0.01322} = 2.474$, $\\quad P_{pl} = \\frac{50.0019 - 49.900}{3 \\times 0.01322} = 2.569$\n  - **$P_{pk} = \\mathbf{2.474} \\ge 1.67$** → **APPROVED FOR PPAP RELEASE!** *(เกณฑ์ `1.67` ตามข้อกำหนดลูกค้า/PPAP (ยังไม่ได้ยืนยันจากต้นฉบับ))* (ส่งมอบไลน์ผลิตจริงและลดความถี่คุมเป็น Ongoing `Cpk >= 1.33` บน Control Plan)",
+      "markdown": "- **ผลคำนวณจาก `100` ชิ้น:**\n  - $\\bar{X} = \\mathbf{50.0019\\text{ mm}}$, $s_{\\text{overall}} = \\mathbf{0.01322\\text{ mm}}$\n  - $P_{pu} = \\frac{50.100 - 50.0019}{3 \\times 0.01322} = 2.474$, $\\quad P_{pl} = \\frac{50.0019 - 49.900}{3 \\times 0.01322} = 2.569$\n  - **$P_{pk} = \\mathbf{2.474} \\ge 1.67$** → **APPROVED FOR PPAP RELEASE!** สมมติว่าลูกค้าอนุมัติ · เกณฑ์ `1.67` เป็นข้อกำหนดลูกค้าสำหรับ PPAP ซึ่งยังไม่ได้ยืนยันจากต้นฉบับ · ส่งมอบเข้าไลน์ผลิตจริงและติดตาม Ongoing `Cpk >= 1.33` ตาม Control Plan",
       "interactiveIds": [],
       "assetIds": [
         "AST-M10-013"
@@ -1337,12 +1337,12 @@
       "question": "จากข้อมูล `100` ชิ้นใน **Case 4** (`50.000 ± 0.100 mm`) ได้ $\\bar{X} = 50.0019$, $s_{\\text{overall}} = 0.01322$ ค่า **`Ppk`** ที่คำนวณได้คือเท่าใด",
       "choices": {
         "A": "`1.20`",
-        "B": "**`2.474` (`>= 1.67` → APPROVED!)**",
+        "B": "**`2.474`**",
         "C": "`0.85`",
         "D": "`5.00`"
       },
       "correct": "B",
-      "explanation": "$\\min((50.100-50.0019)/(3\\times 0.01322), \\dots) = 2.474$"
+      "explanation": "$\\min((50.100-50.0019)/(3\\times 0.01322), \\dots) = 2.474$ · ถึงเกณฑ์ที่ Case นี้สมมติ `Ppk ≥ 1.67` (ยังไม่ได้ยืนยันจากคู่มือ PPAP)"
     },
     {
       "id": "M10-Q049",
@@ -1350,15 +1350,15 @@
       "bloom": "Evaluate",
       "difficulty": "Medium",
       "type": "MC",
-      "question": "เมื่อ **Case 4** ผ่าน `Ppk = 2.474 >= 1.67` แล้ว การตัดสินใจในขั้นถัดไปคือข้อใด",
+      "question": "**Case 4** ได้ `Ppk = 2.474` ซึ่งถึงเกณฑ์ลูกค้าที่สมมติ `Ppk ≥ 1.67` (ยังไม่ได้ยืนยันจากคู่มือ PPAP) และผ่าน 3 ด่าน (MSA, Stability, Normality) การดำเนินการขั้นถัดไปคือข้อใด",
       "choices": {
         "A": "ปิดโรงงาน",
-        "B": "**อนุมัติ PPAP Release เข้าสู่สายผลิตจริง และปรับแผนคุมต่อเนื่องเป็น Ongoing SPC (`Cpk >= 1.33`) ใน Control Plan**",
+        "B": "**เสนอผลเพื่อขออนุมัติ PPAP ตามข้อกำหนดลูกค้า เมื่อได้รับอนุมัติจึงผลิตจริง และติดตามต่อเนื่องด้วย SPC ตาม Control Plan**",
         "C": "ยกเลิก Control Plan",
         "D": "เปลี่ยน Spec ให้แคบลงเอง"
       },
       "correct": "B",
-      "explanation": "เชื่อม PPAP สู่ Mass Production"
+      "explanation": "ค่าดัชนีที่ถึงเกณฑ์เป็นหลักฐานประกอบ การอนุมัติเป็นไปตามข้อกำหนดลูกค้า หลังอนุมัติยังต้องติดตามความเสถียรและความสามารถ (Case นี้สมมติ Ongoing `Cpk ≥ 1.33`)"
     },
     {
       "id": "M10-Q050",
