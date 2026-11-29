@@ -1,6 +1,31 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { InlineMarkdown } from '../MarkdownContent';
 import type { DimensionDefectRow } from '../../lib/types';
+
+const useSvgBoxSize = (defaultW: number, defaultH: number) => {
+  const ref = useRef<SVGSVGElement | null>(null);
+  const [size, setSize] = useState({ w: defaultW, h: defaultH });
+
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const update = () => {
+      const rect = el.getBoundingClientRect();
+      const w = Math.round(rect.width);
+      const h = Math.round(rect.height);
+      if (w > 0 && h > 0) {
+        setSize((prev) => (prev.w === w && prev.h === h ? prev : { w, h }));
+      }
+    };
+    update();
+    if (typeof ResizeObserver === 'undefined') return;
+    const ro = new ResizeObserver(() => update());
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
+
+  return { ref, w: Math.max(220, size.w), h: Math.max(130, size.h) };
+};
 
 // -------------------------------------------------------------
 // ข้อมูลจริงจาก workshop_m1_dimensions_and_defects.csv (ส่งผ่าน moduleData.workshops)
@@ -50,16 +75,21 @@ export const boxStats = (values: number[]) => {
   };
 };
 
-// โครงการ์ดกราฟมาตรฐาน: หัวเรื่อง → พื้นที่กราฟสูงเท่ากัน → กล่องคำอธิบายตำแหน่งเดียวกัน
+// โครงการ์ดกราฟมาตรฐาน: หัวเรื่อง → พื้นที่กราฟสูงเท่ากัน (หรือยืดเต็มพื้นที่เมื่อ fill=true) → กล่องคำอธิบายตำแหน่งเดียวกัน
 const ChartCard: React.FC<{
   label: string;
   title: string;
   badge: string;
   explanation: React.ReactNode;
+  fill?: boolean;
   children: React.ReactNode;
-}> = ({ label, title, badge, explanation, children }) => (
-  <div className="rounded-xl border border-sky-300 bg-white p-4 shadow-sm space-y-3">
-    <div className="flex items-center justify-between gap-2">
+}> = ({ label, title, badge, explanation, fill = false, children }) => (
+  <div
+    className={`rounded-xl border border-sky-300 bg-white p-4 shadow-sm space-y-3${
+      fill ? ' flex flex-col h-full min-h-0' : ''
+    }`}
+  >
+    <div className={`flex items-center justify-between gap-2${fill ? ' shrink-0' : ''}`}>
       <div>
         <span className="text-xs font-bold uppercase tracking-wider text-sky-700">{label}</span>
         <h4 className="text-sm font-bold text-slate-900">{title}</h4>
@@ -68,8 +98,18 @@ const ChartCard: React.FC<{
         {badge}
       </span>
     </div>
-    <div className="h-56 rounded-xl border border-sky-200 bg-sky-50/50 p-2">{children}</div>
-    <p className="rounded-lg border border-sky-200 bg-sky-50 p-3 text-xs sm:text-sm leading-relaxed text-slate-800">
+    <div
+      className={`${
+        fill ? 'flex-1 min-h-[160px]' : 'h-56'
+      } rounded-xl border border-sky-200 bg-sky-50/50 p-2`}
+    >
+      {children}
+    </div>
+    <p
+      className={`${
+        fill ? 'shrink-0 ' : ''
+      }rounded-lg border border-sky-200 bg-sky-50 p-3 text-xs sm:text-sm leading-relaxed text-slate-800`}
+    >
       {explanation}
     </p>
   </div>
@@ -439,12 +479,12 @@ export const Workshop2DataPreview: React.FC<{ rows: CsvRow[] }> = ({ rows }) => 
 // =============================================================
 // 4. M1L4-S02: Histogram Shapes synced with narration
 // =============================================================
-// startAt = สัดส่วนของความยาวเสียง (0–1) ที่บทบรรยายเริ่มพูดถึงรูปร่างนั้น
-// เวลามาจาก word_times/AUD-M1L4-S02_words.csv (STT ของ AUD-M1L4-S02.mp3 ความยาว 18.65 s) ต้องตรวจซ้ำถ้าสร้างเสียงใหม่
+// startAt = สัดส่วนของความยาวเสียง (0–1, ทศนิยม 3 ตำแหน่ง) ที่บทบรรยายเริ่มพูดถึงรูปร่างนั้น
+// เวลามาจากไฟล์เสียงใหม่ M1_fix4_audio_2026-11-29/final/AUD-M1L4-S02.mp3 (ความยาว 27.49 s, วัดช่วงหยุดด้วย ffmpeg silencedetect -35dB/-40dB; รอถอด word_times.py เมื่ออนุมัติ faster-whisper)
 const HISTOGRAM_SHAPES = [
   {
     key: 'bell',
-    // 0 = เริ่มเสียง (0.00 s) คงค่าเดิม
+    // 0 = 0.00 s / 27.49 s (เริ่มแทร็ก AUD-M1L4-S02.mp3)
     startAt: 0,
     tab: 'ระฆังคว่ำ (ตรงเป้า)',
     name: 'Normal / Bell-shaped',
@@ -454,8 +494,8 @@ const HISTOGRAM_SHAPES = [
   },
   {
     key: 'skewed',
-    // 0.43 = 7.98 s / 18.65 s · word_times/AUD-M1L4-S02_words.csv: คำ "เบ้ซ้าย" เริ่ม 7.98 s (STT ถอดเป็น "B-Side")
-    startAt: 0.43,
+    // 0.280 = 7.71 s / 27.49 s · AUD-M1L4-S02.mp3: คำ "เบ้ซ้ายหรือเบ้ขวา" เริ่มหลังช่วงเงียบ 7.62–7.71 s
+    startAt: 0.280,
     tab: 'เบ้ซ้าย/ขวา',
     name: 'Skewed (Right/Left)',
     look: 'หางยาวข้างเดียว',
@@ -464,13 +504,24 @@ const HISTOGRAM_SHAPES = [
   },
   {
     key: 'cliff',
-    // 0.52 = 9.76 s / 18.65 s · word_times/AUD-M1L4-S02_words.csv: วลี "และถ้าเห็น" เริ่ม 9.76 s
-    startAt: 0.52,
+    // 0.340 = 9.35 s / 27.49 s · AUD-M1L4-S02.mp3: วลี "และถ้าเห็น ฮิสโตแกรม ขอบตัดตรงเหมือนหน้าผา" เริ่มหลังช่วงเงียบ 8.99–9.35 s
+    startAt: 0.340,
     tab: 'หน้าผา (Cliff)',
     name: 'Cliff / Truncated',
     look: 'ขอบตัดตรงเป็นหน้าผา',
     cause: 'มีการคัดงานเสีย (100% Sorting) ทิ้งไปก่อนบันทึกข้อมูล!',
     bars: [2, 4, 7, 10, 12, 0, 0],
+  },
+  {
+    key: 'bimodal',
+    // 0.629 = 17.30 s / 27.49 s · AUD-M1L4-S02.mp3: วลี "ส่วนกราฟสองยอด หรือ ไบโมดอล" เริ่มหลังช่วงเงียบ 16.66–17.30 s
+    startAt: 0.629,
+    tab: 'สองยอด (Bimodal)',
+    name: 'Bimodal',
+    look: 'สองยอด',
+    cause:
+      'มีแท่งสูงสุด 2 แท่งแยกกันชัดเจน และมีร่อง (Valley) ตรงกลางต่ำกว่ายอดที่เตี้ยกว่าอย่างเห็นได้ชัด → สงสัยข้อมูล 2 แหล่งปนกัน (เครื่อง/กะ/Cavity/ผู้วัด) · วิธีตรวจ: แยกข้อมูลตามแหล่ง (Stratify) แล้ววาดใหม่ ถ้าแต่ละกลุ่มกลับเป็นยอดเดียว = ยืนยันว่าเป็นการปนกัน',
+    bars: [3, 9, 5, 2, 5, 10, 3],
   },
 ] as const;
 
@@ -493,7 +544,7 @@ export const HistogramChart: React.FC<{ audioTime?: number; audioDuration?: numb
         <span className="text-xs font-bold uppercase tracking-wider text-sky-700">Histogram (ฮิสโตแกรม)</span>
         <h4 className="text-sm font-bold text-slate-900">รูปร่างการกระจายตัวของข้อมูล</h4>
       </div>
-      <div className="flex gap-1 rounded-lg bg-sky-50 p-1 text-xs">
+      <div className="grid grid-cols-2 sm:flex gap-1 rounded-lg bg-sky-50 p-1 text-xs">
         {HISTOGRAM_SHAPES.map((s) => (
           <button
             key={s.key}
@@ -509,7 +560,7 @@ export const HistogramChart: React.FC<{ audioTime?: number; audioDuration?: numb
         ))}
       </div>
 
-      <div className="h-48 w-full flex items-end justify-between gap-1 rounded-xl border border-sky-200 bg-sky-50/50 px-4 pt-4">
+      <div className="h-32 w-full flex items-end justify-between gap-1 rounded-xl border border-sky-200 bg-sky-50/50 px-4 pt-4">
         {shape.bars.map((v, i) => (
           <div
             key={i}
@@ -742,6 +793,7 @@ export const ParetoChart: React.FC<{ rows: CsvRow[] }> = ({ rows }) => {
 // 7. M1L4-S05: Scatter Plot
 // =============================================================
 export const ScatterPlotChart: React.FC<{ rows: CsvRow[] }> = ({ rows }) => {
+  const { ref: svgRef, w: W, h: H } = useSvgBoxSize(400, 190);
   const samples = toSamples(rows);
   const n = samples.length || 1;
   const meanX = samples.reduce((a, s) => a + s.temp, 0) / n;
@@ -755,12 +807,20 @@ export const ScatterPlotChart: React.FC<{ rows: CsvRow[] }> = ({ rows }) => {
   const temps = samples.map((s) => s.temp);
   const minT = samples.length ? Math.min(...temps) : 0;
   const maxT = samples.length ? Math.max(...temps) : 1;
-  const xOf = (t: number) => 62 + ((t - minT) / (maxT - minT || 1)) * 320;
-  // แกน Y 49.96–50.16 mm เว้นขอบให้จุดไม่ล้น
-  const yOf = (d: number) => 150 - ((d - 49.96) / 0.2) * 135;
+  const xLeft = 62;
+  const xRight = W - 18;
+  const xOf = (t: number) => xLeft + ((t - minT) / (maxT - minT || 1)) * (xRight - xLeft);
+  // แกน Y 49.96–50.16 mm ปรับตามความสูงกรอบจริงโดยเว้นขอบให้จุดและป้ายไม่ล้น
+  const yTop = 8;
+  const yAxisBottom = H - 30;
+  const plotTop = yTop + 7;
+  const plotBottom = yAxisBottom - 10;
+  const yOf = (d: number) => plotBottom - ((d - 49.96) / 0.2) * (plotBottom - plotTop);
+  const yMid = Math.round((yTop + yAxisBottom) / 2);
 
   return (
     <ChartCard
+      fill
       label="Scatter Plot (แผนภาพการกระจาย)"
       title="ความสัมพันธ์ระหว่าง อุณหภูมิแม่พิมพ์ vs ขนาดเพลา"
       badge={`r = ${r >= 0 ? '+' : ''}${r.toFixed(4)}`}
@@ -774,20 +834,20 @@ export const ScatterPlotChart: React.FC<{ rows: CsvRow[] }> = ({ rows }) => {
         </>
       }
     >
-      <svg viewBox="0 0 400 190" className="w-full h-full">
-        <line x1="50" y1="160" x2="392" y2="160" stroke="#64748b" strokeWidth="1.5" />
-        <line x1="50" y1="8" x2="50" y2="160" stroke="#64748b" strokeWidth="1.5" />
+      <svg ref={svgRef} viewBox={`0 0 ${W} ${H}`} className="w-full h-full">
+        <line x1="50" y1={yAxisBottom} x2={W - 8} y2={yAxisBottom} stroke="#64748b" strokeWidth="1.5" />
+        <line x1="50" y1={yTop} x2="50" y2={yAxisBottom} stroke="#64748b" strokeWidth="1.5" />
         {[50.0, 50.05, 50.1, 50.15].map((v) => (
-          <text key={v} x="46" y={yOf(v) + 3} textAnchor="end" fill="#475569" fontSize="9">
+          <text key={v} x="46" y={yOf(v) + 3} textAnchor="end" fill="#475569" fontSize="6.8px">
             {v.toFixed(2)}
           </text>
         ))}
-        <text x={xOf(minT)} y="172" textAnchor="middle" fill="#475569" fontSize="9">{minT}</text>
-        <text x={xOf(maxT)} y="172" textAnchor="middle" fill="#475569" fontSize="9">{maxT}</text>
-        <text x="220" y="185" textAnchor="middle" fill="#334155" fontSize="10" fontWeight="bold">
+        <text x={xOf(minT)} y={yAxisBottom + 12} textAnchor="middle" fill="#475569" fontSize="6.8px">{minT}</text>
+        <text x={xOf(maxT)} y={yAxisBottom + 12} textAnchor="middle" fill="#475569" fontSize="6.8px">{maxT}</text>
+        <text x={Math.round((50 + W - 8) / 2)} y={H - 5} textAnchor="middle" fill="#334155" fontSize="7.5px" fontWeight="bold">
           อุณหภูมิแม่พิมพ์ Mold Temp (°C: {minT}–{maxT})
         </text>
-        <text x="12" y="84" textAnchor="middle" fill="#334155" fontSize="9" fontWeight="bold" transform="rotate(-90 12 84)">
+        <text x="12" y={yMid} textAnchor="middle" fill="#334155" fontSize="6.8px" fontWeight="bold" transform={`rotate(-90 12 ${yMid})`}>
           ขนาด (mm)
         </text>
 
@@ -821,12 +881,20 @@ export const ScatterPlotChart: React.FC<{ rows: CsvRow[] }> = ({ rows }) => {
 // 8. M1L4-S06: Run Chart
 // =============================================================
 export const RunChart: React.FC<{ rows: CsvRow[] }> = ({ rows }) => {
+  const { ref: svgRef, w: W, h: H } = useSvgBoxSize(460, 190);
   const samples = toSamples(rows);
-  const xOf = (idx: number) => 40 + (idx / Math.max(samples.length - 1, 1)) * 330;
-  // แกน Y 49.94–50.15 mm ภายในพื้นที่ y = 25..170 (เว้นขอบให้จุดไม่ล้น)
-  const yOf = (d: number) => 170 - ((d - 49.94) / 0.21) * 145;
+  const xLeft = 40;
+  const xRight = W - 90;
+  const xOf = (idx: number) => xLeft + (idx / Math.max(samples.length - 1, 1)) * (xRight - xLeft);
+  // แกน Y 49.94–50.15 mm ปรับตามความสูงกรอบจริงภายใน y = 25..(H-20)
+  const plotTop = 25;
+  const plotBottom = H - 20;
+  const yOf = (d: number) => plotBottom - ((d - 49.94) / 0.21) * (plotBottom - plotTop);
   const firstB = samples.findIndex((s) => s.mc === 'MC-B');
   const split = firstB > 0 ? (xOf(firstB - 1) + xOf(firstB)) / 2 : null;
+  const midX = split ?? (xLeft + xRight) / 2;
+  const mcAX = W < 360 ? Math.round(W * 0.26) : Math.round((xLeft + midX) / 2);
+  const mcBX = W < 360 ? Math.round(W * 0.74) : Math.round((midX + xRight) / 2);
   const range = (mc: string) => {
     const group = samples.filter((s) => s.mc === mc);
     return group.length ? `${group[0].time}–${group[group.length - 1].time}` : '';
@@ -834,6 +902,7 @@ export const RunChart: React.FC<{ rows: CsvRow[] }> = ({ rows }) => {
 
   return (
     <ChartCard
+      fill
       label="Run Chart (กราฟแสดงแนวโน้มตามเวลา)"
       title="ตรวจจับแนวโน้ม Upward Drift (ขนาดค่อยๆ ไหลสูงขึ้น)"
       badge="Time-Ordered"
@@ -846,28 +915,28 @@ export const RunChart: React.FC<{ rows: CsvRow[] }> = ({ rows }) => {
         </>
       }
     >
-      <svg viewBox="0 0 460 190" className="w-full h-full">
-        <rect x="25" y="4" width="432" height="182" fill="#ffffff" rx="6" />
+      <svg ref={svgRef} viewBox={`0 0 ${W} ${H}`} className="w-full h-full">
+        <rect x="25" y="4" width={W - 28} height={H - 8} fill="#ffffff" rx="6" />
         {[
           { v: USL, color: '#e11d48', text: 'USL 50.05 mm' },
           { v: TARGET, color: '#0284c7', text: 'Target 50.00 mm' },
           { v: LSL, color: '#64748b', text: 'LSL 49.95 mm' },
         ].map((l) => (
           <g key={l.text}>
-            <line x1="30" y1={yOf(l.v)} x2="378" y2={yOf(l.v)} stroke={l.color} strokeWidth="1.5" strokeDasharray="4 3" />
-            <text x="382" y={yOf(l.v) + 3} fill={l.color} fontSize="9" fontWeight="bold">
+            <line x1="30" y1={yOf(l.v)} x2={W - 82} y2={yOf(l.v)} stroke={l.color} strokeWidth="1.5" strokeDasharray="4 3" />
+            <text x={W - 78} y={yOf(l.v) + 3} fill={l.color} fontSize="9.8px" fontWeight="bold">
               {l.text}
             </text>
           </g>
         ))}
 
         {split !== null && (
-          <line x1={split} y1="10" x2={split} y2="180" stroke="#94a3b8" strokeWidth="1" strokeDasharray="2 4" />
+          <line x1={split} y1="10" x2={split} y2={H - 10} stroke="#94a3b8" strokeWidth="1" strokeDasharray="2 4" />
         )}
-        <text x="122" y="16" textAnchor="middle" fill="#0369a1" fontSize="9" fontWeight="bold">
+        <text x={mcAX} y={W < 340 ? '13' : '16'} textAnchor="middle" fill="#0369a1" fontSize="9.8px" fontWeight="bold">
           MC-A (ช่วงเช้า {range('MC-A')})
         </text>
-        <text x="288" y="16" textAnchor="middle" fill="#b45309" fontSize="9" fontWeight="bold">
+        <text x={mcBX} y={W < 340 ? '24' : '16'} textAnchor="middle" fill="#b45309" fontSize="9.8px" fontWeight="bold">
           MC-B (ช่วงบ่าย {range('MC-B')})
         </text>
 

@@ -171,13 +171,13 @@
 - **EN Reference:**  
   Move the sigma slider and observe the histogram. As sigma increases, the distribution widens toward specification limits, increasing nonconformance risk. Then proceed to match 7 statistical terms on the next screen.
 
-### AUD-M1L3-S07 (10 sec) — Lesson 3 Knowledge Check
+### AUD-M1L3-S07 (11 sec) — Lesson 3 Knowledge Check
 - **Display Script (TH):**  
-  มาทดสอบความเข้าใจสถิติเชิงพรรณนา 3 ข้อ ดูโจทย์ให้ดีว่าสถานการณ์ไหนควรใช้ Mean, Median, SD หรือ CV
+  ทดสอบความเข้าใจสถิติเชิงพรรณนา 3 ข้อ เรื่องค่ากลางและการกระจายของข้อมูล อ่านโจทย์ให้ดีว่าถามนิยาม การคำนวณ หรือการเปรียบเทียบและแปลความ
 - **TTS Clean Script (TH):**  
-  มาทดสอบความเข้าใจสถิติเชิงพรรณนา 3 ข้อ ดูโจทย์ให้ดีว่าสถานการณ์ไหนควรใช้ มีน, มีเดียน, เอสดี หรือ ซีวี
+  ทดสอบความเข้าใจสถิติเชิงพรรณนา 3 ข้อ เรื่องค่ากลางและการกระจายของข้อมูล, อ่านโจทย์ให้ดีว่าถามนิยาม การคำนวณ หรือการเปรียบเทียบและแปลความ
 - **EN Reference:**  
-  Complete the 3-question Lesson 3 check to verify your ability to interpret and choose descriptive statistics.
+  This 3-question descriptive statistics check covers measures of center and spread — read each question carefully: definition, calculation, or comparison and interpretation.
 
 ---
 
@@ -191,13 +191,13 @@
 - **EN Reference:**  
   Visualizing data converts raw tables into clear patterns, anomalies, and trends that engineers can spot in seconds.
 
-### AUD-M1L4-S02 (19 sec) — Histogram
+### AUD-M1L4-S02 (27 sec) — Histogram
 - **Display Script (TH):**  
-  กราฟแรกที่ขาดไม่ได้คือ **Histogram** [ANIM: histogram_bars] ใช้ดูรูปร่างการกระจายตัวของข้อมูล Variable ว่าเกาะกลุ่มตรง Target ไหม เบ้ซ้าย-ขวาหรือเปล่า [PAUSE-1] และถ้าเห็น Histogram ขอบตัดตรงเหมือนหน้าผา (Cliff Shape) ให้สงสัยทันทีเลยว่าหน้างานอาจมีการคัดแยกของเสียทิ้งไปก่อนส่งข้อมูลมา!
+  กราฟแรกที่ขาดไม่ได้คือ **Histogram** [ANIM: histogram_bars] ใช้ดูรูปร่างการกระจายตัวของข้อมูล Variable ว่าเกาะกลุ่มตรง Target ไหม เบ้ซ้าย-ขวาหรือเปล่า [PAUSE-1] และถ้าเห็น Histogram ขอบตัดตรงเหมือนหน้าผา (Cliff Shape) ให้สงสัยทันทีเลยว่าหน้างานอาจมีการคัดแยกของเสียทิ้งไปก่อนส่งข้อมูลมา! [PAUSE-1] ส่วนกราฟสองยอด (**Bimodal**) ให้สงสัยว่าข้อมูล 2 แหล่งปนกัน เช่น เครื่อง กะ Cavity หรือผู้วัด แล้วแยกข้อมูลตามแหล่ง (Stratify) วาดใหม่
 - **TTS Clean Script (TH):**  
-  กราฟแรกที่ขาดไม่ได้คือ ฮิสโตแกรม, ใช้ดูรูปร่างการกระจายตัวของข้อมูล แวริเอเบิล ว่าเกาะกลุ่มตรงเป้าหมายไหม เบ้ซ้ายหรือเบ้ขวา, และถ้าเห็น ฮิสโตแกรม ขอบตัดตรงเหมือนหน้าผา ให้สงสัยทันทีเลยว่าหน้างานอาจมีการคัดแยกของเสียทิ้งไปก่อนส่งข้อมูลมา
+  กราฟแรกที่ขาดไม่ได้คือ ฮิสโตแกรม, ใช้ดูรูปร่างการกระจายตัวของข้อมูล แวริเอเบิล ว่าเกาะกลุ่มตรงเป้าหมายไหม เบ้ซ้ายหรือเบ้ขวา, และถ้าเห็น ฮิสโตแกรม ขอบตัดตรงเหมือนหน้าผา ให้สงสัยทันทีเลยว่าหน้างานอาจมีการคัดแยกของเสียทิ้งไปก่อนส่งข้อมูลมา, ส่วนกราฟสองยอด หรือ ไบโมดอล ให้สงสัยว่าข้อมูลสองแหล่งปนกัน เช่น เครื่อง กะ คาวิตี้ หรือผู้วัด, แล้วแยกข้อมูลตามแหล่งวาดใหม่
 - **EN Reference:**  
-  A histogram reveals centering, spread, skewness, and patterns like bimodal peaks or cliff-shaped sorting artifacts.
+  A histogram reveals centering, spread, skewness, and patterns like bimodal peaks or cliff-shaped sorting artifacts. Two separate peaks (bimodal) suggest two mixed sources, such as machines, shifts, cavities or appraisers, so stratify the data and plot it again.
 
 ### AUD-M1L4-S03 (21 sec) — Box Plot
 - **Display Script (TH):**  

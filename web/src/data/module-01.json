@@ -472,16 +472,16 @@
       "lessonId": "M1-L3",
       "lessonTitle": "Descriptive Statistics",
       "title": "Lesson 3 Knowledge Check (`KC-M1-L3`)",
-      "markdown": "- ทบทวน 3 ข้อสุ่มจากคลังข้อสอบ (`M1-Q031`, `M1-Q035`, `M1-Q040`, `M1-Q044`, `M1-Q048`)",
+      "markdown": "- ทบทวน 3 ข้อ สุ่มจากคลังข้อสอบ 20 ข้อของบทที่ 3 (M1-Q031–M1-Q050) ทุกครั้งที่เปิด",
       "interactiveIds": [],
       "assetIds": [],
       "voiceover": {
         "audioId": "AUD-M1L3-S07",
         "audioFile": "/audio/module-01/AUD-M1L3-S07.mp3",
-        "duration": "10 sec",
-        "displayScriptTh": "มาทดสอบความเข้าใจสถิติเชิงพรรณนา 3 ข้อ ดูโจทย์ให้ดีว่าสถานการณ์ไหนควรใช้ Mean, Median, SD หรือ CV",
-        "ttsCleanTh": "มาทดสอบความเข้าใจสถิติเชิงพรรณนา 3 ข้อ ดูโจทย์ให้ดีว่าสถานการณ์ไหนควรใช้ มีน, มีเดียน, เอสดี หรือ ซีวี",
-        "enReference": "Complete the 3-question Lesson 3 check to verify your ability to interpret and choose descriptive statistics. ---"
+        "duration": "11 sec",
+        "displayScriptTh": "ทดสอบความเข้าใจสถิติเชิงพรรณนา 3 ข้อ เรื่องค่ากลางและการกระจายของข้อมูล อ่านโจทย์ให้ดีว่าถามนิยาม การคำนวณ หรือการเปรียบเทียบและแปลความ",
+        "ttsCleanTh": "ทดสอบความเข้าใจสถิติเชิงพรรณนา 3 ข้อ เรื่องค่ากลางและการกระจายของข้อมูล, อ่านโจทย์ให้ดีว่าถามนิยาม การคำนวณ หรือการเปรียบเทียบและแปลความ",
+        "enReference": "This 3-question descriptive statistics check covers measures of center and spread — read each question carefully: definition, calculation, or comparison and interpretation. ---"
       },
       "prevScreenId": "M1L3-S06",
       "nextScreenId": "M1L4-S01"
@@ -522,10 +522,10 @@
       "voiceover": {
         "audioId": "AUD-M1L4-S02",
         "audioFile": "/audio/module-01/AUD-M1L4-S02.mp3",
-        "duration": "19 sec",
-        "displayScriptTh": "กราฟแรกที่ขาดไม่ได้คือ Histogram ใช้ดูรูปร่างการกระจายตัวของข้อมูล Variable ว่าเกาะกลุ่มตรง Target ไหม เบ้ซ้าย-ขวาหรือเปล่า และถ้าเห็น Histogram ขอบตัดตรงเหมือนหน้าผา (Cliff Shape) ให้สงสัยทันทีเลยว่าหน้างานอาจมีการคัดแยกของเสียทิ้งไปก่อนส่งข้อมูลมา!",
-        "ttsCleanTh": "กราฟแรกที่ขาดไม่ได้คือ ฮิสโตแกรม, ใช้ดูรูปร่างการกระจายตัวของข้อมูล แวริเอเบิล ว่าเกาะกลุ่มตรงเป้าหมายไหม เบ้ซ้ายหรือเบ้ขวา, และถ้าเห็น ฮิสโตแกรม ขอบตัดตรงเหมือนหน้าผา ให้สงสัยทันทีเลยว่าหน้างานอาจมีการคัดแยกของเสียทิ้งไปก่อนส่งข้อมูลมา",
-        "enReference": "A histogram reveals centering, spread, skewness, and patterns like bimodal peaks or cliff-shaped sorting artifacts."
+        "duration": "27 sec",
+        "displayScriptTh": "กราฟแรกที่ขาดไม่ได้คือ Histogram ใช้ดูรูปร่างการกระจายตัวของข้อมูล Variable ว่าเกาะกลุ่มตรง Target ไหม เบ้ซ้าย-ขวาหรือเปล่า และถ้าเห็น Histogram ขอบตัดตรงเหมือนหน้าผา (Cliff Shape) ให้สงสัยทันทีเลยว่าหน้างานอาจมีการคัดแยกของเสียทิ้งไปก่อนส่งข้อมูลมา! ส่วนกราฟสองยอด (Bimodal) ให้สงสัยว่าข้อมูล 2 แหล่งปนกัน เช่น เครื่อง กะ Cavity หรือผู้วัด แล้วแยกข้อมูลตามแหล่ง (Stratify) วาดใหม่",
+        "ttsCleanTh": "กราฟแรกที่ขาดไม่ได้คือ ฮิสโตแกรม, ใช้ดูรูปร่างการกระจายตัวของข้อมูล แวริเอเบิล ว่าเกาะกลุ่มตรงเป้าหมายไหม เบ้ซ้ายหรือเบ้ขวา, และถ้าเห็น ฮิสโตแกรม ขอบตัดตรงเหมือนหน้าผา ให้สงสัยทันทีเลยว่าหน้างานอาจมีการคัดแยกของเสียทิ้งไปก่อนส่งข้อมูลมา, ส่วนกราฟสองยอด หรือ ไบโมดอล ให้สงสัยว่าข้อมูลสองแหล่งปนกัน เช่น เครื่อง กะ คาวิตี้ หรือผู้วัด, แล้วแยกข้อมูลตามแหล่งวาดใหม่",
+        "enReference": "A histogram reveals centering, spread, skewness, and patterns like bimodal peaks or cliff-shaped sorting artifacts. Two separate peaks (bimodal) suggest two mixed sources, such as machines, shifts, cavities or appraisers, so stratify the data and plot it again."
       },
       "prevScreenId": "M1L4-S01",
       "nextScreenId": "M1L4-S03"
