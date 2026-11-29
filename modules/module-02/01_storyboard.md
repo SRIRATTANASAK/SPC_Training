@@ -278,7 +278,7 @@
 - **Duration:** 40s
 - **Layout:** 3 Population Shapes (Skewed / Uniform / Bimodal) → Normal $\bar{X}$ Curve
 - **Asset ID:** `AST-M2-016`
-- **On Screen Text:** `Central Limit Theorem (CLT)` — "ไม่ว่าข้อมูลดิบจะเบ้หรือแบนราบ การแจกแจงของค่าเฉลี่ย X̄ จะลู่เข้าสู่ Normal เสมอ!"
+- **On Screen Text:** `Central Limit Theorem (CLT)` — "ไม่ว่าข้อมูลดิบจะเบ้หรือแบนราบ การแจกแจงของค่าเฉลี่ย X̄ จะเข้าใกล้ Normal มากขึ้นเมื่อ n ใหญ่ขึ้น!"
 - **Voice Over Script Ref:** `AUD-M2L4-S02`
 - **Motion Specification:** Morphing skewed population into crisp symmetric bell curve as `n` increases.
 - **Trigger Logic:** Narration complete unlocks Next.
@@ -302,7 +302,7 @@
 - **Duration:** 35s
 - **Layout:** 3 Pillars connecting CLT to Module 5 Control Charts
 - **Asset ID:** `AST-M2-018`
-- **On Screen Text:** "ทำไมโรงงานนิยมเก็บ Subgroup n = 5? — CLT ทำงานเร็ว, จับ Mean Shift ไวขึ้น √5 เท่า, และคำนวณง่าย"
+- **On Screen Text:** "ทำไมโรงงานนิยมเก็บ Subgroup n = 5? — CLT ทำงานเร็ว, จับ Mean Shift ได้ไวกว่าการดูรายชิ้น, และคำนวณง่าย"
 - **Voice Over Script Ref:** `AUD-M2L4-S04`
 - **Motion Specification:** Highlight sensitivity gain (`1σ shift` vs `2.24 SE shift`).
 - **Trigger Logic:** Narration complete unlocks Next.

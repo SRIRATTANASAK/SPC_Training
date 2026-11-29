@@ -109,7 +109,7 @@
       "lessonId": "M2-L1",
       "lessonTitle": "Concept of Variation",
       "title": "Special Cause Variation & Tampering Trap",
-      "markdown": "- **นิยาม:** ความแปรปรวนที่เกิดจาก **สาเหตุเฉพาะเจาะจงที่ระบุตัวได้ (Assignable Cause)** เช่น มีดกลึงบิ่น, Fixture หลวม, เปลี่ยน Lot วัตถุดิบผิด Spec, พนักงานใหม่ปรับ Offset ผิด\n- **ลักษณะบนกราฟ:** กระโดดเป็นจุดหลุด, ไหลเป็น Trend, หรือเลื่อนระดับ (Shift) — เป็น **Signal (สัญญาณผิดปกติ)** กระบวนการ **Unstable / Out of Control**\n- **กับดัก Tampering (Over-adjustment):** การเข้าไปปรับเครื่องทันทีเพราะเห็นค่าแกว่งแบบ Common Cause จะทำให้ความแปรปรวนรวม **กว้างขึ้นกว่าเดิม 1.4–2 เท่า!**\n\n| เปรียบเทียบ | Common Cause (Noise) | Special Cause (Signal) |\n|---|---|---|\n| **ความถี่/ลักษณะ** | เกิดตลอดเวลา เป็นธรรมชาติ | เกิดเป็นครั้งคราว มีเหตุการณ์กระตุ้น |\n| **สถานะกระบวนการ** | **Stable** (คาดเดาผลลัพธ์ได้) | **Unstable** (คาดเดาไม่ได้!) |\n| **ผู้รับผิดชอบหลัก** | System / Management / Engineering | Operator Reaction Plan + OCAP |",
+      "markdown": "- **นิยาม:** ความแปรปรวนที่เกิดจาก **สาเหตุเฉพาะเจาะจงที่ระบุตัวได้ (Assignable Cause)** เช่น มีดกลึงบิ่น, Fixture หลวม, เปลี่ยน Lot วัตถุดิบผิด Spec, พนักงานใหม่ปรับ Offset ผิด\n- **ลักษณะบนกราฟ:** กระโดดเป็นจุดหลุด, ไหลเป็น Trend, หรือเลื่อนระดับ (Shift) — เป็น **Signal (สัญญาณผิดปกติ)** กระบวนการ **Unstable / Out of Control**\n- **กับดัก Tampering (Over-adjustment):** การเข้าไปปรับเครื่องทันทีเพราะเห็นค่าแกว่งแบบ Common Cause จะทำให้**ความแปรปรวนเพิ่มได้ถึง 2 เท่า (SD ≈1.4 เท่า)**\n\n| เปรียบเทียบ | Common Cause (Noise) | Special Cause (Signal) |\n|---|---|---|\n| **ความถี่/ลักษณะ** | เกิดตลอดเวลา เป็นธรรมชาติ | เกิดเป็นครั้งคราว มีเหตุการณ์กระตุ้น |\n| **สถานะกระบวนการ** | **Stable** (คาดเดาผลลัพธ์ได้) | **Unstable** (คาดเดาไม่ได้!) |\n| **ผู้รับผิดชอบหลัก** | System / Management / Engineering | Operator Reaction Plan + OCAP |",
       "interactiveIds": [],
       "assetIds": [
         "AST-M2-003"
@@ -118,9 +118,9 @@
         "audioId": "AUD-M2L1-S03",
         "audioFile": "/audio/module-02/AUD-M2L1-S03.mp3",
         "duration": "40 sec",
-        "displayScriptTh": "แบบที่สองคือ Special Cause Variation หรือความแปรปรวนจากสาเหตุพิเศษ เช่น มีดกลึงบิ่น จิ๊กหลวม หรือวัตถุดิบผิดสเปก กราฟจะกระโดดหรือไหลชัดเจน กระบวนการจะไม่เสถียร ต้องรีบหยุดตรวจหาสาเหตุ แต่ระวัง! ถ้าเครื่องเป็นแค่ Common Cause แต่เราไปปรับแก้มั่วๆ จะเกิด Tampering ทำให้ชิ้นงานแกว่งกว้างขึ้นกว่าเดิมเกือบสองเท่า",
-        "ttsCleanTh": "แบบที่สองคือ สเปเชียล คอส แวริเอชั่น หรือความแปรปรวนจากสาเหตุพิเศษ, เช่น มีดกลึงบิ่น จิ๊กหลวม หรือวัตถุดิบผิดสเปก กราฟจะกระโดดหรือไหลชัดเจน กระบวนการจะไม่เสถียร ต้องรีบหยุดตรวจหาสาเหตุ, แต่ระวัง ถ้าเครื่องเป็นแค่ คอมม่อน คอส แต่เราไปปรับแก้มั่วๆ จะเกิด แทมเปอริ่ง ทำให้ชิ้นงานแกว่งกว้างขึ้นกว่าเดิมเกือบสองเท่า",
-        "enReference": "Special cause variation comes from assignable disruptions like a chipped tool or loose fixture. Conversely, adjusting a stable process due to common-cause noise causes tampering, which nearly doubles variation."
+        "displayScriptTh": "แบบที่สองคือ Special Cause Variation หรือความแปรปรวนจากสาเหตุพิเศษ เช่น มีดกลึงบิ่น จิ๊กหลวม หรือวัตถุดิบผิดสเปก กราฟจะกระโดดหรือไหลชัดเจน กระบวนการจะไม่เสถียร ต้องรีบสืบหาสาเหตุตามแผนตอบสนอง แต่ระวัง! ถ้าเครื่องเป็นแค่ Common Cause แต่เราไปปรับแก้มั่วๆ จะเกิด Tampering ทำให้ความแปรปรวนเพิ่มได้ถึงสองเท่า หรือการแกว่งกว้างขึ้นราว 1.4 เท่า",
+        "ttsCleanTh": "แบบที่สองคือ สเปเชียล คอส แวริเอชั่น หรือความแปรปรวนจากสาเหตุพิเศษ, เช่น มีดกลึงบิ่น จิ๊กหลวม หรือวัตถุดิบผิดสเปก กราฟจะกระโดดหรือไหลชัดเจน กระบวนการจะไม่เสถียร ต้องรีบสืบหาสาเหตุตามแผนตอบสนอง, แต่ระวัง ถ้าเครื่องเป็นแค่ คอมม่อน คอส แต่เราไปปรับแก้มั่วๆ จะเกิด แทมเปอริ่ง ทำให้ความแปรปรวนเพิ่มได้ถึงสองเท่า หรือการแกว่งกว้างขึ้นราว 1.4 เท่า",
+        "enReference": "Special cause variation comes from assignable disruptions like a chipped tool or loose fixture. Conversely, adjusting a stable process due to common-cause noise causes tampering, which can double the variance (standard deviation about 1.4 times)."
       },
       "prevScreenId": "M2L1-S02",
       "nextScreenId": "M2L1-S04"
@@ -184,7 +184,7 @@
         "audioId": "AUD-M2L2-S01",
         "audioFile": "/audio/module-02/AUD-M2L2-S01.mp3",
         "duration": "40 sec",
-        "displayScriptTh": "ความน่าจะเป็นคือตัวเลขตั้งแต่ 0 ถึง 1 ที่บอกโอกาสเกิดเหตุการณ์ ลองดูตัวอย่างสายประกอบ 3 สถานี ถ้าแต่ละสถานีมี Yield 95% หลายคนนึกว่าทั้งไลน์จะได้ 95% ด้วย แต่ความจริงต้องจับมาคูณกัน `0.95 × 0.95 × 0.95` First Pass Yield ทั้งไลน์จะเหลือเพียง 85.74% เท่านั้น!",
+        "displayScriptTh": "ความน่าจะเป็นคือตัวเลขตั้งแต่ 0 ถึง 1 ที่บอกโอกาสเกิดเหตุการณ์ ลองดูตัวอย่างสายประกอบ 3 สถานี ถ้าแต่ละสถานีมี Yield 95% หลายคนนึกว่าทั้งไลน์จะได้ 95% ด้วย แต่ความจริงต้องจับมาคูณกัน 0.95 × 0.95 × 0.95 First Pass Yield ทั้งไลน์จะเหลือเพียง 85.74% เท่านั้น!",
         "ttsCleanTh": "ความน่าจะเป็นคือตัวเลขตั้งแต่ 0 ถึง 1 ที่บอกโอกาสเกิดเหตุการณ์, ลองดูตัวอย่างสายประกอบ 3 สถานี ถ้าแต่ละสถานีมี ยีลด์ 95 เปอร์เซ็นต์ หลายคนนึกว่าทั้งไลน์จะได้ 95 เปอร์เซ็นต์ด้วย, แต่ความจริงต้องจับมาคูณกัน 0.95 คูณ 0.95 คูณ 0.95, เฟิร์ส พาส ยีลด์ ทั้งไลน์จะเหลือเพียง 85.74 เปอร์เซ็นต์ เท่านั้น",
         "enReference": "Probability ranges from zero to one. Across three independent stations each at 95% yield, overall First Pass Yield multiplies to just 85.74%."
       },
@@ -219,7 +219,7 @@
       "lessonId": "M2-L2",
       "lessonTitle": "Probability Basics & Sampling",
       "title": "Why Sampling? (ทำไมไม่ตรวจ 100%)",
-      "markdown": "1. **Destructive Testing:** ทดสอบดึงขาด (Pull Test), ตัดผ่าเช็ครอยเชื่อม — ตรวจหมด 100% ก็ไม่มีของขาย!\n2. **Speed & Cost:** ผลิต 10,000 ชิ้น/ชั่วโมง ไม่สามารถวัด Micrometer ทุกชิ้นทัน\n3. **Inspection Fatigue:** งานวิจัยพบว่าคนตรวจ 100% ด้วยสายตา มักตรวจจับของเสียได้เพียง **~80–85%** (ค่าประมาณเพื่อการสอน) เพราะความล้า",
+      "markdown": "1. **Destructive Testing:** ทดสอบดึงขาด (Pull Test), ตัดผ่าเช็ครอยเชื่อม — ตรวจหมด 100% ก็ไม่มีของขาย!\n2. **Speed & Cost:** ผลิต 10,000 ชิ้น/ชั่วโมง ไม่สามารถวัด Micrometer ทุกชิ้นทัน\n3. **Inspection Fatigue:** คนตรวจ 100% ด้วยสายตา อาจตรวจจับของเสียได้เพียง **ประมาณ 80–85%** (ค่าประมาณเพื่อการสอน ไม่ใช่ค่ามาตรฐานจากงานวิจัย) เพราะความล้า",
       "interactiveIds": [],
       "assetIds": [
         "AST-M2-007"
@@ -228,8 +228,8 @@
         "audioId": "AUD-M2L2-S03",
         "audioFile": "/audio/module-02/AUD-M2L2-S03.mp3",
         "duration": "30 sec",
-        "displayScriptTh": "ทำไมโรงงานไม่ตรวจ 100% ทุกชิ้น? หนึ่ง งานทดสอบทำลายชิ้นงาน เช่น ดึงขาด ตรวจหมดก็ไม่มีของขาย สอง ต้นทุนและเวลาไม่ทันไลน์ผลิต และสาม การตรวจด้วยสายตา 100% คนจะล้า จนจับของเสียได้เฉลี่ยแค่ประมาณ 80–85% (ค่าประมาณเพื่อการสอน) เท่านั้น",
-        "ttsCleanTh": "ทำไมโรงงานไม่ตรวจ 100 เปอร์เซ็นต์ทุกชิ้น, หนึ่ง งานทดสอบทำลายชิ้นงาน เช่น ดึงขาด ตรวจหมดก็ไม่มีของขาย สอง ต้นทุนและเวลาไม่ทันไลน์ผลิต และสาม การตรวจด้วยสายตา 100 เปอร์เซ็นต์ คนจะล้า จนจับของเสียได้เฉลี่ยแค่ประมาณ 80 ถึง 85 เปอร์เซ็นต์ ซึ่งเป็นค่าประมาณเพื่อการสอน เท่านั้น",
+        "displayScriptTh": "ทำไมโรงงานไม่ตรวจ 100% ทุกชิ้น? หนึ่ง งานทดสอบทำลายชิ้นงาน เช่น ดึงขาด ตรวจหมดก็ไม่มีของขาย สอง ต้นทุนและเวลาไม่ทันไลน์ผลิต และสาม การตรวจด้วยสายตา 100% คนจะล้าจนอาจจับของเสียได้ไม่ครบ",
+        "ttsCleanTh": "ทำไมโรงงานไม่ตรวจ 100 เปอร์เซ็นต์ทุกชิ้น, หนึ่ง งานทดสอบทำลายชิ้นงาน เช่น ดึงขาด ตรวจหมดก็ไม่มีของขาย สอง ต้นทุนและเวลาไม่ทันไลน์ผลิต และสาม การตรวจด้วยสายตา 100 เปอร์เซ็นต์ คนจะล้าจนอาจจับของเสียได้ไม่ครบ",
         "enReference": "Sampling is essential when testing is destructive, 100% inspection is too slow or costly, and human visual inspection suffers from fatigue."
       },
       "prevScreenId": "M2L2-S02",
@@ -405,7 +405,7 @@
         "audioFile": "/audio/module-02/AUD-M2L3-S05.mp3",
         "duration": "45 sec",
         "displayScriptTh": "สำหรับงานตรวจ Pass หรือ Fail เราใช้ Binomial Distribution มีค่าเฉลี่ย $\\mu = np$ และส่วนเบี่ยงเบนมาตรฐาน $\\sigma = \\sqrt{np(1-p)}$ ลองคิดดู ถ้าในล็อตมีของเสียอยู่ 5% แล้วเราสุ่มมาตรวจแค่ 20 ชิ้น โอกาสที่สุ่มออกมาแล้ว ไม่เจอของเสียเลยสักชิ้น สูงถึง 35.85% เลย! นี่คือเหตุผลว่าทำไมการสุ่มตรวจปลายทางอย่างเดียวถึงไม่ปลอดภัยเท่าการคุม SPC ต้นทาง",
-        "ttsCleanTh": "สำหรับงานตรวจ ผ่าน หรือ ไม่ผ่าน เราใช้ ไบโนเมียล ดิสทริบิวชั่น, มีค่าเฉลี่ยเท่ากับ เอ็น คูณ พี, ลองคิดดู ถ้าในล็อตมีของเสียอยู่ 5 เปอร์เซ็นต์ แล้วเราสุ่มมาตรวจแค่ 20 ชิ้น โอกาสที่สุ่มออกมาแล้วไม่เจอของเสียเลยสักชิ้น สูงถึง 35.85 เปอร์เซ็นต์ เลย, นี่คือเหตุผลว่าทำไมการสุ่มตรวจปลายทางอย่างเดียวถึงไม่ปลอดภัยเท่าการคุม เอสพีซี ต้นทาง",
+        "ttsCleanTh": "สำหรับงานตรวจ Pass หรือ Fail เราใช้ Binomial Distribution, มีค่าเฉลี่ยเท่ากับ เอ็น คูณ พี และส่วนเบี่ยงเบนมาตรฐาน ซิกม่า เท่ากับ รากที่สองของ เอ็น คูณ พี คูณ หนึ่งลบ พี, ลองคิดดู ถ้าในล็อตมีของเสียอยู่ 5 เปอร์เซ็นต์ แล้วเราสุ่มมาตรวจแค่ 20 ชิ้น โอกาสที่สุ่มออกมาแล้วไม่เจอของเสียเลยสักชิ้น สูงถึง 35.85 เปอร์เซ็นต์ เลย, นี่คือเหตุผลว่าทำไมการสุ่มตรวจปลายทางอย่างเดียวถึงไม่ปลอดภัยเท่าการคุม SPC ต้นทาง",
         "enReference": "The Binomial distribution models pass-fail outcomes. With a 5% lot defect rate and a sample of 20, there is still a 35.85% chance of seeing zero defects—showing why final sampling alone is risky."
       },
       "prevScreenId": "M2L3-S04",
@@ -426,8 +426,8 @@
         "audioId": "AUD-M2L3-S06",
         "audioFile": "/audio/module-02/AUD-M2L3-S06.mp3",
         "duration": "45 sec",
-        "displayScriptTh": "แต่ถ้าเราไม่ได้นับจำนวน \"ชิ้นที่เสีย\" แต่ไปนับ จำนวนจุดตำหนิที่เกิดขึ้นบนชิ้นงาน พื้นที่ หรือเวลา เช่น รอยขีดข่วนบนตัวถัง หรือจุดบัดกรีเสียบนแผง PCB 1 แผง เราจะใช้ Poisson Distribution ซึ่งมีพารามิเตอร์ตัวเดียวคือ $\\lambda$ และมีค่าความแปรปรวนเท่ากับค่าเฉลี่ยพอดี โดยใช้เป็นฐานของ C Chart และ U Chart ในบทหน้า",
-        "ttsCleanTh": "แต่ถ้าเราไม่ได้นับจำนวนชิ้นที่เสีย แต่ไปนับจำนวนจุดตำหนิที่เกิดขึ้นบนชิ้นงาน พื้นที่ หรือเวลา เช่น รอยขีดข่วนบนตัวถัง หรือจุดบัดกรีเสียบนแผง พีซีบี 1 แผง, เราจะใช้ ปัวส์ซง ดิสทริบิวชั่น ซึ่งมีพารามิเตอร์ตัวเดียวคือ แลมบ์ดา และมีค่าความแปรปรวนเท่ากับค่าเฉลี่ยพอดี โดยใช้เป็นฐานของ ซี ชาร์ท และ ยู ชาร์ท ในบทหน้า",
+        "displayScriptTh": "แต่ถ้าเราไม่ได้นับจำนวน \"ชิ้นที่เสีย\" แต่ไปนับ จำนวนจุดตำหนิที่เกิดขึ้นบนชิ้นงาน พื้นที่ หรือเวลา เช่น รอยขีดข่วนบนตัวถัง หรือจุดบัดกรีเสียบนแผง PCB 1 แผง เราจะใช้ Poisson Distribution ซึ่งมีพารามิเตอร์ตัวเดียวคือ $\\lambda$ และมีค่าความแปรปรวนเท่ากับค่าเฉลี่ยพอดี โดยใช้เป็นฐานของ C Chart และ U Chart ใน Module 6",
+        "ttsCleanTh": "แต่ถ้าเราไม่ได้นับจำนวนชิ้นที่เสีย แต่ไปนับจำนวนจุดตำหนิที่เกิดขึ้นบนชิ้นงาน พื้นที่ หรือเวลา เช่น รอยขีดข่วนบนตัวถัง หรือจุดบัดกรีเสียบนแผง พีซีบี 1 แผง, เราจะใช้ ปัวส์ซง ดิสทริบิวชั่น ซึ่งมีพารามิเตอร์ตัวเดียวคือ แลมบ์ดา และมีค่าความแปรปรวนเท่ากับค่าเฉลี่ยพอดี โดยใช้เป็นฐานของ ซี ชาร์ท และ ยู ชาร์ท ใน Module 6",
         "enReference": "When counting defect occurrences per unit, area, or time—such as scratches per panel—the Poisson distribution applies, forming the basis for C and U control charts."
       },
       "prevScreenId": "M2L3-S05",
@@ -525,7 +525,7 @@
       "lessonId": "M2-L4",
       "lessonTitle": "Central Limit Theorem & CTQ Workshop",
       "title": "Central Limit Theorem (CLT)",
-      "markdown": "- **ทฤษฎีบทขีดจำกัดกลาง (CLT):** ไม่ว่าข้อมูลดิบของประชากรเดิมจะมีรูปร่างใด (Normal, Uniform, หรือแม้แต่ **Skewed**!) เมื่อเราสุ่มตัวอย่างขนาด $n$ ขึ้นมาหาค่าเฉลี่ย $\\bar{X}$ การแจกแจงของ $\\bar{X}$ จะ **ลู่เข้าสู่ Normal Distribution เสมอ** เมื่อ $n$ ใหญ่พอ (และแม้ $n = 4\\text{–}5$ ก็ใกล้เคียง Normal มากแล้วสำหรับข้อมูลโรงงานส่วนใหญ่)",
+      "markdown": "- **ทฤษฎีบทขีดจำกัดกลาง (CLT):** ไม่ว่าข้อมูลดิบของประชากรเดิมจะมีรูปร่างใด (Normal, Uniform, หรือแม้แต่ **Skewed**!) เมื่อเราสุ่มตัวอย่างขนาด $n$ ขึ้นมาหาค่าเฉลี่ย $\\bar{X}$ การแจกแจงของ $\\bar{X}$ จะ **ลู่เข้าสู่ Normal Distribution** เมื่อ $n$ ใหญ่พอ (และแม้ $n = 4\\text{–}5$ ก็ใกล้เคียง Normal มากแล้วสำหรับข้อมูลโรงงานส่วนใหญ่)",
       "interactiveIds": [],
       "assetIds": [
         "AST-M2-016"
@@ -534,8 +534,8 @@
         "audioId": "AUD-M2L4-S02",
         "audioFile": "/audio/module-02/AUD-M2L4-S02.mp3",
         "duration": "40 sec",
-        "displayScriptTh": "และนี่คือมหัศจรรย์ทางสถิติที่ชื่อว่า Central Limit Theorem หรือ CLT มันบอกเราว่า ไม่ว่าประชากรดิบจะมีรูปร่างเบ้หรือแบนแค่ไหนก็ตาม เมื่อสุ่มมาหาค่าเฉลี่ย $\\bar{X}$ กราฟของค่าเฉลี่ยจะแปลงร่างเข้าใกล้ Normal Distribution เสมอ !",
-        "ttsCleanTh": "และนี่คือมหัศจรรย์ทางสถิติที่ชื่อว่า เซ็นทรัล ลิมิต เธียแรม หรือ ซีแอลที, มันบอกเราว่า ไม่ว่าประชากรดิบจะมีรูปร่างเบ้หรือแบนแค่ไหนก็ตาม เมื่อสุ่มมาหาค่าเฉลี่ย เอ็กซ์บาร์ กราฟของค่าเฉลี่ยจะแปลงร่างเข้าใกล้ นอร์มอล ดิสทริบิวชั่น เสมอ",
+        "displayScriptTh": "และนี่คือมหัศจรรย์ทางสถิติที่ชื่อว่า Central Limit Theorem หรือ CLT มันบอกเราว่า ไม่ว่าประชากรดิบจะมีรูปร่างเบ้หรือแบนแค่ไหนก็ตาม เมื่อสุ่มมาหาค่าเฉลี่ย $\\bar{X}$ กราฟของค่าเฉลี่ยจะเข้าใกล้ Normal Distribution มากขึ้นเรื่อยๆ เมื่อ n ใหญ่ขึ้น !",
+        "ttsCleanTh": "และนี่คือมหัศจรรย์ทางสถิติที่ชื่อว่า เซ็นทรัล ลิมิต เธียแรม หรือ ซีแอลที, มันบอกเราว่า ไม่ว่าประชากรดิบจะมีรูปร่างเบ้หรือแบนแค่ไหนก็ตาม เมื่อสุ่มมาหาค่าเฉลี่ย เอ็กซ์บาร์ กราฟของค่าเฉลี่ยจะเข้าใกล้ Normal Distribution มากขึ้นเรื่อยๆ เมื่อ เอ็น ใหญ่ขึ้น",
         "enReference": "The Central Limit Theorem states that regardless of the underlying population shape, the distribution of sample means approaches a Normal distribution as sample size grows."
       },
       "prevScreenId": "M2L4-S01",
@@ -578,9 +578,9 @@
         "audioId": "AUD-M2L4-S04",
         "audioFile": "/audio/module-02/AUD-M2L4-S04.mp3",
         "duration": "35 sec",
-        "displayScriptTh": "ทีนี้เห็นภาพแล้วใช่ไหมว่าทำไมโรงงานทั่วโลกถึงนิยมเก็บ Subgroup n = 4 หรือ 5 ชิ้น ใน Xbar-R Chart เพราะ CLT ทำให้กฎ $\\pm 3\\sigma_{\\bar{x}}$ ทำงานได้แม่นยำ แม้ข้อมูลดิบจะเบ้นิดหน่อย และยังช่วยให้จับการไหลของเครื่องจักรได้ไวกว่าการดูทีละชิ้นถึง 2.24 เท่า เมื่อเทียบที่ $n=5$",
-        "ttsCleanTh": "ทีนี้เห็นภาพแล้วใช่ไหมว่าทำไมโรงงานทั่วโลกถึงนิยมเก็บ แซมเปิลกรุ๊ป เอ็น เท่ากับ 4 หรือ 5 ชิ้น ใน เอ็กซ์บาร์ อาร์ ชาร์ท, เพราะ ซีแอลที ทำให้กฎ บวกลบ 3 ซิกม่า ทำงานได้แม่นยำ แม้ข้อมูลดิบจะเบ้นิดหน่อย และยังช่วยให้จับการไหลของเครื่องจักรได้ไวกว่าการดูทีละชิ้นถึง 2.24 เท่า เมื่อเทียบที่ เอ็น เท่ากับ 5",
-        "enReference": "CLT justifies why factories use subgroup sizes of 4 or 5: subgroup means behave normally and detect mean shifts over twice as fast as individual observations."
+        "displayScriptTh": "ทีนี้เห็นภาพแล้วใช่ไหมว่าทำไมโรงงานทั่วโลกถึงนิยมเก็บ Subgroup n = 4 หรือ 5 ชิ้น ใน Xbar-R Chart เพราะ CLT ทำให้กฎ $\\pm 3\\sigma_{\\bar{x}}$ ทำงานได้แม่นยำ แม้ข้อมูลดิบจะเบ้นิดหน่อย และยังช่วยให้จับการเลื่อนของค่าเฉลี่ยได้ไวกว่าการดูทีละชิ้นมาก เมื่อเทียบที่ $n=5$",
+        "ttsCleanTh": "ทีนี้เห็นภาพแล้วใช่ไหมว่าทำไมโรงงานทั่วโลกถึงนิยมเก็บ Subgroup เอ็น เท่ากับ 4 หรือ 5 ชิ้น ใน Xbar-R Chart, เพราะ CLT ทำให้กฎ บวกลบ 3 ซิกม่า ของ Xbar ทำงานได้แม่นยำ แม้ข้อมูลดิบจะเบ้นิดหน่อย และยังช่วยให้จับการเลื่อนของค่าเฉลี่ยได้ไวกว่าการดูทีละชิ้นมาก เมื่อเทียบที่ เอ็น เท่ากับ 5",
+        "enReference": "CLT justifies why factories use subgroup sizes of 4 or 5: subgroup means behave normally and detect mean shifts much faster than individual observations."
       },
       "prevScreenId": "M2L4-S03",
       "nextScreenId": "M2L4-S05"
@@ -622,7 +622,7 @@
         "audioId": "AUD-M2L4-S06",
         "audioFile": "/audio/module-02/AUD-M2L4-S06.mp3",
         "duration": "45 sec",
-        "displayScriptTh": "ถึงเวลา Workshop ประจำ Module 2 เรามีข้อมูลขนาดรูเจาะ CTQ จำนวน 50 ชิ้น แบ่งเป็น 10 Subgroups กลุ่มละ 5 ชิ้น ลองคำนวณค่า Z-Score เทียบ Spec `20.00 ± 0.10` มิลลิเมตร หาว่ามี Subgroup ไหนเกิด Special Cause และดูความต่างระหว่างความกว้างของชิ้นงานจริงเทียบกับ Standard Error ตามกฎ CLT",
+        "displayScriptTh": "ถึงเวลา Workshop ประจำ Module 2 เรามีข้อมูลขนาดรูเจาะ CTQ จำนวน 50 ชิ้น แบ่งเป็น 10 Subgroups กลุ่มละ 5 ชิ้น ลองคำนวณค่า Z-Score เทียบ Spec 20.00 ± 0.10 มิลลิเมตร หาว่ามี Subgroup ไหนเกิด Special Cause และดูความต่างระหว่างความกว้างของชิ้นงานจริงเทียบกับ Standard Error ตามกฎ CLT",
         "ttsCleanTh": "ถึงเวลา เวิร์คช็อป ประจำ โมดูล 2, เรามีข้อมูลขนาดรูเจาะ ซีทีคิว จำนวน 50 ชิ้น แบ่งเป็น 10 ซับกรุ๊ป กลุ่มละ 5 ชิ้น, ลองคำนวณค่า แซด สกอร์ เทียบ สเปก 20.00 บวกลบ 0.10 มิลลิเมตร หาว่ามี ซับกรุ๊ป ไหนเกิด สเปเชียล คอส และดูความต่างระหว่างความกว้างของชิ้นงานจริงเทียบกับ สแตนดาร์ด เออร์เรอร์ ตามกฎ ซีแอลที",
         "enReference": "Analyze the 50-part CTQ bore diameter dataset across 10 subgroups. Compute Z-scores, detect any special-cause subgroup, and verify the CLT standard error reduction."
       },
@@ -644,7 +644,7 @@
         "audioId": "AUD-M2L4-S07",
         "audioFile": "/audio/module-02/AUD-M2L4-S07.mp3",
         "duration": "40 sec",
-        "displayScriptTh": "ดูเฉลยกัน ถ้าเหมารวมทั้งหมด 50 ชิ้น จะได้ตัวเลขคาดการณ์ของเสีย `0.68%` ซึ่งเป็น ตัวอย่างว่าใช้ไม่ได้ เพราะเมื่อพล็อตแยกตาม Subgroup จะเห็นชัดว่า `SG-09` เกิด Special Cause พุ่งขึ้นไปถึง 20.094 มิลลิเมตร ทำให้ชิ้นงานหลุด Spec และข้อมูลรวมไม่ปกติ ให้รายงานเฉพาะช่วงเสถียร 45 ชิ้น ซึ่งมีค่า Z `4.50` คาดการณ์ของเสียประมาณ `5.8 PPM`",
+        "displayScriptTh": "ดูเฉลยกัน ถ้าเหมารวมทั้งหมด 50 ชิ้น จะได้ตัวเลขคาดการณ์ของเสีย 0.68% ซึ่งเป็น ตัวอย่างว่าใช้ไม่ได้ เพราะเมื่อพล็อตแยกตาม Subgroup จะเห็นชัดว่า SG-09 เกิด Special Cause พุ่งขึ้นไปถึง 20.094 มิลลิเมตร ทำให้ชิ้นงานหลุด Spec และข้อมูลรวมไม่ปกติ ให้รายงานเฉพาะช่วงเสถียร 45 ชิ้น ซึ่งมีค่า Z 4.50 คาดการณ์ของเสียประมาณ 5.8 PPM",
         "ttsCleanTh": "ดูเฉลยกัน, ถ้าเหมารวมทั้งหมด 50 ชิ้น จะได้ตัวเลขคาดการณ์ของเสีย 0.68 เปอร์เซ็นต์ ซึ่งเป็นตัวอย่างว่าใช้ไม่ได้, เพราะเมื่อพล็อตแยกตาม ซับกรุ๊ป จะเห็นชัดว่า เอสจี 09 เกิด สเปเชียล คอส พุ่งขึ้นไปถึง 20.094 มิลลิเมตร ทำให้ชิ้นงานหลุด สเปก และข้อมูลรวมไม่ปกติ ให้รายงานเฉพาะช่วงเสถียร 45 ชิ้น ซึ่งมีค่า แซด 4.50 คาดการณ์ของเสียประมาณ 5.8 พีพีเอ็ม",
         "enReference": "The 0.68% prediction from all 50 parts is an example of what not to use: subgroup 9 is a special cause and the pooled data are not normal. Report only the stable 45 parts: Z equals 4.50 and about 5.8 PPM."
       },
@@ -665,8 +665,8 @@
         "audioFile": "/audio/module-02/AUD-M2L4-S08.mp3",
         "duration": "25 sec",
         "displayScriptTh": "ยอดเยี่ยมมาก ตอนนี้คุณเข้าใจทั้ง Common vs Special Cause, ความน่าจะเป็น, การแจกแจง 3 แบบหลัก, และ Central Limit Theorem แล้ว ทำข้อสอบ 20 ข้อ (เกณฑ์ผ่าน 80%) เพื่อปลดล็อก Module 3 เรื่อง Confidence & Hypothesis Testing กันเลย!",
-        "ttsCleanTh": "ยอดเยี่ยมมาก ตอนนี้คุณเข้าใจทั้ง คอมม่อน กับ สเปเชียล คอส, ความน่าจะเป็น, การแจกแจง 3 แบบหลัก, และ เซ็นทรัล ลิมิต เธียแรม แล้ว, ทำข้อสอบ 20 ข้อ เกณฑ์ผ่าน 80 เปอร์เซ็นต์ เพื่อปลดล็อก โมดูล 3 เรื่อง การทดสอบสมมติฐาน กันเลย",
-        "enReference": "Congratulations on finishing Module 2. Complete the 20-question final exam (80% pass score) to unlock Module 3: Confidence and Hypothesis Testing. ---"
+        "ttsCleanTh": "ยอดเยี่ยมมาก ตอนนี้คุณเข้าใจทั้ง คอมม่อน กับ สเปเชียล คอส, ความน่าจะเป็น, การแจกแจง 3 แบบหลัก, และ เซ็นทรัล ลิมิต เธียแรม แล้ว, ทำข้อสอบ 20 ข้อ เกณฑ์ผ่าน 80 เปอร์เซ็นต์ เพื่อปลดล็อก โมดูล 3 เรื่อง Confidence and Hypothesis Testing กันเลย",
+        "enReference": "Congratulations on finishing Module 2. Complete the 20-question final exam (80% pass score) to unlock Module 3: Confidence and Hypothesis Testing."
       },
       "prevScreenId": "M2L4-S07",
       "nextScreenId": null
@@ -1497,7 +1497,7 @@
       "type": "MC",
       "question": "เหตุใดโรงงานจึงนิยมเก็บ Subgroup size **$n = 4$ หรือ $5$** ใน $\\bar{X}$-$R$ Control Chart",
       "choices": {
-        "A": "เพราะ CLT ทำให้ $\\bar{X}$ ใกล้ Normal, จับ Mean Shift ได้ไวขึ้น ~2 เท่า และคำนวณง่ายหน้างาน",
+        "A": "เพราะ CLT ทำให้ $\\bar{X}$ ใกล้ Normal, จับ Mean Shift ได้ไวกว่าการดูรายชิ้น และคำนวณง่ายหน้างาน",
         "B": "เพราะกฎหมายบังคับห้ามเกิน 5",
         "C": "เพราะ $n=5$ ทำให้ Standard Error ใหญ่กว่าชิ้นเดี่ยว",
         "D": "เพราะใช้ได้กับข้อมูล Attribute เท่านั้น"
@@ -2188,5 +2188,5 @@
       }
     ]
   },
-  "resourcesMarkdown": "# Module 2 Quick Reference: Formula Cheat Sheet & Glossary\n\nเอกสารสรุปสำหรับปุ่ม **`Resources`** ประจำ Module 2 (Probability & Distribution)\n\n---\n\n## 1. Common Cause vs Special Cause\n\n| หัวข้อ | Common Cause (Noise) | Special Cause (Signal) |\n|---|---|---|\n| **ลักษณะ** | แปรปรวนปกติของระบบ คาดเดาได้ | เกิดจากเหตุเฉพาะ เช่น มีดบิ่น, จิ๊กหลวม |\n| **สถานะ** | Stable (In Control) | Unstable (Out of Control) |\n| **การจัดการ** | แก้ที่ระบบโดยวิศวกร (**ห้ามปรับเครื่องหน้างาน**) | หยุดเช็ค/แก้ไขทันทีตาม Reaction Plan (OCAP) |\n\n---\n\n## 2. สูตรความน่าจะเป็นและสัญลักษณ์ประชากร vs ตัวอย่าง\n\n- **Series First Pass Yield (FPY):** $FPY_{\\text{total}} = Y_1 \\times Y_2 \\times \\dots \\times Y_k$\n- **Population Parameters:** ขนาด $N$, ค่าเฉลี่ย $\\mu$, ส่วนเบี่ยงเบน $\\sigma$, สัดส่วน $p$\n- **Sample Statistics:** ขนาด $n$, ค่าเฉลี่ย $\\bar{x}$, ส่วนเบี่ยงเบน $s$, สัดส่วน $\\hat{p}$\n\n---\n\n## 3. การแจกแจงความน่าจะเป็น 3 แบบหลัก & Central Limit Theorem\n\n| Distribution | ใช้เมื่อไร | สูตรสำคัญ | ค่าเฉลี่ย / ส่วนเบี่ยงเบน |\n|---|---|---|---|\n| **Normal** | วัดค่าต่อเนื่อง (Variable: mm, g, N·m) | $Z = \\dfrac{X - \\mu}{\\sigma}$ | $\\mu$, $\\sigma$ (เช็ค Normality `p >= 0.05`) |\n| **Binomial** | นับชิ้นงาน Pass/Fail (`Defective`) จาก $n$ ชิ้น | $P(X=k) = \\binom{n}{k}p^k(1-p)^{n-k}$ | $\\mu = np$, $\\sigma = \\sqrt{np(1-p)}$ |\n| **Poisson** | นับจำนวนจุดตำหนิ (`Defects`) ต่อหน่วย | $P(X=k) = \\dfrac{e^{-\\lambda}\\lambda^k}{k!}$ | $\\mu = \\lambda$, $\\sigma = \\sqrt{\\lambda}$ |\n| **CLT ($\\bar{X}$)** | ค่าเฉลี่ยของ Subgroup ขนาด $n$ | $\\sigma_{\\bar{x}} = \\dfrac{\\sigma}{\\sqrt{n}}$ | $\\mu_{\\bar{x}} = \\mu$ (**ห้ามเทียบ $\\bar{X}$ กับ USL/LSL!**) |\n\n---\n\n## 4. อภิธานศัพท์ (Bilingual Glossary)\n\n| Term (EN) | คำศัพท์ / ความหมาย (TH) |\n|---|---|\n| **Common / Special Cause** | ความแปรปรวนปกติของระบบ / ความแปรปรวนจากสาเหตุพิเศษที่ระบุตัวได้ |\n| **Tampering** | การปรับแต่งกระบวนการตามสัญญาณรบกวนปกติ จนความแปรปรวนยิ่งเพิ่มขึ้น |\n| **First Pass Yield (FPY)** | สัดส่วนชิ้นงานที่ดีตั้งแต่ครั้งแรกโดยไม่ต้องซ่อม (ผลคูณข้ามสถานี) |\n| **Sampling Error vs Bias** | ความคลาดเคลื่อนจากการสุ่มบางส่วน (ลดได้ด้วย $n$) vs ความเอนเอียงจากวิธีสุ่มผิด |\n| **Z-Score** | ระยะห่างจากค่าเฉลี่ยในหน่วยจำนวนเท่าของส่วนเบี่ยงเบนมาตรฐาน ($\\sigma$) |\n| **Normality Test (`p >= 0.05`)** | การทดสอบว่าข้อมูลแจกแจงปกติหรือไม่ ก่อนใช้สูตร Z หรือ Cpk มาตรฐาน |\n| **Central Limit Theorem (CLT)** | ทฤษฎีบทขีดจำกัดกลาง: ค่าเฉลี่ย $\\bar{X}$ ลู่เข้า Normal เสมอเมื่อ $n$ ใหญ่พอ |\n| **Standard Error ($\\sigma_{\\bar{x}}$)** | ส่วนเบี่ยงเบนมาตรฐานของค่าเฉลี่ยกลุ่มตัวอย่าง ($\\sigma / \\sqrt{n}$) |\n"
+  "resourcesMarkdown": "# Module 2 Quick Reference: Formula Cheat Sheet & Glossary\n\nเอกสารสรุปสำหรับปุ่ม **`Resources`** ประจำ Module 2 (Probability & Distribution)\n\n---\n\n## 1. Common Cause vs Special Cause\n\n| หัวข้อ | Common Cause (Noise) | Special Cause (Signal) |\n|---|---|---|\n| **ลักษณะ** | แปรปรวนปกติของระบบ คาดเดาได้ | เกิดจากเหตุเฉพาะ เช่น มีดบิ่น, จิ๊กหลวม |\n| **สถานะ** | Stable (In Control) | Unstable (Out of Control) |\n| **การจัดการ** | แก้ที่ระบบโดยวิศวกร (**ห้ามปรับเครื่องหน้างาน**) | รีบสืบหาสาเหตุตามแผนตอบสนอง (Reaction Plan / OCAP) |\n\n---\n\n## 2. สูตรความน่าจะเป็นและสัญลักษณ์ประชากร vs ตัวอย่าง\n\n- **Series First Pass Yield (FPY):** $FPY_{\\text{total}} = Y_1 \\times Y_2 \\times \\dots \\times Y_k$\n- **Population Parameters:** ขนาด $N$, ค่าเฉลี่ย $\\mu$, ส่วนเบี่ยงเบน $\\sigma$, สัดส่วน $p$\n- **Sample Statistics:** ขนาด $n$, ค่าเฉลี่ย $\\bar{x}$, ส่วนเบี่ยงเบน $s$, สัดส่วน $\\hat{p}$\n\n---\n\n## 3. การแจกแจงความน่าจะเป็น 3 แบบหลัก & Central Limit Theorem\n\n| Distribution | ใช้เมื่อไร | สูตรสำคัญ | ค่าเฉลี่ย / ส่วนเบี่ยงเบน |\n|---|---|---|---|\n| **Normal** | วัดค่าต่อเนื่อง (Variable: mm, g, N·m) | $Z = \\dfrac{X - \\mu}{\\sigma}$ | $\\mu$, $\\sigma$ (เช็ค Normality `p >= 0.05`) |\n| **Binomial** | นับชิ้นงาน Pass/Fail (`Defective`) จาก $n$ ชิ้น | $P(X=k) = \\binom{n}{k}p^k(1-p)^{n-k}$ | $\\mu = np$, $\\sigma = \\sqrt{np(1-p)}$ |\n| **Poisson** | นับจำนวนจุดตำหนิ (`Defects`) ต่อหน่วย | $P(X=k) = \\dfrac{e^{-\\lambda}\\lambda^k}{k!}$ | $\\mu = \\lambda$, $\\sigma = \\sqrt{\\lambda}$ |\n| **CLT ($\\bar{X}$)** | ค่าเฉลี่ยของ Subgroup ขนาด $n$ | $\\sigma_{\\bar{x}} = \\dfrac{\\sigma}{\\sqrt{n}}$ | $\\mu_{\\bar{x}} = \\mu$ (**ห้ามเทียบ $\\bar{X}$ กับ USL/LSL!**) |\n\n---\n\n## 4. อภิธานศัพท์ (Bilingual Glossary)\n\n| Term (EN) | คำศัพท์ / ความหมาย (TH) |\n|---|---|\n| **Common / Special Cause** | ความแปรปรวนปกติของระบบ / ความแปรปรวนจากสาเหตุพิเศษที่ระบุตัวได้ |\n| **Tampering** | การปรับแต่งกระบวนการตามสัญญาณรบกวนปกติ จนความแปรปรวนยิ่งเพิ่มขึ้น |\n| **First Pass Yield (FPY)** | สัดส่วนชิ้นงานที่ดีตั้งแต่ครั้งแรกโดยไม่ต้องซ่อม (ผลคูณข้ามสถานี) |\n| **Sampling Error vs Bias** | ความคลาดเคลื่อนจากการสุ่มบางส่วน (ลดได้ด้วย $n$) vs ความเอนเอียงจากวิธีสุ่มผิด |\n| **Z-Score** | ระยะห่างจากค่าเฉลี่ยในหน่วยจำนวนเท่าของส่วนเบี่ยงเบนมาตรฐาน ($\\sigma$) |\n| **Normality Test (`p >= 0.05`)** | การทดสอบว่าข้อมูลแจกแจงปกติหรือไม่ ก่อนใช้สูตร Z หรือ Cpk มาตรฐาน |\n| **Central Limit Theorem (CLT)** | ทฤษฎีบทขีดจำกัดกลาง: การแจกแจงของค่าเฉลี่ย $\\bar{X}$ เข้าใกล้ Normal มากขึ้นเมื่อ $n$ ใหญ่ขึ้น |\n| **Standard Error ($\\sigma_{\\bar{x}}$)** | ส่วนเบี่ยงเบนมาตรฐานของค่าเฉลี่ยกลุ่มตัวอย่าง ($\\sigma / \\sqrt{n}$) |\n"
 }
