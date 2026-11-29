@@ -5,7 +5,12 @@ import { getProgressStore } from '../lib/storage';
 import { InlineMarkdown, MarkdownContent } from './MarkdownContent';
 import { AssetViewer } from './visuals/AssetViewer';
 import { FishboneDiagram } from './visuals/FishboneDiagram';
-import { InteractiveRouter } from './interactives/InteractiveRouter';
+import {
+  InteractiveRouter,
+  KC_SCREEN_LESSONS,
+  EXAM_SCREEN_IDS,
+  PHASE2_SIMULATOR_SCREENS,
+} from './interactives/InteractiveRouter';
 import { OutlierMeanMedianLab } from './interactives/OutlierMeanMedianLab';
 import { AudioPlayerBar } from './AudioPlayerBar';
 import { withBase } from '../lib/base';
@@ -48,6 +53,9 @@ const INTERACTIVE_SCREENS = new Set([
   'M2L4-S05',
   'M2L4-S06',
   'M2L4-S08',
+  // M3–M10: Knowledge Check & Final Exam
+  ...Object.keys(KC_SCREEN_LESSONS),
+  ...Object.keys(EXAM_SCREEN_IDS),
 ]);
 
 // Screens that have 2 separate interactive steps
@@ -73,6 +81,9 @@ const PAUSE_AUTO_ADVANCE_SCREENS = new Set([
   'M2L4-S05', // CLT Simulator
   'M2L4-S06', // CTQ Bore Analyzer Workshop
   'M2L4-S08', // Final Exam M2
+  // M3–M10: Knowledge Check & Final Exam
+  ...Object.keys(KC_SCREEN_LESSONS),
+  ...Object.keys(EXAM_SCREEN_IDS),
 ]);
 
 const PURE_INTERACTIVE_SCREENS = new Set([
@@ -91,6 +102,9 @@ const PURE_INTERACTIVE_SCREENS = new Set([
   'M2L4-S05',
   'M2L4-S06',
   'M2L4-S08',
+  // M3–M10: Knowledge Check & Final Exam
+  ...Object.keys(KC_SCREEN_LESSONS),
+  ...Object.keys(EXAM_SCREEN_IDS),
 ]);
 
 // Screens that actually render a visible asset in AssetViewer
@@ -1482,6 +1496,11 @@ export const ScreenStage: React.FC<Props> = ({ screen, moduleData }) => {
                   {cleanMarkdown && (
                     <div className={hasVisibleAsset ? 'lg:col-span-7' : 'w-full'}>
                       <MarkdownContent markdown={cleanMarkdown} />
+                    </div>
+                  )}
+                  {PHASE2_SIMULATOR_SCREENS.has(screen.screenId) && (
+                    <div className="mt-4 w-full rounded-lg border border-amber-300 bg-amber-50 px-4 py-3 text-sm font-bold text-amber-900">
+                      ตัวจำลองจะมาในเฟส 2
                     </div>
                   )}
                 </div>

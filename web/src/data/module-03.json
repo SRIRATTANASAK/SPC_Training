@@ -1,0 +1,1914 @@
+{
+  "moduleId": "M3",
+  "moduleTitle": "Confidence and Hypothesis Testing",
+  "moduleTitleTh": "ช่วงความเชื่อมั่นและการทดสอบสมมติฐาน",
+  "totalScreens": 26,
+  "lessons": [
+    {
+      "id": "M3-L1",
+      "title": "Sampling Strategy",
+      "screens": [
+        "M3L1-S01",
+        "M3L1-S02",
+        "M3L1-S03",
+        "M3L1-S04",
+        "M3L1-S05"
+      ]
+    },
+    {
+      "id": "M3-L2",
+      "title": "Confidence Interval",
+      "screens": [
+        "M3L2-S01",
+        "M3L2-S02",
+        "M3L2-S03",
+        "M3L2-S04",
+        "M3L2-S05"
+      ]
+    },
+    {
+      "id": "M3-L3",
+      "title": "Hypothesis Testing",
+      "screens": [
+        "M3L3-S01",
+        "M3L3-S02",
+        "M3L3-S03",
+        "M3L3-S04",
+        "M3L3-S05",
+        "M3L3-S06",
+        "M3L3-S07"
+      ]
+    },
+    {
+      "id": "M3-L4",
+      "title": "Practical Tests & Machine A vs B Workshop",
+      "screens": [
+        "M3L4-S01",
+        "M3L4-S02",
+        "M3L4-S03",
+        "M3L4-S04",
+        "M3L4-S05",
+        "M3L4-S06",
+        "M3L4-S07",
+        "M3L4-S08",
+        "M3L4-S09"
+      ]
+    }
+  ],
+  "screens": [
+    {
+      "index": 1,
+      "screenId": "M3L1-S01",
+      "lessonId": "M3-L1",
+      "lessonTitle": "Sampling Strategy",
+      "title": "Welcome & Why Sampling Strategy Matters",
+      "markdown": "- **จาก Module 2 สู่ Module 3:** เรารู้แล้วว่าการสุ่มตัวอย่างช่วยประหยัดเวลาและค่าใช้จ่าย แต่ถ้า **สุ่มผิดวิธี** ข้อมูลที่ได้จะหลอกเราทั้งไลน์!\n- **วัตถุประสงค์การเรียนรู้ประจำ Module 3:**\n  1. เลือกใช้ **Random**, **Stratified** และ **Rational Subgroup** ให้ตรงวัตถุประสงค์\n  2. คำนวณและตีความ **Confidence Interval (CI)** และ **Margin of Error (ME)**\n  3. ตั้งสมมติฐาน **$H_0 / H_1$** และบริหารความเสี่ยง **$\\alpha$ Risk**, **$\\beta$ Risk**, **Power**, และ **p-value**\n  4. ใช้ **1-Sample T-Test**, **2-Sample T-Test**, และเข้าใจ **ANOVA** พร้อมตรวจ Assumption ก่อนตัดสินใจ",
+      "interactiveIds": [],
+      "assetIds": [
+        "AST-M3-001",
+        "AST-M3-002"
+      ],
+      "voiceover": {
+        "audioId": "AUD-M3L1-S01",
+        "audioFile": "/audio/module-03/AUD-M3L1-S01.mp3",
+        "duration": "25 sec",
+        "displayScriptTh": "ยินดีต้อนรับสู่ Module ที่ 3 เรื่องช่วงความเชื่อมั่นและการทดสอบสมมติฐาน ในงานวิศวกรรม ข้อมูลทุกตัวมาจากกลุ่มตัวอย่าง ถ้าวางแผนสุ่มผิดตั้งแต่ต้น ตัวเลขที่คำนวณได้ก็จะหลอกเราทั้งไลน์ มาเรียนรู้วิธีสุ่มที่ถูกต้องและวิธีตัดสินใจด้วยสถิติอย่างมั่นใจกัน",
+        "ttsCleanTh": "ยินดีต้อนรับสู่ โมดูลที่ 3 เรื่องช่วงความเชื่อมั่นและการทดสอบสมมติฐาน, ในงานวิศวกรรม ข้อมูลทุกตัวมาจากกลุ่มตัวอย่าง ถ้าวางแผนสุ่มผิดตั้งแต่ต้น ตัวเลขที่คำนวณได้ก็จะหลอกเราทั้งไลน์ มาเรียนรู้วิธีสุ่มที่ถูกต้องและวิธีตัดสินใจด้วยสถิติอย่างมั่นใจกัน",
+        "enReference": "Welcome to Module 3: Confidence and Hypothesis Testing. Good statistical decisions begin with a sound sampling strategy."
+      },
+      "prevScreenId": null,
+      "nextScreenId": "M3L1-S02"
+    },
+    {
+      "index": 2,
+      "screenId": "M3L1-S02",
+      "lessonId": "M3-L1",
+      "lessonTitle": "Sampling Strategy",
+      "title": "Simple Random & Systematic Sampling",
+      "markdown": "- **Simple Random Sampling (สุ่มอย่างง่าย):** ทุกชิ้นงานในล็อตมีโอกาสถูกเลือกเท่ากัน (เช่น สุ่มจับฉลาก/สุ่มด้วยตารางเลขสุ่มจากทุกชั้นของพาเลท) — *เหมาะสำหรับตรวจรับวัตถุดิบ (IQC) เพื่อหาภาพรวมของทั้ง Lot*\n- **Systematic Sampling (สุ่มแบบมีระบบ):** เก็บตัวอย่างทุกๆ ช่วงคงที่ เช่น ทุกชิ้นที่ `k = 50` หรือทุกๆ `30 นาที` — *ใช้งานง่ายหน้าไลน์ แต่ต้องระวังหากเครื่องจักรมีรอบการแกว่ง (Cycle) ตรงกับรอบสุ่มพอดี!*",
+      "interactiveIds": [],
+      "assetIds": [
+        "AST-M3-002"
+      ],
+      "voiceover": {
+        "audioId": "AUD-M3L1-S02",
+        "audioFile": "/audio/module-03/AUD-M3L1-S02.mp3",
+        "duration": "35 sec",
+        "displayScriptTh": "วิธีพื้นฐานมีสองแบบ หนึ่งคือ Random Sampling ให้ทุกชิ้นในล็อตมีโอกาสถูกหยิบเท่ากัน เหมาะกับงานตรวจรับวัตถุดิบขาเข้า สองคือ Systematic Sampling เช่น หยิบทุกๆ 50 ชิ้นหรือทุก 30 นาที ทำตามง่ายมาก แต่ต้องระวัง ถ้าเครื่องจักรมีรอบการแกว่งที่ตรงกับจังหวะสุ่มพอดี เราอาจพลาดไม่เห็นปัญหาได้",
+        "ttsCleanTh": "วิธีพื้นฐานมีสองแบบ, หนึ่งคือ แรนดอม แซมปลิ้ง ให้ทุกชิ้นในล็อตมีโอกาสถูกหยิบเท่ากัน เหมาะกับงานตรวจรับวัตถุดิบขาเข้า, สองคือ ซิสเต็มเมติก แซมปลิ้ง เช่น หยิบทุกๆ 50 ชิ้นหรือทุก 30 นาที ทำตามง่ายมาก แต่ต้องระวัง ถ้าเครื่องจักรมีรอบการแกว่งที่ตรงกับจังหวะสุ่มพอดี เราอาจพลาดไม่เห็นปัญหาได้",
+        "enReference": "Simple random sampling gives every unit an equal chance, ideal for incoming lot checks. Systematic sampling picks every k-th unit, though engineers must watch for periodic machine cycles matching the interval."
+      },
+      "prevScreenId": "M3L1-S01",
+      "nextScreenId": "M3L1-S03"
+    },
+    {
+      "index": 3,
+      "screenId": "M3L1-S03",
+      "lessonId": "M3-L1",
+      "lessonTitle": "Sampling Strategy",
+      "title": "Stratified Sampling (การสุ่มแบบแบ่งชั้น)",
+      "markdown": "- **หลักการ:** เมื่อประชากรประกอบด้วย **กลุ่มย่อยที่อาจแตกต่างกัน** เช่น 4 Cavities, 3 เครื่องจักร, กะเช้า-กะดึก, หรือวัตถุดิบ 2 Supplier\n- **วิธีทำ:** แบ่งกลุ่มย่อย (Strata) ก่อน แล้วสุ่มเก็บข้อมูลให้ **ครบทุกกลุ่มตามสัดส่วน** พร้อมติดป้ายกำกับ (`Cavity ID`, `Shift`) ไว้ด้วยเสมอ เพื่อไม่ให้ปัญหากลุ่มหนึ่งถูกกลบหายไปในค่าเฉลี่ยรวม",
+      "interactiveIds": [],
+      "assetIds": [
+        "AST-M3-003"
+      ],
+      "voiceover": {
+        "audioId": "AUD-M3L1-S03",
+        "audioFile": "/audio/module-03/AUD-M3L1-S03.mp3",
+        "duration": "35 sec",
+        "displayScriptTh": "ถ้าในสายการผลิตมีหลายกลุ่มย่อย เช่น แม่พิมพ์ 4 Cavities, กะเช้า-กะดึก, หรือวัตถุดิบ 2 เจ้า การสุ่มแบบ Stratified Sampling คือการแบ่งแยกกลุ่มย่อยก่อนแล้วสุ่มเก็บให้ครบทุกกลุ่มตามสัดส่วน พร้อมติดป้ายกำกับไว้เสมอ เพื่อไม่ให้ปัญหาของแม่พิมพ์ตัวใดตัวหนึ่งถูกค่าเฉลี่ยรวมกลบหายไป",
+        "ttsCleanTh": "ถ้าในสายการผลิตมีหลายกลุ่มย่อย เช่น แม่พิมพ์ 4 คาวิตี้ กะเช้า กะดึก หรือวัตถุดิบ 2 เจ้า, การสุ่มแบบ สแตรติฟายด์ แซมปลิ้ง คือการแบ่งแยกกลุ่มย่อยก่อนแล้วสุ่มเก็บให้ครบทุกกลุ่มตามสัดส่วน พร้อมติดป้ายกำกับไว้เสมอ เพื่อไม่ให้ปัญหาของแม่พิมพ์ตัวใดตัวหนึ่งถูกค่าเฉลี่ยรวมกลบหายไป",
+        "enReference": "Stratified sampling divides mixed streams—like cavities, shifts, or suppliers—into strata before sampling proportionally so localized problems are never masked."
+      },
+      "prevScreenId": "M3L1-S02",
+      "nextScreenId": "M3L1-S04"
+    },
+    {
+      "index": 4,
+      "screenId": "M3L1-S04",
+      "lessonId": "M3-L1",
+      "lessonTitle": "Sampling Strategy",
+      "title": "Rational Subgroup (กลยุทธ์หัวใจของ SPC)",
+      "markdown": "- **นิยามของ Shewhart:** การจัดกลุ่มตัวอย่าง (`n = 4–5` ชิ้น) ที่ถูกผลิตขึ้น **ต่อเนื่องกันในสภาวะเดียวกันและช่วงเวลาสั้นๆ**\n- **หลักคิด 2 ข้อของ Rational Subgroup:**\n  1. **Minimize Within-Subgroup Variation:** ชิ้นงานภายในกลุ่มเดียวกันต้องมีเฉพาะ **Common Cause** (ห้ามเอาของ 2 เครื่องหรือคนละกะมารวมเป็น 1 Subgroup!)\n  2. **Maximize Between-Subgroup Opportunity:** เพื่อให้ช่วงเวลาระหว่างกลุ่มจับ **Special Cause** (เช่น Tool Wear, เปลี่ยน Lot, อุณหภูมิไหล) ได้คมที่สุด!\n\n| วิธีสุ่ม | เป้าหมายหลัก | ตัวอย่างหน้างาน |\n|---|---|---|\n| **Random** | ประเมินคุณภาพเฉลี่ยทั้งล็อต (Lot Acceptance) | สุ่มตรวจรับสินค้า 30 ชิ้นจากพาเลท IQC |\n| **Stratified** | เทียบความต่างระหว่างกลุ่มย่อย & ไม่ตกหล่นกลุ่มเล็ก | สุ่มเก็บแม่พิมพ์ Cavity 1, 2, 3, 4 อย่างละเท่าๆ กัน |\n| **Rational Subgroup** | ตรวจจับการเปลี่ยนแปลงของกระบวนการตามเวลา (SPC) | หยิบ 5 ชิ้นที่กลึงติดกันทุกๆ 1 ชั่วโมง |",
+      "interactiveIds": [
+        "INT-M3-L1-01"
+      ],
+      "assetIds": [
+        "AST-M3-004"
+      ],
+      "voiceover": {
+        "audioId": "AUD-M3L1-S04",
+        "audioFile": "/audio/module-03/AUD-M3L1-S04.mp3",
+        "duration": "45 sec",
+        "displayScriptTh": "และกลยุทธ์ที่สำคัญที่สุดใน SPC คือ Rational Subgroup คือการหยิบชิ้นงานที่ผลิต ต่อเนื่องติดกันในเวลาสั้นๆ 4 ถึง 5 ชิ้น เพื่อเป็นตัวแทนสภาพเครื่องจักร ณ เวลานั้น วิธีนี้ทำให้ความแปรปรวน *ภายในกลุ่ม* น้อยที่สุด และทำให้มองเห็นความผิดปกติ *ระหว่างกลุ่ม* เมื่อเวลาผ่านไปได้คมชัดที่สุด ลองจับคู่วิธีสุ่มด้านล่างดู",
+        "ttsCleanTh": "และกลยุทธ์ที่สำคัญที่สุดใน เอสพีซี คือ แรชั่นนัล ซับกรุ๊ป, คือการหยิบชิ้นงานที่ผลิตต่อเนื่องติดกันในเวลาสั้นๆ 4 ถึง 5 ชิ้น เพื่อเป็นตัวแทนสภาพเครื่องจักร ณ เวลานั้น, วิธีนี้ทำให้ความแปรปรวนภายในกลุ่มน้อยที่สุด และทำให้มองเห็นความผิดปกติระหว่างกลุ่มเมื่อเวลาผ่านไปได้คมชัดที่สุด ลองจับคู่วิธีสุ่มด้านล่างดู",
+        "enReference": "A rational subgroup groups consecutive parts produced under identical conditions over a short window—minimizing within-subgroup variation to sharply detect between-subgroup special causes."
+      },
+      "prevScreenId": "M3L1-S03",
+      "nextScreenId": "M3L1-S05"
+    },
+    {
+      "index": 5,
+      "screenId": "M3L1-S05",
+      "lessonId": "M3-L1",
+      "lessonTitle": "Sampling Strategy",
+      "title": "Lesson 1 Knowledge Check (`KC-M3-L1`)",
+      "markdown": "- ทบทวน 2 ข้อ (`M3-Q001`, `M3-Q006`) จาก [06_assessment_bank.md](06_assessment_bank.md)",
+      "interactiveIds": [],
+      "assetIds": [],
+      "voiceover": {
+        "audioId": "AUD-M3L1-S05",
+        "audioFile": "/audio/module-03/AUD-M3L1-S05.mp3",
+        "duration": "20 sec",
+        "displayScriptTh": "มาเช็คความเข้าใจเรื่องกลยุทธ์การสุ่มตัวอย่าง 2 ข้อ ก่อนไปเรื่อง Confidence Interval",
+        "ttsCleanTh": "มาเช็คความเข้าใจเรื่องกลยุทธ์การสุ่มตัวอย่าง 2 ข้อ ก่อนไปเรื่อง ช่วงความเชื่อมั่น",
+        "enReference": "Answer these two check questions on sampling strategy before moving to Lesson 2. ---"
+      },
+      "prevScreenId": "M3L1-S04",
+      "nextScreenId": "M3L2-S01"
+    },
+    {
+      "index": 6,
+      "screenId": "M3L2-S01",
+      "lessonId": "M3-L2",
+      "lessonTitle": "Confidence Interval",
+      "title": "Point Estimate vs Interval Estimate",
+      "markdown": "- **Point Estimate:** ตัวเลขเดียวที่ได้จากตัวอย่าง เช่น แรงดึงเฉลี่ยของ `MC-A` = `119.50 N`\n- **ปัญหา:** ถ้าสุ่มใหม่อีก 20 ชิ้น ค่าเฉลี่ยคงไม่เท่า `119.50 N` เป๊ะ จึงต้องสร้าง **Interval Estimate (ช่วงความเชื่อมั่น)** เพื่อบอกช่วงที่เชื่อมั่นว่าค่าจริงของประชากร ($\\mu$) ซ่อนอยู่ เช่น **`[118.76, 120.24] N`**",
+      "interactiveIds": [],
+      "assetIds": [
+        "AST-M3-005"
+      ],
+      "voiceover": {
+        "audioId": "AUD-M3L2-S01",
+        "audioFile": "/audio/module-03/AUD-M3L2-S01.mp3",
+        "duration": "30 sec",
+        "displayScriptTh": "เวลาสุ่มวัดแรงดึงของเครื่อง A ได้ค่าเฉลี่ย 119.5 นิวตัน นี่เป็นแค่ค่าประมาณจุดเดียว ถ้าสุ่มใหม่อีกชุด ค่าเฉลี่ยคงขยับนิดหน่อย เราจึงต้องสร้าง Confidence Interval หรือช่วงความเชื่อมั่น เพื่อบอกว่าค่าเฉลี่ยที่แท้จริงของเครื่องจักรน่าจะอยู่ในช่วงเท่าไรถึงเท่าไร",
+        "ttsCleanTh": "เวลาสุ่มวัดแรงดึงของเครื่อง เอ ได้ค่าเฉลี่ย 119.5 นิวตัน นี่เป็นแค่ค่าประมาณจุดเดียว, ถ้าสุ่มใหม่อีกชุด ค่าเฉลี่ยคงขยับนิดหน่อย เราจึงต้องสร้าง คอนฟิเดนซ์ อินเทอร์วัล หรือช่วงความเชื่อมั่น เพื่อบอกว่าค่าเฉลี่ยที่แท้จริงของเครื่องจักรน่าจะอยู่ในช่วงเท่าไรถึงเท่าไร",
+        "enReference": "A sample mean is only a single point estimate. A confidence interval provides a plausible range indicating how precisely we have estimated the true population mean."
+      },
+      "prevScreenId": "M3L1-S05",
+      "nextScreenId": "M3L2-S02"
+    },
+    {
+      "index": 7,
+      "screenId": "M3L2-S02",
+      "lessonId": "M3-L2",
+      "lessonTitle": "Confidence Interval",
+      "title": "Confidence Level & Correct Interpretation",
+      "markdown": "$$\\text{CI} = \\bar{x} \\pm t_{\\alpha/2, \\, n-1} \\left(\\frac{s}{\\sqrt{n}}\\right)$$\n\n- **Confidence Level (`90% / 95% / 99%`):** มาตรฐานอุตสาหกรรมนิยมใช้ **`95%`** ($\\alpha = 0.05$)\n- **การตีความที่ถูกต้อง:** *\"หากเราสุ่มตัวอย่างซ้ำ 100 ชุด แล้วสร้างช่วง CI ขึ้นมา 100 ช่วง จะมีประมาณ 95 ช่วงที่ครอบคลุมค่าจริง $\\mu$ ของเครื่องจักร\"*\n- **ทำไมใช้ t-distribution แทน Z?** เพราะหน้างานจริงเรามักไม่รู้ $\\sigma$ ของประชากร ต้องใช้ $s$ จากตัวอย่าง จึงต้องใช้ $t$-value ที่หางกว้างกว่าเล็กน้อย (เมื่อ $n$ ใหญ่ $t$ จะลู่เข้า $Z = 1.96$)",
+      "interactiveIds": [],
+      "assetIds": [
+        "AST-M3-006"
+      ],
+      "voiceover": {
+        "audioId": "AUD-M3L2-S02",
+        "audioFile": "/audio/module-03/AUD-M3L2-S02.mp3",
+        "duration": "40 sec",
+        "displayScriptTh": "ในโรงงานนิยมใช้ Confidence Level 95% ความหมายที่ถูกต้องคือ ถ้าเราสุ่มตัวอย่างและคำนวณช่วงแบบนี้ซ้ำ 100 ครั้ง จะมีประมาณ 95 ช่วงที่คลุมค่าเฉลี่ยจริงของเครื่องจักรไว้ได้ และเพราะปกติเราไม่รู้ซิกม่าประชากร จึงใช้การแจกแจงแบบ t-distribution ในสูตรคำนวณ",
+        "ttsCleanTh": "ในโรงงานนิยมใช้ คอนฟิเดนซ์ เลเวล 95 เปอร์เซ็นต์, ความหมายที่ถูกต้องคือ ถ้าเราสุ่มตัวอย่างและคำนวณช่วงแบบนี้ซ้ำ 100 ครั้ง จะมีประมาณ 95 ช่วงที่คลุมค่าเฉลี่ยจริงของเครื่องจักรไว้ได้, และเพราะปกติเราไม่รู้ซิกม่าประชากร จึงใช้การแจกแจงแบบ ที ดิสทริบิวชั่น ในสูตรคำนวณ",
+        "enReference": "At 95% confidence, roughly 95 out of 100 repeated sample intervals will capture the true population mean. Because population sigma is usually unknown, we use the t-distribution."
+      },
+      "prevScreenId": "M3L2-S01",
+      "nextScreenId": "M3L2-S03"
+    },
+    {
+      "index": 8,
+      "screenId": "M3L2-S03",
+      "lessonId": "M3-L2",
+      "lessonTitle": "Confidence Interval",
+      "title": "Margin of Error & Sample Size Planning",
+      "markdown": "$$\\text{Margin of Error (ME)} = t_{\\alpha/2, \\, n-1} \\cdot \\frac{s}{\\sqrt{n}}, \\qquad n = \\left(\\frac{Z_{\\alpha/2} \\cdot \\sigma}{E}\\right)^2$$\n\n- **ปัจจัย 3 ตัวที่ทำให้ช่วง CI แคบลง (แม่นยำขึ้น):**\n  1. เพิ่มขนาดตัวอย่าง **`n`** *(ลด ME ตาม $1/\\sqrt{n}$ — อยากลด ME ครึ่งหนึ่ง ต้องเพิ่ม $n$ ถึง **4 เท่า**!)*\n  2. ลดความแปรปรวนกระบวนการ **`s`**\n  3. ลด Confidence Level (เช่น `99%` → `95%` จะแคบลง แต่ความมั่นใจลดลง)",
+      "interactiveIds": [],
+      "assetIds": [
+        "AST-M3-007"
+      ],
+      "voiceover": {
+        "audioId": "AUD-M3L2-S03",
+        "audioFile": "/audio/module-03/AUD-M3L2-S03.mp3",
+        "duration": "40 sec",
+        "displayScriptTh": "ความกว้างครึ่งหนึ่งของช่วงเรียกว่า Margin of Error ถ้าอยากให้ช่วงความเชื่อมั่นแคบลงครึ่งหนึ่งเพื่อความแม่นยำขึ้น ต้องเพิ่มขนาดตัวอย่าง $n$ ถึง 4 เท่า เพราะสูตรหารด้วยรากที่สองของ $n$ นี่คือเหตุผลที่เราต้องคำนวณวางแผน Sample Size ล่วงหน้า",
+        "ttsCleanTh": "ความกว้างครึ่งหนึ่งของช่วงเรียกว่า มาร์จิน ออฟ เออร์เรอร์, ถ้าอยากให้ช่วงความเชื่อมั่นแคบลงครึ่งหนึ่งเพื่อความแม่นยำขึ้น ต้องเพิ่มขนาดตัวอย่าง เอ็น ถึง 4 เท่า เพราะสูตรหารด้วยรากที่สองของ เอ็น นี่คือเหตุผลที่เราต้องคำนวณวางแผนขนาดตัวอย่างล่วงหน้า",
+        "enReference": "Margin of error scales inversely with the square root of sample size—meaning cutting error in half requires four times as many samples."
+      },
+      "prevScreenId": "M3L2-S02",
+      "nextScreenId": "M3L2-S04"
+    },
+    {
+      "index": 9,
+      "screenId": "M3L2-S04",
+      "lessonId": "M3-L2",
+      "lessonTitle": "Confidence Interval",
+      "title": "Interactive Confidence Interval & Sample Size Explorer",
+      "markdown": "- ปรับ `Confidence Level (90/95/99%)`, `Sample Size (n = 5..100)`, `SD (s)` และกดปุ่ม **\"Simulate 20 Repeated Samples\"** เพื่อดูจำนวนช่วงสีเขียวที่จับค่า $\\mu$ จริงได้เทียบกับช่วงสีแดงที่พลาดเป้า (~5% ที่ 95% CI!)",
+      "interactiveIds": [
+        "INT-M3-L2-01"
+      ],
+      "assetIds": [],
+      "voiceover": {
+        "audioId": "AUD-M3L2-S04",
+        "audioFile": "/audio/module-03/AUD-M3L2-S04.mp3",
+        "duration": "30 sec",
+        "displayScriptTh": "ลองปรับระดับความเชื่อมั่นและขนาดตัวอย่างด้านล่าง จากนั้นกดปุ่ม Simulate 20 Samples เพื่อดูว่าช่วงไหนคลุมค่าจริงสีเขียว และช่วงไหนพลาดเป้าสีแดง",
+        "ttsCleanTh": "ลองปรับระดับความเชื่อมั่นและขนาดตัวอย่างด้านล่าง จากนั้นกดปุ่มจำลองการสุ่ม 20 ครั้ง เพื่อดูว่าช่วงไหนคลุมค่าจริงสีเขียว และช่วงไหนพลาดเป้าสีแดง",
+        "enReference": "Adjust the confidence level and sample size below, then simulate 20 repeated samples to observe capture rates visually."
+      },
+      "prevScreenId": "M3L2-S03",
+      "nextScreenId": "M3L2-S05"
+    },
+    {
+      "index": 10,
+      "screenId": "M3L2-S05",
+      "lessonId": "M3-L2",
+      "lessonTitle": "Confidence Interval",
+      "title": "Lesson 2 Knowledge Check (`KC-M3-L2`)",
+      "markdown": "- ทบทวน 2 ข้อ (`M3-Q014`, `M3-Q020`)",
+      "interactiveIds": [],
+      "assetIds": [],
+      "voiceover": {
+        "audioId": "AUD-M3L2-S05",
+        "audioFile": "/audio/module-03/AUD-M3L2-S05.mp3",
+        "duration": "20 sec",
+        "displayScriptTh": "เช็คความเข้าใจเรื่อง Confidence Interval และ Margin of Error ด้วยคำถาม 2 ข้อ",
+        "ttsCleanTh": "เช็คความเข้าใจเรื่อง ช่วงความเชื่อมั่น และ มาร์จิน ออฟ เออร์เรอร์ ด้วยคำถาม 2 ข้อ",
+        "enReference": "Complete these two check questions on confidence intervals and margin of error. ---"
+      },
+      "prevScreenId": "M3L2-S04",
+      "nextScreenId": "M3L3-S01"
+    },
+    {
+      "index": 11,
+      "screenId": "M3L3-S01",
+      "lessonId": "M3-L3",
+      "lessonTitle": "Hypothesis Testing",
+      "title": "Null ($H_0$) vs Alternative ($H_1$) Hypothesis",
+      "markdown": "- **เปรียบเหมือนศาลยุติธรรม:** *\"ผู้ต้องหาบริสุทธิ์ไว้ก่อน จนกว่าจะมีหลักฐานพิสูจน์ชัดว่าผิด\"*\n  - **$H_0$ (Null Hypothesis):** สมมติฐานตั้งต้นว่า **\"ไม่มีความแตกต่าง / ไม่มีการเปลี่ยนแปลง\"** (เช่น $\\mu_A = \\mu_B$, หรือ $\\mu = 120.0\\text{ N}$)\n  - **$H_1$ (Alternative Hypothesis):** สมมติฐานแย้งที่วิศวกรต้องการพิสูจน์ (Two-sided: $\\mu_A \\ne \\mu_B$ หรือ One-sided: $\\mu_B > \\mu_A$)\n- **กฎทอง:** เราไม่มีวันพูดว่า *\"Accept $H_0$\"* — พูดได้เพียง **\"Reject $H_0$\"** (หลักฐานพอ) หรือ **\"Fail to Reject $H_0$\"** (หลักฐานยังไม่พอ)",
+      "interactiveIds": [],
+      "assetIds": [
+        "AST-M3-008"
+      ],
+      "voiceover": {
+        "audioId": "AUD-M3L3-S01",
+        "audioFile": "/audio/module-03/AUD-M3L3-S01.mp3",
+        "duration": "35 sec",
+        "displayScriptTh": "การทดสอบสมมติฐานเปรียบเหมือนการพิจารณาคดีในศาล $H_0$ หรือ Null Hypothesis คือสมมติฐานตั้งต้นว่า \"ไม่มีความต่าง\" เช่น เครื่อง A กับ B เท่ากัน ส่วน $H_1$ คือสิ่งที่เราสงสัยว่าต่าง เราจะยึด $H_0$ ไว้ก่อนจนกว่าหลักฐานตัวเลขจะแน่นพอจึงจะปฏิเสธ $H_0$ ได้",
+        "ttsCleanTh": "การทดสอบสมมติฐานเปรียบเหมือนการพิจารณาคดีในศาล, เอชศูนย์ หรือ นัล ฮัยพอธีซิส คือสมมติฐานตั้งต้นว่า ไม่มีความต่าง เช่น เครื่อง เอ กับ บี เท่ากัน, ส่วน เอชหนึ่ง คือสิ่งที่เราสงสัยว่าต่าง, เราจะยึด เอชศูนย์ ไว้ก่อนจนกว่าหลักฐานตัวเลขจะแน่นพอจึงจะปฏิเสธ เอชศูนย์ ได้",
+        "enReference": "Hypothesis testing works like a courtroom trial: the null hypothesis assumes no difference until sample evidence strongly contradicts it in favor of the alternative."
+      },
+      "prevScreenId": "M3L2-S05",
+      "nextScreenId": "M3L3-S02"
+    },
+    {
+      "index": 12,
+      "screenId": "M3L3-S02",
+      "lessonId": "M3-L3",
+      "lessonTitle": "Hypothesis Testing",
+      "title": "Alpha Risk ($\\alpha$, Type I Error)",
+      "markdown": "- **นิยาม:** **ปฏิเสธ $H_0$ ทั้งที่ความจริง $H_0$ เป็นจริง** = **False Alarm (สัญญาณเตือนลวง / Producer's Risk)**\n- **ตัวอย่างโรงงาน:** เครื่องจักรทั้ง 2 ตัวผลิตได้เท่ากันปกติ แต่ผลสุ่มบังเอิญเพี้ยนจนสรุปว่า \"เครื่องต่างกัน\" แล้วสั่งหยุดไลน์ปรับเครื่องฟรี\n- มาตรฐานทั่วไปกำหนด $\\alpha = 0.05$ (`5%` ความเสี่ยงที่จะเตือนผิดพลาด)",
+      "interactiveIds": [],
+      "assetIds": [
+        "AST-M3-009"
+      ],
+      "voiceover": {
+        "audioId": "AUD-M3L3-S02",
+        "audioFile": "/audio/module-03/AUD-M3L3-S02.mp3",
+        "duration": "35 sec",
+        "displayScriptTh": "ในการตัดสินใจย่อมมีความเสี่ยง 2 ด้าน ด้านแรกคือ Alpha Risk หรือ Type I Error คือการ เตือนผิดพลาด (False Alarm) — ปฏิเสธ $H_0$ ทั้งที่ความจริงเครื่องจักรไม่ต่างกันเลย เช่น สั่งหยุดไลน์ปรับเครื่องฟรีๆ ปกติเรากำหนดเพดานความเสี่ยงนี้ไว้ที่ 0.05 หรือ 5%",
+        "ttsCleanTh": "ในการตัดสินใจย่อมมีความเสี่ยง 2 ด้าน, ด้านแรกคือ อัลฟ่า ริสก์ หรือ ไทป์ วัน เออร์เรอร์ คือการเตือนผิดพลาด หรือ ฟอลส์ อลาร์ม, ปฏิเสธ เอชศูนย์ ทั้งที่ความจริงเครื่องจักรไม่ต่างกันเลย เช่น สั่งหยุดไลน์ปรับเครื่องฟรีๆ ปกติเรากำหนดเพดานความเสี่ยงนี้ไว้ที่ 0.05 หรือ 5 เปอร์เซ็นต์",
+        "enReference": "Alpha risk, or Type I error, is a false alarm—rejecting the null hypothesis when no real difference exists, typically capped at 5%."
+      },
+      "prevScreenId": "M3L3-S01",
+      "nextScreenId": "M3L3-S03"
+    },
+    {
+      "index": 13,
+      "screenId": "M3L3-S03",
+      "lessonId": "M3-L3",
+      "lessonTitle": "Hypothesis Testing",
+      "title": "Beta Risk ($\\beta$, Type II Error) & Statistical Power",
+      "markdown": "- **นิยาม:** **ไม่ปฏิเสธ $H_0$ ทั้งที่ความจริง $H_0$ ผิด** = **Escape Risk (พลาดจับความผิดปกติไม่เจอ / Consumer's Risk)**\n- **Statistical Power ($1 - \\beta$):** ความสามารถของแบบทดสอบในการ **\"ตรวจจับความต่างที่เกิดขึ้นจริงให้เจอ\"** (มาตรฐานอุตสาหกรรมต้องการ Power **$\\ge 80\\%$**, $\\beta \\le 0.20$)\n- **ทางเดียวที่ได้ทั้ง $\\alpha$ ต่ำ และ Power สูงพร้อมกัน:** **เพิ่มขนาดตัวอย่าง $n$** หรือลด Measurement Noise!\n\n| ความจริงในโรงงาน | ตัดสิน: Fail to Reject $H_0$ | ตัดสิน: Reject $H_0$ |\n|---|---|---|\n| **$H_0$ จริง (ไม่ต่าง/ปกติ)** | ✓ ตัดสินถูก ($1 - \\alpha$) | **✕ Type I Error ($\\alpha$ — False Alarm)** |\n| **$H_0$ เท็จ (ต่างจริง/มีปัญหา)** | **✕ Type II Error ($\\beta$ — Missed Signal)** | ✓ ตัดสินถูก (**Power = $1 - \\beta$**) |",
+      "interactiveIds": [],
+      "assetIds": [
+        "AST-M3-010"
+      ],
+      "voiceover": {
+        "audioId": "AUD-M3L3-S03",
+        "audioFile": "/audio/module-03/AUD-M3L3-S03.mp3",
+        "duration": "40 sec",
+        "displayScriptTh": "ความเสี่ยงด้านที่สองคือ Beta Risk หรือ Type II Error คือ พลาดจับความผิดปกติไม่เจอ (Escape) ทั้งที่เครื่องจักรเพี้ยนไปแล้ว! ส่วน 1 ลบ Beta เรียกว่า Statistical Power คือพลังในการจับความต่างที่เกิดขึ้นจริง ซึ่งในโรงงานควรตั้งเป้า Power อย่างน้อย 80% ด้วยการเก็บ Sample Size ให้พอ",
+        "ttsCleanTh": "ความเสี่ยงด้านที่สองคือ เบต้า ริสก์ หรือ ไทป์ ทู เออร์เรอร์, คือพลาดจับความผิดปกติไม่เจอ หรือ เอสเคป ทั้งที่เครื่องจักรเพี้ยนไปแล้ว, ส่วน 1 ลบ เบต้า เรียกว่า สแตทิสติคอล พาวเวอร์ คือพลังในการจับความต่างที่เกิดขึ้นจริง ซึ่งในโรงงานควรตั้งเป้า พาวเวอร์ อย่างน้อย 80 เปอร์เซ็นต์ ด้วยการเก็บขนาดตัวอย่างให้พอ",
+        "enReference": "Beta risk, or Type II error, is missing a real difference. One minus beta is statistical power—the probability of detecting a true shift, targeted at 80% or higher."
+      },
+      "prevScreenId": "M3L3-S02",
+      "nextScreenId": "M3L3-S04"
+    },
+    {
+      "index": 14,
+      "screenId": "M3L3-S04",
+      "lessonId": "M3-L3",
+      "lessonTitle": "Hypothesis Testing",
+      "title": "Understanding p-value",
+      "markdown": "- **นิยาม:** โอกาสที่จะได้ข้อมูลต่างเท่านี้ (หรือมากกว่า) **หากสมมติว่า $H_0$ เป็นจริง**\n- **กติกาจำง่าย:** ***\"If the p is low, the Null must go!\"***\n  - **`p-value < α` (เช่น `< 0.05`)** → **Reject $H_0$** (หลักฐานชัดว่าแตกต่างอย่างมีนัยสำคัญทางสถิติ)\n  - **`p-value ≥ α` (เช่น `≥ 0.05`)** → **Fail to Reject $H_0$** (หลักฐานยังไม่พอสรุปว่าต่าง)",
+      "interactiveIds": [],
+      "assetIds": [
+        "AST-M3-011"
+      ],
+      "voiceover": {
+        "audioId": "AUD-M3L3-S04",
+        "audioFile": "/audio/module-03/AUD-M3L3-S04.mp3",
+        "duration": "35 sec",
+        "displayScriptTh": "ตัวตัดสินในโปรแกรมสถิติทุกตัวคือ p-value ท่องกฎง่ายๆ เลย: \"If the p is low, the Null must go!\" ถ้า p-value น้อยกว่า 0.05 เราปฏิเสธ $H_0$ สรุปว่าต่างจริง แต่ถ้า p-value มากกว่าหรือเท่ากับ 0.05 แปลว่าหลักฐานยังไม่พอสรุปว่าต่าง",
+        "ttsCleanTh": "ตัวตัดสินในโปรแกรมสถิติทุกตัวคือ พีแวลู, ท่องกฎง่ายๆ เลย ถ้าค่า พี ต่ำ เอชศูนย์ ต้องไป, ถ้า พีแวลู น้อยกว่า 0.05 เราปฏิเสธ เอชศูนย์ สรุปว่าต่างจริง แต่ถ้า พีแวลู มากกว่าหรือเท่ากับ 0.05 แปลว่าหลักฐานยังไม่พอสรุปว่าต่าง",
+        "enReference": "Remember the rule: if the p is low, the null must go. A p-value below 0.05 rejects the null hypothesis; 0.05 or above means insufficient evidence to reject it."
+      },
+      "prevScreenId": "M3L3-S03",
+      "nextScreenId": "M3L3-S05"
+    },
+    {
+      "index": 15,
+      "screenId": "M3L3-S05",
+      "lessonId": "M3-L3",
+      "lessonTitle": "Hypothesis Testing",
+      "title": "Statistical vs Practical Significance",
+      "markdown": "- **คำเตือนสำหรับวิศวกร:** ถ้าเก็บตัวอย่างเยอะมาก เช่น `n = 10,000` ชิ้น ความต่างเพียง **`0.002 mm`** ก็อาจได้ `p-value = 0.001` (Statistically Significant) ทั้งที่ในทางวิศวกรรมไม่มีผลต่อฟังก์ชันชิ้นงานเลย (Not Practically Significant) — **ต้องดู Confidence Interval ของความต่างร่วมกับ Specification เสมอ!**",
+      "interactiveIds": [],
+      "assetIds": [
+        "AST-M3-012"
+      ],
+      "voiceover": {
+        "audioId": "AUD-M3L3-S05",
+        "audioFile": "/audio/module-03/AUD-M3L3-S05.mp3",
+        "duration": "35 sec",
+        "displayScriptTh": "ข้อควรจำสำคัญของวิศวกรระดับ Senior ถ้าเราเก็บตัวอย่างเยอะมากเป็นหมื่นชิ้น ความต่างแค่ 0.002 มิลลิเมตร ก็อาจได้ p-value ต่ำกว่า 0.05 ได้ ดังนั้น ต้องเอา Confidence Interval ของความต่างมาเทียบกับ Spec เสมอ ว่าความต่างนั้นคุ้มค่าที่จะลงมือแก้ไขในทางวิศวกรรมหรือไม่",
+        "ttsCleanTh": "ข้อควรจำสำคัญของวิศวกรระดับ ซีเนียร์, ถ้าเราเก็บตัวอย่างเยอะมากเป็นหมื่นชิ้น ความต่างแค่ 0.002 มิลลิเมตร ก็อาจได้ พีแวลู ต่ำกว่า 0.05 ได้, ดังนั้น ต้องเอาช่วงความเชื่อมั่นของความต่างมาเทียบกับ สเปก เสมอ ว่าความต่างนั้นคุ้มค่าที่จะลงมือแก้ไขในทางวิศวกรรมหรือไม่",
+        "enReference": "With huge sample sizes, tiny differences can yield p below 0.05. Always compare the confidence interval of the difference against engineering tolerances for practical significance."
+      },
+      "prevScreenId": "M3L3-S04",
+      "nextScreenId": "M3L3-S06"
+    },
+    {
+      "index": 16,
+      "screenId": "M3L3-S06",
+      "lessonId": "M3-L3",
+      "lessonTitle": "Hypothesis Testing",
+      "title": "Interactive Alpha–Beta–Power Visualizer",
+      "markdown": "- เลื่อน Slider ปรับ `α (0.01–0.10)`, `Delta / Effect Size`, `Sample Size (n)` แล้วสังเกตการขยับของพื้นที่สีแดง ($\\alpha$) สีส้ม ($\\beta$) และค่า **Power ($1-\\beta$)** แบบ Real-time",
+      "interactiveIds": [
+        "INT-M3-L3-01"
+      ],
+      "assetIds": [],
+      "voiceover": {
+        "audioId": "AUD-M3L3-S06",
+        "audioFile": "/audio/module-03/AUD-M3L3-S06.mp3",
+        "duration": "30 sec",
+        "displayScriptTh": "ลองขยับ Slider ค่า Alpha และขนาดตัวอย่าง n ในตัวจำลองด้านล่าง สังเกตดูว่าถ้าบีบ Alpha ลงอย่างเดียว Beta จะพุ่งขึ้น แต่ถ้าเพิ่ม Sample Size ความเสี่ยงทั้งคู่จะลดลงพร้อมกัน",
+        "ttsCleanTh": "ลองขยับสไลเดอร์ค่า อัลฟ่า และขนาดตัวอย่าง เอ็น ในตัวจำลองด้านล่าง สังเกตดูว่าถ้าบีบ อัลฟ่า ลงอย่างเดียว เบต้า จะพุ่งขึ้น แต่ถ้าเพิ่มขนาดตัวอย่าง ความเสี่ยงทั้งคู่จะลดลงพร้อมกัน",
+        "enReference": "Adjust alpha and sample size below to see the trade-off between Type I and Type II errors and how increasing n boosts power."
+      },
+      "prevScreenId": "M3L3-S05",
+      "nextScreenId": "M3L3-S07"
+    },
+    {
+      "index": 17,
+      "screenId": "M3L3-S07",
+      "lessonId": "M3-L3",
+      "lessonTitle": "Hypothesis Testing",
+      "title": "Lesson 3 Knowledge Check (`KC-M3-L3`)",
+      "markdown": "- ทบทวน 3 ข้อ (`M3-Q027`, `M3-Q034`, `M3-Q039`)",
+      "interactiveIds": [],
+      "assetIds": [],
+      "voiceover": {
+        "audioId": "AUD-M3L3-S07",
+        "audioFile": "/audio/module-03/AUD-M3L3-S07.mp3",
+        "duration": "20 sec",
+        "displayScriptTh": "ทดสอบความเข้าใจเรื่องสมมติฐาน, Alpha, Beta, Power และ p-value 3 ข้อ",
+        "ttsCleanTh": "ทดสอบความเข้าใจเรื่องสมมติฐาน อัลฟ่า เบต้า พาวเวอร์ และ พีแวลู 3 ข้อ",
+        "enReference": "Answer these three check questions on hypothesis testing, errors, power, and p-values. ---"
+      },
+      "prevScreenId": "M3L3-S06",
+      "nextScreenId": "M3L4-S01"
+    },
+    {
+      "index": 18,
+      "screenId": "M3L4-S01",
+      "lessonId": "M3-L4",
+      "lessonTitle": "Practical Tests & Machine A vs B Workshop",
+      "title": "Practical Test Roadmap & Prerequisite Assumptions",
+      "markdown": "- **ก่อนรัน T-Test หรือ ANOVA ต้องเช็ค 3 ข้อเสมอ:**\n  1. **Independence:** ข้อมูลสุ่มอิสระ ไม่ปนกัน\n  2. **Normality Check:** Anderson-Darling `p-value >= 0.05` (หรือถ้า $n$ ใหญ่ CLT ช่วยได้; หากเบ้มากใช้ Non-parametric เช่น Mann-Whitney / Kruskal-Wallis)\n  3. **Equal Variance Check (สำหรับ 2-Sample / ANOVA):** Levene's / F-test `p-value >= 0.05` → ถ้าความแปรปรวนไม่เท่ากัน ใช้ **Welch's T-Test** (เป็นค่า Default ของ Minitab!)",
+      "interactiveIds": [],
+      "assetIds": [
+        "AST-M3-013"
+      ],
+      "voiceover": {
+        "audioId": "AUD-M3L4-S01",
+        "audioFile": "/audio/module-03/AUD-M3L4-S01.mp3",
+        "duration": "35 sec",
+        "displayScriptTh": "ก่อนจะกดรัน T-Test หรือ ANOVA ในโปรแกรม ให้เช็ค 3 ด่านนี้ก่อนเสมอ หนึ่ง ข้อมูลเป็นอิสระ สอง ตรวจ Normality ให้ p-value มากกว่าหรือเท่ากับ 0.05 และสาม ถ้าเทียบหลายกลุ่ม ให้เช็ค Equal Variance ด้วย ถ้าความแปรปรวนไม่เท่ากันให้เลือกใช้ Welch's T-Test",
+        "ttsCleanTh": "ก่อนจะกดรัน ทีเทสต์ หรือ อะโนว่า ในโปรแกรม ให้เช็ค 3 ด่านนี้ก่อนเสมอ, หนึ่ง ข้อมูลเป็นอิสระ สอง ตรวจ นอร์มอลิตี้ ให้ พีแวลู มากกว่าหรือเท่ากับ 0.05 และสาม ถ้าเทียบหลายกลุ่ม ให้เช็คความแปรปรวนเท่ากันด้วย ถ้าความแปรปรวนไม่เท่ากันให้เลือกใช้ เวลช์ ทีเทสต์",
+        "enReference": "Before running T-tests or ANOVA, verify independence, check normality, and test equal variances—switching to Welch's test when variances differ."
+      },
+      "prevScreenId": "M3L3-S07",
+      "nextScreenId": "M3L4-S02"
+    },
+    {
+      "index": 19,
+      "screenId": "M3L4-S02",
+      "lessonId": "M3-L4",
+      "lessonTitle": "Practical Tests & Machine A vs B Workshop",
+      "title": "1-Sample T-Test",
+      "markdown": "$$t = \\frac{\\bar{x} - \\mu_0}{s / \\sqrt{n}}, \\qquad df = n - 1$$\n\n- **ใช้เมื่อไร:** เทียบค่าเฉลี่ยของ **1 กระบวนการ** กับ **Target / Standard ($\\mu_0$)**\n- **ตัวอย่างหน้างาน (`MC-A` จาก Workshop):** เป้าหมาย `120.0 N`, วัด 20 ชิ้นได้ $\\bar{x} = 119.50\\text{ N}, s = 1.581\\text{ N}$\n  - $t = \\frac{119.50 - 120.00}{1.581 / \\sqrt{20}} = -1.415$ (`p = 0.173 >= 0.05`) → **Fail to Reject $H_0$** (ค่าเฉลี่ยยังไม่ต่างจากเป้า 120 N อย่างมีนัยสำคัญ)",
+      "interactiveIds": [],
+      "assetIds": [
+        "AST-M3-014"
+      ],
+      "voiceover": {
+        "audioId": "AUD-M3L4-S02",
+        "audioFile": "/audio/module-03/AUD-M3L4-S02.mp3",
+        "duration": "40 sec",
+        "displayScriptTh": "1-Sample T-Test ใช้เทียบค่าเฉลี่ยของ 1 เครื่องจักรกับค่าเป้าหมาย ตัวอย่างเช่น เครื่อง A สุ่ม 20 ชิ้นได้แรงดึงเฉลี่ย 119.5 นิวตัน เทียบกับเป้า 120.0 นิวตัน คำนวณค่า t ได้ -1.415 และ p-value เท่ากับ 0.173 ซึ่งมากกว่า 0.05 จึงสรุปได้ว่าเครื่อง A ยังไม่ต่างจากเป้าอย่างมีนัยสำคัญ",
+        "ttsCleanTh": "วัน แซมเปิล ทีเทสต์ ใช้เทียบค่าเฉลี่ยของ 1 เครื่องจักรกับค่าเป้าหมาย, ตัวอย่างเช่น เครื่อง เอ สุ่ม 20 ชิ้นได้แรงดึงเฉลี่ย 119.5 นิวตัน เทียบกับเป้า 120.0 นิวตัน คำนวณค่า ที ได้ ลบ 1.415 และ พีแวลู เท่ากับ 0.173 ซึ่งมากกว่า 0.05 จึงสรุปได้ว่าเครื่อง เอ ยังไม่ต่างจากเป้าอย่างมีนัยสำคัญ",
+        "enReference": "A 1-sample t-test compares a single process mean against a target. For Machine A, p equals 0.173, so we do not reject the 120 N target."
+      },
+      "prevScreenId": "M3L4-S01",
+      "nextScreenId": "M3L4-S03"
+    },
+    {
+      "index": 20,
+      "screenId": "M3L4-S03",
+      "lessonId": "M3-L4",
+      "lessonTitle": "Practical Tests & Machine A vs B Workshop",
+      "title": "2-Sample T-Test (vs Paired T-Test)",
+      "markdown": "$$t = \\frac{\\bar{x}_1 - \\bar{x}_2}{\\sqrt{\\frac{s_1^2}{n_1} + \\frac{s_2^2}{n_2}}}$$\n\n- **2-Sample T-Test (Independent):** เทียบ 2 กลุ่มอิสระกัน เช่น `Machine A` (20 ชิ้น) vs `Machine B` (อีก 20 ชิ้น)\n- **ระวังแยกให้ออกกับ Paired T-Test:** ถ้าวัด **\"ชิ้นงานชุดเดียวกัน\"** ก่อน-หลังอบความร้อน หรือวัดชิ้นเดิมด้วย 2 เครื่องมือวัด → ต้องใช้ **Paired T-Test** (วิเคราะห์ผลต่างรายคู่ $d_i$) เพื่อตัดความแปรปรวนระหว่างชิ้นงานออก!",
+      "interactiveIds": [],
+      "assetIds": [
+        "AST-M3-015"
+      ],
+      "voiceover": {
+        "audioId": "AUD-M3L4-S03",
+        "audioFile": "/audio/module-03/AUD-M3L4-S03.mp3",
+        "duration": "45 sec",
+        "displayScriptTh": "2-Sample T-Test ใช้เทียบ 2 กลุ่มที่เป็นอิสระต่อกัน เช่น เทียบชิ้นงาน 20 ชิ้นจากเครื่อง A กับอีก 20 ชิ้นจากเครื่อง B แต่ถ้าคุณเอา ชิ้นงานชุดเดียวกัน ไปวัดก่อนและหลังอบความร้อน หรือเทียบเครื่องมือวัด 2 ตัวบนชิ้นเดิม แบบนี้ต้องใช้ Paired T-Test เพื่อลดความแปรปรวนระหว่างชิ้นงาน",
+        "ttsCleanTh": "ทู แซมเปิล ทีเทสต์ ใช้เทียบ 2 กลุ่มที่เป็นอิสระต่อกัน เช่น เทียบชิ้นงาน 20 ชิ้นจากเครื่อง เอ กับอีก 20 ชิ้นจากเครื่อง บี, แต่ถ้าคุณเอาชิ้นงานชุดเดียวกันไปวัดก่อนและหลังอบความร้อน หรือเทียบเครื่องมือวัด 2 ตัวบนชิ้นเดิม แบบนี้ต้องใช้ แพร์ด ทีเทสต์ เพื่อลดความแปรปรวนระหว่างชิ้นงาน",
+        "enReference": "Use a 2-sample t-test for independent groups like Machine A versus Machine B, and a paired t-test when measuring the exact same parts twice such as before-and-after testing."
+      },
+      "prevScreenId": "M3L4-S02",
+      "nextScreenId": "M3L4-S04"
+    },
+    {
+      "index": 21,
+      "screenId": "M3L4-S04",
+      "lessonId": "M3-L4",
+      "lessonTitle": "Practical Tests & Machine A vs B Workshop",
+      "title": "ANOVA Concept (Analysis of Variance)",
+      "markdown": "$$F = \\frac{\\text{Variation Between Groups (MS}_{\\text{between}}\\text{)}}{\\text{Variation Within Groups (MS}_{\\text{within}}\\text{)}}$$\n\n- **ทำไมไม่ทำ 2-Sample T-Test หลายๆ คู่แทน ANOVA?** เพราะถ้ามี 4 แม่พิมพ์ (`Cavity 1–4`) ต้องจับคู่เทียบถึง 6 ครั้ง ทำให้ความเสี่ยง False Alarm รวมพุ่งจาก 5% เป็น **`1 - 0.95⁶ = 26.5%`**!\n- **ANOVA** ทดสอบพร้อมกันทีเดียว ($H_0: \\mu_1 = \\mu_2 = \\mu_3 = \\mu_4$): ถ้า `p-value < 0.05` แปลว่า *มีอย่างน้อย 1 คู่ที่ต่างกัน* แล้วค่อยใช้ Post-hoc test (Tukey) ชี้เป้าว่าตัวไหนต่าง (และตรวจ Residual Diagnostics ด้วย)",
+      "interactiveIds": [],
+      "assetIds": [
+        "AST-M3-016"
+      ],
+      "voiceover": {
+        "audioId": "AUD-M3L4-S04",
+        "audioFile": "/audio/module-03/AUD-M3L4-S04.mp3",
+        "duration": "45 sec",
+        "displayScriptTh": "แล้วถ้าต้องเทียบ 4 แม่พิมพ์ หรือ 3 เครื่องจักรพร้อมกัน? อย่าเอา 2-Sample T-Test มาเทียบทีละคู่ เพราะความเสี่ยง False Alarm รวมจะพุ่งจาก 5% เป็น 26.5% ทันที! เราต้องใช้ ANOVA ที่เปรียบเทียบความแปรปรวน *ระหว่างกลุ่ม* หารด้วย *ภายในกลุ่ม* ออกมาเป็นค่า F ถ้า p-value ต่ำกว่า 0.05 จึงตามไปดูว่าตัวไหนต่าง",
+        "ttsCleanTh": "แล้วถ้าต้องเทียบ 4 แม่พิมพ์ หรือ 3 เครื่องจักรพร้อมกัน, อย่าเอา ทู แซมเปิล ทีเทสต์ มาเทียบทีละคู่ เพราะความเสี่ยง ฟอลส์ อลาร์ม รวมจะพุ่งจาก 5 เปอร์เซ็นต์ เป็น 26.5 เปอร์เซ็นต์ ทันที, เราต้องใช้ อะโนว่า ที่เปรียบเทียบความแปรปรวนระหว่างกลุ่มหารด้วยภายในกลุ่มออกมาเป็นค่า เอฟ ถ้า พีแวลู ต่ำกว่า 0.05 จึงตามไปดูว่าตัวไหนต่าง",
+        "enReference": "When comparing three or more groups, avoid multiple t-tests which inflate alpha error. One-way ANOVA tests all means simultaneously using the F-ratio of between-group to within-group variance."
+      },
+      "prevScreenId": "M3L4-S03",
+      "nextScreenId": "M3L4-S05"
+    },
+    {
+      "index": 22,
+      "screenId": "M3L4-S05",
+      "lessonId": "M3-L4",
+      "lessonTitle": "Practical Tests & Machine A vs B Workshop",
+      "title": "Interactive Test Selection Wizard",
+      "markdown": "- ฝึกเลือกเครื่องมือทดสอบ (`1-Sample T`, `2-Sample T`, `Paired T`, `One-Way ANOVA`, `Equal Variance / Non-parametric`) จากโจทย์โรงงาน 6 สถานการณ์",
+      "interactiveIds": [
+        "INT-M3-L4-01"
+      ],
+      "assetIds": [],
+      "voiceover": {
+        "audioId": "AUD-M3L4-S05",
+        "audioFile": "/audio/module-03/AUD-M3L4-S05.mp3",
+        "duration": "25 sec",
+        "displayScriptTh": "มาลองฝึกเลือกชนิดการทดสอบทางสถิติให้ตรงกับสถานการณ์โรงงาน 6 ข้อด้านล่าง",
+        "ttsCleanTh": "มาลองฝึกเลือกชนิดการทดสอบทางสถิติให้ตรงกับสถานการณ์โรงงาน 6 ข้อด้านล่าง",
+        "enReference": "Practice selecting the right hypothesis test across six manufacturing scenarios below."
+      },
+      "prevScreenId": "M3L4-S04",
+      "nextScreenId": "M3L4-S06"
+    },
+    {
+      "index": 23,
+      "screenId": "M3L4-S06",
+      "lessonId": "M3-L4",
+      "lessonTitle": "Practical Tests & Machine A vs B Workshop",
+      "title": "Workshop: เปรียบเทียบ Machine A vs Machine B",
+      "markdown": "- **ไฟล์ข้อมูล:** [data/workshop_m3_machine_a_vs_b.csv](data/workshop_m3_machine_a_vs_b.csv) (`Pull_Force_N` ของ `MC-A` 20 ชิ้น vs `MC-B` 20 ชิ้น, Target = `120.0 N`, `LSL = 105.0 N`)\n- **ภารกิจ 4 ขั้นตอน:**\n  1. ตรวจ 95% CI ของ `MC-A` และ `MC-B` รวมถึงทำ **1-Sample T-Test** ของ `MC-A` เทียบเป้า `120.0 N`\n  2. ตรวจ **Equal Variance (F-Test)** ระหว่าง `MC-A` และ `MC-B`\n  3. รัน **2-Sample T-Test** ($H_0: \\mu_A = \\mu_B$) และอ่านค่า `t-stat`, `p-value`, และ `95% CI ของผลต่าง`\n  4. สรุปการตัดสินใจเชิงวิศวกรรม (Statistical vs Practical Significance)",
+      "interactiveIds": [
+        "INT-M3-L4-02"
+      ],
+      "assetIds": [],
+      "voiceover": {
+        "audioId": "AUD-M3L4-S06",
+        "audioFile": "/audio/module-03/AUD-M3L4-S06.mp3",
+        "duration": "45 sec",
+        "displayScriptTh": "ถึงเวลา Workshop ประจำ Module 3 เรามีข้อมูลแรงดึง 40 ชิ้นจากเครื่อง A และเครื่อง B อย่างละ 20 ชิ้น ลองตรวจดูค่า 95% CI, เช็ค Equal Variance, รัน 2-Sample T-Test แล้วตอบคำถามวิเคราะห์ผลทั้ง 4 ข้อดู",
+        "ttsCleanTh": "ถึงเวลา เวิร์คช็อป ประจำ โมดูล 3, เรามีข้อมูลแรงดึง 40 ชิ้นจากเครื่อง เอ และเครื่อง บี อย่างละ 20 ชิ้น ลองตรวจดูค่า ช่วงความเชื่อมั่น 95 เปอร์เซ็นต์, เช็คความแปรปรวนเท่ากัน, รัน ทู แซมเปิล ทีเทสต์ แล้วตอบคำถามวิเคราะห์ผลทั้ง 4 ข้อดู",
+        "enReference": "In this workshop, analyze the 40-part pull force dataset comparing Machine A and Machine B across confidence intervals, variance equality, and a 2-sample t-test."
+      },
+      "prevScreenId": "M3L4-S05",
+      "nextScreenId": "M3L4-S07"
+    },
+    {
+      "index": 24,
+      "screenId": "M3L4-S07",
+      "lessonId": "M3-L4",
+      "lessonTitle": "Practical Tests & Machine A vs B Workshop",
+      "title": "Workshop Step-by-Step Solution",
+      "markdown": "- **`MC-A`:** Mean = `119.500 N`, SD = `1.581 N`, 95% CI = `[118.760, 120.240] N` → 1-Sample `t = -1.415, p = 0.173` (ตรงเป้า `120 N`)\n- **`MC-B`:** Mean = `125.150 N`, SD = `1.290 N`, 95% CI = `[124.546, 125.754] N`\n- **Variance Check:** `F = 1.501` (`< 2.53`, `p = 0.382 >= 0.05`) → ความแปรปรวนใกล้เคียงกัน\n- **2-Sample T-Test (`MC-B - MC-A`):** ผลต่าง = **`+5.650 N`**, `t = 12.383`, `df = 38`, **`p < 0.0001`**, 95% CI ของผลต่าง = **`[4.726, 6.574] N`** → **Reject $H_0$** (`MC-B` แข็งแรงกว่า `MC-A` อย่างชัดเจนทั้งทางสถิติและทางวิศวกรรม แถม Cycle Time เร็วกว่าเล็กน้อย!)\n- ดูเฉลยละเอียดใน [07_workshop_guide.md](07_workshop_guide.md)",
+      "interactiveIds": [],
+      "assetIds": [
+        "AST-M3-017"
+      ],
+      "voiceover": {
+        "audioId": "AUD-M3L4-S07",
+        "audioFile": "/audio/module-03/AUD-M3L4-S07.mp3",
+        "duration": "40 sec",
+        "displayScriptTh": "ผลวิเคราะห์ออกมาชัดเจน เครื่อง B ให้แรงดึงเฉลี่ย 125.15 นิวตัน สูงกว่าเครื่อง A ที่มี 119.50 นิวตัน อยู่ถึง 5.65 นิวตัน ค่า t สูงถึง 12.38 และ p-value ต่ำกว่า 0.0001 แถมช่วงความเชื่อมั่น 95% ของผลต่างอยู่ที่ 4.73 ถึง 6.57 นิวตัน ไม่คร่อมศูนย์เลย สรุปได้เต็มปากว่า เครื่อง B แข็งแรงกว่าอย่างมีนัยสำคัญ!",
+        "ttsCleanTh": "ผลวิเคราะห์ออกมาชัดเจน, เครื่อง บี ให้แรงดึงเฉลี่ย 125.15 นิวตัน สูงกว่าเครื่อง เอ ที่มี 119.50 นิวตัน อยู่ถึง 5.65 นิวตัน ค่า ที สูงถึง 12.38 และ พีแวลู ต่ำกว่า 0.0001 แถมช่วงความเชื่อมั่น 95 เปอร์เซ็นต์ ของผลต่างอยู่ที่ 4.73 ถึง 6.57 นิวตัน ไม่คร่อมศูนย์เลย สรุปได้เต็มปากว่า เครื่อง บี แข็งแรงกว่าอย่างมีนัยสำคัญ",
+        "enReference": "Machine B averages 125.15 N versus Machine A at 119.50 N—a 5.65 N gain with t = 12.38 and p below 0.0001, confirming a clear statistical and practical improvement."
+      },
+      "prevScreenId": "M3L4-S06",
+      "nextScreenId": "M3L4-S08"
+    },
+    {
+      "index": 25,
+      "screenId": "M3L4-S08",
+      "lessonId": "M3-L4",
+      "lessonTitle": "Practical Tests & Machine A vs B Workshop",
+      "title": "Practical Summary & Bridge to Module 4",
+      "markdown": "- ทบทวน Workflow: `Sample Strategy → CI → Assumptions Check → Hypothesis Test → Practical Action` และเชื่อมต่อไป **Module 4 (Process Capability: Cp/Cpk/Pp/Ppk)**",
+      "interactiveIds": [],
+      "assetIds": [
+        "AST-M3-018"
+      ],
+      "voiceover": {
+        "audioId": "AUD-M3L4-S08",
+        "audioFile": "/audio/module-03/AUD-M3L4-S08.mp3",
+        "duration": "25 sec",
+        "displayScriptTh": "ยอดเยี่ยม ตอนนี้คุณเทียบเครื่องจักรและประเมินช่วงความเชื่อมั่นเป็นแล้ว ใน Module หน้าเราจะไปดูกันว่ากระบวนการที่เรามีอยู่นั้น \"เก่งพอ\" เทียบกับ Spec ลูกค้าหรือไม่ ในเรื่อง Process Capability",
+        "ttsCleanTh": "ยอดเยี่ยม ตอนนี้คุณเทียบเครื่องจักรและประเมินช่วงความเชื่อมั่นเป็นแล้ว, ใน โมดูลหน้า เราจะไปดูกันว่ากระบวนการที่เรามีอยู่นั้น เก่งพอ เทียบกับ สเปก ลูกค้าหรือไม่ ในเรื่อง โพรเซส คาพาบิลิตี้",
+        "enReference": "Great job! Next in Module 4, we connect process variation to customer specification limits through Process Capability indices."
+      },
+      "prevScreenId": "M3L4-S07",
+      "nextScreenId": "M3L4-S09"
+    },
+    {
+      "index": 26,
+      "screenId": "M3L4-S09",
+      "lessonId": "M3-L4",
+      "lessonTitle": "Practical Tests & Machine A vs B Workshop",
+      "title": "Module 3 Final Assessment (`EXAM-M3`)",
+      "markdown": "- สอบประมวลผลสุ่ม **20 ข้อ** จากคลัง [06_assessment_bank.md](06_assessment_bank.md) (`M3-Q001`–`M3-Q060`) | เกณฑ์ผ่าน **80% (`16/20`)**",
+      "interactiveIds": [],
+      "assetIds": [],
+      "voiceover": {
+        "audioId": "AUD-M3L4-S09",
+        "audioFile": "/audio/module-03/AUD-M3L4-S09.mp3",
+        "duration": "20 sec",
+        "displayScriptTh": "พร้อมแล้วเริ่มทำแบบทดสอบปลายบท 20 ข้อ เกณฑ์ผ่าน 80% เพื่อปลดล็อก Module 4 ได้เลย!",
+        "ttsCleanTh": "พร้อมแล้วเริ่มทำแบบทดสอบปลายบท 20 ข้อ เกณฑ์ผ่าน 80 เปอร์เซ็นต์ เพื่อปลดล็อก โมดูล 4 ได้เลย",
+        "enReference": "Complete the 20-question final assessment with an 80% passing score to unlock Module 4."
+      },
+      "prevScreenId": "M3L4-S08",
+      "nextScreenId": null
+    }
+  ],
+  "questions": [
+    {
+      "id": "M3-Q001",
+      "lo": "LO-M3-01",
+      "bloom": "Understand",
+      "difficulty": "Easy",
+      "type": "MC",
+      "question": "กลยุทธ์การสุ่มแบบใดที่ทำให้ชิ้นงาน **ทุกชิ้นในล็อตมีโอกาสถูกเลือกเท่ากันหมด** เพื่อประเมินภาพรวมทั้ง Lot",
+      "choices": {
+        "A": "Convenience Sampling",
+        "B": "Simple Random Sampling",
+        "C": "Judgment Sampling",
+        "D": "Cluster Only"
+      },
+      "correct": "B",
+      "explanation": "Simple Random Sampling ให้ความน่าจะเป็นเท่ากันทุกหน่วยและปราศจากอคติการเลือก"
+    },
+    {
+      "id": "M3-Q002",
+      "lo": "LO-M3-01",
+      "bloom": "Understand",
+      "difficulty": "Medium",
+      "type": "MC",
+      "question": "แม่พิมพ์ฉีดพลาสติกมี 4 Cavities (`C1–C4`) วิศวกรควรใช้วิธีสุ่มแบบใดเพื่อไม่ให้ปัญหาของ `C4` ถูกค่าเฉลี่ยรวมกลบ",
+      "choices": {
+        "A": "หยิบเฉพาะจาก `C1`",
+        "B": "Stratified Sampling (แบ่งสุ่มให้ครบทั้ง `C1–C4` พร้อมติดป้ายกำกับ)",
+        "C": "Systematic ทุกชิ้นที่ 4",
+        "D": "สุ่มหยิบจากถังรวมโดยไม่จด Cavity"
+      },
+      "correct": "B",
+      "explanation": "Stratified Sampling แยกกลุ่มย่อย (Strata) ก่อนสุ่ม ทำให้วิเคราะห์เทียบราย Cavity ได้แม่นยำ"
+    },
+    {
+      "id": "M3-Q003",
+      "lo": "LO-M3-01",
+      "bloom": "Analyze",
+      "difficulty": "Medium",
+      "type": "MC",
+      "question": "ข้อควรระวังสำคัญของการใช้ **Systematic Sampling** (เช่น เก็บทุกชิ้นที่ `k = 20`) บนไลน์ผลิตคืออะไร",
+      "choices": {
+        "A": "คำนวณค่าเฉลี่ยไม่ได้",
+        "B": "หากเครื่องจักรมีความผิดปกติเป็นรอบ (Periodic Cycle) ตรงกับรอบที่ `20` พอดี อาจจับปัญหาไม่ได้เลยหรือเห็นผิดเพี้ยน",
+        "C": "ใช้เวลานานกว่า Simple Random เสมอ",
+        "D": "ใช้กับข้อมูล Attribute ไม่ได้"
+      },
+      "correct": "B",
+      "explanation": "ถ้าจังหวะ Cycle ของเครื่องตรงกับช่วงสุ่ม Systematic ข้อมูลจะเกิด Aliasing/Bias"
+    },
+    {
+      "id": "M3-Q004",
+      "lo": "LO-M3-01",
+      "bloom": "Understand",
+      "difficulty": "Easy",
+      "type": "MC",
+      "question": "นิยามของ **Rational Subgroup** ในงาน SPC คือข้อใด",
+      "choices": {
+        "A": "สุ่มชิ้นงานจากทุกกะมารวมเป็นกลุ่มเดียว",
+        "B": "เก็บชิ้นงานต่อเนื่องกันในเวลาสั้นๆ ภายใต้สภาวะการผลิตเดียวกัน (`n = 4–5` ชิ้น)",
+        "C": "เก็บเฉพาะชิ้นงานที่ดีเท่านั้น",
+        "D": "เก็บเดือนละ 1 ครั้ง"
+      },
+      "correct": "B",
+      "explanation": "Rational Subgroup มุ่งเก็บตัวอย่างที่สะท้อนสภาพเครื่องจักร ณ ช่วงเวลาเดียว เพื่อแยก Common (Within) ออกจาก Special Cause (Between)"
+    },
+    {
+      "id": "M3-Q005",
+      "lo": "LO-M3-01",
+      "bloom": "Analyze",
+      "difficulty": "Hard",
+      "type": "MC",
+      "question": "หากหัวหน้าไลน์สั่งให้ Operator เก็บ Subgroup `n = 4` ชิ้น โดยหยิบ **จากสายพานเครื่อง 1, เครื่อง 2, เครื่อง 3, และเครื่อง 4 มารวมเป็น 1 กลุ่ม** จะเกิดผลเสียอย่างไรบน $\\bar{X}$-$R$ Chart",
+      "choices": {
+        "A": "กราฟทำงานแม่นยำขึ้น",
+        "B": "ความแปรปรวนภายใน Subgroup (`R`) จะกว้างเกินจริง ทำให้ Control Limits ของ $\\bar{X}$ ถ่างออกจนจับ Special Cause ไม่เจอ!",
+        "C": "ข้อมูลกลายเป็น Nominal",
+        "D": "ค่าเฉลี่ยเท่ากับศูนย์"
+      },
+      "correct": "B",
+      "explanation": "การผสมหลายแหล่งเข้า 1 Subgroup ทำลายหลัก Rational Subgroup ทำให้เส้นควบคุมกว้างผิดปกติ (Over-wide limits)"
+    },
+    {
+      "id": "M3-Q006",
+      "lo": "LO-M3-01",
+      "bloom": "Apply",
+      "difficulty": "Medium",
+      "type": "MC",
+      "question": "งานใดเหมาะกับ **Rational Subgroup** มากที่สุด",
+      "choices": {
+        "A": "ตรวจรับสกรู 10,000 ตัวจาก Supplier ขาเข้า",
+        "B": "สุ่มเก็บเพลา 5 ชิ้นที่กลึงติดกันทุกชั่วโมงเพื่อคุมเสถียรภาพบน $\\bar{X}$-$R$ Chart",
+        "C": "สำรวจความพึงพอใจลูกค้าประจำปี",
+        "D": "วัดน้ำหนักกล่องขนส่งสิ้นเดือน"
+      },
+      "correct": "B",
+      "explanation": "การเก็บติดกันทุกชั่วโมงช่วยติดตามการไหล (Tool wear / Shift) ตามเวลาได้ชัดเจน"
+    },
+    {
+      "id": "M3-Q007",
+      "lo": "LO-M3-01",
+      "bloom": "Understand",
+      "difficulty": "Medium",
+      "type": "MC",
+      "question": "เป้าหมายหลัก 2 ข้อของ **Rational Subgroup** คือข้อใด",
+      "choices": {
+        "A": "เพิ่ม Within-group และลด Between-group",
+        "B": "**ลด Within-subgroup variation ให้น้อยที่สุด** และ **เปิดโอกาสให้เห็น Between-subgroup variation (Special Cause) ชัดที่สุด**",
+        "C": "เพิ่มจำนวน Outlier",
+        "D": "ลดขนาดตัวอย่างเหลือ `n = 1` เสมอ"
+      },
+      "correct": "B",
+      "explanation": "ภายในกลุ่มควรมีแค่ Common Cause ส่วนระหว่างกลุ่มควรจับ Special Cause ได้ไว"
+    },
+    {
+      "id": "M3-Q008",
+      "lo": "LO-M3-01",
+      "bloom": "Apply",
+      "difficulty": "Easy",
+      "type": "MC",
+      "question": "พนักงาน QC เดินไปหยิบตัวอย่าง 10 ชิ้นที่วางอยู่ **หน้าสุดของสายพานและหยิบง่ายที่สุด** โดยไม่สุ่มด้านใน การสุ่มแบบนี้เรียกว่าอะไร",
+      "choices": {
+        "A": "Simple Random Sampling",
+        "B": "Convenience Sampling (สุ่มตามสะดวก — เสี่ยง Bias สูง)",
+        "C": "Stratified Sampling",
+        "D": "Rational Subgroup"
+      },
+      "correct": "B",
+      "explanation": "Convenience Sampling มักเกิด Selection Bias เพราะชิ้นงานที่หยิบง่ายอาจไม่เป็นตัวแทนของทั้งล็อต"
+    },
+    {
+      "id": "M3-Q009",
+      "lo": "LO-M3-01",
+      "bloom": "Apply",
+      "difficulty": "Medium",
+      "type": "MC",
+      "question": "ไลน์ผลิตมีกะเช้า 70% และกะดึก 30% ถ้าต้องการเก็บตัวอย่าง 100 ชิ้นแบบ **Proportional Stratified Sampling** ควรเก็บกะเช้าและกะดึกอย่างละกี่ชิ้น",
+      "choices": {
+        "A": "50 และ 50 ชิ้น",
+        "B": "70 และ 30 ชิ้น",
+        "C": "100 และ 0 ชิ้น",
+        "D": "30 และ 70 ชิ้น"
+      },
+      "correct": "B",
+      "explanation": "สุ่มแบ่งชั้นตามสัดส่วนประชากร: เช้า 70% (70 ชิ้น), ดึก 30% (30 ชิ้น)"
+    },
+    {
+      "id": "M3-Q010",
+      "lo": "LO-M3-01",
+      "bloom": "Analyze",
+      "difficulty": "Hard",
+      "type": "MC",
+      "question": "หากเครื่องจักรเกิด **Tool Wear (มีดกลึงสึกหรอช้าๆ)** ตลอด 8 ชั่วโมง การเก็บ 5 ชิ้นติดกันทุก 1 ชม. เทียบกับการสุ่ม 5 ชิ้นกระจายมั่วตลอด 1 ชม. แบบใดสร้าง Control Chart ได้คมกว่า",
+      "choices": {
+        "A": "แบบกระจายมั่วตลอด 1 ชม. ดีกว่า",
+        "B": "**แบบเก็บ 5 ชิ้นติดกัน** ดีกว่า เพราะ Range ภายในกลุ่มจะไม่ถูกรวมการสึกหรอตลอดชั่วโมงเข้าไปด้วย",
+        "C": "ทั้งสองแบบเท่ากัน",
+        "D": "ต้องเก็บชั่วโมงละ 1,000 ชิ้นเท่านั้น"
+      },
+      "correct": "B",
+      "explanation": "การสุ่มกระจายตลอด 1 ชม. ทำให้ Range ภายในกลุ่มถ่างขึ้นจาก Tool wear ส่งผลให้ Control Limits กว้างเกินจริง"
+    },
+    {
+      "id": "M3-Q011",
+      "lo": "LO-M3-01",
+      "bloom": "Remember",
+      "difficulty": "Easy",
+      "type": "MC",
+      "question": "ข้อใดคือคำกล่าวที่ถูกต้องของคำว่า *\"Garbage In, Garbage Out\"* ในงานสถิติโรงงาน",
+      "choices": {
+        "A": "โปรแกรมสถิติคำนวณเลขผิดเสมอ",
+        "B": "หากวิธีสุ่มตัวอย่างหรือเก็บข้อมูลมี Bias ต่อให้ใช้สูตรขั้นสูงแค่ไหน ข้อสรุปก็ผิดพลาด",
+        "C": "ข้อมูลโรงงานใช้สถิติไม่ได้",
+        "D": "ต้องลบข้อมูลที่ซ้ำกันทิ้งหมด"
+      },
+      "correct": "B",
+      "explanation": "คุณภาพของการตัดสินใจทางสถิติขึ้นอยู่กับคุณภาพของการสุ่มและระบบวัดตั้งแต่ต้นทาง"
+    },
+    {
+      "id": "M3-Q012",
+      "lo": "LO-M3-01",
+      "bloom": "Apply",
+      "difficulty": "Medium",
+      "type": "MC",
+      "question": "งานใดควรใช้ **Simple Random Sampling** มากที่สุด",
+      "choices": {
+        "A": "คุม SPC หน้าเครื่องกลึงทุก 30 นาที",
+        "B": "สุ่มตรวจนับข้อบกพร่องจากล็อตสินค้าสำเร็จรูป 5,000 ชิ้นในคลังเพื่อประเมิน Acceptance คุณภาพทั้ง Lot",
+        "C": "เปรียบเทียบ 4 Cavities ที่รู้ว่ามีความต่าง",
+        "D": "วัดก่อน-หลังอบความร้อนชิ้นเดิม"
+      },
+      "correct": "B",
+      "explanation": "ในคลังสินค้าที่มองทั้ง Lot เป็นเอกพันธ์ Simple Random เป็นวิธีมาตรฐาน"
+    },
+    {
+      "id": "M3-Q013",
+      "lo": "LO-M3-02",
+      "bloom": "Understand",
+      "difficulty": "Easy",
+      "type": "MC",
+      "question": "เหตุใดวิศวกรจึงควรรายงาน **Confidence Interval (CI)** คู่กับ Sample Mean ($\\bar{x}$) เสมอ",
+      "choices": {
+        "A": "เพื่อให้รายงานดูยาวขึ้น",
+        "B": "เพื่อแสดง **ความไม่แน่นอน (Uncertainty/Precision)** ของค่าเฉลี่ยที่ประมาณจากตัวอย่าง",
+        "C": "เพื่อใช้แทนค่า Specification Limit",
+        "D": "เพื่อลดค่า Standard Deviation"
+      },
+      "correct": "B",
+      "explanation": "Point estimate ตัวเดียวไม่บอกว่ามีความคลาดเคลื่อนแค่ไหน แต่ CI บอกช่วงที่เป็นไปได้ของ $\\mu$"
+    },
+    {
+      "id": "M3-Q014",
+      "lo": "LO-M3-02",
+      "bloom": "Understand",
+      "difficulty": "Hard",
+      "type": "MC",
+      "question": "การตีความ **95% Confidence Interval `[118.76, 120.24] N`** ข้อใดถูกต้องตามทฤษฎีสถิติ",
+      "choices": {
+        "A": "ชิ้นงาน 95% ในโรงงานมีแรงดึงระหว่าง `118.76` ถึง `120.24 N`",
+        "B": "**หากสุ่มตัวอย่างและสร้างช่วง CI ลักษณะนี้ซ้ำ 100 ครั้ง จะมีประมาณ 95 ช่วงที่คลุมค่าเฉลี่ยประชากรจริง ($\\mu$)**",
+        "C": "ค่าเฉลี่ย $\\mu$ เคลื่อนที่ไปมาด้วยความน่าจะเป็น 95%",
+        "D": "มีโอกาส 95% ที่ชิ้นถัดไปจะอยู่ระหว่างช่วงนี้"
+      },
+      "correct": "B",
+      "explanation": "ระวังสับสน: CI ของ Mean ไม่ใช่ Tolerance Interval ของชิ้นงานรายชิ้น และ $\\mu$ เป็นค่าคงที่"
+    },
+    {
+      "id": "M3-Q015",
+      "lo": "LO-M3-02",
+      "bloom": "Understand",
+      "difficulty": "Medium",
+      "type": "MC",
+      "question": "ในสูตร $\\text{CI} = \\bar{x} \\pm t_{\\alpha/2, \\, n-1}(s/\\sqrt{n})$ เหตุใดหน้างานจริงจึงมักใช้ **$t$-distribution** แทน $Z$-distribution",
+      "choices": {
+        "A": "เพราะ $t$ คำนวณง่ายกว่า",
+        "B": "เพราะเรา **ไม่ทราบค่า $\\sigma$ ของประชากรจริง** ต้องใช้ $s$ จากตัวอย่างแทน (จึงมี uncertainty เพิ่มขึ้นที่หางกราฟ)",
+        "C": "เพราะ $Z$ ใช้ได้เฉพาะข้อมูล Attribute",
+        "D": "เพราะ $t$ ใช้ได้เมื่อ $n > 1000$ เท่านั้น"
+      },
+      "correct": "B",
+      "explanation": "Student's t-distribution มีหางหนากว่า Z เพื่อชดเชยความไม่แน่นอนจากการประมาณ $\\sigma$ ด้วย $s$"
+    },
+    {
+      "id": "M3-Q016",
+      "lo": "LO-M3-02",
+      "bloom": "Apply",
+      "difficulty": "Medium",
+      "type": "MC",
+      "question": "หากสุ่มตัวอย่างได้ $\\bar{x} = 50.00\\text{ mm}$ และ Margin of Error (`ME`) = `±0.04 mm` ช่วง **95% CI** คือข้อใด",
+      "choices": {
+        "A": "`[49.98, 50.02] mm`",
+        "B": "`[49.96, 50.04] mm`",
+        "C": "`[49.92, 50.08] mm`",
+        "D": "`[50.00, 50.04] mm`"
+      },
+      "correct": "B",
+      "explanation": "$\\text{CI} = \\bar{x} \\pm \\text{ME} = 50.00 \\pm 0.04 = [49.96, 50.04]\\text{ mm}$"
+    },
+    {
+      "id": "M3-Q017",
+      "lo": "LO-M3-02",
+      "bloom": "Apply",
+      "difficulty": "Hard",
+      "type": "MC",
+      "question": "วิศวกรต้องการทำให้ **Margin of Error แคบลงเหลือครึ่งหนึ่ง (ลดลง 50%)** โดยที่ความแปรปรวน $s$ และ Confidence Level เท่าเดิม ต้องเพิ่ม Sample Size ($n$) กี่เท่า",
+      "choices": {
+        "A": "2 เท่า",
+        "B": "**4 เท่า**",
+        "C": "8 เท่า",
+        "D": "10 เท่า"
+      },
+      "correct": "B",
+      "explanation": "เพราะ $\\text{ME} \\propto 1/\\sqrt{n}$ ดังนั้นเมื่อ $n$ เพิ่ม 4 เท่า $\\sqrt{4}=2$ จึงลด ME ลงครึ่งหนึ่ง"
+    },
+    {
+      "id": "M3-Q018",
+      "lo": "LO-M3-02",
+      "bloom": "Understand",
+      "difficulty": "Easy",
+      "type": "MC",
+      "question": "ถ้าเพิ่ม **Confidence Level จาก 95% เป็น 99%** (โดย $n$ และ $s$ เท่าเดิม) ความกว้างของ Confidence Interval จะเปลี่ยนอย่างไร",
+      "choices": {
+        "A": "แคบลง",
+        "B": "**กว้างขึ้น** (เพื่อให้มั่นใจมากขึ้นว่าคลุม $\\mu$)",
+        "C": "เท่าเดิม",
+        "D": "เป็นศูนย์"
+      },
+      "correct": "B",
+      "explanation": "ยิ่งอยากมั่นใจมากขึ้น (99%) ค่าวิกฤต $t$ ยิ่งใหญ่ขึ้น ช่วง CI จึงต้องถ่างกว้างขึ้น"
+    },
+    {
+      "id": "M3-Q019",
+      "lo": "LO-M3-02",
+      "bloom": "Apply",
+      "difficulty": "Medium",
+      "type": "MC",
+      "question": "ข้อมูลขนาดตัวอย่าง $n = 25$ ชิ้น ได้ $\\bar{x} = 100.0\\text{ g}$, $s = 5.0\\text{ g}$ (ใช้ค่า $t_{0.025, 24} \\approx 2.064$) ค่า **Margin of Error (95% CI)** เท่ากับประมาณเท่าใด",
+      "choices": {
+        "A": "`±1.00 g`",
+        "B": "`±2.064 g`",
+        "C": "`±5.00 g`",
+        "D": "`±10.32 g`"
+      },
+      "correct": "B",
+      "explanation": "$\\text{SE} = 5.0/\\sqrt{25} = 1.0\\text{ g}$; $\\text{ME} = 2.064 \\times 1.0 = \\pm 2.064\\text{ g}$"
+    },
+    {
+      "id": "M3-Q020",
+      "lo": "LO-M3-02",
+      "bloom": "Analyze",
+      "difficulty": "Medium",
+      "type": "MC",
+      "question": "ถ้าช่วง 95% CI ของผลต่างแรงดึงระหว่าง MC-B กับ MC-A คือ **`[-1.20, +4.50] N`** เราควรสรุปเบื้องต้นอย่างไรที่ $\\alpha = 0.05$",
+      "choices": {
+        "A": "MC-B สูงกว่า MC-A อย่างมีนัยสำคัญ",
+        "B": "**ยังไม่สามารถสรุปว่าต่างกันอย่างมีนัยสำคัญ** เพราะช่วง CI คร่อมค่า `0`",
+        "C": "MC-A สูงกว่า MC-B",
+        "D": "ข้อมูลผิดพลาด"
+      },
+      "correct": "B",
+      "explanation": "หากช่วง 95% CI ของ $(\\mu_B - \\mu_A)$ รวมค่า `0` อยู่ข้างใน แปลว่าผลต่างที่เป็นศูนย์ยังเป็นไปได้ (ไม่ Reject $H_0$)"
+    },
+    {
+      "id": "M3-Q021",
+      "lo": "LO-M3-02",
+      "bloom": "Analyze",
+      "difficulty": "Medium",
+      "type": "MC",
+      "question": "จากตัวอย่าง Workshop `MC-A`: `95% CI = [118.76, 120.24] N` และลูกค้าตั้ง Target ไว้ที่ `120.00 N` ข้อใดถูกต้อง",
+      "choices": {
+        "A": "ค่า `120.00 N` อยู่นอกช่วง CI จึงต่างจากเป้าชัดเจน",
+        "B": "**ค่า `120.00 N` อยู่ภายในช่วง 95% CI จึงสอดคล้องกับการไม่ปฏิเสธ $H_0: \\mu = 120$**",
+        "C": "ช่วงนี้แปลว่าชิ้นงานทุกชิ้นเกิน 118.76 N",
+        "D": "`n` น้อยเกินกว่าจะสร้าง CI"
+      },
+      "correct": "B",
+      "explanation": "95% CI กับ Two-sided Hypothesis Test ที่ $\\alpha = 0.05$ ให้ข้อสรุปสอดคล้องกันเสมอ"
+    },
+    {
+      "id": "M3-Q022",
+      "lo": "LO-M3-02",
+      "bloom": "Apply",
+      "difficulty": "Hard",
+      "type": "MC",
+      "question": "วางแผนสุ่มตัวอย่าง: ต้องการประมาณค่าเฉลี่ยโดยยอมรับ Error $E = 0.02\\text{ mm}$ ที่ความเชื่อมั่น 95% ($Z = 1.96$) และรู้ว่า $\\sigma \\approx 0.05\\text{ mm}$ ต้องเก็บอย่างน้อยกี่ชิ้น (`n = (1.96 × 0.05 / 0.02)²`)",
+      "choices": {
+        "A": "10 ชิ้น",
+        "B": "25 ชิ้น (24.01 → ปัดขึ้นเป็น 25)",
+        "C": "49 ชิ้น",
+        "D": "100 ชิ้น"
+      },
+      "correct": "B",
+      "explanation": "$n = (1.96 \\times 0.05 / 0.02)^2 = 4.9^2 = 24.01 \\rightarrow 25$ ชิ้น"
+    },
+    {
+      "id": "M3-Q023",
+      "lo": "LO-M3-02",
+      "bloom": "Understand",
+      "difficulty": "Easy",
+      "type": "MC",
+      "question": "ปัจจัยใด **ไม่** สามารถทำให้ช่วง Confidence Interval แคบลงได้",
+      "choices": {
+        "A": "เพิ่มขนาดตัวอย่าง ($n$)",
+        "B": "ลดความแปรปรวนของเครื่องจักร ($s$)",
+        "C": "**เพิ่ม Confidence Level จาก 90% เป็น 99%**",
+        "D": "ลด Measurement Noise"
+      },
+      "correct": "C",
+      "explanation": "การเพิ่ม Confidence Level ทำให้ช่วง CI *กว้างขึ้น* ไม่ใช่แคบลง"
+    },
+    {
+      "id": "M3-Q024",
+      "lo": "LO-M3-02",
+      "bloom": "Remember",
+      "difficulty": "Medium",
+      "type": "MC",
+      "question": "เมื่อขนาดตัวอย่าง $n$ ใหญ่มากๆ (เช่น $n > 100$) ค่าวิกฤตของ $t$-distribution ที่ 95% CI จะลู่เข้าใกล้ค่าใด",
+      "choices": {
+        "A": "`1.00`",
+        "B": "`1.645`",
+        "C": "**`1.96`**",
+        "D": "`3.00`"
+      },
+      "correct": "C",
+      "explanation": "เมื่อ $df \\to \\infty$, $t_{0.025, df} \\to Z_{0.025} = 1.96$"
+    },
+    {
+      "id": "M3-Q025",
+      "lo": "LO-M3-03",
+      "bloom": "Remember",
+      "difficulty": "Easy",
+      "type": "MC",
+      "question": "ในการทดสอบสมมติฐาน **$H_0$ (Null Hypothesis)** แทนข้อสมมติใดเสมอ",
+      "choices": {
+        "A": "มีความแตกต่างหรือการเปลี่ยนแปลงชัดเจน",
+        "B": "**ไม่มีความแตกต่าง / ไม่มีการเปลี่ยนแปลง / เท่ากับค่ามาตรฐาน**",
+        "C": "เครื่องจักรเสียแน่นอน",
+        "D": "ชิ้นงานไม่ผ่าน Spec"
+      },
+      "correct": "B",
+      "explanation": "$H_0$ คือสถานะเดิม (\"ผู้ต้องหาบริสุทธิ์\") เช่น $\\mu_1 = \\mu_2$ หรือ $\\mu = \\mu_0$"
+    },
+    {
+      "id": "M3-Q026",
+      "lo": "LO-M3-03",
+      "bloom": "Understand",
+      "difficulty": "Easy",
+      "type": "MC",
+      "question": "วิศวกรต้องการพิสูจน์ว่าซัพพลายเออร์ใหม่ให้แรงดึง **สูงกว่า** ซัพพลายเออร์เดิม ($\\mu_{\\text{new}} > \\mu_{\\text{old}}$) ควรตั้งสมมติฐานแย้ง ($H_1$) แบบใด",
+      "choices": {
+        "A": "Two-sided: $\\mu_{\\text{new}} \\ne \\mu_{\\text{old}}$",
+        "B": "One-sided (Right-tailed): $\\mu_{\\text{new}} > \\mu_{\\text{old}}$",
+        "C": "$H_1: \\mu_{\\text{new}} = \\mu_{\\text{old}}$",
+        "D": "ไม่ต้องมี $H_1$"
+      },
+      "correct": "B",
+      "explanation": "เมื่อทิศทางที่สนใจเจาะจงชัดเจนทางเดียวว่า \"สูงกว่า\" จะใช้ One-sided $H_1$"
+    },
+    {
+      "id": "M3-Q027",
+      "lo": "LO-M3-03",
+      "bloom": "Understand",
+      "difficulty": "Medium",
+      "type": "MC",
+      "question": "**Alpha Risk ($\\alpha$ / Type I Error)** คือความผิดพลาดแบบใด",
+      "choices": {
+        "A": "ไม่ปฏิเสธ $H_0$ ทั้งที่ $H_0$ ผิด",
+        "B": "**ปฏิเสธ $H_0$ ทั้งที่ความจริง $H_0$ เป็นจริง (False Alarm / เตือนผิดพลาด)**",
+        "C": "เพิ่ม Sample Size เกินจำเป็น",
+        "D": "วัดชิ้นงานด้วยไมโครมิเตอร์"
+      },
+      "correct": "B",
+      "explanation": "Type I Error คือการตัดสินว่าต่าง/ผิดปกติ ทั้งที่จริงเครื่องจักรไม่ได้เปลี่ยนเลย"
+    },
+    {
+      "id": "M3-Q028",
+      "lo": "LO-M3-03",
+      "bloom": "Understand",
+      "difficulty": "Medium",
+      "type": "MC",
+      "question": "**Beta Risk ($\\beta$ / Type II Error)** คือความผิดพลาดแบบใด",
+      "choices": {
+        "A": "**ไม่ปฏิเสธ $H_0$ ทั้งที่ความจริง $H_0$ ผิด (พลาดจับปัญหาไม่เจอ / Escape)**",
+        "B": "ปฏิเสธ $H_0$ ทั้งที่ $H_0$ จริง",
+        "C": "ใช้ p-value ต่ำเกินไป",
+        "D": "คำนวณ Mean ผิด"
+      },
+      "correct": "A",
+      "explanation": "Type II Error คือความเสี่ยงที่ปล่อยให้ความแตกต่างจริงหลุดรอดไปโดยจับไม่ได้"
+    },
+    {
+      "id": "M3-Q029",
+      "lo": "LO-M3-03",
+      "bloom": "Remember",
+      "difficulty": "Easy",
+      "type": "MC",
+      "question": "**Statistical Power** ของแบบทดสอบสมมติฐานคำนวณได้จากสูตรใด",
+      "choices": {
+        "A": "$1 - \\alpha$",
+        "B": "**$1 - \\beta$**",
+        "C": "$\\alpha + \\beta$",
+        "D": "$\\alpha / \\beta$"
+      },
+      "correct": "B",
+      "explanation": "Power = $1 - \\beta$ คือความน่าจะเป็นในการ Reject $H_0$ ได้ถูกต้องเมื่อ $H_1$ เป็นจริง (เป้ามาตรฐาน $\\ge 0.80$)"
+    },
+    {
+      "id": "M3-Q030",
+      "lo": "LO-M3-03",
+      "bloom": "Apply",
+      "difficulty": "Easy",
+      "type": "MC",
+      "question": "ถ้ากำหนดระดับนัยสำคัญ $\\alpha = 0.05$ แล้วผลการทดสอบได้ **`p-value = 0.012`** การตัดสินใจที่ถูกต้องคือข้อใด",
+      "choices": {
+        "A": "Accept $H_0$",
+        "B": "**Reject $H_0$** (พบความแตกต่างอย่างมีนัยสำคัญทางสถิติ)",
+        "C": "Fail to Reject $H_0$",
+        "D": "ต้องเพิ่ม $\\alpha$ เป็น 0.10"
+      },
+      "correct": "B",
+      "explanation": "กฎ: $p = 0.012 < \\alpha = 0.05 \\implies$ Reject $H_0$"
+    },
+    {
+      "id": "M3-Q031",
+      "lo": "LO-M3-03",
+      "bloom": "Apply",
+      "difficulty": "Easy",
+      "type": "MC",
+      "question": "ถ้ากำหนด $\\alpha = 0.05$ แล้วได้ **`p-value = 0.240`** ข้อใดใช้ภาษาทางสถิติได้ถูกต้องที่สุด",
+      "choices": {
+        "A": "Accept $H_0$ (พิสูจน์แล้วว่าเท่ากัน 100%)",
+        "B": "**Fail to Reject $H_0$** (หลักฐานจากตัวอย่างยังไม่พอจะสรุปว่าต่างกัน)",
+        "C": "Reject $H_0$",
+        "D": "ยกเลิกการทดสอบ"
+      },
+      "correct": "B",
+      "explanation": "เราไม่พูดว่า Accept $H_0$ เพราะการไม่เจอหลักฐานความต่าง ไม่ได้แปลว่าเท่ากัน 100% (อาจแค่ $n$ น้อยไป)"
+    },
+    {
+      "id": "M3-Q032",
+      "lo": "LO-M3-03",
+      "bloom": "Analyze",
+      "difficulty": "Medium",
+      "type": "MC",
+      "question": "หากเก็บขนาดตัวอย่าง $n$ คงที่ แล้ววิศวกรลด $\\alpha$ จาก `0.05` ลงเป็น `0.01` เพื่อกัน False Alarm ผลกระทบต่อ **$\\beta$ Risk และ Power** จะเป็นอย่างไร",
+      "choices": {
+        "A": "$\\beta$ ลดลง, Power สูงขึ้น",
+        "B": "**$\\beta$ เพิ่มขึ้น, Power ลดลง**",
+        "C": "ทั้ง $\\alpha$ และ $\\beta$ ลดลงพร้อมกัน",
+        "D": "ไม่เปลี่ยนแปลง"
+      },
+      "correct": "B",
+      "explanation": "เมื่อ $n$ คงที่ $\\alpha$ และ $\\beta$ จะแลกกัน (Trade-off): ลด False Alarm ย่อมเสี่ยงหลุด (Escape) มากขึ้น"
+    },
+    {
+      "id": "M3-Q033",
+      "lo": "LO-M3-03",
+      "bloom": "Analyze",
+      "difficulty": "Medium",
+      "type": "MC",
+      "question": "วิธีใดที่ช่วยให้วิศวกร **ลดทั้ง $\\alpha$ และ $\\beta$ (เพิ่ม Power)** ได้พร้อมกันโดยไม่ต้องแลกความเสี่ยงกัน",
+      "choices": {
+        "A": "ลด Sample Size $n$ เหลือ 3 ชิ้น",
+        "B": "**เพิ่ม Sample Size ($n$) หรือลด Measurement Error ของเครื่องมือวัด**",
+        "C": "เปลี่ยนเป็น Convenience Sampling",
+        "D": "ปรับ $\\alpha = 0.50$"
+      },
+      "correct": "B",
+      "explanation": "การเพิ่มข้อมูล ($n$) หรือปรับปรุง SNR/MSA ลดความไม่แน่นอนลง ทำให้แยกความต่างได้คมชัดขึ้นทั้ง 2 ด้าน"
+    },
+    {
+      "id": "M3-Q034",
+      "lo": "LO-M3-03",
+      "bloom": "Evaluate",
+      "difficulty": "Hard",
+      "type": "MC",
+      "question": "ความผิดพลาดแบบ **Type I ($\\alpha$)** เทียบเคียงกับคำศัพท์ใดในการตรวจสอบคุณภาพและการคุม SPC",
+      "choices": {
+        "A": "Consumer's Risk (Escape)",
+        "B": "**Producer's Risk (False Alarm)**",
+        "C": "Process Capability",
+        "D": "Rational Subgroup"
+      },
+      "correct": "B",
+      "explanation": "Producer's Risk ($\\alpha$) คือความเสี่ยงที่ผู้ผลิตทิ้ง/หยุดงานดีโดยเข้าใจผิดว่าเป็นของเสีย"
+    },
+    {
+      "id": "M3-Q035",
+      "lo": "LO-M3-03",
+      "bloom": "Evaluate",
+      "difficulty": "Hard",
+      "type": "MC",
+      "question": "งานผลิตชิ้นส่วนเบรกรถยนต์ความปลอดภัยสูง (Safety Critical Part) หากความผิดพลาดเกิดขึ้นระหว่าง False Alarm กับ Escape อย่างไหนอันตรายกว่าและต้องกดค่าใดให้ต่ำ",
+      "choices": {
+        "A": "ยอมให้ Escape เกิดได้",
+        "B": "**Escape (Type II / $\\beta$) อันตรายมาก ต้องเพิ่ม Power ($1-\\beta$) ให้สูงมากและกด $\\beta$ ให้ต่ำที่สุด**",
+        "C": "ยอมให้ $\\beta = 0.50$",
+        "D": "ใช้ Convenience Sampling"
+      },
+      "correct": "B",
+      "explanation": "ชิ้นส่วนความปลอดภัยห้ามหลุดของเสียไปหาลูกค้าเด็ดขาด จึงต้องควบคุม $\\beta$ Risk ให้ต่ำสุดด้วยการเพิ่ม Power"
+    },
+    {
+      "id": "M3-Q036",
+      "lo": "LO-M3-03",
+      "bloom": "Understand",
+      "difficulty": "Medium",
+      "type": "MC",
+      "question": "ค่า **p-value = 0.03** หมายความว่าอย่างไร",
+      "choices": {
+        "A": "มีโอกาส 3% ที่ $H_0$ จะเป็นจริง",
+        "B": "**หากสมมติว่า $H_0$ เป็นจริง จะมีโอกาสเพียง 3% ที่สุ่มแล้วได้ข้อมูลต่างมากเท่านี้หรือมากกว่า**",
+        "C": "มีโอกาส 97% ที่ของเสียจะเกิด",
+        "D": "ต้องแก้ข้อมูล 3%"
+      },
+      "correct": "B",
+      "explanation": "นิยามที่แท้จริงของ p-value คือ $P(\\text{Data as extreme or more} \\mid H_0 \\text{ is true})$"
+    },
+    {
+      "id": "M3-Q037",
+      "lo": "LO-M3-03",
+      "bloom": "Analyze",
+      "difficulty": "Hard",
+      "type": "MC",
+      "question": "ทดสอบเปรียบเทียบหัวฉีด 2 แบบด้วยตัวอย่างขนาดใหญ่มาก (`n = 20,000` ต่อกลุ่ม) พบผลต่างน้ำหนัก `0.003 g` โดยมี `p-value = 0.0001` ทั้งที่ Spec ยอมรับได้ `±0.50 g` สถานการณ์นี้เรียกว่าอะไร",
+      "choices": {
+        "A": "Practically Significant อย่างมาก",
+        "B": "**Statistically Significant แต่ Not Practically Significant**",
+        "C": "Type II Error",
+        "D": "Non-normal Error"
+      },
+      "correct": "B",
+      "explanation": "ด้วย $n$ มหาศาล ความต่างจิ๋วหลิวจึงได้ `p < 0.05` แต่ผลต่าง `0.003 g` ไม่มีนัยสำคัญต่อ Spec ±0.50 g เลย"
+    },
+    {
+      "id": "M3-Q038",
+      "lo": "LO-M3-03",
+      "bloom": "Remember",
+      "difficulty": "Easy",
+      "type": "MC",
+      "question": "เกณฑ์มาตรฐานขั้นต่ำของ **Statistical Power ($1-\\beta$)** ที่นิยมใช้ในการออกแบบการทดลองและ Sample Size ในโรงงานคือข้อใด",
+      "choices": {
+        "A": "≥ 20%",
+        "B": "≥ 50%",
+        "C": "**≥ 80%**",
+        "D": "= 5%"
+      },
+      "correct": "C",
+      "explanation": "อุตสาหกรรมส่วนใหญ่ตั้งเป้า Power อย่างน้อย 80% ($\\beta \\le 0.20$) ในการตรวจจับ Effect Size ที่สนใจ"
+    },
+    {
+      "id": "M3-Q039",
+      "lo": "LO-M3-03",
+      "bloom": "Apply",
+      "difficulty": "Medium",
+      "type": "MC",
+      "question": "ปัจจัยใด **ทำให้ Statistical Power สูงขึ้น** ได้ง่ายกว่าเมื่อ $n$ เท่าเดิม",
+      "choices": {
+        "A": "Effect Size (ความต่างจริงที่ต้องการจับ) มีขนาดใหญ่ขึ้น เช่น ต่างกัน `2σ` แทน `0.3σ`",
+        "B": "ลด $\\alpha$ ลงเหลือ `0.0001`",
+        "C": "เพิ่ม $\\sigma$ ของเครื่องมือวัด",
+        "D": "ลดจำนวนตัวอย่าง"
+      },
+      "correct": "A",
+      "explanation": "ความต่างที่ใหญ่ขึ้นแยกออกจาก Noise ได้ง่ายกว่า จึงมี Power สูงขึ้นทันที"
+    },
+    {
+      "id": "M3-Q040",
+      "lo": "LO-M3-03",
+      "bloom": "Understand",
+      "difficulty": "Easy",
+      "type": "TF",
+      "question": "ประโยค *\"If the p is low, the Null must go\"* หมายความว่าเมื่อ `p-value < α` ให้ปฏิเสธ $H_0$",
+      "choices": {
+        "A": "ถูก (True)",
+        "B": "ผิด (False)",
+        "C": "-",
+        "D": "-"
+      },
+      "correct": "A",
+      "explanation": "เป็นหลักจำสั้นๆ ที่ถูกต้องในการเทียบ p-value กับ $\\alpha$"
+    },
+    {
+      "id": "M3-Q041",
+      "lo": "LO-M3-03",
+      "bloom": "Apply",
+      "difficulty": "Medium",
+      "type": "MC",
+      "question": "หากค่า Test Statistic ($\\lvert t \\rvert$) คำนวณได้มากกว่าค่าวิกฤต ($t_{\\text{crit}}$) ค่า `p-value` จะเป็นอย่างไรเทียบกับ $\\alpha$",
+      "choices": {
+        "A": "`p-value > α`",
+        "B": "**`p-value < α`** (อยู่ในเขตปฏิเสธ $H_0$)",
+        "C": "`p-value = 1.0`",
+        "D": "บอกไม่ได้"
+      },
+      "correct": "B",
+      "explanation": "ค่าสถิติที่ตกเลยจุดวิกฤตย่อมมีพื้นที่หาง (p-value) น้อยกว่า $\\alpha$ เสมอ"
+    },
+    {
+      "id": "M3-Q042",
+      "lo": "LO-M3-03",
+      "bloom": "Analyze",
+      "difficulty": "Medium",
+      "type": "MC",
+      "question": "เหตุใดไม่ควรตั้ง $\\alpha = 0.0001$ ในการเช็คปัญหาหน้าไลน์ทุกเรื่องแม้จะลด False Alarm เกือบหมด",
+      "choices": {
+        "A": "เพราะโปรแกรมไม่รองรับ",
+        "B": "เพราะจะทำให้ **$\\beta$ Risk พุ่งสูงมาก** จนจับปัญหาจริงในไลน์ผลิตไม่เจอเลย",
+        "C": "เพราะ Mean จะเปลี่ยน",
+        "D": "เพราะต้องใช้ Normal เท่านั้น"
+      },
+      "correct": "B",
+      "explanation": "ความไวของแบบทดสอบ (Power) จะหายไปจนเครื่องเพี้ยนแล้วก็ยังตรวจไม่เจอ"
+    },
+    {
+      "id": "M3-Q043",
+      "lo": "LO-M3-04",
+      "bloom": "Apply",
+      "difficulty": "Easy",
+      "type": "MC",
+      "question": "ต้องการเปรียบเทียบว่า **ค่าแรงบิดเฉลี่ยของเครื่องขันน็อต 1 ตัว** ตรงตามเป้าหมาย `25.0 N·m` หรือไม่ (เก็บตัวอย่าง 20 ชิ้น) ควรใช้เครื่องมือใด",
+      "choices": {
+        "A": "**1-Sample T-Test**",
+        "B": "2-Sample T-Test",
+        "C": "Paired T-Test",
+        "D": "One-Way ANOVA"
+      },
+      "correct": "A",
+      "explanation": "เทียบค่าเฉลี่ยของ 1 กลุ่มตัวอย่างกับค่าเป้าหมายเดียวใช้ 1-Sample T-Test"
+    },
+    {
+      "id": "M3-Q044",
+      "lo": "LO-M3-04",
+      "bloom": "Apply",
+      "difficulty": "Easy",
+      "type": "MC",
+      "question": "ต้องการเปรียบเทียบความแข็งแรงเฉลี่ยของ **ลวดเชื่อม Lot A (25 ชิ้น)** กับ **Lot B (25 ชิ้น)** ที่เป็นอิสระต่อกัน ควรใช้เครื่องมือใด",
+      "choices": {
+        "A": "1-Sample T-Test",
+        "B": "**2-Sample T-Test**",
+        "C": "Paired T-Test",
+        "D": "Chi-Square"
+      },
+      "correct": "B",
+      "explanation": "เปรียบเทียบค่าเฉลี่ยของ 2 กลุ่มตัวอย่างที่เป็นอิสระต่อกันใช้ 2-Sample T-Test"
+    },
+    {
+      "id": "M3-Q045",
+      "lo": "LO-M3-04",
+      "bloom": "Apply",
+      "difficulty": "Medium",
+      "type": "MC",
+      "question": "วิศวกรทำเครื่องหมายชิ้นงาน 15 ชิ้น แล้วนำไปวัดขนาดความเรียบ **ก่อนอบ** และนำชิ้นงาน **ชุดเดิมทั้ง 15 ชิ้น** มาวัดอีกครั้ง **หลังอบ** ควรใช้การทดสอบใด",
+      "choices": {
+        "A": "2-Sample T-Test อิสระ",
+        "B": "**Paired T-Test**",
+        "C": "1-Sample T-Test กับศูนย์โดยไม่ลบ",
+        "D": "ANOVA 3 กลุ่ม"
+      },
+      "correct": "B",
+      "explanation": "ข้อมูลจับคู่กันบนชิ้นงานเดียวกัน (Before-After) ต้องใช้ Paired T-Test เพื่อตัดความต่างระหว่างชิ้นงานออก"
+    },
+    {
+      "id": "M3-Q046",
+      "lo": "LO-M3-04",
+      "bloom": "Apply",
+      "difficulty": "Easy",
+      "type": "MC",
+      "question": "ต้องการเปรียบเทียบขนาดชิ้นงานเฉลี่ยจากแม่พิมพ์ **4 Cavities (C1, C2, C3, C4)** พร้อมกัน ควรเลือกใช้เครื่องมือใด",
+      "choices": {
+        "A": "2-Sample T-Test วน 6 รอบ",
+        "B": "**One-Way ANOVA**",
+        "C": "1-Sample T-Test",
+        "D": "Correlation"
+      },
+      "correct": "B",
+      "explanation": "เทียบค่าเฉลี่ยตั้งแต่ 3 กลุ่มขึ้นไปพร้อมกันต้องใช้ ANOVA เพื่อควบคุม Type I error รวม"
+    },
+    {
+      "id": "M3-Q047",
+      "lo": "LO-M3-04",
+      "bloom": "Analyze",
+      "difficulty": "Hard",
+      "type": "MC",
+      "question": "หากฝืนใช้ 2-Sample T-Test จับคู่เปรียบเทียบ 4 Cavities ทีละคู่จนครบ 6 คู่ (โดยแต่ละครั้งตั้ง $\\alpha = 0.05$) ความเสี่ยง False Alarm รวมทั้งระบบจะพุ่งเป็นเท่าใด (`1 - 0.95⁶`)",
+      "choices": {
+        "A": "ยังคง 5.0%",
+        "B": "10.0%",
+        "C": "**26.5%**",
+        "D": "0.5%"
+      },
+      "correct": "C",
+      "explanation": "Family-wise Error Rate = $1 - (1 - 0.05)^6 \\approx 0.2649 = 26.5\\%$"
+    },
+    {
+      "id": "M3-Q048",
+      "lo": "LO-M3-04",
+      "bloom": "Understand",
+      "difficulty": "Medium",
+      "type": "MC",
+      "question": "ก่อนใช้ 2-Sample T-Test แบบ Pooled Variance วิศวกรควรตรวจสอบ Assumption 2 ข้อใดก่อนเสมอ",
+      "choices": {
+        "A": "Pareto และ Scatter",
+        "B": "**Normality Test (ของแต่ละกลุ่ม) และ Equal Variance Test (Levene/F-test)**",
+        "C": "Histogram Cliff และ CV",
+        "D": "Binomial และ Poisson"
+      },
+      "correct": "B",
+      "explanation": "T-test มาตรฐานสมมติว่าข้อมูลใกล้ Normal และ (สำหรับ Pooled) ความแปรปรวนใกล้เคียงกัน"
+    },
+    {
+      "id": "M3-Q049",
+      "lo": "LO-M3-04",
+      "bloom": "Apply",
+      "difficulty": "Medium",
+      "type": "MC",
+      "question": "เมื่อรัน **Equal Variance Test** ระหว่าง Machine X กับ Machine Y แล้วได้ `p-value = 0.008` (`< 0.05`) ควรทำอย่างไรต่อไป",
+      "choices": {
+        "A": "ห้ามเทียบสองเครื่องนี้เลย",
+        "B": "ใช้ **Welch's 2-Sample T-Test** (ที่ไม่ต้องสมมติว่าความแปรปรวนเท่ากัน)",
+        "C": "ใช้ Pooled T-Test ต่อไปได้เลย",
+        "D": "เพิ่ม Target ขึ้น"
+      },
+      "correct": "B",
+      "explanation": "Welch's T-Test ออกแบบมาสำหรับกรณีความแปรปรวน 2 กลุ่มไม่เท่ากันโดยเฉพาะ"
+    },
+    {
+      "id": "M3-Q050",
+      "lo": "LO-M3-04",
+      "bloom": "Understand",
+      "difficulty": "Medium",
+      "type": "MC",
+      "question": "อัตราส่วนสถิติ **$F$ ใน One-Way ANOVA** คือข้อใด",
+      "choices": {
+        "A": "$\\text{Within Variance} / \\text{Between Variance}$",
+        "B": "**$\\text{Between-Group Variance (MS}_{\\text{between}}\\text{)} / \\text{Within-Group Variance (MS}_{\\text{within}}\\text{)}$**",
+        "C": "$\\text{Mean} / \\text{SD}$",
+        "D": "$\\text{USL} - \\text{LSL}$"
+      },
+      "correct": "B",
+      "explanation": "ยิ่งค่าเฉลี่ยระหว่างกลุ่มห่างกันมากเมื่อเทียบกับความแปรปรวนภายในกลุ่ม ค่า $F$ ยิ่งสูงและ `p-value` ยิ่งต่ำ"
+    },
+    {
+      "id": "M3-Q051",
+      "lo": "LO-M3-04",
+      "bloom": "Understand",
+      "difficulty": "Medium",
+      "type": "MC",
+      "question": "เมื่อรัน **One-Way ANOVA** สำหรับ 4 เครื่องจักรแล้วได้ **`p-value = 0.002`** ข้อสรุปทันทีคือข้อใด",
+      "choices": {
+        "A": "ทุกเครื่องจักรต่างกันหมดทุกคู่",
+        "B": "**มีอย่างน้อย 1 คู่ที่มีค่าเฉลี่ยแตกต่างกัน** (ต้องใช้ Post-hoc test เช่น Tukey เพื่อชี้เป้าว่าคู่ไหน)",
+        "C": "เครื่องที่ 1 ดีที่สุดแน่นอน",
+        "D": "ความแปรปรวนทุกเครื่องเป็นศูนย์"
+      },
+      "correct": "B",
+      "explanation": "ANOVA บอกเพียงว่ามีความต่างโดยรวม ต้องทำ Post-hoc comparison ต่อเพื่อดูรายคู่"
+    },
+    {
+      "id": "M3-Q052",
+      "lo": "LO-M3-04",
+      "bloom": "Apply",
+      "difficulty": "Medium",
+      "type": "MC",
+      "question": "จากสูตร 1-Sample T-Test: `Mean = 119.50`, `Target = 120.00`, `SE = 0.353` ค่าสถิติ **$t$** เท่ากับเท่าใด",
+      "choices": {
+        "A": "`+1.415`",
+        "B": "**`-1.415`**",
+        "C": "`-0.500`",
+        "D": "`+5.650`"
+      },
+      "correct": "B",
+      "explanation": "$t = (119.50 - 120.00) / 0.353 = -0.50 / 0.353 \\approx -1.415$"
+    },
+    {
+      "id": "M3-Q053",
+      "lo": "LO-M3-04",
+      "bloom": "Apply",
+      "difficulty": "Medium",
+      "type": "MC",
+      "question": "จากผล Workshop `MC-A` (`t = -1.415, p = 0.173`) เทียบ Target `120.0 N` ข้อสรุปที่ถูกต้องคือข้อใด",
+      "choices": {
+        "A": "Reject $H_0$ — MC-A ต่ำกว่าเป้าชัดเจน",
+        "B": "**Fail to Reject $H_0$ — ยังไม่พบความต่างที่มีนัยสำคัญจากเป้า 120.0 N**",
+        "C": "ต้องทิ้งงาน MC-A ทั้งหมด",
+        "D": "ต้องลด Target ลง"
+      },
+      "correct": "B",
+      "explanation": "`p = 0.173 >= 0.05` จึงไม่ปฏิเสธสมมติฐานที่ว่าค่าเฉลี่ยเท่ากับ 120.0 N"
+    },
+    {
+      "id": "M3-Q054",
+      "lo": "LO-M3-04",
+      "bloom": "Apply",
+      "difficulty": "Medium",
+      "type": "MC",
+      "question": "จาก Workshop `MC-A` (`SD = 1.581`) vs `MC-B` (`SD = 1.290`) ผลตรวจ Equal Variance ได้ `F = 1.501, p = 0.382` สรุปว่าอย่างไร",
+      "choices": {
+        "A": "Variance ไม่เท่ากันเด็ดขาด",
+        "B": "**ความแปรปรวนทั้งสองเครื่องใกล้เคียงกัน (`p >= 0.05`)**",
+        "C": "MC-A ดีกว่า MC-B",
+        "D": "ต้องเปลี่ยนไปใช้ ANOVA"
+      },
+      "correct": "B",
+      "explanation": "`p = 0.382 >= 0.05` ไม่ปฏิเสธ $H_0$ ที่ว่าความแปรปรวนเท่ากัน"
+    },
+    {
+      "id": "M3-Q055",
+      "lo": "LO-M3-04",
+      "bloom": "Apply",
+      "difficulty": "Medium",
+      "type": "MC",
+      "question": "จาก Workshop 2-Sample T-Test (`MC-B - MC-A`) ได้ผลต่าง `+5.65 N`, `t = 12.383`, `p < 0.0001`, `95% CI = [4.73, 6.57] N` หมายความว่าอย่างไร",
+      "choices": {
+        "A": "ทั้งสองเครื่องไม่ต่างกัน",
+        "B": "**MC-B ให้แรงดึงเฉลี่ยสูงกว่า MC-A อย่างมีนัยสำคัญ (`p < 0.0001`) โดยต่างอยู่ระหว่าง 4.73 ถึง 6.57 N**",
+        "C": "MC-A สูงกว่า MC-B",
+        "D": "CI คร่อม 0 จึงไม่ต่าง"
+      },
+      "correct": "B",
+      "explanation": "ค่า p < 0.0001 และ CI เป็นบวกล้วนไม่คร่อม 0 ยืนยันว่า MC-B แข็งแรงกว่าจริง"
+    },
+    {
+      "id": "M3-Q056",
+      "lo": "LO-M3-04",
+      "bloom": "Analyze",
+      "difficulty": "Hard",
+      "type": "MC",
+      "question": "หากข้อมูล 2 กลุ่มมีขนาดเล็ก (`n = 8` ต่อกลุ่ม) และพบว่า **เบ้ขวาอย่างรุนแรง (Normality `p < 0.001`)** การทดสอบทางเลือกที่เหมาะสมแทน 2-Sample T-Test คือข้อใด",
+      "choices": {
+        "A": "**Mann-Whitney U Test (Non-parametric)**",
+        "B": "1-Sample Z-Test",
+        "C": "P Chart",
+        "D": "เพิ่ม Sample Size ลดลงเหลือ 3"
+      },
+      "correct": "A",
+      "explanation": "เมื่อข้อมูลเบ้มากและตัวอย่างเล็ก Non-parametric test (เทียบ Median/Rank) อย่าง Mann-Whitney จะแม่นยำกว่า T-Test"
+    },
+    {
+      "id": "M3-Q057",
+      "lo": "LO-M3-04",
+      "bloom": "Understand",
+      "difficulty": "Medium",
+      "type": "MC",
+      "question": "ข้อดีของการใช้ **Paired T-Test** เมื่อสามารถวัดชิ้นงานเดียวกันก่อน-หลังได้คืออะไร",
+      "choices": {
+        "A": "ใช้ตัวอย่างแค่ 1 ชิ้นก็พอ",
+        "B": "**ขจัดความแปรปรวนระหว่างชิ้นงาน (Part-to-part variation)** ออกไป ทำให้จับความต่างได้ไวและแม่นยำขึ้น",
+        "C": "ไม่ต้องตรวจสอบความเป็นอิสระของคู่",
+        "D": "เปลี่ยน Attribute เป็น Variable"
+      },
+      "correct": "B",
+      "explanation": "การจับคู่ชิ้นเดียวกันวัดผลต่างภายในชิ้น ลด Noise จากความแตกต่างระหว่างชิ้นส่วน"
+    },
+    {
+      "id": "M3-Q058",
+      "lo": "LO-M3-04",
+      "bloom": "Evaluate",
+      "difficulty": "Hard",
+      "type": "MC",
+      "question": "วิศวกรทำ T-test ได้ `p = 0.04` แล้วหยุดแค่นั้นโดย **ไม่ดู Box Plot หรือ 95% CI** อาจพลาดประเด็นใดมากที่สุด",
+      "choices": {
+        "A": "พลาดดูว่ามี Outlier ตัวเดียวที่ดึงค่าเฉลี่ย หรือผลต่างจริงเล็กจนไม่มีนัยสำคัญทางวิศวกรรม",
+        "B": "พลาดการนับจำนวนตัวอักษร",
+        "C": "พลาดการเปลี่ยนหน่วย mm เป็นนิ้ว",
+        "D": "ไม่มีความเสี่ยงใดๆ"
+      },
+      "correct": "A",
+      "explanation": "กราฟและ CI ช่วยเผย Outlier, การเบ้, และขนาดผลต่างจริงเทียบกับ Tolerance"
+    },
+    {
+      "id": "M3-Q059",
+      "lo": "LO-M3-04",
+      "bloom": "Remember",
+      "difficulty": "Easy",
+      "type": "MC",
+      "question": "ใน One-Way ANOVA หากความแปรปรวน *ภายในกลุ่ม* (Noise) สูงมากเมื่อเทียบกับความต่างระหว่างกลุ่ม ค่า $F$ และ p-value มักจะเป็นอย่างไร",
+      "choices": {
+        "A": "$F$ สูงมาก, `p` ต่ำมาก",
+        "B": "**$F$ ต่ำ, `p-value` สูง (จับความต่างระหว่างกลุ่มไม่เจอ)**",
+        "C": "$F$ ติดลบ",
+        "D": "`p-value = 0` เสมอ"
+      },
+      "correct": "B",
+      "explanation": "เมื่อตัวหาร ($\\text{MS}_{\\text{within}}$) ใหญ่ ค่า $F$ จะเล็ก ทำให้แยกความต่างระหว่างกลุ่มได้ยาก"
+    },
+    {
+      "id": "M3-Q060",
+      "lo": "LO-M3-04",
+      "bloom": "Analyze",
+      "difficulty": "Medium",
+      "type": "MC",
+      "question": "หลังจากใช้ Module 3 ยืนยันแล้วว่าเครื่อง B มีค่าเฉลี่ยแรงดึง `125.15 N` สูงกว่าเครื่อง A คำถามสำคัญถัดไปใน **Module 4 (Process Capability)** คือข้อใด",
+      "choices": {
+        "A": "เครื่อง B มีสีอะไร",
+        "B": "**ความแปรปรวนของเครื่อง B แคบพอเมื่อเทียบกับ Spec ลูกค้า (`Cp / Cpk`) และเสถียรพอจะเข้า SPC หรือไม่**",
+        "C": "ต้องเปลี่ยนมาสุ่มแบบ Convenience หรือไม่",
+        "D": "ต้องเพิ่ม Type I error หรือไม่"
+      },
+      "correct": "B",
+      "explanation": "T-test ดูแค่ค่าเฉลี่ย แต่ Capability ($C_p/C_{pk}$) ดูทั้งตำแหน่งและความกว้างเทียบ USL/LSL ของลูกค้า"
+    }
+  ],
+  "workshops": {
+    "machineAvsB": [
+      {
+        "Sample_ID": "A01",
+        "Machine": "MC-A",
+        "Shift": "Day",
+        "Operator": "OP-1",
+        "Pull_Force_N": "118.2",
+        "Cycle_Time_sec": "14.2"
+      },
+      {
+        "Sample_ID": "A02",
+        "Machine": "MC-A",
+        "Shift": "Day",
+        "Operator": "OP-1",
+        "Pull_Force_N": "120.4",
+        "Cycle_Time_sec": "14.5"
+      },
+      {
+        "Sample_ID": "A03",
+        "Machine": "MC-A",
+        "Shift": "Day",
+        "Operator": "OP-1",
+        "Pull_Force_N": "117.6",
+        "Cycle_Time_sec": "14.1"
+      },
+      {
+        "Sample_ID": "A04",
+        "Machine": "MC-A",
+        "Shift": "Day",
+        "Operator": "OP-1",
+        "Pull_Force_N": "121.1",
+        "Cycle_Time_sec": "14.4"
+      },
+      {
+        "Sample_ID": "A05",
+        "Machine": "MC-A",
+        "Shift": "Day",
+        "Operator": "OP-1",
+        "Pull_Force_N": "119.5",
+        "Cycle_Time_sec": "14.3"
+      },
+      {
+        "Sample_ID": "A06",
+        "Machine": "MC-A",
+        "Shift": "Day",
+        "Operator": "OP-1",
+        "Pull_Force_N": "116.8",
+        "Cycle_Time_sec": "14.6"
+      },
+      {
+        "Sample_ID": "A07",
+        "Machine": "MC-A",
+        "Shift": "Day",
+        "Operator": "OP-1",
+        "Pull_Force_N": "122.0",
+        "Cycle_Time_sec": "14.2"
+      },
+      {
+        "Sample_ID": "A08",
+        "Machine": "MC-A",
+        "Shift": "Day",
+        "Operator": "OP-1",
+        "Pull_Force_N": "118.9",
+        "Cycle_Time_sec": "14.3"
+      },
+      {
+        "Sample_ID": "A09",
+        "Machine": "MC-A",
+        "Shift": "Day",
+        "Operator": "OP-1",
+        "Pull_Force_N": "120.2",
+        "Cycle_Time_sec": "14.4"
+      },
+      {
+        "Sample_ID": "A10",
+        "Machine": "MC-A",
+        "Shift": "Day",
+        "Operator": "OP-1",
+        "Pull_Force_N": "119.1",
+        "Cycle_Time_sec": "14.1"
+      },
+      {
+        "Sample_ID": "A11",
+        "Machine": "MC-A",
+        "Shift": "Night",
+        "Operator": "OP-2",
+        "Pull_Force_N": "117.4",
+        "Cycle_Time_sec": "14.5"
+      },
+      {
+        "Sample_ID": "A12",
+        "Machine": "MC-A",
+        "Shift": "Night",
+        "Operator": "OP-2",
+        "Pull_Force_N": "121.5",
+        "Cycle_Time_sec": "14.2"
+      },
+      {
+        "Sample_ID": "A13",
+        "Machine": "MC-A",
+        "Shift": "Night",
+        "Operator": "OP-2",
+        "Pull_Force_N": "119.8",
+        "Cycle_Time_sec": "14.3"
+      },
+      {
+        "Sample_ID": "A14",
+        "Machine": "MC-A",
+        "Shift": "Night",
+        "Operator": "OP-2",
+        "Pull_Force_N": "118.5",
+        "Cycle_Time_sec": "14.4"
+      },
+      {
+        "Sample_ID": "A15",
+        "Machine": "MC-A",
+        "Shift": "Night",
+        "Operator": "OP-2",
+        "Pull_Force_N": "120.6",
+        "Cycle_Time_sec": "14.2"
+      },
+      {
+        "Sample_ID": "A16",
+        "Machine": "MC-A",
+        "Shift": "Night",
+        "Operator": "OP-2",
+        "Pull_Force_N": "117.9",
+        "Cycle_Time_sec": "14.6"
+      },
+      {
+        "Sample_ID": "A17",
+        "Machine": "MC-A",
+        "Shift": "Night",
+        "Operator": "OP-2",
+        "Pull_Force_N": "122.3",
+        "Cycle_Time_sec": "14.1"
+      },
+      {
+        "Sample_ID": "A18",
+        "Machine": "MC-A",
+        "Shift": "Night",
+        "Operator": "OP-2",
+        "Pull_Force_N": "119.0",
+        "Cycle_Time_sec": "14.3"
+      },
+      {
+        "Sample_ID": "A19",
+        "Machine": "MC-A",
+        "Shift": "Night",
+        "Operator": "OP-2",
+        "Pull_Force_N": "120.8",
+        "Cycle_Time_sec": "14.4"
+      },
+      {
+        "Sample_ID": "A20",
+        "Machine": "MC-A",
+        "Shift": "Night",
+        "Operator": "OP-2",
+        "Pull_Force_N": "118.4",
+        "Cycle_Time_sec": "14.2"
+      },
+      {
+        "Sample_ID": "B01",
+        "Machine": "MC-B",
+        "Shift": "Day",
+        "Operator": "OP-1",
+        "Pull_Force_N": "124.5",
+        "Cycle_Time_sec": "13.9"
+      },
+      {
+        "Sample_ID": "B02",
+        "Machine": "MC-B",
+        "Shift": "Day",
+        "Operator": "OP-1",
+        "Pull_Force_N": "126.1",
+        "Cycle_Time_sec": "14.1"
+      },
+      {
+        "Sample_ID": "B03",
+        "Machine": "MC-B",
+        "Shift": "Day",
+        "Operator": "OP-1",
+        "Pull_Force_N": "123.2",
+        "Cycle_Time_sec": "13.8"
+      },
+      {
+        "Sample_ID": "B04",
+        "Machine": "MC-B",
+        "Shift": "Day",
+        "Operator": "OP-1",
+        "Pull_Force_N": "125.8",
+        "Cycle_Time_sec": "14.0"
+      },
+      {
+        "Sample_ID": "B05",
+        "Machine": "MC-B",
+        "Shift": "Day",
+        "Operator": "OP-1",
+        "Pull_Force_N": "124.0",
+        "Cycle_Time_sec": "13.9"
+      },
+      {
+        "Sample_ID": "B06",
+        "Machine": "MC-B",
+        "Shift": "Day",
+        "Operator": "OP-1",
+        "Pull_Force_N": "127.4",
+        "Cycle_Time_sec": "14.2"
+      },
+      {
+        "Sample_ID": "B07",
+        "Machine": "MC-B",
+        "Shift": "Day",
+        "Operator": "OP-1",
+        "Pull_Force_N": "123.8",
+        "Cycle_Time_sec": "13.8"
+      },
+      {
+        "Sample_ID": "B08",
+        "Machine": "MC-B",
+        "Shift": "Day",
+        "Operator": "OP-1",
+        "Pull_Force_N": "125.1",
+        "Cycle_Time_sec": "14.0"
+      },
+      {
+        "Sample_ID": "B09",
+        "Machine": "MC-B",
+        "Shift": "Day",
+        "Operator": "OP-1",
+        "Pull_Force_N": "126.5",
+        "Cycle_Time_sec": "14.1"
+      },
+      {
+        "Sample_ID": "B10",
+        "Machine": "MC-B",
+        "Shift": "Day",
+        "Operator": "OP-1",
+        "Pull_Force_N": "124.9",
+        "Cycle_Time_sec": "13.9"
+      },
+      {
+        "Sample_ID": "B11",
+        "Machine": "MC-B",
+        "Shift": "Night",
+        "Operator": "OP-2",
+        "Pull_Force_N": "123.5",
+        "Cycle_Time_sec": "14.0"
+      },
+      {
+        "Sample_ID": "B12",
+        "Machine": "MC-B",
+        "Shift": "Night",
+        "Operator": "OP-2",
+        "Pull_Force_N": "126.8",
+        "Cycle_Time_sec": "13.8"
+      },
+      {
+        "Sample_ID": "B13",
+        "Machine": "MC-B",
+        "Shift": "Night",
+        "Operator": "OP-2",
+        "Pull_Force_N": "125.3",
+        "Cycle_Time_sec": "14.1"
+      },
+      {
+        "Sample_ID": "B14",
+        "Machine": "MC-B",
+        "Shift": "Night",
+        "Operator": "OP-2",
+        "Pull_Force_N": "124.2",
+        "Cycle_Time_sec": "13.9"
+      },
+      {
+        "Sample_ID": "B15",
+        "Machine": "MC-B",
+        "Shift": "Night",
+        "Operator": "OP-2",
+        "Pull_Force_N": "127.0",
+        "Cycle_Time_sec": "14.0"
+      },
+      {
+        "Sample_ID": "B16",
+        "Machine": "MC-B",
+        "Shift": "Night",
+        "Operator": "OP-2",
+        "Pull_Force_N": "123.0",
+        "Cycle_Time_sec": "14.2"
+      },
+      {
+        "Sample_ID": "B17",
+        "Machine": "MC-B",
+        "Shift": "Night",
+        "Operator": "OP-2",
+        "Pull_Force_N": "125.6",
+        "Cycle_Time_sec": "13.8"
+      },
+      {
+        "Sample_ID": "B18",
+        "Machine": "MC-B",
+        "Shift": "Night",
+        "Operator": "OP-2",
+        "Pull_Force_N": "126.2",
+        "Cycle_Time_sec": "14.0"
+      },
+      {
+        "Sample_ID": "B19",
+        "Machine": "MC-B",
+        "Shift": "Night",
+        "Operator": "OP-2",
+        "Pull_Force_N": "124.7",
+        "Cycle_Time_sec": "13.9"
+      },
+      {
+        "Sample_ID": "B20",
+        "Machine": "MC-B",
+        "Shift": "Night",
+        "Operator": "OP-2",
+        "Pull_Force_N": "125.4",
+        "Cycle_Time_sec": "14.1"
+      }
+    ]
+  },
+  "resourcesMarkdown": "# Module 3 Quick Reference: Formula Cheat Sheet & Glossary\n\nเอกสารสรุปสำหรับปุ่ม **`Resources`** ประจำ Module 3 (Confidence & Hypothesis Testing)\n\n---\n\n## 1. เลือกกลยุทธ์การสุ่มให้ถูกงาน (Sampling Strategy)\n\n- **Simple Random:** ตรวจรับล็อต (IQC) เพื่อให้ทุกชิ้นมีโอกาสเท่ากัน\n- **Stratified:** แบ่งกลุ่มย่อย (Cavity / Shift / Supplier) ก่อนสุ่มเพื่อไม่ให้ปัญหาถูกกลบ\n- **Rational Subgroup:** เก็บชิ้นงานต่อเนื่องในเวลาสั้น (`n = 4–5`) สำหรับ SPC Control Chart\n\n---\n\n## 2. สูตรช่วงความเชื่อมั่นและการวางแผนตัวอย่าง\n\n| หัวข้อ | สูตร | จุดจำสำคัญ |\n|---|---|---|\n| **Confidence Interval ($\\bar{x}$)** | $\\bar{x} \\pm t_{\\alpha/2, \\, n-1}\\left(\\dfrac{s}{\\sqrt{n}}\\right)$ | ใช้ $t$ เมื่อไม่ทราบ $\\sigma$ ประชากร |\n| **Sample Size ($n$)** | $n = \\left(\\dfrac{Z_{\\alpha/2} \\cdot \\sigma}{E}\\right)^2$ | ลด Error ครึ่งหนึ่ง ต้องเพิ่ม $n$ **4 เท่า** |\n\n---\n\n## 3. ตารางความเสี่ยงในการทดสอบสมมติฐาน ($\\alpha, \\beta, \\text{Power}$)\n\n| ความจริง | Fail to Reject $H_0$ | Reject $H_0$ (`p < α`) |\n|---|---|---|\n| **$H_0$ จริง (ไม่ต่าง)** | ถูก ($1 - \\alpha$) | **Type I Error ($\\alpha$): False Alarm** |\n| **$H_0$ เท็จ (ต่างจริง)** | **Type II Error ($\\beta$): Escape / Missed** | **Power ($1 - \\beta \\ge 80\\%$)** |\n\n---\n\n## 4. เลือก Practical Test ให้ถูกโจทย์ (เช็ค Normality `p ≥ 0.05` ก่อนเสมอ!)\n\n| โจทย์หน้างาน | เครื่องมือที่เลือกใช้ | หมายเหตุสำคัญ |\n|---|---|---|\n| เทียบ 1 เครื่อง กับ Target ($\\mu_0$) | **1-Sample T-Test** | $t = (\\bar{x} - \\mu_0) / (s/\\sqrt{n})$ |\n| เทียบ 2 กลุ่มอิสระ (เช่น MC-A vs MC-B) | **2-Sample T-Test** | ถ้า Variance ไม่เท่ากัน (`p < 0.05`) ใช้ **Welch's** |\n| วัดชิ้นงานชุดเดิมซ้ำ (Before vs After / 2 Gage) | **Paired T-Test** | วิเคราะห์ผลต่างรายคู่ $d_i$ |\n| เทียบ $\\ge 3$ กลุ่ม (เช่น 4 Cavities) | **One-Way ANOVA** | ป้องกัน $\\alpha$ Inflation + ตามด้วย Tukey |\n| ข้อมูลเบ้รุนแรง (`Normality p < 0.05`, $n$ เล็ก) | **Non-parametric** | Mann-Whitney (2 กลุ่ม) / Kruskal-Wallis ($\\ge 3$ กลุ่ม) |\n\n---\n\n## 5. อภิธานศัพท์ (Bilingual Glossary)\n\n| Term (EN) | คำศัพท์ / ความหมาย (TH) |\n|---|---|\n| **Rational Subgroup** | กลุ่มตัวอย่างขนาดเล็กที่ผลิตต่อเนื่องในสภาวะเดียวกันเพื่อแยก Special Cause |\n| **Confidence Interval (CI)** | ช่วงประมาณค่าพารามิเตอร์ประชากรที่ระดับความเชื่อมั่นกำหนด (เช่น 95%) |\n| **Margin of Error (ME)** | ครึ่งหนึ่งของความกว้างช่วงความเชื่อมั่น |\n| **Null / Alternative ($H_0 / H_1$)** | สมมติฐานตั้งต้น (ไม่มีผลต่าง) / สมมติฐานแย้ง (มีความต่าง) |\n| **Alpha ($\\alpha$) / Type I Error** | ความเสี่ยงเตือนผิดพลาด (Reject $H_0$ ทั้งที่ $H_0$ เป็นจริง) |\n| **Beta ($\\beta$) / Type II Error** | ความเสี่ยงพลาดไม่เจอปัญหา (Fail to Reject $H_0$ ทั้งที่ $H_0$ เท็จ) |\n| **Statistical Power ($1 - \\beta$)** | ความสามารถในการจับความต่างที่เกิดขึ้นจริง (ตั้งเป้า $\\ge 80\\%$) |\n| **p-value** | ความน่าจะเป็นที่จะพบข้อมูลสุดโต่งเท่านี้หรือมากกว่า หาก $H_0$ เป็นจริง |\n| **ANOVA ($F$-ratio)** | การวิเคราะห์ความแปรปรวนเทียบความต่างระหว่างกลุ่มต่อความแปรปรวนภายในกลุ่ม |\n"
+}

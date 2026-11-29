@@ -43,7 +43,10 @@ export const CURRICULUM_MODULES: CurriculumModuleConfig[] = [
     title: 'Confidence and Hypothesis Testing',
     titleTh: 'ช่วงความเชื่อมั่นและการทดสอบสมมติฐาน',
     screens: 26,
-    webStatus: 'roadmap',
+    webStatus: 'ready',
+    startScreen: 'M3L1-S01',
+    examScreen: 'M3L4-S09',
+    storageKey: 'spc_training_m3_progress_v1',
   },
   {
     id: 'M4',
@@ -59,7 +62,10 @@ export const CURRICULUM_MODULES: CurriculumModuleConfig[] = [
     title: 'SPC Concept and Methodology',
     titleTh: 'หลักการและวิธีการของ SPC',
     screens: 28,
-    webStatus: 'roadmap',
+    webStatus: 'ready',
+    startScreen: 'M5L1-S01',
+    examScreen: 'M5L4-S10',
+    storageKey: 'spc_training_m5_progress_v1',
   },
   {
     id: 'M6',
@@ -67,7 +73,10 @@ export const CURRICULUM_MODULES: CurriculumModuleConfig[] = [
     title: 'Control Chart Selection',
     titleTh: 'เลือก Chart ให้ถูกต้อง',
     screens: 28,
-    webStatus: 'roadmap',
+    webStatus: 'ready',
+    startScreen: 'M6L1-S01',
+    examScreen: 'M6L4-S08',
+    storageKey: 'spc_training_m6_progress_v1',
   },
   {
     id: 'M7',
@@ -91,7 +100,10 @@ export const CURRICULUM_MODULES: CurriculumModuleConfig[] = [
     title: 'MSA Connection to SPC',
     titleTh: 'หัวข้อที่ Engineer ใหม่มักไม่เข้าใจ',
     screens: 30,
-    webStatus: 'roadmap',
+    webStatus: 'ready',
+    startScreen: 'M9L1-S01',
+    examScreen: 'M9L4-S09',
+    storageKey: 'spc_training_m9_progress_v1',
   },
   {
     id: 'M10',
@@ -102,6 +114,9 @@ export const CURRICULUM_MODULES: CurriculumModuleConfig[] = [
     webStatus: 'roadmap',
   },
 ];
+
+// โมดูลที่อนุญาตให้เปิดการ์ดบนหน้าแรก (spec_m3_10_web §3.8) — โมดูลอื่นคงสถานะ roadmap
+const WEB_OPEN_MODULE_IDS = ['M1', 'M2', 'M3', 'M5', 'M6', 'M9'];
 
 const totalCurriculumScreens = CURRICULUM_MODULES.reduce((sum, m) => sum + m.screens, 0);
 ---
@@ -139,7 +154,7 @@ const totalCurriculumScreens = CURRICULUM_MODULES.reduce((sum, m) => sum + m.scr
               Phase B1 Curriculum Hub • 10 Modules ({totalCurriculumScreens} Screens)
             </span>
             <span class="inline-block rounded-full bg-emerald-900/60 px-3 py-1 text-xs font-bold text-emerald-300 border border-emerald-700/70">
-              Module 1 &amp; Module 2 พร้อมเรียน
+              Module 1, 2, 3, 5, 6, 9 พร้อมเรียน
             </span>
           </div>
           <h1 class="text-2xl sm:text-3xl font-extrabold leading-tight">
@@ -182,13 +197,13 @@ const totalCurriculumScreens = CURRICULUM_MODULES.reduce((sum, m) => sum + m.scr
             โครงสร้างหลักสูตรทั้งหมด (10 Modules • {totalCurriculumScreens} Screens)
           </h2>
           <span class="text-xs text-slate-400">
-            คลิกที่การ์ด Module 1 หรือ Module 2 เพื่อเริ่มเรียนหรือทำแบบทดสอบท้ายโมดูล
+            คลิกที่การ์ด Module 1, 2, 3, 5, 6 หรือ 9 เพื่อเริ่มเรียนหรือทำแบบทดสอบท้ายโมดูล
           </span>
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
           {CURRICULUM_MODULES.map((mod) => {
-            const isReady = mod.webStatus === 'ready';
+            const isReady = mod.webStatus === 'ready' && WEB_OPEN_MODULE_IDS.includes(mod.id);
             return (
               <div
                 class={`flex flex-col justify-between rounded-xl border p-4 transition ${

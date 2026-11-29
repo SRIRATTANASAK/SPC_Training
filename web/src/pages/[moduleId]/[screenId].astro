@@ -3,12 +3,20 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import { ScreenStage } from '../../components/ScreenStage';
 import module01Data from '../../data/module-01.json';
 import module02Data from '../../data/module-02.json';
+import module03Data from '../../data/module-03.json';
+import module05Data from '../../data/module-05.json';
+import module06Data from '../../data/module-06.json';
+import module09Data from '../../data/module-09.json';
 import type { ModulePayload, ScreenItem } from '../../lib/types';
 
 export function getStaticPaths() {
   const modules: Array<{ slug: string; payload: ModulePayload }> = [
     { slug: 'module-01', payload: module01Data as unknown as ModulePayload },
     { slug: 'module-02', payload: module02Data as unknown as ModulePayload },
+    { slug: 'module-03', payload: module03Data as unknown as ModulePayload },
+    { slug: 'module-05', payload: module05Data as unknown as ModulePayload },
+    { slug: 'module-06', payload: module06Data as unknown as ModulePayload },
+    { slug: 'module-09', payload: module09Data as unknown as ModulePayload },
   ];
 
   return modules.flatMap(({ slug, payload }) =>

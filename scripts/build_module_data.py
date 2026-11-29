@@ -44,6 +44,67 @@ MODULE_CONFIGS: dict[int, dict[str, Any]] = {
             "ctqBore": "workshop_m2_ctq_parts.csv",
         },
     },
+    3: {
+        "moduleId": "M3",
+        "slug": "module-03",
+        "moduleTitle": "Confidence and Hypothesis Testing",
+        "moduleTitleTh": "ช่วงความเชื่อมั่นและการทดสอบสมมติฐาน",
+        "lessonTitles": {
+            "M3-L1": "Sampling Strategy",
+            "M3-L2": "Confidence Interval",
+            "M3-L3": "Hypothesis Testing",
+            "M3-L4": "Practical Tests & Machine A vs B Workshop",
+        },
+        "workshops": {
+            "machineAvsB": "workshop_m3_machine_a_vs_b.csv",
+        },
+    },
+    5: {
+        "moduleId": "M5",
+        "slug": "module-05",
+        "moduleTitle": "SPC Concept and Methodology",
+        "moduleTitleTh": "หลักการและวิธีการของ SPC",
+        "lessonTitles": {
+            "M5-L1": "Introduction to SPC",
+            "M5-L2": "Control Chart Principle",
+            "M5-L3": "Stability Assessment",
+            "M5-L4": "Western Electric Rules, Nelson Rules & Workshop",
+        },
+        "workshops": {
+            "controlChartSubgroups": "workshop_m5_control_chart_subgroups.csv",
+        },
+    },
+    6: {
+        "moduleId": "M6",
+        "slug": "module-06",
+        "moduleTitle": "Control Chart Selection",
+        "moduleTitleTh": "เลือก Chart ให้ถูกต้อง",
+        "lessonTitles": {
+            "M6-L1": "Variable Data Control Charts",
+            "M6-L2": "Attribute Control Charts",
+            "M6-L3": "Control Chart Selection Matrix",
+            "M6-L4": "Workshop — 10 Real Factory Scenarios & Calculation",
+        },
+        "workshops": {
+            "attributeInspection": "workshop_m6_attribute_inspection.csv",
+            "scenarios10Cases": "workshop_m6_scenarios_10_cases.csv",
+        },
+    },
+    9: {
+        "moduleId": "M9",
+        "slug": "module-09",
+        "moduleTitle": "MSA Connection to SPC",
+        "moduleTitleTh": "หัวข้อที่ Engineer ใหม่มักไม่เข้าใจ",
+        "lessonTitles": {
+            "M9-L1": "Why MSA Before SPC",
+            "M9-L2": "Gage R&R (Repeatability, Reproducibility, %GRR, ndc)",
+            "M9-L3": "Bias, Linearity & Stability",
+            "M9-L4": "Gage R&R Report Workshop & Bridge to Module 10",
+        },
+        "workshops": {
+            "gageRrStudy": "workshop_m9_gage_rr_study.csv",
+        },
+    },
 }
 
 

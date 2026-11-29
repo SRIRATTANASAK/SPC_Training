@@ -24,6 +24,17 @@ export interface ExamQuestionItem extends QuestionItem {
   shuffledChoices: Array<{ key: 'A' | 'B' | 'C' | 'D'; label: string }>;
 }
 
+// สัดส่วนสอบ 20 ข้อ: [ข้อแรก, ข้อสุดท้าย, จำนวนข้อ] ต่อบท
+// M3–M10 จาก 04_interactive_logic.md (Stratified Random Draw) และช่วงข้อจาก 06_assessment_bank.md
+const EXAM_PLANS: Record<string, Array<[number, number, number]>> = {
+  'EXAM-M1': [[1, 10, 3], [11, 30, 6], [31, 50, 6], [51, 60, 5]],
+  'EXAM-M2': [[1, 10, 3], [11, 25, 5], [26, 45, 7], [46, 60, 5]],
+  'EXAM-M3': [[1, 12, 4], [13, 24, 4], [25, 42, 6], [43, 60, 6]],
+  'EXAM-M5': [[1, 12, 4], [13, 24, 5], [25, 40, 5], [41, 60, 6]],
+  'EXAM-M6': [[1, 15, 5], [16, 30, 5], [31, 45, 5], [46, 60, 5]],
+  'EXAM-M9': [[1, 15, 5], [16, 30, 5], [31, 45, 5], [46, 60, 5]],
+};
+
 function drawStratified(pool: QuestionItem[], examId: string): ExamQuestionItem[] {
   const byRange = (lo: number, hi: number) =>
     pool.filter((q) => {
@@ -31,20 +42,9 @@ function drawStratified(pool: QuestionItem[], examId: string): ExamQuestionItem[
       return n >= lo && n <= hi;
     });
 
-  const selected =
-    examId === 'EXAM-M2'
-      ? [
-          ...sampleN(byRange(1, 10), 3),
-          ...sampleN(byRange(11, 25), 5),
-          ...sampleN(byRange(26, 45), 7),
-          ...sampleN(byRange(46, 60), 5),
-        ]
-      : [
-          ...sampleN(byRange(1, 10), 3),
-          ...sampleN(byRange(11, 30), 6),
-          ...sampleN(byRange(31, 50), 6),
-          ...sampleN(byRange(51, 60), 5),
-        ];
+  // โมดูลที่ไม่มีในตารางใช้สัดส่วนของ M1 เหมือนเดิม
+  const plan = EXAM_PLANS[examId] ?? EXAM_PLANS['EXAM-M1'];
+  const selected = plan.flatMap(([lo, hi, n]) => sampleN(byRange(lo, hi), n));
 
   return selected.map((q) => {
     const keys: Array<'A' | 'B' | 'C' | 'D'> = ['A', 'B', 'C', 'D'];
@@ -57,6 +57,34 @@ function drawStratified(pool: QuestionItem[], examId: string): ExamQuestionItem[
     };
   });
 }
+
+// ลิงก์บทที่ควรทบทวน M3–M10: LO-Mn-0k → หน้าแรกของบท (ชื่อบทตาม spec_m3_10_web §3.4)
+const WEAK_LESSON_LINKS: Record<string, Record<string, { href: string; label: string }>> = {
+  M3: {
+    'LO-M3-01': { href: '/module-03/M3L1-S01', label: "Lesson 1: Sampling Strategy" },
+    'LO-M3-02': { href: '/module-03/M3L2-S01', label: "Lesson 2: Confidence Interval" },
+    'LO-M3-03': { href: '/module-03/M3L3-S01', label: "Lesson 3: Hypothesis Testing" },
+    'LO-M3-04': { href: '/module-03/M3L4-S01', label: "Lesson 4: Practical Tests & Machine A vs B Workshop" },
+  },
+  M5: {
+    'LO-M5-01': { href: '/module-05/M5L1-S01', label: "Lesson 1: Introduction to SPC" },
+    'LO-M5-02': { href: '/module-05/M5L2-S01', label: "Lesson 2: Control Chart Principle" },
+    'LO-M5-03': { href: '/module-05/M5L3-S01', label: "Lesson 3: Stability Assessment" },
+    'LO-M5-04': { href: '/module-05/M5L4-S01', label: "Lesson 4: Western Electric Rules, Nelson Rules & Workshop" },
+  },
+  M6: {
+    'LO-M6-01': { href: '/module-06/M6L1-S01', label: "Lesson 1: Variable Data Control Charts" },
+    'LO-M6-02': { href: '/module-06/M6L2-S01', label: "Lesson 2: Attribute Control Charts" },
+    'LO-M6-03': { href: '/module-06/M6L3-S01', label: "Lesson 3: Control Chart Selection Matrix" },
+    'LO-M6-04': { href: '/module-06/M6L4-S01', label: "Lesson 4: Workshop — 10 Real Factory Scenarios & Calculation" },
+  },
+  M9: {
+    'LO-M9-01': { href: '/module-09/M9L1-S01', label: "Lesson 1: Why MSA Before SPC" },
+    'LO-M9-02': { href: '/module-09/M9L2-S01', label: "Lesson 2: Gage R&R (Repeatability, Reproducibility, %GRR, ndc)" },
+    'LO-M9-03': { href: '/module-09/M9L3-S01', label: "Lesson 3: Bias, Linearity & Stability" },
+    'LO-M9-04': { href: '/module-09/M9L4-S01', label: "Lesson 4: Gage R&R Report Workshop & Bridge to Module 10" },
+  },
+};
 
 const PAGE_SIZE = 2;
 
@@ -84,8 +112,12 @@ export const FinalExam: React.FC<Props> = ({ questions, examId, moduleId, showQu
   const passed = pct >= 80;
 
   const weakLessons = useMemo(() => {
-    const map: Record<string, { ok: number; total: number; href: string; label: string }> =
-      resolvedModuleId === 'M2'
+    const extra = WEAK_LESSON_LINKS[resolvedModuleId];
+    const map: Record<string, { ok: number; total: number; href: string; label: string }> = extra
+      ? Object.fromEntries(
+          Object.entries(extra).map(([lo, v]) => [lo, { ok: 0, total: 0, href: withBase(v.href), label: v.label }])
+        )
+      : resolvedModuleId === 'M2'
         ? {
             'LO-M2-01': { ok: 0, total: 0, href: withBase('/module-02/M2L1-S01'), label: 'Lesson 1: Concept of Variation' },
             'LO-M2-02': { ok: 0, total: 0, href: withBase('/module-02/M2L2-S01'), label: 'Lesson 2: Probability Basics & Sampling' },

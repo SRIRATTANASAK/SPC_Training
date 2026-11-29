@@ -18,6 +18,38 @@ import { DistributionSelectionMatrix } from './DistributionSelectionMatrix';
 import { CltSimulator } from './CltSimulator';
 import { CtqBoreAnalyzer } from './CtqBoreAnalyzer';
 
+// M3–M10 เฟส 1: หน้า Knowledge Check (หน้าจอ → บท) และหน้าสอบปลายโมดูล (spec_m3_10_web §3.5)
+export const KC_SCREEN_LESSONS: Record<string, string> = {
+  'M3L1-S05': 'M3-L1',
+  'M3L2-S05': 'M3-L2',
+  'M3L3-S07': 'M3-L3',
+  'M5L1-S05': 'M5-L1',
+  'M5L2-S06': 'M5-L2',
+  'M5L3-S07': 'M5-L3',
+  'M6L1-S08': 'M6-L1',
+  'M6L2-S07': 'M6-L2',
+  'M6L3-S05': 'M6-L3',
+  'M9L1-S05': 'M9-L1',
+  'M9L2-S10': 'M9-L2',
+  'M9L3-S06': 'M9-L3',
+  'M9L4-S07': 'M9-L4',
+};
+
+export const EXAM_SCREEN_IDS: Record<string, string> = {
+  'M3L4-S09': 'EXAM-M3',
+  'M5L4-S10': 'EXAM-M5',
+  'M6L4-S08': 'EXAM-M6',
+  'M9L4-S09': 'EXAM-M9',
+};
+
+// หน้าตัวจำลองที่ยังไม่มีในเฟส 1 (แสดงเนื้อหา + ข้อความเฟส 2; spec_m3_10_web §3.6)
+export const PHASE2_SIMULATOR_SCREENS = new Set([
+  'M3L1-S04', 'M3L2-S04', 'M3L3-S06', 'M3L4-S05', 'M3L4-S06',
+  'M5L2-S05', 'M5L3-S06', 'M5L4-S04', 'M5L4-S06', 'M5L4-S07',
+  'M6L1-S07', 'M6L2-S06', 'M6L3-S04', 'M6L4-S01', 'M6L4-S04',
+  'M9L1-S04', 'M9L2-S06', 'M9L3-S05', 'M9L4-S03',
+]);
+
 interface Props {
   screen: ScreenItem;
   moduleData: ModulePayload;
@@ -90,6 +122,14 @@ export const InteractiveRouter: React.FC<Props> = ({ screen, moduleData, stepInd
       {sid === 'M2L4-S05' && <CltSimulator />}
       {sid === 'M2L4-S06' && <CtqBoreAnalyzer rows={moduleData.workshops.ctqBore ?? []} />}
       {sid === 'M2L4-S08' && <FinalExam examId="EXAM-M2" moduleId="M2" questions={moduleData.questions} />}
+
+      {/* Module 3–10: Knowledge Check & Final Exam (phase 1) */}
+      {KC_SCREEN_LESSONS[sid] && (
+        <KnowledgeCheck lessonId={KC_SCREEN_LESSONS[sid]} moduleId={moduleData.moduleId} questions={moduleData.questions} />
+      )}
+      {EXAM_SCREEN_IDS[sid] && (
+        <FinalExam examId={EXAM_SCREEN_IDS[sid]} moduleId={moduleData.moduleId} questions={moduleData.questions} />
+      )}
     </div>
   );
 };

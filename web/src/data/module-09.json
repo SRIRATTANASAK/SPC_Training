@@ -1,0 +1,1952 @@
+{
+  "moduleId": "M9",
+  "moduleTitle": "MSA Connection to SPC",
+  "moduleTitleTh": "หัวข้อที่ Engineer ใหม่มักไม่เข้าใจ",
+  "totalScreens": 30,
+  "lessons": [
+    {
+      "id": "M9-L1",
+      "title": "Why MSA Before SPC",
+      "screens": [
+        "M9L1-S01",
+        "M9L1-S02",
+        "M9L1-S03",
+        "M9L1-S04",
+        "M9L1-S05"
+      ]
+    },
+    {
+      "id": "M9-L2",
+      "title": "Gage R&R (Repeatability, Reproducibility, %GRR, ndc)",
+      "screens": [
+        "M9L2-S01",
+        "M9L2-S02",
+        "M9L2-S03",
+        "M9L2-S04",
+        "M9L2-S05",
+        "M9L2-S06",
+        "M9L2-S07",
+        "M9L2-S08",
+        "M9L2-S09",
+        "M9L2-S10"
+      ]
+    },
+    {
+      "id": "M9-L3",
+      "title": "Bias, Linearity & Stability",
+      "screens": [
+        "M9L3-S01",
+        "M9L3-S02",
+        "M9L3-S03",
+        "M9L3-S04",
+        "M9L3-S05",
+        "M9L3-S06"
+      ]
+    },
+    {
+      "id": "M9-L4",
+      "title": "Gage R&R Report Workshop & Bridge to Module 10",
+      "screens": [
+        "M9L4-S01",
+        "M9L4-S02",
+        "M9L4-S03",
+        "M9L4-S04",
+        "M9L4-S05",
+        "M9L4-S06",
+        "M9L4-S07",
+        "M9L4-S08",
+        "M9L4-S09"
+      ]
+    }
+  ],
+  "screens": [
+    {
+      "index": 1,
+      "screenId": "M9L1-S01",
+      "lessonId": "M9-L1",
+      "lessonTitle": "Why MSA Before SPC",
+      "title": "Welcome: Is Your Control Chart Lying to You?",
+      "markdown": "- **จุดเชื่อมสำคัญจาก Module 8 (Gate 3) & Module 7 (Phase 2):** ในโรงงานจริง วิศวกรจำนวนมากรีบตั้ง Control Chart ทันทีโดยไม่เคยตรวจสอบเครื่องมือวัด (**Measurement System Analysis: `MSA`**) — ผลคือเห็นจุด OOC เต็มกราฟ หรือ $C_{pk}$ ตกต่ำ ทั้งที่เครื่องจักรดีอยู่แล้ว!\n- **กฎเหล็กของ AIAG MSA 4th Edition & IATF 16949:** **ต้องทำ MSA ให้ผ่านก่อนเชื่อถือ Control Chart และค่า Capability (`Cpk / Ppk`) เสมอ!**\n- **วัตถุประสงค์การเรียนรู้ประจำ Module 9:**\n  1. เข้าใจสมการแยกความแปรปรวน $\\sigma^2_{\\text{obs}} = \\sigma^2_{\\text{part}} + \\sigma^2_{\\text{gage}}$ และผลกระทบต่อ **False Signal & $C_{pk}$**\n  2. แยกแยะและคำนวณ **Gage R&R (`Repeatability` vs `Reproducibility`, `%GRR`, `%Tolerance`, `ndc >= 5`)**\n  3. ตรวจสอบ **Bias, Linearity, และ Stability** ของระบบการวัด\n  4. อ่านและวินิจฉัย **Gage R&R Report** จากข้อมูลโรงงานจริง (`10 Parts × 3 Appraisers × 3 Trials`)",
+      "interactiveIds": [],
+      "assetIds": [
+        "AST-M9-001",
+        "AST-M9-002"
+      ],
+      "voiceover": {
+        "audioId": "AUD-M9L1-S01",
+        "audioFile": "/audio/module-09/AUD-M9L1-S01.mp3",
+        "duration": "25 sec",
+        "displayScriptTh": "ยินดีต้อนรับสู่ Module 9 ! เคยสงสัยไหมว่าทำไมบางครั้ง Control Chart ถึงร้องเตือนมั่ว หรือค่า $C_{pk}$ ตกต่ำทั้งที่เครื่องจักรยังดีอยู่? คำตอบมักซ่อนอยู่ใน ระบบการวัด หรือ MSA กฎเหล็กคือต้องตรวจ MSA ให้ผ่านก่อนเชื่อถือกราฟ SPC เสมอ",
+        "ttsCleanTh": "ยินดีต้อนรับสู่ โมดูล 9, เคยสงสัยไหมว่าทำไมบางครั้ง คอนโทรล ชาร์ท ถึงร้องเตือนมั่ว หรือค่า ซีพีเค ตกต่ำทั้งที่เครื่องจักรยังดีอยู่ คำตอบมักซ่อนอยู่ใน ระบบการวัด หรือ เอ็มเอสเอ กฎเหล็กคือต้องตรวจ เอ็มเอสเอ ให้ผ่านก่อนเชื่อถือกราฟ เอสพีซี เสมอ",
+        "enReference": "Welcome to Module 9: MSA Connection to SPC. Before blaming your machine for false alarms or low Cpk, always verify your measurement system first."
+      },
+      "prevScreenId": null,
+      "nextScreenId": "M9L1-S02"
+    },
+    {
+      "index": 2,
+      "screenId": "M9L1-S02",
+      "lessonId": "M9-L1",
+      "lessonTitle": "Why MSA Before SPC",
+      "title": "The Observed Variance Equation ($\\sigma^2_{\\text{obs}} = \\sigma^2_{\\text{part}} + \\sigma^2_{\\text{gage}}$)",
+      "markdown": "- **ความจริงที่ซ่อนอยู่ในตัวเลขทุกตัวที่เราวัด:** ค่าที่อ่านได้บนหน้าจอเครื่องวัด ($X_{\\text{obs}}$) ไม่ใช่ขนาดจริงของชิ้นงาน 100% แต่เป็นผลรวมของ:\n  $$\\sigma^2_{\\text{observed}} = \\sigma^2_{\\text{part (จริง)}} + \\sigma^2_{\\text{measurement (gage)}}$$\n- **ผลกระทบ 3 ต่อเมื่อ $\\sigma_{\\text{gage}}$ ใหญ่เกินไป:**\n  1. **Control Limits (`UCL/LCL`) ถ่างกว้างหรือเกิด False OOC Signal:** เส้นควบคุมถูกปนด้วยความแกว่งของคนวัดและเกจ\n  2. **ค่า $C_{pk}$ จริงถูกกดให้ดูต่ำลง (`Artificially Deflated Cpk`):** เช่น กระบวนการจริง $C_{pk} = 1.67$ อาจถูกกดเหลือ `1.20` จนไม่ผ่าน PPAP!\n  3. **การตัดสินใจผิด (`Type I / Type II Error`):** ทิ้งของดี (`Producer's Risk`) หรือปล่อยของเสียหลุด (`Consumer's Risk`)",
+      "interactiveIds": [],
+      "assetIds": [
+        "AST-M9-002"
+      ],
+      "voiceover": {
+        "audioId": "AUD-M9L1-S02",
+        "audioFile": "/audio/module-09/AUD-M9L1-S02.mp3",
+        "duration": "40 sec",
+        "displayScriptTh": "ตัวเลขทุกตัวที่เราอ่านจากเครื่องวัด ไม่ใช่ขนาดจริงของชิ้นงานร้อยเปอร์เซ็นต์ แต่มาจาก ความแปรปรวนจริงของชิ้นงาน บวกกับ ความแปรปรวนของเครื่องวัด ถ้าความแปรปรวนของเครื่องวัดใหญ่เกินไป มันจะทำให้เส้นควบคุมถ่างออก เกิด False OOC และกดค่า `Cpk` จริงให้ดูต่ำลง จนไม่ผ่าน PPAP ได้เลย",
+        "ttsCleanTh": "ตัวเลขทุกตัวที่เราอ่านจากเครื่องวัด ไม่ใช่ขนาดจริงของชิ้นงานร้อยเปอร์เซ็นต์ แต่มาจาก ความแปรปรวนจริงของชิ้นงาน บวกกับ ความแปรปรวนของเครื่องวัด ถ้าความแปรปรวนของเครื่องวัดใหญ่เกินไป มันจะทำให้เส้นควบคุมถ่างออก เกิด ฟอลส์ โอโอซี และกดค่า ซีพีเค จริงให้ดูต่ำลง จนไม่ผ่าน พีแพป ได้เลย",
+        "enReference": "Observed variance equals true part variance plus measurement variance. Excessive gage variation inflates control limits, triggers false alarms, and artificially deflates Cpk."
+      },
+      "prevScreenId": "M9L1-S01",
+      "nextScreenId": "M9L1-S03"
+    },
+    {
+      "index": 3,
+      "screenId": "M9L1-S03",
+      "lessonId": "M9-L1",
+      "lessonTitle": "Why MSA Before SPC",
+      "title": "How Bad MSA Distorts Control Charts & Capability",
+      "markdown": "- **ตัวอย่างตัวเลขชัดเจน:** สมมติความแปรปรวนจริงของชิ้นงาน $\\sigma_{\\text{part}} = 0.010\\text{ mm}$:\n  - ถ้าใช้เครื่องวัดดี (`%GRR = 8%`): $\\sigma_{\\text{obs}} \\approx 0.01003$ → **แทบไม่เพี้ยน!**\n  - ถ้าใช้เครื่องวัดแย่ (`%GRR = 50%`): $\\sigma_{\\text{obs}}$ พองขึ้นเป็น **`0.01155`** และหาก `%GRR = 70%` ค่า `Cpk` ที่วัดได้จะหดหายไปเกือบ **`30%`**!\n- **กฎ 10-to-1 Resolution Rule (Discrimination):** ความละเอียดของเครื่องวัด (`Resolution`) ต้องละเอียดอย่างน้อย **1 ใน 10 ของ Tolerance** (หรือ $0.1 \\times 6\\sigma_{\\text{part}}$) — เช่น Spec `±0.05 mm` (Tol `0.10`) ห้ามใช้เวอร์เนียร์ความละเอียด `0.05 mm` เด็ดขาด ต้องใช้ **`0.001–0.01 mm`**!",
+      "interactiveIds": [],
+      "assetIds": [
+        "AST-M9-003"
+      ],
+      "voiceover": {
+        "audioId": "AUD-M9L1-S03",
+        "audioFile": "/audio/module-09/AUD-M9L1-S03.mp3",
+        "duration": "40 sec",
+        "displayScriptTh": "ลองดูตัวอย่างตัวเลข ถ้า `%GRR` สูงถึง 70 เปอร์เซ็นต์ ค่า $C_{pk}$ ที่วัดได้จะหดหายไปเกือบ 30 เปอร์เซ็นต์ เลยทีเดียว! และอย่าลืมกฎ 10 ต่อ 1: ความละเอียดของเครื่องวัดต้องละเอียดอย่างน้อย 1 ใน 10 ของ Tolerance เช่น Tolerance 0.10 มิลลิเมตร ห้ามใช้เวอร์เนียร์ 0.05 มิลลิเมตรเด็ดขาด",
+        "ttsCleanTh": "ลองดูตัวอย่างตัวเลข ถ้า เปอร์เซ็นต์ จีอาร์อาร์ สูงถึง 70 เปอร์เซ็นต์ ค่า ซีพีเค ที่วัดได้จะหดหายไปเกือบ 30 เปอร์เซ็นต์ เลยทีเดียว, และอย่าลืมกฎ 10 ต่อ 1 ความละเอียดของเครื่องวัดต้องละเอียดอย่างน้อย 1 ใน 10 ของ ทอเลอแรนซ์ เช่น ทอเลอแรนซ์ 0.10 มิลลิเมตร ห้ามใช้เวอร์เนียร์ 0.05 มิลลิเมตรเด็ดขาด",
+        "enReference": "A 70 percent GRR can shrink observed Cpk by nearly 30 percent. Always enforce the 10-to-1 resolution rule: gage discrimination must be at least one-tenth of tolerance."
+      },
+      "prevScreenId": "M9L1-S02",
+      "nextScreenId": "M9L1-S04"
+    },
+    {
+      "index": 4,
+      "screenId": "M9L1-S04",
+      "lessonId": "M9-L1",
+      "lessonTitle": "Why MSA Before SPC",
+      "title": "Interactive Gage R&R Impact Simulator",
+      "markdown": "- ลองเลื่อน Slider **`%Repeatability`** และ **`%Reproducibility`** แล้วดูผลกระทบแบบ Real-time ต่อ:\n  - เส้น **Control Chart** (เกิดจุด False Out-of-Control และ `R̄` พุ่ง)\n  - ค่า **$C_{pk}$ ที่วัดได้ (`Observed Cpk`)** ที่ถูกกดต่ำลงจากค่าจริง! (`+10 pts`)",
+      "interactiveIds": [
+        "INT-M9-L1-01"
+      ],
+      "assetIds": [],
+      "voiceover": {
+        "audioId": "AUD-M9L1-S04",
+        "audioFile": "/audio/module-09/AUD-M9L1-S04.mp3",
+        "duration": "30 sec",
+        "displayScriptTh": "ลองเลื่อน Slider เพิ่มค่า `%Repeatability` และ `%Reproducibility` ด้านล่าง เพื่อดูกราฟ Control Chart เกิด False Signal และค่า `Cpk` ถูกกดต่ำลงแบบ Real-time",
+        "ttsCleanTh": "ลองเลื่อน สไลเดอร์ เพิ่มค่า เปอร์เซ็นต์ รีพีททะบิลิตี้ และ เปอร์เซ็นต์ รีโพรดิวซิบิลิตี้ ด้านล่าง เพื่อดูกราฟ คอนโทรล ชาร์ท เกิด ฟอลส์ ซิกแนล และค่า ซีพีเค ถูกกดต่ำลงแบบ เรียลไทม์",
+        "enReference": "Adjust Repeatability and Reproducibility sliders below to watch false out-of-control signals appear and observed Cpk drop in real time."
+      },
+      "prevScreenId": "M9L1-S03",
+      "nextScreenId": "M9L1-S05"
+    },
+    {
+      "index": 5,
+      "screenId": "M9L1-S05",
+      "lessonId": "M9-L1",
+      "lessonTitle": "Why MSA Before SPC",
+      "title": "Lesson 1 Knowledge Check (`KC-M9-L1`)",
+      "markdown": "- ทบทวน 2 ข้อ (`M9-Q001`, `M9-Q008`) จาก [06_assessment_bank.md](06_assessment_bank.md)",
+      "interactiveIds": [],
+      "assetIds": [],
+      "voiceover": {
+        "audioId": "AUD-M9L1-S05",
+        "audioFile": "/audio/module-09/AUD-M9L1-S05.mp3",
+        "duration": "20 sec",
+        "displayScriptTh": "เช็คความเข้าใจเรื่องผลกระทบของ MSA ต่อ Control Chart และกฎ 10 ต่อ 1 จำนวน 2 ข้อ",
+        "ttsCleanTh": "เช็คความเข้าใจเรื่องผลกระทบของ เอ็มเอสเอ ต่อ คอนโทรล ชาร์ท และกฎ 10 ต่อ 1 จำนวน 2 ข้อ",
+        "enReference": "Answer two review questions on why MSA precedes SPC and the 10-to-1 resolution rule. ---"
+      },
+      "prevScreenId": "M9L1-S04",
+      "nextScreenId": "M9L2-S01"
+    },
+    {
+      "index": 6,
+      "screenId": "M9L2-S01",
+      "lessonId": "M9-L2",
+      "lessonTitle": "Gage R&R (Repeatability, Reproducibility, %GRR, ndc)",
+      "title": "Repeatability (`EV`) vs Reproducibility (`AV`)",
+      "markdown": "- **Gage R&R** แยกความแปรปรวนของระบบวัดออกเป็น 2 องค์ประกอบหลัก:\n  1. **Repeatability (`EV` — Equipment Variation):** **คนเดิม + เครื่องวัดเดิม + ชิ้นเดิม** วัดซ้ำหลายครั้งแล้วค่าไม่เท่ากัน → สะท้อน **ความแม่นยำของตัวเครื่องวัด / Fixture วัด**\n  2. **Reproducibility (`AV` — Appraiser Variation):** **คนวัดต่างกัน (`Appraiser A vs B vs C`)** วัดชิ้นงานเดียวกันด้วยเครื่องเดียวกันแล้วได้ค่าเฉลี่ยต่างกัน → สะท้อน **ความต่างของทักษะ วิธีจับ หรือแรงกดในการวัด**",
+      "interactiveIds": [],
+      "assetIds": [
+        "AST-M9-004"
+      ],
+      "voiceover": {
+        "audioId": "AUD-M9L2-S01",
+        "audioFile": "/audio/module-09/AUD-M9L2-S01.mp3",
+        "duration": "40 sec",
+        "displayScriptTh": "Gage R&R แยกความแปรปรวนออกเป็น 2 ตัว ตัวแรก Repeatability หรือ `EV` คือ คนเดิม เกจเดิม ชิ้นเดิม วัดซ้ำแล้วค่าแกว่ง สะท้อนคุณภาพตัวเครื่องวัด ตัวที่สอง Reproducibility หรือ `AV` คือ คนวัดต่างกัน แต่วัดชิ้นเดียวกันแล้วค่าเฉลี่ยต่างกัน สะท้อนความต่างของวิธีจับหรือแรงกด",
+        "ttsCleanTh": "เกจ อาร์แอนด์อาร์ แยกความแปรปรวนออกเป็น 2 ตัว ตัวแรก รีพีททะบิลิตี้ หรือ อีวี คือ คนเดิม เกจเดิม ชิ้นเดิม วัดซ้ำแล้วค่าแกว่ง สะท้อนคุณภาพตัวเครื่องวัด, ตัวที่สอง รีโพรดิวซิบิลิตี้ หรือ เอวี คือ คนวัดต่างกัน แต่วัดชิ้นเดียวกันแล้วค่าเฉลี่ยต่างกัน สะท้อนความต่างของวิธีจับหรือแรงกด",
+        "enReference": "Repeatability, EV, measures variation when one appraiser repeats measurements on the same part. Reproducibility, AV, measures average differences between different appraisers."
+      },
+      "prevScreenId": "M9L1-S05",
+      "nextScreenId": "M9L2-S02"
+    },
+    {
+      "index": 7,
+      "screenId": "M9L2-S02",
+      "lessonId": "M9-L2",
+      "lessonTitle": "Gage R&R (Repeatability, Reproducibility, %GRR, ndc)",
+      "title": "Conducting a Standard Gage R&R Study (`10 × 3 × 3`)",
+      "markdown": "- **แผนการทดลองมาตรฐาน AIAG MSA:**\n  - **10 Parts:** สุ่มชิ้นงานให้ครอบคลุมช่วงการผลิตจริง (ห้ามเลือกเฉพาะชิ้นที่เหมือนกันเป๊ะ!)\n  - **3 Appraisers (A, B, C):** ผู้ปฏิบัติงานที่วัดจริงหน้าไลน์\n  - **3 Trials (ทำซ้ำคนละ 3 รอบ):** วัดแบบ **Blind & Randomized** (ไม่ให้คนวัดเห็นเบอร์ชิ้นงานหรือจำค่าเดิมได้!)\n- **รวมทั้งหมด:** $10 \\times 3 \\times 3 = \\mathbf{90\\text{ การวัด}}$",
+      "interactiveIds": [],
+      "assetIds": [
+        "AST-M9-005"
+      ],
+      "voiceover": {
+        "audioId": "AUD-M9L2-S02",
+        "audioFile": "/audio/module-09/AUD-M9L2-S02.mp3",
+        "duration": "35 sec",
+        "displayScriptTh": "มาตรฐาน AIAG MSA นิยมเก็บข้อมูลแบบ `10 × 3 × 3` คือใช้ 10 ชิ้นงาน ที่กระจายตัวแทนช่วงผลิตจริง, 3 คนวัด, วัดคนละ 3 รอบ รวม 90 การวัด โดยต้อง ปิดเบอร์ชิ้นงานและสุ่มลำดับ (Blind & Randomized) เพื่อไม่ให้คนวัดจำค่าเดิมได้",
+        "ttsCleanTh": "มาตรฐาน เอไอเอจี เอ็มเอสเอ นิยมเก็บข้อมูลแบบ 10 คูณ 3 คูณ 3 คือใช้ 10 ชิ้นงาน ที่กระจายตัวแทนช่วงผลิตจริง 3 คนวัด วัดคนละ 3 รอบ รวม 90 การวัด โดยต้อง ปิดเบอร์ชิ้นงานและสุ่มลำดับ หรือ ไบลด์ แอนด์ แรนดอมไมซ์ เพื่อไม่ให้คนวัดจำค่าเดิมได้",
+        "enReference": "A standard AIAG Gage R&R uses 10 representative parts, 3 appraisers, and 3 blind randomized trials each—totaling 90 measurements without memory bias."
+      },
+      "prevScreenId": "M9L2-S01",
+      "nextScreenId": "M9L2-S03"
+    },
+    {
+      "index": 8,
+      "screenId": "M9L2-S03",
+      "lessonId": "M9-L2",
+      "lessonTitle": "Gage R&R (Repeatability, Reproducibility, %GRR, ndc)",
+      "title": "Key Formulas: `EV`, `AV`, `GRR`, `%GRR` & `ndc`",
+      "markdown": "- **สูตรคำนวณ (Average & Range Method — AIAG 4th Ed.):**\n  - $\\text{EV} = \\bar{\\bar{R}} \\times K_1$ (เมื่อ $m=3$ Trials: $K_1 = 0.5908$)\n  - $\\text{AV} = \\sqrt{(\\bar{X}_{\\text{diff}} \\times K_2)^2 - \\frac{\\text{EV}^2}{n \\cdot r}}$ (เมื่อ $k=3$ Appraisers: $K_2 = 0.5231$)\n  - $\\text{GRR} = \\sqrt{\\text{EV}^2 + \\text{AV}^2}$, $\\quad \\text{PV} = R_p \\times K_3$ ($n=10 \\rightarrow K_3 = 0.3146$), $\\quad \\text{TV} = \\sqrt{\\text{GRR}^2 + \\text{PV}^2}$\n- **เกณฑ์ตัดสิน 3 ตัวชี้วัดหลัก:**\n  1. **`%GRR (%Study Var)`** $= \\frac{\\text{GRR}}{\\text{TV}} \\times 100\\%$ — **ใช้ดูความเหมาะสมกับ SPC Control Chart!**\n  2. **`%Tolerance`** $= \\frac{6 \\times \\text{GRR}}{\\text{USL} - \\text{LSL}} \\times 100\\%$ — **ใช้ดูความเหมาะสมกับการตรวจรับ/คัด Spec!**\n  3. **`ndc` (Number of Distinct Categories):** $\\text{ndc} = \\text{int}\\!\\left(1.41 \\times \\frac{\\text{PV}}{\\text{GRR}}\\right)$ — จำนวนกลุ่มข้อมูลที่เครื่องวัดแยกแยะได้",
+      "interactiveIds": [],
+      "assetIds": [
+        "AST-M9-006"
+      ],
+      "voiceover": {
+        "audioId": "AUD-M9L2-S03",
+        "audioFile": "/audio/module-09/AUD-M9L2-S03.mp3",
+        "duration": "45 sec",
+        "displayScriptTh": "ตัวชี้วัดสำคัญมี 3 ตัว หนึ่ง `%GRR` เทียบ Study Variation ใช้ดูว่าเกจดีพอสำหรับ ทำ SPC หรือไม่ สอง `%Tolerance` ใช้ดูว่าเกจดีพอสำหรับ คัด Spec หรือไม่ และสาม `ndc` คือจำนวนกลุ่มข้อมูลที่เครื่องวัดแยกแยะได้",
+        "ttsCleanTh": "ตัวชี้วัดสำคัญมี 3 ตัว หนึ่ง เปอร์เซ็นต์ จีอาร์อาร์ เทียบ สตัดดี้ แวริเอชั่น ใช้ดูว่าเกจดีพอสำหรับ ทำ เอสพีซี หรือไม่ สอง เปอร์เซ็นต์ ทอเลอแรนซ์ ใช้ดูว่าเกจดีพอสำหรับ คัด สเปก หรือไม่ และสาม เอ็นดีซี คือจำนวนกลุ่มข้อมูลที่เครื่องวัดแยกแยะได้",
+        "enReference": "Evaluate three key metrics: percent GRR of Study Variation for SPC suitability, percent Tolerance for part acceptance, and ndc for distinct category resolution."
+      },
+      "prevScreenId": "M9L2-S02",
+      "nextScreenId": "M9L2-S04"
+    },
+    {
+      "index": 9,
+      "screenId": "M9L2-S04",
+      "lessonId": "M9-L2",
+      "lessonTitle": "Gage R&R (Repeatability, Reproducibility, %GRR, ndc)",
+      "title": "AIAG Acceptance Criteria (`< 10%`, `10–30%`, `> 30%` & `ndc >= 5`)",
+      "markdown": "| ตัวชี้วัด | ผ่านสมบูรณ์ (Acceptable) | ยอมรับแบบมีเงื่อนไข (Marginal) | ไม่ผ่าน (Unacceptable — ห้ามใช้!) |\n|---|---|---|---|\n| **`%GRR` & `%Tolerance`** | **`< 10%`** | `10% – 30%` *(ขึ้นอยู่กับความสำคัญ/ต้นทุน)* | **`> 30%`** *(ต้องแก้ไขทันที!)* |\n| **`ndc`** | **`>= 5`** | `3 – 4` *(แยกได้หยาบ)* | **`< 5`** *(ใช้คุม SPC ไม่ได้!)* |\n\n- **ข้อควรระวัง:** หาก **`%Tolerance < 10%`** แต่ **`%GRR (%SV) > 30%`** แปลว่าเกจพอใช้คัด Spec ได้ แต่ **ไม่ไวพอสำหรับทำ SPC Control Chart** เพราะชิ้นงานจริงดีมากจนความแปรปรวนเกจกลบความแปรปรวนชิ้นงาน!",
+      "interactiveIds": [],
+      "assetIds": [
+        "AST-M9-007"
+      ],
+      "voiceover": {
+        "audioId": "AUD-M9L2-S04",
+        "audioFile": "/audio/module-09/AUD-M9L2-S04.mp3",
+        "duration": "40 sec",
+        "displayScriptTh": "เกณฑ์ตัดสินของ AIAG จำง่ายมาก `< 10%` ผ่านสมบูรณ์, `10% ถึง 30%` ยอมรับแบบมีเงื่อนไข, แต่ถ้า `> 30%` ตกทันทีห้ามใช้! และสำหรับงาน SPC ค่า `ndc` ต้องมากกว่าหรือเท่ากับ `5` เสมอ",
+        "ttsCleanTh": "เกณฑ์ตัดสินของ เอไอเอจี จำง่ายมาก น้อยกว่า 10 เปอร์เซ็นต์ ผ่านสมบูรณ์, 10 ถึง 30 เปอร์เซ็นต์ ยอมรับแบบมีเงื่อนไข, แต่ถ้า มากกว่า 30 เปอร์เซ็นต์ ตกทันทีห้ามใช้, และสำหรับงาน เอสพีซี ค่า เอ็นดีซี ต้องมากกว่าหรือเท่ากับ 5 เสมอ",
+        "enReference": "AIAG rules are clear: under 10 percent is acceptable, 10 to 30 percent is marginal, over 30 percent is unacceptable, and ndc must be at least 5 for SPC."
+      },
+      "prevScreenId": "M9L2-S03",
+      "nextScreenId": "M9L2-S05"
+    },
+    {
+      "index": 10,
+      "screenId": "M9L2-S05",
+      "lessonId": "M9-L2",
+      "lessonTitle": "Gage R&R (Repeatability, Reproducibility, %GRR, ndc)",
+      "title": "Diagnosing `EV > AV` vs `AV > EV` (How to Fix)",
+      "markdown": "- **ถ้า `EV > AV` (ปัญหา Repeatability สูง):** ตัวเครื่องวัด/Fixture ไม่นิ่ง → ตรวจความหลวมของเกจ, สภาพหัววัด (`Probe`), ความสะอาด, หรือเปลี่ยนเครื่องวัดที่ละเอียดขึ้น\n- **ถ้า `AV > EV` (ปัญหา Reproducibility สูง):** คนวัดแต่ละคนวัดไม่เหมือนกัน → ปรับมาตรฐานวิธีจับชิ้นงาน (`WI`), ใช้ **Ratchet Stop / Constant-Force Micrometer**, หรืออบรม Appraiser ที่ค่าเฉลี่ยเพี้ยน!",
+      "interactiveIds": [],
+      "assetIds": [
+        "AST-M9-008"
+      ],
+      "voiceover": {
+        "audioId": "AUD-M9L2-S05",
+        "audioFile": "/audio/module-09/AUD-M9L2-S05.mp3",
+        "duration": "35 sec",
+        "displayScriptTh": "เมื่อผลไม่ผ่าน ให้ดูว่าใครใหญ่กว่ากัน ถ้า `EV` ใหญ่กว่า `AV` แปลว่าตัวเกจหรือ Fixture หลวม ต้องซ่อมหรือเปลี่ยนเกจที่ละเอียดขึ้น แต่ถ้า `AV` ใหญ่กว่า `EV` แปลว่าคนวัดต่างกัน ต้องปรับ WI วิธีจับ หรือเปลี่ยนมาใช้ Ratchet Stop Micrometer",
+        "ttsCleanTh": "เมื่อผลไม่ผ่าน ให้ดูว่าใครใหญ่กว่ากัน ถ้า อีวี ใหญ่กว่า เอวี แปลว่าตัวเกจหรือ ฟิกซ์เจอร์ หลวม ต้องซ่อมหรือเปลี่ยนเกจที่ละเอียดขึ้น แต่ถ้า เอวี ใหญ่กว่า อีวี แปลว่าคนวัดต่างกัน ต้องปรับ ดับเบิลยูไอ วิธีจับ หรือเปลี่ยนมาใช้ แรตเชต สต็อป ไมโครมิเตอร์",
+        "enReference": "If EV dominates, fix or upgrade the gage; if AV dominates, standardize clamping technique or switch to a constant-force ratchet stop micrometer."
+      },
+      "prevScreenId": "M9L2-S04",
+      "nextScreenId": "M9L2-S06"
+    },
+    {
+      "index": 11,
+      "screenId": "M9L2-S06",
+      "lessonId": "M9-L2",
+      "lessonTitle": "Gage R&R (Repeatability, Reproducibility, %GRR, ndc)",
+      "title": "Interactive Repeatability vs Reproducibility Lab",
+      "markdown": "- ทดลองสลับ 2 สถานการณ์บน Control Chart (`Range Chart by Appraiser` และ `Xbar Chart by Appraiser`): **`EV > AV`** vs **`AV > AV (Appraiser B กดแรง)`** แล้วเลือกวิธีแก้ไขให้ `%GRR` ลดต่ำกว่า `10%` และ `ndc >= 5` (`+10 pts`)",
+      "interactiveIds": [
+        "INT-M9-L2-01"
+      ],
+      "assetIds": [],
+      "voiceover": {
+        "audioId": "AUD-M9L2-S06",
+        "audioFile": "/audio/module-09/AUD-M9L2-S06.mp3",
+        "duration": "30 sec",
+        "displayScriptTh": "ลองสลับดูอาการ `EV > AV` กับ `AV > EV` ใน Lab ด้านล่าง แล้วเลือกวิธีแก้ให้ `%GRR` ผ่านเกณฑ์",
+        "ttsCleanTh": "ลองสลับดูอาการ อีวี มากกว่า เอวี กับ เอวี มากกว่า อีวี ใน แล็บ ด้านล่าง แล้วเลือกวิธีแก้ให้ เปอร์เซ็นต์ จีอาร์อาร์ ผ่านเกณฑ์",
+        "enReference": "Toggle between EV-dominant and AV-dominant scenarios below and apply the right corrective fix."
+      },
+      "prevScreenId": "M9L2-S05",
+      "nextScreenId": "M9L2-S07"
+    },
+    {
+      "index": 12,
+      "screenId": "M9L2-S07",
+      "lessonId": "M9-L2",
+      "lessonTitle": "Gage R&R (Repeatability, Reproducibility, %GRR, ndc)",
+      "title": "Calculation Methods: `X̄-R` (Average & Range) vs `ANOVA`",
+      "markdown": "- **วิธีคำนวณ Gage R&R มี 2 วิธีหลัก — เลือกใช้เมื่อไร?**\n\n| เกณฑ์เปรียบเทียบ | `X̄-R` Method (Average & Range) | `ANOVA` Method (Analysis of Variance) |\n|---|---|---|\n| **หลักการคำนวณ** | ใช้ค่าเฉลี่ยและพิสัย ($\\bar{\\bar{R}}, \\bar{X}_{\\text{diff}}, R_p$) คูณค่าคงที่ $K_1, K_2, K_3$ | วิเคราะห์ความแปรปรวนเชิงสถิติแยกองค์ประกอบทั้งหมด |\n| **จุดเด่น** | คำนวณมือ/Excel ง่าย รวดเร็ว เหมาะกับหน้างานที่ไม่มีซอฟต์แวร์ | **แม่นยำกว่า** และ **แยก `Part × Appraiser Interaction` ได้!** |\n| **ข้อจำกัด** | **แยก Interaction ไม่ได้**, ใช้ไม่ได้กับข้อมูลไม่สมดุล | ต้องใช้ซอฟต์แวร์สถิติ (Minitab, JMP, R/Python) |\n| **เมื่อไรควรเลือกใช้** | ต้องการ **Quick Check หน้าไลน์** หรือสอนพื้นฐานให้เข้าใจกลไก | **รายงานส่งลูกค้า (PPAP / AIAG 4th Ed. แนะนำหลัก)** หรือสงสัย Interaction |",
+      "interactiveIds": [],
+      "assetIds": [
+        "AST-M9-019"
+      ],
+      "voiceover": {
+        "audioId": "AUD-M9L2-S07",
+        "audioFile": "/audio/module-09/AUD-M9L2-S07.mp3",
+        "duration": "40 sec",
+        "displayScriptTh": "วิธีคำนวณ Gage R&R มี 2 แบบ `X̄-R` Method คำนวณมือง่าย ไว เหมาะกับ Quick Check หน้าไลน์ แต่แยก Interaction ไม่ได้ ส่วน `ANOVA` Method ใช้ซอฟต์แวร์คำนวณ แม่นยำกว่า แยก `Part × Appraiser Interaction` ได้ จึงเป็นวิธีที่ AIAG แนะนำหลักสำหรับรายงานส่งลูกค้า",
+        "ttsCleanTh": "วิธีคำนวณ เกจ อาร์แอนด์อาร์ มี 2 แบบ เอ็กซ์บาร์ อาร์ เมธอด คำนวณมือง่าย ไว เหมาะกับ ควิก เช็ก หน้าไลน์ แต่แยก อินเตอร์แอคชั่น ไม่ได้ ส่วน อะโนวา เมธอด ใช้ซอฟต์แวร์คำนวณ แม่นยำกว่า แยก พาร์ต คูณ แอปเพรเซอร์ อินเตอร์แอคชั่น ได้ จึงเป็นวิธีที่ เอไอเอจี แนะนำหลักสำหรับรายงานส่งลูกค้า",
+        "enReference": "Use the X-bar R method for quick shop-floor checks, and choose ANOVA whenever software is available or you need to detect part-by-appraiser interaction for customer PPAP reports."
+      },
+      "prevScreenId": "M9L2-S06",
+      "nextScreenId": "M9L2-S08"
+    },
+    {
+      "index": 13,
+      "screenId": "M9L2-S08",
+      "lessonId": "M9-L2",
+      "lessonTitle": "Gage R&R (Repeatability, Reproducibility, %GRR, ndc)",
+      "title": "Variable MSA: `Non-Destructive` vs `Destructive` Data & Prep",
+      "markdown": "- **1. Non-Destructive Data (วัดแล้วชิ้นงานไม่เสีย):**\n  - *ตัวอย่าง:* วัดขนาดด้วยไมโครมิเตอร์, CMM, เวอร์เนียร์ → ชิ้นงานเดิมสามารถนำกลับมาวัดซ้ำได้\n  - *การเตรียมงาน:* ใช้ **Crossed Study** (`10 Parts × 3 Appraisers × 3 Trials = 90` การวัด) สุ่มชิ้นงานให้ครอบคลุม Process Range, ปิดเบอร์ชิ้นงาน, และสุ่มลำดับวัด\n- **2. Destructive Data (วัดแล้วชิ้นงานพัง/เสียรูป):**\n  - *ตัวอย่าง:* Pull Test (ดึงขาด), Weld Strength, Burst Test, ผ่าตัดขวาง (`Cross-Section`) → **วัดซ้ำชิ้นเดิมไม่ได้!**\n  - *การเตรียมงาน:* ใช้ **Nested Study** — เตรียมชิ้นงานจาก **Batch เดียวกันที่ผลิตต่อเนื่องติดกันในสภาวะนิ่ง** (Homogeneous Batch เพื่อสมมติว่าชิ้นงานในกลุ่มย่อยมีขนาดใกล้เคียงกัน) แล้วแบ่งให้ Appraiser A, B, C วัดคนละชุด (เช่น `10 Batches × 3 Appraisers × 3 Samples`)",
+      "interactiveIds": [],
+      "assetIds": [
+        "AST-M9-020"
+      ],
+      "voiceover": {
+        "audioId": "AUD-M9L2-S08",
+        "audioFile": "/audio/module-09/AUD-M9L2-S08.mp3",
+        "duration": "40 sec",
+        "displayScriptTh": "สำหรับ Variable MSA แบ่งเป็น 2 แบบ Non-Destructive ชิ้นงานไม่เสีย วัดซ้ำชิ้นเดิมได้ ใช้ Crossed Study 10×3×3 ปกติ แต่ถ้าเป็น Destructive เช่น Pull Test ดึงขาด วัดซ้ำไม่ได้ ให้ใช้ Nested Study โดยสุ่มชิ้นงานจาก Batch เดียวกันที่ผลิตต่อเนื่องติดกัน แบ่งให้แต่ละคนวัด",
+        "ttsCleanTh": "สำหรับ แวริเอเบิล เอ็มเอสเอ แบ่งเป็น 2 แบบ นอนดีสตรักทีฟ ชิ้นงานไม่เสีย วัดซ้ำชิ้นเดิมได้ ใช้ ครอส สตัดดี้ 10 คูณ 3 คูณ 3 ปกติ แต่ถ้าเป็น ดีสตรักทีฟ เช่น พูล เทสต์ ดึงขาด วัดซ้ำไม่ได้ ให้ใช้ เนสเต็ด สตัดดี้ โดยสุ่มชิ้นงานจาก แบตช์ เดียวกันที่ผลิตต่อเนื่องติดกัน แบ่งให้แต่ละคนวัด",
+        "enReference": "Non-destructive tests repeat measurements on the same parts in a crossed study, whereas destructive tests require a nested design using homogeneous consecutive batches."
+      },
+      "prevScreenId": "M9L2-S07",
+      "nextScreenId": "M9L2-S09"
+    },
+    {
+      "index": 14,
+      "screenId": "M9L2-S09",
+      "lessonId": "M9-L2",
+      "lessonTitle": "Gage R&R (Repeatability, Reproducibility, %GRR, ndc)",
+      "title": "Special Cases: `Appraiser = 1` & Automated Gage (No Human Effect)",
+      "markdown": "- **กรณีที่ 1: มี `Appraiser = 1` ทำ Gage R&R มาตรฐานได้หรือไม่?**\n  - **ไม่ได้!** เพราะ Gage R&R ต้องเปรียบเทียบระหว่างผู้วัด (`2–3` คน) เพื่อคำนวณ **`Reproducibility (AV)`** — หากมีคนเดียวจะหาได้แค่ `Repeatability (EV)`\n  - *วิธีแก้ไข:* 1) หากมีคนวัดจริงหลายคนให้เพิ่มเป็น `2–3` คน; 2) หากมีผู้ปฏิบัติงานคนเดียวจริงๆ ให้ทำ **Type 1 Gage Study** (วัด Master ชิ้นเดียวซ้ำ `50` ครั้ง หา $C_g, C_{gk}$) หรือ **Repeatability Study (`EV + Bias + Stability`)** และระบุหมายเหตุในรายงาน\n- **กรณีที่ 2: Appraiser ไม่มีผลต่อการวัด (แค่ Load งานเข้าเครื่องแล้วกดปุ่ม เช่น CMM / Vision / Auto Tester):**\n  - ทำ **Automated Gage / Type 1 Study** (`1` Appraiser × `10` Parts × `3–5` Trials) เพื่อประเมิน **`EV`** ของเครื่องจักรวัดเอง\n  - *Pro Tip:* หากสงสัยว่าการวางชิ้นงานเข้า Fixture ของคนมีผล ให้สลับ `2–3` คนมา **Load ชิ้นงาน** เพื่อพิสูจน์ว่า `AV ≈ 0`!",
+      "interactiveIds": [],
+      "assetIds": [
+        "AST-M9-021"
+      ],
+      "voiceover": {
+        "audioId": "AUD-M9L2-S09",
+        "audioFile": "/audio/module-09/AUD-M9L2-S09.mp3",
+        "duration": "40 sec",
+        "displayScriptTh": "ถ้ามี Appraiser แค่ 1 คน ทำ Gage R&R มาตรฐานไม่ได้ เพราะหา `AV` ไม่ได้ ให้แก้โดยทำ Type 1 Gage Study วัด Master ซ้ำ 50 ครั้งแทน ส่วนกรณี เครื่องวัดอัตโนมัติ ที่คนแค่ Load งานแล้วกดปุ่ม ให้ทำ EV Study ของเครื่อง และลองสลับ 2–3 คนมา Load งานเพื่อพิสูจน์ว่าคนไม่มีผล",
+        "ttsCleanTh": "ถ้ามี แอปเพรเซอร์ แค่ 1 คน ทำ เกจ อาร์แอนด์อาร์ มาตรฐานไม่ได้ เพราะหา เอวี ไม่ได้ ให้แก้โดยทำ ไทป์ วัน เกจ สตัดดี้ วัด มาสเตอร์ ซ้ำ 50 ครั้งแทน, ส่วนกรณี เครื่องวัดอัตโนมัติ ที่คนแค่ โหลด งานแล้วกดปุ่ม ให้ทำ อีวี สตัดดี้ ของเครื่อง และลองสลับ 2 ถึง 3 คนมา โหลด งานเพื่อพิสูจน์ว่าคนไม่มีผล",
+        "enReference": "With only one appraiser, AV cannot be estimated—run a Type 1 Gage Study on a master part instead. For automated gages, evaluate machine EV and verify part-loading consistency across operators."
+      },
+      "prevScreenId": "M9L2-S08",
+      "nextScreenId": "M9L2-S10"
+    },
+    {
+      "index": 15,
+      "screenId": "M9L2-S10",
+      "lessonId": "M9-L2",
+      "lessonTitle": "Gage R&R (Repeatability, Reproducibility, %GRR, ndc)",
+      "title": "Lesson 2 Knowledge Check (`KC-M9-L2`)",
+      "markdown": "- ทบทวน 2 ข้อ (`M9-Q016`, `M9-Q023`)",
+      "interactiveIds": [],
+      "assetIds": [],
+      "voiceover": {
+        "audioId": "AUD-M9L2-S10",
+        "audioFile": "/audio/module-09/AUD-M9L2-S10.mp3",
+        "duration": "20 sec",
+        "displayScriptTh": "ทบทวนความเข้าใจเรื่อง Gage R&R, `X̄-R` vs `ANOVA`, และ Destructive MSA จำนวน 2 ข้อ",
+        "ttsCleanTh": "ทบทวนความเข้าใจเรื่อง เกจ อาร์แอนด์อาร์ เอ็กซ์บาร์ อาร์ เทียบ อะโนวา และ ดีสตรักทีฟ เอ็มเอสเอ จำนวน 2 ข้อ",
+        "enReference": "Complete two review questions on Gage R&R methods, destructive studies, and special appraiser cases. ---"
+      },
+      "prevScreenId": "M9L2-S09",
+      "nextScreenId": "M9L3-S01"
+    },
+    {
+      "index": 16,
+      "screenId": "M9L3-S01",
+      "lessonId": "M9-L3",
+      "lessonTitle": "Bias, Linearity & Stability",
+      "title": "Precision vs Accuracy & Where to Start MSA First?",
+      "markdown": "- **ความหมายที่ต้องแยกให้ขาด:**\n  - **Precision (ความแม่นยำเชิงเกาะกลุ่ม):** วัดซ้ำหลายครั้งแล้วค่า **เกาะกลุ่มชิดกัน** (ประเมินด้วย **Gage R&R: `EV` & `AV`**)\n  - **Accuracy (ความถูกต้องตรงเป้า):** ค่าเฉลี่ยที่วัดได้ **ตรงกับค่าจริงของ Master** (ประเมินด้วย **Bias, Linearity, Stability**)\n- **คำถามสำคัญ: การทำ MSA ควรเริ่มจากส่วนไหนก่อน และระหว่าง Precision กับ Accuracy ควรทำอันไหนก่อน?**\n  1. **Step 1 — Discrimination:** เช็กความละเอียด **`10-to-1` Resolution** และสอบเทียบ (**Calibration**)\n  2. **Step 2 — ตรวจ `Stability` ก่อน:** ใช้ Control Chart แสดงว่าระบบวัดเสถียรก่อนประเมิน Bias (MSA pp.92, 102)\n  3. **Step 3 — ตรวจ Accuracy (`Bias & Linearity`):** เพื่อให้มั่นใจว่าเครื่องวัด **\"เล็งตรงเป้า\"** (ถ้าเกจชี้ผิดที่ การทำ Gage R&R ต่อให้เกาะกลุ่มดีก็ยังอ่านค่าผิด!)\n  4. **Step 4 — ตรวจ Precision (`Gage R&R`):** ทดสอบ `EV` และ `AV` ให้ผ่าน `< 10%` และ `ndc >= 5` แล้ว **เฝ้า Stability ต่อเนื่อง** ทุกกะ/ทุกวัน",
+      "interactiveIds": [],
+      "assetIds": [
+        "AST-M9-009"
+      ],
+      "voiceover": {
+        "audioId": "AUD-M9L3-S01",
+        "audioFile": "/audio/module-09/AUD-M9L3-S01.mp3",
+        "duration": "35 sec",
+        "displayScriptTh": "Gage R&R บอกแค่ว่าเกจวัด เกาะกลุ่มกันไหม (Precision) แต่ยังไม่บอกว่าวัด ตรงความจริงไหม (Accuracy) เราจึงต้องตรวจอีก 3 ตัวคือ Bias, Linearity, และ Stability",
+        "ttsCleanTh": "เกจ อาร์แอนด์อาร์ บอกแค่ว่าเกจวัด เกาะกลุ่มกันไหม หรือ พรีซิชั่น แต่ยังไม่บอกว่าวัด ตรงความจริงไหม หรือ แอคคิวราซี เราจึงต้องตรวจอีก 3 ตัวคือ ไบแอส ลิเนียริตี้ และ สเตบิลิตี้",
+        "enReference": "Gage R&R evaluates precision only. To ensure true accuracy, you must also verify Bias, Linearity, and Stability."
+      },
+      "prevScreenId": "M9L2-S10",
+      "nextScreenId": "M9L3-S02"
+    },
+    {
+      "index": 17,
+      "screenId": "M9L3-S02",
+      "lessonId": "M9-L3",
+      "lessonTitle": "Bias, Linearity & Stability",
+      "title": "Bias (`9.3`): Systematic Offset From Master Reference",
+      "markdown": "- **นิยาม Bias:** ผลต่างระหว่าง **ค่าเฉลี่ยที่วัดได้ ($\\bar{X}$)** กับ **ค่าอ้างอิงมาตรฐาน (`Master Reference Value`)** จาก Master Gage Block:\n  $$\\text{Bias} = \\bar{X}_{\\text{observed}} - \\text{Reference Value}$$\n- **วิธีตรวจ:** นำ Master ชิ้นเดียววัดซ้ำ `10–15` ครั้ง → เช็กว่า `0` อยู่ในช่วงความเชื่อมั่น (`95% CI` ของ Bias) หรือไม่ — ถ้าไม่, แปลว่าเกจมี **Bias (ต้อง Zero / Calibrate ใหม่!)**",
+      "interactiveIds": [],
+      "assetIds": [
+        "AST-M9-010"
+      ],
+      "voiceover": {
+        "audioId": "AUD-M9L3-S02",
+        "audioFile": "/audio/module-09/AUD-M9L3-S02.mp3",
+        "duration": "35 sec",
+        "displayScriptTh": "Bias คือผลต่างระหว่าง ค่าเฉลี่ยที่วัดได้ เทียบกับ ค่าจริงของ Master Gage Block ถ้าวัด Master ซ้ำ 10–15 ครั้งแล้ว `0` ไม่อยู่ในช่วงความเชื่อมั่น แปลว่าเกจมี Offset ต้อง Zero หรือ Calibrate ใหม่",
+        "ttsCleanTh": "ไบแอส คือผลต่างระหว่าง ค่าเฉลี่ยที่วัดได้ เทียบกับ ค่าจริงของ มาสเตอร์ เกจ บล็อก ถ้าวัด มาสเตอร์ ซ้ำ 10 ถึง 15 ครั้งแล้ว 0 ไม่อยู่ในช่วงความเชื่อมั่น แปลว่าเกจมี ออฟเซต ต้อง ซีโร่ หรือ คาลิเบรต ใหม่",
+        "enReference": "Bias is the average offset from a master reference block. If zero falls outside the confidence interval, zero or recalibrate the gage."
+      },
+      "prevScreenId": "M9L3-S01",
+      "nextScreenId": "M9L3-S03"
+    },
+    {
+      "index": 18,
+      "screenId": "M9L3-S03",
+      "lessonId": "M9-L3",
+      "lessonTitle": "Bias, Linearity & Stability",
+      "title": "Linearity (`9.4`): Is Bias Constant Across the Operating Range?",
+      "markdown": "- **นิยาม Linearity:** การเปลี่ยนแปลงของ **Bias ตลอดช่วงการใช้งาน (`Operating Range`)** ของเครื่องวัด\n- **วิธีตรวจ:** ใช้ Master Reference อย่างน้อย **`5` ขนาด** ครอบคลุมช่วงต่ำสุดถึงสูงสุดที่ใช้งานจริง (เช่น `10, 20, 30, 40, 50 mm`) → พล็อตกราฟ **Bias vs Reference Value**:\n  - **Linearity ดี:** ความชัน (`Slope`) ใกล้ `0` (Bias คงที่ทุกขนาด)\n  - **Linearity แย่:** วัดชิ้นเล็กแม่น แต่พอวัดชิ้นใหญ่ค่าเพี้ยนมากขึ้นเรื่อยๆ → ต้องส่งสอบเทียบ/ซ่อมกลไก!",
+      "interactiveIds": [],
+      "assetIds": [
+        "AST-M9-011"
+      ],
+      "voiceover": {
+        "audioId": "AUD-M9L3-S03",
+        "audioFile": "/audio/module-09/AUD-M9L3-S03.mp3",
+        "duration": "40 sec",
+        "displayScriptTh": "Linearity คือการตรวจว่า Bias คงที่ตลอดช่วงการใช้งาน หรือไม่ โดยใช้ Master อย่างน้อย 5 ขนาด ตั้งแต่ค่าน้อยสุดถึงมากสุด ถ้ากราฟเอียงชัน แปลว่าวัดชิ้นเล็กแม่นแต่วัดชิ้นใหญ่เพี้ยน ต้องส่งซ่อมหรือสอบเทียบ",
+        "ttsCleanTh": "ลิเนียริตี้ คือการตรวจว่า ไบแอส คงที่ตลอดช่วงการใช้งาน หรือไม่ โดยใช้ มาสเตอร์ อย่างน้อย 5 ขนาด ตั้งแต่ค่าน้อยสุดถึงมากสุด ถ้ากราฟเอียงชัน แปลว่าวัดชิ้นเล็กแม่นแต่วัดชิ้นใหญ่เพี้ยน ต้องส่งซ่อมหรือสอบเทียบ",
+        "enReference": "Linearity checks whether bias stays constant across five master sizes spanning your operating range; a steep slope signals mechanical wear or calibration error."
+      },
+      "prevScreenId": "M9L3-S02",
+      "nextScreenId": "M9L3-S04"
+    },
+    {
+      "index": 19,
+      "screenId": "M9L3-S04",
+      "lessonId": "M9-L3",
+      "lessonTitle": "Bias, Linearity & Stability",
+      "title": "Stability (`9.5`): Consistency Over Time Using Control Chart",
+      "markdown": "- **นิยาม Stability:** การเปลี่ยนแปลงของ **Bias และ Variation เมื่อเวลาผ่านไป** (เช่น ผลจากอุณหภูมิ, การสึกหรอหัววัด, แบตเตอรี่อ่อน)\n- **วิธีตรวจ (ใช้ SPC คุมเครื่องวัดเอง!):** นำ **Master Check Standard** มาวัดซ้ำทุกกะ/ทุกวัน (`n = 3–5` ครั้ง) แล้วพล็อตลงบน **$\\bar{X}$-$R$ Control Chart** — หากเกิดจุด OOC แสดงว่าเครื่องวัดเริ่ม Drift ต้องหยุดใช้งานและ Calibrate ทันที!",
+      "interactiveIds": [],
+      "assetIds": [
+        "AST-M9-012"
+      ],
+      "voiceover": {
+        "audioId": "AUD-M9L3-S04",
+        "audioFile": "/audio/module-09/AUD-M9L3-S04.mp3",
+        "duration": "40 sec",
+        "displayScriptTh": "Stability คือความนิ่งของเกจ เมื่อเวลาผ่านไป วิธีตรวจเท่มากคือเอา Control Chart มาคุมเครื่องวัดเอง โดยวัด Master Check Standard ทุกกะหรือทุกวัน ถ้าเกิดจุด OOC แปลว่าเกจเริ่ม Drift ต้องหยุดใช้ทันที",
+        "ttsCleanTh": "สเตบิลิตี้ คือความนิ่งของเกจ เมื่อเวลาผ่านไป วิธีตรวจเท่มากคือเอา คอนโทรล ชาร์ท มาคุมเครื่องวัดเอง โดยวัด มาสเตอร์ เช็ก สแตนดาร์ด ทุกกะหรือทุกวัน ถ้าเกิดจุด โอโอซี แปลว่าเกจเริ่ม ดริฟต์ ต้องหยุดใช้ทันที",
+        "enReference": "Stability tracks measurement consistency over time by plotting a master check standard on an X-bar R control chart every shift or day."
+      },
+      "prevScreenId": "M9L3-S03",
+      "nextScreenId": "M9L3-S05"
+    },
+    {
+      "index": 20,
+      "screenId": "M9L3-S05",
+      "lessonId": "M9-L3",
+      "lessonTitle": "Bias, Linearity & Stability",
+      "title": "Interactive Bias, Linearity & Stability Diagnostic",
+      "markdown": "- วินิจฉัย 3 กราฟจำลอง (`Bias Offset`, `Linearity Slope`, `Stability OOC Drift`) พร้อมจับคู่วิธีแก้ไขที่ถูกต้อง (`Zero/Calibrate`, `Repair Scale`, `Recall Gage`) (`+10 pts`)",
+      "interactiveIds": [
+        "INT-M9-L3-01"
+      ],
+      "assetIds": [],
+      "voiceover": {
+        "audioId": "AUD-M9L3-S05",
+        "audioFile": "/audio/module-09/AUD-M9L3-S05.mp3",
+        "duration": "30 sec",
+        "displayScriptTh": "ลองวินิจฉัยกราฟทั้ง 3 อาการและจับคู่วิธีแก้ไขที่ถูกต้องด้านล่าง",
+        "ttsCleanTh": "ลองวินิจฉัยกราฟทั้ง 3 อาการและจับคู่วิธีแก้ไขที่ถูกต้องด้านล่าง",
+        "enReference": "Diagnose the three accuracy charts below and match each to its proper corrective action."
+      },
+      "prevScreenId": "M9L3-S04",
+      "nextScreenId": "M9L3-S06"
+    },
+    {
+      "index": 21,
+      "screenId": "M9L3-S06",
+      "lessonId": "M9-L3",
+      "lessonTitle": "Bias, Linearity & Stability",
+      "title": "Lesson 3 Knowledge Check (`KC-M9-L3`)",
+      "markdown": "- ทบทวน 2 ข้อ (`M9-Q031`, `M9-Q038`)",
+      "interactiveIds": [],
+      "assetIds": [],
+      "voiceover": {
+        "audioId": "AUD-M9L3-S06",
+        "audioFile": "/audio/module-09/AUD-M9L3-S06.mp3",
+        "duration": "20 sec",
+        "displayScriptTh": "เช็คความเข้าใจเรื่อง Bias, Linearity และ Stability จำนวน 2 ข้อ",
+        "ttsCleanTh": "เช็คความเข้าใจเรื่อง ไบแอส ลิเนียริตี้ และ สเตบิลิตี้ จำนวน 2 ข้อ",
+        "enReference": "Answer two quick check questions on Bias, Linearity, and Stability. ---"
+      },
+      "prevScreenId": "M9L3-S05",
+      "nextScreenId": "M9L4-S01"
+    },
+    {
+      "index": 22,
+      "screenId": "M9L4-S01",
+      "lessonId": "M9-L4",
+      "lessonTitle": "Gage R&R Report Workshop & Bridge to Module 10",
+      "title": "Anatomy of a Standard Gage R&R Report (Minitab / AIAG Format)",
+      "markdown": "- วิธีอ่าน **6 กราฟมาตรฐานใน Gage R&R Report** ภายใน 60 วินาที:\n  1. **Components of Variation Bar:** เทียบ `Repeatability` vs `Reproducibility` vs `Part-to-Part`\n  2. **`R` Chart by Appraiser:** มีจุดเกิน `UCL_R` หรือไม่? (ถ้ามี → คนนั้นวัดไม่สม่ำเสมอ)\n  3. **`Xbar` Chart by Appraiser:** จุดควร **ออกนอก `UCL/LCL` ให้มากที่สุด** (เพื่อพิสูจน์ว่าเครื่องวัดแยกความต่างระหว่าง Part ได้!)\n  4. **By Part & By Appraiser Plots:** เส้นค่าเฉลี่ยของ A, B, C ขนานทับกันหรือไม่?\n  5. **Part × Appraiser Interaction:** เส้นตัดกันไขว้ไปมาหรือไม่?",
+      "interactiveIds": [],
+      "assetIds": [
+        "AST-M9-013"
+      ],
+      "voiceover": {
+        "audioId": "AUD-M9L4-S01",
+        "audioFile": "/audio/module-09/AUD-M9L4-S01.mp3",
+        "duration": "40 sec",
+        "displayScriptTh": "เวลาอ่าน Gage R&R Report 6 ช่อง จำหลักง่ายๆ หนึ่ง `R` Chart ต้องนิ่งอยู่ในเส้นควบคุม แต่สอง `Xbar` Chart ต้อง หลุดออกนอกเส้น `UCL/LCL` ให้มากที่สุด เพื่อพิสูจน์ว่าเกจแยกความต่างระหว่างชิ้นงานได้จริง!",
+        "ttsCleanTh": "เวลาอ่าน เกจ อาร์แอนด์อาร์ รีพอร์ต 6 ช่อง จำหลักง่ายๆ หนึ่ง อาร์ ชาร์ท ต้องนิ่งอยู่ในเส้นควบคุม แต่สอง เอ็กซ์บาร์ ชาร์ท ต้อง หลุดออกนอกเส้น ยูซีแอล แอลซีแอล ให้มากที่สุด เพื่อพิสูจน์ว่าเกจแยกความต่างระหว่างชิ้นงานได้จริง",
+        "enReference": "When reading a six-panel Gage R&R report, the Range chart should stay in control while the X-bar chart should show points outside control limits to confirm part discrimination."
+      },
+      "prevScreenId": "M9L3-S06",
+      "nextScreenId": "M9L4-S02"
+    },
+    {
+      "index": 23,
+      "screenId": "M9L4-S02",
+      "lessonId": "M9-L4",
+      "lessonTitle": "Gage R&R Report Workshop & Bridge to Module 10",
+      "title": "Workshop Intro: Pin OD Gage R&R Study (`10 Parts × 3 × 3`)",
+      "markdown": "- **โจทย์โรงงานจริง (`Pin OD`: Spec `12.000 ± 0.100 mm`, Tolerance = `0.200 mm`):**\n  - ไฟล์ข้อมูล: [data/workshop_m9_gage_rr_study.csv](data/workshop_m9_gage_rr_study.csv) (`10 Parts × 3 Appraisers × 3 Trials = 90` การวัด)\n  - ทีม QC ส่งรายงาน Gage R&R มาว่าไม่ผ่านเกณฑ์ ภารกิจของคุณคือ **อ่านตัวเลข `EV, AV, %GRR, %Tol, ndc`**, ชี้ตัวการที่ทำให้ไม่ผ่าน, และเลือกมาตรการแก้ไข!",
+      "interactiveIds": [],
+      "assetIds": [
+        "AST-M9-014"
+      ],
+      "voiceover": {
+        "audioId": "AUD-M9L4-S02",
+        "audioFile": "/audio/module-09/AUD-M9L4-S02.mp3",
+        "duration": "35 sec",
+        "displayScriptTh": "มาลงมือทำ Workshop อ่านผล Gage R&R ของงาน Pin OD (`12.000 ± 0.100 mm`) จากข้อมูลจริง 90 การวัดในไฟล์ CSV กัน มาดูว่าทำไมรายงานถึงสอบตกและต้องแก้ตรงไหน!",
+        "ttsCleanTh": "มาลงมือทำ เวิร์กช็อป อ่านผล เกจ อาร์แอนด์อาร์ ของงาน พิน โอดี ขนาด 12.000 บวกลบ 0.100 มิลลิเมตร จากข้อมูลจริง 90 การวัดในไฟล์ ซีเอสวี กัน มาดูว่าทำไมรายงานถึงสอบตกและต้องแก้ตรงไหน",
+        "enReference": "In this workshop, analyze 90 real Pin OD measurements in the CSV dataset to diagnose why the Gage R&R failed and how to fix it."
+      },
+      "prevScreenId": "M9L4-S01",
+      "nextScreenId": "M9L4-S03"
+    },
+    {
+      "index": 24,
+      "screenId": "M9L4-S03",
+      "lessonId": "M9-L4",
+      "lessonTitle": "Gage R&R Report Workshop & Bridge to Module 10",
+      "title": "Interactive Workshop: Reading & Fixing the Gage R&R Report",
+      "markdown": "- วิเคราะห์ข้อมูลจาก CSV (`Appraiser A = 12.0003`, `B = 11.9783`, `C = 12.0022`, `R̄̄ = 0.00213`, `X̄_diff = 0.02393`, `R_p = 0.06700`) → คำนวณ/ตรวจผล:\n  - `EV = 0.00126 mm`, **`AV = 0.01252 mm`**, `GRR = 0.01258 mm`, `TV = 0.02455 mm`\n  - **`%GRR (SV) = 51.25%`** (`FAIL > 30%`), **`%GRR (Tol) = 37.74%`** (`FAIL > 30%`), **`ndc = 2`** (`FAIL < 5`)\n  - **วินิจฉัย:** `AV >> EV` (`Reproducibility` พังเพราะ **Appraiser B กดไมโครมิเตอร์แรงเกินไป `-0.022 mm`**) → แก้ด้วย **Ratchet Stop / Constant-Force Micrometer + WI มาตรฐานแรงกด**! (`+15 pts`)",
+      "interactiveIds": [
+        "INT-M9-L4-01"
+      ],
+      "assetIds": [],
+      "voiceover": {
+        "audioId": "AUD-M9L4-S03",
+        "audioFile": "/audio/module-09/AUD-M9L4-S03.mp3",
+        "duration": "35 sec",
+        "displayScriptTh": "ตรวจตัวเลข `%GRR`, `%Tolerance`, `ndc` และค่าเฉลี่ยของ Appraiser A, B, C ด้านล่าง เพื่อชี้ตัวการและเลือกวิธีแก้ที่ถูกต้อง",
+        "ttsCleanTh": "ตรวจตัวเลข เปอร์เซ็นต์ จีอาร์อาร์ เปอร์เซ็นต์ ทอเลอแรนซ์ เอ็นดีซี และค่าเฉลี่ยของ แอปเพรเซอร์ เอ บี ซี ด้านล่าง เพื่อชี้ตัวการและเลือกวิธีแก้ที่ถูกต้อง",
+        "enReference": "Inspect percent GRR, percent Tolerance, ndc, and appraiser averages below to pinpoint the culprit and apply the fix."
+      },
+      "prevScreenId": "M9L4-S02",
+      "nextScreenId": "M9L4-S04"
+    },
+    {
+      "index": 25,
+      "screenId": "M9L4-S04",
+      "lessonId": "M9-L4",
+      "lessonTitle": "Gage R&R Report Workshop & Bridge to Module 10",
+      "title": "Workshop Solution: Before vs After Gage R&R Improvement",
+      "markdown": "- **Before:** `%GRR = 51.25%`, `%Tol = 37.74%`, `ndc = 2` (ใช้คุม SPC ไม่ได้!)\n- **After Standardizing Ratchet Stop (`X̄_diff` ลดเหลือ `0.0019`):** `AV` ลดฮวบ → **`%GRR < 8%`**, **`%Tol < 6%`**, **`ndc >= 15`** → **ผ่านเกณฑ์ AIAG 100% พร้อมขึ้น Control Chart!**",
+      "interactiveIds": [],
+      "assetIds": [
+        "AST-M9-015"
+      ],
+      "voiceover": {
+        "audioId": "AUD-M9L4-S04",
+        "audioFile": "/audio/module-09/AUD-M9L4-S04.mp3",
+        "duration": "35 sec",
+        "displayScriptTh": "เฉลยชัดเจน! ตัวเครื่องวัดแม่นยำมาก (`EV` ต่ำ) แต่ `AV` สูงเพราะ Appraiser B กดไมโครมิเตอร์แรงเกินไป `-0.022 mm` ทำให้ `%GRR` พุ่งถึง `51.25%` พอเปลี่ยนมาใช้ Ratchet Stop ค่า `%GRR` ลดเหลือต่ำกว่า `8%` และ `ndc >= 15` ผ่านฉลุย!",
+        "ttsCleanTh": "เฉลยชัดเจน ตัวเครื่องวัดแม่นยำมาก อีวี ต่ำ แต่ เอวี สูงเพราะ แอปเพรเซอร์ บี กดไมโครมิเตอร์แรงเกินไป ลบ 0.022 มิลลิเมตร ทำให้ เปอร์เซ็นต์ จีอาร์อาร์ พุ่งถึง 51.25 เปอร์เซ็นต์ พอเปลี่ยนมาใช้ แรตเชต สต็อป ค่า เปอร์เซ็นต์ จีอาร์อาร์ ลดเหลือต่ำกว่า 8 เปอร์เซ็นต์ และ เอ็นดีซี มากกว่าหรือเท่ากับ 15 ผ่านฉลุย",
+        "enReference": "The gage itself was repeatable, but Appraiser B pressed too hard by minus 0.022 millimeters, driving GRR to 51.25 percent. Standardizing with a ratchet stop cuts GRR below 8 percent."
+      },
+      "prevScreenId": "M9L4-S03",
+      "nextScreenId": "M9L4-S05"
+    },
+    {
+      "index": 26,
+      "screenId": "M9L4-S05",
+      "lessonId": "M9-L4",
+      "lessonTitle": "Gage R&R Report Workshop & Bridge to Module 10",
+      "title": "Attribute MSA (`Kappa`): การเตรียมงานและแนวทางการพิจารณา",
+      "markdown": "- สำหรับงาน **Attribute (ตรวจด้วยสายตา Pass/Fail หรือ Go/No-Go)** ที่ไม่มีตัวเลขต่อเนื่อง ใช้ **Attribute Agreement Analysis**:\n- **วิธีเตรียมการวัดที่ถูกต้อง (AIAG MSA):**\n  1. **คัดชิ้นงาน `50 ชิ้น`:** ต้องมีครบทั้ง **ชิ้นดีชัดเจน (Good)**, **ชิ้นเสียชัดเจน (Bad)**, และ **ชิ้นงานก้ำกึ่งใกล้ขอบ Spec (`Marginal / Borderline` ~20–30%)** — *ห้ามเลือกเฉพาะชิ้นที่ดีสุดกับเสียสุด เพราะจะทำให้คะแนนหลอกตา!*\n  2. **กำหนด Master / Expert Reference:** ให้ผู้เชี่ยวชาญตัดสินค่าจริงของทุกชิ้นไว้ก่อนล่วงหน้า\n  3. **ให้ `2–3 Appraisers` ตรวจซ้ำคนละ `2–3 รอบ`** แบบ **Blind & Randomized**\n- **แนวทางการพิจารณาผล:**\n  - ดูทั้ง **`%Agreement`** (ตัวเองซ้ำกัน, ตรงกับ Master, ตรงกันทุกคน) และค่า **Kappa ($\\kappa$)**\n  - **$\\kappa \\ge 0.75$:** ยอมรับได้ดี (Good Agreement) | **$\\kappa < 0.40$:** แย่ (Poor — ต้องทำ **Visual Boundary Samples** วางเทียบหน้าจุดตรวจและอบรมใหม่!)",
+      "interactiveIds": [],
+      "assetIds": [
+        "AST-M9-016"
+      ],
+      "voiceover": {
+        "audioId": "AUD-M9L4-S05",
+        "audioFile": "/audio/module-09/AUD-M9L4-S05.mp3",
+        "duration": "30 sec",
+        "displayScriptTh": "สำหรับงานตรวจด้วยสายตา Pass/Fail เราใช้ Attribute MSA (`Kappa`) โดยต้องได้ `Kappa >= 0.75` และมี Visual Boundary Samples เป็นตัวเทียบมาตรฐาน",
+        "ttsCleanTh": "สำหรับงานตรวจด้วยสายตา พาส เฟล เราใช้ แอตทริบิวต์ เอ็มเอสเอ แคปป้า โดยต้องได้ แคปป้า มากกว่าหรือเท่ากับ 0.75 และมี วิชวล บาวน์ดารี แซมเพิลส์ เป็นตัวเทียบมาตรฐาน",
+        "enReference": "For visual pass/fail inspections, use Attribute MSA Kappa, targeting at least 0.75 supported by visual boundary samples."
+      },
+      "prevScreenId": "M9L4-S04",
+      "nextScreenId": "M9L4-S06"
+    },
+    {
+      "index": 27,
+      "screenId": "M9L4-S06",
+      "lessonId": "M9-L4",
+      "lessonTitle": "Gage R&R Report Workshop & Bridge to Module 10",
+      "title": "Module 9 Summary & Bridge to Module 10 (`Capstone Industrial Cases`)",
+      "markdown": "- **สรุป 4 กุญแจสำคัญของ Module 9:** $\\sigma^2_{\\text{obs}} = \\sigma^2_{\\text{part}} + \\sigma^2_{\\text{gage}}$ → `Stability` → `Bias / Linearity` → Gage R&R: `EV` vs `AV` (`%GRR < 10%`, `ndc >= 5`) แล้วเฝ้า `Stability` ต่อเนื่อง → Attribute `Kappa`\n- **ก้าวสุดท้ายสู่ Module 10 (`Industrial Case Study`):** เมื่อระบบวัดผ่าน MSA แล้ว เราจะนำความรู้ทั้งหมดตั้งแต่ **Module 1–9** มาลงสนามจริงใน **4 กรณีศึกษาอุตสาหกรรมมาตรฐาน AIAG** (Machining `X̄-R + Cpk`, Assembly `I-MR`, Defect `p/u Chart`, และ PPAP `Ppk` Release Study)!",
+      "interactiveIds": [],
+      "assetIds": [
+        "AST-M9-017"
+      ],
+      "voiceover": {
+        "audioId": "AUD-M9L4-S06",
+        "audioFile": "/audio/module-09/AUD-M9L4-S06.mp3",
+        "duration": "35 sec",
+        "displayScriptTh": "ยินดีด้วยที่จบ Module 9! ตอนนี้เรามีครบทั้งสถิติ, Capability, Control Chart, Problem Solving, และระบบวัด MSA แล้ว ใน Module 10 บทส่งท้าย เราจะลงสนาม 4 กรณีศึกษาอุตสาหกรรมมาตรฐาน AIAG แบบครบวงจร!",
+        "ttsCleanTh": "ยินดีด้วยที่จบ โมดูล 9, ตอนนี้เรามีครบทั้งสถิติ คาพาบิลิตี้ คอนโทรล ชาร์ท พรอบเบลม ซอล์ฟวิ่ง และระบบวัด เอ็มเอสเอ แล้ว ใน โมดูล 10 บทส่งท้าย เราจะลงสนาม 4 กรณีศึกษาอุตสาหกรรมมาตรฐาน เอไอเอจี แบบครบวงจร",
+        "enReference": "Congratulations on completing Module 9! Next in Module 10, we bring every skill together across four full AIAG-based industrial case studies."
+      },
+      "prevScreenId": "M9L4-S05",
+      "nextScreenId": "M9L4-S07"
+    },
+    {
+      "index": 28,
+      "screenId": "M9L4-S07",
+      "lessonId": "M9-L4",
+      "lessonTitle": "Gage R&R Report Workshop & Bridge to Module 10",
+      "title": "Lesson 4 Knowledge Check (`KC-M9-L4`)",
+      "markdown": "- ทบทวน 2 ข้อ (`M9-Q046`, `M9-Q052`)",
+      "interactiveIds": [],
+      "assetIds": [],
+      "voiceover": {
+        "audioId": "AUD-M9L4-S07",
+        "audioFile": "/audio/module-09/AUD-M9L4-S07.mp3",
+        "duration": "20 sec",
+        "displayScriptTh": "ทบทวนความเข้าใจเรื่องการอ่าน Gage R&R Report และ Attribute Kappa จำนวน 2 ข้อ",
+        "ttsCleanTh": "ทบทวนความเข้าใจเรื่องการอ่าน เกจ อาร์แอนด์อาร์ รีพอร์ต และ แอตทริบิวต์ แคปป้า จำนวน 2 ข้อ",
+        "enReference": "Complete two review questions on reading Gage R&R reports and Attribute Kappa."
+      },
+      "prevScreenId": "M9L4-S06",
+      "nextScreenId": "M9L4-S08"
+    },
+    {
+      "index": 29,
+      "screenId": "M9L4-S08",
+      "lessonId": "M9-L4",
+      "lessonTitle": "Gage R&R Report Workshop & Bridge to Module 10",
+      "title": "Module 9 Resources & Quick Checklist",
+      "markdown": "- สรุปเกณฑ์ AIAG MSA 4th Edition ครบทุกค่าพร้อมลิงก์เปิด [08_cheatsheet_and_glossary.md](08_cheatsheet_and_glossary.md) ก่อนเข้าสู่การสอบปลายบท",
+      "interactiveIds": [],
+      "assetIds": [
+        "AST-M9-018"
+      ],
+      "voiceover": {
+        "audioId": "AUD-M9L4-S08",
+        "audioFile": "/audio/module-09/AUD-M9L4-S08.mp3",
+        "duration": "20 sec",
+        "displayScriptTh": "ทบทวนเกณฑ์ AIAG MSA 4th Edition ใน Cheat Sheet ให้พร้อมก่อนเข้าสู่แบบทดสอบปลาย Module 9",
+        "ttsCleanTh": "ทบทวนเกณฑ์ เอไอเอจี เอ็มเอสเอ โฟร์ธ เอดิชั่น ใน ชีตชีต ให้พร้อมก่อนเข้าสู่แบบทดสอบปลาย โมดูล 9",
+        "enReference": "Review the AIAG MSA quick reference checklist before starting the Module 9 Final Assessment."
+      },
+      "prevScreenId": "M9L4-S07",
+      "nextScreenId": "M9L4-S09"
+    },
+    {
+      "index": 30,
+      "screenId": "M9L4-S09",
+      "lessonId": "M9-L4",
+      "lessonTitle": "Gage R&R Report Workshop & Bridge to Module 10",
+      "title": "Module 9 Final Assessment (`EXAM-M9`)",
+      "markdown": "- แบบทดสอบปลาย Module 9 แบบสุ่มแยกบท **20 ข้อ (`M9-Q001`–`M9-Q060`)** — เกณฑ์ผ่าน **`>= 80%` (`16/20`)**",
+      "interactiveIds": [],
+      "assetIds": [],
+      "voiceover": {
+        "audioId": "AUD-M9L4-S09",
+        "audioFile": "/audio/module-09/AUD-M9L4-S09.mp3",
+        "duration": "20 sec",
+        "displayScriptTh": "พร้อมแล้วเริ่มทำแบบทดสอบปลาย Module 9 จำนวน 20 ข้อ เกณฑ์ผ่าน 80 เปอร์เซ็นต์ สู้ๆ !",
+        "ttsCleanTh": "พร้อมแล้วเริ่มทำแบบทดสอบปลาย โมดูล 9 จำนวน 20 ข้อ เกณฑ์ผ่าน 80 เปอร์เซ็นต์ สู้ๆ",
+        "enReference": "Begin the 20-question Module 9 Final Assessment. Score at least 80 percent to unlock Module 10. ---"
+      },
+      "prevScreenId": "M9L4-S08",
+      "nextScreenId": null
+    }
+  ],
+  "questions": [
+    {
+      "id": "M9-Q001",
+      "lo": "LO-M9-01",
+      "bloom": "Remember",
+      "difficulty": "Easy",
+      "type": "MC",
+      "question": "เหตุใดมาตรฐาน **AIAG MSA & IATF 16949** จึงบังคับให้ตรวจสอบระบบการวัด (**MSA**) **ก่อน** นำข้อมูลไปทำ Control Chart และคำนวณ $C_{pk}$",
+      "choices": {
+        "A": "เพื่อเพิ่มจำนวนเอกสาร",
+        "B": "**เพราะความแปรปรวนของเครื่องวัดและคนวัดปะปนอยู่ในตัวเลขที่อ่านได้ หากระบบวัดแย่ Control Chart จะเกิด False Signal และ $C_{pk}$ จะถูกกดต่ำกว่าความจริง**",
+        "C": "เพื่อลดความเร็วเครื่องจักร",
+        "D": "เพื่อเปลี่ยน Spec ลูกค้า"
+      },
+      "correct": "B",
+      "explanation": "ข้อมูลที่วัดได้จริงคือผลรวมของความแปรปรวนชิ้นงานและความแปรปรวนระบบวัด"
+    },
+    {
+      "id": "M9-Q002",
+      "lo": "LO-M9-01",
+      "bloom": "Understand",
+      "difficulty": "Easy",
+      "type": "MC",
+      "question": "สมการพื้นฐานของ **Observed Variance** ในระบบการวัดคือข้อใด",
+      "choices": {
+        "A": "$\\sigma^2_{\\text{obs}} = \\sigma^2_{\\text{part}} - \\sigma^2_{\\text{gage}}$",
+        "B": "**$\\sigma^2_{\\text{obs}} = \\sigma^2_{\\text{part}} + \\sigma^2_{\\text{gage}}$**",
+        "C": "$\\sigma^2_{\\text{obs}} = \\sigma^2_{\\text{part}} \\times \\sigma^2_{\\text{gage}}$",
+        "D": "$\\sigma^2_{\\text{obs}} = 0$"
+      },
+      "correct": "B",
+      "explanation": "ความแปรปรวนรวมที่สังเกตได้เท่ากับความแปรปรวนชิ้นงานจริงบวกความแปรปรวนของระบบวัด"
+    },
+    {
+      "id": "M9-Q003",
+      "lo": "LO-M9-01",
+      "bloom": "Analyze",
+      "difficulty": "Medium",
+      "type": "MC",
+      "question": "หากกระบวนการผลิตจริงมีศักยภาพ **$C_{pk} = 1.67$** แต่โรงงานใช้เครื่องวัดที่มี **`%GRR = 70%`** ผลกระทบต่อค่า **$C_{pk}$ ที่วัดได้** คือข้อใด",
+      "choices": {
+        "A": "$C_{pk}$ จะพุ่งขึ้นเป็น `2.50`",
+        "B": "**$C_{pk}$ ที่วัดได้จะถูกกดต่ำลงอย่างมาก (หดหายไปเกือบ `30%`) จนอาจตกเกณฑ์ PPAP ทั้งที่เครื่องจักรดีอยู่แล้ว**",
+        "C": "ไม่มีผลต่อค่า $C_{pk}$",
+        "D": "$C_{pk}$ จะเท่ากับ `0` เสมอ"
+      },
+      "correct": "B",
+      "explanation": "$\\sigma_{\\text{obs}}$ ที่พองขึ้นไปหารในสูตร $C_{pk}$ ทำให้ค่าความสามารถดูแย่ลง"
+    },
+    {
+      "id": "M9-Q004",
+      "lo": "LO-M9-01",
+      "bloom": "Understand",
+      "difficulty": "Medium",
+      "type": "MC",
+      "question": "กฎความละเอียดเครื่องวัด (**10-to-1 Resolution / Discrimination Rule**) กำหนดว่าความละเอียด (`Resolution`) ของเกจควรละเอียดอย่างน้อยเท่าใด",
+      "choices": {
+        "A": "`1/2` ของ Tolerance",
+        "B": "**`1/10` ของ Tolerance (หรือ `<= 0.1 × 6σ_part`)**",
+        "C": "`2` เท่าของ Tolerance",
+        "D": "เท่ากับ Tolerance พอดี"
+      },
+      "correct": "B",
+      "explanation": "หากเกจหยาบเกินไป จุดบน Control Chart จะกระโดดเป็นขั้นบันไดหยาบๆ"
+    },
+    {
+      "id": "M9-Q005",
+      "lo": "LO-M9-01",
+      "bloom": "Apply",
+      "difficulty": "Medium",
+      "type": "MC",
+      "question": "ชิ้นงานมี Spec **`20.00 ± 0.05 mm`** (Tolerance = `0.10 mm`) ตามกฎ **10-to-1** ควรเลือกใช้เครื่องวัดความละเอียดระดับใด",
+      "choices": {
+        "A": "เวอร์เนียร์ความละเอียด `0.05 mm`",
+        "B": "**ไมโครมิเตอร์ความละเอียด `0.001 mm` ถึง `0.01 mm` (`<= 0.01 mm`)**",
+        "C": "ไม้บรรทัด `1.0 mm`",
+        "D": "ตลับเมตร"
+      },
+      "correct": "B",
+      "explanation": "`0.10 / 10 = 0.01 mm` ดังนั้นเวอร์เนียร์ `0.05 mm` หยาบเกินไป 5 เท่า!"
+    },
+    {
+      "id": "M9-Q006",
+      "lo": "LO-M9-01",
+      "bloom": "Analyze",
+      "difficulty": "Medium",
+      "type": "MC",
+      "question": "เมื่อความละเอียดของเครื่องวัดหยาบเกินไป (เช่น อ่านได้ทีละ `0.05 mm` บนงานที่แกว่ง `0.04 mm`) จะเกิดอาการใดบน **`R` Chart**",
+      "choices": {
+        "A": "จุดเรียงตัวเป็นเส้นโค้ง",
+        "B": "**ค่า `Range (R)` หลายกลุ่มจะกลายเป็น `0` ซ้ำๆ ทำให้เส้น `UCL_R` แคบผิดปกติและเกิด False Alarm เต็มไปหมด**",
+        "C": "`UCL_R` จะเป็นอนันต์",
+        "D": "ไม่สามารถพล็อตกราฟได้"
+      },
+      "correct": "B",
+      "explanation": "เกจหยาบทำให้ค่าที่วัดได้ซ้ำกันเป็น `0` จนประเมิน $\\bar{R}$ ต่ำเกินจริง"
+    },
+    {
+      "id": "M9-Q007",
+      "lo": "LO-M9-01",
+      "bloom": "Understand",
+      "difficulty": "Easy",
+      "type": "MC",
+      "question": "ความเสี่ยง **\"Producer's Risk ($\\alpha$)\"** เมื่อระบบวัดมีความแปรปรวนสูงคือข้อใด",
+      "choices": {
+        "A": "ปล่อยของเสียไปหาลูกค้า",
+        "B": "**คัดของดีทิ้งเป็นของเสีย (`False Reject`) เพราะค่าที่วัดเพี้ยนออกนอกเกณฑ์**",
+        "C": "เครื่องจักรเดินเร็วขึ้น",
+        "D": "ลูกค้าได้ของแถม"
+      },
+      "correct": "B",
+      "explanation": "เกจแกว่งทำให้ชิ้นงานดีที่อยู่ใกล้ขอบ Spec ถูกตัดสินว่าเสีย"
+    },
+    {
+      "id": "M9-Q008",
+      "lo": "LO-M9-01",
+      "bloom": "Understand",
+      "difficulty": "Easy",
+      "type": "MC",
+      "question": "ความเสี่ยง **\"Consumer's Risk ($\\beta$)\"** เมื่อระบบวัดมีความแปรปรวนสูงคือข้อใด",
+      "choices": {
+        "A": "คัดของดีทิ้ง",
+        "B": "**ปล่อยของเสียหลุดรอดไปหาลูกค้า (`False Accept`) เพราะค่าที่วัดเพี้ยนกลับเข้ามาใน Spec**",
+        "C": "เกจวัดพังทันที",
+        "D": "ต้นทุนกระดาษเพิ่ม"
+      },
+      "correct": "B",
+      "explanation": "น่ากลัวที่สุดเพราะทำให้เกิด Customer Claim"
+    },
+    {
+      "id": "M9-Q009",
+      "lo": "LO-M9-01",
+      "bloom": "Remember",
+      "difficulty": "Easy",
+      "type": "TF",
+      "question": "หากระบบการวัดมี `%GRR = 8%` ถือว่าความแปรปรวนจากเกจส่งผลต่อ $\\sigma_{\\text{obs}}$ น้อยมากจนสามารถวางใจใช้คุม Control Chart ได้",
+      "choices": {
+        "A": "**ถูก (True)**",
+        "B": "ผิด (False)",
+        "C": "-",
+        "D": "-"
+      },
+      "correct": "A",
+      "explanation": "`< 10%` คือเกณฑ์ Acceptable ของ AIAG"
+    },
+    {
+      "id": "M9-Q010",
+      "lo": "LO-M9-01",
+      "bloom": "Apply",
+      "difficulty": "Medium",
+      "type": "MC",
+      "question": "ใน **Gate 3 ของ OCAP (Module 8)** ก่อนจะปรับแต่งเครื่องจักรเมื่อเห็นจุด OOC เราควรสงสัยเรื่องใดของระบบวัดก่อน",
+      "choices": {
+        "A": "สีของเกจวัด",
+        "B": "**ความสะอาดหน้าสัมผัสเกจ, การจับยึดชิ้นงาน, และความน่าเชื่อถือของเครื่องวัด (MSA)**",
+        "C": "ราคาเกจวัด",
+        "D": "ยี่ห้อแบตเตอรี่"
+      },
+      "correct": "B",
+      "explanation": "ตัด Measurement Error ก่อนปรับเครื่องเสมอ"
+    },
+    {
+      "id": "M9-Q011",
+      "lo": "LO-M9-01",
+      "bloom": "Understand",
+      "difficulty": "Medium",
+      "type": "MC",
+      "question": "คำว่า **Discrimination** ในงาน MSA หมายถึงอะไร",
+      "choices": {
+        "A": "การแบ่งแยกพนักงาน",
+        "B": "**ความสามารถของเครื่องวัดในการตรวจจับและแสดงผลความแตกต่างที่เล็กน้อยระหว่างชิ้นงานได้ (Resolution / `ndc`)**",
+        "C": "การเลือกใช้ `p` Chart",
+        "D": "การคำนวณ `Ppk`"
+      },
+      "correct": "B",
+      "explanation": "เกจที่ Discrimination ต่ำจะมองไม่เห็นการเปลี่ยนแปลงเล็กๆ ของกระบวนการ"
+    },
+    {
+      "id": "M9-Q012",
+      "lo": "LO-M9-01",
+      "bloom": "Analyze",
+      "difficulty": "Hard",
+      "type": "MC",
+      "question": "กระบวนการ CNC ปรับปรุงจน $\\sigma_{\\text{part}}$ ลดลงครึ่งหนึ่ง แต่ใช้เกจตัวเดิมที่มี $\\sigma_{\\text{gage}}$ คงที่ ค่า **`%GRR (%Study Var)`** จะเปลี่ยนแปลงอย่างไร",
+      "choices": {
+        "A": "ลดลงครึ่งหนึ่ง",
+        "B": "**เพิ่มขึ้น! เพราะ $\\text{TV}$ (ตัวหาร) เล็กลง ทำให้สัดส่วนความแปรปรวนของเกจเทียบกับชิ้นงานดูใหญ่ขึ้น**",
+        "C": "เท่าเดิมเสมอ",
+        "D": "กลายเป็น `0%`"
+      },
+      "correct": "B",
+      "explanation": "ยิ่งกระบวนการเก่งขึ้น ยิ่งต้องการเครื่องวัดที่แม่นยำขึ้นตามไปด้วย"
+    },
+    {
+      "id": "M9-Q013",
+      "lo": "LO-M9-01",
+      "bloom": "Remember",
+      "difficulty": "Easy",
+      "type": "MC",
+      "question": "มาตรฐานสากลหลักที่ใช้อ้างอิงการทำ **MSA** ในอุตสาหกรรมยานยนต์คือฉบับใด",
+      "choices": {
+        "A": "ISO 9001:1987",
+        "B": "**AIAG MSA 4th Edition (Measurement Systems Analysis)**",
+        "C": "JEDEC JESD22",
+        "D": "ASME Y14.5 เท่านั้น"
+      },
+      "correct": "B",
+      "explanation": "AIAG MSA 4th Ed. เป็นคู่มือมาตรฐานหลักของอุตสาหกรรม"
+    },
+    {
+      "id": "M9-Q014",
+      "lo": "LO-M9-01",
+      "bloom": "Understand",
+      "difficulty": "Medium",
+      "type": "MC",
+      "question": "ข้อใด **ไม่ใช่** องค์ประกอบของความแปรปรวนระบบการวัด (`SWIPE`)",
+      "choices": {
+        "A": "Standard & Instrument",
+        "B": "**Stock Price (ราคาหุ้น)**",
+        "C": "Workpiece & Environment",
+        "D": "Person (Appraiser)"
+      },
+      "correct": "B",
+      "explanation": "SWIPE = Standard, Workpiece, Instrument, Person, Environment"
+    },
+    {
+      "id": "M9-Q015",
+      "lo": "LO-M9-01",
+      "bloom": "Remember",
+      "difficulty": "Easy",
+      "type": "TF",
+      "question": "การทำ Calibration (สอบเทียบ) ประจำปีเพียงอย่างเดียว **เพียงพอ** แล้ว ไม่จำเป็นต้องทำ Gage R&R",
+      "choices": {
+        "A": "ถูก (True)",
+        "B": "**ผิด (False) — Calibration ตรวจแค่ Bias กับ Master แต่ไม่รวมความแปรปรวนจากคนวัด (Reproducibility) และชิ้นงานจริง!**",
+        "C": "-",
+        "D": "-"
+      },
+      "correct": "B",
+      "explanation": "Gage R&R ทดสอบทั้งคน เครื่อง และชิ้นงานจริงหน้าไลน์"
+    },
+    {
+      "id": "M9-Q016",
+      "lo": "LO-M9-02",
+      "bloom": "Understand",
+      "difficulty": "Easy",
+      "type": "MC",
+      "question": "**Repeatability (`EV` — Equipment Variation)** หมายถึงความแปรปรวนแบบใด",
+      "choices": {
+        "A": "ความต่างระหว่างคนวัด 3 คน",
+        "B": "**ความแกว่งเมื่อ \"คนเดิม + เครื่องวัดเดิม + ชิ้นงานเดิม\" วัดซ้ำหลายครั้ง (สะท้อนความนิ่งของตัวเครื่องวัด)**",
+        "C": "ความต่างระหว่างชิ้นงาน 10 ชิ้น",
+        "D": "ความต่างระหว่างกะเช้ากับกะดึก"
+      },
+      "correct": "B",
+      "explanation": "EV = Within-appraiser, same part, same gage"
+    },
+    {
+      "id": "M9-Q017",
+      "lo": "LO-M9-02",
+      "bloom": "Understand",
+      "difficulty": "Easy",
+      "type": "MC",
+      "question": "**Reproducibility (`AV` — Appraiser Variation)** หมายถึงความแปรปรวนแบบใด",
+      "choices": {
+        "A": "ความแกว่งของตัวเครื่องวัดเอง",
+        "B": "**ความต่างของค่าเฉลี่ยระหว่าง \"คนวัดต่างกัน\" (เช่น A vs B vs C) เมื่อวัดชิ้นงานชุดเดียวกัน**",
+        "C": "ความต่างของอุณหภูมิห้อง",
+        "D": "ความหยาบผิวชิ้นงาน"
+      },
+      "correct": "B",
+      "explanation": "AV = Between-appraiser variation"
+    },
+    {
+      "id": "M9-Q018",
+      "lo": "LO-M9-02",
+      "bloom": "Apply",
+      "difficulty": "Medium",
+      "type": "MC",
+      "question": "ในการศึกษา Gage R&R มาตรฐาน **`10 Parts × 3 Appraisers × 3 Trials`** (รวม `90` การวัด) กฎสำคัญตอนเก็บข้อมูลคือข้อใด",
+      "choices": {
+        "A": "ให้คนวัดดูเบอร์ชิ้นงานและจดจำค่าเดิมไว้",
+        "B": "**ต้องทำแบบ Blind & Randomized (ปิดเบอร์ชิ้นงานและสุ่มลำดับการวัด) เพื่อไม่ให้คนวัดจำค่าเดิมหรือเอนเอียง**",
+        "C": "เลือกเฉพาะชิ้นงานที่ขนาดเท่ากันเป๊ะ 10 ชิ้น",
+        "D": "ให้คนวัดคนเดียววัดรวดเดียว 90 ครั้ง"
+      },
+      "correct": "B",
+      "explanation": "Blind & Randomized ป้องกัน Memory Bias ได้ดีที่สุด"
+    },
+    {
+      "id": "M9-Q019",
+      "lo": "LO-M9-02",
+      "bloom": "Understand",
+      "difficulty": "Medium",
+      "type": "MC",
+      "question": "การเลือก **10 ชิ้นงาน** มาทำ Gage R&R ควรเลือกชิ้นงานลักษณะใด",
+      "choices": {
+        "A": "เลือกชิ้นที่ขนาดเท่ากันเป๊ะทั้งหมด",
+        "B": "**เลือกชิ้นงานที่กระจายครอบคลุมช่วงการผลิตจริง (Process Range) เพื่อให้ `PV` สะท้อนความต่างของชิ้นงานจริง**",
+        "C": "เลือกเฉพาะของเสียที่แตกหัก",
+        "D": "เลือกชิ้นงานคนละรุ่นกัน"
+      },
+      "correct": "B",
+      "explanation": "หากเลือกชิ้นงานเหมือนกันเป๊ะ ค่า `%GRR (%SV)` จะสูงผิดปกติ"
+    },
+    {
+      "id": "M9-Q020",
+      "lo": "LO-M9-02",
+      "bloom": "Remember",
+      "difficulty": "Easy",
+      "type": "MC",
+      "question": "เกณฑ์ยอมรับของ **AIAG MSA** สำหรับค่า **`%GRR`** และ **`%Tolerance`** คือข้อใด",
+      "choices": {
+        "A": "`< 50%` ผ่าน",
+        "B": "**`< 10%` ผ่านสมบูรณ์, `10%–30%` ยอมรับแบบมีเงื่อนไข, `> 30%` ไม่ผ่าน (ห้ามใช้!)**",
+        "C": "`> 30%` ผ่านสมบูรณ์",
+        "D": "`100%` ผ่าน"
+      },
+      "correct": "B",
+      "explanation": "กฎทอง `< 10%` / `10–30%` / `> 30%`"
+    },
+    {
+      "id": "M9-Q021",
+      "lo": "LO-M9-02",
+      "bloom": "Remember",
+      "difficulty": "Easy",
+      "type": "MC",
+      "question": "ค่า **`ndc` (Number of Distinct Categories)** สำหรับระบบวัดที่ใช้คุม **SPC Control Chart** ต้องมีค่าอย่างน้อยเท่าใด",
+      "choices": {
+        "A": "`ndc >= 1`",
+        "B": "**`ndc >= 5`**",
+        "C": "`ndc = 0`",
+        "D": "`ndc >= 100`"
+      },
+      "correct": "B",
+      "explanation": "`ndc >= 5` แสดงว่าเกจแยกแยะกลุ่มข้อมูลได้ละเอียดพอสำหรับ SPC"
+    },
+    {
+      "id": "M9-Q022",
+      "lo": "LO-M9-02",
+      "bloom": "Understand",
+      "difficulty": "Medium",
+      "type": "MC",
+      "question": "ความแตกต่างระหว่าง **`%GRR (%Study Var)`** กับ **`%Tolerance`** คือข้อใด",
+      "choices": {
+        "A": "ทั้งสองตัวหารด้วย Tolerance เหมือนกัน",
+        "B": "**`%GRR (%SV)` หารด้วย `TV` (ใช้ดูความเหมาะกับ SPC) ส่วน `%Tolerance` หารด้วย `USL - LSL` (ใช้ดูความเหมาะกับการคัด Spec)**",
+        "C": "`%Tolerance` ใช้กับ Attribute เท่านั้น",
+        "D": "`%GRR` ต้องมากกว่า `100%`"
+      },
+      "correct": "B",
+      "explanation": "เลือกตัวชี้วัดให้ถูกกับวัตถุประสงค์การใช้งาน"
+    },
+    {
+      "id": "M9-Q023",
+      "lo": "LO-M9-02",
+      "bloom": "Analyze",
+      "difficulty": "Hard",
+      "type": "MC",
+      "question": "หากรายงาน Gage R&R ได้ **`%Tolerance = 7%` (ผ่าน!)** แต่ **`%GRR (%SV) = 42%` (ตก!)** และ **`ndc = 2`** วิศวกรควรสรุปอย่างไร",
+      "choices": {
+        "A": "ใช้คุม SPC Control Chart ได้ดีเยี่ยม",
+        "B": "**เกจนี้พอใช้คัด Spec (Go/No-Go) ได้ แต่ \"ไม่ไวพอ\" สำหรับทำ SPC Control Chart เพราะกระบวนการจริงแกว่งแคบมากจนเกจกลบ!**",
+        "C": "ต้องทิ้งชิ้นงานทั้งหมด",
+        "D": "เครื่องจักรพัง"
+      },
+      "correct": "B",
+      "explanation": "เจอบ่อยในกระบวนการที่ $C_{pk}$ สูงมาก (`> 2.0`)"
+    },
+    {
+      "id": "M9-Q024",
+      "lo": "LO-M9-02",
+      "bloom": "Apply",
+      "difficulty": "Medium",
+      "type": "MC",
+      "question": "หากผล Gage R&R ออกมาว่า **`EV >> AV`** (Repeatability สูงมาก แต่ Reproducibility ต่ำ) แนวทางแก้ไขที่ตรงจุดที่สุดคือข้อใด",
+      "choices": {
+        "A": "อบรมคนวัดใหม่ทั้งหมด",
+        "B": "**ตรวจสอบความหลวมของเกจ/Fixture วัด, สภาพหัววัด Probe, ความสะอาด, หรือเปลี่ยนเครื่องวัดที่แม่นยำขึ้น**",
+        "C": "เปลี่ยนกะทำงาน",
+        "D": "ลดจำนวนชิ้นงาน"
+      },
+      "correct": "B",
+      "explanation": "`EV` สูงคือปัญหาที่ตัวเครื่องวัด/อุปกรณ์จับยึด"
+    },
+    {
+      "id": "M9-Q025",
+      "lo": "LO-M9-02",
+      "bloom": "Apply",
+      "difficulty": "Medium",
+      "type": "MC",
+      "question": "หากผล Gage R&R ออกมาว่า **`AV >> EV`** (Reproducibility สูงมาก แต่ Repeatability ต่ำ) แนวทางแก้ไขที่ตรงจุดที่สุดคือข้อใด",
+      "choices": {
+        "A": "ซื้อเครื่อง CNC ใหม่",
+        "B": "**ปรับมาตรฐานวิธีจับ/วางชิ้นงาน (WI), ใช้ไมโครมิเตอร์แบบ Ratchet Stop คุมแรงกด, และฝึกทักษะคนวัดให้ตรงกัน**",
+        "C": "เปลี่ยน Spec Drawing",
+        "D": "เพิ่มขนาด Sample Size"
+      },
+      "correct": "B",
+      "explanation": "`AV` สูงคือปัญหาความไม่สม่ำเสมอระหว่างผู้วัด"
+    },
+    {
+      "id": "M9-Q026",
+      "lo": "LO-M9-02",
+      "bloom": "Remember",
+      "difficulty": "Easy",
+      "type": "MC",
+      "question": "สูตรคำนวณค่า **`GRR`** จาก `EV` และ `AV` คือข้อใด",
+      "choices": {
+        "A": "$\\text{GRR} = \\text{EV} + \\text{AV}$",
+        "B": "**$\\text{GRR} = \\sqrt{\\text{EV}^2 + \\text{AV}^2}$**",
+        "C": "$\\text{GRR} = \\text{EV} \\times \\text{AV}$",
+        "D": "$\\text{GRR} = \\text{EV} - \\text{AV}$"
+      },
+      "correct": "B",
+      "explanation": "รวมแบบผลรวมกำลังสอง (Root Sum of Squares)"
+    },
+    {
+      "id": "M9-Q027",
+      "lo": "LO-M9-02",
+      "bloom": "Remember",
+      "difficulty": "Easy",
+      "type": "MC",
+      "question": "สูตรคำนวณ **`ndc`** ตามมาตรฐาน AIAG 4th Edition คือข้อใด",
+      "choices": {
+        "A": "$\\text{ndc} = \\text{PV} / \\text{GRR}$",
+        "B": "**$\\text{ndc} = \\text{int}(1.41 \\times \\text{PV} / \\text{GRR})$**",
+        "C": "$\\text{ndc} = 6 \\times \\text{GRR}$",
+        "D": "$\\text{ndc} = \\text{EV} / \\text{AV}$"
+      },
+      "correct": "B",
+      "explanation": "ปัดเศษลงเป็นจำนวนเต็ม (Integer)"
+    },
+    {
+      "id": "M9-Q028",
+      "lo": "LO-M9-02",
+      "bloom": "Understand",
+      "difficulty": "Medium",
+      "type": "MC",
+      "question": "วิธีคำนวณ **Gage R&R** แบบใดที่ทันสมัยและสามารถแยก **Part × Appraiser Interaction** ได้ดีกว่า Average & Range Method",
+      "choices": {
+        "A": "นับนิ้วมือ",
+        "B": "**ANOVA Method (Analysis of Variance)**",
+        "C": "Pareto Chart",
+        "D": "Fishbone Diagram"
+      },
+      "correct": "B",
+      "explanation": "ซอฟต์แวร์สถิติ (Minitab/JMP) ใช้ ANOVA Method เป็นหลัก"
+    },
+    {
+      "id": "M9-Q029",
+      "lo": "LO-M9-02",
+      "bloom": "Remember",
+      "difficulty": "Easy",
+      "type": "TF",
+      "question": "ในการทำ Gage R&R เราสามารถนำ **Total Variation (`TV`)** มาคำนวณจาก $\\sqrt{\\text{GRR}^2 + \\text{PV}^2}$",
+      "choices": {
+        "A": "**ถูก (True)**",
+        "B": "ผิด (False)",
+        "C": "-",
+        "D": "-"
+      },
+      "correct": "A",
+      "explanation": "`TV` คือความแปรปรวนรวมของระบบวัดและชิ้นงาน"
+    },
+    {
+      "id": "M9-Q030",
+      "lo": "LO-M9-02",
+      "bloom": "Analyze",
+      "difficulty": "Medium",
+      "type": "MC",
+      "question": "หาก **Part × Appraiser Interaction** มีนัยสำคัญทางสถิติ (เส้นตัดกันไขว้ไปมา) แปลว่าเกิดอะไรขึ้น",
+      "choices": {
+        "A": "ทุกคนวัดเหมือนกันเป๊ะ",
+        "B": "**คนวัดบางคนวัดชิ้นงานบางขนาดเพี้ยนไปคนละทิศทางกับคนอื่น (เช่น จับชิ้นใหญ่ไม่ถนัด)**",
+        "C": "เครื่องวัดดีที่สุดในโลก",
+        "D": "`ndc` เท่ากับ 20"
+      },
+      "correct": "B",
+      "explanation": "ต้องไปดูวิธีจับชิ้นงานในขนาดต่างๆ"
+    },
+    {
+      "id": "M9-Q031",
+      "lo": "LO-M9-03",
+      "bloom": "Understand",
+      "difficulty": "Easy",
+      "type": "MC",
+      "question": "**Gage R&R** วัดเฉพาะด้าน **Precision (ความเกาะกลุ่ม)** เท่านั้น — หากต้องการตรวจด้าน **Accuracy (ความตรงเป้า)** ต้องตรวจตัวใดเพิ่ม",
+      "choices": {
+        "A": "`Cp` และ `Cpk`",
+        "B": "**Bias, Linearity และ Stability**",
+        "C": "`p` และ `np`",
+        "D": "Pareto และ Fishbone"
+      },
+      "correct": "B",
+      "explanation": "ระบบวัดที่ดีต้องแม่นทั้ง Precision และ Accuracy"
+    },
+    {
+      "id": "M9-Q032",
+      "lo": "LO-M9-03",
+      "bloom": "Remember",
+      "difficulty": "Easy",
+      "type": "MC",
+      "question": "สูตรคำนวณค่า **Bias** ของเครื่องวัดคือข้อใด",
+      "choices": {
+        "A": "$\\text{Bias} = \\text{USL} - \\text{LSL}$",
+        "B": "**$\\text{Bias} = \\bar{X}_{\\text{observed}} - \\text{Reference Value (Master)}$**",
+        "C": "$\\text{Bias} = \\text{EV} + \\text{AV}$",
+        "D": "$\\text{Bias} = \\bar{R} / d_2$"
+      },
+      "correct": "B",
+      "explanation": "ผลต่างระหว่างค่าเฉลี่ยที่วัดได้กับค่าจริงของ Master Gage Block"
+    },
+    {
+      "id": "M9-Q033",
+      "lo": "LO-M9-03",
+      "bloom": "Apply",
+      "difficulty": "Medium",
+      "type": "MC",
+      "question": "นำ Master Gage Block ขนาด **`25.000 mm`** มาวัดซ้ำ `15` ครั้ง ได้ค่าเฉลี่ย **`25.012 mm`** (ช่วงความเชื่อมั่น `95% CI` ของ Bias คือ `[+0.010, +0.014]`) ข้อสรุปคืออะไร",
+      "choices": {
+        "A": "ไม่มี Bias เพราะใกล้เคียง",
+        "B": "**มี Bias ที่เป็นนัยสำคัญ (`+0.012 mm`) เพราะเลข `0` ไม่อยู่ในช่วง `95% CI` — ต้อง Zero หรือ Calibrate เกจใหม่!**",
+        "C": "ต้องเปลี่ยน Master Block",
+        "D": "`ndc` เท่ากับ 15"
+      },
+      "correct": "B",
+      "explanation": "ถ้า `0` ไม่อยู่ใน CI แสดงว่า Offset นั้นมีอยู่จริงทางสถิติ"
+    },
+    {
+      "id": "M9-Q034",
+      "lo": "LO-M9-03",
+      "bloom": "Understand",
+      "difficulty": "Easy",
+      "type": "MC",
+      "question": "**Linearity** ของเครื่องวัดหมายถึงอะไร",
+      "choices": {
+        "A": "ความตรงของไม้บรรทัด",
+        "B": "**การเปลี่ยนแปลงของค่า Bias ตลอดช่วงการใช้งาน (`Operating Range`) ของเครื่องวัด**",
+        "C": "ความเร็วในการวัด",
+        "D": "ราคาของเกจวัด"
+      },
+      "correct": "B",
+      "explanation": "ตรวจว่าเกจแม่นเท่ากันทั้งช่วงค่าน้อยและค่ามากหรือไม่"
+    },
+    {
+      "id": "M9-Q035",
+      "lo": "LO-M9-03",
+      "bloom": "Apply",
+      "difficulty": "Medium",
+      "type": "MC",
+      "question": "การทดสอบ **Linearity** ตามมาตรฐาน AIAG ควรใช้ Master Reference อย่างน้อยกี่ขนาด",
+      "choices": {
+        "A": "`1` ขนาด",
+        "B": "**อย่างน้อย `5` ขนาด ครอบคลุมตั้งแต่ค่าต่ำสุดถึงสูงสุดที่ใช้งานจริง**",
+        "C": "`100` ขนาด",
+        "D": "ไม่ต้องใช้ Master"
+      },
+      "correct": "B",
+      "explanation": "5 จุดช่วยให้สร้างเส้น Regression ดู Slope ได้แม่นยำ"
+    },
+    {
+      "id": "M9-Q036",
+      "lo": "LO-M9-03",
+      "bloom": "Analyze",
+      "difficulty": "Medium",
+      "type": "MC",
+      "question": "กราฟ **Linearity** พบว่าที่ `10 mm` Bias = `0.000`, ที่ `30 mm` Bias = `+0.015`, และที่ `50 mm` Bias = **`+0.030 mm`** (เส้นเอียงชันขึ้น) แปลว่าอะไร",
+      "choices": {
+        "A": "เกจใช้งานได้ดีมาก",
+        "B": "**เกจมีปัญหา Linearity แย่ (ยิ่งวัดชิ้นใหญ่ยิ่งอ่านค่าเกินจริง) ต้องส่งซ่อมกลไกหรือสอบเทียบใหม่**",
+        "C": "คนวัดกดแรงเกินไป",
+        "D": "ต้องเปลี่ยน Master"
+      },
+      "correct": "B",
+      "explanation": "Bias ไม่คงที่ตลอดช่วงวัด"
+    },
+    {
+      "id": "M9-Q037",
+      "lo": "LO-M9-03",
+      "bloom": "Understand",
+      "difficulty": "Easy",
+      "type": "MC",
+      "question": "**Stability** ในงาน MSA หมายถึงอะไร",
+      "choices": {
+        "A": "ความแข็งแรงของโต๊ะวางเกจ",
+        "B": "**ความสม่ำเสมอของค่า Bias และ Variation ของเครื่องวัดเมื่อเวลาผ่านไป (Time-to-Time Consistency)**",
+        "C": "การเปลี่ยนคนวัดทุกวัน",
+        "D": "การตั้ง `USL`"
+      },
+      "correct": "B",
+      "explanation": "ตรวจว่าเกจไม่ Drift ไปตามเวลาหรืออุณหภูมิ"
+    },
+    {
+      "id": "M9-Q038",
+      "lo": "LO-M9-03",
+      "bloom": "Apply",
+      "difficulty": "Medium",
+      "type": "MC",
+      "question": "วิธีตรวจสอบ **Stability** ของเครื่องวัดที่ดีที่สุดในโรงงานคือข้อใด",
+      "choices": {
+        "A": "รอให้เกจพังแล้วค่อยเปลี่ยน",
+        "B": "**นำ Master Check Standard มาวัดซ้ำทุกกะ/ทุกวัน (`n=3–5`) แล้วพล็อตลงบน $\\bar{X}$-$R$ Control Chart**",
+        "C": "วัดปีละ 1 ครั้ง",
+        "D": "ถามความเห็นพนักงาน"
+      },
+      "correct": "B",
+      "explanation": "ใช้ SPC คุมเครื่องวัดเองเพื่อจับ Drift ก่อนผลิตของเสีย"
+    },
+    {
+      "id": "M9-Q039",
+      "lo": "LO-M9-03",
+      "bloom": "Analyze",
+      "difficulty": "Medium",
+      "type": "MC",
+      "question": "ในกราฟ **Stability $\\bar{X}$-$R$ Chart** ของไมโครมิเตอร์ พบว่าวันที่ 12 จุด $\\bar{X}$ ทะลุ `UCL` ต่อเนื่อง 3 วัน ควรทำอย่างไร",
+      "choices": {
+        "A": "ลบจุดวันที่ 12 ทิ้ง",
+        "B": "**กักกัน/Recall เกจตัวนั้นไปสอบเทียบทันที และประเมินความเสี่ยงชิ้นงานที่วัดด้วยเกจนี้ตั้งแต่วันที่ 12!**",
+        "C": "ปล่อยใช้ต่อจนครบปี",
+        "D": "ปรับ `UCL` ให้กว้างขึ้น"
+      },
+      "correct": "B",
+      "explanation": "เกจที่ขาด Stability จะทำให้ข้อมูล SPC ทั้งไลน์เชื่อถือไม่ได้"
+    },
+    {
+      "id": "M9-Q040",
+      "lo": "LO-M9-03",
+      "bloom": "Understand",
+      "difficulty": "Medium",
+      "type": "MC",
+      "question": "หากเกจวัดมี **Precision ดีเยี่ยม (`%GRR = 4%`)** แต่มี **Bias สูง (`+0.05 mm`)** ผลต่อการทำ SPC คือข้อใด",
+      "choices": {
+        "A": "`R` Chart จะพัง",
+        "B": "**กราฟ $\\bar{X}$ จะแสดงค่าเฉลี่ยหลุดจาก Target จริง `+0.05 mm` ทำให้วิศวกรหลงปรับ Offset เครื่องจักรผิดตำแหน่ง!**",
+        "C": "`Cpk` จะสูงขึ้น",
+        "D": "ไม่มีผลใดๆ"
+      },
+      "correct": "B",
+      "explanation": "เกจวัดเกาะกลุ่มดีแต่เล็งเป้าผิดที่"
+    },
+    {
+      "id": "M9-Q041",
+      "lo": "LO-M9-03",
+      "bloom": "Remember",
+      "difficulty": "Easy",
+      "type": "TF",
+      "question": "การตรวจ **Bias** ต้องใช้ **Master Reference** ที่มีความแม่นยำสูงกว่าเกจที่ทดสอบ (Traceable to National Standard)",
+      "choices": {
+        "A": "**ถูก (True)**",
+        "B": "ผิด (False)",
+        "C": "-",
+        "D": "-"
+      },
+      "correct": "A",
+      "explanation": "Master ต้องสอบเทียบย้อนกลับได้"
+    },
+    {
+      "id": "M9-Q042",
+      "lo": "LO-M9-03",
+      "bloom": "Understand",
+      "difficulty": "Medium",
+      "type": "MC",
+      "question": "ปัจจัยใดที่มักทำให้ **Stability** ของเครื่องวัดเพี้ยนระหว่างกะเช้ากับกะดึก",
+      "choices": {
+        "A": "สีของกล่องใส่เกจ",
+        "B": "**การเปลี่ยนแปลงของอุณหภูมิห้อง (Thermal Expansion), แบตเตอรี่อ่อน, หรือหัววัดสึกหรอ**",
+        "C": "จำนวนพนักงาน",
+        "D": "วันในสัปดาห์"
+      },
+      "correct": "B",
+      "explanation": "อุณหภูมิและสภาพหัววัดกระทบ Stability โดยตรง"
+    },
+    {
+      "id": "M9-Q043",
+      "lo": "LO-M9-03",
+      "bloom": "Apply",
+      "difficulty": "Medium",
+      "type": "MC",
+      "question": "เมื่อซื้อเครื่องวัดใหม่เอี่ยมเข้าโรงงาน ลำดับการตรวจ MSA ที่ถูกต้องควรตรวจอะไรก่อน",
+      "choices": {
+        "A": "ทำ Gage R&R อย่างเดียวแล้วเลิกติดตามเครื่องวัด",
+        "B": "**ตรวจความละเอียด (Discrimination) → Stability → Bias / Linearity → Gage R&R แล้วเฝ้า Stability ต่อเนื่อง**",
+        "C": "ทำ Attribute Kappa",
+        "D": "ไม่ต้องตรวจอะไรเลย"
+      },
+      "correct": "B",
+      "explanation": "ต้องแสดงว่าระบบวัดเสถียรก่อนประเมิน Bias และเทคนิคอื่น (MSA pp.92, 102)"
+    },
+    {
+      "id": "M9-Q044",
+      "lo": "LO-M9-03",
+      "bloom": "Analyze",
+      "difficulty": "Hard",
+      "type": "MC",
+      "question": "หากค่า **Linearity** ไม่เป็นศูนย์อย่างมีนัยสำคัญ แต่ **Repeatability (`EV`)** ต่ำมาก การแก้ปัญหาเฉพาะหน้าด้วยการ \"Zero เกจที่จุดเดียว\" ได้ผลหรือไม่",
+      "choices": {
+        "A": "ได้ผล 100%",
+        "B": "**ไม่ได้ผล! เพราะ Zero ที่ `10 mm` ตรง แต่พอไปวัดที่ `50 mm` ก็ยังเพี้ยนอยู่ดี ต้องซ่อมกลไกหรือทำ Calibration Curve**",
+        "C": "ได้ผลเฉพาะกะเช้า",
+        "D": "ทำให้ `ndc` เพิ่มขึ้น"
+      },
+      "correct": "B",
+      "explanation": "Slope error แก้ด้วยการ Shift จุดเดียวไม่ได้"
+    },
+    {
+      "id": "M9-Q045",
+      "lo": "LO-M9-03",
+      "bloom": "Remember",
+      "difficulty": "Easy",
+      "type": "MC",
+      "question": "ความหมายของ **Calibration** เมื่อเทียบกับ **MSA** คือข้อใด",
+      "choices": {
+        "A": "Calibration คือทั้งหมดของ MSA",
+        "B": "**Calibration เป็นส่วนหนึ่งของ MSA ที่เน้นการเทียบกับ Master (Bias/Linearity) แต่ MSA ครอบคลุมถึงคนวัดและชิ้นงานจริง (Gage R&R, Stability) ด้วย**",
+        "C": "ทั้งสองคำไม่เกี่ยวกัน",
+        "D": "MSA ทำเฉพาะในห้องแล็บ"
+      },
+      "correct": "B",
+      "explanation": "Calibration = Lab accuracy, MSA = Shop-floor system"
+    },
+    {
+      "id": "M9-Q046",
+      "lo": "LO-M9-04",
+      "bloom": "Analyze",
+      "difficulty": "Medium",
+      "type": "MC",
+      "question": "ในรายงาน **Gage R&R 6-Panel** ลักษณะของ **`Xbar` Chart by Appraiser** ที่บ่งบอกว่า **\"เกจดีและแยกแยะชิ้นงานได้จริง\"** ควรมีหน้าตาอย่างไร",
+      "choices": {
+        "A": "จุดทุกจุดต้องอยู่ภายใน `UCL/LCL` 100%",
+        "B": "**จุดส่วนใหญ่ (`>= 50%`) ควร \"ออกนอกเส้น `UCL/LCL`\" เพราะเส้นควบคุมคำนวณจาก Repeatability ของเกจ ยิ่งจุดหลุดเยอะยิ่งแปลว่าเกจแยกความต่างระหว่าง Part ได้ชัด!**",
+        "C": "เส้น `UCL/LCL` ต้องกว้างเท่า Spec",
+        "D": "จุดทุกจุดต้องเป็น `0`"
+      },
+      "correct": "B",
+      "explanation": "ตรงกันข้ามกับ SPC! ใน Gage R&R `Xbar` Chart ยิ่งหลุดเส้นยิ่งดี (Part variation > Gage variation)"
+    },
+    {
+      "id": "M9-Q047",
+      "lo": "LO-M9-04",
+      "bloom": "Analyze",
+      "difficulty": "Medium",
+      "type": "MC",
+      "question": "ในรายงาน **Gage R&R 6-Panel** หาก **`R` Chart by Appraiser** มีจุดของ Appraiser B ทะลุ `UCL_R` หลายจุด แปลว่าอะไร",
+      "choices": {
+        "A": "Appraiser B วัดเก่งที่สุด",
+        "B": "**Appraiser B วัดซ้ำชิ้นเดิมได้ไม่สม่ำเสมอ (`Repeatability` ของ B แย่) ต้องเข้าไปสังเกตวิธีวัดของ B ทันที**",
+        "C": "ชิ้นงานเสียทั้งหมด",
+        "D": "`ndc` จะสูงขึ้น"
+      },
+      "correct": "B",
+      "explanation": "`R` Chart ใน Gage R&R คุมความสม่ำเสมอในการวัดซ้ำของแต่ละคน"
+    },
+    {
+      "id": "M9-Q048",
+      "lo": "LO-M9-04",
+      "bloom": "Apply",
+      "difficulty": "Medium",
+      "type": "MC",
+      "question": "จากข้อมูลจริงใน **Workshop Pin OD** ([workshop_m9_gage_rr_study.csv](data/workshop_m9_gage_rr_study.csv)) ค่า **`%GRR (Study Var)`** และ **`ndc`** ที่คำนวณได้คือเท่าใด",
+      "choices": {
+        "A": "`%GRR = 5.2%`, `ndc = 15` (PASS)",
+        "B": "**`%GRR = 51.25%` (`%Tol = 37.74%`) และ `ndc = 2` (FAIL ไม่ผ่านเกณฑ์ AIAG!)**",
+        "C": "`%GRR = 12.0%`, `ndc = 8`",
+        "D": "`%GRR = 0%`, `ndc = 50`"
+      },
+      "correct": "B",
+      "explanation": "ทั้ง `%GRR > 30%` และ `ndc < 5` สอบตกทั้งหมด"
+    },
+    {
+      "id": "M9-Q049",
+      "lo": "LO-M9-04",
+      "bloom": "Analyze",
+      "difficulty": "Medium",
+      "type": "MC",
+      "question": "จาก **Workshop Pin OD** ตัวการหลักที่ทำให้ `%GRR` พุ่งสูงถึง `51.25%` คือองค์ประกอบใด",
+      "choices": {
+        "A": "`EV (Repeatability = 0.00126)`",
+        "B": "**`AV (Reproducibility = 0.01252)` ซึ่งสูงกว่า `EV` เกือบ `10` เท่า!**",
+        "C": "`PV (Part Variation)`",
+        "D": "จำนวน Trial น้อยไป"
+      },
+      "correct": "B",
+      "explanation": "`AV` เป็นตัวขับหลักของความแปรปรวนระบบวัดในเคสนี้"
+    },
+    {
+      "id": "M9-Q050",
+      "lo": "LO-M9-04",
+      "bloom": "Analyze",
+      "difficulty": "Medium",
+      "type": "MC",
+      "question": "ใน **Workshop Pin OD** ค่าเฉลี่ยของ Appraiser ทั้ง 3 คนคือ `A = 12.0003`, `B = 11.9783`, `C = 12.0022 mm` ข้อมูลนี้ฟ้องว่าเกิดอะไรขึ้น",
+      "choices": {
+        "A": "เครื่อง CNC พัง",
+        "B": "**Appraiser B กดไมโครมิเตอร์แรงเกินไป ทำให้ค่าที่อ่านได้ต่ำกว่า A และ C อยู่ราว `-0.022 mm`!**",
+        "C": "Appraiser A ลืมเปิดเครื่อง",
+        "D": "ชิ้นงานหดตัวตอนกลางวัน"
+      },
+      "correct": "B",
+      "explanation": "ความต่างระหว่างคนวัดชัดเจนมากที่ Appraiser B"
+    },
+    {
+      "id": "M9-Q051",
+      "lo": "LO-M9-04",
+      "bloom": "Apply",
+      "difficulty": "Medium",
+      "type": "MC",
+      "question": "วิธีแก้ไขที่ตรงจุดและยั่งยืนที่สุดสำหรับ **Workshop Pin OD** เพื่อลด `AV` ของ Appraiser B คือข้อใด",
+      "choices": {
+        "A": "ไล่ Appraiser B ออก",
+        "B": "**เปลี่ยนมาใช้ไมโครมิเตอร์แบบ Ratchet Stop / Constant-Force เพื่อคุมแรงกดให้เท่ากันทุกคน + ปรับ WI วิธีจับวัด**",
+        "C": "เปลี่ยนไปใช้ไม้บรรทัด",
+        "D": "ลบข้อมูล Appraiser B ทิ้ง"
+      },
+      "correct": "B",
+      "explanation": "ป้องกันความต่างแรงกดด้วยกลไก (Poka-Yoke ของการวัด)"
+    },
+    {
+      "id": "M9-Q052",
+      "lo": "LO-M9-04",
+      "bloom": "Understand",
+      "difficulty": "Easy",
+      "type": "MC",
+      "question": "สำหรับงานตรวจด้วยสายตา (**Attribute Inspection: Pass / Fail**) ตัวชี้วัดมาตรฐานที่ใช้วัดความสอดคล้องแทน `%GRR` คือค่าใด",
+      "choices": {
+        "A": "$C_{pk}$",
+        "B": "**Kappa ($\\kappa$) และ %Agreement**",
+        "C": "$d_2$",
+        "D": "$A_2$"
+      },
+      "correct": "B",
+      "explanation": "Attribute MSA ใช้ Kappa วัดความเห็นพ้อง"
+    },
+    {
+      "id": "M9-Q053",
+      "lo": "LO-M9-04",
+      "bloom": "Remember",
+      "difficulty": "Easy",
+      "type": "MC",
+      "question": "เกณฑ์ยอมรับของค่า **Kappa ($\\kappa$)** ใน **Attribute MSA** ตามมาตรฐาน AIAG คือข้อใด",
+      "choices": {
+        "A": "$\\kappa < 0.20$",
+        "B": "**$\\kappa \\ge 0.75$ ถือว่าดี (Good Agreement), `< 0.40` ถือว่าแย่ (Poor)**",
+        "C": "$\\kappa = 0$",
+        "D": "$\\kappa > 10$"
+      },
+      "correct": "B",
+      "explanation": "ยิ่งใกล้ `1.0` ยิ่งแปลว่าทุกคนตัดสินใจตรงกัน"
+    },
+    {
+      "id": "M9-Q054",
+      "lo": "LO-M9-04",
+      "bloom": "Apply",
+      "difficulty": "Medium",
+      "type": "MC",
+      "question": "เพื่อแก้ปัญหาคนตรวจสายตาตัดสินใจไม่ตรงกัน (**Attribute Kappa ต่ำ**) ควรทำสิ่งใด",
+      "choices": {
+        "A": "ปิดไฟห้องตรวจ",
+        "B": "**จัดทำ Visual Boundary Samples (ชิ้นงานตัวอย่างขอบเขต Pass/Fail จริง) วางเทียบหน้าจุดตรวจและฝึกอบรม**",
+        "C": "ลดเวลาตรวจเหลือ 1 วินาที",
+        "D": "ให้ตรวจคนเดียวตลอดปี"
+      },
+      "correct": "B",
+      "explanation": "Boundary Samples ช่วยให้ทุกคนมีมาตรฐานอ้างอิงเดียวกัน"
+    },
+    {
+      "id": "M9-Q055",
+      "lo": "LO-M9-04",
+      "bloom": "Understand",
+      "difficulty": "Medium",
+      "type": "MC",
+      "question": "ใน **Workshop Pin OD** หลังใช้ Ratchet Stop จน `X̄_diff` ลดเหลือ `0.0019 mm` ผลลัพธ์ใหม่เป็นอย่างไร",
+      "choices": {
+        "A": "`%GRR` ยังคง `51%`",
+        "B": "**`%GRR` ลดลงเหลือ `< 8%` และ `ndc >= 15` ผ่านเกณฑ์ AIAG พร้อมขึ้น Control Chart!**",
+        "C": "`ndc` ลดเหลือ `1`",
+        "D": "`EV` พุ่งเป็น `0.50`"
+      },
+      "correct": "B",
+      "explanation": "แก้ถูกจุดที่ `AV` ทำให้ระบบวัดผ่านสมบูรณ์"
+    },
+    {
+      "id": "M9-Q056",
+      "lo": "LO-M9-04",
+      "bloom": "Remember",
+      "difficulty": "Easy",
+      "type": "TF",
+      "question": "ใน **Gage R&R Report** กราฟ **Components of Variation** ควรมีแท่ง **Part-to-Part** สูงที่สุดเมื่อเทียบกับแท่ง Repeatability และ Reproducibility",
+      "choices": {
+        "A": "**ถูก (True)**",
+        "B": "ผิด (False)",
+        "C": "-",
+        "D": "-"
+      },
+      "correct": "A",
+      "explanation": "ความแปรปรวนส่วนใหญ่ควรมาจากชิ้นงานจริง ไม่ใช่จากเครื่องวัด"
+    },
+    {
+      "id": "M9-Q057",
+      "lo": "LO-M9-04",
+      "bloom": "Evaluate",
+      "difficulty": "Hard",
+      "type": "MC",
+      "question": "หากวิศวกรพบว่า **ทั้ง `%GRR` ผ่าน (`6%`) และ `ndc = 18`** แต่เมื่อนำเกจไปวัด Master Block พบ **Bias `+0.08 mm`** ควรอนุญาตให้นำเกจไปใช้คุม Control Chart หรือไม่",
+      "choices": {
+        "A": "อนุญาตทันที",
+        "B": "**ไม่อนุญาต! ต้อง Zero / Calibrate แก้ Bias ให้ตรงเป้าก่อน ไม่เช่นนั้น Control Chart จะชี้ค่าเฉลี่ยผิดตำแหน่ง**",
+        "C": "อนุญาตเฉพาะกะดึก",
+        "D": "ใช้ได้เลยถ้า `ndc > 10`"
+      },
+      "correct": "B",
+      "explanation": "Precision ผ่านอย่างเดียวไม่พอ Accuracy (Bias) ต้องผ่านด้วย"
+    },
+    {
+      "id": "M9-Q058",
+      "lo": "LO-M9-04",
+      "bloom": "Understand",
+      "difficulty": "Medium",
+      "type": "MC",
+      "question": "ข้อใดคือ **\"Golden Rule\"** ของความสัมพันธ์ระหว่าง **MSA** กับ **SPC**",
+      "choices": {
+        "A": "ทำ SPC ให้เสร็จก่อนค่อยทำ MSA ปลายปี",
+        "B": "**No Valid SPC Without Valid MSA — ต้องมั่นใจว่าระบบวัดผ่านเกณฑ์ก่อนจึงจะเชื่อถือ Control Chart และ $C_{pk}$ ได้**",
+        "C": "MSA ใช้เฉพาะโรงงานอิเล็กทรอนิกส์",
+        "D": "SPC ไม่ต้องใช้เครื่องวัด"
+      },
+      "correct": "B",
+      "explanation": "รากฐานสำคัญก่อนเข้าสู่กรณีศึกษาจริงใน Module 10"
+    },
+    {
+      "id": "M9-Q059",
+      "lo": "LO-M9-04",
+      "bloom": "Analyze",
+      "difficulty": "Medium",
+      "type": "MC",
+      "question": "ในกราฟ **By Appraiser** ของ Gage R&R Report หากเส้นค่าเฉลี่ยของ Appraiser A, B, C **ไม่ขนานกันและตัดกันไขว้ไปมา** สิ่งนี้บ่งบอกถึงอะไร",
+      "choices": {
+        "A": "ทุกคนวัดเหมือนกัน",
+        "B": "**มี Interaction ระหว่าง Appraiser กับ Part (คนวัดแต่ละคนจับชิ้นงานขนาดเล็ก-ใหญ่ต่างกัน)**",
+        "C": "เกจมี Bias คงที่",
+        "D": "`EV = 0`"
+      },
+      "correct": "B",
+      "explanation": "เรียกว่า Part × Appraiser Interaction"
+    },
+    {
+      "id": "M9-Q060",
+      "lo": "LO-M9-04",
+      "bloom": "Understand",
+      "difficulty": "Easy",
+      "type": "MC",
+      "question": "หลังผ่าน **Module 9 (MSA)** แล้ว ก้าวสุดท้ายใน **Module 10 (Industrial Case Study)** เราจะนำความรู้ทั้งหมดไปใช้ทำอะไร",
+      "choices": {
+        "A": "เรียนทฤษฎีซ้ำเดิม",
+        "B": "**ลงสนามวิเคราะห์ 4 กรณีศึกษาอุตสาหกรรมจริงมาตรฐาน AIAG (`Machining X̄-R + Cpk`, `Assembly I-MR`, `Defect p/u`, `PPAP Ppk Release`) ครบวงจร!**",
+        "C": "ออกแบบโลโก้บริษัท",
+        "D": "คำนวณเงินเดือน"
+      },
+      "correct": "B",
+      "explanation": "ปิดท้ายหลักสูตรด้วยการบูรณาการ Module 1–9 เข้าด้วยกัน"
+    }
+  ],
+  "workshops": {
+    "gageRrStudy": [
+      {
+        "Part_ID": "P-01",
+        "Appraiser": "Appraiser_A",
+        "Trial_1_mm": "11.9640",
+        "Trial_2_mm": "11.9660",
+        "Trial_3_mm": "11.9650",
+        "Row_Mean_mm": "11.9650",
+        "Row_Range_mm": "0.0020"
+      },
+      {
+        "Part_ID": "P-01",
+        "Appraiser": "Appraiser_B",
+        "Trial_1_mm": "11.9420",
+        "Trial_2_mm": "11.9440",
+        "Trial_3_mm": "11.9430",
+        "Row_Mean_mm": "11.9430",
+        "Row_Range_mm": "0.0020"
+      },
+      {
+        "Part_ID": "P-01",
+        "Appraiser": "Appraiser_C",
+        "Trial_1_mm": "11.9670",
+        "Trial_2_mm": "11.9660",
+        "Trial_3_mm": "11.9680",
+        "Row_Mean_mm": "11.9670",
+        "Row_Range_mm": "0.0020"
+      },
+      {
+        "Part_ID": "P-02",
+        "Appraiser": "Appraiser_A",
+        "Trial_1_mm": "11.9790",
+        "Trial_2_mm": "11.9770",
+        "Trial_3_mm": "11.9780",
+        "Row_Mean_mm": "11.9780",
+        "Row_Range_mm": "0.0020"
+      },
+      {
+        "Part_ID": "P-02",
+        "Appraiser": "Appraiser_B",
+        "Trial_1_mm": "11.9570",
+        "Trial_2_mm": "11.9550",
+        "Trial_3_mm": "11.9560",
+        "Row_Mean_mm": "11.9560",
+        "Row_Range_mm": "0.0020"
+      },
+      {
+        "Part_ID": "P-02",
+        "Appraiser": "Appraiser_C",
+        "Trial_1_mm": "11.9790",
+        "Trial_2_mm": "11.9810",
+        "Trial_3_mm": "11.9800",
+        "Row_Mean_mm": "11.9800",
+        "Row_Range_mm": "0.0020"
+      },
+      {
+        "Part_ID": "P-03",
+        "Appraiser": "Appraiser_A",
+        "Trial_1_mm": "11.9850",
+        "Trial_2_mm": "11.9860",
+        "Trial_3_mm": "11.9840",
+        "Row_Mean_mm": "11.9850",
+        "Row_Range_mm": "0.0020"
+      },
+      {
+        "Part_ID": "P-03",
+        "Appraiser": "Appraiser_B",
+        "Trial_1_mm": "11.9630",
+        "Trial_2_mm": "11.9650",
+        "Trial_3_mm": "11.9610",
+        "Row_Mean_mm": "11.9630",
+        "Row_Range_mm": "0.0040"
+      },
+      {
+        "Part_ID": "P-03",
+        "Appraiser": "Appraiser_C",
+        "Trial_1_mm": "11.9870",
+        "Trial_2_mm": "11.9860",
+        "Trial_3_mm": "11.9870",
+        "Row_Mean_mm": "11.9867",
+        "Row_Range_mm": "0.0010"
+      },
+      {
+        "Part_ID": "P-04",
+        "Appraiser": "Appraiser_A",
+        "Trial_1_mm": "11.9910",
+        "Trial_2_mm": "11.9920",
+        "Trial_3_mm": "11.9930",
+        "Row_Mean_mm": "11.9920",
+        "Row_Range_mm": "0.0020"
+      },
+      {
+        "Part_ID": "P-04",
+        "Appraiser": "Appraiser_B",
+        "Trial_1_mm": "11.9690",
+        "Trial_2_mm": "11.9700",
+        "Trial_3_mm": "11.9710",
+        "Row_Mean_mm": "11.9700",
+        "Row_Range_mm": "0.0020"
+      },
+      {
+        "Part_ID": "P-04",
+        "Appraiser": "Appraiser_C",
+        "Trial_1_mm": "11.9950",
+        "Trial_2_mm": "11.9940",
+        "Trial_3_mm": "11.9930",
+        "Row_Mean_mm": "11.9940",
+        "Row_Range_mm": "0.0020"
+      },
+      {
+        "Part_ID": "P-05",
+        "Appraiser": "Appraiser_A",
+        "Trial_1_mm": "11.9990",
+        "Trial_2_mm": "11.9980",
+        "Trial_3_mm": "11.9970",
+        "Row_Mean_mm": "11.9980",
+        "Row_Range_mm": "0.0020"
+      },
+      {
+        "Part_ID": "P-05",
+        "Appraiser": "Appraiser_B",
+        "Trial_1_mm": "11.9770",
+        "Trial_2_mm": "11.9760",
+        "Trial_3_mm": "11.9750",
+        "Row_Mean_mm": "11.9760",
+        "Row_Range_mm": "0.0020"
+      },
+      {
+        "Part_ID": "P-05",
+        "Appraiser": "Appraiser_C",
+        "Trial_1_mm": "11.9990",
+        "Trial_2_mm": "12.0000",
+        "Trial_3_mm": "12.0010",
+        "Row_Mean_mm": "12.0000",
+        "Row_Range_mm": "0.0020"
+      },
+      {
+        "Part_ID": "P-06",
+        "Appraiser": "Appraiser_A",
+        "Trial_1_mm": "12.0030",
+        "Trial_2_mm": "12.0020",
+        "Trial_3_mm": "12.0040",
+        "Row_Mean_mm": "12.0030",
+        "Row_Range_mm": "0.0020"
+      },
+      {
+        "Part_ID": "P-06",
+        "Appraiser": "Appraiser_B",
+        "Trial_1_mm": "11.9810",
+        "Trial_2_mm": "11.9790",
+        "Trial_3_mm": "11.9830",
+        "Row_Mean_mm": "11.9810",
+        "Row_Range_mm": "0.0040"
+      },
+      {
+        "Part_ID": "P-06",
+        "Appraiser": "Appraiser_C",
+        "Trial_1_mm": "12.0050",
+        "Trial_2_mm": "12.0060",
+        "Trial_3_mm": "12.0040",
+        "Row_Mean_mm": "12.0050",
+        "Row_Range_mm": "0.0020"
+      },
+      {
+        "Part_ID": "P-07",
+        "Appraiser": "Appraiser_A",
+        "Trial_1_mm": "12.0110",
+        "Trial_2_mm": "12.0090",
+        "Trial_3_mm": "12.0100",
+        "Row_Mean_mm": "12.0100",
+        "Row_Range_mm": "0.0020"
+      },
+      {
+        "Part_ID": "P-07",
+        "Appraiser": "Appraiser_B",
+        "Trial_1_mm": "11.9890",
+        "Trial_2_mm": "11.9870",
+        "Trial_3_mm": "11.9880",
+        "Row_Mean_mm": "11.9880",
+        "Row_Range_mm": "0.0020"
+      },
+      {
+        "Part_ID": "P-07",
+        "Appraiser": "Appraiser_C",
+        "Trial_1_mm": "12.0110",
+        "Trial_2_mm": "12.0120",
+        "Trial_3_mm": "12.0120",
+        "Row_Mean_mm": "12.0117",
+        "Row_Range_mm": "0.0010"
+      },
+      {
+        "Part_ID": "P-08",
+        "Appraiser": "Appraiser_A",
+        "Trial_1_mm": "12.0150",
+        "Trial_2_mm": "12.0170",
+        "Trial_3_mm": "12.0160",
+        "Row_Mean_mm": "12.0160",
+        "Row_Range_mm": "0.0020"
+      },
+      {
+        "Part_ID": "P-08",
+        "Appraiser": "Appraiser_B",
+        "Trial_1_mm": "11.9930",
+        "Trial_2_mm": "11.9950",
+        "Trial_3_mm": "11.9940",
+        "Row_Mean_mm": "11.9940",
+        "Row_Range_mm": "0.0020"
+      },
+      {
+        "Part_ID": "P-08",
+        "Appraiser": "Appraiser_C",
+        "Trial_1_mm": "12.0190",
+        "Trial_2_mm": "12.0170",
+        "Trial_3_mm": "12.0180",
+        "Row_Mean_mm": "12.0180",
+        "Row_Range_mm": "0.0020"
+      },
+      {
+        "Part_ID": "P-09",
+        "Appraiser": "Appraiser_A",
+        "Trial_1_mm": "12.0240",
+        "Trial_2_mm": "12.0250",
+        "Trial_3_mm": "12.0230",
+        "Row_Mean_mm": "12.0240",
+        "Row_Range_mm": "0.0020"
+      },
+      {
+        "Part_ID": "P-09",
+        "Appraiser": "Appraiser_B",
+        "Trial_1_mm": "12.0020",
+        "Trial_2_mm": "12.0040",
+        "Trial_3_mm": "12.0000",
+        "Row_Mean_mm": "12.0020",
+        "Row_Range_mm": "0.0040"
+      },
+      {
+        "Part_ID": "P-09",
+        "Appraiser": "Appraiser_C",
+        "Trial_1_mm": "12.0260",
+        "Trial_2_mm": "12.0250",
+        "Trial_3_mm": "12.0270",
+        "Row_Mean_mm": "12.0260",
+        "Row_Range_mm": "0.0020"
+      },
+      {
+        "Part_ID": "P-10",
+        "Appraiser": "Appraiser_A",
+        "Trial_1_mm": "12.0330",
+        "Trial_2_mm": "12.0320",
+        "Trial_3_mm": "12.0310",
+        "Row_Mean_mm": "12.0320",
+        "Row_Range_mm": "0.0020"
+      },
+      {
+        "Part_ID": "P-10",
+        "Appraiser": "Appraiser_B",
+        "Trial_1_mm": "12.0110",
+        "Trial_2_mm": "12.0100",
+        "Trial_3_mm": "12.0090",
+        "Row_Mean_mm": "12.0100",
+        "Row_Range_mm": "0.0020"
+      },
+      {
+        "Part_ID": "P-10",
+        "Appraiser": "Appraiser_C",
+        "Trial_1_mm": "12.0330",
+        "Trial_2_mm": "12.0350",
+        "Trial_3_mm": "12.0340",
+        "Row_Mean_mm": "12.0340",
+        "Row_Range_mm": "0.0020"
+      }
+    ]
+  },
+  "resourcesMarkdown": "# Module 9 Quick Reference: Cheat Sheet & Glossary\n\nเอกสารสรุปสำหรับปุ่ม **`Resources`** ประจำ Module 9 (`MSA Connection to SPC`: `Why MSA Before SPC`, `Gage R&R`, `Bias / Linearity / Stability` & `Attribute Kappa`)\n\n---\n\n## 1. สมการหลัก & กฎความละเอียด\n$$\\sigma^2_{\\text{observed}} = \\sigma^2_{\\text{part}} + \\sigma^2_{\\text{gage}}$$\n- **10-to-1 Resolution Rule:** ความละเอียดเครื่องวัด (`Resolution`) ต้อง $\\le \\frac{1}{10} \\times \\text{Tolerance}$\n\n---\n\n## 2. เกณฑ์ตัดสิน Gage R&R (AIAG MSA 4th Edition)\n\n| ตัวชี้วัด | สูตร | ผ่าน (`Acceptable`) | มีเงื่อนไข (`Marginal`) | ไม่ผ่าน (`Unacceptable`) |\n|---|---|---|---|---|\n| **`%GRR (%SV)`** *(คุม SPC)* | $\\frac{\\text{GRR}}{\\text{TV}} \\times 100\\%$ | **`< 10%`** | `10% – 30%` | **`> 30%`** |\n| **`%Tolerance`** *(คัด Spec)* | $\\frac{6 \\times \\text{GRR}}{\\text{USL} - \\text{LSL}} \\times 100\\%$ | **`< 10%`** | `10% – 30%` | **`> 30%`** |\n| **`ndc`** *(แยกกลุ่ม)* | $\\text{int}\\!\\left(1.41 \\times \\frac{\\text{PV}}{\\text{GRR}}\\right)$ | **`>= 5`** | `3 – 4` | **`< 5`** |\n\n- **ถ้า `EV > AV`:** ซ่อม/ปรับปรุงตัวเครื่องวัด, Fixture วัด, หรือเพิ่มความละเอียดเกจ\n- **ถ้า `AV > EV`:** ปรับมาตรฐานวิธีจับวัด (`WI`), ใช้ **Ratchet Stop Micrometer**, และฝึก Appraiser\n\n---\n\n## 3. Accuracy: Bias, Linearity, Stability & Attribute Kappa\n- **Bias:** $\\bar{X}_{\\text{obs}} - \\text{Reference}$ (เลข `0` ต้องอยู่ใน `95% CI`)\n- **Linearity:** ตรวจ Bias ด้วย Master **5 ขนาด** ครอบคลุม Operating Range (Slope ควรใกล้ `0`)\n- **Stability:** วัด Master Check Standard ทุกกะ/วัน พล็อตลง **$\\bar{X}$-$R$ Control Chart**\n- **Attribute MSA (`Kappa`):** $\\kappa \\ge 0.75$ (Good) | $< 0.40$ (Poor — ใช้ Visual Boundary Samples)\n\n---\n\n## 4. อภิธานศัพท์ (Bilingual Glossary)\n\n| Term (EN) | คำศัพท์ / ความหมาย (TH) |\n|---|---|\n| **MSA (Measurement Systems Analysis)** | การวิเคราะห์ความสามารถและความน่าเชื่อถือของระบบการวัด |\n| **Repeatability (`EV`)** | ความแปรปรวนเมื่อคนเดิม เกจเดิม วัดชิ้นเดิมซ้ำหลายครั้ง |\n| **Reproducibility (`AV`)** | ความแปรปรวนของค่าเฉลี่ยระหว่างผู้วัดต่างคนกัน |\n| **`ndc` (Number of Distinct Categories)** | จำนวนกลุ่มข้อมูลที่ระบบวัดสามารถแยกแยะออกจากกันได้ (`>= 5` สำหรับ SPC) |\n| **Bias** | ผลต่างเชิงระบบระหว่างค่าเฉลี่ยที่วัดได้กับค่ามาตรฐานอ้างอิง |\n| **Linearity** | ความคงที่ของค่า Bias ตลอดช่วงการใช้งานของเครื่องวัด |\n| **Stability** | ความสม่ำเสมอของระบบการวัดเมื่อเวลาผ่านไป |\n| **Kappa ($\\kappa$)** | ดัชนีวัดความเห็นพ้องของการตรวจแบบ Attribute (Pass/Fail) |\n"
+}
