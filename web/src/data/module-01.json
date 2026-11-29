@@ -72,7 +72,7 @@
       "voiceover": {
         "audioId": "AUD-M1L1-S01",
         "audioFile": "/audio/module-01/AUD-M1L1-S01.mp3",
-        "duration": "25 sec",
+        "duration": "22 sec",
         "displayScriptTh": "ยินดีต้อนรับเข้าสู่ Module ที่ 1 พื้นฐานสถิติสำหรับงานวิศวกรรมการผลิต ในโรงงานอุตสาหกรรม ไม่ว่าเครื่องจักรจะใหม่แค่ไหน หรือช่างจะเก่งเพียงใด ไม่มีกระบวนการผลิตไหนที่ทำชิ้นงานออกมาได้เท่ากันเป๊ะร้อยเปอร์เซ็นต์ทุกชิ้น ความแตกต่างเล็กๆ น้อยๆ ตามธรรมชาตินี้ เราเรียกว่า ความแปรปรวน หรือ Variation",
         "ttsCleanTh": "ยินดีต้อนรับเข้าสู่ โมดูลที่ 1 พื้นฐานสถิติสำหรับงานวิศวกรรมการผลิต, ในโรงงานอุตสาหกรรม ไม่ว่าเครื่องจักรจะใหม่แค่ไหน หรือช่างจะเก่งเพียงใด ไม่มีกระบวนการผลิตไหนที่ทำชิ้นงานออกมาได้เท่ากันเป๊ะร้อยเปอร์เซ็นต์ทุกชิ้น, ความแตกต่างเล็กๆ น้อยๆ ตามธรรมชาตินี้ เราเรียกว่า ความแปรปรวน หรือ แวริเอชั่น",
         "enReference": "Welcome to Module 1: Statistics Foundation for Manufacturing. In manufacturing, no process produces exactly the same result every time. These natural differences are called VARIATION."
@@ -94,7 +94,7 @@
       "voiceover": {
         "audioId": "AUD-M1L1-S02",
         "audioFile": "/audio/module-01/AUD-M1L1-S02.mp3",
-        "duration": "35 sec",
+        "duration": "26 sec",
         "displayScriptTh": "เวลาหน้างานเกิดปัญหา หลายคนมักใช้ประสบการณ์หรือความรู้สึกเดาว่า \"สงสัยเป็นที่เครื่องนี้\" หรือ \"น่าจะเป็นเพราะล็อตวัตถุดิบ\" แต่ในโรงงานยุคใหม่ การตัดสินใจด้วย Data-Driven Decision คือการใช้ตัวเลขและหลักฐานทางสถิติมายืนยันก่อนลงมือแก้ เพื่อไม่ให้แก้ปัญหาผิดจุด เสียเวลา และเสียต้นทุนฟรี ลองคลิกดูจุดสำคัญทั้ง 3 จุดบนหน้าจอได้เลย",
         "ttsCleanTh": "เวลาหน้างานเกิดปัญหา หลายคนมักใช้ประสบการณ์หรือความรู้สึกเดาว่า สงสัยเป็นที่เครื่องนี้ หรือ น่าจะเป็นเพราะล็อตวัตถุดิบ, แต่ในโรงงานยุคใหม่ การตัดสินใจด้วย เดต้า ดริฟเว่น ดีซิชั่น คือการใช้ตัวเลขและหลักฐานทางสถิติมายืนยันก่อนลงมือแก้ เพื่อไม่ให้แก้ปัญหาผิดจุด เสียเวลา และเสียต้นทุนฟรี, ลองคลิกดูจุดสำคัญทั้ง 3 จุดบนหน้าจอได้เลย",
         "enReference": "Instead of relying on gut feelings, data-driven decision-making uses statistical evidence to pinpoint root causes, avoid trial-and-error waste, and shift from reactive firefighting to proactive control."
@@ -118,7 +118,7 @@
       "voiceover": {
         "audioId": "AUD-M1L1-S03",
         "audioFile": "/audio/module-01/AUD-M1L1-S03.mp3",
-        "duration": "45 sec",
+        "duration": "35 sec",
         "displayScriptTh": "ทำไมผู้บริหารถึงให้ความสำคัญกับสถิติ? คำตอบอยู่ที่ COPQ หรือ Cost of Poor Quality — ต้นทุนความสูญเสียจากคุณภาพต่ำ ของเสียที่เราเห็นชัดๆ คือ งานทิ้ง Scrap หรืองานซ่อม Rework แต่มันยังมีต้นทุนที่ซ่อนอยู่ใต้น้ำ เช่น ค่าแรงคัดแยก Sorting, เครื่องจักรเสียโอกาสผลิต, ค่าเคลมลูกค้า และความน่าเชื่อถือที่เสียไป ลองดูแบบจำลองในหน้าถัดไปของโรงงานหนึ่ง เพื่อดูว่าโรงงานจะอยู่ในสภาวะแบบไหน เมื่อมีการสูญเสียเกิดขึ้น",
         "ttsCleanTh": "ทำไมผู้บริหารถึงให้ความสำคัญกับสถิติ, คำตอบอยู่ที่ ซีโอพีคิว หรือ คอสต์ ออฟ พัวร์ ควอลิตี้ ต้นทุนความสูญเสียจากคุณภาพต่ำ, ของเสียที่เราเห็นชัดๆ คือ งานทิ้ง สแครป หรืองานซ่อม รีเวิร์ค, แต่มันยังมีต้นทุนที่ซ่อนอยู่ใต้น้ำ เช่น ค่าแรงคัดแยก ซอร์ตติ้ง เครื่องจักรเสียโอกาสผลิต ค่าเคลมลูกค้า และความน่าเชื่อถือที่เสียไป, ลองดูแบบจำลองในหน้าถัดไปของโรงงานหนึ่ง เพื่อดูว่าโรงงานจะอยู่ในสภาวะแบบไหน เมื่อมีการสูญเสียเกิดขึ้น",
         "enReference": "Cost of Poor Quality includes visible scrap and rework, plus hidden costs like sorting labor, lost capacity, warranty claims, and customer dissatisfaction. Let's look at the model of a factory on the next page to see how the factory's operating condition changes when losses occur"
@@ -143,7 +143,7 @@
       "voiceover": {
         "audioId": "AUD-M1L1-S04",
         "audioFile": "/audio/module-01/AUD-M1L1-S04.mp3",
-        "duration": "50 sec",
+        "duration": "37 sec",
         "displayScriptTh": "ลองดูตัวอย่างจริงในโรงงาน สมมติเรากลึงเพลาขนาดเป้าหมาย 50.00 มิลลิเมตร แม้เครื่องจักรจะเดินนิ่งดี วัดออกมาแต่ละชิ้นก็จะได้ 49.99, 50.01, 50.00 ไม่ซ้ำกันเลย ความแปรปรวนเหล่านี้มาจาก 6 ปัจจัยหลัก หรือ 5M1E ได้แก่ วัตถุดิบ, เครื่องจักร, วิธีการทำงาน, พนักงาน, ระบบการวัด และสภาพแวดล้อม ในหน้าถัดไปจะเป็นการจำลอง ผลกระทบของ 5M1E ต่อกระบวนการผลิต โดยลองสลับเปลี่ยนปัจจัย แล้วลองสังเกตดูว่าอัตราของเสียเปลี่ยนแปลงอย่างไร",
         "ttsCleanTh": "ลองดูตัวอย่างจริงในโรงงาน, สมมติเรากลึงเพลาขนาดเป้าหมาย 50 มิลลิเมตร แม้เครื่องจักรจะเดินนิ่งดี วัดออกมาแต่ละชิ้นก็จะได้ 49.99, 50.01, 50.00 ไม่ซ้ำกันเลย, ความแปรปรวนเหล่านี้มาจาก 6 ปัจจัยหลัก หรือ ห้าเอ็ม หนึ่งอี ได้แก่ วัตถุดิบ เครื่องจักร วิธีการทำงาน พนักงาน ระบบการวัด และสภาพแวดล้อม, ในหน้าถัดไปจะเป็นการจำลอง ผลกระทบของ ห้าเอ็ม หนึ่งอี ต่อกระบวนการผลิต โดยลองสลับเปลี่ยนปัจจัย แล้วลองสังเกตดูว่าอัตราของเสียเปลี่ยนแปลงอย่างไร",
         "enReference": "Consider a shaft with a target diameter of 50 millimeters. Even when stable, measurements fluctuate due to materials, machines, methods, manpower, measurement systems, and environment. Experiment with the Variation Explorer below."
@@ -165,7 +165,7 @@
       "voiceover": {
         "audioId": "AUD-M1L1-S05",
         "audioFile": "/audio/module-01/AUD-M1L1-S05.mp3",
-        "duration": "35 sec",
+        "duration": "24 sec",
         "displayScriptTh": "และนี่คือหัวใจของ Statistical Thinking หรือการคิดเชิงสถิติ สถิติช่วยให้เราแปลงข้อมูลดิบเป็นข้อมูลที่มีความหมาย และทำให้วิศวกร แยกแยะและสามารถเข้าใจในกระบวนการได้ว่าความแปรปรวนแบบไหนคือความแปรปรวนปกติของเครื่องจักร และแบบไหนคือความผิดปกติที่ต้องรีบหยุดเช็ค เพื่อไม่ให้ปรับเครื่องมั่วจนกระบวนการยิ่งแกว่ง",
         "ttsCleanTh": "และนี่คือหัวใจของ สแตทิสติคอล ทิงกิ้ง หรือการคิดเชิงสถิติ, สถิติช่วยให้เราแปลงข้อมูลดิบเป็นข้อมูลที่มีความหมาย, และทำให้วิศวกรแยกแยะและสามารถเข้าใจในกระบวนการได้ว่าความแปรปรวนแบบไหนคือความแปรปรวนปกติของเครื่องจักร และแบบไหนคือความผิดปกติที่ต้องรีบหยุดเช็ค เพื่อไม่ให้ปรับเครื่องมั่วจนกระบวนการยิ่งแกว่ง",
         "enReference": "Statistical Thinking helps us transform raw data into meaningful information. It enables engineers to understand process behavior and distinguish between normal process variation, which is inherent in the process, and abnormal variation that signals a problem requiring immediate investigation. This helps prevent unnecessary machine adjustments that can actually increase variation and make the process less stable"
@@ -185,7 +185,7 @@
       "voiceover": {
         "audioId": "AUD-M1L1-S06",
         "audioFile": "/audio/module-01/AUD-M1L1-S06.mp3",
-        "duration": "20 sec",
+        "duration": "12 sec",
         "displayScriptTh": "ก่อนจะไปบทต่อไป มาลองเช็คความเข้าใจสั้นๆ 2 ข้อเกี่ยวกับ Statistical Thinking และ COPQ กัน เลือกคำตอบที่คิดว่าใช่ที่สุดแล้วกดส่งคำตอบได้เลย",
         "ttsCleanTh": "ก่อนจะไปบทต่อไป มาลองเช็คความเข้าใจสั้นๆ 2 ข้อเกี่ยวกับ สแตทิสติคอล ทิงกิ้ง และ ซีโอพีคิว กัน เลือกคำตอบที่คิดว่าใช่ที่สุดแล้วกดส่งคำตอบได้เลย",
         "enReference": "Let us check your understanding of Statistical Thinking and COPQ with two quick questions before moving to Lesson 2. ---"
@@ -208,7 +208,7 @@
       "voiceover": {
         "audioId": "AUD-M1L2-S01",
         "audioFile": "/audio/module-01/AUD-M1L2-S01.mp3",
-        "duration": "35 sec",
+        "duration": "27 sec",
         "displayScriptTh": "ข้อมูลในโรงงานแบ่งออกเป็น 2 ตระกูลใหญ่ๆ ที่ต้องแยกให้ออกตั้งแต่ต้น คือ Variable Data และ Attribute Data Variable Data คือข้อมูลที่ได้จากการวัดค่าจริง เช่น ความยาว น้ำหนัก แรงบิด หรืออุณหภูมิ ส่วน Attribute Data คือข้อมูลที่ได้จากการนับหรือการตัดสิน เช่น ผ่าน-ไม่ผ่าน, รอยขีดข่วน, หรือจำนวนชิ้นงานเสีย",
         "ttsCleanTh": "ข้อมูลในโรงงานแบ่งออกเป็น 2 ตระกูลใหญ่ๆ ที่ต้องแยกให้ออกตั้งแต่ต้น คือ แวริเอเบิล เดต้า และ แอททริบิวต์ เดต้า, แวริเอเบิล เดต้า คือข้อมูลที่ได้จากการวัดค่าจริง เช่น ความยาว น้ำหนัก แรงบิด หรืออุณหภูมิ, ส่วน แอททริบิวต์ เดต้า คือข้อมูลที่ได้จากการนับหรือการตัดสิน เช่น ผ่านหรือไม่ผ่าน รอยขีดข่วน หรือจำนวนชิ้นงานเสีย",
         "enReference": "Manufacturing data fall into two main categories: variable data measured on a scale such as diameter or torque, and attribute data classified or counted such as pass-fail or defect counts."
@@ -231,7 +231,7 @@
       "voiceover": {
         "audioId": "AUD-M1L2-S02",
         "audioFile": "/audio/module-01/AUD-M1L2-S02.mp3",
-        "duration": "35 sec",
+        "duration": "28 sec",
         "displayScriptTh": "มาดูความละเอียดลงไปอีกขั้น Continuous Data คือข้อมูลต่อเนื่องที่ซอยละเอียดเป็นทศนิยมได้เรื่อยๆ ตามความละเอียดของเครื่องมือวัด เช่น 50.012 มิลลิเมตร ส่วน Discrete / Attribute Data (ข้อมูลเชิงคุณลักษณะหรือจำนวนนับ) คือข้อมูลเชิงคุณลักษณะที่เป็นจำนวนนับเต็มหน่วย หรือเป็นหมวดหมู่ชัดเจน เช่น พบจุดเสีย 0, 1, 2 จุด ไม่สามารถมี 1.5 จุดได้",
         "ttsCleanTh": "มาดูความละเอียดลงไปอีกขั้น, คอนทินิวอัส เดต้า คือข้อมูลต่อเนื่องที่ซอยละเอียดเป็นทศนิยมได้เรื่อยๆ ตามความละเอียดของเครื่องมือวัด เช่น 50.012 มิลลิเมตร, ส่วน ดีสครีต เดต้า หรือ แอททริบิวต์ เดต้า คือข้อมูลเชิงคุณลักษณะที่เป็นจำนวนนับเต็มหน่วย หรือเป็นหมวดหมู่ชัดเจน เช่น พบจุดเสีย 0, 1, 2 จุด ไม่สามารถมี 1.5 จุดได้",
         "enReference": "Continuous data can take any value along a measurement continuum depending on gauge resolution, whereas attribute data consist of countable whole numbers or distinct categories."
@@ -253,7 +253,7 @@
       "voiceover": {
         "audioId": "AUD-M1L2-S03",
         "audioFile": "/audio/module-01/AUD-M1L2-S03.mp3",
-        "duration": "55 sec",
+        "duration": "42 sec",
         "displayScriptTh": "นอกจากแยก Variable กับ Attribute แล้ว วิศวกรต้องรู้จักมาตราการวัด 4 ระดับ หรือ NOIR ด้วย หนึ่ง Nominal คือแค่ชื่อหรือป้ายกำกับ เช่น เลข Cavity 1, 2, 3, 4 อันนี้ห้ามจับมาหาค่าเฉลี่ยเด็ดขาด! สอง Ordinal คือเรียงลำดับได้ เช่น เกรดสวย-พอใช้-แย่ แต่ระยะห่างแต่ละเกรดไม่เท่ากัน สาม Interval มีช่วงห่างเท่ากัน แต่ไม่มีศูนย์แท้ เช่น อุณหภูมิ 0 องศาเซลเซียส ไม่ได้แปลว่าไม่มีความร้อน สี่ Ratio มีศูนย์แท้ วัดได้ทั้งความยาว น้ำหนัก แรงบิด และคำนวณสถิติได้ครบทุกตัว",
         "ttsCleanTh": "นอกจากแยก แวริเอเบิล กับ แอททริบิวต์ แล้ว วิศวกรต้องรู้จักมาตราการวัด 4 ระดับด้วย, หนึ่ง นอมินัล คือแค่ชื่อหรือป้ายกำกับ เช่น เลข คาวิตี้ 1 2 3 4 อันนี้ห้ามจับมาหาค่าเฉลี่ยเด็ดขาด, สอง ออดินัล คือเรียงลำดับได้ เช่น เกรดสวย พอใช้ แย่ แต่ระยะห่างแต่ละเกรดไม่เท่ากัน, สาม อินเทอร์วัล มีช่วงห่างเท่ากัน แต่ไม่มีศูนย์แท้ เช่น อุณหภูมิ 0 องศาเซลเซียส ไม่ได้แปลว่าไม่มีความร้อน, สี่ เรโช มีศูนย์แท้ วัดได้ทั้งความยาว น้ำหนัก แรงบิด และคำนวณสถิติได้ครบทุกตัว",
         "enReference": "Measurement scales determine which statistical operations are valid: Nominal labels without order, Ordinal ranks without equal intervals, Interval scales with arbitrary zero like Celsius, and Ratio scales with a true zero like millimeters and grams."
@@ -276,7 +276,7 @@
       "voiceover": {
         "audioId": "AUD-M1L2-S04",
         "audioFile": "/audio/module-01/AUD-M1L2-S04.mp3",
-        "duration": "30 sec",
+        "duration": "17 sec",
         "displayScriptTh": "ถึงเวลาลงมือทำ Workshop 1 : การจำแนกข้อมูล แล้ว ลองจำแนกข้อมูลจริงจากโรงงานลงในหมวด Variable หรือ Attribute พร้อมระบุ Measurement Scale ให้ถูกต้อง ทำความคุ้นเคยกับตัวอย่างจริงหน้างาน แล้วดูผลเฉลยกัน",
         "ttsCleanTh": "ถึงเวลาลงมือทำ เวิร์คช็อป หนึ่ง การจำแนกข้อมูล แล้ว, ลองจำแนกข้อมูลจริงจากโรงงานลงในหมวด แวริเอเบิล หรือ แอททริบิวต์ พร้อมระบุระดับมาตราการวัดให้ถูกต้อง ทำความคุ้นเคยกับตัวอย่างจริงหน้างาน แล้วดูผลเฉลยกัน",
         "enReference": "Now complete Workshop 1 : Data Classification by classifying real manufacturing items into Variable or Attribute data and matching their measurement scales."
@@ -299,7 +299,7 @@
       "voiceover": {
         "audioId": "AUD-M1L2-S05",
         "audioFile": "/audio/module-01/AUD-M1L2-S05.mp3",
-        "duration": "40 sec",
+        "duration": "34 sec",
         "displayScriptTh": "จุดที่วิศวกรมักพลาดบ่อยๆ คือ ข้อแรก Go/No-Go Gauge แม้จะเช็คขนาดเพลา แต่ผลที่บันทึกคือ \"ผ่าน หรือ ไม่ผ่าน\" จึงถือเป็น Attribute Nominal ไม่ใช่ Variable ข้อสอง หมายเลข Cavity ที่เป็นแค่ชื่อเรียกหลุมแม่พิมพ์ ไม่ใช่ตัวเลขสำหรับนำมาบวกลบหาค่าเฉลี่ย และข้อสาม อุณหภูมิเตาอบ หลายคนคิดว่าเป็น Ratio Scale แต่แท้จริงเป็น Interval Scale เพราะศูนย์องศาเซลเซียส ไม่ใช่ศูนย์แท้ทางความร้อน จึงเปรียบเทียบสัดส่วนกี่เท่าไม่ได้",
         "ttsCleanTh": "จุดที่วิศวกรมักพลาดบ่อยๆ คือ ข้อแรก โก โนโก เกจ แม้จะเช็คขนาดเพลา แต่ผลที่บันทึกคือ ผ่าน หรือ ไม่ผ่าน จึงถือเป็น แอททริบิวต์ นอมินัล ไม่ใช่ แวริเอเบิล, ข้อสอง หมายเลข คาวิตี้ ที่เป็นแค่ชื่อเรียกหลุมแม่พิมพ์ ไม่ใช่ตัวเลขสำหรับนำมาบวกลบหาค่าเฉลี่ย, และข้อสาม อุณหภูมิเตาอบ หลายคนคิดว่าเป็น เรโช สเกล แต่แท้จริงเป็น อินเทอร์วัล สเกล เพราะศูนย์องศาเซลเซียส ไม่ใช่ศูนย์แท้ทางความร้อน จึงเปรียบเทียบสัดส่วนกี่เท่าไม่ได้",
         "enReference": "Watch out for common traps: First, Go/No-Go gauge results are Attribute Nominal even when checking dimensions, because the record is Pass/Fail rather than a measured continuous value. Second, mold cavity numbers are labels (Nominal) rather than numbers for calculating averages. Third, oven temperature in Celsius is an Interval Scale rather than a Ratio Scale, because 0°C is not an absolute zero temperature and ratios cannot be computed."
@@ -319,7 +319,7 @@
       "voiceover": {
         "audioId": "AUD-M1L2-S06",
         "audioFile": "/audio/module-01/AUD-M1L2-S06.mp3",
-        "duration": "20 sec",
+        "duration": "14 sec",
         "displayScriptTh": "สรุปสั้นๆ ก่อนเลือกใช้กราฟหรือ Control Chart ในบทหลังๆ: ให้ถามตัวเองเสมอว่า ข้อมูลนี้วัดค่าได้ (Variable) หรือนับเอา (Attribute) ลองตอบคำถามทบทวน 2 ข้อเพื่อไปต่อ",
         "ttsCleanTh": "สรุปสั้นๆ ก่อนเลือกใช้กราฟหรือ คอนโทรล ชาร์ท ในบทหลังๆ, ให้ถามตัวเองเสมอว่า ข้อมูลนี้วัดค่าได้แบบ แวริเอเบิล หรือนับเอาแบบ แอททริบิวต์, ลองตอบคำถามทบทวน 2 ข้อเพื่อไปต่อ",
         "enReference": "Before choosing any statistical tool or control chart, always identify whether your data are variable or attribute. Complete the two check questions to unlock Lesson 3. ---"
@@ -343,7 +343,7 @@
       "voiceover": {
         "audioId": "AUD-M1L3-S01",
         "audioFile": "/audio/module-01/AUD-M1L3-S01.mp3",
-        "duration": "40 sec",
+        "duration": "30 sec",
         "displayScriptTh": "เมื่อมีข้อมูลเยอะๆ เราต้องย่อให้เหลือตัวเลขสำคัญไม่กี่ตัวเพื่ออ่านภาพรวม ตัวแรกคือ Mean หรือค่าเฉลี่ย ($\\bar{X}$) ใช้บอกตำแหน่งศูนย์กลางของกระบวนการ แต่ข้อควรระวังสำคัญคือ Mean ไวต่อค่าผิดปกติ (Outlier) มาก ถ้ามีชิ้นงานเพี้ยนหลุดไป 1 ชิ้น ค่าเฉลี่ยจะถูกดึงเอียงตามทันที เรามาลองดูในแบบจำลองผลกระทบของ Outlier ต่อค่าเฉลี่ย โดยให้เลือกชิ้นงาน และลองปรับค่า แล้วดูผลกระทบ จะมีผลกระทบต่อค่าเฉลี่ยมากน้อยเท่าไร",
         "ttsCleanTh": "เมื่อมีข้อมูลเยอะๆ เราต้องย่อให้เหลือตัวเลขสำคัญไม่กี่ตัวเพื่ออ่านภาพรวม, ตัวแรกคือ มีน หรือค่าเฉลี่ย เอ็กซ์บาร์ ใช้บอกตำแหน่งศูนย์กลางของกระบวนการ, แต่ข้อควรระวังสำคัญคือ มีน ไวต่อค่าผิดปกติ หรือ เอ้าท์ไลเออร์ มาก ถ้ามีชิ้นงานเพี้ยนหลุดไป 1 ชิ้น ค่าเฉลี่ยจะถูกดึงเอียงตามทันที, เรามาลองดูในแบบจำลองผลกระทบของ เอ้าท์ไลเออร์ ต่อค่าเฉลี่ย โดยให้เลือกชิ้นงาน และลองปรับค่า แล้วดูผลกระทบ จะมีผลกระทบต่อค่าเฉลี่ยมากน้อยเท่าไร",
         "enReference": "The MEAN represents the arithmetic center of a data set and helps evaluate process centering, but it is sensitive to extreme outliers."
@@ -365,7 +365,7 @@
       "voiceover": {
         "audioId": "AUD-M1L3-S02",
         "audioFile": "/audio/module-01/AUD-M1L3-S02.mp3",
-        "duration": "35 sec",
+        "duration": "17 sec",
         "displayScriptTh": "เมื่อข้อมูลเบ้หรือมีค่าโดดผิดปกติ ตัวช่วยที่ดีกว่า Mean คือ Median หรือค่ามัธยฐาน หลักการง่ายมาก คือจับข้อมูลมาเรียงจากน้อยไปมาก แล้วหยิบตัวที่อยู่ตรงกลางเป๊ะขึ้นมา ค่านี้จะไม่ถูกค่า Outlier สุดโต่งมาดึงให้หลงทาง",
         "ttsCleanTh": "เมื่อข้อมูลเบ้หรือมีค่าโดดผิดปกติ ตัวช่วยที่ดีกว่า มีน คือ มีเดียน หรือค่ามัธยฐาน, หลักการง่ายมาก คือจับข้อมูลมาเรียงจากน้อยไปมาก แล้วหยิบตัวที่อยู่ตรงกลางเป๊ะขึ้นมา, ค่านี้จะไม่ถูกค่า เอ้าท์ไลเออร์ สุดโต่งมาดึงให้หลงทาง",
         "enReference": "The MEDIAN is the middle value when data are arranged in ascending order. Unlike the mean, the median is robust against outliers and skewed data."
@@ -387,7 +387,7 @@
       "voiceover": {
         "audioId": "AUD-M1L3-S03",
         "audioFile": "/audio/module-01/AUD-M1L3-S03.mp3",
-        "duration": "30 sec",
+        "duration": "21 sec",
         "displayScriptTh": "ตัวที่สามคือ Mode หรือฐานนิยม คือค่าที่โผล่ซ้ำบ่อยที่สุดในชุดข้อมูล ข้อดีคือใช้กับข้อมูลหมวดหมู่ (Nominal) ได้ด้วย เช่น Defect ไหนพบบ่อยสุด และถ้าข้อมูลวัดขนาดมี Mode โผล่มา 2 ยอด (Bimodal) ให้สงสัยทันทีว่าอาจมีข้อมูลจาก 2 เครื่องจักร หรือ 2 แม่พิมพ์ปนกันอยู่",
         "ttsCleanTh": "ตัวที่สามคือ โหมด หรือฐานนิยม คือค่าที่โผล่ซ้ำบ่อยที่สุดในชุดข้อมูล, ข้อดีคือใช้กับข้อมูลหมวดหมู่ นอมินัล ได้ด้วย เช่น ดีเฟค ไหนพบบ่อยสุด, และถ้าข้อมูลวัดขนาดมี โหมด โผล่มา 2 ยอด หรือ ไบโมดัล ให้สงสัยทันทีว่าอาจมีข้อมูลจาก 2 เครื่องจักร หรือ 2 แม่พิมพ์ปนกันอยู่",
         "enReference": "The MODE is the most frequently occurring value. In manufacturing, seeing two modes often signals mixed streams such as two machines, shifts, or mold cavities."
@@ -413,7 +413,7 @@
       "voiceover": {
         "audioId": "AUD-M1L3-S04",
         "audioFile": "/audio/module-01/AUD-M1L3-S04.mp3",
-        "duration": "65 sec",
+        "duration": "49 sec",
         "displayScriptTh": "ในการวัดการกระจายตัวของข้อมูลบนสายการผลิต เรามี 3 เครื่องมือสำคัญ ตัวแรกคือ Range หรือพิสัย เท่ากับ ค่าสูงสุด ลบ ค่าต่ำสุด คำนวณง่ายและเร็วมาก เหมาะกับกราฟ Xbar-R ที่เก็บตัวอย่างกลุ่มเล็กๆ แต่ดูเฉพาะ 2 จุดปลายสุด ตัวที่สองคือ Variance หรือความแปรปรวน ($s^2$) นำข้อมูลทุกจุดมาคิด โดยหาผลต่างจากค่าเฉลี่ยแล้วยกกำลังสอง ก่อนหารด้วย $n - 1$ และตัวที่สามคือ Standard Deviation หรือส่วนเบี่ยงเบนมาตรฐาน ($s$) ถอดรากที่สองกลับมาเพื่อให้เป็นหน่วยเดียวกับชิ้นงานจริง โดยในโค้งปกติ 68% จะอยู่ในช่วง $\\pm 1\\sigma$, 95% อยู่ในช่วง $\\pm 2\\sigma$, และ 99.7% อยู่ในช่วง $\\pm 3\\sigma$ ซึ่งเป็นรากฐานของเส้น Control Limit ใน SPC!",
         "ttsCleanTh": "ในการวัดการกระจายตัวของข้อมูลบนสายการผลิต เรามี 3 เครื่องมือสำคัญ, ตัวแรกคือ เรนจ์ หรือพิสัย เท่ากับ ค่าสูงสุด ลบ ค่าต่ำสุด คำนวณง่ายและเร็วมาก เหมาะกับกราฟ เอ็กซ์บาร์ อาร์ ที่เก็บตัวอย่างกลุ่มเล็กๆ แต่ดูเฉพาะ 2 จุดปลายสุด, ตัวที่สองคือ แวเรียนซ์ หรือความแปรปรวน เอสกำลังสอง นำข้อมูลทุกจุดมาคิด โดยหาผลต่างจากค่าเฉลี่ยแล้วยกกำลังสอง ก่อนหารด้วย เอ็น ลบ หนึ่ง, และตัวที่สามคือ สแตนดาร์ด ดีวิเอชั่น หรือส่วนเบี่ยงเบนมาตรฐาน ซิกม่า ถอดรากที่สองกลับมาเพื่อให้เป็นหน่วยเดียวกับชิ้นงานจริง โดยในโค้งปกติ 68 เปอร์เซ็นต์ จะอยู่ในช่วง บวกลบ 1 ซิกม่า, 95 เปอร์เซ็นต์ อยู่ในช่วง บวกลบ 2 ซิกม่า, และ 99.7 เปอร์เซ็นต์ อยู่ในช่วง บวกลบ 3 ซิกม่า ซึ่งเป็นรากฐานของเส้น คอนโทรล ลิมิต ใน เอสพีซี",
         "enReference": "In manufacturing dispersion analysis, we use three key tools: Range gives rapid shop-floor feedback from max minus min; Variance squares all individual deviations over n minus 1; and Standard Deviation returns spread to original measurement units, underpinning the 68-95-99.7% empirical rule and SPC control limits."
@@ -435,7 +435,7 @@
       "voiceover": {
         "audioId": "AUD-M1L3-S05",
         "audioFile": "/audio/module-01/AUD-M1L3-S05.mp3",
-        "duration": "35 sec",
+        "duration": "22 sec",
         "displayScriptTh": "แล้วถ้าอยากเทียบความนิ่งของงาน 2 ชิ้นที่ขนาดต่างกันมากๆ ? เช่น เทียบพินเล็ก 10 มม. กับเพลายาว 500 มม. เราจะเทียบ SD ตรงๆ ไม่ได้ ต้องใช้ CV หรือ Coefficient of Variation คือเอา SD หารด้วย Mean แล้วคูณ 100% ค่ายิ่งน้อย แปลว่ากระบวนการยิ่งนิ่งเมื่อเทียบกับขนาดของมัน",
         "ttsCleanTh": "แล้วถ้าอยากเทียบความนิ่งของงาน 2 ชิ้นที่ขนาดต่างกันมากๆ เช่น เทียบพินเล็ก 10 มิลลิเมตร กับเพลายาว 500 มิลลิเมตร, เราจะเทียบ เอสดี ตรงๆ ไม่ได้ ต้องใช้ ซีวี หรือ คอเอฟฟิเชียนท์ ออฟ แวริเอชั่น คือเอา เอสดี หารด้วย มีน แล้วคูณ 100 เปอร์เซ็นต์, ค่ายิ่งน้อย แปลว่ากระบวนการยิ่งนิ่งเมื่อเทียบกับขนาดของมัน",
         "enReference": "The Coefficient of Variation expresses standard deviation as a percentage of the mean, allowing fair comparison of relative variation across different scales or units."
@@ -458,7 +458,7 @@
       "voiceover": {
         "audioId": "AUD-M1L3-S06",
         "audioFile": "/audio/module-01/AUD-M1L3-S06.mp3",
-        "duration": "45 sec",
+        "duration": "22 sec",
         "displayScriptTh": "มาลองเล่น Sigma Simulator กัน ลองเลื่อนแถบค่า Sigma จาก 0.1 ไป 3.0 แล้วสังเกตดูว่าเมื่อ Sigma เพิ่มขึ้น ฐานของ Histogram จะกว้างออกจนล้นออกนอกเส้น Spec USL และ LSL ทำให้เกิดของเสียเพิ่มขึ้นทันที เล่นเสร็จแล้ว ลองจับคู่คำศัพท์สถิติ 7 คำในส่วนที่ 2 ของหน้านี้",
         "ttsCleanTh": "มาลองเล่น ซิกม่า ซิมูเลเตอร์ กัน, ลองเลื่อนแถบค่า ซิกม่า จาก 0.1 ไป 3.0 แล้วสังเกตดูว่าเมื่อ ซิกม่า เพิ่มขึ้น ฐานของ ฮิสโตแกรม จะกว้างออกจนล้นออกนอกเส้น สเปก ยูเอสแอล และ แอลเอสแอล ทำให้เกิดของเสียเพิ่มขึ้นทันที, เล่นเสร็จแล้ว ลองจับคู่คำศัพท์สถิติ 7 คำในส่วนที่ 2 ของหน้านี้",
         "enReference": "Move the sigma slider and observe the histogram. As sigma increases, the distribution widens toward specification limits, increasing nonconformance risk. Then proceed to match 7 statistical terms on the next screen."
@@ -478,7 +478,7 @@
       "voiceover": {
         "audioId": "AUD-M1L3-S07",
         "audioFile": "/audio/module-01/AUD-M1L3-S07.mp3",
-        "duration": "25 sec",
+        "duration": "10 sec",
         "displayScriptTh": "มาทดสอบความเข้าใจสถิติเชิงพรรณนา 3 ข้อ ดูโจทย์ให้ดีว่าสถานการณ์ไหนควรใช้ Mean, Median, SD หรือ CV",
         "ttsCleanTh": "มาทดสอบความเข้าใจสถิติเชิงพรรณนา 3 ข้อ ดูโจทย์ให้ดีว่าสถานการณ์ไหนควรใช้ มีน, มีเดียน, เอสดี หรือ ซีวี",
         "enReference": "Complete the 3-question Lesson 3 check to verify your ability to interpret and choose descriptive statistics. ---"
@@ -500,7 +500,7 @@
       "voiceover": {
         "audioId": "AUD-M1L4-S01",
         "audioFile": "/audio/module-01/AUD-M1L4-S01.mp3",
-        "duration": "25 sec",
+        "duration": "19 sec",
         "displayScriptTh": "ตัวเลขในตาราง 30 แถว ดูด้วยตาเปล่าแทบไม่รู้เลยว่าเครื่องจักรกำลังมีปัญหา การทำ Data Visualization หรือการแสดงผลด้วยกราฟ ช่วยให้วิศวกรเห็นความผิดปกติ รูปทรง และแนวโน้มได้ภายในไม่กี่วินาที",
         "ttsCleanTh": "ตัวเลขในตาราง 30 แถว ดูด้วยตาเปล่าแทบไม่รู้เลยว่าเครื่องจักรกำลังมีปัญหา, การทำ เดต้า วิชวลไลเซชั่น หรือการแสดงผลด้วยกราฟ ช่วยให้วิศวกรเห็นความผิดปกติ รูปทรง และแนวโน้มได้ภายในไม่กี่วินาที",
         "enReference": "Visualizing data converts raw tables into clear patterns, anomalies, and trends that engineers can spot in seconds."
@@ -522,7 +522,7 @@
       "voiceover": {
         "audioId": "AUD-M1L4-S02",
         "audioFile": "/audio/module-01/AUD-M1L4-S02.mp3",
-        "duration": "40 sec",
+        "duration": "19 sec",
         "displayScriptTh": "กราฟแรกที่ขาดไม่ได้คือ Histogram ใช้ดูรูปร่างการกระจายตัวของข้อมูล Variable ว่าเกาะกลุ่มตรง Target ไหม เบ้ซ้าย-ขวาหรือเปล่า และถ้าเห็น Histogram ขอบตัดตรงเหมือนหน้าผา (Cliff Shape) ให้สงสัยทันทีเลยว่าหน้างานอาจมีการคัดแยกของเสียทิ้งไปก่อนส่งข้อมูลมา!",
         "ttsCleanTh": "กราฟแรกที่ขาดไม่ได้คือ ฮิสโตแกรม, ใช้ดูรูปร่างการกระจายตัวของข้อมูล แวริเอเบิล ว่าเกาะกลุ่มตรงเป้าหมายไหม เบ้ซ้ายหรือเบ้ขวา, และถ้าเห็น ฮิสโตแกรม ขอบตัดตรงเหมือนหน้าผา ให้สงสัยทันทีเลยว่าหน้างานอาจมีการคัดแยกของเสียทิ้งไปก่อนส่งข้อมูลมา",
         "enReference": "A histogram reveals centering, spread, skewness, and patterns like bimodal peaks or cliff-shaped sorting artifacts."
@@ -544,7 +544,7 @@
       "voiceover": {
         "audioId": "AUD-M1L4-S03",
         "audioFile": "/audio/module-01/AUD-M1L4-S03.mp3",
-        "duration": "40 sec",
+        "duration": "21 sec",
         "displayScriptTh": "กราฟที่สองคือ Box Plot จุดเด่นที่สุดของ Box Plot คือ เอาไว้เทียบหลายเครื่องจักร หลายกะ หรือหลายแม่พิมพ์พร้อมๆ กัน ในภาพเดียว กล่องตรงกลางแสดงข้อมูล 50% ตรงกลาง (Q1 ถึง Q3) เส้นกลางกล่องคือ Median และจุดที่กระโดดแยกเดี่ยวๆ ออกไปคือ Outlier ที่ต้องรีบเข้าไปดู",
         "ttsCleanTh": "กราฟที่สองคือ บ็อกซ์ พล็อต, จุดเด่นที่สุดของ บ็อกซ์ พล็อต คือ เอาไว้เทียบหลายเครื่องจักร หลายกะ หรือหลายแม่พิมพ์พร้อมๆ กันในภาพเดียว, กล่องตรงกลางแสดงข้อมูล 50 เปอร์เซ็นต์ ตรงกลาง คือ คิว 1 ถึง คิว 3 เส้นกลางกล่องคือ มีเดียน และจุดที่กระโดดแยกเดี่ยวๆ ออกไปคือ เอ้าท์ไลเออร์ ที่ต้องรีบเข้าไปดู",
         "enReference": "A box plot summarizes quartiles, median, spread, and outliers, making it ideal for comparing multiple machines, shifts, or cavities side by side."
@@ -566,7 +566,7 @@
       "voiceover": {
         "audioId": "AUD-M1L4-S04",
         "audioFile": "/audio/module-01/AUD-M1L4-S04.mp3",
-        "duration": "40 sec",
+        "duration": "17 sec",
         "displayScriptTh": "กราฟที่สามคือ Pareto Chart ตามกฎ 80/20 (ค่าประมาณเพื่อการสอน) เรียงปัญหาจากมากไปน้อย พร้อมเส้นเปอร์เซ็นต์สะสม เพื่อบอกว่าเราควรเอาเวลาและทรัพยากรไปแก้ปัญหา 20% แรก ที่เป็นตัวสร้างความเสียหาย 80% (ค่าประมาณเพื่อการสอน) ให้โรงงานก่อน แทนที่จะไล่แก้ปัญหาจุกจิก",
         "ttsCleanTh": "กราฟที่สามคือ พาเรโต้ ชาร์ท ตามกฎ 80 ยี่สิบ, เรียงปัญหาจากมากไปน้อย พร้อมเส้นเปอร์เซ็นต์สะสม, เพื่อบอกว่าเราควรเอาเวลาและทรัพยากรไปแก้ปัญหา 20 เปอร์เซ็นต์แรก ที่เป็นตัวสร้างความเสียหาย 80 เปอร์เซ็นต์ ให้โรงงานก่อน แทนที่จะไล่แก้ปัญหาจุกจิก",
         "enReference": "A Pareto chart ranks defect categories from highest to lowest alongside a cumulative percentage line to separate the vital few contributors from the trivial many."
@@ -588,7 +588,7 @@
       "voiceover": {
         "audioId": "AUD-M1L4-S05",
         "audioFile": "/audio/module-01/AUD-M1L4-S05.mp3",
-        "duration": "40 sec",
+        "duration": "22 sec",
         "displayScriptTh": "กราฟที่สี่คือ Scatter Plot เอาไว้เช็คว่าตัวแปร X เช่น อุณหภูมิแม่พิมพ์ มีความสัมพันธ์กับตัวแปร Y เช่น ขนาดเส้นผ่านศูนย์กลางเพลาหรือไม่ แต่จำไว้เสมอว่า \"Correlation ไม่เท่ากับ Causation\" เห็นจุดเรียงสวยเป็นเส้นตรง ต้องพิสูจน์ทางวิศวกรรมต่อด้วยเสมอ",
         "ttsCleanTh": "กราฟที่สี่คือ สแก็ตเตอร์ พล็อต, เอาไว้เช็คว่าตัวแปร เอ็กซ์ เช่น อุณหภูมิแม่พิมพ์ มีความสัมพันธ์กับตัวแปร วาย เช่น ขนาดเส้นผ่านศูนย์กลางเพลาหรือไม่, แต่จำไว้เสมอว่า ความสัมพันธ์กัน ไม่ได้แปลว่าเป็นเหตุและผลกันเสมอไป เห็นจุดเรียงสวยเป็นเส้นตรง ต้องพิสูจน์ทางวิศวกรรมต่อด้วยเสมอ",
         "enReference": "A scatter plot explores relationships between two numerical variables such as process temperature and part diameter—always remembering that correlation does not automatically prove causation."
@@ -610,7 +610,7 @@
       "voiceover": {
         "audioId": "AUD-M1L4-S06",
         "audioFile": "/audio/module-01/AUD-M1L4-S06.mp3",
-        "duration": "40 sec",
+        "duration": "22 sec",
         "displayScriptTh": "กราฟที่ห้าสำคัญมากๆ สำหรับการปูทางสู่ SPC คือ Run Chart ลองคิดดูว่า: Histogram มองไม่เห็น \"เวลา\" ว่าชิ้นไหนผลิตก่อน-หลัง แต่ Run Chart พล็อตข้อมูลเรียงตามเวลาเป๊ะ ทำให้เราเห็นทันทีว่าขนาดเพลาเริ่มไหลสูงขึ้นเรื่อยๆ ตอนบ่าย ซึ่งนี่คือจุดเริ่มต้นของ Control Chart ใน Module หน้า!",
         "ttsCleanTh": "กราฟที่ห้าสำคัญมากๆ สำหรับการปูทางสู่ เอสพีซี คือ รัน ชาร์ท, ลองคิดดูว่า ฮิสโตแกรม มองไม่เห็นเวลา ว่าชิ้นไหนผลิตก่อนหลัง, แต่ รัน ชาร์ท พล็อตข้อมูลเรียงตามเวลาเป๊ะ ทำให้เราเห็นทันทีว่าขนาดเพลาเริ่มไหลสูงขึ้นเรื่อยๆ ตอนบ่าย ซึ่งนี่คือจุดเริ่มต้นของ คอนโทรล ชาร์ท ใน โมดูลหน้า",
         "enReference": "Unlike a histogram, a run chart plots measurements in time order, revealing drifts, shifts, and cycles over the shift—serving as the direct bridge to SPC control charts."
@@ -633,7 +633,7 @@
       "voiceover": {
         "audioId": "AUD-M1L4-S07",
         "audioFile": "/audio/module-01/AUD-M1L4-S07.mp3",
-        "duration": "45 sec",
+        "duration": "19 sec",
         "displayScriptTh": "มาถึง Workshop ที่ 2 แล้ว เรามีชุดข้อมูลจริงจากการผลิตเพลา 30 ชิ้น ทั้งขนาด Diameter, อุณหภูมิ, ชื่อเครื่องจักร, และประเภท Defect ลองจับคู่โจทย์ปัญหาหน้างาน 5 สถานการณ์กับกราฟที่ถูกต้อง แล้วเข้าไปอ่าน Dashboard ข้อมูลจริงเพื่อหาว่าปัญหาหลักของไลน์นี้อยู่ที่ไหน",
         "ttsCleanTh": "มาถึง เวิร์คช็อป ที่ 2 แล้ว, เรามีชุดข้อมูลจริงจากการผลิตเพลา 30 ชิ้น ทั้งขนาดเส้นผ่านศูนย์กลาง อุณหภูมิ ชื่อเครื่องจักร และประเภท ดีเฟค, ลองจับคู่โจทย์ปัญหาหน้างาน 5 สถานการณ์กับกราฟที่ถูกต้อง แล้วเข้าไปอ่าน แดชบอร์ด ข้อมูลจริงเพื่อหาว่าปัญหาหลักของไลน์นี้อยู่ที่ไหน",
         "enReference": "In Workshop 2, match five engineering questions to the right charts and analyze our 30-part shaft production dataset to pinpoint the main defect drivers and machine drift."
@@ -653,7 +653,7 @@
       "voiceover": {
         "audioId": "AUD-M1L4-S08",
         "audioFile": "/audio/module-01/AUD-M1L4-S08.mp3",
-        "duration": "25 sec",
+        "duration": "19 sec",
         "displayScriptTh": "ขอแสดงความยินดีด้วย ตอนนี้ปูพื้นฐานสถิติครบทั้ง 4 บทแล้ว ตั้งแต่ความแปรปรวน, ชนิดข้อมูล, สถิติเชิงพรรณนา ไปจนถึงกราฟทั้ง 5 แบบ ลองทำแบบทดสอบปลายบท 20 ข้อ (เกณฑ์ผ่าน 80%) เพื่อรับป้ายผ่าน Module 1 แล้วเจอกันใน Module 2 เรื่อง Probability & Distribution !",
         "ttsCleanTh": "ขอแสดงความยินดีด้วย ตอนนี้ปูพื้นฐานสถิติครบทั้ง 4 บทแล้ว ตั้งแต่ความแปรปรวน ชนิดข้อมูล สถิติเชิงพรรณนา ไปจนถึงกราฟทั้ง 5 แบบ, ลองทำแบบทดสอบปลายบท 20 ข้อ เกณฑ์ผ่าน 80 เปอร์เซ็นต์ เพื่อรับป้ายผ่าน โมดูล 1 แล้วเจอกันใน โมดูล 2 เรื่อง ความน่าจะเป็นและการแจกแจง",
         "enReference": "Congratulations on completing Module 1. Take the 20-question final exam (80% passing score) to unlock Module 2: Probability and Distribution."

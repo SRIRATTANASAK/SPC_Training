@@ -35,8 +35,10 @@ const BONES: BoneDef[] = [
     key: 'material',
     nameTh: 'วัตถุดิบ',
     nameEn: 'Material',
-    triggerSec: 13.8,
-    endSec: 16.3,
+    // word_times/AUD-M1L1-S04_words.csv: คำ "วัตถุดิบ" เริ่ม 19.54 s (หลังคำว่า "ได้แก่")
+    triggerSec: 19.5,
+    // word_times/AUD-M1L1-S04_words.csv: คำ "เครื่องจักร" เริ่ม 20.46 s
+    endSec: 20.5,
     details: 'ความแข็ง Lot ต่างกัน, ขนาดวัตถุดิบคลาดเคลื่อน',
     side: 'top',
     boneStartX: 175,
@@ -56,8 +58,10 @@ const BONES: BoneDef[] = [
     key: 'machine',
     nameTh: 'เครื่องจักร',
     nameEn: 'Machine',
-    triggerSec: 16.3,
-    endSec: 18.2,
+    // word_times/AUD-M1L1-S04_words.csv: คำ "เครื่องจักร" เริ่ม 20.46 s (STT สะกด "เครื่องจัก")
+    triggerSec: 20.5,
+    // word_times/AUD-M1L1-S04_words.csv: คำ "วิธีการทำงาน" เริ่ม 21.32 s
+    endSec: 21.3,
     details: 'การสึกหรอของมีดกลึง (Tool Wear), Spindle สั่นสะเทือน',
     side: 'top',
     boneStartX: 375,
@@ -77,8 +81,10 @@ const BONES: BoneDef[] = [
     key: 'method',
     nameTh: 'วิธีการทำงาน',
     nameEn: 'Method',
-    triggerSec: 18.2,
-    endSec: 20.3,
+    // word_times/AUD-M1L1-S04_words.csv: คำ "วิธีการทำงาน" เริ่ม 21.32 s
+    triggerSec: 21.3,
+    // word_times/AUD-M1L1-S04_words.csv: คำ "พนักงาน" เริ่ม 22.80 s
+    endSec: 22.8,
     details: 'ลำดับขั้นตอนการทำงาน, อัตราป้อน (Feed & Speed), แรงจับยึด',
     side: 'top',
     boneStartX: 575,
@@ -99,8 +105,10 @@ const BONES: BoneDef[] = [
     key: 'man',
     nameTh: 'พนักงาน (คน)',
     nameEn: 'Man',
-    triggerSec: 20.3,
-    endSec: 22.4,
+    // word_times/AUD-M1L1-S04_words.csv: คำ "พนักงาน" เริ่ม 22.80 s
+    triggerSec: 22.8,
+    // word_times/AUD-M1L1-S04_words.csv: คำ "ระบบการวัด" เริ่ม 23.88 s
+    endSec: 23.9,
     details: 'ทักษะความชำนาญ, ความเมื่อยล้า, การสลับเปลี่ยนกะ',
     side: 'bottom',
     boneStartX: 175,
@@ -120,8 +128,10 @@ const BONES: BoneDef[] = [
     key: 'measurement',
     nameTh: 'ระบบการวัด',
     nameEn: 'Measurement',
-    triggerSec: 22.4,
-    endSec: 24.6,
+    // word_times/AUD-M1L1-S04_words.csv: คำ "ระบบการวัด" เริ่ม 23.88 s
+    triggerSec: 23.9,
+    // word_times/AUD-M1L1-S04_words.csv: คำ "สภาพแวดล้อม" เริ่ม 25.10 s (หลังคำว่า "และ")
+    endSec: 25.1,
     details: 'เกจวัดขาดการสอบเทียบ, การอ่านค่าซ้ำของคนวัด (Gauge R&R)',
     side: 'bottom',
     boneStartX: 375,
@@ -141,8 +151,10 @@ const BONES: BoneDef[] = [
     key: 'environment',
     nameTh: 'สภาพแวดล้อม',
     nameEn: 'Environment',
-    triggerSec: 24.6,
-    endSec: 27.5,
+    // word_times/AUD-M1L1-S04_words.csv: คำ "สภาพแวดล้อม" เริ่ม 25.10 s (หลังคำว่า "และ")
+    triggerSec: 25.1,
+    // word_times/AUD-M1L1-S04_words.csv: คำ "สภาพแวดล้อม" จบ 25.86 s
+    endSec: 25.9,
     details: 'อุณหภูมิโรงงานทำให้เหล็กขยายตัว, ความชื้น, แสงสว่าง',
     side: 'bottom',
     boneStartX: 575,
@@ -166,7 +178,8 @@ export const FishboneDiagram: React.FC<Props> = ({ audioTime = 0, isPlaying = fa
   const isBoneVisible = (bone: BoneDef) => {
     if (selectedBone === bone.id) return true;
     // When audio finishes or advances past factor list, all bones remain visible
-    if (audioTime >= 26.5) return true;
+    // โชว์ทั้งหมด 25.9 s = word_times/AUD-M1L1-S04_words.csv: คำ "สภาพแวดล้อม" จบ 25.86 s
+    if (audioTime >= 25.9) return true;
     return audioTime >= bone.triggerSec;
   };
 

@@ -440,10 +440,11 @@ export const Workshop2DataPreview: React.FC<{ rows: CsvRow[] }> = ({ rows }) => 
 // 4. M1L4-S02: Histogram Shapes synced with narration
 // =============================================================
 // startAt = สัดส่วนของความยาวเสียง (0–1) ที่บทบรรยายเริ่มพูดถึงรูปร่างนั้น
-// อ้างอิงช่วงเว้นวรรคของ AUD-M1L4-S02.mp3 ปัจจุบัน (ต้องตรวจซ้ำหลังสร้างเสียงใหม่)
+// เวลามาจาก word_times/AUD-M1L4-S02_words.csv (STT ของ AUD-M1L4-S02.mp3 ความยาว 18.65 s) ต้องตรวจซ้ำถ้าสร้างเสียงใหม่
 const HISTOGRAM_SHAPES = [
   {
     key: 'bell',
+    // 0 = เริ่มเสียง (0.00 s) คงค่าเดิม
     startAt: 0,
     tab: 'ระฆังคว่ำ (ตรงเป้า)',
     name: 'Normal / Bell-shaped',
@@ -453,7 +454,8 @@ const HISTOGRAM_SHAPES = [
   },
   {
     key: 'skewed',
-    startAt: 0.46,
+    // 0.43 = 7.98 s / 18.65 s · word_times/AUD-M1L4-S02_words.csv: คำ "เบ้ซ้าย" เริ่ม 7.98 s (STT ถอดเป็น "B-Side")
+    startAt: 0.43,
     tab: 'เบ้ซ้าย/ขวา',
     name: 'Skewed (Right/Left)',
     look: 'หางยาวข้างเดียว',
@@ -462,7 +464,8 @@ const HISTOGRAM_SHAPES = [
   },
   {
     key: 'cliff',
-    startAt: 0.55,
+    // 0.52 = 9.76 s / 18.65 s · word_times/AUD-M1L4-S02_words.csv: วลี "และถ้าเห็น" เริ่ม 9.76 s
+    startAt: 0.52,
     tab: 'หน้าผา (Cliff)',
     name: 'Cliff / Truncated',
     look: 'ขอบตัดตรงเป็นหน้าผา',
