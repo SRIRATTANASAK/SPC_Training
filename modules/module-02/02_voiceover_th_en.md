@@ -244,8 +244,6 @@
 - **EN Reference:**  
   Congratulations on finishing Module 2. Complete the 20-question final exam (80% pass score) to unlock Module 3: Confidence and Hypothesis Testing.
 
----
-
 ## Pronunciation Guide (คำอ่านทับศัพท์เพิ่มเติมสำหรับ Module 2)
 | คำศัพท์ | คำอ่านที่แนะนำ |
 |---|---|
