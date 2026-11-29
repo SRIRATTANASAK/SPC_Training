@@ -480,11 +480,11 @@ export const Workshop2DataPreview: React.FC<{ rows: CsvRow[] }> = ({ rows }) => 
 // 4. M1L4-S02: Histogram Shapes synced with narration
 // =============================================================
 // startAt = สัดส่วนของความยาวเสียง (0–1, ทศนิยม 3 ตำแหน่ง) ที่บทบรรยายเริ่มพูดถึงรูปร่างนั้น
-// เวลามาจากไฟล์เสียงใหม่ M1_fix4_audio_2026-11-29/final/AUD-M1L4-S02.mp3 (ความยาว 27.49 s, วัดช่วงหยุดด้วย ffmpeg silencedetect -35dB/-40dB; รอถอด word_times.py เมื่ออนุมัติ faster-whisper)
+// เวลามาจาก M1_fix4_audio_2026-11-29/word_times/AUD-M1L4-S02_words.csv (STT ของ AUD-M1L4-S02.mp3 ความยาว 27.49 s)
 const HISTOGRAM_SHAPES = [
   {
     key: 'bell',
-    // 0 = 0.00 s / 27.49 s (เริ่มแทร็ก AUD-M1L4-S02.mp3)
+    // 0 = 0.00 s / 27.49 s · word_times/AUD-M1L4-S02_words.csv: เริ่มแทร็ก AUD-M1L4-S02.mp3
     startAt: 0,
     tab: 'ระฆังคว่ำ (ตรงเป้า)',
     name: 'Normal / Bell-shaped',
@@ -494,7 +494,7 @@ const HISTOGRAM_SHAPES = [
   },
   {
     key: 'skewed',
-    // 0.280 = 7.71 s / 27.49 s · AUD-M1L4-S02.mp3: คำ "เบ้ซ้ายหรือเบ้ขวา" เริ่มหลังช่วงเงียบ 7.62–7.71 s
+    // 0.280 = 7.70 s / 27.49 s · word_times/AUD-M1L4-S02_words.csv: คำ "เบ้ซ้าย" เริ่ม 7.70 s
     startAt: 0.280,
     tab: 'เบ้ซ้าย/ขวา',
     name: 'Skewed (Right/Left)',
@@ -504,8 +504,8 @@ const HISTOGRAM_SHAPES = [
   },
   {
     key: 'cliff',
-    // 0.340 = 9.35 s / 27.49 s · AUD-M1L4-S02.mp3: วลี "และถ้าเห็น ฮิสโตแกรม ขอบตัดตรงเหมือนหน้าผา" เริ่มหลังช่วงเงียบ 8.99–9.35 s
-    startAt: 0.340,
+    // 0.336 = 9.24 s / 27.49 s · word_times/AUD-M1L4-S02_words.csv: วลี "และถ้าเห็น" เริ่ม 9.24 s
+    startAt: 0.336,
     tab: 'หน้าผา (Cliff)',
     name: 'Cliff / Truncated',
     look: 'ขอบตัดตรงเป็นหน้าผา',
@@ -514,8 +514,8 @@ const HISTOGRAM_SHAPES = [
   },
   {
     key: 'bimodal',
-    // 0.629 = 17.30 s / 27.49 s · AUD-M1L4-S02.mp3: วลี "ส่วนกราฟสองยอด หรือ ไบโมดอล" เริ่มหลังช่วงเงียบ 16.66–17.30 s
-    startAt: 0.629,
+    // 0.626 = 17.20 s / 27.49 s · word_times/AUD-M1L4-S02_words.csv: วลี "ส่วนกราฟสองยอด" เริ่ม 17.20 s
+    startAt: 0.626,
     tab: 'สองยอด (Bimodal)',
     name: 'Bimodal',
     look: 'สองยอด',
@@ -884,7 +884,7 @@ export const RunChart: React.FC<{ rows: CsvRow[] }> = ({ rows }) => {
   const { ref: svgRef, w: W, h: H } = useSvgBoxSize(460, 190);
   const samples = toSamples(rows);
   const xLeft = 40;
-  const xRight = W - 90;
+  const xRight = W - 104;
   const xOf = (idx: number) => xLeft + (idx / Math.max(samples.length - 1, 1)) * (xRight - xLeft);
   // แกน Y 49.94–50.15 mm ปรับตามความสูงกรอบจริงภายใน y = 25..(H-20)
   const plotTop = 25;
@@ -923,8 +923,8 @@ export const RunChart: React.FC<{ rows: CsvRow[] }> = ({ rows }) => {
           { v: LSL, color: '#64748b', text: 'LSL 49.95 mm' },
         ].map((l) => (
           <g key={l.text}>
-            <line x1="30" y1={yOf(l.v)} x2={W - 82} y2={yOf(l.v)} stroke={l.color} strokeWidth="1.5" strokeDasharray="4 3" />
-            <text x={W - 78} y={yOf(l.v) + 3} fill={l.color} fontSize="9.8px" fontWeight="bold">
+            <line x1="30" y1={yOf(l.v)} x2={W - 96} y2={yOf(l.v)} stroke={l.color} strokeWidth="1.5" strokeDasharray="4 3" />
+            <text x={W - 92} y={yOf(l.v) + 3} fill={l.color} fontSize="9.8px" fontWeight="bold">
               {l.text}
             </text>
           </g>
