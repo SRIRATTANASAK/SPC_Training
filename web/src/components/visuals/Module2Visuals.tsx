@@ -1,20 +1,65 @@
 import React, { useState } from 'react';
 
+// Helper to generate SVG polyline/path points from exact Normal PDF
+function buildNormalCurvePoints(
+  xMin: number,
+  xMax: number,
+  step: number,
+  meanX: number,
+  sigmaX: number,
+  baseY: number,
+  peakHeightAtRefSigma: number,
+  refSigmaX: number
+): string {
+  const pts: string[] = [];
+  const scaleH = peakHeightAtRefSigma * (refSigmaX / sigmaX);
+  for (let x = xMin; x <= xMax + 0.001; x += step) {
+    const z = (x - meanX) / sigmaX;
+    const y = baseY - scaleH * Math.exp(-0.5 * z * z);
+    pts.push(`${x.toFixed(1)},${Math.max(8, y).toFixed(1)}`);
+  }
+  return pts.join(' ');
+}
+
 // ---------------------------------------------------------------------------
 // AST-M2-001: Variation to Probability Hero (M2L1-S01)
 // CNC bore inspection histogram bars morphing into probability density curve
+// Scale: x(v) = 202 + (v - 20.00) * 1650 -> LSL 19.90 = 37, Target 20.00 = 202, USL 20.10 = 367
 // ---------------------------------------------------------------------------
 export const AstM2001VariationHero: React.FC = () => {
   const [showCurve, setShowCurve] = useState(true);
+  const valToX = (v: number) => 202 + (v - 20.0) * 1650;
+  const barWidth = 28; // <= 31px, centers spaced 33px per 0.02 mm
   const bars = [
-    { x: 52, h: 16, val: '19.94' },
-    { x: 96, h: 36, val: '19.96' },
-    { x: 140, h: 72, val: '19.98' },
-    { x: 184, h: 112, val: '20.00' },
-    { x: 228, h: 76, val: '20.02' },
-    { x: 272, h: 38, val: '20.04' },
-    { x: 316, h: 18, val: '20.06' },
+    { valNum: 19.94, h: 16, val: '19.94' },
+    { valNum: 19.96, h: 36, val: '19.96' },
+    { valNum: 19.98, h: 72, val: '19.98' },
+    { valNum: 20.0, h: 112, val: '20.00' },
+    { valNum: 20.02, h: 76, val: '20.02' },
+    { valNum: 20.04, h: 38, val: '20.04' },
+    { valNum: 20.06, h: 18, val: '20.06' },
   ];
+
+  // Normal curve with mu = 202 (20.00 mm), sigma = 66px (0.04 mm) so tail extends past USL = 367
+  const baseY = 148;
+  const muX = 202;
+  const sigmaX = 66;
+  const peakH = 118;
+  const curvePts = buildNormalCurvePoints(20, 405, 3, muX, sigmaX, baseY, peakH, sigmaX);
+
+  // Shaded red tail P(X > USL) starting strictly at USL x = 367
+  const uslX = valToX(20.1); // 367
+  const lslX = valToX(19.9); // 37
+  const tailPolygonPts = (() => {
+    const pts: string[] = [`${uslX.toFixed(1)},${baseY}`];
+    for (let x = uslX; x <= 405.001; x += 3) {
+      const z = (x - muX) / sigmaX;
+      const y = baseY - peakH * Math.exp(-0.5 * z * z);
+      pts.push(`${x.toFixed(1)},${y.toFixed(1)}`);
+    }
+    pts.push(`405.0,${baseY}`);
+    return pts.join(' ');
+  })();
 
   return (
     <div className="rounded-xl border border-slate-200 bg-slate-950 p-3.5 text-white shadow-sm space-y-2.5">
@@ -37,73 +82,67 @@ export const AstM2001VariationHero: React.FC = () => {
       </div>
 
       <svg viewBox="0 0 420 185" className="w-full mx-auto">
-        {/* Spec limits */}
-        <line x1="36" y1="18" x2="36" y2="148" stroke="#f43f5e" strokeWidth="1.5" strokeDasharray="4 3" />
-        <text x="36" y="13" textAnchor="middle" className="fill-rose-400 text-[9px] font-bold">
+        {/* Spec limits at exact scale: LSL = 37, USL = 367 */}
+        <line x1={lslX} y1="18" x2={lslX} y2={baseY} stroke="#f43f5e" strokeWidth="1.5" strokeDasharray="4 3" />
+        <text x={lslX} y="13" textAnchor="middle" className="fill-rose-400 text-[9px] font-bold">
           LSL 19.90
         </text>
-        <line x1="368" y1="18" x2="368" y2="148" stroke="#f43f5e" strokeWidth="1.5" strokeDasharray="4 3" />
-        <text x="368" y="13" textAnchor="middle" className="fill-rose-400 text-[9px] font-bold">
+        <line x1={uslX} y1="18" x2={uslX} y2={baseY} stroke="#f43f5e" strokeWidth="1.5" strokeDasharray="4 3" />
+        <text x={uslX} y="13" textAnchor="middle" className="fill-rose-400 text-[9px] font-bold">
           USL 20.10
         </text>
 
-        {/* Target centerline */}
-        <line x1="202" y1="18" x2="202" y2="148" stroke="#10b981" strokeWidth="1.2" strokeDasharray="3 3" />
-        <text x="202" y="13" textAnchor="middle" className="fill-emerald-400 text-[9px] font-bold">
+        {/* Target centerline at x = 202 */}
+        <line x1={muX} y1="18" x2={muX} y2={baseY} stroke="#10b981" strokeWidth="1.2" strokeDasharray="3 3" />
+        <text x={muX} y="13" textAnchor="middle" className="fill-emerald-400 text-[9px] font-bold">
           Target μ = 20.00 mm
         </text>
 
-        {/* Histogram Bars */}
-        {bars.map((b, i) => (
-          <g key={i}>
-            <rect
-              x={b.x}
-              y={148 - b.h}
-              width="36"
-              height={b.h}
-              rx="3"
-              fill="#0284c7"
-              fillOpacity={showCurve ? 0.45 : 0.85}
-              stroke="#38bdf8"
-              strokeWidth="1.2"
-            />
-            <text
-              x={b.x + 18}
-              y="162"
-              textAnchor="middle"
-              className="fill-slate-400 text-[9px] font-mono"
-            >
-              {b.val}
-            </text>
-          </g>
-        ))}
+        {/* Histogram Bars (spaced 33px per 0.02 mm, width 28px <= 31px) */}
+        {bars.map((b, i) => {
+          const cx = valToX(b.valNum);
+          return (
+            <g key={i}>
+              <rect
+                x={cx - barWidth / 2}
+                y={baseY - b.h}
+                width={barWidth}
+                height={b.h}
+                rx="3"
+                fill="#0284c7"
+                fillOpacity={showCurve ? 0.45 : 0.85}
+                stroke="#38bdf8"
+                strokeWidth="1.2"
+              />
+              <text
+                x={cx}
+                y="162"
+                textAnchor="middle"
+                className="fill-slate-400 text-[9px] font-mono"
+              >
+                {b.val}
+              </text>
+            </g>
+          );
+        })}
 
-        {/* Shaded Probability Tail */}
+        {/* Shaded Probability Tail starting strictly at USL (x = 367) */}
         {showCurve && (
           <>
-            <polygon
-              points="335,148 335,134 352,141 368,145 385,147 385,148"
-              fill="#f43f5e"
-              opacity="0.65"
-            />
-            <path
-              d="M 28 147 C 75 146, 115 130, 148 80 C 172 42, 188 26, 202 26 C 216 26, 232 42, 256 80 C 289 130, 329 146, 376 147"
-              fill="none"
-              stroke="#fbbf24"
-              strokeWidth="3"
-            />
-            <text x="315" y="52" className="fill-amber-300 text-[10px] font-bold">
+            <polygon points={tailPolygonPts} fill="#f43f5e" opacity="0.75" />
+            <polyline fill="none" stroke="#fbbf24" strokeWidth="2.8" points={curvePts} />
+            <text x="295" y="52" className="fill-amber-300 text-[10px] font-bold">
               PDF f(x)
             </text>
-            <text x="355" y="125" textAnchor="middle" className="fill-rose-300 text-[9px] font-bold">
+            <text x="386" y="132" textAnchor="middle" className="fill-rose-300 text-[8.5px] font-bold">
               P(X &gt; USL)
             </text>
           </>
         )}
 
-        <line x1="20" y1="148" x2="395" y2="148" stroke="#475569" strokeWidth="1.5" />
+        <line x1="15" y1={baseY} x2="408" y2={baseY} stroke="#475569" strokeWidth="1.5" />
         <text x="202" y="178" textAnchor="middle" className="fill-slate-300 text-[10px] font-semibold">
-          ขนาดรูเจาะ CNC Bore Diameter (mm) → พื้นที่ใต้โค้ง = โอกาสเกิดของเสีย
+          ขนาดรูเจาะ CNC Bore Diameter (mm) → พื้นที่ใต้โค้งนอก USL = โอกาสเกิดของเสีย
         </text>
       </svg>
     </div>
@@ -199,8 +238,8 @@ export const AstM2002CommonCauseWave: React.FC = () => {
 // ---------------------------------------------------------------------------
 export const AstM2003SpecialVsTampering: React.FC = () => {
   const [mode, setMode] = useState<'both' | 'special' | 'tampering'>('both');
-  const specialPts = [75, 72, 77, 74, 76, 73, 22, 34, 30, 28]; // Spike + shift out of control
-  const tamperPts = [75, 58, 96, 44, 112, 30, 124, 24, 126, 28]; // Widening oscillation (SD ~ 1.41x)
+  const specialPts = [42, 40, 44, 41, 43, 40, 10, 17, 15, 14]; // Panel 1: center=42, UCL=20, LCL=64
+  const tamperPts = [42, 31, 55, 24, 63, 15, 70, 11, 72, 13]; // Panel 2: widening oscillation (SD ~ 1.41x)
 
   return (
     <div className="rounded-xl border border-slate-200 bg-slate-950 p-3.5 text-white shadow-sm space-y-2.5">
@@ -211,9 +250,9 @@ export const AstM2003SpecialVsTampering: React.FC = () => {
         <div className="flex gap-1">
           {(
             [
-              { id: 'both', label: 'เทียบ 2 กราฟ' },
-              { id: 'special', label: 'Special Cause' },
-              { id: 'tampering', label: 'Tampering (ปรับมั่ว)' },
+              { id: 'both', label: 'เทียบ 2 กราฟแยกช่อง' },
+              { id: 'special', label: 'เฉพาะ Special Cause' },
+              { id: 'tampering', label: 'เฉพาะ Tampering (ปรับมั่ว)' },
             ] as const
           ).map((b) => (
             <button
@@ -230,79 +269,86 @@ export const AstM2003SpecialVsTampering: React.FC = () => {
         </div>
       </div>
 
-      <svg viewBox="0 0 440 165" className="w-full">
-        {/* UCL / CL / LCL */}
-        <line x1="36" y1="36" x2="420" y2="36" stroke="#f43f5e" strokeWidth="1.2" strokeDasharray="4 3" />
-        <text x="32" y="39" textAnchor="end" className="fill-rose-400 text-[9px] font-mono">
-          UCL
-        </text>
-        <line x1="36" y1="75" x2="420" y2="75" stroke="#64748b" strokeWidth="1.2" />
-        <text x="32" y="78" textAnchor="end" className="fill-slate-400 text-[9px] font-mono">
-          CL
-        </text>
-        <line x1="36" y1="114" x2="420" y2="114" stroke="#f43f5e" strokeWidth="1.2" strokeDasharray="4 3" />
-        <text x="32" y="117" textAnchor="end" className="fill-rose-400 text-[9px] font-mono">
-          LCL
-        </text>
-
-        {/* Special Cause Curve */}
+      <div className={`grid grid-cols-1 ${mode === 'both' ? 'sm:grid-cols-2' : ''} gap-2.5`}>
         {(mode === 'both' || mode === 'special') && (
-          <g>
-            <polyline
-              fill="none"
-              stroke="#fb7185"
-              strokeWidth="2.4"
-              points={specialPts.map((y, i) => `${52 + i * 38},${y}`).join(' ')}
-            />
-            {specialPts.map((y, i) => {
-              const x = 52 + i * 38;
-              const isOoc = y < 36;
-              return (
-                <g key={i}>
+          <div className="rounded-lg border border-rose-500/40 bg-slate-900 p-2 space-y-1">
+            <div className="text-[10.5px] font-extrabold text-rose-300">
+              1. Special Cause Signal (มีดกลึงบิ่น / ตั้ง Offset ผิด)
+            </div>
+            <svg viewBox="0 0 220 90" className="w-full bg-slate-950 rounded border border-slate-800">
+              <line x1="24" y1="20" x2="210" y2="20" stroke="#f43f5e" strokeWidth="1" strokeDasharray="3 2" />
+              <text x="20" y="23" textAnchor="end" className="fill-rose-400 text-[7.5px] font-mono">UCL</text>
+              <line x1="24" y1="42" x2="210" y2="42" stroke="#64748b" strokeWidth="1" />
+              <text x="20" y="45" textAnchor="end" className="fill-slate-400 text-[7.5px] font-mono">CL</text>
+              <line x1="24" y1="64" x2="210" y2="64" stroke="#f43f5e" strokeWidth="1" strokeDasharray="3 2" />
+              <text x="20" y="67" textAnchor="end" className="fill-rose-400 text-[7.5px] font-mono">LCL</text>
+
+              <polyline
+                fill="none"
+                stroke="#fb7185"
+                strokeWidth="2"
+                points={specialPts.map((y, i) => `${32 + i * 19},${y}`).join(' ')}
+              />
+              {specialPts.map((y, i) => {
+                const x = 32 + i * 19;
+                const isOoc = y < 20;
+                return (
                   <circle
+                    key={i}
                     cx={x}
                     cy={y}
-                    r={isOoc ? 5 : 3.5}
+                    r={isOoc ? 4 : 2.8}
                     fill={isOoc ? '#f43f5e' : '#38bdf8'}
                     stroke="#fff"
-                    strokeWidth="1"
+                    strokeWidth="0.8"
                   />
-                </g>
-              );
-            })}
-            <text x="280" y="16" className="fill-rose-400 text-[10px] font-bold">
-              🚨 Special Cause Spike/Shift (มีดบิ่น/ตั้ง Offset ผิด)
-            </text>
-          </g>
+                );
+              })}
+              <text x="115" y="82" textAnchor="middle" className="fill-rose-300 text-[8px] font-bold">
+                🚨 จุดทะลุ UCL ชัดเจน → หยุดหา Root Cause
+              </text>
+            </svg>
+          </div>
         )}
 
-        {/* Tampering Curve */}
         {(mode === 'both' || mode === 'tampering') && (
-          <g>
-            <polyline
-              fill="none"
-              stroke="#fbbf24"
-              strokeWidth="2"
-              strokeDasharray="4 2"
-              points={tamperPts.map((y, i) => `${52 + i * 38},${y}`).join(' ')}
-            />
-            {tamperPts.map((y, i) => (
-              <rect
-                key={i}
-                x={52 + i * 38 - 3}
-                y={y - 3}
-                width="6"
-                height="6"
-                fill="#fbbf24"
-                stroke="#0f172a"
+          <div className="rounded-lg border border-amber-500/40 bg-slate-900 p-2 space-y-1">
+            <div className="text-[10.5px] font-extrabold text-amber-300">
+              2. Tampering Chaos (ปรับตั้งเครื่องชดเชยทุกชิ้น)
+            </div>
+            <svg viewBox="0 0 220 90" className="w-full bg-slate-950 rounded border border-slate-800">
+              <line x1="24" y1="20" x2="210" y2="20" stroke="#f43f5e" strokeWidth="1" strokeDasharray="3 2" />
+              <text x="20" y="23" textAnchor="end" className="fill-rose-400 text-[7.5px] font-mono">UCL</text>
+              <line x1="24" y1="42" x2="210" y2="42" stroke="#64748b" strokeWidth="1" />
+              <text x="20" y="45" textAnchor="end" className="fill-slate-400 text-[7.5px] font-mono">CL</text>
+              <line x1="24" y1="64" x2="210" y2="64" stroke="#f43f5e" strokeWidth="1" strokeDasharray="3 2" />
+              <text x="20" y="67" textAnchor="end" className="fill-rose-400 text-[7.5px] font-mono">LCL</text>
+
+              <polyline
+                fill="none"
+                stroke="#fbbf24"
+                strokeWidth="1.8"
+                strokeDasharray="3 2"
+                points={tamperPts.map((y, i) => `${32 + i * 19},${y}`).join(' ')}
               />
-            ))}
-            <text x="220" y="148" textAnchor="middle" className="fill-amber-300 text-[10px] font-bold">
-              ⚠️ Tampering (ปรับชดเชยทุกชิ้น): ความแปรปรวนพุ่ง 2 เท่า (SD ≈ 1.41×)
-            </text>
-          </g>
+              {tamperPts.map((y, i) => (
+                <rect
+                  key={i}
+                  x={32 + i * 19 - 2.5}
+                  y={y - 2.5}
+                  width="5"
+                  height="5"
+                  fill="#fbbf24"
+                  stroke="#0f172a"
+                />
+              ))}
+              <text x="115" y="82" textAnchor="middle" className="fill-amber-300 text-[8px] font-bold">
+                ⚠️ แกว่งสลับขึ้น-ลงกว้างขึ้น (Variance พุ่ง 2 เท่า / SD ≈ 1.41×)
+              </text>
+            </svg>
+          </div>
         )}
-      </svg>
+      </div>
     </div>
   );
 };
@@ -490,7 +536,7 @@ export const AstM2007WhySamplingCards: React.FC = () => {
       num: '01',
       title: 'Destructive Testing (การทดสอบทำลายชิ้นงาน)',
       badge: 'ตรวจ 100% ไม่ได้เด็ดขาด',
-      desc: 'เช่น ทดสอบดึงขาด (Tensile Pull Test), ผ่าเช็ครอยเชื่อมเชื่อมทะลุ, หรือกระแทกแตกหัก หากตรวจทุกชิ้นจะไม่มีสินค้าส่งลูกค้า',
+      desc: 'เช่น ทดสอบดึงขาด (Tensile Pull Test), ผ่าเช็ครอยเชื่อมทะลุ, หรือกระแทกแตกหัก หากตรวจทุกชิ้นจะไม่มีสินค้าส่งลูกค้า',
       color: 'border-rose-500/40 bg-rose-950/30 text-rose-300',
     },
     {
@@ -732,9 +778,18 @@ export const AstM2009DistributionRoadmap: React.FC = () => {
 // ---------------------------------------------------------------------------
 // AST-M2-010: Normal Bell Curve (M2L3-S02)
 // Symmetry axis Mean=Median=Mode, +-1/2/3 sigma areas, toggle Shifted Mean vs Widened Sigma
+// Uses exact Normal PDF equation matching the 55px per 1-sigma tick spacing
 // ---------------------------------------------------------------------------
 export const AstM2010NormalBellCurve: React.FC = () => {
   const [preset, setPreset] = useState<'baseline' | 'shifted' | 'widened'>('baseline');
+  const baseY = 143;
+  const mu0 = 230;
+  const sigma0 = 55; // matches tick spacing 230 + k * 55
+  const peakH0 = 112;
+
+  const baselinePts = buildNormalCurvePoints(25, 435, 3, mu0, sigma0, baseY, peakH0, sigma0);
+  const shiftedPts = buildNormalCurvePoints(25, 445, 3, mu0 + 55, sigma0, baseY, peakH0, sigma0);
+  const widenedPts = buildNormalCurvePoints(15, 445, 3, mu0, sigma0 * 1.45, baseY, peakH0, sigma0);
 
   return (
     <div className="rounded-xl border border-slate-200 bg-slate-950 p-3.5 text-white shadow-sm space-y-2.5">
@@ -746,7 +801,7 @@ export const AstM2010NormalBellCurve: React.FC = () => {
           {(
             [
               { id: 'baseline', label: 'ตรงเป้า (μ₀, σ₀)' },
-              { id: 'shifted', label: 'Shifted Mean (μ เลื่อน)' },
+              { id: 'shifted', label: 'Shifted Mean (μ เลื่อน +1σ)' },
               { id: 'widened', label: 'Widened Sigma (σ กว้างขึ้น)' },
             ] as const
           ).map((p) => (
@@ -765,14 +820,14 @@ export const AstM2010NormalBellCurve: React.FC = () => {
       </div>
 
       <svg viewBox="0 0 460 175" className="w-full">
-        {/* Empirical bands */}
+        {/* Empirical bands matching +-3sigma (65..395), +-2sigma (120..340), +-1sigma (175..285) */}
         <rect x="65" y="25" width="330" height="118" fill="#1e293b" opacity="0.45" rx="4" />
         <rect x="120" y="25" width="220" height="118" fill="#0c4a6e" opacity="0.45" rx="4" />
         <rect x="175" y="25" width="110" height="118" fill="#0284c7" opacity="0.35" rx="4" />
 
         {/* Baseline Curve */}
-        <path
-          d="M 45 143 C 110 143, 155 125, 185 72 C 205 38, 218 28, 230 28 C 242 28, 255 38, 275 72 C 305 125, 350 143, 415 143"
+        <polyline
+          points={baselinePts}
           fill="none"
           stroke={preset === 'baseline' ? '#38bdf8' : '#64748b'}
           strokeWidth={preset === 'baseline' ? '3' : '1.5'}
@@ -781,22 +836,12 @@ export const AstM2010NormalBellCurve: React.FC = () => {
 
         {/* Shifted Mean Curve */}
         {preset === 'shifted' && (
-          <path
-            d="M 100 143 C 165 143, 210 125, 240 72 C 260 38, 273 28, 285 28 C 297 28, 310 38, 330 72 C 360 125, 405 143, 450 143"
-            fill="none"
-            stroke="#fbbf24"
-            strokeWidth="3"
-          />
+          <polyline points={shiftedPts} fill="none" stroke="#fbbf24" strokeWidth="3" />
         )}
 
         {/* Widened Sigma Curve */}
         {preset === 'widened' && (
-          <path
-            d="M 15 143 C 85 142, 130 125, 175 88 C 202 66, 216 58, 230 58 C 244 58, 258 66, 285 88 C 330 125, 375 142, 445 143"
-            fill="none"
-            stroke="#fb7185"
-            strokeWidth="3"
-          />
+          <polyline points={widenedPts} fill="none" stroke="#fb7185" strokeWidth="3" />
         )}
 
         {/* Centerline */}
@@ -887,12 +932,20 @@ export const AstM2012NormalityQQComparison: React.FC = () => {
             ข้อมูลตัวอย่างสมมติเพื่อการสอน ไม่ใช่ผลจาก Workshop
           </div>
 
-          <svg viewBox="0 0 205 135" className="w-full bg-slate-950 rounded-lg border border-slate-800">
+          <svg viewBox="0 0 205 142" className="w-full bg-slate-950 rounded-lg border border-slate-800">
+            <line x1="24" y1="14" x2="24" y2="118" stroke="#334155" strokeWidth="1" />
+            <line x1="24" y1="118" x2="188" y2="118" stroke="#334155" strokeWidth="1" />
+            <text x="16" y="68" textAnchor="middle" transform="rotate(-90 16 68)" className="fill-slate-400 text-[7px]">
+              Normal Score (Z)
+            </text>
+            <text x="106" y="127" textAnchor="middle" className="fill-slate-400 text-[7.5px]">
+              ค่าข้อมูลที่วัดได้ (Sample Quantile)
+            </text>
             <line x1="24" y1="118" x2="182" y2="20" stroke="#10b981" strokeWidth="1.5" strokeDasharray="4 2" />
             {normalPts.map((p, i) => (
               <circle key={i} cx={p.x} cy={p.y} r="3.5" fill="#38bdf8" stroke="#fff" strokeWidth="0.8" />
             ))}
-            <text x="102" y="130" textAnchor="middle" className="fill-emerald-300 text-[9px] font-bold">
+            <text x="106" y="138" textAnchor="middle" className="fill-emerald-300 text-[8.5px] font-bold">
               ยังไม่พบหลักฐานว่าไม่ปกติ
             </text>
           </svg>
@@ -916,7 +969,15 @@ export const AstM2012NormalityQQComparison: React.FC = () => {
             ข้อมูลตัวอย่างสมมติเพื่อการสอน ไม่ใช่ผลจาก Workshop
           </div>
 
-          <svg viewBox="0 0 205 135" className="w-full bg-slate-950 rounded-lg border border-slate-800">
+          <svg viewBox="0 0 205 142" className="w-full bg-slate-950 rounded-lg border border-slate-800">
+            <line x1="24" y1="14" x2="24" y2="118" stroke="#334155" strokeWidth="1" />
+            <line x1="24" y1="118" x2="188" y2="118" stroke="#334155" strokeWidth="1" />
+            <text x="16" y="68" textAnchor="middle" transform="rotate(-90 16 68)" className="fill-slate-400 text-[7px]">
+              Normal Score (Z)
+            </text>
+            <text x="106" y="127" textAnchor="middle" className="fill-slate-400 text-[7.5px]">
+              ค่าข้อมูลที่วัดได้ (Sample Quantile)
+            </text>
             <line x1="24" y1="118" x2="182" y2="20" stroke="#64748b" strokeWidth="1.2" strokeDasharray="4 2" />
             <polyline
               fill="none"
@@ -927,7 +988,7 @@ export const AstM2012NormalityQQComparison: React.FC = () => {
             {skewedPts.map((p, i) => (
               <circle key={i} cx={p.x} cy={p.y} r="3.5" fill="#f43f5e" stroke="#fff" strokeWidth="0.8" />
             ))}
-            <text x="102" y="130" textAnchor="middle" className="fill-rose-300 text-[9px] font-bold">
+            <text x="106" y="138" textAnchor="middle" className="fill-rose-300 text-[8.5px] font-bold">
               จุดโค้งหนีเส้นตรง (Non-Normal / Skewed)
             </text>
           </svg>
@@ -1086,9 +1147,9 @@ export const AstM2014PoissonDefectGrid: React.FC = () => {
 // ---------------------------------------------------------------------------
 export const AstM2015SubgroupSamplingFlow: React.FC = () => {
   const subgroups = [
-    { id: 'SG-01 (n=5)', vals: '19.98, 20.01, 20.00, 20.02, 19.99', xbar: '20.000' },
-    { id: 'SG-02 (n=5)', vals: '20.01, 20.00, 19.99, 20.00, 20.00', xbar: '20.000' },
-    { id: 'SG-03 (n=5)', vals: '20.02, 20.00, 20.01, 19.99, 20.00', xbar: '20.004' },
+    { id: 'SG-01 (n=5)', vals: '20.01, 19.98, 20.02, 19.99, 20.00', xbar: '20.000' },
+    { id: 'SG-02 (n=5)', vals: '20.03, 19.97, 20.01, 20.00, 19.99', xbar: '20.000' },
+    { id: 'SG-03 (n=5)', vals: '19.96, 20.02, 20.01, 20.04, 19.99', xbar: '20.004' },
   ];
 
   return (
@@ -1149,63 +1210,95 @@ export const AstM2015SubgroupSamplingFlow: React.FC = () => {
 
 // ---------------------------------------------------------------------------
 // AST-M2-016: CLT Shape Morph (M2L4-S02)
-// 3 initial populations (Skewed, Uniform, Bimodal) all morphing into Normal Xbar curve as n increases
+// 3 initial populations (Skewed, Uniform, Bimodal) approaching Normal Xbar curve as n increases (1 -> 5 -> 30)
 // ---------------------------------------------------------------------------
 export const AstM2016CltShapeMorph: React.FC = () => {
+  const [nStep, setNStep] = useState<1 | 5 | 30>(5);
+
   return (
     <div className="rounded-xl border border-slate-200 bg-slate-950 p-3.5 text-white shadow-sm space-y-2.5">
-      <div className="border-b border-slate-800 pb-2">
+      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-2">
         <span className="text-[11px] font-extrabold uppercase tracking-wider text-sky-400">
-          AST-M2-016 • Central Limit Theorem (CLT): 3 ประชากรตั้งต้น → โค้งปกติของ X̄
+          AST-M2-016 • Central Limit Theorem (CLT): 3 ประชากรตั้งต้น → โค้งค่าเฉลี่ย X̄
         </span>
+        <div className="flex gap-1">
+          {([1, 5, 30] as const).map((n) => (
+            <button
+              key={n}
+              type="button"
+              onClick={() => setNStep(n)}
+              className={`rounded px-2 py-0.5 text-[10px] font-bold transition cursor-pointer ${
+                nStep === n ? 'bg-emerald-600 text-white' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'
+              }`}
+            >
+              n = {n}
+            </button>
+          ))}
+        </div>
       </div>
 
-      <svg viewBox="0 0 450 175" className="w-full">
-        {/* Top Row: 3 Raw Populations */}
+      <svg viewBox="0 0 450 182" className="w-full">
+        {/* Top Row: 3 Raw Populations (n = 1) */}
         {/* 1. Right-Skewed */}
-        <rect x="15" y="12" width="125" height="62" rx="6" fill="#0f172a" stroke="#fb7185" strokeWidth="1.2" />
-        <path d="M 25 64 C 35 22, 50 22, 75 48 C 95 60, 115 63, 130 64" fill="none" stroke="#fb7185" strokeWidth="2.2" />
-        <text x="77" y="25" textAnchor="middle" className="fill-rose-300 text-[9px] font-bold">
+        <rect x="15" y="10" width="125" height="58" rx="6" fill="#0f172a" stroke="#fb7185" strokeWidth="1.2" />
+        <path d="M 25 60 C 35 20, 50 20, 75 45 C 95 56, 115 59, 130 60" fill="none" stroke="#fb7185" strokeWidth="2.2" />
+        <text x="77" y="23" textAnchor="middle" className="fill-rose-300 text-[9px] font-bold">
           1. Skewed (เบ้ขวา)
         </text>
 
         {/* 2. Uniform */}
-        <rect x="162" y="12" width="125" height="62" rx="6" fill="#0f172a" stroke="#fbbf24" strokeWidth="1.2" />
-        <path d="M 178 64 L 178 34 L 270 34 L 270 64" fill="none" stroke="#fbbf24" strokeWidth="2.2" />
-        <text x="224" y="25" textAnchor="middle" className="fill-amber-300 text-[9px] font-bold">
+        <rect x="162" y="10" width="125" height="58" rx="6" fill="#0f172a" stroke="#fbbf24" strokeWidth="1.2" />
+        <path d="M 178 60 L 178 32 L 270 32 L 270 60" fill="none" stroke="#fbbf24" strokeWidth="2.2" />
+        <text x="224" y="23" textAnchor="middle" className="fill-amber-300 text-[9px] font-bold">
           2. Uniform (แบนราบ)
         </text>
 
         {/* 3. Bimodal */}
-        <rect x="310" y="12" width="125" height="62" rx="6" fill="#0f172a" stroke="#38bdf8" strokeWidth="1.2" />
+        <rect x="310" y="10" width="125" height="58" rx="6" fill="#0f172a" stroke="#38bdf8" strokeWidth="1.2" />
         <path
-          d="M 320 64 C 335 28, 350 28, 365 54 C 372 60, 378 60, 385 54 C 400 28, 415 28, 425 64"
+          d="M 320 60 C 335 26, 350 26, 365 50 C 372 56, 378 56, 385 50 C 400 26, 415 26, 425 60"
           fill="none"
           stroke="#38bdf8"
           strokeWidth="2.2"
         />
-        <text x="372" y="25" textAnchor="middle" className="fill-sky-300 text-[9px] font-bold">
+        <text x="372" y="23" textAnchor="middle" className="fill-sky-300 text-[9px] font-bold">
           3. Bimodal (2 ยอด)
         </text>
 
-        {/* Converging Arrows */}
-        <path d="M 77 76 L 195 104" stroke="#94a3b8" strokeWidth="1.5" strokeDasharray="3 2" />
-        <path d="M 224 76 L 224 104" stroke="#94a3b8" strokeWidth="1.5" strokeDasharray="3 2" />
-        <path d="M 372 76 L 255 104" stroke="#94a3b8" strokeWidth="1.5" strokeDasharray="3 2" />
-        <text x="224" y="94" textAnchor="middle" className="fill-emerald-300 text-[9.5px] font-extrabold">
-          สุ่มกลุ่มย่อย n = 5 ชิ้น → คำนวณค่าเฉลี่ย X̄
+        {/* Progression n = 1 -> n = 5 -> n = 30 */}
+        <path d="M 77 70 L 195 96" stroke="#94a3b8" strokeWidth="1.4" strokeDasharray="3 2" />
+        <path d="M 224 70 L 224 96" stroke="#94a3b8" strokeWidth="1.4" strokeDasharray="3 2" />
+        <path d="M 372 70 L 255 96" stroke="#94a3b8" strokeWidth="1.4" strokeDasharray="3 2" />
+        <text x="225" y="87" textAnchor="middle" className="fill-emerald-300 text-[9.5px] font-extrabold">
+          ขนาดกลุ่มตัวอย่างเพิ่มขึ้น: n = 1 → n = 5 → n = 30 (กำลังดู n = {nStep})
         </text>
 
-        {/* Bottom Resulting Normal Curve */}
-        <rect x="95" y="104" width="260" height="64" rx="8" fill="#064e3b" fillOpacity="0.4" stroke="#10b981" strokeWidth="1.8" />
-        <path
-          d="M 120 158 C 165 157, 195 145, 210 124 C 218 112, 222 110, 225 110 C 228 110, 232 112, 240 124 C 255 145, 285 157, 330 158"
-          fill="none"
-          stroke="#34d399"
-          strokeWidth="2.8"
-        />
-        <text x="225" y="165" textAnchor="middle" className="fill-emerald-200 text-[10px] font-bold">
-          การแจกแจงของ X̄ ลู่เข้าสู่ Normal Distribution เสมอ!
+        {/* Bottom Resulting Curve for Xbar */}
+        <rect x="75" y="98" width="300" height="76" rx="8" fill="#064e3b" fillOpacity="0.4" stroke="#10b981" strokeWidth="1.8" />
+        {nStep === 1 ? (
+          <path
+            d="M 110 156 C 125 112, 150 112, 195 138 C 235 152, 280 155, 340 156"
+            fill="none"
+            stroke="#fb7185"
+            strokeWidth="2.6"
+          />
+        ) : nStep === 5 ? (
+          <polyline
+            points={buildNormalCurvePoints(100, 350, 3, 225, 28, 156, 44, 28)}
+            fill="none"
+            stroke="#38bdf8"
+            strokeWidth="2.8"
+          />
+        ) : (
+          <polyline
+            points={buildNormalCurvePoints(100, 350, 2, 225, 11.4, 156, 54, 11.4)}
+            fill="none"
+            stroke="#34d399"
+            strokeWidth="2.8"
+          />
+        )}
+        <text x="225" y="169" textAnchor="middle" className="fill-emerald-200 text-[9.5px] font-bold">
+          เมื่อ n ใหญ่พอ การแจกแจงของ X̄ เข้าใกล้ Normal (n=1 ยังเบ้ → n=5 ใกล้โค้งปกติ → n=30 แคบและสมมาตร)
         </text>
       </svg>
     </div>
@@ -1214,10 +1307,21 @@ export const AstM2016CltShapeMorph: React.FC = () => {
 
 // ---------------------------------------------------------------------------
 // AST-M2-017: Individual vs Xbar Spread (M2L4-S03)
-// Nested bell curves: Wide individual X (sigma) vs Narrow subgroup mean Xbar (sigma/sqrt(n)) + Spec warning
+// Nested bell curves from exact Normal PDF:
+// Individual X has sigma_ind = 60px, height = 38px (area ~ 60 * 38 = 2280)
+// Subgroup Xbar has sigma_xbar = sigma_ind / sqrt(n), height = 38 * sqrt(n) (exact equal area & width ratio sqrt(n))
 // ---------------------------------------------------------------------------
 export const AstM2017IndividualVsXbarSpread: React.FC = () => {
   const [nVal, setNVal] = useState<4 | 5 | 9>(5);
+  const baseY = 145;
+  const meanX = 225;
+  const sigmaInd = 60;
+  const peakInd = 38; // at n=9 -> peak = 38 * 3 = 114px (top y = 31)
+  const sigmaXbar = sigmaInd / Math.sqrt(nVal);
+
+  const indCurvePts = buildNormalCurvePoints(15, 435, 3, meanX, sigmaInd, baseY, peakInd, sigmaInd);
+  const xbarCurvePts = buildNormalCurvePoints(15, 435, 2, meanX, sigmaXbar, baseY, peakInd, sigmaInd);
+  const xbarFillPolygon = `15.0,${baseY} ${xbarCurvePts} 435.0,${baseY}`;
 
   return (
     <div className="rounded-xl border border-slate-200 bg-slate-950 p-3.5 text-white shadow-sm space-y-2.5">
@@ -1242,45 +1346,41 @@ export const AstM2017IndividualVsXbarSpread: React.FC = () => {
       </div>
 
       <svg viewBox="0 0 450 175" className="w-full">
-        {/* Spec Limits LSL / USL */}
-        <line x1="65" y1="18" x2="65" y2="145" stroke="#f43f5e" strokeWidth="1.8" />
-        <text x="65" y="13" textAnchor="middle" className="fill-rose-400 text-[9.5px] font-bold">
+        {/* Spec Limits LSL / USL for individual parts (placed at +-2.5 sigma_ind = 75 and 375) */}
+        <line x1="75" y1="18" x2="75" y2={baseY} stroke="#f43f5e" strokeWidth="1.8" />
+        <text x="75" y="13" textAnchor="middle" className="fill-rose-400 text-[9.5px] font-bold">
           LSL (ชิ้นเดี่ยว)
         </text>
-        <line x1="385" y1="18" x2="385" y2="145" stroke="#f43f5e" strokeWidth="1.8" />
-        <text x="385" y="13" textAnchor="middle" className="fill-rose-400 text-[9.5px] font-bold">
+        <line x1="375" y1="18" x2="375" y2={baseY} stroke="#f43f5e" strokeWidth="1.8" />
+        <text x="375" y="13" textAnchor="middle" className="fill-rose-400 text-[9.5px] font-bold">
           USL (ชิ้นเดี่ยว)
         </text>
 
-        {/* Individual X wide curve */}
-        <path
-          d="M 15 145 C 75 143, 125 128, 175 88 C 202 65, 215 58, 225 58 C 235 58, 248 65, 275 88 C 325 128, 375 143, 435 145"
+        {/* Individual X wide curve (sigma = 60px, peak = 38px) */}
+        <polyline
+          points={indCurvePts}
           fill="none"
           stroke="#94a3b8"
           strokeWidth="2.2"
           strokeDasharray="5 3"
         />
-        <text x="115" y="84" className="fill-slate-300 text-[9.5px] font-bold">
+        <text x="125" y="102" className="fill-slate-300 text-[9.5px] font-bold">
           ชิ้นงานเดี่ยว X (กว้าง σ)
         </text>
 
-        {/* Narrow Xbar curve */}
-        <path
-          d={
-            nVal === 9
-              ? 'M 155 145 C 185 144, 202 120, 214 60 C 220 30, 222 20, 225 20 C 228 20, 230 30, 236 60 C 248 120, 265 144, 295 145'
-              : 'M 130 145 C 170 144, 192 120, 208 62 C 216 32, 221 22, 225 22 C 229 22, 234 32, 242 62 C 258 120, 280 144, 320 145'
-          }
-          fill="#0284c7"
-          fillOpacity="0.25"
+        {/* Narrow Xbar curve (sigma_xbar = 60/sqrt(n), peak = 38*sqrt(n), equal area) */}
+        <polygon points={xbarFillPolygon} fill="#0284c7" fillOpacity="0.25" />
+        <polyline
+          points={xbarCurvePts}
+          fill="none"
           stroke="#38bdf8"
           strokeWidth="2.8"
         />
         <text x="225" y="15" textAnchor="middle" className="fill-sky-300 text-[10px] font-extrabold">
-          กราฟค่าเฉลี่ย X̄ (σ_x̄ = σ/√{nVal})
+          กราฟค่าเฉลี่ย X̄ (σ_x̄ = σ/√{nVal} • สูงขึ้นและแคบลง √{nVal} = {Math.sqrt(nVal).toFixed(2)} เท่า)
         </text>
 
-        <line x1="15" y1="145" x2="435" y2="145" stroke="#475569" strokeWidth="1.5" />
+        <line x1="15" y1={baseY} x2="435" y2={baseY} stroke="#475569" strokeWidth="1.5" />
       </svg>
 
       <div className="rounded-lg border border-rose-500/50 bg-rose-950/50 px-3 py-2 text-xs text-rose-200 font-semibold">
@@ -1291,59 +1391,100 @@ export const AstM2017IndividualVsXbarSpread: React.FC = () => {
 };
 
 // ---------------------------------------------------------------------------
-// AST-M2-018: Subgroup Sensitivity (M2L4-S04)
-// Compare 1sigma shift in SE units: 2.24 SE (n=5) vs 1.00 SE (n=1)
+// AST-M2-018: Subgroup Sensitivity & 3 Pillars of n=5 (M2L4-S04)
+// Exact Normal PDF:
+// Shift = 1 sigma_ind = 68px (mu_0 = 165 -> mu_1 = 233)
+// Individual curve has sigma_ind = 68px (so shift is exactly 1.00 SE_ind)
+// Subgroup Xbar (n=5) has sigma_xbar = 68 / sqrt(5) = 30.41px (so shift is 68 / 30.41 = 2.24 SE_xbar)
+// Includes the 3 Pillars of why factories use n = 5
 // ---------------------------------------------------------------------------
 export const AstM2018SubgroupSensitivity: React.FC = () => {
+  const baseY = 142;
+  const mu0 = 165;
+  const shiftPx = 68; // 1 sigma_ind = 68px
+  const mu1 = mu0 + shiftPx; // 233
+  const sigmaInd = shiftPx; // 68px -> shift is 1.00 sigma_ind
+  const sigmaXbar = sigmaInd / Math.sqrt(5); // 30.41px -> shift is 2.236 SE
+  const peakInd = 46; // Xbar peak = 46 * 2.236 = 102.9px (top y = 39.1)
+
+  const indShiftedPts = buildNormalCurvePoints(20, 440, 3, mu1, sigmaInd, baseY, peakInd, sigmaInd);
+  const xbarShiftedPts = buildNormalCurvePoints(20, 440, 2, mu1, sigmaXbar, baseY, peakInd, sigmaInd);
+  const xbarFillPolygon = `20.0,${baseY} ${xbarShiftedPts} 440.0,${baseY}`;
+
   return (
     <div className="rounded-xl border border-slate-200 bg-slate-950 p-3.5 text-white shadow-sm space-y-2.5">
       <div className="border-b border-slate-800 pb-2">
         <span className="text-[11px] font-extrabold uppercase tracking-wider text-sky-400">
-          AST-M2-018 • ทำไมโรงงานนิยม Subgroup n = 5? (2.24 SE vs 1.00 SE)
+          AST-M2-018 • 3 เสาหลักทำไมโรงงานนิยม Subgroup n = 5 (2.24 SE vs 1.00 SE)
         </span>
         <div className="text-[11px] text-slate-300 mt-0.5">
           same 1σ shift stands out more on the n=5 X̄ curve (2.24 SE vs 1.00 SE)
         </div>
       </div>
 
-      <svg viewBox="0 0 460 175" className="w-full">
-        {/* Original Mean mu_0 */}
-        <line x1="165" y1="18" x2="165" y2="145" stroke="#10b981" strokeWidth="1.5" strokeDasharray="3 3" />
-        <text x="165" y="13" textAnchor="middle" className="fill-emerald-400 text-[9.5px] font-bold">
+      {/* 3 Pillars of n = 5 */}
+      <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 text-[11px]">
+        <div className="rounded-lg border border-emerald-500/40 bg-slate-900 p-2">
+          <div className="font-extrabold text-emerald-300">เสาหลักที่ 1: CLT ทำงานได้ผล</div>
+          <div className="text-slate-300 mt-0.5">
+            n = 4–5 เพียงพอให้ค่าเฉลี่ย X̄ เข้าใกล้โค้งปกติ ใช้กฎ ±3σ_x̄ (99.73%) บน Control Chart ได้
+          </div>
+        </div>
+        <div className="rounded-lg border border-amber-500/40 bg-slate-900 p-2">
+          <div className="font-extrabold text-amber-300">เสาหลักที่ 2: 2.24 SE vs 1.00 SE</div>
+          <div className="text-slate-300 mt-0.5">
+            เมื่อ Mean เลื่อน 1σ รายชิ้น จะคิดเป็นระยะห่าง 2.24 SE บนกราฟ X̄ (n=5) เทียบกับ 1.00 SE บนกราฟรายชิ้น
+          </div>
+        </div>
+        <div className="rounded-lg border border-sky-500/40 bg-slate-900 p-2">
+          <div className="font-extrabold text-sky-300">เสาหลักที่ 3: ปฏิบัติและคำนวณง่าย</div>
+          <div className="text-slate-300 mt-0.5">
+            เก็บตัวอย่าง 5 ชิ้นต่อชั่วโมงสะท้อนจังหวะการผลิตจริง และหาร 5 คำนวณหน้างานได้สะดวก
+          </div>
+        </div>
+      </div>
+
+      <svg viewBox="0 0 460 168" className="w-full">
+        {/* Original Mean mu_0 = 165 */}
+        <line x1={mu0} y1="18" x2={mu0} y2={baseY} stroke="#10b981" strokeWidth="1.5" strokeDasharray="3 3" />
+        <text x={mu0} y="13" textAnchor="middle" className="fill-emerald-400 text-[9px] font-bold">
           μ₀ (เป้าหมายเดิม)
         </text>
 
-        {/* Shifted Mean mu_1 = mu_0 + 1 sigma */}
-        <line x1="275" y1="18" x2="275" y2="145" stroke="#f59e0b" strokeWidth="1.8" strokeDasharray="4 2" />
-        <text x="275" y="13" textAnchor="middle" className="fill-amber-300 text-[9.5px] font-bold">
-          μ₁ = μ₀ + 1σ (หลังค่าเฉลี่ยเลื่อน)
+        {/* Shifted Mean mu_1 = mu_0 + 1 sigma = 233 */}
+        <line x1={mu1} y1="18" x2={mu1} y2={baseY} stroke="#f59e0b" strokeWidth="1.8" strokeDasharray="4 2" />
+        <text x={mu1} y="13" textAnchor="middle" className="fill-amber-300 text-[9px] font-bold">
+          μ₁ = μ₀ + 1σ (เลื่อน 1σ)
         </text>
 
-        {/* Individual curve shifted (n=1 -> 1.00 SE) */}
-        <path
-          d="M 85 145 C 145 143, 195 126, 235 90 C 258 68, 268 62, 275 62 C 282 62, 292 68, 315 90 C 355 126, 405 143, 445 145"
+        {/* Individual curve shifted (n=1 -> sigma_ind = 68px = shiftPx) */}
+        <polyline
+          points={indShiftedPts}
           fill="none"
           stroke="#94a3b8"
           strokeWidth="2"
           strokeDasharray="4 3"
         />
+        <text x="335" y="112" className="fill-slate-300 text-[9px] font-bold">
+          รายชิ้น (σ = ระยะ Shift = 1.00 SE)
+        </text>
 
-        {/* Subgroup Xbar curve shifted (n=5 -> 2.24 SE) */}
-        <path
-          d="M 195 145 C 228 144, 246 118, 260 60 C 267 32, 271 22, 275 22 C 279 22, 283 32, 290 60 C 304 118, 322 144, 355 145"
-          fill="#0284c7"
-          fillOpacity="0.28"
+        {/* Subgroup Xbar curve shifted (n=5 -> sigma_xbar = 30.41px -> shift = 2.24 SE) */}
+        <polygon points={xbarFillPolygon} fill="#0284c7" fillOpacity="0.28" />
+        <polyline
+          points={xbarShiftedPts}
+          fill="none"
           stroke="#38bdf8"
           strokeWidth="2.8"
         />
 
-        {/* Shift distance arrow */}
-        <line x1="165" y1="102" x2="275" y2="102" stroke="#fbbf24" strokeWidth="2" />
-        <text x="220" y="96" textAnchor="middle" className="fill-amber-300 text-[9.5px] font-extrabold">
-          1.00 SE (n=1) vs 2.24 SE (n=5)
+        {/* Shift distance arrow between mu0 (165) and mu1 (233) */}
+        <line x1={mu0} y1="88" x2={mu1} y2="88" stroke="#fbbf24" strokeWidth="2" />
+        <text x={(mu0 + mu1) / 2} y="81" textAnchor="middle" className="fill-amber-300 text-[9px] font-extrabold">
+          2.24 SE vs 1.00 SE
         </text>
 
-        <line x1="20" y1="145" x2="445" y2="145" stroke="#475569" strokeWidth="1.5" />
+        <line x1="20" y1={baseY} x2="440" y2={baseY} stroke="#475569" strokeWidth="1.5" />
       </svg>
 
       <div className="rounded-lg border border-sky-500/40 bg-slate-900 px-3 py-2 text-xs text-slate-200 leading-relaxed">
@@ -1491,23 +1632,51 @@ export const AstM2019WorkshopSolutionDashboard: React.FC = () => {
                 </td>
               </tr>
 
-              <tr className={focusTab === 3 || focusTab === 4 ? 'bg-amber-50/80' : 'hover:bg-slate-50'}>
+              <tr
+                className={
+                  focusTab === 3
+                    ? 'bg-rose-50/80 font-semibold'
+                    : focusTab === 4
+                      ? 'bg-emerald-50/80 font-semibold'
+                      : 'hover:bg-slate-50'
+                }
+              >
                 <td className="px-3 py-2 border-r border-slate-200 font-bold text-slate-900">
                   Z_USL / Z_LSL
                 </td>
-                <td className="px-3 py-2 border-r border-slate-200 font-mono text-rose-900">
+                <td
+                  className={`px-3 py-2 border-r border-slate-200 font-mono text-rose-900 ${
+                    focusTab === 3 ? 'ring-2 ring-inset ring-rose-400 bg-rose-100/60 font-extrabold' : ''
+                  }`}
+                >
                   +2.52 / −3.10
                 </td>
-                <td className="px-3 py-2 font-mono font-bold text-emerald-900">
+                <td
+                  className={`px-3 py-2 font-mono font-bold text-emerald-900 ${
+                    focusTab === 4 ? 'ring-2 ring-inset ring-emerald-500 bg-emerald-100/60 font-extrabold' : ''
+                  }`}
+                >
                   +4.50 / −4.58
                 </td>
               </tr>
 
-              <tr className={focusTab === 3 || focusTab === 4 ? 'bg-amber-50/90' : 'hover:bg-slate-50'}>
+              <tr
+                className={
+                  focusTab === 3
+                    ? 'bg-rose-50/90'
+                    : focusTab === 4
+                      ? 'bg-emerald-50/90'
+                      : 'hover:bg-slate-50'
+                }
+              >
                 <td className="px-3 py-2 border-r border-slate-200 font-bold text-slate-900">
                   Predicted Out-of-Spec (OOS)
                 </td>
-                <td className="px-3 py-2 border-r border-slate-200">
+                <td
+                  className={`px-3 py-2 border-r border-slate-200 ${
+                    focusTab === 3 ? 'ring-2 ring-inset ring-rose-400 bg-rose-100/50' : ''
+                  }`}
+                >
                   <div className="font-mono font-extrabold text-rose-800">
                     0.68% (≈ 6,808 PPM)
                   </div>
@@ -1515,7 +1684,11 @@ export const AstM2019WorkshopSolutionDashboard: React.FC = () => {
                     ❌ ตัวอย่างว่าใช้ไม่ได้ (ข้อมูลมี Special Cause SG-09 ห้ามนำมาทำนาย Capability)
                   </span>
                 </td>
-                <td className="px-3 py-2">
+                <td
+                  className={`px-3 py-2 ${
+                    focusTab === 4 ? 'ring-2 ring-inset ring-emerald-500 bg-emerald-100/50' : ''
+                  }`}
+                >
                   <div className="font-mono font-extrabold text-emerald-800">
                     ≈ 5.8 PPM (0.0006%)
                   </div>
@@ -1550,15 +1723,10 @@ export const AstM2019WorkshopSolutionDashboard: React.FC = () => {
           </div>
 
           <svg viewBox="0 0 420 165" className="w-full">
-            {/* USL = 20.10 at y=22, Target = 20.00 at y=118 */}
-            <line x1="34" y1="22" x2="385" y2="22" stroke="#f43f5e" strokeWidth="1.2" strokeDasharray="4 2" />
-            <text x="388" y="25" className="fill-rose-400 text-[8.5px] font-mono">
-              20.10
-            </text>
-
+            {/* Target = 20.00 at y=118 (No USL line on Xbar chart per M2L4-S03 rule) */}
             <line x1="34" y1="118" x2="385" y2="118" stroke="#10b981" strokeWidth="1.5" strokeDasharray="3 3" />
             <text x="388" y="121" className="fill-emerald-400 text-[8.5px] font-mono">
-              20.00
+              Target 20.00
             </text>
 
             <polyline

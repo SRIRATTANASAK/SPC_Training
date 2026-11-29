@@ -301,11 +301,16 @@ export const CtqBoreAnalyzer: React.FC<Props> = ({ rows }) => {
               </button>
               <button
                 type="button"
+                disabled={!kpiUnlocked}
                 onClick={() => {
-                  setKpiUnlocked(true);
+                  if (!kpiUnlocked) return;
                   setHelperStage((prev) => (prev === 'mean_sd' ? 'z_oos' : 'se_attr'));
                 }}
-                className="rounded-lg border border-emerald-600 bg-emerald-600 px-3 py-1.5 text-xs font-bold text-white hover:bg-emerald-700 shadow-2xs transition cursor-pointer"
+                className={`rounded-lg border px-3 py-1.5 text-xs font-bold shadow-2xs transition ${
+                  kpiUnlocked
+                    ? 'border-emerald-600 bg-emerald-600 text-white hover:bg-emerald-700 cursor-pointer'
+                    : 'border-slate-300 bg-slate-200 text-slate-500 cursor-not-allowed'
+                }`}
               >
                 2. นำค่าไปใช้ต่อ (คำนวณ Z / OOS / SE / p̂, λ̂)
               </button>
@@ -314,8 +319,8 @@ export const CtqBoreAnalyzer: React.FC<Props> = ({ rows }) => {
 
           {!kpiUnlocked ? (
             <div className="rounded-lg border border-dashed border-sky-300 bg-white/80 px-3 py-2.5 text-center text-xs text-slate-600">
-              🔒 แผงสรุปผล KPI ด้านล่างจะแสดงผลเมื่อกดปุ่ม <strong>&ldquo;ดึงค่าจากตารางเข้าเครื่องคิดเลข&rdquo;</strong> หรือ{' '}
-              <strong>&ldquo;นำค่าไปใช้ต่อ&rdquo;</strong>
+              🔒 แผงสรุปผล KPI ด้านล่างจะแสดงผลเมื่อกดปุ่ม <strong>&ldquo;1. ดึงค่าจากตารางเข้าเครื่องคิดเลข&rdquo;</strong> ก่อน แล้วจึงกดปุ่ม{' '}
+              <strong>&ldquo;2. นำค่าไปใช้ต่อ&rdquo;</strong>
             </div>
           ) : (
             <div className="space-y-2.5">
@@ -378,11 +383,11 @@ export const CtqBoreAnalyzer: React.FC<Props> = ({ rows }) => {
                 )}
                 {helperStage === 'se_attr' && (
                   <div>
-                    <strong>ส่งต่อค่า s = {analysis.sd.toFixed(4)} เข้าสูตร CLT &amp; Attribute:</strong> σ_x̄ ={' '}
+                    <strong>ส่งต่อค่า s = {analysis.sd.toFixed(4)} เข้าสูตร CLT &amp; Attribute (ชุดรวม n=50):</strong> σ_x̄ ={' '}
                     {analysis.sd.toFixed(4)} / √5 ={' '}
-                    <span className="font-bold text-sky-900">{analysis.se.toFixed(4)} mm</span> • Binomial p̂ ={' '}
+                    <span className="font-bold text-sky-900">{analysis.se.toFixed(4)} mm</span> • Binomial p̂ (รวม n=50) ={' '}
                     {analysis.totalFails}/50 = <span className="font-bold text-amber-900">{analysis.pHat.toFixed(1)}%</span> •
-                    Poisson λ̂ = {analysis.totalDefects}/50 ={' '}
+                    Poisson λ̂ (รวม n=50) = {analysis.totalDefects}/50 ={' '}
                     <span className="font-bold text-amber-900">{analysis.lambdaHat.toFixed(2)} defects/part</span>
                   </div>
                 )}
@@ -430,7 +435,7 @@ export const CtqBoreAnalyzer: React.FC<Props> = ({ rows }) => {
                   </div>
                 </div>
                 <div className="rounded-lg border border-amber-200 bg-amber-50 p-2">
-                  <div className="text-[10px] text-amber-900">Attribute p̂ / λ̂</div>
+                  <div className="text-[10px] text-amber-900">Attribute p̂ / λ̂ (รวม n=50)</div>
                   <div className="font-mono text-xs sm:text-sm font-extrabold text-amber-950">
                     {analysis.pHat.toFixed(1)}% / {analysis.lambdaHat.toFixed(2)}
                   </div>
@@ -447,11 +452,9 @@ export const CtqBoreAnalyzer: React.FC<Props> = ({ rows }) => {
             <span className="font-mono text-rose-400">🚨 SG-09 (16:00) = 20.094 mm (Special Cause!)</span>
           </div>
           <svg viewBox="0 0 540 155" className="w-full">
-            {/* USL = 20.10 at y=20, Target = 20.00 at y=110 */}
-            <line x1="40" y1="20" x2="500" y2="20" stroke="#f43f5e" strokeWidth="1.2" strokeDasharray="4 2" />
-            <text x="505" y="23" className="fill-rose-400 text-[9px] font-bold">20.10</text>
+            {/* Target = 20.00 at y=110 (No USL line on Xbar chart per M2L4-S03 rule) */}
             <line x1="40" y1="110" x2="500" y2="110" stroke="#10b981" strokeWidth="1.5" strokeDasharray="3 3" />
-            <text x="505" y="113" className="fill-emerald-400 text-[9px] font-bold">20.00</text>
+            <text x="502" y="113" className="fill-emerald-400 text-[9px] font-bold">Target 20.00</text>
 
             <polyline
               fill="none"

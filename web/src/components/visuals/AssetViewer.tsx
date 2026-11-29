@@ -82,7 +82,7 @@ const MODULE2_VISUAL_MAP: Record<string, { Component: React.FC; caption: string 
   },
   'AST-M2-016': {
     Component: AstM2016CltShapeMorph,
-    caption: 'ทฤษฎีบทขีดจำกัดกลาง (CLT): ประชากรตั้งต้นรูปแบบใดก็ตาม เมื่อสุ่มหาค่าเฉลี่ย X̄ จะลู่เข้าสู่โค้งปกติ',
+    caption: 'ทฤษฎีบทขีดจำกัดกลาง (CLT): เมื่อ n ใหญ่พอ การแจกแจงของค่าเฉลี่ย X̄ จะเข้าใกล้ Normal (n = 1 → 5 → 30)',
   },
   'AST-M2-017': {
     Component: AstM2017IndividualVsXbarSpread,
