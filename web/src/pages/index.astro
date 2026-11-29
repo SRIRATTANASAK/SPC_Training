@@ -127,7 +127,7 @@ export const CURRICULUM_MODULES: CurriculumModuleConfig[] = [
   },
 ];
 
-// โมดูลที่อนุญาตให้เปิดการ์ดบนหน้าแรก (spec_m3_10_web §3.8) — โมดูลอื่นคงสถานะ roadmap
+// โมดูลที่อนุญาตให้เปิดการ์ดบนหน้าแรก (spec_m3_10_web §3.8) — ปัจจุบันเปิดครบ M1–M10
 const WEB_OPEN_MODULE_IDS = ['M1', 'M2', 'M3', 'M4', 'M5', 'M6', 'M7', 'M8', 'M9', 'M10'];
 
 const totalCurriculumScreens = CURRICULUM_MODULES.reduce((sum, m) => sum + m.screens, 0);
@@ -163,10 +163,10 @@ const totalCurriculumScreens = CURRICULUM_MODULES.reduce((sum, m) => sum + m.scr
         <div class="lg:col-span-8 space-y-3">
           <div class="flex flex-wrap items-center gap-2">
             <span class="inline-block rounded-full bg-sky-900/70 px-3 py-1 text-xs font-bold text-sky-300 border border-sky-700">
-              Phase B1 Curriculum Hub • 10 Modules ({totalCurriculumScreens} Screens)
+              Curriculum Hub • 10 Modules ({totalCurriculumScreens} Screens)
             </span>
             <span class="inline-block rounded-full bg-emerald-900/60 px-3 py-1 text-xs font-bold text-emerald-300 border border-emerald-700/70">
-              Module 1, 2, 3, 5, 6, 9 พร้อมเรียน
+              Module 1–10 พร้อมเรียน
             </span>
           </div>
           <h1 class="text-2xl sm:text-3xl font-extrabold leading-tight">
@@ -209,7 +209,7 @@ const totalCurriculumScreens = CURRICULUM_MODULES.reduce((sum, m) => sum + m.scr
             โครงสร้างหลักสูตรทั้งหมด (10 Modules • {totalCurriculumScreens} Screens)
           </h2>
           <span class="text-xs text-slate-400">
-            คลิกที่การ์ด Module 1, 2, 3, 5, 6 หรือ 9 เพื่อเริ่มเรียนหรือทำแบบทดสอบท้ายโมดูล
+            คลิกที่การ์ดโมดูลเพื่อเริ่มเรียนหรือทำแบบทดสอบท้ายโมดูล
           </span>
         </div>
 
