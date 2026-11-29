@@ -150,9 +150,9 @@
 
 ### AUD-M10L4-S01 (30 sec) — Case 4 Brief: PPAP Run-at-Rate
 - **Display Script (TH):**  
-  **Case 4 บททดสอบสุดท้าย** คือการทำ **PPAP Initial Process Study** งาน `Bracket Width` (`50.000 ± 0.100 mm`) เก็บ 100 ชิ้น (`20 × 5`) เพื่อตัดสินใจอนุมัติเปิดสายผลิต
+  **Case 4 บททดสอบสุดท้าย** คือการทำ **PPAP Initial Process Study** งาน `Bracket Width` (`50.000 ± 0.100 mm`) เก็บ 100 ชิ้น (`20 × 5`) เพื่อตัดสินใจเสนอขออนุมัติเปิดสายผลิต
 - **TTS Clean Script (TH):**  
-  เคส 4 บททดสอบสุดท้าย คือการทำ พีแพป อินิเชียล โพรเซส สตัดดี้ งาน แบร็กเกต วิดธ์ 50.000 บวกลบ 0.100 มิลลิเมตร เก็บ 100 ชิ้น 20 คูณ 5 เพื่อตัดสินใจอนุมัติเปิดสายผลิต
+  เคส 4 บททดสอบสุดท้าย คือการทำ พีแพป อินิเชียล โพรเซส สตัดดี้ งาน แบร็กเกต วิดธ์ 50.000 บวกลบ 0.100 มิลลิเมตร เก็บ 100 ชิ้น 20 คูณ 5 เพื่อตัดสินใจเสนอขออนุมัติเปิดสายผลิต
 - **EN Reference:**  
   Case 4 evaluates a 100-piece PPAP Initial Process Study for Bracket Width at 50.000 plus or minus 0.100 millimeters.
 
@@ -174,11 +174,11 @@
 
 ### AUD-M10L4-S04 (30 sec) — Interactive Case 4 Dashboard
 - **Display Script (TH):**  
-  ตรวจ 3 Gates และกดอนุมัติ **PPAP Release** ใน Capstone Console ด้านล่าง
+  ตรวจ 3 Gates และกดส่งขออนุมัติ **PPAP Release** ใน Capstone Console ด้านล่าง
 - **TTS Clean Script (TH):**  
-  ตรวจ 3 เกตส์ และกดอนุมัติ พีแพป รีลีส ใน แคปสโตน คอนโซล ด้านล่าง
+  ตรวจ 3 เกตส์ และกดส่งขออนุมัติ พีแพป รีลีส ใน แคปสโตน คอนโซล ด้านล่าง
 - **EN Reference:**  
-  Verify the three gates and approve PPAP release in the Capstone Console below.
+  Verify the three gates and submit for PPAP approval in the Capstone Console below.
 
 ### AUD-M10L4-S05 (35 sec) — Capstone Summary: 10-Module Playbook
 - **Display Script (TH):**  

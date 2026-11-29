@@ -99,7 +99,7 @@
 
 ---
 
-# LESSON M10-L4: Case 4 — PPAP Process Release Study (`Ppk >= 1.67`) & Graduation (`10.4`)
+# LESSON M10-L4: Case 4 — PPAP Process Release Study (เกณฑ์สมมติ Ppk ≥ 1.67) & Graduation (`10.4`)
 
 ## M10L4-S01 — Case 4 Brief: PPAP Run-at-Rate (`100` Parts)
 `<Asset id="AST-M10-011" />`
@@ -121,7 +121,7 @@
 
 ## M10L4-S04 — Interactive Capstone Case 4 Dashboard (`PPAP Release`)
 `<Interactive id="INT-M10-L4-01" />`
-- โหลดข้อมูล `case4_ppap_release_ppk.csv` → ตรวจ 3 Gates, ยืนยัน `Ppk = 2.474`, และกดอนุมัติ **PPAP Release** (`+15 pts`)
+- โหลดข้อมูล `case4_ppap_release_ppk.csv` → ตรวจ 3 Gates, ยืนยัน `Ppk = 2.474`, และกดส่งขออนุมัติ **PPAP Release** (`+15 pts`)
 
 ## M10L4-S05 — Capstone Summary: Your Complete 10-Module SPC Playbook
 `<Asset id="AST-M10-014" />`

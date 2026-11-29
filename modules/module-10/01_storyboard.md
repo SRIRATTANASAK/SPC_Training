@@ -123,12 +123,12 @@
 - **Layout:** 3-Gate Checklist
 
 ## Screen M10L4-S03 — Case 4 Calculation & Release Decision (`Ppk = 2.474`)
-- **Learning Objective:** คำนวณ `Ppk = 2.474 >= 1.67` และอนุมัติ **PPAP Release** · เกณฑ์ตามข้อกำหนดลูกค้าหรือ PPAP ซึ่งยังไม่ได้ยืนยันจากต้นฉบับ
+- **Learning Objective:** คำนวณ `Ppk = 2.474 >= 1.67` และส่งขออนุมัติ **PPAP Release** · เกณฑ์ตามข้อกำหนดลูกค้าหรือ PPAP ซึ่งยังไม่ได้ยืนยันจากต้นฉบับ
 - **Duration:** 35s | **Asset ID:** `AST-M10-013` | **Voice Over:** `AUD-M10L4-S03`
 - **Layout:** PPAP Approval Scorecard
 
 ## Screen M10L4-S04 — Interactive Capstone Case 4 Dashboard (`PPAP Release`)
-- **Learning Objective:** ตรวจ 3 Gates และอนุมัติ PPAP Release จาก `case4_ppap_release_ppk.csv`
+- **Learning Objective:** ตรวจ 3 Gates และส่งขออนุมัติ PPAP Release จาก `case4_ppap_release_ppk.csv`
 - **Duration:** 60s | **Asset ID:** N/A | **Interactive ID:** `INT-M10-L4-01` | **Voice Over:** `AUD-M10L4-S04`
 - **Layout:** Interactive PPAP Release Console
 
