@@ -1095,15 +1095,15 @@
       "bloom": "Analyze",
       "difficulty": "Medium",
       "type": "MC",
-      "question": "เครื่อง **Automated Press-Fit** บันทึกแรงกด (`kN`) ได้ `100%` ทุกชิ้นบน PLC แต่เมื่อเปลี่ยนชิ้นส่วนรุ่นใหม่มีแรงเสียดทานสูงขึ้น กราฟ **`I-MR`** เกิดสัญญาณ **8 จุดติดกันเหนือ `CL` (Shift Rule)** วิศวกรควรทำสิ่งใด",
+      "question": "เครื่อง **Automated Press-Fit** บันทึกแรงกด (`kN`) ได้ `100%` ทุกชิ้นบน PLC หลังเปลี่ยนชิ้นส่วนรุ่นใหม่ กราฟ **`I-MR`** เกิดสัญญาณ **7 จุดติดกันเหนือ `CL` (Shift Rule ตาม AIAG)** วิศวกรควรทำสิ่งใด",
       "choices": {
         "A": "ปิด Shift Rule ทิ้ง",
-        "B": "**ตรวจสอบ Force Curve & Lot วัตถุดิบชิ้นส่วนรุ่นใหม่ตาม Reaction Plan เพราะแรงเสียดทานประกอบอาจเกิด Galling หรือ Crack ได้**",
+        "B": "**ตรวจสอบ Force Curve และ Lot ชิ้นส่วนรุ่นใหม่ตาม Reaction Plan เพื่อหาสาเหตุที่ระดับแรงกดเปลี่ยน**",
         "C": "ขยาย `USL` เอง",
         "D": "จดย้อนหลังตอนเย็น"
       },
       "correct": "B",
-      "explanation": "Shift Rule จับการเปลี่ยนระดับแรงกดประกอบได้อย่างแม่นยำก่อนเกิดชิ้นงานแตกหัก"
+      "explanation": "จุดต่อเนื่องฝั่งเดียวของ `CL` เป็นสัญญาณว่าระดับของกระบวนการอาจเปลี่ยน (หรือระบบวัดเปลี่ยน) จึงต้องสืบหาสาเหตุ · AIAG ใช้ 7 จุด ส่วน Western Electric ใน Montgomery (ISQC) ใช้ 8 จุด ให้ยึดกฎที่ระบุใน Control Plan"
     },
     {
       "id": "M7-Q031",
@@ -1629,7 +1629,7 @@
         "Containment_Max_Pcs": "240",
         "Dominant_Variation": "Cavity-to-Cavity Stream Bias",
         "Recommended_Chart": "Xbar-R (Stratified Per Cavity)",
-        "SPC_Rules_Config": "Rule 1 (UCL/LCL) + Raw Data vs Spec + Shift (8 pts)",
+        "SPC_Rules_Config": "Rule 1 (UCL/LCL) + Raw Data vs Spec + Shift (7 pts, AIAG)",
         "Tier1_Reaction_Plan": "Hold shots from affected cavity stream, clean gate / balance mold temp",
         "LPA_Verification_Focus": "Audit that cavities 1-4 are NOT mixed into a single subgroup"
       },
@@ -1659,7 +1659,7 @@
         "Containment_Max_Pcs": "1",
         "Dominant_Variation": "Piece-to-Piece Driver Slippage",
         "Recommended_Chart": "I-MR (Auto PLC)",
-        "SPC_Rules_Config": "Rule 1 (UCL/LCL) + Raw Data vs USL/LSL + Shift (8 pts)",
+        "SPC_Rules_Config": "Rule 1 (UCL/LCL) + Raw Data vs USL/LSL + Shift (7 pts, AIAG)",
         "Tier1_Reaction_Plan": "Auto-interlock stops conveyor pallet immediately (1-pc containment), check bit/clutch",
         "LPA_Verification_Focus": "Confirm PLC interlock auto-hold active & alarm log reviewed by Tier 1"
       },
@@ -1674,7 +1674,7 @@
         "Containment_Max_Pcs": "80",
         "Dominant_Variation": "Stencil Clog / Paste Drift",
         "Recommended_Chart": "u Chart",
-        "SPC_Rules_Config": "Rule 1 (UCL ONLY if LCL<0) + Shift (8 pts)",
+        "SPC_Rules_Config": "Rule 1 (UCL ONLY if LCL<0) + Shift (7 pts, AIAG)",
         "Tier1_Reaction_Plan": "Hold current board batch (max 80 boards), clean SMT stencil & check squeegee pressure",
         "LPA_Verification_Focus": "Verify varying board count n_i recorded accurately & staircase UCL updated"
       }
