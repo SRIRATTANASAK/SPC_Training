@@ -1,0 +1,2142 @@
+{
+  "moduleId": "M8",
+  "moduleTitle": "SPC Problem Solving",
+  "moduleTitleTh": "กระบวนการแก้ปัญหาด้วยเครื่องมือ SPC",
+  "totalScreens": 28,
+  "lessons": [
+    {
+      "id": "M8-L1",
+      "title": "Out of Control Action Plan (OCAP)",
+      "screens": [
+        "M8L1-S01",
+        "M8L1-S02",
+        "M8L1-S03",
+        "M8L1-S04",
+        "M8L1-S05",
+        "M8L1-S06"
+      ]
+    },
+    {
+      "id": "M8-L2",
+      "title": "SPC + 7 QC Tools",
+      "screens": [
+        "M8L2-S01",
+        "M8L2-S02",
+        "M8L2-S03",
+        "M8L2-S04",
+        "M8L2-S05",
+        "M8L2-S06",
+        "M8L2-S07"
+      ]
+    },
+    {
+      "id": "M8-L3",
+      "title": "Deep Root Cause Analysis (5 Why, Is/Is-Not, FTA & Poka-Yoke)",
+      "screens": [
+        "M8L3-S01",
+        "M8L3-S02",
+        "M8L3-S03",
+        "M8L3-S04",
+        "M8L3-S05",
+        "M8L3-S06"
+      ]
+    },
+    {
+      "id": "M8-L4",
+      "title": "PDCA / Kaizen / DMAIC / 8D & Production OOC Workshop",
+      "screens": [
+        "M8L4-S01",
+        "M8L4-S02",
+        "M8L4-S03",
+        "M8L4-S04",
+        "M8L4-S05",
+        "M8L4-S06",
+        "M8L4-S07",
+        "M8L4-S08",
+        "M8L4-S09"
+      ]
+    }
+  ],
+  "screens": [
+    {
+      "index": 1,
+      "screenId": "M8L1-S01",
+      "lessonId": "M8-L1",
+      "lessonTitle": "Out of Control Action Plan (OCAP)",
+      "title": "Welcome: When the Alarm Rings, What Happens Next?",
+      "markdown": "- **จากสัญญาณเตือนสู่การปิดปัญหาถาวร:** ใน Module 7 เราเรียนรู้วิธีวาง SPC ลงสายการผลิตและสร้าง Reaction Plan / 3-Tier Escalation แล้ว — แต่เมื่อปัญหาถูกส่งต่อเข้าสู่ **Tier 2 / Tier 3 (`OCAP`)** คำถามสำคัญคือ *\"เราจะสืบค้นและกำจัดต้นตออย่างไรไม่ให้ของเสียกลับมาเป็นซ้ำอีก?\"*\n- **มาตรฐานที่เชื่อมโยง:** **AIAG SPC (Chapter I — การปฏิบัติต่อสาเหตุ)** และ **JEDEC `JESD557C` p.9** (เอกสาร **OCAP**, สืบ **Root Cause** และ **Corrective Action** ตามความเหมาะสม)\n- **วัตถุประสงค์การเรียนรู้ประจำ Module 8:**\n  1. ออกแบบและดำเนินการตาม **5-Gate Out of Control Action Plan (`OCAP`)**\n  2. ใช้ **7 QC Tools** ร่วมกับ Control Chart เพื่อแยกชั้น (`Stratify`), จัดลำดับ (`Pareto`), ระดมสาเหตุ (`Fishbone`), และพิสูจน์ความสัมพันธ์ (`Scatter`)\n  3. วิเคราะห์ต้นตอเชิงลึกด้วย **3-Legged 5 Why**, **Is/Is-Not Matrix**, **Fault Tree Analysis (`FTA`)**, และป้องกันซ้ำด้วย **Poka-Yoke**\n  4. ปิดวงจรแก้ปัญหาด้วย **PDCA / Kaizen / DMAIC / 8D** พร้อมพิสูจน์ผลบนกราฟ SPC (`Before vs After`) จากชุดข้อมูลโรงงานจริง",
+      "interactiveIds": [],
+      "assetIds": [
+        "AST-M8-001",
+        "AST-M8-002"
+      ],
+      "voiceover": {
+        "audioId": "AUD-M8L1-S01",
+        "audioFile": "/audio/module-08/AUD-M8L1-S01.mp3",
+        "duration": "25 sec",
+        "displayScriptTh": "ยินดีต้อนรับสู่ Module 8 ! เมื่อระบบ SPC ส่งสัญญาณเตือนและ Escalate มาถึงมือวิศวกร ภารกิจของเราไม่ใช่แค่ลบเสียงเตือน แต่คือการสืบหาต้นตอและป้องกันไม่ให้ของเสียกลับมาซ้ำอีก ด้วย OCAP, 7 QC Tools, 5 Why, และ PDCA",
+        "ttsCleanTh": "ยินดีต้อนรับสู่ โมดูล 8, เมื่อระบบ เอสพีซี ส่งสัญญาณเตือนและ เอสคาเลต มาถึงมือวิศวกร ภารกิจของเราไม่ใช่แค่ลบเสียงเตือน แต่คือการสืบหาต้นตอและป้องกันไม่ให้ของเสียกลับมาซ้ำอีก ด้วย โอแค็ป เซเว่น คิวซี ทูลส์ ไฟว์ วาย และ พีดีซีเอ",
+        "enReference": "Welcome to Module 8: SPC Problem Solving. Once an out-of-control signal hits, our mission goes beyond clearing alarms—we deploy OCAP, 7 QC Tools, 5 Why, and PDCA to eliminate root causes permanently."
+      },
+      "prevScreenId": null,
+      "nextScreenId": "M8L1-S02"
+    },
+    {
+      "index": 2,
+      "screenId": "M8L1-S02",
+      "lessonId": "M8-L1",
+      "lessonTitle": "Out of Control Action Plan (OCAP)",
+      "title": "Anatomy of OCAP: The 5-Gate Closed-Loop Flow",
+      "markdown": "- **ความหมายของ OCAP (`Out of Control Action Plan`):** แผนผังคำสั่งมาตรฐาน (**Flowchart**) ที่กำหนดขั้นตอนล่วงหน้าว่าเมื่อ Control Chart ส่งสัญญาณผิดปกติ ทีมงานต้องทำอะไรตามลำดับ **ไม่ให้คิดสดหน้าเครื่องจนเกิดการปรับมั่ว (`Tampering`)**:\n  1. **Gate 1 — Detection:** ระบุชนิดสัญญาณ (เช่น `Rule 1 > UCL`, `Trend 6 pts`, `R > UCL_R`, หรือ `Raw Data > Spec`) และลงเวลาเกิดเหตุ\n  2. **Gate 2 — Immediate Containment:** หยุด/Hold (แนวปฏิบัติ) สินค้าในโซนเสี่ยงย้อนหลังถึง **Last Good Subgroup (`100% Backtrack`)** ป้องกันของเสียหลุดไปสถานีถัดไปหรือลูกค้า\n  3. **Gate 3 — Data & Measurement Verification:** ตรวจการคีย์ตัวเลข วัดชิ้นงานเดิมซ้ำ และตรวจเครื่องวัดเบื้องต้น (*ตัด Human/Gage Error ก่อนแตะเครื่องจักร!*)\n  4. **Gate 4 — Root Cause Investigation (`RCA`):** ใช้ **7 QC Tools + 5 Why + FTA** ค้นหา Special Cause ตัวจริง\n  5. **Gate 5 — Corrective Action, Verification & Closure:** แก้ต้นตอ + สร้าง **Poka-Yoke** + เก็บ Confirmation Run พิสูจน์บนกราฟ SPC + อัปเดต `PFMEA / Control Plan`",
+      "interactiveIds": [],
+      "assetIds": [
+        "AST-M8-002"
+      ],
+      "voiceover": {
+        "audioId": "AUD-M8L1-S02",
+        "audioFile": "/audio/module-08/AUD-M8L1-S02.mp3",
+        "duration": "40 sec",
+        "displayScriptTh": "OCAP หรือ Out of Control Action Plan คือแผนผัง 5 ประตูมาตรฐาน ประตูที่ 1 ตรวจจับชนิดสัญญาณ ประตูที่ 2 กักกันสินค้าย้อนหลังทันที ประตูที่ 3 ทวนข้อมูลและเครื่องวัดก่อนแตะเครื่อง ประตูที่ 4 สืบหาต้นตอด้วย 7 QC Tools และ 5 Why และ ประตูที่ 5 แก้ไข พร้อมยืนยันบน Control Chart และอัปเดต Control Plan",
+        "ttsCleanTh": "โอแค็ป หรือ เอาต์ ออฟ คอนโทรล แอคชั่น แพลน คือแผนผัง 5 ประตูมาตรฐาน ประตูที่ 1 ตรวจจับชนิดสัญญาณ ประตูที่ 2 กักกันสินค้าย้อนหลังทันที ประตูที่ 3 ทวนข้อมูลและเครื่องวัดก่อนแตะเครื่อง ประตูที่ 4 สืบหาต้นตอด้วย เซเว่น คิวซี ทูลส์ และ ไฟว์ วาย และ ประตูที่ 5 แก้ไข พร้อมยืนยันบน คอนโทรล ชาร์ท และอัปเดต คอนโทรล แพลน",
+        "enReference": "An Out of Control Action Plan follows five disciplined gates: detect the signal, backtrack contain, verify data and gage, investigate root cause, and close with SPC verification and updated controls."
+      },
+      "prevScreenId": "M8L1-S01",
+      "nextScreenId": "M8L1-S03"
+    },
+    {
+      "index": 3,
+      "screenId": "M8L1-S03",
+      "lessonId": "M8-L1",
+      "lessonTitle": "Out of Control Action Plan (OCAP)",
+      "title": "Gates 1–3 Deep Dive: Verify First, Contain Backwards, Never Adjust Blindly",
+      "markdown": "- **ความผิดพลาดอันดับ 1 หน้าไลน์:** ทันทีที่เห็นจุดเกิน `UCL` ช่างเดินไป **หมุน Tool Offset กลับทันทีโดยไม่เช็กอะไร** → ผลคือถ้าเหตุเกิดจากคีย์ตัวเลขผิดหรือแคลมป์หลวม การหมุน Offset จะยิ่งพังทั้ง Mean และ Range (`Tampering`)!\n- **กฎทองของ Gates 2 & 3:**\n  - **100% Backtrack Containment:** ต้องกักกันสินค้าที่ผลิต *ระหว่าง Subgroup ที่ดีล่าสุดจนถึงจุดปัจจุบัน* แยกใส่ตะกร้า/พื้นที่ป้ายแดง (`Hold Zone`) เพื่อคัดแยก `100%`\n  - **Verify Data & Gage First:** ทวนค่าที่วัดซ้ำบนชิ้นงานเดิม — ถ้าวัดซ้ำแล้วปกติ ให้ดูว่าผิดพลาดตอนคีย์ข้อมูลหรือเครื่องวัดสกปรก (ห้ามปรับเครื่อง!)\n  - **Check Event Log & Stream ID:** เกิดขึ้นหลังเปลี่ยนม้วนเหล็ก (`Coil`), เปลี่ยนมีด, หรือเกิดเฉพาะบาง Cavity / บาง Fixture หรือไม่?",
+      "interactiveIds": [],
+      "assetIds": [
+        "AST-M8-003"
+      ],
+      "voiceover": {
+        "audioId": "AUD-M8L1-S03",
+        "audioFile": "/audio/module-08/AUD-M8L1-S03.mp3",
+        "duration": "45 sec",
+        "displayScriptTh": "ข้อผิดพลาดอันดับหนึ่งหน้าเครื่องคือ เห็นจุดเกิน `UCL` ปุ๊บ รีบไป หมุน Offset ทันที ! ถ้าสาเหตุเกิดจากพิมพ์เลขผิดหรือแคลมป์หลวม การปรับ Offset จะยิ่งทำลายทั้ง Mean และ Range ต้องทำตามกฎเหล็ก: กักกันย้อนหลังถึงจุดดีล่าสุดก่อน, วัดชิ้นงานเดิมซ้ำเช็กเครื่องวัด, และดู Event Log ก่อนปรับเครื่องทุกครั้ง",
+        "ttsCleanTh": "ข้อผิดพลาดอันดับหนึ่งหน้าเครื่องคือ เห็นจุดเกิน ยูซีแอล ปุ๊บ รีบไป หมุน ออฟเซต ทันที, ถ้าสาเหตุเกิดจากพิมพ์เลขผิดหรือแคลมป์หลวม การปรับ ออฟเซต จะยิ่งทำลายทั้ง มีน และ เรนจ์ ต้องทำตามกฎเหล็ก กักกันย้อนหลังถึงจุดดีล่าสุดก่อน วัดชิ้นงานเดิมซ้ำเช็กเครื่องวัด และดู อีเวนต์ ล็อก ก่อนปรับเครื่องทุกครั้ง",
+        "enReference": "Never twist offsets blindly at the first out-of-control dot. Always contain back to the last good subgroup, verify data entry and gage accuracy, and check event logs before touching machine settings."
+      },
+      "prevScreenId": "M8L1-S02",
+      "nextScreenId": "M8L1-S04"
+    },
+    {
+      "index": 4,
+      "screenId": "M8L1-S04",
+      "lessonId": "M8-L1",
+      "lessonTitle": "Out of Control Action Plan (OCAP)",
+      "title": "Mapping Control Chart Signatures to Root Cause Direction",
+      "markdown": "- ใช้ลักษณะความผิดปกติบน Control Chart เป็น \"เข็มทิศ\" ชี้ทางสืบค้นก่อนลงมือรื้อเครื่องจักร:\n\n| อาการที่พบบน Control Chart | แนวโน้มสาเหตุระดับกระบวนการ (Likely Special Cause Direction) | จุดแรกที่ต้องตรวจใน OCAP |\n|---|---|---|\n| **Sudden Single Spike** (`Rule 1` จุดเดียว) | คีย์เลขผิด, วัดผิด, ชิ้นงานหล่น/เบี้ยว 1 ชิ้น, เศษโลหะติด Datum ชั่วคราว | Verify การวัด/คีย์ซ้ำ, เป่าลมทำความสะอาด Datum Pin, ตรวจชิ้นนั้น |\n| **Trend / Gradual Drift** (เดินขึ้น/ลง `>= 6` จุด) | มีดกลึง/หินเจียรสึกหรอ, น้ำมันหล่อเย็นร้อนขึ้น, ความดันลม/ไฮดรอลิกค่อยๆ รั่ว | ตรวจคมมีด (`Tool Life`), อุณหภูมิน้ำยา, แรงดันยึดจับ (`Clamp Pressure`) |\n| **Sudden Step Shift** (`>= 7` จุดฝั่งเดียว ตาม AIAG; ISQC ใช้ 8 จุด) | เปลี่ยน Lot วัตถุดิบ, เปลี่ยนกะคนตั้งเครื่อง, เปลี่ยน Offset / Fixture | ตรวจ Event Log: เปลี่ยน Material Coil/Lot, ตรวจ Shift Handover |\n| **Range ($R$ หรือ $S$) ทะลุ `UCL_R`** | เครื่องหลวม (`Fixture/Spindle Clamping`), ผสม Multi-Stream (`Cavity 1–4`), เกจวัดพัง | **หยุดแก้ $\\bar{X}$ ก่อน!** แก้แคลมป์หลวม/สั่น, แยก Stream, เช็ก Gage |\n| **Cyclic (ขึ้น-ลงเป็นจังหวะ)** | อุณหภูมิห้องเปิด-ปิดแอร์เป็นรอบ, แรงดันไฟ/ลมแกว่ง, รอบหมุน Gear/Cam | จับเวลาครบรอบ (Period) เทียบกับวงจรเครื่องกำเนิดพลังงาน/สภาพแวดล้อม |",
+      "interactiveIds": [],
+      "assetIds": [
+        "AST-M8-004"
+      ],
+      "voiceover": {
+        "audioId": "AUD-M8L1-S04",
+        "audioFile": "/audio/module-08/AUD-M8L1-S04.mp3",
+        "duration": "40 sec",
+        "displayScriptTh": "รูปร่างจุดหลุดบนกราฟคือ เข็มทิศ ชี้ทิศสืบค้น ถ้า โดดจุดเดียว ให้เช็กการวัดกับเศษติด Datum ถ้า ไหลเป็น Trend มักมาจากมีดสึกหรือแรงดันตก ถ้า กระโดดทั้งแถบ Shift ให้เช็กเปลี่ยน Lot หรือเปลี่ยนกะ แต่ถ้า Range `R` ทะลุ `UCL` ห้ามปรับ $\\bar{X}$ เด็ดขาด ให้รีบเช็กแคลมป์หลวมหรือความต่างระหว่าง Cavity",
+        "ttsCleanTh": "รูปร่างจุดหลุดบนกราฟคือ เข็มทิศ ชี้ทิศสืบค้น ถ้า โดดจุดเดียว ให้เช็กการวัดกับเศษติด เดตัม ถ้า ไหลเป็น เทรนด์ มักมาจากมีดสึกหรือแรงดันตก ถ้า กระโดดทั้งแถบ ชิฟต์ ให้เช็กเปลี่ยน ล็อต หรือเปลี่ยนกะ แต่ถ้า เรนจ์ อาร์ ทะลุ ยูซีแอล ห้ามปรับ เอ็กซ์บาร์ เด็ดขาด ให้รีบเช็กแคลมป์หลวมหรือความต่างระหว่าง คาวิตี้",
+        "enReference": "Chart signatures point your investigation in the right direction: single spikes suggest measurement or chips, trends signal wear or pressure decay, shifts indicate lot changes, and range violations point to loose clamps or mixed streams."
+      },
+      "prevScreenId": "M8L1-S03",
+      "nextScreenId": "M8L1-S05"
+    },
+    {
+      "index": 5,
+      "screenId": "M8L1-S05",
+      "lessonId": "M8-L1",
+      "lessonTitle": "Out of Control Action Plan (OCAP)",
+      "title": "Interactive OCAP Gate & Containment Router",
+      "markdown": "- จำลองเหตุการณ์ OOC หน้าไลน์ 4 เคส (`Spike จากคีย์เลขผิด`, `Trend มีดกลึง`, `R พุ่งจาก Fixture หลวม`, `Raw Data > USL ซ้ำ`) — ผู้เรียนเลือก Route ตั้งแต่ **Gate 1 → Gate 2 Containment → Gate 3 Verify → Gate 4 ทิศทางสาเหตุ** (`Passing = 4/4`, `+10 pts`)",
+      "interactiveIds": [
+        "INT-M8-L1-01"
+      ],
+      "assetIds": [],
+      "voiceover": {
+        "audioId": "AUD-M8L1-S05",
+        "audioFile": "/audio/module-08/AUD-M8L1-S05.mp3",
+        "duration": "30 sec",
+        "displayScriptTh": "มาลองนำทาง 4 เหตุการณ์ OOC หน้าไลน์ตั้งแต่ Gate 1 ถึง Gate 4 ในตัวจำลองด้านล่าง",
+        "ttsCleanTh": "มาลองนำทาง 4 เหตุการณ์ โอโอซี หน้าไลน์ตั้งแต่ เกต 1 ถึง เกต 4 ในตัวจำลองด้านล่าง",
+        "enReference": "Route four shop-floor out-of-control scenarios through Gates 1 to 4 in the interactive simulator below."
+      },
+      "prevScreenId": "M8L1-S04",
+      "nextScreenId": "M8L1-S06"
+    },
+    {
+      "index": 6,
+      "screenId": "M8L1-S06",
+      "lessonId": "M8-L1",
+      "lessonTitle": "Out of Control Action Plan (OCAP)",
+      "title": "Lesson 1 Knowledge Check (`KC-M8-L1`)",
+      "markdown": "- ทบทวน 2 ข้อ (`M8-Q001`, `M8-Q008`) จาก [06_assessment_bank.md](06_assessment_bank.md)",
+      "interactiveIds": [],
+      "assetIds": [],
+      "voiceover": {
+        "audioId": "AUD-M8L1-S06",
+        "audioFile": "/audio/module-08/AUD-M8L1-S06.mp3",
+        "duration": "20 sec",
+        "displayScriptTh": "ทดสอบความเข้าใจเรื่อง OCAP และการจัดการเบื้องต้น จำนวน 2 ข้อ",
+        "ttsCleanTh": "ทดสอบความเข้าใจเรื่อง โอแค็ป และการจัดการเบื้องต้น จำนวน 2 ข้อ",
+        "enReference": "Answer two quick check questions on the five-gate OCAP workflow and containment rules. ---"
+      },
+      "prevScreenId": "M8L1-S05",
+      "nextScreenId": "M8L2-S01"
+    },
+    {
+      "index": 7,
+      "screenId": "M8L2-S01",
+      "lessonId": "M8-L2",
+      "lessonTitle": "SPC + 7 QC Tools",
+      "title": "Control Chart Tells \"WHEN\", 7 QC Tools Tell \"WHO & WHY\"",
+      "markdown": "- Control Chart (หนึ่งใน **7 QC Tools**) บอกได้แม่นยำว่ากระบวนการผิดปกติ **เมื่อไร (`When`)** และรูปแบบใด (**Mean Shift vs Variance**), แต่ไม่สามารถบอกลึกได้ว่า *เกิดจากชิ้นส่วนใด เครื่องใด กะใด หรือพารามิเตอร์ใด*\n- **การทำงานประสานกัน (`SPC + 6 Other QC Tools`):**\n  - เก็บบันทึกบริบทด้วย **Check Sheet** → แยกกลุ่มด้วย **Stratification** → จัดอันดับผู้ร้ายตัวใหญ่ด้วย **Pareto Chart** → ส่องรูปทรงประชากรด้วย **Histogram** → ระดมสมมติฐานครบด้านด้วย **Fishbone (`4M1E+M`)** → พิสูจน์ความสัมพันธ์ตัวเลขด้วย **Scatter Diagram** → แล้วกลับมายืนยันบน **Control Chart**!",
+      "interactiveIds": [],
+      "assetIds": [
+        "AST-M8-005"
+      ],
+      "voiceover": {
+        "audioId": "AUD-M8L2-S01",
+        "audioFile": "/audio/module-08/AUD-M8L2-S01.mp3",
+        "duration": "35 sec",
+        "displayScriptTh": "Control Chart บอกเก่งมากว่าเครื่องเพี้ยน เมื่อไร แต่ถ้าจะสืบว่าเกิดจากเครื่องไหน กะใด และปัจจัยใด เราต้องเรียกอีก 6 เครื่องมือใน 7 QC Tools มาช่วยเจาะลึก ตั้งแต่ Check Sheet, Stratification, Pareto, Histogram, Fishbone, ไปจนถึง Scatter Diagram แล้วกลับมาพิสูจน์บน Control Chart อีกครั้ง",
+        "ttsCleanTh": "คอนโทรล ชาร์ท บอกเก่งมากว่าเครื่องเพี้ยน เมื่อไร แต่ถ้าจะสืบว่าเกิดจากเครื่องไหน กะใด และปัจจัยใด เราต้องเรียกอีก 6 เครื่องมือใน เซเว่น คิวซี ทูลส์ มาช่วยเจาะลึก ตั้งแต่ เช็กชีต สตราติฟิเคชั่น พาเรโต ฮิสโตแกรม ฟิชโบน ไปจนถึง สแคตเตอร์ ไดอะแกรม แล้วกลับมาพิสูจน์บน คอนโทรล ชาร์ท อีกครั้ง",
+        "enReference": "Control charts tell you when a process shifted, while the remaining six QC tools—check sheets, stratification, Pareto, histograms, fishbone, and scatter plots—reveal where and why."
+      },
+      "prevScreenId": "M8L1-S06",
+      "nextScreenId": "M8L2-S02"
+    },
+    {
+      "index": 8,
+      "screenId": "M8L2-S02",
+      "lessonId": "M8-L2",
+      "lessonTitle": "SPC + 7 QC Tools",
+      "title": "Tools 1–3: Check Sheet, Stratification & Pareto (`80/20` (ค่าประมาณเพื่อการสอน) by Count & COPQ)",
+      "markdown": "- **1. Check Sheet (ใบตรวจสอบ):** ออกแบบให้บันทึก *เวลา + กะ + เครื่อง/Fixture + Cavity + ลักษณะเสีย* ไปพร้อมกัน ไม่ใช่ขีดแค่จำนวนรวมจนแยกชั้นย้อนหลังไม่ได้\n- **2. Stratification (การแยกชั้นข้อมูล — อาวุธลับที่ถูกมองข้าม!):** แยกข้อมูลรวมออกเป็นชั้นย่อย เช่น `Day vs Night`, `Fixture A vs Fixture B`, `Cavity 1–4` — หากไม่แยกชั้น ข้อมูลดีกับข้อมูลเสียจะปนกันจนมองไม่เห็นผู้ร้าย!\n- **3. Pareto Chart (`80/20 Vital Few` (ค่าประมาณเพื่อการสอน)):** เรียงแท่งจากมากไปน้อยพร้อมเส้นสะสม (%) เพื่อเลือกแก้ **20% แรกที่สร้างปัญหา ~80%** (ค่าประมาณเพื่อการสอน)\n  - **Pro Tip:** ควรทำ **Dual Pareto** ทั้ง **ตามจำนวนชิ้น (`Defect Count`)** และ **ตามต้นทุนความสูญเสีย (`COPQ Cost THB`)** เสมอ! เพราะ Defect ที่เกิดน้อยครั้งแต่อะไหล่แพงอาจสร้างความเสียหายสูงกว่า Defect เล็กน้อยที่เกิดบ่อย",
+      "interactiveIds": [],
+      "assetIds": [
+        "AST-M8-006"
+      ],
+      "voiceover": {
+        "audioId": "AUD-M8L2-S02",
+        "audioFile": "/audio/module-08/AUD-M8L2-S02.mp3",
+        "duration": "45 sec",
+        "displayScriptTh": "เครื่องมือชุดแรกคือ Check Sheet และ Stratification (การแยกชั้น) อย่าเก็บแค่ยอดรวม ต้องแยกตาม กะ เครื่องจักร และ Fixture แล้วนำมาทำ Dual Pareto ดูทั้ง จำนวนชิ้นเสีย และ ต้นทุนความเสียหาย COPQ ด้วย บางปัญหาเกิดน้อยชิ้นแต่ค่าเสียหายสูงถึง 80 เปอร์เซ็นต์ (ค่าประมาณเพื่อการสอน) เลย!",
+        "ttsCleanTh": "เครื่องมือชุดแรกคือ เช็กชีต และ สตราติฟิเคชั่น หรือการแยกชั้น, อย่าเก็บแค่ยอดรวม ต้องแยกตาม กะ เครื่องจักร และ ฟิกซ์เจอร์ แล้วนำมาทำ ดูอัล พาเรโต ดูทั้ง จำนวนชิ้นเสีย และ ต้นทุนความเสียหาย ซีโอพีคิว ด้วย บางปัญหาเกิดน้อยชิ้นแต่ค่าเสียหายสูงถึง 80 เปอร์เซ็นต์ ซึ่งเป็นค่าประมาณเพื่อการสอน เลย",
+        "enReference": "Pair check sheets with stratification by shift, machine, and fixture, then build dual Pareto charts by defect count and cost of poor quality to isolate the vital few problems."
+      },
+      "prevScreenId": "M8L2-S01",
+      "nextScreenId": "M8L2-S03"
+    },
+    {
+      "index": 9,
+      "screenId": "M8L2-S03",
+      "lessonId": "M8-L2",
+      "lessonTitle": "SPC + 7 QC Tools",
+      "title": "Tools 4–5: Histogram Diagnostics & Fishbone (`4M1E + Measurement`)",
+      "markdown": "- **4. Histogram Diagnosis:** รูปทรงของข้อมูลในโซน Containment เผยเบาะแสสำคัญ:\n  - **Bimodal (ยอด 2 ยอด):** มี 2 แหล่งผลิตปนกัน! (เช่น `Fixture A` แยกกับ `Fixture B`, กะเช้า vs กะดึก, หรือ 2 Cavities)\n  - **Skewed / Cliff (เบ้หรือถูกตัดปลาย):** มีการคัดทิ้ง (`100% Sorting`) หรือขีดจำกัดฝั่งเดียว (Roughness)\n- **5. Cause-and-Effect / Fishbone (Ishikawa Diagram):** แตกก้างปลาอย่างเป็นระบบ 6 หมวด (**`5M1E` / `4M1E + Measurement`**):\n  1. **Machine:** เครื่องจักร, Spindle, แคลมป์ไฮดรอลิก, มีดกลึง\n  2. **Material:** ความแข็ง Coil, เรซิน, Lot วัตถุดิบ\n  3. **Method:** ขั้นตอน Setup, ความถี่ทำความสะอาด, วิธีจับยึด\n  4. **Man:** ทักษะกะดึก/กะเช้า, การตัดสินใจ Offset\n  5. **Measurement:** ความคลาดเคลื่อนเกจ, Fixture วัดชิ้นงาน (**เตรียมต่อเข้า Module 9!**)\n  6. **Mother Nature (Environment):** อุณหภูมิโรงงาน, ความชื้น, แรงดันไฟ/ลม",
+      "interactiveIds": [],
+      "assetIds": [
+        "AST-M8-007"
+      ],
+      "voiceover": {
+        "audioId": "AUD-M8L2-S03",
+        "audioFile": "/audio/module-08/AUD-M8L2-S03.mp3",
+        "duration": "45 sec",
+        "displayScriptTh": "ต่อด้วย Histogram และ Fishbone ถ้า Histogram โชว์ยอด 2 ยอด (Bimodal) แปลว่ามี 2 แหล่งผลิตปนกันอยู่แน่นอน เช่น Fixture A กับ Fixture B จากนั้นระดมสมองบนก้างปลาครบทั้ง 6 หมวดคือ Machine, Material, Method, Man, Measurement, และ Environment จะได้ไม่หลุดปัจจัยสำคัญอย่างเครื่องวัด",
+        "ttsCleanTh": "ต่อด้วย ฮิสโตแกรม และ ฟิชโบน ถ้า ฮิสโตแกรม โชว์ยอด 2 ยอด หรือ ไบโมดอล แปลว่ามี 2 แหล่งผลิตปนกันอยู่แน่นอน เช่น ฟิกซ์เจอร์ เอ กับ ฟิกซ์เจอร์ บี, จากนั้นระดมสมองบนก้างปลาครบทั้ง 6 หมวดคือ แมชชีน แมททีเรียล เมธอด แมน เมเชอร์เมนต์ และ เอนไวรอนเมนต์ จะได้ไม่หลุดปัจจัยสำคัญอย่างเครื่องวัด",
+        "enReference": "A bimodal histogram flags two distinct production streams, while a 6M fishbone diagram—covering Machine, Material, Method, Man, Measurement, and Environment—ensures no suspected cause is overlooked."
+      },
+      "prevScreenId": "M8L2-S02",
+      "nextScreenId": "M8L2-S04"
+    },
+    {
+      "index": 10,
+      "screenId": "M8L2-S04",
+      "lessonId": "M8-L2",
+      "lessonTitle": "SPC + 7 QC Tools",
+      "title": "Tools 6–7: Scatter Diagram (`r` Correlation vs Causation) & Control Chart Proof",
+      "markdown": "- **6. Scatter Diagram (แผนภาพการกระจาย):** พล็อตปัจจัยที่สงสัย ($X$) เทียบกับผลผลิต CTQ ($Y$) เพื่อดูทิศทางและความแรงของค่าสัมประสิทธิ์สหสัมพันธ์ **$r \\in [-1, +1]$**:\n  - $|r| \\ge 0.80$: สัมพันธ์เชิงเส้นแข็งแรงมาก (**ตัวการน่าสงสัยสูง!** เช่น `Clamp Pressure` vs `Bore Diameter` $r = -0.996$)\n  - $|r| < 0.30$: ไม่สัมพันธ์เชิงเส้น (เช่น `Coolant Temp` $r = -0.207$ → **ตัดผู้บริสุทธิ์ออก** ไม่ต้องเสียเงินเปลี่ยน Chiller!)\n- **ข้อควรระวัง (Correlation $\\neq$ Causation):** ตัวเลขสองตัวอาจวิ่งตามกันเพราะบังเอิญหรือมีตัวแปรที่ 3 ซ่อนอยู่ (**Spurious Correlation**) — วิศวกรต้องทดสอบยืนยันเชิงฟิสิกส์ (เปิด/ปิดหรือปรับ $X$) และดูผลกลับบน **7. Control Chart** เสมอ!",
+      "interactiveIds": [],
+      "assetIds": [
+        "AST-M8-008"
+      ],
+      "voiceover": {
+        "audioId": "AUD-M8L2-S04",
+        "audioFile": "/audio/module-08/AUD-M8L2-S04.mp3",
+        "duration": "40 sec",
+        "displayScriptTh": "เมื่อสงสัยหลายปัจจัยจากก้างปลา ให้พล็อต Scatter Diagram หาค่า `r` อย่างในเคสจริง แรงดันแคลมป์ได้ `r = -0.996` ชี้ชัดว่ายิ่งแรงดันตก รูยิ่งโต แต่จุดหลอกอย่างอุณหภูมิน้ำยาได้แค่ `r = -0.207` แต่จำไว้: Correlation ไม่ใช่ Causation เสมอไป ต้องทดสอบปรับจริงแล้วพิสูจน์บน Control Chart",
+        "ttsCleanTh": "เมื่อสงสัยหลายปัจจัยจากก้างปลา ให้พล็อต สแคตเตอร์ ไดอะแกรม หาค่า อาร์, อย่างในเคสจริง แรงดันแคลมป์ได้ อาร์ เท่ากับ ลบ 0.996 ชี้ชัดว่ายิ่งแรงดันตก รูยิ่งโต แต่จุดหลอกอย่างอุณหภูมิน้ำยาได้แค่ อาร์ เท่ากับ ลบ 0.207, แต่จำไว้ คอร์ริเลชั่น ไม่ใช่ คอเซชั่น เสมอไป ต้องทดสอบปรับจริงแล้วพิสูจน์บน คอนโทรล ชาร์ท",
+        "enReference": "Use scatter plots to separate real drivers like clamp pressure with r equals minus 0.996 from noise like coolant temperature—then remember correlation is not causation until verified on your control chart."
+      },
+      "prevScreenId": "M8L2-S03",
+      "nextScreenId": "M8L2-S05"
+    },
+    {
+      "index": 11,
+      "screenId": "M8L2-S05",
+      "lessonId": "M8-L2",
+      "lessonTitle": "SPC + 7 QC Tools",
+      "title": "Interactive 7 QC Tools Drill-Down Explorer",
+      "markdown": "- เจาะข้อมูลจาก Control Chart OOC ผ่าน 4 เครื่องมือ (**Stratify by Shift/Fixture → Pareto Count vs COPQ → Histogram Bimodal → Scatter Pressure vs Temp**) เพื่อชี้ตัวแปรต้นเหตุตัวจริง (`+10 pts`)",
+      "interactiveIds": [
+        "INT-M8-L2-01"
+      ],
+      "assetIds": [],
+      "voiceover": {
+        "audioId": "AUD-M8L2-S05",
+        "audioFile": "/audio/module-08/AUD-M8L2-S05.mp3",
+        "duration": "30 sec",
+        "displayScriptTh": "ลองคลิกสลับเจาะหลักฐานตั้งแต่ Stratify, Pareto, Histogram จนถึง Scatter ใน Explorer ด้านล่าง",
+        "ttsCleanTh": "ลองคลิกสลับเจาะหลักฐานตั้งแต่ สตราติฟาย พาเรโต ฮิสโตแกรม จนถึง สแคตเตอร์ ใน เอ็กซ์พลอเรอร์ ด้านล่าง",
+        "enReference": "Drill through stratification, dual Pareto, histogram, and scatter tabs below to pinpoint the culprit behind an incident."
+      },
+      "prevScreenId": "M8L2-S04",
+      "nextScreenId": "M8L2-S06"
+    },
+    {
+      "index": 12,
+      "screenId": "M8L2-S06",
+      "lessonId": "M8-L2",
+      "lessonTitle": "SPC + 7 QC Tools",
+      "title": "Interactive Fishbone `4M1E+M` Builder",
+      "markdown": "- ลาก/จำแนกปัจจัยปัญหาหน้างาน `8` รายการ (เช่น ซีลไฮดรอลิกแคลมป์รั่ว, เกจเทียบไม่ตรง, พนักงานกะดึกปรับ Offset มั่ว, ความชื้นห้องสูง) เข้าก้างปลาให้ถูกหมวด (`>= 7/8`, `+10 pts`)",
+      "interactiveIds": [
+        "INT-M8-L2-02"
+      ],
+      "assetIds": [],
+      "voiceover": {
+        "audioId": "AUD-M8L2-S06",
+        "audioFile": "/audio/module-08/AUD-M8L2-S06.mp3",
+        "duration": "30 sec",
+        "displayScriptTh": "มาฝึกจัดกลุ่มสาเหตุหน้างานทั้ง 8 รายการลงบนก้างปลา 6 หมวดให้ถูกต้อง",
+        "ttsCleanTh": "มาฝึกจัดกลุ่มสาเหตุหน้างานทั้ง 8 รายการลงบนก้างปลา 6 หมวดให้ถูกต้อง",
+        "enReference": "Classify eight factory fault factors onto the six fishbone branches accurately."
+      },
+      "prevScreenId": "M8L2-S05",
+      "nextScreenId": "M8L2-S07"
+    },
+    {
+      "index": 13,
+      "screenId": "M8L2-S07",
+      "lessonId": "M8-L2",
+      "lessonTitle": "SPC + 7 QC Tools",
+      "title": "Lesson 2 Knowledge Check (`KC-M8-L2`)",
+      "markdown": "- ทบทวน 2 ข้อ (`M8-Q016`, `M8-Q023`)",
+      "interactiveIds": [],
+      "assetIds": [],
+      "voiceover": {
+        "audioId": "AUD-M8L2-S07",
+        "audioFile": "/audio/module-08/AUD-M8L2-S07.mp3",
+        "duration": "20 sec",
+        "displayScriptTh": "เช็คความเข้าใจเรื่องการใช้ 7 QC Tools ร่วมกับ SPC จำนวน 2 ข้อ",
+        "ttsCleanTh": "เช็คความเข้าใจเรื่องการใช้ เซเว่น คิวซี ทูลส์ ร่วมกับ เอสพีซี จำนวน 2 ข้อ",
+        "enReference": "Complete two knowledge check questions on combining the 7 QC tools with SPC. ---"
+      },
+      "prevScreenId": "M8L2-S06",
+      "nextScreenId": "M8L3-S01"
+    },
+    {
+      "index": 14,
+      "screenId": "M8L3-S01",
+      "lessonId": "M8-L3",
+      "lessonTitle": "Deep Root Cause Analysis (5 Why, Is/Is-Not, FTA & Poka-Yoke)",
+      "title": "Direct Cause vs Technical Root Cause vs Systemic Cause",
+      "markdown": "- ทำไมหลายโรงงานแก้ปัญหาเดิมซ้ำๆ ทุก 3 เดือน? เพราะหยุดแค่ **Direct Cause (อาการตรงหน้า)**:\n  - **Level 1 — Symptom / Direct Cause:** *\"รูเจาะโตเกิน Spec เพราะแคลมป์ Fixture B หลวม\"* → แก้แค่ขันน็อต/เปลี่ยนซีล (เดี๋ยวก็รั่วซ้ำอีก!)\n  - **Level 2 — Technical Root Cause:** *\"ซีลไฮดรอลิกเสื่อมก่อนกำหนดจากเศษโลหะกัดบาด และไม่มี Pressure Switch ตัดการทำงานเมื่อแรงดันต่ำกว่า `55 bar`\"*\n  - **Level 3 — Systemic / Control System Cause:** *\"PM Checklist ไม่มีรอบเปลี่ยนซีลเชิงป้องกัน และ Control Plan ไม่ได้แยกติดตามราย Fixture\"*",
+      "interactiveIds": [],
+      "assetIds": [
+        "AST-M8-009"
+      ],
+      "voiceover": {
+        "audioId": "AUD-M8L3-S01",
+        "audioFile": "/audio/module-08/AUD-M8L3-S01.mp3",
+        "duration": "40 sec",
+        "displayScriptTh": "ทำไมโรงงานแก้ปัญหาเดิมซ้ำแล้วซ้ำอีก? เพราะหยุดแค่ Direct Cause เหนือน้ำ เช่น *\"แคลมป์หลวมก็ขันใหม่\"* การสืบที่ดีต้องดำลงใต้น้ำไปให้ถึง Technical Root Cause เช่น ซีลรั่วและไม่มีสวิตช์ตัดเครื่อง และลึกลงไปถึง Systemic Cause เช่น ขาดรอบ PM เปลี่ยนซีลและ Control Plan ไม่แยก Fixture",
+        "ttsCleanTh": "ทำไมโรงงานแก้ปัญหาเดิมซ้ำแล้วซ้ำอีก เพราะหยุดแค่ ไดเรกต์ คอส เหนือน้ำ เช่น แคลมป์หลวมก็ขันใหม่, การสืบที่ดีต้องดำลงใต้น้ำไปให้ถึง เทคนิคอล รูท คอส เช่น ซีลรั่วและไม่มีสวิตช์ตัดเครื่อง และลึกลงไปถึง ซิสเทมิก คอส เช่น ขาดรอบ พีเอ็ม เปลี่ยนซีลและ คอนโทรล แพลน ไม่แยก ฟิกซ์เจอร์",
+        "enReference": "Recurring defects happen when teams fix surface symptoms alone. Dig beneath the waterline to expose both technical root causes and systemic control plan gaps."
+      },
+      "prevScreenId": "M8L2-S07",
+      "nextScreenId": "M8L3-S02"
+    },
+    {
+      "index": 15,
+      "screenId": "M8L3-S02",
+      "lessonId": "M8-L3",
+      "lessonTitle": "Deep Root Cause Analysis (5 Why, Is/Is-Not, FTA & Poka-Yoke)",
+      "title": "3-Legged 5 Why Analysis & The \"Therefore Test\"",
+      "markdown": "- **หลักการ 5 Why แบบมืออาชีพ (ห้ามโทษ *\"Operator สะเพร่า\"* เป็นคำตอบสุดท้าย!):**\n  - แยกวิเคราะห์เป็น **3 ขา (3-Legged 5 Why)** ตามมาตรฐาน `IATF / 8D`:\n    1. **Specific / Occurrence Why (ทำไมของเสียจึงเกิด?):** สืบสายกระบวนการจนเจอจุดบกพร่องทางกายภาพ/การออกแบบ\n    2. **Detection Why (ทำไมระบบตรวจไม่เจอทันที?):** ทำไมของเสียถึงหลุดรอดจาก Gate/Sensor\n    3. **Systemic Why (ทำไมระบบบริหารจัดการปล่อยให้เกิดขึ้นได้?):** ช่องโหว่ใน PFMEA, Control Plan, PM, Training\n  - **กฎตรวจสอบความถูกต้อง (\"Therefore Test\"):** อ่านคำตอบย้อนกลับจาก **Why 5 ขึ้นมา Why 1** ด้วยคำว่า *\"ดังนั้น... จึงเกิด...\"* — ถ้าเชื่อมเหตุผลทางวิศวกรรมไม่ได้ แสดงว่าข้ามขั้นหรือเดา!",
+      "interactiveIds": [],
+      "assetIds": [
+        "AST-M8-010"
+      ],
+      "voiceover": {
+        "audioId": "AUD-M8L3-S02",
+        "audioFile": "/audio/module-08/AUD-M8L3-S02.mp3",
+        "duration": "45 sec",
+        "displayScriptTh": "การเขียน 5 Why ให้มืออาชีพ ห้ามจบด้วยคำว่า *\"พนักงานสะเพร่า\"* ! ต้องเดินให้ครบ 3 ขา คือ ทำไมถึงเกิด (Occurrence), ทำไมถึงตรวจไม่เจอ (Detection), และ ทำไมระบบถึงปล่อยผ่าน (Systemic) เสร็จแล้วต้องทดสอบอ่านย้อนจากล่างขึ้นบนด้วยคำว่า \"ดังนั้น... จึงเกิด...\" (Therefore Test) ว่าตรรกะเชื่อมกันสนิทไหม",
+        "ttsCleanTh": "การเขียน ไฟว์ วาย ให้มืออาชีพ ห้ามจบด้วยคำว่า พนักงานสะเพร่า, ต้องเดินให้ครบ 3 ขา คือ ทำไมถึงเกิด ทำไมถึงตรวจไม่เจอ และ ทำไมระบบถึงปล่อยผ่าน, เสร็จแล้วต้องทดสอบอ่านย้อนจากล่างขึ้นบนด้วยคำว่า ดังนั้น จึงเกิด หรือ แดร์ฟอร์ เทสต์ ว่าตรรกะเชื่อมกันสนิทไหม",
+        "enReference": "Never stop a 5 Why at operator blame. Trace three legs—occurrence, detection, and systemic—and validate your chain upward with the Therefore Test."
+      },
+      "prevScreenId": "M8L3-S01",
+      "nextScreenId": "M8L3-S03"
+    },
+    {
+      "index": 16,
+      "screenId": "M8L3-S03",
+      "lessonId": "M8-L3",
+      "lessonTitle": "Deep Root Cause Analysis (5 Why, Is/Is-Not, FTA & Poka-Yoke)",
+      "title": "Is / Is-Not Matrix & Fault Tree Analysis (`FTA`)",
+      "markdown": "- **Is / Is-Not Matrix (ตารางใช่ / ไม่ใช่):** ใช้ตีกรอบปัญหาอย่างคมชัดใน 4 มิติ (**What / Where / When / Extent**):\n  - *ตัวอย่าง:* **IS:** เกิดเฉพาะ `Fixture B` ในกะบ่าย-ดึก หลังเดินเครื่องต่อเนื่อง — **IS NOT:** ไม่เกิดกับ `Fixture A` แม้ใช้วัตถุดิบ Lot เดียวกันและ Operator คนเดียวกัน! → ตัดเรื่อง Lot วัตถุดิบกับคนออกได้ทันที!\n- **Fault Tree Analysis (`FTA`):** แผนภาพแบบ Top-Down จาก **Top Event (เช่น `Bore Out-of-Spec Shipped`)** แตกผ่าน Gate ตรรกะ:\n  - **`AND Gate` (ต้องเกิดพร้อมกันทั้งหมด):** เช่น `Fixture B แรงดันตก` **AND** `ไม่มี Interlock ตัดเครื่อง` **AND** `ไม่แยก Fixture บน SPC Chart`\n  - **`OR Gate` (เกิดอย่างใดอย่างหนึ่งก็พัง):** เช่น `Tool Wear` **OR** `Clamp Slip` **OR** `Wrong Offset`",
+      "interactiveIds": [],
+      "assetIds": [
+        "AST-M8-011"
+      ],
+      "voiceover": {
+        "audioId": "AUD-M8L3-S03",
+        "audioFile": "/audio/module-08/AUD-M8L3-S03.mp3",
+        "duration": "45 sec",
+        "displayScriptTh": "สำหรับเคสที่ซับซ้อน ให้ใช้ Is / Is-Not Matrix ตีกรอบสิ่งที่ \"ใช่\" เทียบกับ \"ไม่ใช่\" เช่น เกิดเฉพาะ Fixture B แต่ไม่เกิดบน Fixture A ทั้งที่ใช้วัตถุดิบและคนเดียวกัน ช่วยตัดผู้บริสุทธิ์ออกทันที! แล้วใช้ Fault Tree (`FTA`) แยกเงื่อนไขร่วม `AND Gate` ออกจากเหตุเดี่ยว `OR Gate` เพื่อปิดจุดอ่อนให้ครบ",
+        "ttsCleanTh": "สำหรับเคสที่ซับซ้อน ให้ใช้ อิส อิส นอต เมทริกซ์ ตีกรอบสิ่งที่ ใช่ เทียบกับ ไม่ใช่ เช่น เกิดเฉพาะ ฟิกซ์เจอร์ บี แต่ไม่เกิดบน ฟิกซ์เจอร์ เอ ทั้งที่ใช้วัตถุดิบและคนเดียวกัน ช่วยตัดผู้บริสุทธิ์ออกทันที, แล้วใช้ ฟอลต์ ทรี เอฟทีเอ แยกเงื่อนไขร่วม แอนด์ เกต ออกจากเหตุเดี่ยว ออร์ เกต เพื่อปิดจุดอ่อนให้ครบ",
+        "enReference": "Use Is/Is-Not matrices to eliminate innocent factors, and build Fault Trees separating AND gates from OR gates so every contributing chain is addressed."
+      },
+      "prevScreenId": "M8L3-S02",
+      "nextScreenId": "M8L3-S04"
+    },
+    {
+      "index": 17,
+      "screenId": "M8L3-S04",
+      "lessonId": "M8-L3",
+      "lessonTitle": "Deep Root Cause Analysis (5 Why, Is/Is-Not, FTA & Poka-Yoke)",
+      "title": "Poka-Yoke (Error Proofing) & Corrective Action Hierarchy",
+      "markdown": "- ลำดับความแข็งแกร่งของการแก้ปัญหา (**Hierarchy of Controls** จากอ่อนที่สุด → แข็งแกร่งที่สุด):\n  1. *อ่อนที่สุด (Weak):* **อบรมซ้ำ / เตือนพนักงาน / ติดป้ายระวัง (\"ห้ามลืม...\")** — มนุษย์เหนื่อยและพลาดได้เสมอ!\n  2. *ปานกลาง (Detection):* **ตรวจ 100% / Alarm Warning** — ของเสียอาจเกิดขึ้นแล้วค่อยคัดทิ้ง\n  3. *แข็งแกร่ง (Preventive Poka-Yoke):* **Physical Pin / Automated PLC Interlock** เช่น **Pressure Switch `< 55 bar` ตัด Cycle CNC อัตโนมัติ** ทำให้เครื่องจักร *ไม่สามารถผลิตของเสียได้ตั้งแต่ต้น!*",
+      "interactiveIds": [],
+      "assetIds": [
+        "AST-M8-012"
+      ],
+      "voiceover": {
+        "audioId": "AUD-M8L3-S04",
+        "audioFile": "/audio/module-08/AUD-M8L3-S04.mp3",
+        "duration": "40 sec",
+        "displayScriptTh": "จำลำดับความแกร่งของการแก้ไขไว้ การ \"อบรมซ้ำและติดป้ายเตือน\" คือวิธีที่อ่อนที่สุดเพราะคนเราพลาดได้เสมอ! ส่วนวิธีที่แกร่งที่สุดคือ Preventive Poka-Yoke เช่น ติด Pressure Switch ต่ำกว่า `55 bar` แล้วตัด Cycle เครื่องทันที ทำให้เครื่อง ผลิตของเสียไม่ได้ตั้งแต่แรก",
+        "ttsCleanTh": "จำลำดับความแกร่งของการแก้ไขไว้ การ อบรมซ้ำและติดป้ายเตือน คือวิธีที่อ่อนที่สุดเพราะคนเราพลาดได้เสมอ ส่วนวิธีที่แกร่งที่สุดคือ พรีเวนทีฟ โปกะโยเกะ เช่น ติด เพรสเชอร์ สวิตช์ ต่ำกว่า 55 บาร์ แล้วตัด ไซเคิล เครื่องทันที ทำให้เครื่อง ผลิตของเสียไม่ได้ตั้งแต่แรก",
+        "enReference": "Retraining and warning signs are the weakest fixes. Build preventive Poka-Yoke interlocks—like a pressure switch halting cycles below 55 bar—so defects cannot be produced."
+      },
+      "prevScreenId": "M8L3-S03",
+      "nextScreenId": "M8L3-S05"
+    },
+    {
+      "index": 18,
+      "screenId": "M8L3-S05",
+      "lessonId": "M8-L3",
+      "lessonTitle": "Deep Root Cause Analysis (5 Why, Is/Is-Not, FTA & Poka-Yoke)",
+      "title": "Interactive 5 Why Chain & Fault Tree Builder",
+      "markdown": "- ฝึกต่อห่วงโซ่ **3-Legged 5 Why** (พร้อมทดสอบย้อนกลับ *Therefore Test*) และเลือก Gate **`AND` vs `OR`** ใน Fault Tree + เลือกระดับ **Poka-Yoke** ที่กันการเกิดซ้ำได้จริง (`+10 pts`)",
+      "interactiveIds": [
+        "INT-M8-L3-01"
+      ],
+      "assetIds": [],
+      "voiceover": {
+        "audioId": "AUD-M8L3-S05",
+        "audioFile": "/audio/module-08/AUD-M8L3-S05.mp3",
+        "duration": "30 sec",
+        "displayScriptTh": "ลองต่อห่วงโซ่ 5 Why ตรวจด้วย Therefore Test และเลือก Poka-Yoke ที่ป้องกันปัญหาถาวรด้านล่าง",
+        "ttsCleanTh": "ลองต่อห่วงโซ่ ไฟว์ วาย ตรวจด้วย แดร์ฟอร์ เทสต์ และเลือก โปกะโยเกะ ที่ป้องกันปัญหาถาวรด้านล่าง",
+        "enReference": "Assemble a valid 5 Why chain, assign AND versus OR fault tree gates, and pick the strongest Poka-Yoke fix below."
+      },
+      "prevScreenId": "M8L3-S04",
+      "nextScreenId": "M8L3-S06"
+    },
+    {
+      "index": 19,
+      "screenId": "M8L3-S06",
+      "lessonId": "M8-L3",
+      "lessonTitle": "Deep Root Cause Analysis (5 Why, Is/Is-Not, FTA & Poka-Yoke)",
+      "title": "Lesson 3 Knowledge Check (`KC-M8-L3`)",
+      "markdown": "- ทบทวน 2 ข้อ (`M8-Q031`, `M8-Q038`)",
+      "interactiveIds": [],
+      "assetIds": [],
+      "voiceover": {
+        "audioId": "AUD-M8L3-S06",
+        "audioFile": "/audio/module-08/AUD-M8L3-S06.mp3",
+        "duration": "20 sec",
+        "displayScriptTh": "ทดสอบความเข้าใจเรื่อง Root Cause Analysis และ Poka-Yoke จำนวน 2 ข้อ",
+        "ttsCleanTh": "ทดสอบความเข้าใจเรื่อง รูท คอส อะนาไลซิส และ โปกะโยเกะ จำนวน 2 ข้อ",
+        "enReference": "Answer two review questions on 3-legged 5 Why, fault trees, and Poka-Yoke hierarchy. ---"
+      },
+      "prevScreenId": "M8L3-S05",
+      "nextScreenId": "M8L4-S01"
+    },
+    {
+      "index": 20,
+      "screenId": "M8L4-S01",
+      "lessonId": "M8-L4",
+      "lessonTitle": "PDCA / Kaizen / DMAIC / 8D & Production OOC Workshop",
+      "title": "Choosing the Right Continuous Improvement Framework (`PDCA, Kaizen, DMAIC, 8D`)",
+      "markdown": "- เครื่องมือปรับปรุงต่อเนื่องทั้ง 4 แบบใช้ต่างสถานการณ์กัน:\n\n| กรอบงาน (Framework) | จุดเด่นและโครงสร้าง | เหมาะกับปัญหาแบบใดในโรงงาน |\n|---|---|---|\n| **PDCA (Deming Wheel)** | `Plan → Do → Check → Act` (หมุนต่อเนื่อง) | ปรับปรุงมาตรฐานงานหน้าไลน์ประจำวัน, ทดสอบการแก้ OOC เบื้องต้นและตั้งมาตรฐานใหม่ |\n| **Kaizen** | ปรับปรุงทีละนิดเร็วๆ ร่วมกันหน้างาน (`Gemba`) | ลดความสูญเปล่า (`Muda`), จัดสถานีวัด, ลดรอบเวลาตรวจ, เพิ่ม Poka-Yoke เล็กๆ |\n| **DMAIC (Six Sigma)** | `Define → Measure → Analyze → Improve → Control` | ปัญหาเรื้อรัง (`Chronic Low Cpk`), ความแปรปรวนหลายตัวแปรที่ต้องใช้สถิติเข้มข้น |\n| **8D (Eight Disciplines)** | `D1 Team → D2 Describe → D3 Contain → D4 RCA → D5–D6 CAPA → D7 Prevent → D8 Congratulate` | **ตอบสนองเหตุการณ์ OOC รุนแรง / Customer Claim** ที่ต้องกักกันด่วน (OCAP) และป้องกันข้ามสาย (`Horizontal Deployment`) |",
+      "interactiveIds": [],
+      "assetIds": [
+        "AST-M8-013"
+      ],
+      "voiceover": {
+        "audioId": "AUD-M8L4-S01",
+        "audioFile": "/audio/module-08/AUD-M8L4-S01.mp3",
+        "duration": "40 sec",
+        "displayScriptTh": "กรอบปรับปรุงทั้ง 4 แบบใช้ให้เหมาะกับขนาดงาน PDCA ใช้คุมมาตรฐานประจำวัน Kaizen ใช้ปรับปรุงเร็วหน้า Gemba DMAIC ใช้ลุยปัญหาเรื้อรังหลายตัวแปรด้วยสถิติลึก และ 8D คืออาวุธมาตรฐานสำหรับปิดเคส OOC รุนแรงหรือคำร้องเรียนลูกค้า พร้อมขยายผลข้ามไลน์",
+        "ttsCleanTh": "กรอบปรับปรุงทั้ง 4 แบบใช้ให้เหมาะกับขนาดงาน พีดีซีเอ ใช้คุมมาตรฐานประจำวัน ไคเซ็น ใช้ปรับปรุงเร็วหน้า เกมบะ ดีเมก ใช้ลุยปัญหาเรื้อรังหลายตัวแปรด้วยสถิติลึก และ เอตดี คืออาวุธมาตรฐานสำหรับปิดเคส โอโอซี รุนแรงหรือคำร้องเรียนลูกค้า พร้อมขยายผลข้ามไลน์",
+        "enReference": "Match the improvement method to the problem: PDCA for daily loops, Kaizen for quick gemba wins, DMAIC for chronic statistical projects, and 8D for severe OOC and customer escapes."
+      },
+      "prevScreenId": "M8L3-S06",
+      "nextScreenId": "M8L4-S02"
+    },
+    {
+      "index": 21,
+      "screenId": "M8L4-S02",
+      "lessonId": "M8-L4",
+      "lessonTitle": "PDCA / Kaizen / DMAIC / 8D & Production OOC Workshop",
+      "title": "Closing the Loop: SPC Before/After Proof & Living PFMEA / Control Plan",
+      "markdown": "- **ห้ามปิด Case เพียงเพราะ *\"เปลี่ยนซีลแล้วจบ\"*!** ก่อนปิด `PDCA / 8D` ต้องผ่าน 4 ด่านยืนยัน:\n  1. **Confirmation Run บน SPC Chart:** เก็บข้อมูลหลังแก้ไขอย่างน้อย `8–20 Subgroups` ยืนยันว่า Mean กลับมาชิด Target, Range ลดลง, และ **`0` OOC**\n  2. **Before vs After Capability Check:** เปรียบเทียบ $P_{pk}$ ช่วงเกิดเหตุ vs $C_{pk}$ หลังแก้ไข (ต้องผ่านเกณฑ์ตามข้อกำหนดลูกค้า เช่น $\\ge 1.33$ หรือ $1.67$)\n  3. **Phase I Limit Update (ถ้าลด Common Cause สำเร็จ):** คำนวณเส้น `UCL/LCL` ใหม่ให้แคบลงตามศักยภาพใหม่ (ห้ามขยายเส้นเพื่อซ่อนปัญหา!)\n  4. **Living Documentation & Horizontal Deployment:** อัปเดต **PFMEA (ลด Occurrence/Detection Rating)**, **Control Plan**, **WI**, และขยายผล **Poka-Yoke** ไปยังเครื่องจักรพี่น้อง (`Machine #2, #3`)!",
+      "interactiveIds": [],
+      "assetIds": [
+        "AST-M8-014"
+      ],
+      "voiceover": {
+        "audioId": "AUD-M8L4-S02",
+        "audioFile": "/audio/module-08/AUD-M8L4-S02.mp3",
+        "duration": "40 sec",
+        "displayScriptTh": "กฎเหล็กของการปิด 8D หรือ PDCA คือ ห้ามปิดงานบนกระดาษอย่างเดียว ! ต้องเก็บ Confirmation Run ยืนยันบน Control Chart ว่า `0` OOC, ค่า `Cpk` ผ่านเกณฑ์, อัปเดต PFMEA และ Control Plan, และขยายผล Poka-Yoke ไปเครื่องพี่น้องให้ครบทุกเครื่อง",
+        "ttsCleanTh": "กฎเหล็กของการปิด เอตดี หรือ พีดีซีเอ คือ ห้ามปิดงานบนกระดาษอย่างเดียว, ต้องเก็บ คอนเฟอร์เมชั่น รัน ยืนยันบน คอนโทรล ชาร์ท ว่า 0 โอโอซี ค่า ซีพีเค ผ่านเกณฑ์ อัปเดต พีเอฟเอ็มอีเอ และ คอนโทรล แพลน และขยายผล โปกะโยเกะ ไปเครื่องพี่น้องให้ครบทุกเครื่อง",
+        "enReference": "Never close an 8D on paperwork alone. Require a clean confirmation run on the control chart, passing Cpk, updated PFMEA and Control Plan, and horizontal deployment."
+      },
+      "prevScreenId": "M8L4-S01",
+      "nextScreenId": "M8L4-S03"
+    },
+    {
+      "index": 22,
+      "screenId": "M8L4-S03",
+      "lessonId": "M8-L4",
+      "lessonTitle": "PDCA / Kaizen / DMAIC / 8D & Production OOC Workshop",
+      "title": "Workshop Intro: Housing Bore OOC Incident (`SG-01` .. `SG-24`)",
+      "markdown": "- **โจทย์โรงงานจริง (`CNC Housing Bore ID` — Spec `40.000 ± 0.050 mm`, Baseline `X̄̄ = 40.000`, `R̄ = 0.020`, `UCL_X = 40.0115`, `UCL_R = 0.0423`):**\n  - ไฟล์ข้อมูล: [data/workshop_m8_ooc_case_study.csv](data/workshop_m8_ooc_case_study.csv) (`24 Subgroups × 5` ชิ้น = `120 ชิ้น` ครอบคลุม Before / OOC Incident / After PDCA) และ [data/workshop_m8_defect_pareto.csv](data/workshop_m8_defect_pareto.csv) (`200` Defects / COPQ `61,740 THB`)\n  - กะดึกพบค่าหลุดทั้ง **`UCL_X`**, **`UCL_R`**, และ **`Raw Data > 40.050 USL`** จนต้องสั่ง **Tier 3 OCAP Lot Hold** (แนวปฏิบัติ)! ภารกิจของคุณคือใช้ **OCAP + 7 QC Tools + 5 Why + Poka-Yoke + PDCA/8D** ปิดปัญหาให้จบขาด!",
+      "interactiveIds": [],
+      "assetIds": [
+        "AST-M8-015"
+      ],
+      "voiceover": {
+        "audioId": "AUD-M8L4-S03",
+        "audioFile": "/audio/module-08/AUD-M8L4-S03.mp3",
+        "duration": "35 sec",
+        "displayScriptTh": "ถึงเวลาลงสนาม Workshop ใหญ่ประจำ Module 8 แล้ว! เรามีข้อมูลจริง 24 Subgroups (`120 ชิ้น`) ของงาน CNC Housing Bore ที่กะดึกเกิด OOC ทั้ง `X̄`, `R` และทะลุ `USL` พร้อมตาราง Defect `200 ชิ้น` มาร่วมกันแกะรอยตั้งแต่ต้นจนปิด 8D กัน!",
+        "ttsCleanTh": "ถึงเวลาลงสนาม เวิร์กช็อป ใหญ่ประจำ โมดูล 8 แล้ว เรามีข้อมูลจริง 24 ซับกรุ๊ป 120 ชิ้น ของงาน ซีเอ็นซี เฮาซิ่ง บอร์ ที่กะดึกเกิด โอโอซี ทั้ง เอ็กซ์บาร์ อาร์ และทะลุ ยูเอสแอล พร้อมตาราง ดีเฟกต์ 200 ชิ้น มาร่วมกันแกะรอยตั้งแต่ต้นจนปิด เอตดี กัน",
+        "enReference": "Step into the Module 8 Capstone Workshop using 24 real subgroups of CNC Housing Bore data and 200 containment defects to solve an incident end-to-end."
+      },
+      "prevScreenId": "M8L4-S02",
+      "nextScreenId": "M8L4-S04"
+    },
+    {
+      "index": 23,
+      "screenId": "M8L4-S04",
+      "lessonId": "M8-L4",
+      "lessonTitle": "PDCA / Kaizen / DMAIC / 8D & Production OOC Workshop",
+      "title": "Interactive Workshop Part A: OCAP & 7 QC Tools Investigation",
+      "markdown": "- วิเคราะห์จากข้อมูลจริง 4 ขั้นตอน:\n  1. **ระบุ Subgroup ที่เกิด OOC (`SG-08, 10, 12, 14, 15, 16`)** และกำหนดจุด **Backtrack Containment** (ต้องกักกันย้อนหลังไปถึงก่อนจุดผิดปกติแรก!)\n  2. **Stratify ข้อมูลตาม Shift และ Fixture (`FIX-A` vs `FIX-B`)** — พบว่า **100% ของจุด OOC เกิดเฉพาะ `FIX-B`**!\n  3. **อ่าน Pareto (`Count` vs `COPQ`)** — พบ `DEF-01` กิน **`56.0%` ของจำนวนเสีย** แต่สร้างความเสียหายสูงถึง **`81.6%` ของ COPQ (`50,400 / 61,740 THB`)**!\n  4. **เทียบ Scatter Correlation (`Clamp_Pressure_Bar` $r = -0.996$ vs `Coolant_Temp_C` $r = -0.207$)** เพื่อชี้ตัวการที่แท้จริง!",
+      "interactiveIds": [
+        "INT-M8-L4-01"
+      ],
+      "assetIds": [],
+      "voiceover": {
+        "audioId": "AUD-M8L4-S04",
+        "audioFile": "/audio/module-08/AUD-M8L4-S04.mp3",
+        "duration": "35 sec",
+        "displayScriptTh": "ใน Part A ให้ใช้เครื่องมือด้านล่างสืบจาก Control Chart ว่า Subgroup ใดหลุด, แยกชั้นระหว่าง Fixture A กับ B, ดู Pareto ต้นทุน COPQ, และเทียบค่า `r` ใน Scatter Diagram",
+        "ttsCleanTh": "ใน พาร์ต เอ ให้ใช้เครื่องมือด้านล่างสืบจาก คอนโทรล ชาร์ท ว่า ซับกรุ๊ป ใดหลุด แยกชั้นระหว่าง ฟิกซ์เจอร์ เอ กับ บี ดู พาเรโต ต้นทุน ซีโอพีคิว และเทียบค่า อาร์ ใน สแคตเตอร์ ไดอะแกรม",
+        "enReference": "In Workshop Part A, identify out-of-control subgroups, stratify by fixture, compare dual Pareto cost impact, and verify the scatter correlation below."
+      },
+      "prevScreenId": "M8L4-S03",
+      "nextScreenId": "M8L4-S05"
+    },
+    {
+      "index": 24,
+      "screenId": "M8L4-S05",
+      "lessonId": "M8-L4",
+      "lessonTitle": "PDCA / Kaizen / DMAIC / 8D & Production OOC Workshop",
+      "title": "Workshop Part A Solution: Root Cause Revealed",
+      "markdown": "- **สรุปหลักฐานจาก 7 QC Tools (`FIX-B Hydraulic Clamp Leak`):**\n  - **Control Chart + Stratification:** `FIX-A` เสถียรตลอด 3 กะ (`Clamp_Pressure = 60.4–61.0 bar`), แต่ `FIX-B` แรงดันตกจาก `53.5 → 40.0 bar` ทำให้รูเจาะโต (`X̄ = 40.0146 → 40.0350 mm`) และชิ้นงานสั่น (`R = 0.0440, 0.0480 > 0.0423` + `Max Raw = 40.059 > 40.050 USL`!)\n  - **Scatter Proof:** `Clamp Pressure` สัมพันธ์เชิงลบกับ `X̄` ที่ **$r = -0.9955$** และกับ `Range` ที่ **$r = -0.8921$** ขณะที่ `Coolant Temp` ($r = -0.2066$) ไม่ใช่ต้นเหตุ!",
+      "interactiveIds": [],
+      "assetIds": [
+        "AST-M8-016"
+      ],
+      "voiceover": {
+        "audioId": "AUD-M8L4-S05",
+        "audioFile": "/audio/module-08/AUD-M8L4-S05.mp3",
+        "duration": "35 sec",
+        "displayScriptTh": "เฉลย Part A ชัดเจนร้อยเปอร์เซ็นต์! 100 เปอร์เซ็นต์ของจุดหลุด `SG-08` ถึง `16` เกิดบน Fixture B เท่านั้น ปัญหานี้กินต้นทุนถึง 81.6 เปอร์เซ็นต์ของ COPQ และค่า `r = -0.996` พิสูจน์ชัดว่า แรงดันแคลมป์ตก คือผู้ร้าย ไม่ใช่อุณหภูมิน้ำยา!",
+        "ttsCleanTh": "เฉลย พาร์ต เอ ชัดเจนร้อยเปอร์เซ็นต์ 100 เปอร์เซ็นต์ของจุดหลุด เอสจี 08 ถึง 16 เกิดบน ฟิกซ์เจอร์ บี เท่านั้น ปัญหานี้กินต้นทุนถึง 81.6 เปอร์เซ็นต์ของ ซีโอพีคิว และค่า อาร์ เท่ากับ ลบ 0.996 พิสูจน์ชัดว่า แรงดันแคลมป์ตก คือผู้ร้าย ไม่ใช่อุณหภูมิน้ำยา",
+        "enReference": "Part A confirms 100 percent of violations trace to Fixture B, driving 81.6 percent of total cost and correlating at r equals minus 0.996 with hydraulic clamp pressure loss."
+      },
+      "prevScreenId": "M8L4-S04",
+      "nextScreenId": "M8L4-S06"
+    },
+    {
+      "index": 25,
+      "screenId": "M8L4-S06",
+      "lessonId": "M8-L4",
+      "lessonTitle": "PDCA / Kaizen / DMAIC / 8D & Production OOC Workshop",
+      "title": "Interactive Workshop Part B: 5 Why, Poka-Yoke & PDCA Closure",
+      "markdown": "- ต่อห่วงโซ่ **5 Why** ของเหตุการณ์ `FIX-B Clamp Leak` → เลือก **Poka-Yoke (`Hydraulic Pressure Interlock < 55 bar`)** → อัปเดต **Control Plan (Stratify `FIX-A / FIX-B`)** → ตรวจผล **`SG-17..24`** ยืนยัน **`Ppk` พุ่งจาก `0.84` (Incident `0.74`) → `Cpk = 2.04` (`Ppk = 2.64`)** (ค่าเบื้องต้น / ข้อมูลตัวอย่าง)! (`+15 pts`)",
+      "interactiveIds": [
+        "INT-M8-L4-02"
+      ],
+      "assetIds": [],
+      "voiceover": {
+        "audioId": "AUD-M8L4-S06",
+        "audioFile": "/audio/module-08/AUD-M8L4-S06.mp3",
+        "duration": "35 sec",
+        "displayScriptTh": "ทีนี้ใน Part B มาช่วยกันต่อ 5 Why ของเคส Fixture B, ติดตั้ง Poka-Yoke Pressure Interlock, อัปเดต Control Plan และตรวจเช็กกราฟ Confirmation Run `SG-17` ถึง `24`",
+        "ttsCleanTh": "ทีนี้ใน พาร์ต บี มาช่วยกันต่อ ไฟว์ วาย ของเคส ฟิกซ์เจอร์ บี ติดตั้ง โปกะโยเกะ เพรสเชอร์ อินเตอร์ล็อก อัปเดต คอนโทรล แพลน และตรวจเช็กกราฟ คอนเฟอร์เมชั่น รัน เอสจี 17 ถึง 24",
+        "enReference": "Complete Workshop Part B by validating the 5 Why chain, activating the pressure interlock Poka-Yoke, and verifying post-action confirmation subgroups."
+      },
+      "prevScreenId": "M8L4-S05",
+      "nextScreenId": "M8L4-S07"
+    },
+    {
+      "index": 26,
+      "screenId": "M8L4-S07",
+      "lessonId": "M8-L4",
+      "lessonTitle": "PDCA / Kaizen / DMAIC / 8D & Production OOC Workshop",
+      "title": "Workshop Part B Verified Closure: Before vs After SPC Proof",
+      "markdown": "- **Before (`SG-01..16`):** Mean = `40.0102 mm`, $s_{\\text{overall}} = 0.01575$, **`Ppk = 0.843`** (ช่วง Incident `SG-05..16`: **`Ppk = 0.737`**, `6` OOC Subgroups, `Raw > USL`)\n- **After PDCA (`SG-17..24`):** Mean = `40.0000 mm`, $\\bar{R} = 0.01900$, $\\hat{\\sigma}_{\\text{within}} = 0.00817$, **`Cpk = 2.040`** (`Ppk = 2.637`) *(ค่าเบื้องต้น / ข้อมูลตัวอย่าง: 8 กลุ่ม 40 ชิ้น; AIAG p.57; ISQC p.354)*, **`0` OOC** — พร้อม Horizontal Deployment ไปยัง CNC เครื่องพี่น้อง!",
+      "interactiveIds": [],
+      "assetIds": [
+        "AST-M8-017"
+      ],
+      "voiceover": {
+        "audioId": "AUD-M8L4-S07",
+        "audioFile": "/audio/module-08/AUD-M8L4-S07.mp3",
+        "duration": "35 sec",
+        "displayScriptTh": "ปิดเคสได้อย่างสง่างาม! จากเดิมช่วงเกิดเหตุที่ `Ppk = 0.84` (และช่วงวิกฤต `0.74`) หลังติด Pressure Switch และแยกติดตามตาม Fixture กราฟนิ่งสนิท `0` OOC และค่า `Cpk` พุ่งขึ้นเป็น `2.04` ซึ่งเป็นค่าเบื้องต้น / ข้อมูลตัวอย่าง พร้อมขยายผลไปยังเครื่อง CNC อื่นทุกเครื่อง!",
+        "ttsCleanTh": "ปิดเคสได้อย่างสง่างาม จากเดิมช่วงเกิดเหตุที่ พีพีเค เท่ากับ 0.84 และช่วงวิกฤต 0.74 หลังติด เพรสเชอร์ สวิตช์ และแยกติดตามตาม ฟิกซ์เจอร์ กราฟนิ่งสนิท 0 โอโอซี และค่า ซีพีเค พุ่งขึ้นเป็น 2.04 ซึ่งเป็นค่าเบื้องต้นจากข้อมูลตัวอย่าง พร้อมขยายผลไปยังเครื่อง ซีเอ็นซี อื่นทุกเครื่อง",
+        "enReference": "Case closed with proof: process capability climbed from Ppk 0.84 to Cpk 2.04 (a preliminary value from sample data) with zero out-of-control signals, verified and horizontally deployed."
+      },
+      "prevScreenId": "M8L4-S06",
+      "nextScreenId": "M8L4-S08"
+    },
+    {
+      "index": 27,
+      "screenId": "M8L4-S08",
+      "lessonId": "M8-L4",
+      "lessonTitle": "PDCA / Kaizen / DMAIC / 8D & Production OOC Workshop",
+      "title": "Module 8 Summary & Bridge to Module 9 (`MSA Connection to SPC`)",
+      "markdown": "- **สรุป 4 กุญแจสำคัญของ Module 8:** OCAP 5 ด่าน → 7 QC Tools (Stratify + Pareto + Scatter) → 3-Legged 5 Why + Poka-Yoke → PDCA/8D + Before/After SPC Proof\n- **คำถามชวนคิดสู่ Module 9 (`MSA Connection to SPC`):** ใน Gate 3 ของ OCAP เราต้องตรวจเครื่องวัดก่อนปรับเครื่อง... *แล้วถ้าตัวเลขบน Control Chart แกว่งหลุดเส้น หรือ `Cpk` ต่ำกว่า `1.33` เพียงเพราะ \"เครื่องวัด (Gage) และคนวัด\" มีความแปรปรวนปนอยู่ล่ะ?* สมการ $\\sigma^2_{\\text{obs}} = \\sigma^2_{\\text{part}} + \\sigma^2_{\\text{gage}}$ จะพาเราไปเจาะลึก **Gage R&R, Bias, Linearity, และ Stability** ใน **Module 9**!",
+      "interactiveIds": [],
+      "assetIds": [
+        "AST-M8-018"
+      ],
+      "voiceover": {
+        "audioId": "AUD-M8L4-S08",
+        "audioFile": "/audio/module-08/AUD-M8L4-S08.mp3",
+        "duration": "35 sec",
+        "displayScriptTh": "ยินดีด้วยที่พิชิต Module 8 จบแล้ว! แต่ก่อนจะไว้ใจตัวเลขบน Control Chart 100 เปอร์เซ็นต์ ยังมีคำถามสำคัญใน Gate 3 ของ OCAPว่า ถ้าความแปรปรวนที่เห็นไม่ได้มาจากเครื่องจักร แต่มาจากเครื่องวัดและคนวัดเองล่ะ? พบคำตอบเรื่อง Gage R&R, Bias, Linearity และ Stability ใน Module 9 !",
+        "ttsCleanTh": "ยินดีด้วยที่พิชิต โมดูล 8 จบแล้ว, แต่ก่อนจะไว้ใจตัวเลขบน คอนโทรล ชาร์ท 100 เปอร์เซ็นต์ ยังมีคำถามสำคัญใน เกต 3 ของ โอแค็ปว่า ถ้าความแปรปรวนที่เห็นไม่ได้มาจากเครื่องจักร แต่มาจากเครื่องวัดและคนวัดเองล่ะ พบคำตอบเรื่อง เกจ อาร์แอนด์อาร์ ไบแอส ลิเนียริตี้ และ สเตบิลิตี้ ใน โมดูล 9",
+        "enReference": "Congratulations on finishing Module 8! Next in Module 9, we tackle Measurement System Analysis—ensuring Gage R&R, bias, linearity, and stability never distort your SPC charts."
+      },
+      "prevScreenId": "M8L4-S07",
+      "nextScreenId": "M8L4-S09"
+    },
+    {
+      "index": 28,
+      "screenId": "M8L4-S09",
+      "lessonId": "M8-L4",
+      "lessonTitle": "PDCA / Kaizen / DMAIC / 8D & Production OOC Workshop",
+      "title": "Module 8 Final Assessment (`EXAM-M8`)",
+      "markdown": "- แบบทดสอบปลาย Module 8 แบบสุ่มแยกบท **20 ข้อ (`M8-Q001`–`M8-Q060`)** — เกณฑ์ผ่าน **`>= 80%` (`16/20`)**",
+      "interactiveIds": [],
+      "assetIds": [],
+      "voiceover": {
+        "audioId": "AUD-M8L4-S09",
+        "audioFile": "/audio/module-08/AUD-M8L4-S09.mp3",
+        "duration": "20 sec",
+        "displayScriptTh": "พร้อมแล้วเริ่มทำแบบทดสอบปลาย Module 8 จำนวน 20 ข้อ เกณฑ์ผ่าน 80 เปอร์เซ็นต์ สู้ๆ !",
+        "ttsCleanTh": "พร้อมแล้วเริ่มทำแบบทดสอบปลาย โมดูล 8 จำนวน 20 ข้อ เกณฑ์ผ่าน 80 เปอร์เซ็นต์ สู้ๆ",
+        "enReference": "Begin the 20-question Module 8 Final Assessment. Score at least 80 percent to advance to Module 9. ---"
+      },
+      "prevScreenId": "M8L4-S08",
+      "nextScreenId": null
+    }
+  ],
+  "questions": [
+    {
+      "id": "M8-Q001",
+      "lo": "LO-M8-01",
+      "bloom": "Remember",
+      "difficulty": "Easy",
+      "type": "MC",
+      "question": "จุดประสงค์หลักของ **Out of Control Action Plan (`OCAP`)** ตามมาตรฐาน AIAG SPC คือข้อใด",
+      "choices": {
+        "A": "ลบจุดที่หลุดเส้นควบคุมทิ้งเพื่อทำรายงานส่งลูกค้า",
+        "B": "**กำหนดขั้นตอนโต้ตอบมาตรฐานล่วงหน้าเมื่อพบจุด OOC ตั้งแต่กักกัน ตรวจยืนยัน สืบค้นต้นตอ จนถึงปิดปัญหาถาวรโดยไม่ปรับเครื่องมั่ว**",
+        "C": "เปลี่ยนค่า Spec ใหม่เมื่อเครื่องเดินไม่ตรง",
+        "D": "เลื่อนเส้น `UCL/LCL` ออกทุกสัปดาห์"
+      },
+      "correct": "B",
+      "explanation": "OCAP ช่วยให้ทุกคนปฏิบัติอย่างเป็นระบบเมื่อเกิดสัญญาณเตือน แทนการเดาหรือทำ Tampering"
+    },
+    {
+      "id": "M8-Q002",
+      "lo": "LO-M8-01",
+      "bloom": "Understand",
+      "difficulty": "Easy",
+      "type": "MC",
+      "question": "ลำดับ **5 ประตูมาตรฐานของ OCAP** ข้อใดเรียงลำดับได้ถูกต้องที่สุด",
+      "choices": {
+        "A": "ปรับเครื่อง → กักกัน → ตรวจเกจ → ปิดเคส",
+        "B": "**Detection → Immediate Containment → Data & Gage Verification → Root Cause Analysis → CAPA & SPC Verification**",
+        "C": "Root Cause → ลบกราฟ → Containment → ปรับ Offset",
+        "D": "Pareto → Fishbone → Detection → Containment"
+      },
+      "correct": "B",
+      "explanation": "ต้องหยุดกักกันและ Verify ข้อมูล/เครื่องวัดก่อนลงมือปรับแต่งเครื่องหรือรื้อหาต้นเหตุ"
+    },
+    {
+      "id": "M8-Q003",
+      "lo": "LO-M8-01",
+      "bloom": "Apply",
+      "difficulty": "Medium",
+      "type": "MC",
+      "question": "เมื่อกราฟ $\\bar{X}$ เกิดสัญญาณ **Rule 1 (`> UCL`)** กะดึก พนักงานเดินไป **หมุน Tool Offset ลงทันทีโดยไม่ได้วัดชิ้นงานซ้ำหรือกักกันสินค้า** การกระทำนี้ก่อให้เกิดปัญหาใด",
+      "choices": {
+        "A": "ได้งานตรงกลางเป้าทันที",
+        "B": "**เสี่ยงต่อ Tampering (หากจุดหลุดเกิดจากคีย์เลขผิดหรือแคลมป์หลวม) และปล่อยของเสียที่ผลิตก่อนหน้ารอดหลุดออกสู่สายถัดไป!**",
+        "C": "ลดต้นทุนของเสีย 100%",
+        "D": "ทำให้ Range เป็นศูนย์"
+      },
+      "correct": "B",
+      "explanation": "ห้ามปรับ Offset แบบ Panic ก่อน Verify และ Contain ย้อนหลังเด็ดขาด"
+    },
+    {
+      "id": "M8-Q004",
+      "lo": "LO-M8-01",
+      "bloom": "Understand",
+      "difficulty": "Medium",
+      "type": "MC",
+      "question": "คำว่า **\"100% Backtrack Containment\"** ใน Gate 2 ของ OCAP หมายถึงต้องกักกันสินค้าช่วงใด",
+      "choices": {
+        "A": "กักกันเฉพาะ 1 ชิ้นสุดท้ายที่วัดเจอ",
+        "B": "**กักกันชิ้นงานทั้งหมดที่ผลิตขึ้นย้อนหลังตั้งแต่จุด OOC ปัจจุบันไปจนถึง Last Good Subgroup (จุดตรวจที่ดีล่าสุด)**",
+        "C": "กักกันเฉพาะสินค้าที่จะผลิตวันพรุ่งนี้",
+        "D": "ทิ้งสินค้าทั้งโรงงานโดยไม่ต้องคัด"
+      },
+      "correct": "B",
+      "explanation": "สินค้าที่ผลิตระหว่างรอบตรวจที่ดีล่าสุดจนถึงจุดพบปัญหามีความเสี่ยงปะปนของเสียทั้งหมด"
+    },
+    {
+      "id": "M8-Q005",
+      "lo": "LO-M8-01",
+      "bloom": "Analyze",
+      "difficulty": "Medium",
+      "type": "MC",
+      "question": "เหตุใด **Gate 3 (`Data & Measurement Verification`)** จึงต้องทำก่อน Gate 4 (รื้อเครื่องจักรหา Root Cause)",
+      "choices": {
+        "A": "เพื่อถ่วงเวลาทำงาน",
+        "B": "**เพื่อตัด Human Entry Error (คีย์ทศนิยมผิด) และ Gage/Fixture Error ออกก่อน ไม่เช่นนั้นจะรื้อเครื่องดีๆ จนเสียสมดุล**",
+        "C": "เพื่อให้กราฟสวยขึ้น",
+        "D": "เพื่อหลีกเลี่ยงการทำ OCAP"
+      },
+      "correct": "B",
+      "explanation": "หลายกรณีจุดหลุดมาจากพิมพ์เลขผิดหรือเศษติดขาไมโครมิเตอร์"
+    },
+    {
+      "id": "M8-Q006",
+      "lo": "LO-M8-01",
+      "bloom": "Analyze",
+      "difficulty": "Medium",
+      "type": "MC",
+      "question": "หากพบจุด **Range ($R$) พุ่งทะลุ `UCL_R`** พร้อมกับ $\\bar{X}$ ขยับเล็กน้อย ลำดับแรกบน Control Chart วิศวกรควรพุ่งเป้าตรวจอะไรใน OCAP",
+      "choices": {
+        "A": "หมุน Tool Offset เพื่อดึง $\\bar{X}$ ก่อน",
+        "B": "**หยุดปรับ $\\bar{X}$ ก่อน! แล้วตรวจแคลมป์ยึดจับหลวม การผสม Multi-Stream (Cavity/Spindle) หรือความคลาดเคลื่อนของเครื่องวัด**",
+        "C": "เปลี่ยน Spec ให้กว้างขึ้น",
+        "D": "เพิ่มจำนวนจุดทศนิยม"
+      },
+      "correct": "B",
+      "explanation": "เมื่อ Variation ($R$) ไม่นิ่ง การปรับค่าเฉลี่ย $\\bar{X}$ จะยิ่งเพิ่มความผันผวน (อ่าน $R$ ก่อน $\\bar{X}$ เสมอ)"
+    },
+    {
+      "id": "M8-Q007",
+      "lo": "LO-M8-01",
+      "bloom": "Understand",
+      "difficulty": "Medium",
+      "type": "MC",
+      "question": "สัญญาณ **`Trend 6–7 จุดเดินขึ้นต่อเนื่อง`** บนกราฟงานกลึง CNC ชี้ทิศทางการสืบค้นไปที่สาเหตุใดมากที่สุด",
+      "choices": {
+        "A": "พนักงานคีย์ตัวเลขผิด 1 ครั้ง",
+        "B": "**การสึกหรอสะสมตามเวลา (เช่น คมมีดกลึงสึกหรอ หินเจียรทื่อ น้ำยาหล่อเย็นร้อนขึ้น หรือแรงดันไฮดรอลิกค่อยๆ รั่ว)**",
+        "C": "การสลับสีตะกร้าใส่ชิ้นงาน",
+        "D": "การเปลี่ยนกะทำงานกะทันหัน"
+      },
+      "correct": "B",
+      "explanation": "การค่อยๆ ไหลเป็นทางเดียวสะท้อนการเสื่อมสภาพแบบต่อเนื่อง (Gradual Drift)"
+    },
+    {
+      "id": "M8-Q008",
+      "lo": "LO-M8-01",
+      "bloom": "Understand",
+      "difficulty": "Medium",
+      "type": "MC",
+      "question": "ในงานฉีดพลาสติกหรือปั๊มโลหะ หากพบรูปแบบ **Sudden Step Shift (`8` จุดติดกันเหนือ `CL`)** ควรเปิดดูข้อมูลใดใน **Event Log** เป็นอันดับแรก",
+      "choices": {
+        "A": "จำนวนหลอดไฟในโรงงาน",
+        "B": "**การเปลี่ยนม้วนวัตถุดิบ/Lot เรซิน (`Coil / Material Swap`), การเปลี่ยนกะ/Setup ใหม่, หรือการเปลี่ยน Fixture**",
+        "C": "ตารางวันหยุดประจำปี",
+        "D": "ขนาดกระดาษกราฟ"
+      },
+      "correct": "B",
+      "explanation": "การกระโดดระดับถาวรมักสัมพันธ์กับ Step Change จาก Input หรือ Setup"
+    },
+    {
+      "id": "M8-Q009",
+      "lo": "LO-M8-01",
+      "bloom": "Understand",
+      "difficulty": "Medium",
+      "type": "MC",
+      "question": "สัญญาณ **Cyclic Pattern (ขึ้น-ลงเป็นคาบเวลาคงที่)** บน Control Chart มักเชื่อมโยงกับปัจจัยใด",
+      "choices": {
+        "A": "การคีย์เลขผิดแบบสุ่ม",
+        "B": "**รอบการทำงานที่เป็นจังหวะ เช่น อุณหภูมิห้องเปิด-ปิดคอมเพรสเซอร์แอร์ แรงดันไฟ/ลมแกว่งเป็นรอบ หรือรอบหมุนของ Cam/Gear**",
+        "C": "การเปลี่ยนเครื่องใหม่ถาวร",
+        "D": "การคำนวณ $C_p$ ผิด"
+      },
+      "correct": "B",
+      "explanation": "สังเกตระยะคาบเวลา (Period) แล้วนำไปเทียบกับวงจรอุปกรณ์รอบข้าง"
+    },
+    {
+      "id": "M8-Q010",
+      "lo": "LO-M8-01",
+      "bloom": "Apply",
+      "difficulty": "Hard",
+      "type": "MC",
+      "question": "ตามมาตรฐาน **JEDEC `JESD557C`** เมื่อ `Raw Data > Spec Limit` หรือเกิด OOC ที่สำคัญ ระบบควรดำเนินการอย่างไร",
+      "choices": {
+        "A": "ปล่อยผ่านรอดูรอบหน้า",
+        "B": "**ดำเนินการตามเอกสาร OCAP สืบหา Root Cause และทำ Corrective Action ตามความเหมาะสม**",
+        "C": "ส่งลูกค้าพร้อมจดหมายขอโทษ",
+        "D": "ลบข้อมูลจุดนั้นออก"
+      },
+      "correct": "B",
+      "explanation": "`JESD557C` p.9: ต้องมี OCAP การสืบสาเหตุ และการแก้ไขตามความเหมาะสม"
+    },
+    {
+      "id": "M8-Q011",
+      "lo": "LO-M8-01",
+      "bloom": "Analyze",
+      "difficulty": "Medium",
+      "type": "MC",
+      "question": "เกิด **Sudden Single Spike** (`1` จุดเกิน `UCL`) จากนั้นวัดซ้ำชิ้นงานเดิมทันทีพบว่าค่าอยู่ในเกณฑ์ปกติ แต่ตรวจสอบบันทึกพบว่าก่อนวัดมีเศษอะลูมิเนียมติดใต้ **Datum Pin** ควรทำอย่างไรต่อ",
+      "choices": {
+        "A": "สั่งรื้อแกน Spindle ทั้งชุด",
+        "B": "**เป่าลมทำความสะอาด Datum Pin, ปรับปรุงวิธีเป่าเศษก่อนจับยึด, ลง Event Log, และยืนยันจุดถัดไป (ห้ามปรับ Offset)**",
+        "C": "สั่งปิดไลน์ 3 วัน",
+        "D": "เปลี่ยนพนักงานยกชุด"
+      },
+      "correct": "B",
+      "explanation": "ตรงตามแนวทาง Spike Diagnosis และไม่ปรับเครื่องเมื่อค่าเฉลี่ยปกติ"
+    },
+    {
+      "id": "M8-Q012",
+      "lo": "LO-M8-01",
+      "bloom": "Remember",
+      "difficulty": "Easy",
+      "type": "TF",
+      "question": "หากพนักงานวัดชิ้นงานเดิมซ้ำใน **Gate 3** แล้วพบว่าเกิดจากการคีย์ทศนิยมผิด (`40.50` แทน `40.05`) หลังจากแก้ตัวเลขและบันทึก Log แล้วต้องห้ามปรับ Setup เครื่องจักร",
+      "choices": {
+        "A": "**ถูก (True)**",
+        "B": "ผิด (False)",
+        "C": "-",
+        "D": "-"
+      },
+      "correct": "A",
+      "explanation": "กระบวนการปกติอยู่แล้ว หากไปปรับเครื่องจะกลายเป็นการสร้างปัญหาจริง (Tampering)"
+    },
+    {
+      "id": "M8-Q013",
+      "lo": "LO-M8-01",
+      "bloom": "Evaluate",
+      "difficulty": "Medium",
+      "type": "MC",
+      "question": "ข้อใดคือลักษณะของ **OCAP Flowchart ที่ดี** บนสายการผลิต",
+      "choices": {
+        "A": "มีประโยคเดียวว่า \"แจ้งวิศวกรแก้ไข\"",
+        "B": "**แยกสาขาตามชนิดสัญญาณ (`Spike/Trend/R-OOC/Raw>Spec`), ระบุจำนวนกักกัน, ลำดับ Check Sheet, ผู้รับผิดชอบ และ SLA เวลาชัดเจน**",
+        "C": "ซ่อนไว้ในแฟ้มห้อง QC ไม่ให้ไลน์เห็น",
+        "D": "ให้พนักงานคิดวิธีแก้เองทุกครั้ง"
+      },
+      "correct": "B",
+      "explanation": "ทำให้ทุกคนตอบสนองได้มาตรฐานเดียวกันและตรวจ LPA ผ่าน"
+    },
+    {
+      "id": "M8-Q014",
+      "lo": "LO-M8-01",
+      "bloom": "Understand",
+      "difficulty": "Easy",
+      "type": "MC",
+      "question": "หลังแก้ไขปัญหาใน **Gate 4** เสร็จแล้ว เหตุใด **Gate 5 (`Closure`)** จึงไม่จบแค่การลงมือซ่อมเครื่อง",
+      "choices": {
+        "A": "เพราะต้องรอนายเซ็นสิ้นปี",
+        "B": "**ต้องเก็บข้อมูล Confirmation Run บน Control Chart, อัปเดต Control Plan/PFMEA และขยายผลป้องกันซ้ำให้ครบ**",
+        "C": "เพราะต้องทาสีเครื่องจักรใหม่",
+        "D": "เพราะต้องเปลี่ยน Spec ลูกค้า"
+      },
+      "correct": "B",
+      "explanation": "ไม่มีหลักฐานจาก Control Chart หลังซ่อม ไม่ถือว่าปัญหาปิดจริง"
+    },
+    {
+      "id": "M8-Q015",
+      "lo": "LO-M8-01",
+      "bloom": "Remember",
+      "difficulty": "Easy",
+      "type": "MC",
+      "question": "ความเชื่อมโยงระหว่าง **Reaction Plan (Module 7)** กับ **OCAP (Module 8)** คือข้อใด",
+      "choices": {
+        "A": "เป็นคนละเรื่องไม่เกี่ยวข้องกัน",
+        "B": "**Reaction Plan ช่วยหยุด-Verify-Contain ด่วนหน้าเครื่อง (Tier 1–2) และส่งต่อเข้า OCAP เชิงลึกเพื่อกำจัดต้นตอถาวร (Tier 2–3)**",
+        "C": "OCAP ใช้ก่อนเปิดโรงงานเท่านั้น",
+        "D": "Reaction Plan แทนที่ 5 Why ได้ทั้งหมด"
+      },
+      "correct": "B",
+      "explanation": "Module 7 ดักจับและกักกัน Module 8 ผ่าตัดกำจัดรากเหง้า"
+    },
+    {
+      "id": "M8-Q016",
+      "lo": "LO-M8-02",
+      "bloom": "Understand",
+      "difficulty": "Easy",
+      "type": "MC",
+      "question": "บทบาทที่แตกต่างและเสริมกันระหว่าง **Control Chart** กับอีก **6 เครื่องมือใน 7 QC Tools** คือข้อใด",
+      "choices": {
+        "A": "7 QC Tools ใช้แทน Control Chart ได้เลย",
+        "B": "**Control Chart บอกได้ว่า \"เกิดปัญหาเมื่อไร\" (When) ส่วน Check Sheet, Stratification, Pareto, Histogram, Fishbone และ Scatter ช่วยหาว่า \"เกิดจากใคร/ที่ไหน/เพราะอะไร\" (Where & Why)**",
+        "C": "Control Chart ใช้เฉพาะฝ่ายบัญชี",
+        "D": "Pareto ใช้หาค่า $C_{pk}$"
+      },
+      "correct": "B",
+      "explanation": "Control Chart คือสัญญาณเตือน ส่วนเครื่องมืออื่นช่วยผ่าตัดหาต้นเหตุ"
+    },
+    {
+      "id": "M8-Q017",
+      "lo": "LO-M8-02",
+      "bloom": "Apply",
+      "difficulty": "Medium",
+      "type": "MC",
+      "question": "ใบตรวจสอบ (**Check Sheet**) ที่ออกแบบมาดีเพื่อช่วยสืบสวนปัญหา SPC ควรเก็บข้อมูลอะไรเพิ่มเติมจากแค่ \"ขีดนับจำนวนเสีย\"",
+      "choices": {
+        "A": "ชื่อสีที่พนักงานชอบ",
+        "B": "**เวลาเกิดเหตุ, กะทำงาน, หมายเลขเครื่อง/Fixture/Cavity, Lot วัตถุดิบ, และประเภทตำหนิ เพื่อให้แยกชั้น (Stratify) ย้อนหลังได้**",
+        "C": "ราคาหุ้นรายวัน",
+        "D": "ยอดขายทั้งปี"
+      },
+      "correct": "B",
+      "explanation": "หาก Check Sheet มีแต่ตัวเลขรวม จะไม่สามารถแยกชั้นหาตัวการได้เลย"
+    },
+    {
+      "id": "M8-Q018",
+      "lo": "LO-M8-02",
+      "bloom": "Understand",
+      "difficulty": "Medium",
+      "type": "MC",
+      "question": "**Stratification (การแยกชั้นข้อมูล)** มีความสำคัญอย่างไรในการแก้ปัญหาบนไลน์ผลิตที่มี 2 Fixtures (`FIX-A` และ `FIX-B`)",
+      "choices": {
+        "A": "ทำให้กราฟมีสีสันสวยงาม",
+        "B": "**ป้องกันไม่ให้ข้อมูลปกติจาก `FIX-A` มากลบปัญหาจาก `FIX-B` ทำให้เห็นทันทีว่าความผิดปกติกระจุกตัวอยู่ที่แหล่งใด**",
+        "C": "ช่วยลดจำนวนชิ้นงานที่ต้องผลิต",
+        "D": "ช่วยเพิ่ม Spec Drawing"
+      },
+      "correct": "B",
+      "explanation": "การผสมข้อมูลต่างแหล่งทำให้ค่าเฉลี่ยพร่าและหา Root Cause ไม่เจอ"
+    },
+    {
+      "id": "M8-Q019",
+      "lo": "LO-M8-02",
+      "bloom": "Apply",
+      "difficulty": "Medium",
+      "type": "MC",
+      "question": "ข้อมูล Pareto ในไฟล์ Workshop พบว่า **`DEF-01` มีสัดส่วนจำนวนชิ้น `56.0%` (`112/200` ชิ้น) แต่สร้างมูลค่าความสูญเสีย COPQ ถึง `81.6%` (`50,400/61,740 บาท`)** เหตุใดเราจึงควรทำ **Dual Pareto (`Count` vs `COPQ`)** เสมอ",
+      "choices": {
+        "A": "เพื่อทำให้สไลด์ยาวขึ้น",
+        "B": "**เพราะ Defect บางประเภทเกิดจำนวนน้อยครั้งแต่ต้นทุนซ่อม/ทิ้งต่อชิ้นสูงมาก การดู COPQ ช่วยจัดลำดับความสำคัญทางการเงินได้แม่นยำ**",
+        "C": "เพื่อลบ Defect อื่นทิ้งจากระบบ",
+        "D": "เพราะนับจำนวนชิ้นไม่แม่นเท่าดูสี"
+      },
+      "correct": "B",
+      "explanation": "หลักการ Vital Few ที่แท้จริงต้องพิจารณาทั้งความถี่และผลกระทบทางการเงิน"
+    },
+    {
+      "id": "M8-Q020",
+      "lo": "LO-M8-02",
+      "bloom": "Analyze",
+      "difficulty": "Medium",
+      "type": "MC",
+      "question": "เมื่อนำข้อมูลชิ้นงานที่กักกันมาพล็อต **Histogram** แล้วพบลักษณะ **Bimodal (ยอดสูง 2 ยอดแยกจากกัน)** ข้อสรุปเบื้องต้นที่ดีที่สุดคืออะไร",
+      "choices": {
+        "A": "กระบวนการมีเสถียรภาพสมบูรณ์",
+        "B": "**มีความเป็นไปได้สูงว่ามีการปนกันของ 2 แหล่งผลิต (เช่น 2 Fixtures, 2 Cavities, 2 เครื่อง หรือ 2 กะที่ค่าเฉลี่ยต่างกัน)**",
+        "C": "เครื่องวัดมีความแม่นยำ 100%",
+        "D": "ข้อมูลเป็น Uniform จากการสุ่มที่ดี"
+      },
+      "correct": "B",
+      "explanation": "Bimodal คือสัญญาณคลาสสิกของการไม่แยกชั้น (Unstratified Mixture)"
+    },
+    {
+      "id": "M8-Q021",
+      "lo": "LO-M8-02",
+      "bloom": "Analyze",
+      "difficulty": "Medium",
+      "type": "MC",
+      "question": "หาก **Histogram** แสดงรูปทรงเหมือน **หน้าผาตัดตรง (`Cliff / Truncated`)** ชิดขอบ **`USL`** พอดี แปลว่าเกิดเหตุการณ์ใดขึ้นหน้าไลน์",
+      "choices": {
+        "A": "เครื่องจักรทำงานเสถียรที่สุด",
+        "B": "**มีการทำ 100% Sorting คัดชิ้นที่เกิน `USL` ออกทิ้งไปก่อนเก็บข้อมูลมาพล็อต (หรือมีการปัดแต่งตัวเลข)**",
+        "C": "ค่า $C_{pk}$ เท่ากับ `3.0`",
+        "D": "ไม่มีการใช้เครื่องวัด"
+      },
+      "correct": "B",
+      "explanation": "หน้าผาตัดตรงขอบ Spec ฟ้องว่าข้อมูลไม่ได้มาจากกระบวนการดิบจริงแต่ถูกคัดทิ้งบางส่วนแล้ว"
+    },
+    {
+      "id": "M8-Q022",
+      "lo": "LO-M8-02",
+      "bloom": "Remember",
+      "difficulty": "Easy",
+      "type": "MC",
+      "question": "ในผังก้างปลา **Fishbone / Ishikawa Diagram (`4M1E + Measurement`)** หมวดใดมักถูกมองข้ามในการประชุมแต่สำคัญมากต่อ Gate 3 ของ OCAP และ Module 9",
+      "choices": {
+        "A": "Marketing",
+        "B": "**Measurement (ระบบการวัด: เกจ, Fixture วัด, สอบเทียบ, วิธีวัดของคน)**",
+        "C": "Management Salary",
+        "D": "Machinery Paint Color"
+      },
+      "correct": "B",
+      "explanation": "หากไม่แตกหมวด Measurement อาจหลงแก้เครื่องจักรทั้งที่เกจวัดเพี้ยน"
+    },
+    {
+      "id": "M8-Q023",
+      "lo": "LO-M8-02",
+      "bloom": "Apply",
+      "difficulty": "Medium",
+      "type": "MC",
+      "question": "ในการวิเคราะห์ Workshop Housing Bore ค่าสัมประสิทธิ์สหสัมพันธ์ **Scatter Plot** ระหว่าง **`Clamp_Pressure_Bar` กับ `Xbar_mm`** ได้ **`r = -0.9955`** ส่วน **`Coolant_Temp_C` กับ `Xbar_mm`** ได้ **`r = -0.2066`** ข้อสรุปใดถูกต้อง",
+      "choices": {
+        "A": "อุณหภูมิน้ำยาเป็นสาเหตุหลักของรูโต",
+        "B": "**แรงดันแคลมป์มีความสัมพันธ์เชิงลบอย่างยิ่งยวดกับขนาดรู (ยิ่งแรงดันตก รูยิ่งโต) ส่วนอุณหภูมิน้ำยาไม่ใช่ตัวขับหลัก**",
+        "C": "ทั้งสองตัวไม่มีผลต่อขนาดรูเลย",
+        "D": "ต้องรีบเปลี่ยน Chiller น้ำยาหล่อเย็นทันที"
+      },
+      "correct": "B",
+      "explanation": "$\\lvert r \\rvert = 0.9955$ ใกล้ 1 มากแสดงถึงความสัมพันธ์เข้มข้น ส่วน $\\lvert r \\rvert = 0.207$ ต่ำมาก"
+    },
+    {
+      "id": "M8-Q024",
+      "lo": "LO-M8-02",
+      "bloom": "Evaluate",
+      "difficulty": "Hard",
+      "type": "MC",
+      "question": "นักวิจัยพบ Scatter Diagram ระหว่าง *\"ยอดขายไอศกรีม\"* กับ *\"จำนวนคนจมน้ำ\"* ได้ค่า **`r = +0.92`** สิ่งนี้เตือนวิศวกร SPC เรื่องใดเวลาสืบหา Root Cause",
+      "choices": {
+        "A": "ยิ่งกินไอศกรีมยิ่งจมน้ำแน่นอน",
+        "B": "**`Correlation != Causation` — ความสัมพันธ์สูงอาจเกิดจากตัวแปรที่ 3 (`Confounder` เช่น ฤดูร้อน) จึงต้องทดสอบยืนยันทางวิศวกรรมและดูผลบน Control Chart เสมอ!**",
+        "C": "ค่า $r$ ที่เกิน `0.9` ไม่ต้องตรวจอะไรเพิ่ม",
+        "D": "Scatter Diagram ใช้แทน Control Chart ได้เลย"
+      },
+      "correct": "B",
+      "explanation": "Spurious Correlation หลอกทีมงานเสียเวลาแก้ผิดจุดบ่อยมากในโรงงาน"
+    },
+    {
+      "id": "M8-Q025",
+      "lo": "LO-M8-02",
+      "bloom": "Apply",
+      "difficulty": "Medium",
+      "type": "MC",
+      "question": "ปัญหา **\"เศษอะลูมิเนียมค้างใต้ Datum Pin ทำให้ชิ้นงานเอียง\"** หากนำใส่ในผังก้างปลา Fishbone (`5M1E`) ปัญหาหลักด้านขาดมาตรฐานการเป่าลมทำความสะอาดก่อนวางชิ้นงานจัดเข้าหมวดใดเหมาะสมที่สุด",
+      "choices": {
+        "A": "Material",
+        "B": "**Method (วิธีการทำงาน/ขั้นตอนการทำความสะอาดมาตรฐาน)**",
+        "C": "Environment",
+        "D": "Measurement"
+      },
+      "correct": "B",
+      "explanation": "ไม่มีขั้นตอนเป่าทำความสะอาดใน WI เป็นช่องโหว่ของ Method"
+    },
+    {
+      "id": "M8-Q026",
+      "lo": "LO-M8-02",
+      "bloom": "Apply",
+      "difficulty": "Medium",
+      "type": "MC",
+      "question": "ปัญหา **\"ซีลยางกระบอกไฮดรอลิกบน Fixture B รั่ว\"** จัดอยู่ในหมวดใดของ Fishbone `4M1E+M`",
+      "choices": {
+        "A": "Man",
+        "B": "**Machine (ตัวเครื่องจักร/อุปกรณ์ยึดจับ Fixture)**",
+        "C": "Measurement",
+        "D": "Material"
+      },
+      "correct": "B",
+      "explanation": "อุปกรณ์กลไก/ไฮดรอลิกของเครื่องจับยึดอยู่ในหมวด Machine"
+    },
+    {
+      "id": "M8-Q027",
+      "lo": "LO-M8-02",
+      "bloom": "Apply",
+      "difficulty": "Medium",
+      "type": "MC",
+      "question": "ปัญหา **\"หน้าสัมผัสไมโครมิเตอร์สกปรกทำให้ค่าที่อ่านเพี้ยนสูงขึ้น `+0.02 mm`\"** จัดอยู่ในหมวดใดของ Fishbone `4M1E+M`",
+      "choices": {
+        "A": "Material",
+        "B": "**Measurement**",
+        "C": "Environment",
+        "D": "Method"
+      },
+      "correct": "B",
+      "explanation": "ความคลาดเคลื่อนจากเครื่องมือวัดและอุปกรณ์ตรวจวัดอยู่ในหมวด Measurement"
+    },
+    {
+      "id": "M8-Q028",
+      "lo": "LO-M8-02",
+      "bloom": "Understand",
+      "difficulty": "Easy",
+      "type": "MC",
+      "question": "เป้าหมายของหลักการ **`Vital Few` บน Pareto Chart** ในงาน SPC Problem Solving คือข้อใด",
+      "choices": {
+        "A": "แก้ทุกปัญหาพร้อมกัน 100 เรื่องใน 1 วัน",
+        "B": "**ทุ่มทรัพยากรแก้ปัญหาไม่กี่ข้อแรก (`Vital Few`) ที่สร้างความเสียหายส่วนใหญ่ ก่อนปัญหาปลีกย่อย (`Useful Many`)**",
+        "C": "ลบปัญหาลำดับท้ายทิ้งไม่ให้ใครเห็น",
+        "D": "ใช้เฉพาะกรณีข้อมูลเท่ากันหมด"
+      },
+      "correct": "B",
+      "explanation": "ช่วยให้ทีมวิศวกรสร้าง Impact ลดของเสียได้เร็วที่สุด"
+    },
+    {
+      "id": "M8-Q029",
+      "lo": "LO-M8-02",
+      "bloom": "Remember",
+      "difficulty": "Easy",
+      "type": "TF",
+      "question": "ลำดับขั้นตอนใช้งานจริงที่มีประสิทธิภาพมักเริ่มจาก: `Control Chart` จับอาการ → `Stratification + Pareto` ชี้เป้า → `Fishbone` ระดมสมมติฐาน → `Scatter` พิสูจน์ตัวแปร → กลับมายืนยันบน `Control Chart`",
+      "choices": {
+        "A": "**ถูก (True)**",
+        "B": "ผิด (False)",
+        "C": "-",
+        "D": "-"
+      },
+      "correct": "A",
+      "explanation": "เป็นเวิร์กโฟลว์ที่ประสานพลังครบทุกเครื่องมือใน 7 QC Tools"
+    },
+    {
+      "id": "M8-Q030",
+      "lo": "LO-M8-02",
+      "bloom": "Analyze",
+      "difficulty": "Medium",
+      "type": "MC",
+      "question": "เมื่อ Scatter Diagram ระหว่าง **`Clamp_Pressure_Bar` กับ `Range_mm`** ได้ **`r = -0.8921`** หมายความว่าอย่างไรในเชิงวิศวกรรมหน้าเครื่อง CNC",
+      "choices": {
+        "A": "ยิ่งแรงดันแคลมป์ตก Range ยิ่งแคบ",
+        "B": "**ยิ่งแรงดันแคลมป์ตกลง ชิ้นงานยิ่งขยับ/สั่นตอนกัด ทำให้ความแปรปรวนภายในกลุ่ม (`Range`) พุ่งสูงขึ้นตามไปด้วย!**",
+        "C": "แรงดันแคลมป์ไม่มีผลต่อความแกว่ง",
+        "D": "Range ไม่เกี่ยวกับ Machine"
+      },
+      "correct": "B",
+      "explanation": "อธิบายได้ว่าเหตุใด `SG-15` และ `SG-16` จึงเกิด OOC ทั้ง `Xbar` และ `R` พร้อมกัน"
+    },
+    {
+      "id": "M8-Q031",
+      "lo": "LO-M8-03",
+      "bloom": "Understand",
+      "difficulty": "Medium",
+      "type": "MC",
+      "question": "ข้อใดแยกความแตกต่างระหว่าง **Direct Cause** กับ **Root Cause** ได้ชัดเจนที่สุด",
+      "choices": {
+        "A": "Direct Cause แพงกว่า Root Cause เสมอ",
+        "B": "**Direct Cause คืออาการกลไกตรงหน้า (เช่น ซีลรั่ว/น็อตหลวม) ส่วน Root Cause คือเหตุลึกเชิงออกแบบหรือระบบที่ทำให้มันเกิดซ้ำได้อีก (เช่น เศษกัดซีล & ไม่มีรอบ PM/Interlock)**",
+        "C": "ทั้งสองคำเหมือนกันทุกประการ",
+        "D": "Root Cause คือชื่อพนักงานหน้าเครื่อง"
+      },
+      "correct": "B",
+      "explanation": "ถ้าแก้แค่ Direct Cause อาการเดิมจะกลับมาเกิดซ้ำในไม่ช้า"
+    },
+    {
+      "id": "M8-Q032",
+      "lo": "LO-M8-03",
+      "bloom": "Evaluate",
+      "difficulty": "Medium",
+      "type": "MC",
+      "question": "ทีมงานเขียน **5 Why** จบตรงคำตอบว่า **`Why 4: พนักงานกะดึกลืมดูเกจวัด -> สรุป Root Cause: พนักงานสะเพร่า -> Action: ตักเตือน & อบรมซ้ำ`** เหตุใดคำตอบนี้จึง **สอบตกมาตรฐาน IATF / 8D**",
+      "choices": {
+        "A": "เพราะเขียนสั้นกว่า 1 หน้ากระดาษ",
+        "B": "**เพราะหยุดแค่โทษคน (\"Operator Blame\") แทนที่จะถามต่อว่า \"ทำไมระบบจึงปล่อยให้คนลืมได้โดยไม่มี Sensor/Interlock หรือมาตรฐานรองรับ?\"**",
+        "C": "เพราะกะดึกทำงานหนัก",
+        "D": "เพราะต้องทำ 10 Why เสมอ"
+      },
+      "correct": "B",
+      "explanation": "ระบบวิศวกรรมที่ดีต้องแก้ที่ Process & System ไม่ใช่โทษมนุษย์"
+    },
+    {
+      "id": "M8-Q033",
+      "lo": "LO-M8-03",
+      "bloom": "Understand",
+      "difficulty": "Medium",
+      "type": "MC",
+      "question": "**3 ขาของ \"3-Legged 5 Why\"** ที่สมบูรณ์ตามมาตรฐานอุตสาหกรรมประกอบด้วยขาใดบ้าง",
+      "choices": {
+        "A": "Cost, Profit, Bonus",
+        "B": "**1) Specific / Occurrence (ทำไมของเสียจึงเกิด), 2) Detection (ทำไมระบบตรวจไม่เจอทันที), และ 3) Systemic (ทำไมระบบบริหาร/PM/Control Plan ปล่อยให้เกิด)**",
+        "C": "Man, Money, Market",
+        "D": "Plan, Check, Sleep"
+      },
+      "correct": "B",
+      "explanation": "ตอบครบทั้งต้นเหตุทางกายภาพ ช่องโหว่ตรวจจับ และช่องโหว่ระบบบริหาร"
+    },
+    {
+      "id": "M8-Q034",
+      "lo": "LO-M8-03",
+      "bloom": "Apply",
+      "difficulty": "Medium",
+      "type": "MC",
+      "question": "วิธีทดสอบความถูกต้องทางตรรกะของ **5 Why (\"Therefore Test\")** ทำอย่างไร",
+      "choices": {
+        "A": "อ่านเฉพาะ Why 1 อย่างเดียว",
+        "B": "**อ่านย้อนขึ้นจากคำตอบสุดท้าย (`Why 5 -> Why 1`) โดยคั่นด้วยคำว่า \"ดังนั้น... จึงเกิด...\" เพื่อตรวจว่าเหตุกับผลเชื่อมโยงกันจริงไม่ข้ามขั้น**",
+        "C": "นับจำนวนคำภาษาอังกฤษ",
+        "D": "สอบถามฝ่ายบัญชีว่าถูกไหม"
+      },
+      "correct": "B",
+      "explanation": "Therefore Test จับการเดาหรือกระโดดข้ามขั้นตอนใน 5 Why ได้ทันที"
+    },
+    {
+      "id": "M8-Q035",
+      "lo": "LO-M8-03",
+      "bloom": "Apply",
+      "difficulty": "Medium",
+      "type": "MC",
+      "question": "ในการทำ **Is / Is-Not Matrix** เพื่อตีกรอบปัญหา Housing Bore โตเกิน Spec ข้อเท็จจริงใดช่วยตัดเรื่อง *\"วัตถุดิบหล่อ Lot ใหม่มีปัญหา\"* ออกจากผู้ต้องสงสัยได้ทันที",
+      "choices": {
+        "A": "พบ Defect ทั้ง 2 เครื่องเหมือนกัน",
+        "B": "**IS: เกิดเฉพาะชิ้นงานจาก `FIX-B` / IS NOT: ไม่เกิดกับชิ้นงานจาก `FIX-A` ทั้งที่ใช้วัตถุดิบ Lot เดียวกัน 100%!**",
+        "C": "เกิดในโรงงานเดียวกัน",
+        "D": "ราคาชิ้นงานเท่ากัน"
+      },
+      "correct": "B",
+      "explanation": "ถ้านำวัตถุดิบ Lot เดียวกันไปวิ่งบน `FIX-A` แล้วไม่เสีย ตัวแปร Lot วัตถุดิบไม่ใช่ต้นเหตุเดี่ยวแน่นอน"
+    },
+    {
+      "id": "M8-Q036",
+      "lo": "LO-M8-03",
+      "bloom": "Understand",
+      "difficulty": "Medium",
+      "type": "MC",
+      "question": "ใน **Fault Tree Analysis (`FTA`)** สัญลักษณ์ **`AND Gate`** แตกต่างจาก **`OR Gate`** อย่างไร",
+      "choices": {
+        "A": "`AND` ใช้เฉพาะงานไฟฟ้า `OR` ใช้เฉพาะเครื่องกล",
+        "B": "**`AND Gate` หมายถึงเหตุการณ์ลูกทุกตัวต้องเกิดพร้อมกันจึงจะเกิดเหตุบนยอด ส่วน `OR Gate` เกิดเหตุลูกตัวใดตัวหนึ่งก็ทำให้เกิดเหตุบนยอดได้แล้ว**",
+        "C": "`AND` แปลว่าไม่สำคัญ",
+        "D": "ไม่มีผลต่อการวิเคราะห์"
+      },
+      "correct": "B",
+      "explanation": "การแยกว่าต้องตัด Gate ไหน ช่วยออกแบบ Poka-Yoke และ Detection ได้คุ้มค่าและชัวร์ที่สุด"
+    },
+    {
+      "id": "M8-Q037",
+      "lo": "LO-M8-03",
+      "bloom": "Apply",
+      "difficulty": "Hard",
+      "type": "MC",
+      "question": "เหตุการณ์ **\"ชิ้นงาน Bore Oversize หลุดส่งถึงลูกค้า\"** เกิดขึ้นได้ก็ต่อเมื่อ: (`1) FIX-B แคลมป์แรงดันตก` พร้อมกับ (`2) ไม่มี Pressure Interlock ตัดเครื่อง` และพร้อมกับ (`3) Gate ตรวจท้ายไลน์ไม่จับ`) ควรใช้ Gate ใดเชื่อมเงื่อนไขทั้ง 3 ใน FTA",
+      "choices": {
+        "A": "`OR Gate`",
+        "B": "**`AND Gate` (เพราะถ้าตัดเงื่อนไขใดเงื่อนไขหนึ่งขาดไป ของเสียจะไม่หลุดถึงลูกค้า!)**",
+        "C": "`NOR Gate`",
+        "D": "`XOR`"
+      },
+      "correct": "B",
+      "explanation": "ทั้ง 3 ด่านต้องพลาดพร้อมกันจึงหลุดออกตลาดได้ — นี่คือ Swiss Cheese Model ด้วย `AND Gate`"
+    },
+    {
+      "id": "M8-Q038",
+      "lo": "LO-M8-03",
+      "bloom": "Evaluate",
+      "difficulty": "Medium",
+      "type": "MC",
+      "question": "ใน **Hierarchy of Controls / Poka-Yoke** การแก้ไขข้อใดมีประสิทธิภาพในการป้องกันการเกิดซ้ำ **สูงที่สุด (Strongest)**",
+      "choices": {
+        "A": "อบรมพนักงานและติดป้ายคำเตือนตัวใหญ่ *\"กรุณาดูเกจแรงดันทุกชั่วโมง\"*",
+        "B": "**ติดตั้ง Pressure Switch `< 55 bar` ต่อ Interlock PLC สั่งหยุด Cycle CNC อัตโนมัติทันทีที่แรงดันตก (Preventive Poka-Yoke)**",
+        "C": "เพิ่มพนักงานยืนตรวจสายตา 2 คน",
+        "D": "สั่งให้พนักงานเขียนคำรับรองว่าจะไม่พลาด"
+      },
+      "correct": "B",
+      "explanation": "Preventive Engineering Control ตัดโอกาสผลิตของเสียทิ้งตั้งแต่ต้นทาง 100%"
+    },
+    {
+      "id": "M8-Q039",
+      "lo": "LO-M8-03",
+      "bloom": "Understand",
+      "difficulty": "Medium",
+      "type": "MC",
+      "question": "ความต่างระหว่าง **Preventive Poka-Yoke** กับ **Detective Poka-Yoke** คือข้อใด",
+      "choices": {
+        "A": "ทั้งคู่เหมือนกัน",
+        "B": "**Preventive กันไม่ให้เกิดความผิดพลาดขึ้นตั้งแต่ต้น (เช่น Pin บังคับทิศทาง/Interlock ห้ามเดินเครื่อง) ส่วน Detective จับสัญญาณเมื่อพลาดแล้วเพื่อหยุดส่งต่อ (เช่น Vision Sensor คัดดีดทิ้ง)**",
+        "C": "Detective ดีกว่า Preventive เสมอ",
+        "D": "Preventive ใช้ได้เฉพาะเอกสาร"
+      },
+      "correct": "B",
+      "explanation": "ควรออกแบบ Preventive ก่อน ถ้าทำไม่ได้จึงเสริม Detective"
+    },
+    {
+      "id": "M8-Q040",
+      "lo": "LO-M8-03",
+      "bloom": "Apply",
+      "difficulty": "Medium",
+      "type": "MC",
+      "question": "ในกรณีศึกษา `FIX-B` หากพบว่าสาเหตุใน **Detection Why** คือ *\"ไม่มีเซ็นเซอร์จับแรงดันแคลมป์ และกราฟ SPC ผสม `FIX-A + FIX-B` รวมกัน\"* มาตรการแก้ไขขา Detection ที่ตรงจุดที่สุดคือข้อใด",
+      "choices": {
+        "A": "เลิกเขียน Control Chart ไปเลย",
+        "B": "**ติดตั้ง Pressure Sensor + Alarm/Interlock และแยก Tracking กราฟ `FIX-A` กับ `FIX-B` ออกจากกัน**",
+        "C": "สั่งเปลี่ยนน้ำมันเครื่องรถยนต์",
+        "D": "เพิ่มขนาด Tolerance ใน Drawing"
+      },
+      "correct": "B",
+      "explanation": "แก้ตรงจุดทั้งอุปกรณ์ตรวจจับและการแสดงผล SPC"
+    },
+    {
+      "id": "M8-Q041",
+      "lo": "LO-M8-03",
+      "bloom": "Analyze",
+      "difficulty": "Medium",
+      "type": "MC",
+      "question": "ข้อใดเป็น **Systemic Cause (สาเหตุเชิงระบบ)** จากกรณี `FIX-B` รั่วซ้ำ",
+      "choices": {
+        "A": "ซีลยางสีดำขาด",
+        "B": "**ตาราง PM (Preventive Maintenance) ขาดรายการตรวจ/เปลี่ยนซีลแคลมป์ตามอายุชั่วโมงเดินเครื่อง และ PFMEA ไม่ได้ประเมินความเสี่ยงแคลมป์รั่วร่วมกับ Interlock**",
+        "C": "กะดึกไฟสลัว",
+        "D": "พนักงานลืมกินข้าว"
+      },
+      "correct": "B",
+      "explanation": "แก้ Systemic Cause ทำให้เครื่องอื่นและรุ่นใหม่ในอนาคตปลอดภัยด้วย"
+    },
+    {
+      "id": "M8-Q042",
+      "lo": "LO-M8-03",
+      "bloom": "Remember",
+      "difficulty": "Easy",
+      "type": "TF",
+      "question": "ในระหว่างทำ `5 Why` ไม่จำเป็นต้องหยุดที่เลข \"5 ครั้ง\" เป๊ะเสมอไป — บางสาเหตุจบชัดเจนที่ 3–4 Why ขณะที่บางเรื่องอาจต้องเจาะ 6–7 Why จนกว่าจะเจอสิ่งที่แก้ไขในระดับระบบได้จริง",
+      "choices": {
+        "A": "**ถูก (True)**",
+        "B": "ผิด (False)",
+        "C": "-",
+        "D": "-"
+      },
+      "correct": "A",
+      "explanation": "เลข 5 เป็นแนวทางให้ขุดลึก ไม่ใช่โควตาบังคับตายตัว"
+    },
+    {
+      "id": "M8-Q043",
+      "lo": "LO-M8-03",
+      "bloom": "Understand",
+      "difficulty": "Medium",
+      "type": "MC",
+      "question": "การใช้ **Is / Is-Not Matrix** มีประโยชน์สูงสุดในช่วงเวลาใดของ Problem Solving",
+      "choices": {
+        "A": "หลังปิด 8D ไปแล้ว 1 ปี",
+        "B": "**ก่อนระดมสมองลึกหรือทำ Trial มั่ว เพื่อจำกัดขอบเขตว่าปัญหาเกิดเฉพาะ What/Where/When/Extent ใด ช่วยประหยัดเวลาทดลองได้มหาศาล**",
+        "C": "ตอนคำนวณค่า $d_2$",
+        "D": "ใช้แทน Pareto Chart ตลอดกาล"
+      },
+      "correct": "B",
+      "explanation": "กำหนด Problem Statement ที่คมกริบก่อนเจาะ RCA"
+    },
+    {
+      "id": "M8-Q044",
+      "lo": "LO-M8-03",
+      "bloom": "Analyze",
+      "difficulty": "Hard",
+      "type": "MC",
+      "question": "หากพบว่าต้นเหตุจริงเกิดจาก **ความแข็งเหล็ก Coil เปลี่ยนตามล็อต Supplier** แต่ทีมงานไปติดตั้ง **Proximity Sensor นับชิ้นงาน** การแก้นี้มีปัญหาใด",
+      "choices": {
+        "A": "ดีเยี่ยม ป้องกันได้ 100%",
+        "B": "**แก้ไม่ตรง Root Cause! เพราะ Proximity Sensor แค่นับชิ้น ไม่ได้ป้องกันหรือตรวจจับความแข็งเหล็ก Coil ที่เปลี่ยนไปเลย**",
+        "C": "ทำให้ `Cpk` เพิ่มขึ้นทันที",
+        "D": "ตัด `AND Gate` ได้สมบูรณ์"
+      },
+      "correct": "B",
+      "explanation": "มาตรการแก้ไขต้องผูกตรงกับ Node สาเหตุใน 5 Why / FTA"
+    },
+    {
+      "id": "M8-Q045",
+      "lo": "LO-M8-03",
+      "bloom": "Understand",
+      "difficulty": "Easy",
+      "type": "MC",
+      "question": "เหตุใดมาตรการ *\"เขียนป้ายเตือน / อบรมซ้ำ (Retraining)\"* จึงมักไม่ผ่านการตรวจจากลูกค้า Tier-1 Automotive เวลาปิด 8D",
+      "choices": {
+        "A": "เพราะกระดาษแพง",
+        "B": "**เพราะเป็นการพึ่งพาความจำ/ความตั้งใจของมนุษย์ 100% มีโอกาสกลับมาพลาดซ้ำสูง (`Low Effectiveness`) ต้องเสริมด้วย Engineering Control / Poka-Yoke หรือ Audit Check**",
+        "C": "เพราะเขียนภาษาไทย",
+        "D": "เพราะใช้เวลาอบรมนาน"
+      },
+      "correct": "B",
+      "explanation": "ลูกค้ามาตรฐาน IATF คาดหวัง Systemic & Error-Proofed Actions"
+    },
+    {
+      "id": "M8-Q046",
+      "lo": "LO-M8-04",
+      "bloom": "Understand",
+      "difficulty": "Easy",
+      "type": "MC",
+      "question": "กรอบ **PDCA (Plan–Do–Check–Act)** แตกต่างจากงานซ่อมเฉพาะหน้า (\"แก้จบแล้วทิ้ง\") อย่างไร",
+      "choices": {
+        "A": "แค่มีชื่อภาษาอังกฤษเท่กว่า",
+        "B": "**PDCA บังคับขั้นตอน `Check` (วัดผลเปรียบเทียบเป้าหมายบน SPC) และ `Act` (กำหนดเป็นมาตรฐานใหม่ + ขยายผล) ทำให้ปัญหาไม่ถอยกลับ**",
+        "C": "PDCA ห้ามทำเกิน 10 นาที",
+        "D": "PDCA ใช้เฉพาะงานก่อสร้าง"
+      },
+      "correct": "B",
+      "explanation": "วงจรที่ขาด Check กับ Act จะหมุนย้อนกลับไปจุดเดิมเสมอ"
+    },
+    {
+      "id": "M8-Q047",
+      "lo": "LO-M8-04",
+      "bloom": "Apply",
+      "difficulty": "Medium",
+      "type": "MC",
+      "question": "เปรียบเทียบ **Kaizen vs Six Sigma DMAIC vs 8D**: หากสายผลิตพบ **ปัญหา `Cpk` ต่ำเรื้อรังมา 6 เดือน (`0.85`) และไม่รู้ว่าเกิดจากพารามิเตอร์ใดจาก 12 ตัวแปร** ควรใช้กรอบใดเป็นหลัก",
+      "choices": {
+        "A": "ติดป้าย Kaizen วันเดียวจบ",
+        "B": "**DMAIC (Six Sigma) เพราะออกแบบมาเพื่อวิเคราะห์ทางสถิติเจาะปัญหาเรื้อรังที่ซับซ้อนหลายตัวแปร (`Measure–Analyze–Improve–Control`)**",
+        "C": "ปิดโรงงาน",
+        "D": "ไม่ต้องทำอะไร"
+      },
+      "correct": "B",
+      "explanation": "DMAIC เด่นเรื่องโครงการลดความแปรปรวนเชิงสถิติที่ซับซ้อน"
+    },
+    {
+      "id": "M8-Q048",
+      "lo": "LO-M8-04",
+      "bloom": "Apply",
+      "difficulty": "Medium",
+      "type": "MC",
+      "question": "เมื่อเกิดเหตุ **OOC รุนแรง (`Raw > USL`) ที่เสี่ยงของเสียหลุดไปหาลูกค้า หรือเกิด Customer Claim** เหตุใดโรงงานยานยนต์/อิเล็กทรอนิกส์จึงนิยมใช้กรอบ **`8D`**",
+      "choices": {
+        "A": "เพราะมีแค่ 2 ขั้นตอน",
+        "B": "**เพราะ 8D มีขั้นตอน `D3 Interim Containment Action` เร่งด่วนคู่กับ `D4–D6 RCA/CAPA` และ `D7 Systemic Prevention + Horizontal Deployment` ครบวงจร**",
+        "C": "เพราะ 8D ไม่ต้องหา Root Cause",
+        "D": "เพราะ 8D ห้ามใช้ Control Chart"
+      },
+      "correct": "B",
+      "explanation": "8D เชื่อม OCAP Containment เข้ากับการป้องกันซ้ำทั้งโรงงานได้อย่างสมบูรณ์"
+    },
+    {
+      "id": "M8-Q049",
+      "lo": "LO-M8-04",
+      "bloom": "Understand",
+      "difficulty": "Medium",
+      "type": "MC",
+      "question": "ข้อใดคือ **\"D7\" ใน 8D** หรือ **\"Yokoten (Horizontal Deployment)\"** ในการปรับปรุงต่อเนื่อง",
+      "choices": {
+        "A": "การจัดงานเลี้ยงฉลอง",
+        "B": "**การนำบทเรียน, Poka-Yoke, และการแก้ไข PM/Control Plan จากเครื่องที่เกิดเหตุ ไปขยายผลป้องกันล่วงหน้ากับเครื่องจักร/สายผลิตพี่น้องทุกเครื่อง**",
+        "C": "การทำ Pareto ซ้ำอีก 5 รอบ",
+        "D": "การลดจำนวนพนักงาน"
+      },
+      "correct": "B",
+      "explanation": "ไม่รอให้เครื่องข้างๆ พังตามก่อนแล้วค่อยแก้ทีหลัง"
+    },
+    {
+      "id": "M8-Q050",
+      "lo": "LO-M8-04",
+      "bloom": "Analyze",
+      "difficulty": "Medium",
+      "type": "MC",
+      "question": "หลังเปลี่ยนซีลและติด Pressure Switch แล้ว วิศวกรต้องดูอะไรบน **Control Chart** ก่อนอนุญาตให้ปิด PDCA / 8D",
+      "choices": {
+        "A": "ดูแค่ชิ้นงานแรกชิ้นเดียว",
+        "B": "**เก็บ Confirmation Run อย่างน้อย `8–20 Subgroups` ยืนยันว่า Mean กลับมาใกล้ Target, Range ลดลงนิ่ง, ไม่มีจุด OOC (`0 OOC`), และคำนวณ `Cpk` ผ่านเกณฑ์**",
+        "C": "ขยาย `UCL/LCL` ให้กว้างขึ้นอีกเท่าตัว",
+        "D": "ปิดกราฟ SPC ทิ้งได้เลย"
+      },
+      "correct": "B",
+      "explanation": "ต้องมีหลักฐานความเสถียรและความสามารถเชิงสถิติพิสูจน์ใน Phase After"
+    },
+    {
+      "id": "M8-Q051",
+      "lo": "LO-M8-04",
+      "bloom": "Evaluate",
+      "difficulty": "Hard",
+      "type": "MC",
+      "question": "หากทีมงานปรับปรุงกระบวนการจนลดความแปรปรวน $\\bar{R}$ ลงได้ถึง `40%` อย่างถาวร การจัดการ **Phase I Control Limits** บนกราฟในขั้น `Act / Control` ที่ถูกต้องคือข้อใด",
+      "choices": {
+        "A": "ห้ามปรับเส้นควบคุมใหม่ตลอดกาล",
+        "B": "**รวบรวมข้อมูลเสถียรหลังปรับปรุงคำนวณ Phase I Control Limits ใหม่ที่แคบลง (Tightened Limits) เพื่อเฝ้าระวังมาตรฐานใหม่ไม่ให้ถอยหลัง**",
+        "C": "ถ่างเส้นควบคุมให้กว้างขึ้นอีก",
+        "D": "ลบกราฟทิ้งเพราะเก่งแล้ว"
+      },
+      "correct": "B",
+      "explanation": "เมื่อ Common Cause ลดลงถาวร เส้นควบคุมต้องแคบลงตามศักยภาพใหม่ (แต่ห้ามถ่างให้กว้างเพื่อปกปิด OOC!)"
+    },
+    {
+      "id": "M8-Q052",
+      "lo": "LO-M8-04",
+      "bloom": "Apply",
+      "difficulty": "Medium",
+      "type": "MC",
+      "question": "จากข้อมูลจริงใน **Workshop Part A** ([workshop_m8_ooc_case_study.csv](data/workshop_m8_ooc_case_study.csv)) ที่เกณฑ์ฐาน `UCL_X = 40.0115`, `UCL_R = 0.0423`, `USL = 40.050` กลุ่มย่อยใดบ้างที่ **เกิด OOC จริง** และเกิดบน Fixture ใด",
+      "choices": {
+        "A": "`SG-01` ถึง `SG-04` บน `FIX-A`",
+        "B": "**`SG-08, SG-10, SG-12, SG-14, SG-15, SG-16` ซึ่ง 100% เกิดบน `FIX-B` ทั้งหมด (โดย `SG-15, 16` ทะลุทั้ง `UCL_X`, `UCL_R` และ `USL`)**",
+        "C": "`SG-05, 07, 09, 11`",
+        "D": "`SG-17` ถึง `SG-24`"
+      },
+      "correct": "B",
+      "explanation": "การวิเคราะห์ OOC ราย Subgroup เผยทันทีว่า `FIX-A` นิ่งตลอด ส่วน `FIX-B` ล้มเหลวต่อเนื่อง"
+    },
+    {
+      "id": "M8-Q053",
+      "lo": "LO-M8-04",
+      "bloom": "Analyze",
+      "difficulty": "Medium",
+      "type": "MC",
+      "question": "ใน **Workshop Part A** หากเกิดความผิดปกติแรกสุดที่ **`SG-06`** (Warning Zone A) และ OOC แรกที่ **`SG-08`** แต่กะดึกไม่หยุดจนลุกลามถึง **`SG-16`** เพื่อความปลอดภัยสูงสุดการ **Backtrack Containment** ควรกักกันย้อนหลังไปถึงช่วงใด",
+      "choices": {
+        "A": "เฉพาะ `SG-16` ชิ้นเดียว",
+        "B": "**ย้อนหลังครอบคลุมชิ้นงานทั้งหมดจาก `FIX-B` ตั้งแต่หลังจุดปกติล่าสุด (`SG-04 / ก่อน SG-06`) จนถึง `SG-16` เพื่อคัด `100%`**",
+        "C": "เฉพาะชิ้นจาก `FIX-A`",
+        "D": "ปล่อยผ่านทั้งหมด"
+      },
+      "correct": "B",
+      "explanation": "กักกันครอบคลุมช่วงที่ `FIX-B` แรงดันเริ่มตกตั้งแต่หลัง `SG-04` เพื่อกันของเสียหลุด 100%"
+    },
+    {
+      "id": "M8-Q054",
+      "lo": "LO-M8-04",
+      "bloom": "Analyze",
+      "difficulty": "Medium",
+      "type": "MC",
+      "question": "ใน **Workshop Part B** ข้อมูล **Before vs After** แสดงผลการแก้ไข `FIX-B` อย่างไร",
+      "choices": {
+        "A": "Before `Cpk = 3.0`, After `0.5`",
+        "B": "**Before (`SG-01..16`): `Ppk = 0.843` (Incident `0.737`, `6` OOC) → After (`SG-17..24`): `0` OOC, Mean = `40.0000`, `Cpk = 2.040` (`Ppk = 2.637`) ซึ่งเป็นค่าเบื้องต้น / ข้อมูลตัวอย่าง**",
+        "C": "ค่า Mean เปลี่ยนไปเป็น `41.000`",
+        "D": "Range เพิ่มขึ้นเป็น `0.060`"
+      },
+      "correct": "B",
+      "explanation": "ข้อมูลชี้ว่าดีขึ้นและไม่มี OOC แต่ `Cpk/Ppk` หลังแก้มาจาก 8 กลุ่ม 40 ชิ้น จึงเป็นค่าเบื้องต้น (AIAG p.57; ISQC p.354)"
+    },
+    {
+      "id": "M8-Q055",
+      "lo": "LO-M8-04",
+      "bloom": "Apply",
+      "difficulty": "Medium",
+      "type": "MC",
+      "question": "หลังปิดเคส `FIX-B` ใน Workshop Part B เอกสาร **PFMEA และ Control Plan** ต้องอัปเดตอย่างไรบ้าง",
+      "choices": {
+        "A": "ไม่ต้องแก้ไขเอกสารใดๆ",
+        "B": "**1) เพิ่มโหมด Hydraulic Clamp Pressure Drop ใน PFMEA + ลด Detection/Occurrence หลังติด Interlock, 2) แยก Chart `FIX-A / FIX-B` และบันทึก Pressure Interlock ลง Control Plan**",
+        "C": "ลบ `FIX-B` ออกจาก Control Plan",
+        "D": "เปลี่ยน Drawing เป็น `±0.20 mm`"
+      },
+      "correct": "B",
+      "explanation": "Living Documentation ทำให้มาตรฐานใหม่ฝังอยู่ในระบบโรงงานถาวร"
+    },
+    {
+      "id": "M8-Q056",
+      "lo": "LO-M8-04",
+      "bloom": "Understand",
+      "difficulty": "Medium",
+      "type": "MC",
+      "question": "**Kaizen Event หน้างาน (3–5 วัน)** เหมาะจะเสริมกับโครงการ **SPC Problem Solving** ในบทบาทใดได้ดีที่สุด",
+      "choices": {
+        "A": "ใช้แทน MSA Gage R&R",
+        "B": "**จัดระเบียบสถานีวัด 5ส., ทำ Poka-Yoke อุปกรณ์จับยึด, ออกแบบ Visual Board หน้าไลน์ และลดความซับซ้อนในการบันทึกข้อมูล**",
+        "C": "เปลี่ยนกฎ Western Electric ทิ้ง",
+        "D": "คำนวณค่าคงที่ $A_2$ ใหม่"
+      },
+      "correct": "B",
+      "explanation": "Kaizen ทำให้คนหน้างานมีเครื่องมือทำงานง่าย เร็ว และผิดพลาดยากขึ้น"
+    },
+    {
+      "id": "M8-Q057",
+      "lo": "LO-M8-04",
+      "bloom": "Remember",
+      "difficulty": "Easy",
+      "type": "TF",
+      "question": "ความเชื่อว่า **\"ถ้ามี Control Chart แล้ว ไม่ต้องใช้ 7 QC Tools หรือ 5 Why\"** เป็นความเชื่อที่ผิด เพราะ Control Chart ช่วยตรวจจับและยืนยันผล แต่ 7 QC Tools และ 5 Why เป็นเครื่องมือผ่าตัดหาต้นเหตุจริง",
+      "choices": {
+        "A": "**ถูก (True)**",
+        "B": "ผิด (False)",
+        "C": "-",
+        "D": "-"
+      },
+      "correct": "A",
+      "explanation": "ทั้งสองฝั่งทำงานเป็นคู่หูกัน (Detection + Investigation)"
+    },
+    {
+      "id": "M8-Q058",
+      "lo": "LO-M8-04",
+      "bloom": "Evaluate",
+      "difficulty": "Hard",
+      "type": "MC",
+      "question": "หากใน Confirmation Run หลังแก้ไข (`PDCA Do -> Check`) พบว่าค่าเฉลี่ย $\\bar{X}$ กลับเข้าตรงกลางแล้ว **แต่ `R̄` ยังแกว่งเกินเกณฑ์และเกิด False Alarm เป็นระยะ** ก่อนจะรื้อเครื่องจักรซ้ำ **Gate ใดที่ควรตรวจเช็กความน่าเชื่อถืออย่างละเอียด (เตรียมเชื่อม Module 9)**",
+      "choices": {
+        "A": "ยอดขายไตรมาส 4",
+        "B": "**ระบบการวัด (`Measurement System Analysis / MSA`: Gage R&R, Bias, Stability)** ว่าความแกว่งนั้นเกิดจากเครื่องวัด/คนวัดปนอยู่ใน $\\sigma^2_{\\text{obs}} = \\sigma^2_{\\text{part}} + \\sigma^2_{\\text{gage}}$ หรือไม่!",
+        "C": "เปลี่ยนชื่อ Shift",
+        "D": "ซื้อตึกโรงงานใหม่"
+      },
+      "correct": "B",
+      "explanation": "เชื่อมตรงจาก Module 8 เข้าสู่ Module 9 (`MSA Connection to SPC`)"
+    },
+    {
+      "id": "M8-Q059",
+      "lo": "LO-M8-04",
+      "bloom": "Analyze",
+      "difficulty": "Medium",
+      "type": "MC",
+      "question": "ขั้นตอนใดใน **DMAIC** ที่เทียบเคียงได้กับการใช้ `Check Sheet, Stratification, Pareto, Fishbone, Scatter` เพื่อพิสูจน์ตัวแปรต้นเหตุ $X$ ที่มีผลต่อ $Y$",
+      "choices": {
+        "A": "Define",
+        "B": "**Analyze**",
+        "C": "Control",
+        "D": "Kick-off"
+      },
+      "correct": "B",
+      "explanation": "Define ระบุปัญหา → Measure เก็บข้อมูล → Analyze หาต้นเหตุด้วยสถิติ/7 QC → Improve แก้ → Control คุมด้วย SPC"
+    },
+    {
+      "id": "M8-Q060",
+      "lo": "LO-M8-04",
+      "bloom": "Understand",
+      "difficulty": "Easy",
+      "type": "MC",
+      "question": "ประโยคสรุปใดสะท้อนหัวใจของ **Module 8: SPC Problem Solving** ได้ครบถ้วนที่สุด",
+      "choices": {
+        "A": "เห็นจุดหลุดให้รีบปรับ Offset แล้วเดินเครื่องต่อ",
+        "B": "**Contain ไวด้วย OCAP → แยกชั้นสืบสาเหตุด้วย 7 QC Tools → เจาะถึงรากด้วย 5 Why/FTA → ปิดถาวรด้วย Poka-Yoke และพิสูจน์ด้วย SPC Before/After!**",
+        "C": "กักกันเฉพาะวันศุกร์",
+        "D": "ใช้ 5 Why โทษคนหน้าเครื่องก็พอ"
+      },
+      "correct": "B",
+      "explanation": "ครบวงจรแก้ปัญหาเชิงวิศวกรรมตั้งแต่สัญญาณแรกจนยั่งยืนข้ามสายผลิต"
+    }
+  ],
+  "workshops": {
+    "defectPareto": [
+      {
+        "Defect_Code": "DEF-01",
+        "Defect_Mode": "Bore Oversize & Chatter (Fixture B Clamp Leak)",
+        "Category_4M": "Machine / Fixture",
+        "Fixture_Source": "FIX-B",
+        "Primary_Shift": "Night+Afternoon",
+        "Defect_Count": "112",
+        "Pct_of_Defects": "56.0",
+        "Cum_Pct_Defects": "56.0",
+        "Unit_Cost_THB": "450",
+        "Total_Cost_THB": "50400",
+        "Pct_of_Cost": "81.6",
+        "Cum_Pct_Cost": "81.6"
+      },
+      {
+        "Defect_Code": "DEF-02",
+        "Defect_Mode": "Burr at Chamfer Edge (Tool Wear)",
+        "Category_4M": "Machine / Tooling",
+        "Fixture_Source": "FIX-A+B",
+        "Primary_Shift": "All Shifts",
+        "Defect_Count": "38",
+        "Pct_of_Defects": "19.0",
+        "Cum_Pct_Defects": "75.0",
+        "Unit_Cost_THB": "120",
+        "Total_Cost_THB": "4560",
+        "Pct_of_Cost": "7.4",
+        "Cum_Pct_Cost": "89.0"
+      },
+      {
+        "Defect_Code": "DEF-03",
+        "Defect_Mode": "Surface Scratch During Tray Handling",
+        "Category_4M": "Method / Material",
+        "Fixture_Source": "Post-CNC",
+        "Primary_Shift": "Afternoon",
+        "Defect_Count": "24",
+        "Pct_of_Defects": "12.0",
+        "Cum_Pct_Defects": "87.0",
+        "Unit_Cost_THB": "150",
+        "Total_Cost_THB": "3600",
+        "Pct_of_Cost": "5.8",
+        "Cum_Pct_Cost": "94.8"
+      },
+      {
+        "Defect_Code": "DEF-04",
+        "Defect_Mode": "Chip Entrapment Under Datum Pin",
+        "Category_4M": "Method / Cleaning",
+        "Fixture_Source": "FIX-A",
+        "Primary_Shift": "Day+Night",
+        "Defect_Count": "16",
+        "Pct_of_Defects": "8.0",
+        "Cum_Pct_Defects": "95.0",
+        "Unit_Cost_THB": "180",
+        "Total_Cost_THB": "2880",
+        "Pct_of_Cost": "4.7",
+        "Cum_Pct_Cost": "99.5"
+      },
+      {
+        "Defect_Code": "DEF-05",
+        "Defect_Mode": "Minor Coolant Stain (Cosmetic Rewash)",
+        "Category_4M": "Environment",
+        "Fixture_Source": "Both",
+        "Primary_Shift": "All Shifts",
+        "Defect_Count": "10",
+        "Pct_of_Defects": "5.0",
+        "Cum_Pct_Defects": "100.0",
+        "Unit_Cost_THB": "30",
+        "Total_Cost_THB": "300",
+        "Pct_of_Cost": "0.5",
+        "Cum_Pct_Cost": "100.0"
+      }
+    ],
+    "oocCaseStudy": [
+      {
+        "Subgroup_ID": "SG-01",
+        "Phase": "Before_Fault",
+        "Shift": "Day",
+        "Fixture_ID": "FIX-A",
+        "Clamp_Pressure_Bar": "61.0",
+        "Coolant_Temp_C": "22.4",
+        "X1": "39.991",
+        "X2": "40.0",
+        "X3": "40.01",
+        "X4": "39.997",
+        "X5": "40.002",
+        "Xbar_mm": "40.0000",
+        "Range_mm": "0.0190",
+        "Max_Raw_mm": "40.0100",
+        "SPC_Status": "In_Control",
+        "Action_Event": "Normal Run"
+      },
+      {
+        "Subgroup_ID": "SG-02",
+        "Phase": "Before_Fault",
+        "Shift": "Day",
+        "Fixture_ID": "FIX-A",
+        "Clamp_Pressure_Bar": "60.5",
+        "Coolant_Temp_C": "23.8",
+        "X1": "39.99",
+        "X2": "40.004",
+        "X3": "40.009",
+        "X4": "39.998",
+        "X5": "39.999",
+        "Xbar_mm": "40.0000",
+        "Range_mm": "0.0190",
+        "Max_Raw_mm": "40.0090",
+        "SPC_Status": "In_Control",
+        "Action_Event": "Normal Run"
+      },
+      {
+        "Subgroup_ID": "SG-03",
+        "Phase": "Before_Fault",
+        "Shift": "Day",
+        "Fixture_ID": "FIX-B",
+        "Clamp_Pressure_Bar": "59.8",
+        "Coolant_Temp_C": "22.9",
+        "X1": "39.992",
+        "X2": "40.006",
+        "X3": "40.011",
+        "X4": "39.994",
+        "X5": "39.997",
+        "Xbar_mm": "40.0000",
+        "Range_mm": "0.0190",
+        "Max_Raw_mm": "40.0110",
+        "SPC_Status": "In_Control",
+        "Action_Event": "Normal Run"
+      },
+      {
+        "Subgroup_ID": "SG-04",
+        "Phase": "Before_Fault",
+        "Shift": "Day",
+        "Fixture_ID": "FIX-B",
+        "Clamp_Pressure_Bar": "59.5",
+        "Coolant_Temp_C": "24.4",
+        "X1": "39.991",
+        "X2": "40.003",
+        "X3": "40.01",
+        "X4": "39.999",
+        "X5": "40.002",
+        "Xbar_mm": "40.0010",
+        "Range_mm": "0.0190",
+        "Max_Raw_mm": "40.0100",
+        "SPC_Status": "In_Control",
+        "Action_Event": "Normal Run"
+      },
+      {
+        "Subgroup_ID": "SG-05",
+        "Phase": "OOC_Incident",
+        "Shift": "Afternoon",
+        "Fixture_ID": "FIX-A",
+        "Clamp_Pressure_Bar": "60.8",
+        "Coolant_Temp_C": "24.6",
+        "X1": "39.99",
+        "X2": "40.001",
+        "X3": "40.009",
+        "X4": "39.996",
+        "X5": "40.004",
+        "Xbar_mm": "40.0000",
+        "Range_mm": "0.0190",
+        "Max_Raw_mm": "40.0090",
+        "SPC_Status": "In_Control",
+        "Action_Event": "Normal Run"
+      },
+      {
+        "Subgroup_ID": "SG-06",
+        "Phase": "OOC_Incident",
+        "Shift": "Afternoon",
+        "Fixture_ID": "FIX-B",
+        "Clamp_Pressure_Bar": "53.5",
+        "Coolant_Temp_C": "23.1",
+        "X1": "39.998",
+        "X2": "40.01",
+        "X3": "40.019",
+        "X4": "40.006",
+        "X5": "40.012",
+        "Xbar_mm": "40.0090",
+        "Range_mm": "0.0210",
+        "Max_Raw_mm": "40.0190",
+        "SPC_Status": "In_Control",
+        "Action_Event": "Warning Zone A - FIX-B Clamp Drop"
+      },
+      {
+        "Subgroup_ID": "SG-07",
+        "Phase": "OOC_Incident",
+        "Shift": "Afternoon",
+        "Fixture_ID": "FIX-A",
+        "Clamp_Pressure_Bar": "60.6",
+        "Coolant_Temp_C": "24.9",
+        "X1": "39.992",
+        "X2": "40.003",
+        "X3": "40.011",
+        "X4": "39.995",
+        "X5": "39.999",
+        "Xbar_mm": "40.0000",
+        "Range_mm": "0.0190",
+        "Max_Raw_mm": "40.0110",
+        "SPC_Status": "In_Control",
+        "Action_Event": "Normal Run"
+      },
+      {
+        "Subgroup_ID": "SG-08",
+        "Phase": "OOC_Incident",
+        "Shift": "Afternoon",
+        "Fixture_ID": "FIX-B",
+        "Clamp_Pressure_Bar": "50.0",
+        "Coolant_Temp_C": "22.7",
+        "X1": "40.004",
+        "X2": "40.016",
+        "X3": "40.024",
+        "X4": "40.011",
+        "X5": "40.018",
+        "Xbar_mm": "40.0146",
+        "Range_mm": "0.0200",
+        "Max_Raw_mm": "40.0240",
+        "SPC_Status": "OOC_Xbar",
+        "Action_Event": "Rule 1 OOC Xbar (>40.0115)"
+      },
+      {
+        "Subgroup_ID": "SG-09",
+        "Phase": "OOC_Incident",
+        "Shift": "Night",
+        "Fixture_ID": "FIX-A",
+        "Clamp_Pressure_Bar": "60.4",
+        "Coolant_Temp_C": "24.1",
+        "X1": "39.99",
+        "X2": "40.002",
+        "X3": "40.01",
+        "X4": "39.997",
+        "X5": "40.001",
+        "Xbar_mm": "40.0000",
+        "Range_mm": "0.0200",
+        "Max_Raw_mm": "40.0100",
+        "SPC_Status": "In_Control",
+        "Action_Event": "Normal Run"
+      },
+      {
+        "Subgroup_ID": "SG-10",
+        "Phase": "OOC_Incident",
+        "Shift": "Night",
+        "Fixture_ID": "FIX-B",
+        "Clamp_Pressure_Bar": "48.0",
+        "Coolant_Temp_C": "22.5",
+        "X1": "40.006",
+        "X2": "40.02",
+        "X3": "40.029",
+        "X4": "40.014",
+        "X5": "40.021",
+        "Xbar_mm": "40.0180",
+        "Range_mm": "0.0230",
+        "Max_Raw_mm": "40.0290",
+        "SPC_Status": "OOC_Xbar",
+        "Action_Event": "Rule 1 OOC Xbar (>40.0115)"
+      },
+      {
+        "Subgroup_ID": "SG-11",
+        "Phase": "OOC_Incident",
+        "Shift": "Night",
+        "Fixture_ID": "FIX-A",
+        "Clamp_Pressure_Bar": "60.7",
+        "Coolant_Temp_C": "23.6",
+        "X1": "39.991",
+        "X2": "40.001",
+        "X3": "40.009",
+        "X4": "39.996",
+        "X5": "40.003",
+        "Xbar_mm": "40.0000",
+        "Range_mm": "0.0180",
+        "Max_Raw_mm": "40.0090",
+        "SPC_Status": "In_Control",
+        "Action_Event": "Normal Run"
+      },
+      {
+        "Subgroup_ID": "SG-12",
+        "Phase": "OOC_Incident",
+        "Shift": "Night",
+        "Fixture_ID": "FIX-B",
+        "Clamp_Pressure_Bar": "45.5",
+        "Coolant_Temp_C": "23.9",
+        "X1": "40.008",
+        "X2": "40.025",
+        "X3": "40.036",
+        "X4": "40.017",
+        "X5": "40.029",
+        "Xbar_mm": "40.0230",
+        "Range_mm": "0.0280",
+        "Max_Raw_mm": "40.0360",
+        "SPC_Status": "OOC_Xbar",
+        "Action_Event": "Rule 1 OOC Xbar (>40.0115)"
+      },
+      {
+        "Subgroup_ID": "SG-13",
+        "Phase": "OOC_Incident",
+        "Shift": "Night",
+        "Fixture_ID": "FIX-A",
+        "Clamp_Pressure_Bar": "60.5",
+        "Coolant_Temp_C": "24.3",
+        "X1": "39.992",
+        "X2": "40.0",
+        "X3": "40.011",
+        "X4": "39.998",
+        "X5": "39.999",
+        "Xbar_mm": "40.0000",
+        "Range_mm": "0.0190",
+        "Max_Raw_mm": "40.0110",
+        "SPC_Status": "In_Control",
+        "Action_Event": "Normal Run"
+      },
+      {
+        "Subgroup_ID": "SG-14",
+        "Phase": "OOC_Incident",
+        "Shift": "Night",
+        "Fixture_ID": "FIX-B",
+        "Clamp_Pressure_Bar": "43.0",
+        "Coolant_Temp_C": "22.8",
+        "X1": "40.01",
+        "X2": "40.032",
+        "X3": "40.048",
+        "X4": "40.021",
+        "X5": "40.034",
+        "Xbar_mm": "40.0290",
+        "Range_mm": "0.0380",
+        "Max_Raw_mm": "40.0480",
+        "SPC_Status": "OOC_Xbar",
+        "Action_Event": "Rule 1 OOC Xbar (>40.0115)"
+      },
+      {
+        "Subgroup_ID": "SG-15",
+        "Phase": "OOC_Incident",
+        "Shift": "Night",
+        "Fixture_ID": "FIX-B",
+        "Clamp_Pressure_Bar": "41.0",
+        "Coolant_Temp_C": "24.2",
+        "X1": "40.012",
+        "X2": "40.035",
+        "X3": "40.056",
+        "X4": "40.024",
+        "X5": "40.038",
+        "Xbar_mm": "40.0330",
+        "Range_mm": "0.0440",
+        "Max_Raw_mm": "40.0560",
+        "SPC_Status": "OOC_Xbar+OOC_R+Raw>Spec",
+        "Action_Event": "OOC Xbar & R (>0.0423) & Raw>USL"
+      },
+      {
+        "Subgroup_ID": "SG-16",
+        "Phase": "OOC_Incident",
+        "Shift": "Night",
+        "Fixture_ID": "FIX-B",
+        "Clamp_Pressure_Bar": "40.0",
+        "Coolant_Temp_C": "23.4",
+        "X1": "40.011",
+        "X2": "40.036",
+        "X3": "40.059",
+        "X4": "40.025",
+        "X5": "40.044",
+        "Xbar_mm": "40.0350",
+        "Range_mm": "0.0480",
+        "Max_Raw_mm": "40.0590",
+        "SPC_Status": "OOC_Xbar+OOC_R+Raw>Spec",
+        "Action_Event": "Line Stop + Tier 3 OCAP Lot Hold"
+      },
+      {
+        "Subgroup_ID": "SG-17",
+        "Phase": "After_PDCA",
+        "Shift": "Day",
+        "Fixture_ID": "FIX-A",
+        "Clamp_Pressure_Bar": "61.0",
+        "Coolant_Temp_C": "23.5",
+        "X1": "39.991",
+        "X2": "40.001",
+        "X3": "40.01",
+        "X4": "39.998",
+        "X5": "40.0",
+        "Xbar_mm": "40.0000",
+        "Range_mm": "0.0190",
+        "Max_Raw_mm": "40.0100",
+        "SPC_Status": "In_Control",
+        "Action_Event": "Post-CAPA Confirm Run"
+      },
+      {
+        "Subgroup_ID": "SG-18",
+        "Phase": "After_PDCA",
+        "Shift": "Day",
+        "Fixture_ID": "FIX-B",
+        "Clamp_Pressure_Bar": "60.8",
+        "Coolant_Temp_C": "24.4",
+        "X1": "39.99",
+        "X2": "40.002",
+        "X3": "40.009",
+        "X4": "39.997",
+        "X5": "40.002",
+        "Xbar_mm": "40.0000",
+        "Range_mm": "0.0190",
+        "Max_Raw_mm": "40.0090",
+        "SPC_Status": "In_Control",
+        "Action_Event": "FIX-B Seal & Poka-Yoke Verified"
+      },
+      {
+        "Subgroup_ID": "SG-19",
+        "Phase": "After_PDCA",
+        "Shift": "Afternoon",
+        "Fixture_ID": "FIX-A",
+        "Clamp_Pressure_Bar": "60.5",
+        "Coolant_Temp_C": "24.8",
+        "X1": "39.992",
+        "X2": "40.0",
+        "X3": "40.011",
+        "X4": "39.996",
+        "X5": "40.001",
+        "Xbar_mm": "40.0000",
+        "Range_mm": "0.0190",
+        "Max_Raw_mm": "40.0110",
+        "SPC_Status": "In_Control",
+        "Action_Event": "In Control"
+      },
+      {
+        "Subgroup_ID": "SG-20",
+        "Phase": "After_PDCA",
+        "Shift": "Afternoon",
+        "Fixture_ID": "FIX-B",
+        "Clamp_Pressure_Bar": "60.6",
+        "Coolant_Temp_C": "22.9",
+        "X1": "39.991",
+        "X2": "40.003",
+        "X3": "40.01",
+        "X4": "39.998",
+        "X5": "39.998",
+        "Xbar_mm": "40.0000",
+        "Range_mm": "0.0190",
+        "Max_Raw_mm": "40.0100",
+        "SPC_Status": "In_Control",
+        "Action_Event": "In Control"
+      },
+      {
+        "Subgroup_ID": "SG-21",
+        "Phase": "After_PDCA",
+        "Shift": "Night",
+        "Fixture_ID": "FIX-A",
+        "Clamp_Pressure_Bar": "60.7",
+        "Coolant_Temp_C": "23.7",
+        "X1": "39.99",
+        "X2": "40.001",
+        "X3": "40.009",
+        "X4": "39.999",
+        "X5": "40.001",
+        "Xbar_mm": "40.0000",
+        "Range_mm": "0.0190",
+        "Max_Raw_mm": "40.0090",
+        "SPC_Status": "In_Control",
+        "Action_Event": "In Control"
+      },
+      {
+        "Subgroup_ID": "SG-22",
+        "Phase": "After_PDCA",
+        "Shift": "Night",
+        "Fixture_ID": "FIX-B",
+        "Clamp_Pressure_Bar": "60.4",
+        "Coolant_Temp_C": "24.1",
+        "X1": "39.992",
+        "X2": "40.002",
+        "X3": "40.011",
+        "X4": "39.996",
+        "X5": "39.999",
+        "Xbar_mm": "40.0000",
+        "Range_mm": "0.0190",
+        "Max_Raw_mm": "40.0110",
+        "SPC_Status": "In_Control",
+        "Action_Event": "In Control"
+      },
+      {
+        "Subgroup_ID": "SG-23",
+        "Phase": "After_PDCA",
+        "Shift": "Day",
+        "Fixture_ID": "FIX-A",
+        "Clamp_Pressure_Bar": "61.1",
+        "Coolant_Temp_C": "22.6",
+        "X1": "39.991",
+        "X2": "40.0",
+        "X3": "40.009",
+        "X4": "39.998",
+        "X5": "40.002",
+        "Xbar_mm": "40.0000",
+        "Range_mm": "0.0180",
+        "Max_Raw_mm": "40.0090",
+        "SPC_Status": "In_Control",
+        "Action_Event": "In Control"
+      },
+      {
+        "Subgroup_ID": "SG-24",
+        "Phase": "After_PDCA",
+        "Shift": "Day",
+        "Fixture_ID": "FIX-B",
+        "Clamp_Pressure_Bar": "60.9",
+        "Coolant_Temp_C": "23.2",
+        "X1": "39.99",
+        "X2": "40.002",
+        "X3": "40.01",
+        "X4": "39.997",
+        "X5": "40.001",
+        "Xbar_mm": "40.0000",
+        "Range_mm": "0.0200",
+        "Max_Raw_mm": "40.0100",
+        "SPC_Status": "In_Control",
+        "Action_Event": "In Control"
+      }
+    ]
+  },
+  "resourcesMarkdown": "# Module 8 Quick Reference: Cheat Sheet & Glossary\n\nเอกสารสรุปสำหรับปุ่ม **`Resources`** ประจำ Module 8 (`SPC Problem Solving`: `OCAP`, `7 QC Tools`, `5 Why / Is-Is-Not / FTA / Poka-Yoke`, `PDCA / Kaizen / DMAIC / 8D`)\n\n---\n\n## 1. 5-Gate OCAP Checklist (ทำตามลำดับ ห้ามข้าม!)\n1. **Gate 1 — Detection:** จับสัญญาณ OOC (`Rule 1` / `R > UCL_R` / `Trend` / `Shift` / `Raw > Spec`) + ลงเวลา\n2. **Gate 2 — Immediate Containment:** หยุดจ่ายงาน / Hold Lot (แนวปฏิบัติ) → กักกัน **100% Backtrack** ถึงจุดตรวจที่ดีล่าสุด\n3. **Gate 3 — Data & Gage Verify:** ทวนเลขคีย์ + วัดซ้ำ + เช็ก Datum/เกจวัด (*ห้ามหมุน Offset มั่วก่อน Verify!*)\n4. **Gate 4 — Root Cause Investigation:** ใช้ **7 QC Tools + Is/Is-Not + 3-Legged 5 Why + FTA** เจาะให้ถึง Root & Systemic Cause\n5. **Gate 5 — CAPA, SPC Verification & Update:** แก้ด้วย **Preventive Poka-Yoke** → เก็บ Confirmation Run (`0` OOC, $C_{pk}$ ผ่าน) → อัปเดต **PFMEA / Control Plan** & **Yokoten**\n\n---\n\n## 2. คู่มือเลือก 7 QC Tools ร่วมกับ Control Chart\n\n| เครื่องมือ | บทบาทหลักในการแก้ปัญหา SPC | จุดสังเกตหน้างาน (Pro Tip) |\n|---|---|---|\n| **1. Control Chart** | **เข็มทิศ** บอกเวลาเกิดเหตุ & แยก Mean Shift vs Spread | `R` พุ่ง → แก้แคลมป์/Gage/Stream ก่อนปรับ $\\bar{X}$! |\n| **2. Check Sheet** | เก็บบันทึกเหตุการณ์พร้อม Shift/Fixture/Cavity | อย่าเก็บแค่ยอดรวม ต้องเก็บ Tag แยกชั้นให้ได้ |\n| **3. Stratification** | **อาวุธลับแยกชั้น** (`FIX-A vs FIX-B`, `Day vs Night`) | ป้องกันค่าดีของเครื่องหนึ่งมากลบเครื่องที่พัง |\n| **4. Pareto Chart** | คัด **Vital Few (`80/20` (ค่าประมาณเพื่อการสอน))** เพื่อลุยจุดคุ้มค่าสุด | ทำ **Dual Pareto** ทั้ง `Count` และ `COPQ Cost`! |\n| **5. Histogram** | ส่องรูปทรงประชากรของ Lot กักกัน | **2 ยอด (Bimodal)** = 2 แหล่งปนกัน / **หน้าผาตัด** = คัดทิ้งมาแล้ว |\n| **6. Fishbone (`6M`)** | แตกสมมติฐานครบ: *Machine, Material, Method, Man, **Measurement**, Env* | อย่าลืมขา **Measurement** (เตรียมเชื่อม Module 9!) |\n| **7. Scatter Diagram** | วัดสหสัมพันธ์ **`r`** แยกตัวการจริง vs ตัวหลอก | `Correlation != Causation` — ต้องทดสอบปรับยืนยันบน Control Chart |\n\n---\n\n## 3. กรอบการปรับปรุงต่อเนื่อง (`PDCA vs Kaizen vs DMAIC vs 8D`)\n\n| กรอบงาน | เหมาะกับเมื่อไร | จุดเน้น |\n|---|---|---|\n| **PDCA** | คุมมาตรฐานประจำวัน / ทดสอบแก้อาการหน้างาน | `Check` ผลบน SPC + `Act` ตั้งมาตรฐานใหม่ |\n| **Kaizen** | ลด Waste / ปรับสถานีวัด / 5ส. / Poka-Yoke เล็กๆ เร็วๆ | ทำไวที่หน้างานจริง (**Gemba**) ร่วมกับ Operator |\n| **DMAIC** | ปัญหาเรื้อรัง (`Low Cpk` นาน) ซับซ้อนหลายตัวแปร | เน้นสถิติเข้มข้น (`Measure → Analyze → Improve → Control`) |\n| **8D** | **เคส OOC รุนแรง / Lot Hold (แนวปฏิบัติ) / Customer Claim** | เร่ง **`D3` Containment**, **`D4` 3-Legged 5 Why**, **`D7` Yokoten** |\n\n---\n\n## 4. อภิธานศัพท์ (Bilingual Glossary)\n\n| Term (EN) | คำศัพท์ / ความหมาย (TH) |\n|---|---|\n| **OCAP (Out of Control Action Plan)** | แผนผังปฏิบัติการมาตรฐานเมื่อ Control Chart ออกนอกขอบเขตควบคุม |\n| **100% Backtrack Containment** | การกักกันสินค้าทั้งหมดย้อนหลังตั้งแต่จุดปัญหาไปจนถึง Subgroup ที่ดีล่าสุด |\n| **Stratification** | การแยกชั้นข้อมูลตามเครื่องจักร กะ Cavity หรือ Fixture เพื่อไม่ให้ข้อมูลกลบกัน |\n| **Bimodal Distribution** | การแจกแจงรูป 2 ยอดบน Histogram บ่งชี้การปะปนของ 2 แหล่งผลิต |\n| **Spurious Correlation** | ความสัมพันธ์เชิงตัวเลขที่ดูสูงบน Scatter แต่ไม่ใช่เหตุและผลจริง |\n| **3-Legged 5 Why** | การวิเคราะห์ 5 Why ครบ 3 ขา: *การเกิด (Occurrence), การตรวจจับ (Detection), เชิงระบบ (Systemic)* |\n| **Therefore Test** | การทวนคำตอบ 5 Why ย้อนกลับจากล่างขึ้นบนด้วย *\"ดังนั้น... จึงเกิด...\"* เพื่อตรวจตรรกะ |\n| **Is / Is-Not Matrix** | ตารางเปรียบเทียบขอบเขตที่เกิดและไม่เกิดเพื่อตัดตัวแปรที่ไม่เกี่ยวข้องออก |\n| **Fault Tree Analysis (`FTA`)** | แผนภูมิต้นไม้ความผิดพลาดที่ใช้ `AND Gate` และ `OR Gate` ไล่สายเหตุ |\n| **Preventive Poka-Yoke** | ระบบป้องกันความผิดพลาดที่ตัดโอกาสผลิตของเสียตั้งแต่ต้น (เช่น PLC Interlock) |\n| **Yokoten (Horizontal Deployment)** | การนำมาตรการป้องกันจากเครื่องที่มีปัญหาไปขยายผลใช้กับเครื่องพี่น้องทั้งหมด |\n"
+}

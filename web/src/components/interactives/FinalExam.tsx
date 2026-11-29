@@ -33,6 +33,10 @@ const EXAM_PLANS: Record<string, Array<[number, number, number]>> = {
   'EXAM-M5': [[1, 12, 4], [13, 24, 5], [25, 40, 5], [41, 60, 6]],
   'EXAM-M6': [[1, 15, 5], [16, 30, 5], [31, 45, 5], [46, 60, 5]],
   'EXAM-M9': [[1, 15, 5], [16, 30, 5], [31, 45, 5], [46, 60, 5]],
+  'EXAM-M4': [[1, 12, 4], [13, 24, 4], [25, 42, 6], [43, 60, 6]],
+  'EXAM-M7': [[1, 15, 5], [16, 30, 5], [31, 45, 5], [46, 60, 5]],
+  'EXAM-M8': [[1, 15, 5], [16, 30, 5], [31, 45, 5], [46, 60, 5]],
+  'EXAM-M10': [[1, 15, 5], [16, 30, 5], [31, 45, 5], [46, 60, 5]],
 };
 
 function drawStratified(pool: QuestionItem[], examId: string, randomize = true): ExamQuestionItem[] {
@@ -85,6 +89,30 @@ const WEAK_LESSON_LINKS: Record<string, Record<string, { href: string; label: st
     'LO-M9-02': { href: '/module-09/M9L2-S01', label: "Lesson 2: Gage R&R (Repeatability, Reproducibility, %GRR, ndc)" },
     'LO-M9-03': { href: '/module-09/M9L3-S01', label: "Lesson 3: Bias, Linearity & Stability" },
     'LO-M9-04': { href: '/module-09/M9L4-S01', label: "Lesson 4: Gage R&R Report Workshop & Bridge to Module 10" },
+  },
+  M4: {
+    'LO-M4-01': { href: '/module-04/M4L1-S01', label: "Lesson 1: Understanding Process Variation — VOP vs VOC" },
+    'LO-M4-02': { href: '/module-04/M4L2-S01', label: "Lesson 2: Specification vs Process" },
+    'LO-M4-03': { href: '/module-04/M4L3-S01', label: "Lesson 3: Process Capability Indices — Cp, Cpk, Pp, Ppk" },
+    'LO-M4-04': { href: '/module-04/M4L4-S01', label: "Lesson 4: AIAG/VDA & JEDEC JESD557C + Capability Workshop" },
+  },
+  M7: {
+    'LO-M7-01': { href: '/module-07/M7L1-S01', label: "Lesson 1: SPC Implementation Roadmap" },
+    'LO-M7-02': { href: '/module-07/M7L2-S01', label: "Lesson 2: SPC in 4 Core Manufacturing Processes" },
+    'LO-M7-03': { href: '/module-07/M7L3-S01', label: "Lesson 3: Process Monitoring, Reaction Plan & Escalation" },
+    'LO-M7-04': { href: '/module-07/M7L4-S01', label: "Lesson 4: Layered Process Audit (LPA) & Control Plan Workshop" },
+  },
+  M8: {
+    'LO-M8-01': { href: '/module-08/M8L1-S01', label: "Lesson 1: Out of Control Action Plan (OCAP)" },
+    'LO-M8-02': { href: '/module-08/M8L2-S01', label: "Lesson 2: SPC + 7 QC Tools" },
+    'LO-M8-03': { href: '/module-08/M8L3-S01', label: "Lesson 3: Deep Root Cause Analysis (5 Why, Is/Is-Not, FTA & Poka-Yoke)" },
+    'LO-M8-04': { href: '/module-08/M8L4-S01', label: "Lesson 4: PDCA / Kaizen / DMAIC / 8D & Production OOC Workshop" },
+  },
+  M10: {
+    'LO-M10-01': { href: '/module-10/M10L1-S01', label: "Lesson 1: Case 1 — Machining Process (X̄-R Chart + Cp / Cpk)" },
+    'LO-M10-02': { href: '/module-10/M10L2-S01', label: "Lesson 2: Case 2 — Assembly Process (I-MR Torque Monitoring)" },
+    'LO-M10-03': { href: '/module-10/M10L3-S01', label: "Lesson 3: Case 3 — Defect Monitoring (p Chart & u Chart)" },
+    'LO-M10-04': { href: '/module-10/M10L4-S01', label: "Lesson 4: Case 4 — PPAP Process Release Study (Ppk >= 1.67) & Graduation" },
   },
 };
 

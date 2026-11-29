@@ -1,0 +1,2315 @@
+{
+  "moduleId": "M4",
+  "moduleTitle": "Process Variation and Capability",
+  "moduleTitleTh": "จุดเชื่อมก่อนเข้า SPC",
+  "totalScreens": 27,
+  "lessons": [
+    {
+      "id": "M4-L1",
+      "title": "Understanding Process Variation — VOP vs VOC",
+      "screens": [
+        "M4L1-S01",
+        "M4L1-S02",
+        "M4L1-S03",
+        "M4L1-S04",
+        "M4L1-S05"
+      ]
+    },
+    {
+      "id": "M4-L2",
+      "title": "Specification vs Process",
+      "screens": [
+        "M4L2-S01",
+        "M4L2-S02",
+        "M4L2-S03",
+        "M4L2-S04",
+        "M4L2-S05"
+      ]
+    },
+    {
+      "id": "M4-L3",
+      "title": "Process Capability Indices — Cp, Cpk, Pp, Ppk",
+      "screens": [
+        "M4L3-S01",
+        "M4L3-S02",
+        "M4L3-S03",
+        "M4L3-S04",
+        "M4L3-S05",
+        "M4L3-S06",
+        "M4L3-S07",
+        "M4L3-S08",
+        "M4L3-S09"
+      ]
+    },
+    {
+      "id": "M4-L4",
+      "title": "AIAG/VDA & JEDEC JESD557C + Capability Workshop",
+      "screens": [
+        "M4L4-S01",
+        "M4L4-S02",
+        "M4L4-S03",
+        "M4L4-S04",
+        "M4L4-S05",
+        "M4L4-S06",
+        "M4L4-S07",
+        "M4L4-S08"
+      ]
+    }
+  ],
+  "screens": [
+    {
+      "index": 1,
+      "screenId": "M4L1-S01",
+      "lessonId": "M4-L1",
+      "lessonTitle": "Understanding Process Variation — VOP vs VOC",
+      "title": "Welcome & Capability Bridge (\"Stable ≠ Capable!\")",
+      "markdown": "- **จุดเชื่อมก่อนเข้า SPC:** กระบวนการที่ \"นิ่ง/เสถียร (Stable)\" ไม่ได้แปลว่า \"ได้ตามสเปกลูกค้า (Capable)\" เสมอไป!\n- **วัตถุประสงค์การเรียนรู้ประจำ Module 4:**\n  1. แยกแยะ **Voice of Process (VOP)** ออกจาก **Voice of Customer (VOC)**\n  2. เข้าใจ **USL, LSL, Target** ทั้งแบบ 2 ด้าน (Bilateral) และ 1 ด้าน (Unilateral)\n  3. คำนวณและตีความ **$C_p, C_{pk}, P_p, P_{pk}$** พร้อมวินิจฉัยความต่างของ $\\hat{\\sigma}_{\\text{within}}$ กับ $s_{\\text{overall}}$\n  4. ใช้เกณฑ์ Capability (ISQC p.354 และข้อกำหนดลูกค้า/PPAP) ในการตรวจรับและ Release กระบวนการ และเข้าใจนิยาม σ ของ **JEDEC `JESD557C`**",
+      "interactiveIds": [],
+      "assetIds": [
+        "AST-M4-001",
+        "AST-M4-002"
+      ],
+      "voiceover": {
+        "audioId": "AUD-M4L1-S01",
+        "audioFile": "/audio/module-04/AUD-M4L1-S01.mp3",
+        "duration": "25 sec",
+        "displayScriptTh": "ยินดีต้อนรับเข้าสู่ Module ที่ 4 เรื่อง Process Variation and Capability จุดเชื่อมสำคัญก่อนเข้าสู่ SPC หลายคนเข้าใจผิดว่าถ้าเครื่องจักรเดินนิ่งดีแล้ว ชิ้นงานต้องผ่านสเปกหมดแน่นอน ความจริงคือ เสถียร ไม่ได้แปลว่า เก่งพอ! มาเรียนรู้วิธีวัดความสามารถกระบวนการเทียบกับสเปกลูกค้ากัน",
+        "ttsCleanTh": "ยินดีต้อนรับเข้าสู่ โมดูลที่ 4 เรื่อง โพรเซส แวริเอชั่น แอนด์ คาพาบิลิตี้ จุดเชื่อมสำคัญก่อนเข้าสู่ เอสพีซี, หลายคนเข้าใจผิดว่าถ้าเครื่องจักรเดินนิ่งดีแล้ว ชิ้นงานต้องผ่านสเปกหมดแน่นอน, ความจริงคือ เสถียร ไม่ได้แปลว่า เก่งพอ, มาเรียนรู้วิธีวัดความสามารถกระบวนการเทียบกับสเปกลูกค้ากัน",
+        "enReference": "Welcome to Module 4: Process Variation and Capability. Remember a vital truth: a stable process is not automatically capable of meeting customer specifications."
+      },
+      "prevScreenId": null,
+      "nextScreenId": "M4L1-S02"
+    },
+    {
+      "index": 2,
+      "screenId": "M4L1-S02",
+      "lessonId": "M4-L1",
+      "lessonTitle": "Understanding Process Variation — VOP vs VOC",
+      "title": "Voice of Process (VOP)",
+      "markdown": "- **นิยาม:** เสียงจริงของกระบวนการผลิต — สิ่งที่เครื่องจักร **ทำได้จริง** ในหน้างาน\n- **ตัวแทนทางคณิตศาสตร์:** จุดศูนย์กลาง ($\\mu$) และความกว้างธรรมชาติ ($\\pm 3\\sigma$ หรือ **`6σ`** ที่ครอบคลุมผลผลิต `99.73%`)\n- **ที่มา:** กำหนดโดย 5M1E (เครื่องจักร, Tooling, วัตถุดิบ, พนักงาน, วิธีทำ, ระบบวัด, สภาพแวดล้อม)",
+      "interactiveIds": [],
+      "assetIds": [
+        "AST-M4-002"
+      ],
+      "voiceover": {
+        "audioId": "AUD-M4L1-S02",
+        "audioFile": "/audio/module-04/AUD-M4L1-S02.mp3",
+        "duration": "30 sec",
+        "displayScriptTh": "สิ่งแรกที่ต้องรู้จักคือ Voice of Process หรือ VOP มันคือเสียงจริงของเครื่องจักรว่าผลิตชิ้นงานออกมาได้หน้าตาแบบไหน มีค่าเฉลี่ยตรงไหน และแกว่งกว้างแค่ไหน โดยปกติใช้ช่วง 6 ซิกม่า ($\\pm 3\\sigma$) ซึ่งครอบคลุมชิ้นงาน 99.73% เป็นตัวแทนความสามารถจริงของเครื่องจักร",
+        "ttsCleanTh": "สิ่งแรกที่ต้องรู้จักคือ วอยซ์ ออฟ โพรเซส หรือ วีโอพี, มันคือเสียงจริงของเครื่องจักรว่าผลิตชิ้นงานออกมาได้หน้าตาแบบไหน มีค่าเฉลี่ยตรงไหน และแกว่งกว้างแค่ไหน โดยปกติใช้ช่วง 6 ซิกม่า ซึ่งครอบคลุมชิ้นงาน 99.73 เปอร์เซ็นต์ เป็นตัวแทนความสามารถจริงของเครื่องจักร",
+        "enReference": "The Voice of Process represents actual manufacturing performance—defined by process centering and its natural six-sigma spread covering 99.73% of output."
+      },
+      "prevScreenId": "M4L1-S01",
+      "nextScreenId": "M4L1-S03"
+    },
+    {
+      "index": 3,
+      "screenId": "M4L1-S03",
+      "lessonId": "M4-L1",
+      "lessonTitle": "Understanding Process Variation — VOP vs VOC",
+      "title": "Voice of Customer (VOC)",
+      "markdown": "- **นิยาม:** เสียงความต้องการของลูกค้า — ขอบเขตที่แบบวิศวกรรม (Drawing) และลูกค้า **ยอมรับได้**\n- **ตัวแทน:** **Target (Nominal)**, **USL** (ขอบบน), และ **LSL** (ขอบล่าง) → ความกว้าง Tolerance = `USL − LSL`\n- **กฎเหล็ก:** VOP คือ \"พฤติกรรมของเครื่อง\" ส่วน VOC คือ \"ความต้องการของลูกค้า\" ทั้งสองอย่างแยกขาดจากกัน (ห้ามเอา Spec ลูกค้ามาตั้งเป็น Control Limit!)",
+      "interactiveIds": [],
+      "assetIds": [
+        "AST-M4-003"
+      ],
+      "voiceover": {
+        "audioId": "AUD-M4L1-S03",
+        "audioFile": "/audio/module-04/AUD-M4L1-S03.mp3",
+        "duration": "30 sec",
+        "displayScriptTh": "ฝั่งตรงข้ามคือ Voice of Customer หรือ VOC นี่คือขอบเขตความต้องการของลูกค้าและแบบวิศวกรรม ได้แก่ Target, USL และ LSL จำไว้เสมอว่า VOP เป็นของเครื่องจักร ส่วน VOC เป็นของลูกค้า ห้ามเอาเส้นสเปกลูกค้าไปตั้งเป็น Control Limit บนกราฟ SPC เด็ดขาด",
+        "ttsCleanTh": "ฝั่งตรงข้ามคือ วอยซ์ ออฟ คัสโตเมอร์ หรือ วีโอซี, นี่คือขอบเขตความต้องการของลูกค้าและแบบวิศวกรรม ได้แก่ ทาร์เก็ต ยูเอสแอล และ แอลเอสแอล, จำไว้เสมอว่า วีโอพี เป็นของเครื่องจักร ส่วน วีโอซี เป็นของลูกค้า ห้ามเอาเส้นสเปกลูกค้าไปตั้งเป็น คอนโทรล ลิมิต บนกราฟ เอสพีซี เด็ดขาด",
+        "enReference": "The Voice of Customer defines engineering tolerances—Target, USL, and LSL. VOP and VOC are separate voices and must never be confused on control charts."
+      },
+      "prevScreenId": "M4L1-S02",
+      "nextScreenId": "M4L1-S04"
+    },
+    {
+      "index": 4,
+      "screenId": "M4L1-S04",
+      "lessonId": "M4-L1",
+      "lessonTitle": "Understanding Process Variation — VOP vs VOC",
+      "title": "VOP vs VOC 4-Quadrant Matrix",
+      "markdown": "| สถานะการผลิต | เสถียร (Stable — Common Cause เท่านั้น) | ไม่เสถียร (Unstable — มี Special Cause) |\n|---|---|---|\n| **Capable (VOP แคบกว่า VOC)** | **1. Ideal State:** ส่งของดีต่อเนื่อง พร้อมลดการตรวจ | **3. Brink of Chaos:** วันนี้อาจฟลุ๊ครอด แต่พรุ่งนี้หลุด Spec ได้ทุกเมื่อ |\n| **Incapable (VOP กว้างกว่า/เบี้ยว)** | **2. Predictable Scrap:** ผลิตของเสียสม่ำเสมอ! ต้องปรับปรุงระบบ/ลด $\\sigma$ | **4. Firefighting:** แย่ที่สุด! ทั้งไม่นิ่งและตก Spec — ต้องดับไฟหา Special Cause ทันที |",
+      "interactiveIds": [],
+      "assetIds": [
+        "AST-M4-004"
+      ],
+      "voiceover": {
+        "audioId": "AUD-M4L1-S04",
+        "audioFile": "/audio/module-04/AUD-M4L1-S04.mp3",
+        "duration": "45 sec",
+        "displayScriptTh": "เมื่อนำความเสถียรมาประกบกับความสามารถ เราจะได้ 4 สถานะของโรงงาน ช่องที่เราอยากอยู่คือ เสถียรและเก่งพอ (Ideal State) ถ้าเสถียรแต่กว้างเกินสเปก จะผลิตของเสียอย่างสม่ำเสมอ ต้องแก้ที่ระบบ แต่ถ้า ไม่เสถียร ต่อให้วันนี้โชคดีไม่หลุดสเปก พรุ่งนี้ก็หลุดได้ทุกเมื่อ ต้องแก้ความเสถียรก่อนเสมอ!",
+        "ttsCleanTh": "เมื่อนำความเสถียรมาประกบกับความสามารถ เราจะได้ 4 สถานะของโรงงาน, ช่องที่เราอยากอยู่คือ เสถียรและเก่งพอ หรือ ไอเดียล สเตท, ถ้าเสถียรแต่กว้างเกินสเปก จะผลิตของเสียอย่างสม่ำเสมอ ต้องแก้ที่ระบบ, แต่ถ้าไม่เสถียร ต่อให้วันนี้โชคดีไม่หลุดสเปก พรุ่งนี้ก็หลุดได้ทุกเมื่อ ต้องแก้ความเสถียรก่อนเสมอ",
+        "enReference": "Combining stability and capability yields four states. Only a stable, capable process is ideal; an unstable process must always be stabilized before claiming capability."
+      },
+      "prevScreenId": "M4L1-S03",
+      "nextScreenId": "M4L1-S05"
+    },
+    {
+      "index": 5,
+      "screenId": "M4L1-S05",
+      "lessonId": "M4-L1",
+      "lessonTitle": "Understanding Process Variation — VOP vs VOC",
+      "title": "Lesson 1 Knowledge Check (`KC-M4-L1`)",
+      "markdown": "- ทบทวน 2 ข้อ (`M4-Q001`, `M4-Q006`) จาก [06_assessment_bank.md](06_assessment_bank.md)",
+      "interactiveIds": [],
+      "assetIds": [],
+      "voiceover": {
+        "audioId": "AUD-M4L1-S05",
+        "audioFile": "/audio/module-04/AUD-M4L1-S05.mp3",
+        "duration": "20 sec",
+        "displayScriptTh": "เช็คความเข้าใจเรื่อง VOP กับ VOC และสถานะ 4 ช่องด้วยคำถาม 2 ข้อ",
+        "ttsCleanTh": "เช็คความเข้าใจเรื่อง วีโอพี กับ วีโอซี และสถานะ 4 ช่องด้วยคำถาม 2 ข้อ",
+        "enReference": "Complete these two check questions on Voice of Process versus Voice of Customer. ---"
+      },
+      "prevScreenId": "M4L1-S04",
+      "nextScreenId": "M4L2-S01"
+    },
+    {
+      "index": 6,
+      "screenId": "M4L2-S01",
+      "lessonId": "M4-L2",
+      "lessonTitle": "Specification vs Process",
+      "title": "USL, LSL & Target Anatomy",
+      "markdown": "- **Target (Nominal):** ค่าเป้าหมายในอุดมคติที่ชิ้นงานทำงานได้ดีที่สุด (เช่น `10.00 mm`)\n- **LSL (Lower Specification Limit):** ค่าต่ำสุดที่ลูกค้ายอมรับ (เช่น `9.85 mm`)\n- **USL (Upper Specification Limit):** ค่าสูงสุดที่ลูกค้ายอมรับ (เช่น `10.15 mm`)\n- **Taguchi Loss Function Insight:** แม้ชิ้นงานที่ `10.14 mm` ยังไม่ตก Spec แต่เริ่มสร้างความสูญเสียเชิงคุณภาพมากกว่าชิ้นงานที่ `10.00 mm` แล้ว — เป้าหมายสมัยใหม่จึงเน้น **On-Target with Minimum Variance** ไม่ใช่แค่ \"อยู่ภายใน Spec ก็พอ\"",
+      "interactiveIds": [],
+      "assetIds": [
+        "AST-M4-005"
+      ],
+      "voiceover": {
+        "audioId": "AUD-M4L2-S01",
+        "audioFile": "/audio/module-04/AUD-M4L2-S01.mp3",
+        "duration": "35 sec",
+        "displayScriptTh": "ในอดีตเรามักคิดแบบ Goalpost ว่า \"ขอแค่ไม่หลุดเส้น USL กับ LSL ก็ถือว่าดีเหมือนกันหมด\" แต่ Taguchi Loss Function สอนเราว่า ยิ่งชิ้นงานขยับห่างจาก Target มากเท่าไร คุณภาพก็ยิ่งเสื่อมลงและเกิดความสูญเสียมากขึ้นเท่านั้น เป้าหมายวิศวกรรมยุคใหม่จึงต้อง เกาะ Target และบีบการกระจายให้แคบที่สุด",
+        "ttsCleanTh": "ในอดีตเรามักคิดแบบ โกลโพสต์ ว่า ขอแค่ไม่หลุดเส้น ยูเอสแอล กับ แอลเอสแอล ก็ถือว่าดีเหมือนกันหมด, แต่ ทากุจิ ลอส ฟังก์ชั่น สอนเราว่า ยิ่งชิ้นงานขยับห่างจาก ทาร์เก็ต มากเท่าไร คุณภาพก็ยิ่งเสื่อมลงและเกิดความสูญเสียมากขึ้นเท่านั้น เป้าหมายวิศวกรรมยุคใหม่จึงต้อง เกาะ ทาร์เก็ต และบีบการกระจายให้แคบที่สุด",
+        "enReference": "Unlike goalpost thinking, the Taguchi Loss Function shows quality loss grows quadratically as output drifts away from Target—driving on-target, minimum-variation manufacturing."
+      },
+      "prevScreenId": "M4L1-S05",
+      "nextScreenId": "M4L2-S02"
+    },
+    {
+      "index": 7,
+      "screenId": "M4L2-S02",
+      "lessonId": "M4-L2",
+      "lessonTitle": "Specification vs Process",
+      "title": "Bilateral (2-Sided) vs Unilateral (1-Sided) Specifications",
+      "markdown": "- **Two-Sided Spec (มีทั้ง LSL และ USL):** เช่น ความยาวพิน `10.00 ± 0.15 mm`, เส้นผ่านศูนย์กลางเพลา → คำนวณได้ทั้ง $C_p$ และ $C_{pk}$\n- **One-Sided Spec (มีขอบเดียว):**\n  - *มีเฉพาะ `LSL` (ยิ่งมากยิ่งดี):* แรงดึง Wire Bond Pull Force ($\\ge 5.0\\text{ gf}$), แรงเฉือน Die Shear → มีเฉพาะ **$C_{pl}$ (`Cpk = Cpl`)** ไม่มี $C_p$!\n  - *มีเฉพาะ `USL` (ยิ่งน้อยยิ่งดี):* ความเรียบผิว Flatness ($\\le 0.05\\text{ mm}$), ค่ากระแสรั่วไหล Leakage Current → มีเฉพาะ **$C_{pu}$ (`Cpk = Cpu`)** ไม่มี $C_p$!",
+      "interactiveIds": [],
+      "assetIds": [
+        "AST-M4-006"
+      ],
+      "voiceover": {
+        "audioId": "AUD-M4L2-S02",
+        "audioFile": "/audio/module-04/AUD-M4L2-S02.mp3",
+        "duration": "40 sec",
+        "displayScriptTh": "สเปกไม่ได้มี 2 ด้านเสมอไป งานวัดขนาดทั่วไปมักมีทั้ง LSL และ USL แต่ในงานประกอบและอิเล็กทรอนิกส์อย่าง แรงดึงลวดทองคำ (Wire Bond Pull) จะมีแค่ LSL ด้านล่างด้านเดียว ยิ่งดึงขาดยากยิ่งดี ส่วน ค่าความเรียบผิวหรือกระแสรั่วไหล จะมีแค่ USL ด้านบนด้านเดียว จำไว้ว่าสเปกด้านเดียว หาค่า Cp ไม่ได้ จะดูเฉพาะ Cpl หรือ Cpu เท่านั้น",
+        "ttsCleanTh": "สเปกไม่ได้มี 2 ด้านเสมอไป, งานวัดขนาดทั่วไปมักมีทั้ง แอลเอสแอล และ ยูเอสแอล แต่ในงานประกอบและอิเล็กทรอนิกส์อย่าง แรงดึงลวดทองคำ จะมีแค่ แอลเอสแอล ด้านล่างด้านเดียว ยิ่งดึงขาดยากยิ่งดี ส่วนค่าความเรียบผิวหรือกระแสรั่วไหล จะมีแค่ ยูเอสแอล ด้านบนด้านเดียว, จำไว้ว่าสเปกด้านเดียว หาค่า ซีพี ไม่ได้ จะดูเฉพาะ ซีพีแอล หรือ ซีพียู เท่านั้น",
+        "enReference": "Specifications can be two-sided or one-sided. Unilateral limits like minimum pull force or maximum leakage have no Cp—only Cpl or Cpu applies."
+      },
+      "prevScreenId": "M4L2-S01",
+      "nextScreenId": "M4L2-S03"
+    },
+    {
+      "index": 8,
+      "screenId": "M4L2-S03",
+      "lessonId": "M4-L2",
+      "lessonTitle": "Specification vs Process",
+      "title": "Spec Limits vs Natural Spread vs Control Limits",
+      "markdown": "- **Specification Limits (`USL/LSL`):** เส้นของลูกค้า (VOC) ใช้ตัดสินชิ้นงานรายชิ้น (Pass / Fail)\n- **Natural Process Limits (`μ ± 3σ`):** เส้นของกระบวนการรายชิ้น (VOP)\n- **Control Limits (`UCL/LCL`):** เส้นสถิติของ **Subgroup Mean ($\\bar{X}$)** บน Control Chart ซึ่งแคบกว่าชิ้นงานเดี่ยว $\\sqrt{n}$ เท่า (เชื่อมต่อสู่ Module 5!)",
+      "interactiveIds": [],
+      "assetIds": [
+        "AST-M4-007"
+      ],
+      "voiceover": {
+        "audioId": "AUD-M4L2-S03",
+        "audioFile": "/audio/module-04/AUD-M4L2-S03.mp3",
+        "duration": "35 sec",
+        "displayScriptTh": "แยกเส้นทั้ง 3 ชนิดให้ขาดในหัว หนึ่ง Spec Limit ของลูกค้าใช้ตัดสินชิ้นงานรายชิ้น สอง Natural Spread คือ 6 ซิกม่าของเครื่องจักร และ สาม Control Limit ที่เราจะเรียนในบทหน้าใช้ตัดสินค่าเฉลี่ย Subgroup บน Control Chart",
+        "ttsCleanTh": "แยกเส้นทั้ง 3 ชนิดให้ขาดในหัว, หนึ่ง สเปก ลิมิต ของลูกค้าใช้ตัดสินชิ้นงานรายชิ้น สอง แนเชอรัล สเปรด คือ 6 ซิกม่า ของเครื่องจักร และ สาม คอนโทรล ลิมิต ที่เราจะเรียนในบทหน้าใช้ตัดสินค่าเฉลี่ย ซับกรุ๊ป บน คอนโทรล ชาร์ท",
+        "enReference": "Keep these three distinct: Specification limits judge individual parts, Natural spread measures process width, and Control limits monitor subgroup statistics."
+      },
+      "prevScreenId": "M4L2-S02",
+      "nextScreenId": "M4L2-S04"
+    },
+    {
+      "index": 9,
+      "screenId": "M4L2-S04",
+      "lessonId": "M4-L2",
+      "lessonTitle": "Specification vs Process",
+      "title": "Interactive VOP-Inside-VOC Explorer",
+      "markdown": "- ปรับตำแหน่ง Mean ($\\mu$) และความกว้าง SD ($\\sigma$) ของเครื่องจักรภายในกรอบ `LSL = 9.85, Target = 10.00, USL = 10.15` เพื่อสังเกต `% Tolerance Used = (6σ / (USL - LSL)) × 100%` และพื้นที่หลุด Spec",
+      "interactiveIds": [
+        "INT-M4-L2-01"
+      ],
+      "assetIds": [],
+      "voiceover": {
+        "audioId": "AUD-M4L2-S04",
+        "audioFile": "/audio/module-04/AUD-M4L2-S04.mp3",
+        "duration": "30 sec",
+        "displayScriptTh": "ลองเลื่อนปรับตำแหน่ง Mean และขนาด Sigma ในหน้าจอด้านล่าง แล้วดูว่าเส้นโค้งของเครื่องจักรกินพื้นที่ Tolerance ของลูกค้าไปกี่เปอร์เซ็นต์ ยิ่งใช้ไม่เกิน 75% ก็จะยิ่งปลอดภัย",
+        "ttsCleanTh": "ลองเลื่อนปรับตำแหน่ง มีน และขนาด ซิกม่า ในหน้าจอด้านล่าง แล้วดูว่าเส้นโค้งของเครื่องจักรกินพื้นที่ ทอเลอแรนซ์ ของลูกค้าไปกี่เปอร์เซ็นต์ ยิ่งใช้ไม่เกิน 75 เปอร์เซ็นต์ ก็จะยิ่งปลอดภัย",
+        "enReference": "Adjust process mean and sigma below to observe tolerance utilization—aiming for 75% or less for Cpk 1.33."
+      },
+      "prevScreenId": "M4L2-S03",
+      "nextScreenId": "M4L2-S05"
+    },
+    {
+      "index": 10,
+      "screenId": "M4L2-S05",
+      "lessonId": "M4-L2",
+      "lessonTitle": "Specification vs Process",
+      "title": "Lesson 2 Knowledge Check (`KC-M4-L2`)",
+      "markdown": "- ทบทวน 2 ข้อ (`M4-Q013`, `M4-Q018`)",
+      "interactiveIds": [],
+      "assetIds": [],
+      "voiceover": {
+        "audioId": "AUD-M4L2-S05",
+        "audioFile": "/audio/module-04/AUD-M4L2-S05.mp3",
+        "duration": "20 sec",
+        "displayScriptTh": "ทบทวนความเข้าใจเรื่องสเปก 1 ด้าน 2 ด้าน และเส้นควบคุมทั้ง 3 ชนิด ด้วยคำถาม 2 ข้อ",
+        "ttsCleanTh": "ทบทวนความเข้าใจเรื่องสเปก 1 ด้าน 2 ด้าน และเส้นควบคุมทั้ง 3 ชนิด ด้วยคำถาม 2 ข้อ",
+        "enReference": "Answer two quick questions on specification types and process limits. ---"
+      },
+      "prevScreenId": "M4L2-S04",
+      "nextScreenId": "M4L3-S01"
+    },
+    {
+      "index": 11,
+      "screenId": "M4L3-S01",
+      "lessonId": "M4-L3",
+      "lessonTitle": "Process Capability Indices — Cp, Cpk, Pp, Ppk",
+      "title": "$C_p$ (Potential Capability)",
+      "markdown": "$$C_p = \\frac{\\text{VOC}}{\\text{VOP}} = \\frac{\\text{USL} - \\text{LSL}}{6\\hat{\\sigma}_{\\text{within}}}$$\n\n- **ความหมาย:** วัด **\"ศักยภาพสูงสุดที่เป็นไปได้\"** โดยเทียบความกว้าง Spec กับความกว้างธรรมชาติ `6σ`\n- **คำเตือนอันตราย:** **$C_p$ ไม่ดูตำแหน่ง Mean!** ถ้า $C_p = 2.00$ แต่เครื่องจักรตั้ง Offset ผิดไปจ่ออยู่บนเส้น `USL` ชิ้นงานจะเสียถึง **50%** ทั้งที่ $C_p$ ยังโชว์ `2.00` สวยหรู!",
+      "interactiveIds": [],
+      "assetIds": [
+        "AST-M4-008"
+      ],
+      "voiceover": {
+        "audioId": "AUD-M4L3-S01",
+        "audioFile": "/audio/module-04/AUD-M4L3-S01.mp3",
+        "duration": "40 sec",
+        "displayScriptTh": "ดัชนีตัวแรกคือ Cp สูตรคือ ความกว้างของสเปกลูกค้า หารด้วย ความกว้าง 6 ซิกม่าของเครื่องจักร บอกศักยภาพสูงสุดถ้าเครื่องตั้งอยู่ตรงกลางเป๊ะ แต่ระวัง! Cp ไม่สนตำแหน่งเลย ต่อให้เครื่องตั้งค่าเบี้ยวไปชนขอบ USL จนของเสีย 50% ค่า Cp ก็ยังโชว์ตัวเลขสูงหลอกตาเราได้!",
+        "ttsCleanTh": "ดัชนีตัวแรกคือ ซีพี, สูตรคือ ความกว้างของสเปกลูกค้า หารด้วย ความกว้าง 6 ซิกม่า ของเครื่องจักร บอกศักยภาพสูงสุดถ้าเครื่องตั้งอยู่ตรงกลางเป๊ะ, แต่ระวัง ซีพี ไม่สนตำแหน่งเลย ต่อให้เครื่องตั้งค่าเบี้ยวไปชนขอบ ยูเอสแอล จนของเสีย 50 เปอร์เซ็นต์ ค่า ซีพี ก็ยังโชว์ตัวเลขสูงหลอกตาเราได้",
+        "enReference": "Cp divides specification width by six-sigma process spread, measuring potential capability—but it ignores centering and can look high even when 50% of parts fail."
+      },
+      "prevScreenId": "M4L2-S05",
+      "nextScreenId": "M4L3-S02"
+    },
+    {
+      "index": 12,
+      "screenId": "M4L3-S02",
+      "lessonId": "M4-L3",
+      "lessonTitle": "Process Capability Indices — Cp, Cpk, Pp, Ppk",
+      "title": "$C_{pk}$ (Actual Capability)",
+      "markdown": "$$C_{pu} = \\frac{\\text{USL} - \\bar{\\bar{x}}}{3\\hat{\\sigma}_{\\text{within}}}, \\quad C_{pl} = \\frac{\\bar{\\bar{x}} - \\text{LSL}}{3\\hat{\\sigma}_{\\text{within}}}, \\quad C_{pk} = \\min(C_{pu}, C_{pl})$$\n\n- **ความหมาย:** วัดความสามารถที่ **แท้จริง** โดยคิดระยะห่างจาก Mean ไปยังขอบ Spec ฝั่งที่ **ใกล้ที่สุด**\n- **กฎทอง:**\n  - $C_{pk} \\le C_p$ เสมอ ($C_{pk} = C_p$ เฉพาะเมื่อ Mean อยู่ตรงกลาง `(USL+LSL)/2` เป๊ะ)\n  - ถ้า Mean เลยออกนอก Spec → $C_{pk}$ จะ **ติดลบ**!\n  - Spec ด้านเดียว ใช้ $C_{pk} = C_{pu}$ หรือ $C_{pl}$ ตามด้านที่มีขอบ",
+      "interactiveIds": [],
+      "assetIds": [
+        "AST-M4-009"
+      ],
+      "voiceover": {
+        "audioId": "AUD-M4L3-S02",
+        "audioFile": "/audio/module-04/AUD-M4L3-S02.mp3",
+        "duration": "40 sec",
+        "displayScriptTh": "เพื่อไม่ให้โดน Cp หลอก เราจึงต้องดู Cpk สูตรจะวัดระยะจากค่าเฉลี่ยไปยังขอบสเปก ฝั่งที่ใกล้กว่า แล้วหารด้วย 3 ซิกม่า ดังนั้น Cpk จะน้อยกว่าหรือเท่ากับ Cp เสมอ และถ้าค่าเฉลี่ยหลุดออกนอกสเปก ค่า Cpk จะติดลบให้เห็นทันที",
+        "ttsCleanTh": "เพื่อไม่ให้โดน ซีพี หลอก เราจึงต้องดู ซีพีเค, สูตรจะวัดระยะจากค่าเฉลี่ยไปยังขอบสเปกฝั่งที่ใกล้กว่า แล้วหารด้วย 3 ซิกม่า, ดังนั้น ซีพีเค จะน้อยกว่าหรือเท่ากับ ซีพี เสมอ และถ้าค่าเฉลี่ยหลุดออกนอกสเปก ค่า ซีพีเค จะติดลบให้เห็นทันที",
+        "enReference": "Cpk evaluates the nearer specification limit divided by three sigma. Therefore Cpk is always less than or equal to Cp, turning negative if the mean exits specification."
+      },
+      "prevScreenId": "M4L3-S01",
+      "nextScreenId": "M4L3-S03"
+    },
+    {
+      "index": 13,
+      "screenId": "M4L3-S03",
+      "lessonId": "M4-L3",
+      "lessonTitle": "Process Capability Indices — Cp, Cpk, Pp, Ppk",
+      "title": "$\\hat{\\sigma}_{\\text{within}}$ vs $s_{\\text{overall}}$ (หัวใจที่ Engineer มักงง!)",
+      "markdown": "$$\\hat{\\sigma}_{\\text{within}} = \\frac{\\bar{R}}{d_2} \\;\\; \\text{หรือ} \\;\\; \\frac{\\bar{s}}{c_4}, \\qquad s_{\\text{overall}} = \\sqrt{\\frac{\\sum_{i=1}^{N} (x_i - \\bar{\\bar{x}})^2}{N - 1}}$$\n\n- **$\\hat{\\sigma}_{\\text{within}}$ (Short-term / Potential Spread):** คำนวณจาก **ความแปรปรวนภายใน Subgroup** (`Rbar / d2`, ที่ `n=5` ใช้ `d2 = 2.326`) จึงไม่รวมการเลื่อนไหลข้ามชั่วโมงเข้าไว้ด้วย\n- **$s_{\\text{overall}}$ (Long-term / Overall Spread):** คำนวณจากข้อมูลทั้งหมดรวมกัน **รวมทั้งการไหลและ Special Cause ข้ามชั่วโมง/ข้ามกะ** ไว้ด้วย",
+      "interactiveIds": [],
+      "assetIds": [
+        "AST-M4-010"
+      ],
+      "voiceover": {
+        "audioId": "AUD-M4L3-S03",
+        "audioFile": "/audio/module-04/AUD-M4L3-S03.mp3",
+        "duration": "45 sec",
+        "displayScriptTh": "ทีนี้มาดูจุดที่วิศวกรสับสนที่สุดในชีวิตการทำงาน: ความต่างของ $\\sigma_{\\text{within}}$ กับ $s_{\\text{overall}}$ Sigma Within คำนวณจากค่า Range เฉลี่ยภายในแต่ละ Subgroup (`Rbar หาร d2`) สะท้อนความนิ่งระยะสั้นของเครื่องจักร ส่วน Sigma Overall คำนวณจากทุกชิ้นรวดเดียว จึงรวมความแปรปรวนที่เครื่องไหลหรือเปลี่ยนกะข้ามชั่วโมงเข้าไปด้วย",
+        "ttsCleanTh": "ทีนี้มาดูจุดที่วิศวกรสับสนที่สุดในชีวิตการทำงาน ความต่างของ ซิกม่า วิทอิน กับ เอส โอเวอร์ออล, ซิกม่า วิทอิน คำนวณจากค่า เรนจ์ เฉลี่ยภายในแต่ละ ซับกรุ๊ป หรือ อาร์บาร์ หาร ดีทู สะท้อนความนิ่งระยะสั้นของเครื่องจักร, ส่วน เอส โอเวอร์ออล คำนวณจากทุกชิ้นรวดเดียว จึงรวมความแปรปรวนที่เครื่องไหลหรือเปลี่ยนกะข้ามชั่วโมงเข้าไปด้วย",
+        "enReference": "Within-subgroup sigma estimates short-term machine capability from R-bar over d2, while overall standard deviation includes shifts and drifts across subgroups."
+      },
+      "prevScreenId": "M4L3-S02",
+      "nextScreenId": "M4L3-S04"
+    },
+    {
+      "index": 14,
+      "screenId": "M4L3-S04",
+      "lessonId": "M4-L3",
+      "lessonTitle": "Process Capability Indices — Cp, Cpk, Pp, Ppk",
+      "title": "$P_p$ & $P_{pk}$ (Process Performance) และวิธีวินิจฉัยส่วนต่าง",
+      "markdown": "$$P_p = \\frac{\\text{USL} - \\text{LSL}}{6 s_{\\text{overall}}}, \\qquad P_{pk} = \\min\\left(\\frac{\\text{USL} - \\bar{\\bar{x}}}{3 s_{\\text{overall}}}, \\frac{\\bar{\\bar{x}} - \\text{LSL}}{3 s_{\\text{overall}}}\\right)$$\n\n| เปรียบเทียบ $C_{pk}$ vs $P_{pk}$ | ความหมายเชิงวิศวกรรม | แนวทางแก้ไข |\n|---|---|---|\n| **$C_{pk} \\approx P_{pk}$** (ต่างกัน $< 10\\%$) | กระบวนการ **เสถียร (Stable)** ไม่มี Shift/Drift ระหว่าง Subgroup | หากค่าต่ำให้ลด Common Cause หรือตั้ง Center ใหม่ |\n| **$C_{pk} \\gg P_{pk}$** (เช่น `1.64` vs `1.15`) | กระบวนการ **ไม่เสถียร!** เครื่องดีภายในชั่วโมง แต่ **ไหล/กระโดดข้ามชั่วโมงหรือข้ามกะ** | จับ Special Cause ระหว่าง Subgroup ให้เจอ (เช่น คุมอุณหภูมิ/Tool Wear)! |\n| **$C_p \\gg C_{pk}$** | ความกว้างเครื่องแคบดีแล้ว แต่ **ตั้ง Center เบี้ยว** ไม่ตรง Target | ปรับ Centering (Offset) เข้าหา Target |",
+      "interactiveIds": [],
+      "assetIds": [
+        "AST-M4-011"
+      ],
+      "voiceover": {
+        "audioId": "AUD-M4L3-S04",
+        "audioFile": "/audio/module-04/AUD-M4L3-S04.mp3",
+        "duration": "45 sec",
+        "displayScriptTh": "เมื่อนำ Sigma Overall มาใช้แทน ก็จะได้ Pp และ Ppk หรือดัชนีสมรรถนะระยะยาว วิธีอ่านคู่กันง่ายมาก: ถ้า Cpk กับ Ppk พอๆ กัน แปลว่าเครื่องเสถียรดี แต่ถ้า Cpk สูงลิ่วแต่ Ppk ต่ำเตี้ย แปลว่าเครื่องจักรดีนะ แต่คุมไม่อยู่ — เกิดการไหลหรือเปลี่ยนค่าระหว่างชั่วโมงหรือระหว่างกะ ต้องรีบจับ Special Cause !",
+        "ttsCleanTh": "เมื่อนำ เอส โอเวอร์ออล มาใช้แทน ก็จะได้ พีพี และ พีพีเค หรือดัชนีสมรรถนะระยะยาว, วิธีอ่านคู่กันง่ายมาก ถ้า ซีพีเค กับ พีพีเค พอๆ กัน แปลว่าเครื่องเสถียรดี, แต่ถ้า ซีพีเค สูงลิ่วแต่ พีพีเค ต่ำเตี้ย แปลว่าเครื่องจักรดีนะ แต่คุมไม่อยู่ เกิดการไหลหรือเปลี่ยนค่าระหว่างชั่วโมงหรือระหว่างกะ ต้องรีบจับ สเปเชียล คอส",
+        "enReference": "Pp and Ppk use overall variation. When Cpk and Ppk match, the process is stable; when Cpk far exceeds Ppk, between-subgroup shifts or drifts are degrading real performance."
+      },
+      "prevScreenId": "M4L3-S03",
+      "nextScreenId": "M4L3-S05"
+    },
+    {
+      "index": 15,
+      "screenId": "M4L3-S05",
+      "lessonId": "M4-L3",
+      "lessonTitle": "Process Capability Indices — Cp, Cpk, Pp, Ppk",
+      "title": "Capability to PPM & Sigma Level Conversion",
+      "markdown": "| Capability ($C_{pk}$ Centered) | ความกว้างเทียบ Spec | % ชิ้นงานใน Spec | คาดการณ์ของเสีย (PPM — Parts Per Million) |\n|---|---|---|---|\n| `0.67` | `±2σ` | `95.45%` | `45,500 PPM` |\n| `1.00` | `±3σ` | `99.73%` | `2,700 PPM` |\n| **`1.33`** | **`±4σ`** | **`99.9937%`** | **`63 PPM`** *(ISQC p.354: ขั้นต่ำกระบวนการเดิม)* |\n| **`1.67`** | **`±5σ`** | **`99.99994%`** | **`0.57 PPM`** *(ISQC p.354: critical ใหม่; PPAP ตามข้อกำหนดลูกค้า — ยังไม่ได้ยืนยันจากต้นฉบับ)* |\n| `2.00` | `±6σ` | `99.9999998%` | `0.002 PPM` *(หรือ `3.4 PPM` เมื่อรวม Shift `1.5σ`)* |",
+      "interactiveIds": [],
+      "assetIds": [
+        "AST-M4-012"
+      ],
+      "voiceover": {
+        "audioId": "AUD-M4L3-S05",
+        "audioFile": "/audio/module-04/AUD-M4L3-S05.mp3",
+        "duration": "35 sec",
+        "displayScriptTh": "ตัวเลข Cpk แปลงเป็นอัตราของเสียต่อล้านชิ้น หรือ PPM ได้ทันที `Cpk 1.00` เสีย ~2,700 PPM, `Cpk 1.33` เหลือเพียง 63 PPM, และ `Cpk 1.67` ลดลงเหลือไม่ถึง 1 PPM ยิ่งเพิ่ม Cpk แค่ 0.33 ของเสียลดลงเป็นสิบเท่าเลย!",
+        "ttsCleanTh": "ตัวเลข ซีพีเค แปลงเป็นอัตราของเสียต่อล้านชิ้น หรือ พีพีเอ็ม ได้ทันที, ซีพีเค 1.00 เสียประมาณ 2,700 พีพีเอ็ม, ซีพีเค 1.33 เหลือเพียง 63 พีพีเอ็ม, และ ซีพีเค 1.67 ลดลงเหลือไม่ถึง 1 พีพีเอ็ม ยิ่งเพิ่ม ซีพีเค แค่ 0.33 ของเสียลดลงเป็นสิบเท่าเลย",
+        "enReference": "Capability maps directly to defect rates: Cpk 1.00 yields roughly 2,700 PPM, 1.33 drops to 63 PPM, and 1.67 falls below 1 PPM."
+      },
+      "prevScreenId": "M4L3-S04",
+      "nextScreenId": "M4L3-S06"
+    },
+    {
+      "index": 16,
+      "screenId": "M4L3-S06",
+      "lessonId": "M4-L3",
+      "lessonTitle": "Process Capability Indices — Cp, Cpk, Pp, Ppk",
+      "title": "Worked Step-by-Step Calculation (`n = 5, d2 = 2.326`)",
+      "markdown": "- **โจทย์ตัวอย่าง (จากชุดข้อมูล Workshop):** Spec ความยาวพิน `10.00 ± 0.15 mm` (`LSL = 9.85, USL = 10.15`), เก็บ `20 Subgroups × 5 ชิ้น`:\n  - $\\bar{\\bar{x}} = 10.0182\\text{ mm}$, $\\bar{R} = 0.0623\\text{ mm}$, $s_{\\text{overall}} = 0.0383\\text{ mm}$\n  1. $\\hat{\\sigma}_{\\text{within}} = 0.0623 / 2.326 = 0.0268\\text{ mm}$\n  2. $C_p = (10.15 - 9.85) / (6 \\times 0.0268) = \\mathbf{1.87}$\n  3. $C_{pu} = (10.15 - 10.0182) / (3 \\times 0.0268) = \\mathbf{1.64}$, $C_{pl} = (10.0182 - 9.85) / (3 \\times 0.0268) = 2.09 \\implies C_{pk} = \\mathbf{1.64}$\n  4. $P_p = 0.30 / (6 \\times 0.0383) = \\mathbf{1.31}$, $P_{pk} = (10.15 - 10.0182) / (3 \\times 0.0383) = \\mathbf{1.15}$",
+      "interactiveIds": [],
+      "assetIds": [
+        "AST-M4-013"
+      ],
+      "voiceover": {
+        "audioId": "AUD-M4L3-S06",
+        "audioFile": "/audio/module-04/AUD-M4L3-S06.mp3",
+        "duration": "45 sec",
+        "displayScriptTh": "ลองดูตัวอย่างคำนวณจริง 4 ขั้นตอน สำหรับความยาวพิน `10.00 ± 0.15 mm` กลุ่มละ 5 ชิ้น ใช้ค่าคงที่ `d2 = 2.326` จะได้ `Cp = 1.87, Cpk = 1.64` ดูเผินๆ เหมือนเก่งมาก แต่พอหารด้วย `s_overall` จะเห็นว่า `Ppk` เหลือเพียง `1.15` เท่านั้น",
+        "ttsCleanTh": "ลองดูตัวอย่างคำนวณจริง 4 ขั้นตอน สำหรับความยาวพิน 10.00 บวกลบ 0.15 มิลลิเมตร กลุ่มละ 5 ชิ้น ใช้ค่าคงที่ ดีทู เท่ากับ 2.326, จะได้ ซีพี 1.87 ซีพีเค 1.64 ดูเผินๆ เหมือนเก่งมาก แต่พอหารด้วย เอส โอเวอร์ออล จะเห็นว่า พีพีเค เหลือเพียง 1.15 เท่านั้น",
+        "enReference": "Walk through the four-step calculation using d2 = 2.326 for subgroups of five, revealing how overall drift reduces Cpk 1.64 down to Ppk 1.15."
+      },
+      "prevScreenId": "M4L3-S05",
+      "nextScreenId": "M4L3-S07"
+    },
+    {
+      "index": 17,
+      "screenId": "M4L3-S07",
+      "lessonId": "M4-L3",
+      "lessonTitle": "Process Capability Indices — Cp, Cpk, Pp, Ppk",
+      "title": "Interactive Cp vs Cpk Live Playground",
+      "markdown": "- เลื่อน Slider ปรับ `Mean` และ `SD` ในกรอบ `LSL = 9.85 .. USL = 10.15` ดู `Cp, Cpk, Cpu, Cpl, PPM, Yield %` อัปเดตแบบ Real-time",
+      "interactiveIds": [
+        "INT-M4-L3-01"
+      ],
+      "assetIds": [],
+      "voiceover": {
+        "audioId": "AUD-M4L3-S07",
+        "audioFile": "/audio/module-04/AUD-M4L3-S07.mp3",
+        "duration": "35 sec",
+        "displayScriptTh": "มาลองเล่น Cp vs Cpk Playground ลองเลื่อน Mean ออกจากเป้าหมายแล้วสังเกตดูว่า Cp ไม่ขยับเลย แต่ Cpk ร่วงลงพร้อมค่า PPM ที่พุ่งสูงขึ้นทันที จากนั้นลองลด Sigma เพื่อให้ผ่านเกณฑ์ 1.67 ดู",
+        "ttsCleanTh": "มาลองเล่น ซีพี กับ ซีพีเค เพลย์กราวด์ ลองเลื่อน มีน ออกจากเป้าหมายแล้วสังเกตดูว่า ซีพี ไม่ขยับเลย แต่ ซีพีเค ร่วงลงพร้อมค่า พีพีเอ็ม ที่พุ่งสูงขึ้นทันที จากนั้นลองลด ซิกม่า เพื่อให้ผ่านเกณฑ์ 1.67 ดู",
+        "enReference": "Move the mean and sigma sliders in the playground to see why Cp stays blind to centering while Cpk and PPM respond immediately."
+      },
+      "prevScreenId": "M4L3-S06",
+      "nextScreenId": "M4L3-S08"
+    },
+    {
+      "index": 18,
+      "screenId": "M4L3-S08",
+      "lessonId": "M4-L3",
+      "lessonTitle": "Process Capability Indices — Cp, Cpk, Pp, Ppk",
+      "title": "Interactive Cp/Cpk/Pp/Ppk Diagnostic Match",
+      "markdown": "- วินิจฉัย 4 สถานการณ์จริงของโรงงานจากคู่ค่า `Cp, Cpk, Pp, Ppk`",
+      "interactiveIds": [
+        "INT-M4-L3-02"
+      ],
+      "assetIds": [],
+      "voiceover": {
+        "audioId": "AUD-M4L3-S08",
+        "audioFile": "/audio/module-04/AUD-M4L3-S08.mp3",
+        "duration": "25 sec",
+        "displayScriptTh": "ลองจับคู่รายงานค่า `Cp, Cpk, Pp, Ppk` ทั้ง 4 สถานการณ์ด้านล่างว่าแต่ละเครื่องควรปรับแก้ตรงจุดไหน",
+        "ttsCleanTh": "ลองจับคู่รายงานค่า ซีพี ซีพีเค พีพี พีพีเค ทั้ง 4 สถานการณ์ด้านล่างว่าแต่ละเครื่องควรปรับแก้ตรงจุดไหน",
+        "enReference": "Diagnose these four capability profiles by matching their Cp, Cpk, Pp, and Ppk patterns to the right engineering action."
+      },
+      "prevScreenId": "M4L3-S07",
+      "nextScreenId": "M4L3-S09"
+    },
+    {
+      "index": 19,
+      "screenId": "M4L3-S09",
+      "lessonId": "M4-L3",
+      "lessonTitle": "Process Capability Indices — Cp, Cpk, Pp, Ppk",
+      "title": "Lesson 3 Knowledge Check (`KC-M4-L3`)",
+      "markdown": "- ทบทวน 3 ข้อ (`M4-Q025`, `M4-Q033`, `M4-Q040`)",
+      "interactiveIds": [],
+      "assetIds": [],
+      "voiceover": {
+        "audioId": "AUD-M4L3-S09",
+        "audioFile": "/audio/module-04/AUD-M4L3-S09.mp3",
+        "duration": "20 sec",
+        "displayScriptTh": "ทบทวนความเข้าใจสูตรและการวินิจฉัย Cp, Cpk, Pp, Ppk ด้วยคำถาม 3 ข้อ",
+        "ttsCleanTh": "ทบทวนความเข้าใจสูตรและการวินิจฉัย ซีพี ซีพีเค พีพี พีพีเค ด้วยคำถาม 3 ข้อ",
+        "enReference": "Answer three check questions on capability indices before reviewing AIAG/VDA requirements and JEDEC JESD557C. ---"
+      },
+      "prevScreenId": "M4L3-S08",
+      "nextScreenId": "M4L4-S01"
+    },
+    {
+      "index": 20,
+      "screenId": "M4L4-S01",
+      "lessonId": "M4-L4",
+      "lessonTitle": "AIAG/VDA & JEDEC JESD557C + Capability Workshop",
+      "title": "Prerequisite Gate Before Claiming Capability",
+      "markdown": "- **กฎเหล็ก 3 ด่านก่อนรายงาน $C_p/C_{pk}$:**\n  1. **MSA Ready:** ระบบวัดผ่าน Gage R&R (`%GRR < 10%` หรือตามเกณฑ์ AIAG) — มิฉะนั้น Measurement Error จะกด $C_{pk}$ ต่ำปลอม!\n  2. **Statistical Stability:** ตรวจ Control Chart ก่อน! ถ้ายัง **Unstable** ยังไม่รายงานความสามารถ ($C_p/C_{pk}$) และรีบกำจัด Special Cause — ถ้าลูกค้าบังคับ ให้ติดป้ายว่าเป็น performance ของข้อมูลชุดนั้น ทำนายอนาคตไม่ได้ (AIAG p.132, p.127; ISQC p.363)\n  3. **Normality Check:** ถ้าข้อมูลเบ้ (`p-value < 0.05`) ห้ามใช้สูตร $\\bar{x} \\pm 3\\sigma$ ตรงๆ (ต้องใช้ Box-Cox/Johnson Transformation หรือ Percentile Non-normal Capability)",
+      "interactiveIds": [],
+      "assetIds": [
+        "AST-M4-014"
+      ],
+      "voiceover": {
+        "audioId": "AUD-M4L4-S01",
+        "audioFile": "/audio/module-04/AUD-M4L4-S01.mp3",
+        "duration": "35 sec",
+        "displayScriptTh": "ก่อนจะส่ง Report ค่า Cpk ให้ลูกค้า ต้องผ่าน 3 ด่านบังคับก่อนเสมอ หนึ่ง ระบบวัด (MSA) ต้องแม่น สอง Control Chart ต้องเสถียรก่อน ถ้ายังไม่นิ่ง ยังไม่รายงานความสามารถ หากลูกค้าบังคับ ให้ติดป้ายว่าเป็น performance ของข้อมูลชุดนั้น ทำนายอนาคตไม่ได้ และสาม Normality Test ต้องผ่าน",
+        "ttsCleanTh": "ก่อนจะส่ง รีพอร์ต ค่า ซีพีเค ให้ลูกค้า ต้องผ่าน 3 ด่านบังคับก่อนเสมอ, หนึ่ง ระบบวัด เอ็มเอสเอ ต้องแม่น สอง คอนโทรล ชาร์ท ต้องเสถียรก่อน ถ้ายังไม่นิ่ง ยังไม่รายงานความสามารถ หากลูกค้าบังคับ ให้ติดป้ายว่าเป็น เพอร์ฟอร์แมนซ์ ของข้อมูลชุดนั้น ทำนายอนาคตไม่ได้ และสาม การทดสอบ นอร์มอลิตี้ ต้องผ่าน",
+        "enReference": "Never report capability before verified MSA, statistical stability, and checked normality. If a customer insists on an unstable data set, label it as performance of that data only; it cannot predict the future."
+      },
+      "prevScreenId": "M4L3-S09",
+      "nextScreenId": "M4L4-S02"
+    },
+    {
+      "index": 21,
+      "screenId": "M4L4-S02",
+      "lessonId": "M4-L4",
+      "lessonTitle": "AIAG/VDA & JEDEC JESD557C + Capability Workshop",
+      "title": "เกณฑ์ Capability ตามข้อกำหนดลูกค้า/PPAP (Automotive)",
+      "markdown": "| ช่วงการประเมิน (ตามข้อกำหนดลูกค้า/PPAP (ยังไม่ได้ยืนยันจากต้นฉบับ)) | ดัชนีที่ใช้ | เกณฑ์ (ลูกค้า/PPAP) | การดำเนินการเมื่อไม่ผ่าน |\n|---|---|---|---|\n| **Initial Process Study / PPAP Release** (Short-term 25+ Subgroups / ≥ 100 ชิ้น) | **$P_{pk}$** | **≥ 1.67** (ผ่าน)<br>`1.33 – 1.67` (มีเงื่อนไข)<br>`< 1.33` (ไม่ผ่าน) | ถ้า `1.33–1.67` หรือ `< 1.33`: ต้องทำ Containment (เช่น 100% Sorting / Poka-Yoke) + Corrective Action Plan ส่งลูกค้าอนุมัติ |\n| **Ongoing Production Monitoring** (กระบวนการเดินเสถียรแล้ว) | **$C_{pk}$** | **≥ 1.33** (ทั่วไป)<br>**≥ 1.67** (CC / SC สำคัญ) | ปรับปรุง Centering / ลดความแปรปรวน + คงความถี่ SPC ใน Control Plan |\n\n- **เกณฑ์อ้างอิงจากตำรา** — ISQC p.354: กระบวนการเดิม `1.33` · กระบวนการใหม่หรือ critical เดิม `1.50` · critical ใหม่ `1.67` · สเปกด้านเดียว `1.25 / 1.45 / 1.60`",
+      "interactiveIds": [],
+      "assetIds": [
+        "AST-M4-015"
+      ],
+      "voiceover": {
+        "audioId": "AUD-M4L4-S02",
+        "audioFile": "/audio/module-04/AUD-M4L4-S02.mp3",
+        "duration": "40 sec",
+        "displayScriptTh": "เกณฑ์ในอุตสาหกรรมยานยนต์ให้ยึด ข้อกำหนดลูกค้าหรือ PPAP (หลักสูตรยังไม่ได้ยืนยันจากต้นฉบับ) ตัวอย่างเช่น ช่วงขออนุมัติผลิตใหม่ต้องได้ `Ppk ≥ 1.67` หากอยู่ระหว่าง `1.33–1.67` ต้องมีแผนคัดกรองหรือแก้ไข ส่วนช่วงเดินผลิตประจำคุมให้ได้ `Cpk ≥ 1.33`",
+        "ttsCleanTh": "เกณฑ์ในอุตสาหกรรมยานยนต์ให้ยึดข้อกำหนดลูกค้าหรือ พีแพ็ป ซึ่งหลักสูตรยังไม่ได้ยืนยันจากต้นฉบับ, ตัวอย่างเช่น ช่วงขออนุมัติผลิตใหม่ต้องได้ พีพีเค มากกว่าหรือเท่ากับ 1.67, หากอยู่ระหว่าง 1.33 ถึง 1.67 ต้องมีแผนคัดกรองหรือแก้ไข ส่วนช่วงเดินผลิตประจำคุมให้ได้ ซีพีเค มากกว่าหรือเท่ากับ 1.33",
+        "enReference": "Acceptance limits follow the customer or PPAP requirement (not verified against the source here), for example Ppk at least 1.67 for initial studies and Cpk at least 1.33 for ongoing stable production."
+      },
+      "prevScreenId": "M4L4-S01",
+      "nextScreenId": "M4L4-S03"
+    },
+    {
+      "index": 22,
+      "screenId": "M4L4-S03",
+      "lessonId": "M4-L4",
+      "lessonTitle": "AIAG/VDA & JEDEC JESD557C + Capability Workshop",
+      "title": "JEDEC `JESD557C`: สิ่งที่มาตรฐานระบุ",
+      "markdown": "- **JEDEC `JESD557C` (*Statistical Process Control Systems*):** ประเด็นที่ใช้ในหลักสูตรนี้\n- **p.8 — นิยาม σ ของ $C_p/C_{pk}$:** ใช้ `ST` = SD ของข้อมูลดิบทั้งหมด (ใกล้ $P_p/P_{pk}$ ของ AIAG) ไม่ใช่ $\\bar{R}/d_2$ และต้องระบุนิยามที่ใช้เมื่อรายงาน\n- **p.6 — $C_{pk}$ target:** ผู้ผลิตกำหนดเองตามระดับความสำคัญของคุณลักษณะ\n- **p.7 — เส้นควบคุมของ mean chart:** ใช้ SD ของค่าเฉลี่ยกลุ่ม (p.14 ให้วิธีทางเลือก)\n- **p.9 — เมื่อออกนอกการควบคุม:** ต้องมี **OCAP (Out-of-Control Action Plan)** สืบหาสาเหตุ และแก้ไขตามความเหมาะสม\n- **ข้อมูลไม่ปกติ (p.8):** มาตรฐานระบุแนวทาง log-normal และ quantile — ตรวจ Normality ก่อนคำนวณเสมอ\n- **สเปกด้านเดียว:** เช่น Wire Bond Pull (`LSL only → Cpl`), Leakage Current (`USL only → Cpu`)",
+      "interactiveIds": [],
+      "assetIds": [
+        "AST-M4-016"
+      ],
+      "voiceover": {
+        "audioId": "AUD-M4L4-S03",
+        "audioFile": "/audio/module-04/AUD-M4L4-S03.mp3",
+        "duration": "50 sec",
+        "displayScriptTh": "ทีนี้มาดูมาตรฐาน JEDEC `JESD557C` มาตรฐานให้ ผู้ผลิตกำหนด Cpk target เอง ตามความสำคัญของคุณลักษณะ ส่วน Cp และ Cpk ใช้ SD ของข้อมูลดิบทั้งหมด และต้องระบุนิยามที่ใช้เมื่อรายงาน เส้นควบคุมของกราฟค่าเฉลี่ยใช้ SD ของค่าเฉลี่ยกลุ่ม และเมื่อออกนอกการควบคุมต้องมี OCAP และสืบหาสาเหตุ",
+        "ttsCleanTh": "ทีนี้มาดูมาตรฐาน เจเด็ค เจอีเอสดี 557 ซี, มาตรฐานให้ผู้ผลิตกำหนดเป้า ซีพีเค เองตามความสำคัญของคุณลักษณะ ส่วน ซีพี และ ซีพีเค ใช้ เอสดี ของข้อมูลดิบทั้งหมด และต้องระบุนิยามที่ใช้เมื่อรายงาน, เส้นควบคุมของกราฟค่าเฉลี่ยใช้ เอสดี ของค่าเฉลี่ยกลุ่ม และเมื่อออกนอกการควบคุมต้องมี โอแค็ป และสืบหาสาเหตุ",
+        "enReference": "JEDEC JESD557C lets the manufacturer set Cpk targets by criticality, defines Cp and Cpk with the standard deviation of all raw data (state the definition when reporting), bases mean-chart limits on the standard deviation of subgroup means, and requires an OCAP and cause investigation."
+      },
+      "prevScreenId": "M4L4-S02",
+      "nextScreenId": "M4L4-S04"
+    },
+    {
+      "index": 23,
+      "screenId": "M4L4-S04",
+      "lessonId": "M4-L4",
+      "lessonTitle": "AIAG/VDA & JEDEC JESD557C + Capability Workshop",
+      "title": "$C_{pk}$ ของ JEDEC เทียบ AIAG: ชื่อเหมือนกัน นิยาม σ ต่างกัน",
+      "markdown": "- **คำถามยอดฮิตของวิศวกร: \"$C_{pk}$ ของ JEDEC ต่างจาก $C_{pk}$ ของ AIAG อย่างไร?\"**\n  - **ชื่อดัชนีเหมือนกัน แต่นิยาม σ ต่างกัน:** AIAG ใช้ $\\hat{\\sigma}_{\\text{within}} = \\bar{R}/d_2$ กับ $C_p/C_{pk}$ ส่วน **JESD557C p.8** ใช้ `ST` = SD ของข้อมูลดิบทั้งหมด (ใกล้ $P_p/P_{pk}$ ของ AIAG)\n  - **เวลารายงาน:** ต้องระบุนิยาม σ ที่ใช้ (p.8) เพราะข้อมูลชุดเดียวกันอาจได้ค่า $C_{pk}$ ต่างกันตามนิยาม\n\n| มิติเปรียบเทียบ | AIAG (Automotive) | JEDEC `JESD557C` |\n|---|---|---|\n| **σ ของ $C_p / C_{pk}$** | $\\hat{\\sigma}_{\\text{within}} = \\bar{R}/d_2$ | `ST` = SD ของข้อมูลดิบทั้งหมด (p.8) |\n| **เกณฑ์ $C_{pk}$** | ตามข้อกำหนดลูกค้า/PPAP (ยังไม่ได้ยืนยันจากต้นฉบับ) | ผู้ผลิตกำหนด target เองตามความสำคัญ (p.6) |\n| **เส้นควบคุม mean chart** | จาก $\\bar{R}$ หรือ $\\bar{S}$ ภายในกลุ่ม | SD ของค่าเฉลี่ยกลุ่ม (p.7; p.14 วิธีทางเลือก) |\n| **ข้อมูลไม่ปกติ** | ตรวจ Normality / Transform ก่อนคำนวณ | log-normal และ quantile (p.8) |\n| **เมื่อออกนอกการควบคุม / ไม่ผ่านเกณฑ์** | Containment + Action Plan ตามข้อกำหนดลูกค้า | OCAP + สืบสาเหตุ + แก้ไขตามความเหมาะสม (p.9) |\n\n- **เกณฑ์อ้างอิง** — ISQC p.354: กระบวนการเดิม `1.33` · กระบวนการใหม่หรือ critical เดิม `1.50` · critical ใหม่ `1.67` · สเปกด้านเดียว `1.25 / 1.45 / 1.60`\n- **Traffic Light (ตามข้อกำหนดลูกค้า/PPAP (ยังไม่ได้ยืนยันจากต้นฉบับ)):** **`≥ 1.67` (Release / Green)** | **`1.33 – 1.66` (Conditional: Containment + Action / Amber)** | **`< 1.33` (Hold / Reject & OCAP / Red)**",
+      "interactiveIds": [],
+      "assetIds": [
+        "AST-M4-017"
+      ],
+      "voiceover": {
+        "audioId": "AUD-M4L4-S04",
+        "audioFile": "/audio/module-04/AUD-M4L4-S04.mp3",
+        "duration": "45 sec",
+        "displayScriptTh": "หลายคนสงสัยว่า Cpk ของ JEDEC ต่างจาก Cpk ของ AIAG อย่างไร? คำตอบคือ ชื่อดัชนีเหมือนกัน แต่นิยาม σ ต่างกัน AIAG ใช้ σ ภายในกลุ่มจาก R̄/d2 ส่วน JESD557C ใช้ SD ของข้อมูลดิบทั้งหมด ซึ่งใกล้กับ Ppk ของ AIAG จึงต้องระบุนิยามทุกครั้งที่รายงาน ส่วนไฟจราจรตามข้อกำหนดลูกค้า: เขียว `≥ 1.67`, เหลือง `1.33–1.66` คัดกรองและปรับปรุง, และ แดง `< 1.33` หยุดตาม OCAP",
+        "ttsCleanTh": "หลายคนสงสัยว่า ซีพีเค ของ เจเด็ค ต่างจาก ซีพีเค ของ เอไอเอจี อย่างไร, คำตอบคือ ชื่อดัชนีเหมือนกัน แต่นิยาม ซิกม่า ต่างกัน เอไอเอจี ใช้ ซิกม่า ภายในกลุ่มจาก อาร์บาร์ หาร ดีสอง ส่วน เจอีเอสดี 557 ซี ใช้ เอสดี ของข้อมูลดิบทั้งหมด ซึ่งใกล้กับ พีพีเค ของ เอไอเอจี, จึงต้องระบุนิยามทุกครั้งที่รายงาน, ส่วนไฟจราจรตามข้อกำหนดลูกค้า สีเขียว มากกว่าหรือเท่ากับ 1.67 สีเหลือง 1.33 ถึง 1.66 คัดกรองและปรับปรุง และ สีแดง น้อยกว่า 1.33 หยุดตาม โอแค็ป",
+        "enReference": "JEDEC and AIAG use the same index names but different sigma definitions: AIAG uses within-subgroup sigma from R-bar over d2, JESD557C uses the standard deviation of all raw data. State the definition when reporting; the traffic-light limits follow customer requirements."
+      },
+      "prevScreenId": "M4L4-S03",
+      "nextScreenId": "M4L4-S05"
+    },
+    {
+      "index": 24,
+      "screenId": "M4L4-S05",
+      "lessonId": "M4-L4",
+      "lessonTitle": "AIAG/VDA & JEDEC JESD557C + Capability Workshop",
+      "title": "Interactive Release Gate Decision Simulator",
+      "markdown": "- สวมบทบาท Supplier Quality / Process Release Engineer ตัดสินผล Process Study 5 เคสจริงตามเกณฑ์ตามข้อกำหนดลูกค้า/PPAP (ยังไม่ได้ยืนยันจากต้นฉบับ)",
+      "interactiveIds": [
+        "INT-M4-L4-01"
+      ],
+      "assetIds": [],
+      "voiceover": {
+        "audioId": "AUD-M4L4-S05",
+        "audioFile": "/audio/module-04/AUD-M4L4-S05.mp3",
+        "duration": "25 sec",
+        "displayScriptTh": "ลองสวมบทบาท Engineer ตรวจอนุมัติกระบวนการ 5 เคสจริงด้านล่าง ดูว่าจะกด Approve, Conditional, หรือ Hold",
+        "ttsCleanTh": "ลองสวมบทบาท เอนจิเนียร์ ตรวจอนุมัติกระบวนการ 5 เคสจริงด้านล่าง ดูว่าจะกดอนุมัติ มีเงื่อนไข หรือสั่งหยุด",
+        "enReference": "Act as the release engineer and evaluate five capability study reports against customer and PPAP requirements."
+      },
+      "prevScreenId": "M4L4-S04",
+      "nextScreenId": "M4L4-S06"
+    },
+    {
+      "index": 25,
+      "screenId": "M4L4-S06",
+      "lessonId": "M4-L4",
+      "lessonTitle": "AIAG/VDA & JEDEC JESD557C + Capability Workshop",
+      "title": "Workshop: คำนวณ $C_p / C_{pk} / P_p / P_{pk}$ จากข้อมูลจริง",
+      "markdown": "- **ไฟล์ข้อมูล:** [data/workshop_m4_capability_subgroups.csv](data/workshop_m4_capability_subgroups.csv) (`100` ชิ้น, `20 Subgroups × 5 ชิ้น`, Spec `10.00 ± 0.15 mm`)\n- **ภารกิจ:** คำนวณ $\\bar{\\bar{x}}, \\bar{R}, \\hat{\\sigma}_{\\text{within}}, s_{\\text{overall}}, C_p, C_{pk}, P_p, P_{pk}$ และตัดสินตามเกณฑ์ `>= 1.67` ตามข้อกำหนดลูกค้า/PPAP (ยังไม่ได้ยืนยันจากต้นฉบับ) พร้อมเปรียบเทียบช่วง Day/Early (`SG-01..14`) vs ช่วง Night Drift (`SG-15..20`)",
+      "interactiveIds": [
+        "INT-M4-L4-02"
+      ],
+      "assetIds": [],
+      "voiceover": {
+        "audioId": "AUD-M4L4-S06",
+        "audioFile": "/audio/module-04/AUD-M4L4-S06.mp3",
+        "duration": "45 sec",
+        "displayScriptTh": "ถึงเวลา Workshop ประจำ Module 4 เรามีชุดข้อมูลความยาว Pin 100 ชิ้น แบ่งเป็น 20 Subgroups กลุ่มละ 5 ชิ้น ลองคำนวณค่า `Cp, Cpk, Pp, Ppk` แล้วตัดสินตามข้อกำหนดลูกค้า/PPAP และหาสาเหตุที่แท้จริงในข้อมูลชุดนี้",
+        "ttsCleanTh": "ถึงเวลา เวิร์คช็อป ประจำ โมดูล 4, เรามีชุดข้อมูลความยาวพิน 100 ชิ้น แบ่งเป็น 20 ซับกรุ๊ป กลุ่มละ 5 ชิ้น ลองคำนวณค่า ซีพี ซีพีเค พีพี พีพีเค แล้วตัดสินตามข้อกำหนดลูกค้าหรือ พีแพ็ป และหาสาเหตุที่แท้จริงในข้อมูลชุดนี้",
+        "enReference": "Analyze the 100-part pin length dataset across 20 subgroups, calculate Cp, Cpk, Pp, and Ppk, and make the process release decision."
+      },
+      "prevScreenId": "M4L4-S05",
+      "nextScreenId": "M4L4-S07"
+    },
+    {
+      "index": 26,
+      "screenId": "M4L4-S07",
+      "lessonId": "M4-L4",
+      "lessonTitle": "AIAG/VDA & JEDEC JESD557C + Capability Workshop",
+      "title": "Workshop Solution & Diagnosis",
+      "markdown": "- **รวม 20 Subgroups:** `Cp = 1.87`, `Cpk = 1.64` vs `Pp = 1.31`, **`Ppk = 1.15` (FAIL!)** *(ข้อมูลยังไม่เสถียร — เป็น performance ของข้อมูลชุดนี้ ทำนายอนาคตไม่ได้)*\n- **วินิจฉัย:** เครื่องจักรมีความสามารถภายในกลุ่มดีมาก (`Cp = 1.87`) แต่ช่วง `SG-15..20` ค่าเฉลี่ยไหลขึ้น `+0.060 mm` ทำให้ `s_overall` พุ่งจาก `0.0268` เป็น `0.0383` จน `Ppk` ร่วงลงมาที่ `1.15`!\n- **เมื่อแก้ Drift (ดูเฉพาะช่วงเสถียร `SG-01..14`):** `Cp = 1.83`, `Cpk = 1.83`, `Ppk = 1.93` → สูงกว่า `1.67` แต่เป็น **ค่าเบื้องต้น** ดูเฉลยละเอียดใน [07_workshop_guide.md](07_workshop_guide.md)\n- **$\\bar{X}$ Chart (เส้นจาก 20 กลุ่ม: `LCL 9.9822` – `UCL 10.0542`):** `SG-07` (`9.9696`) หลุด LCL และ `SG-15, 16, 18, 19, 20` หลุด UCL\n- **เส้นจาก 14 กลุ่ม (`SG-01..14`):** `SG-07` อยู่ในเส้น แต่ 14 กลุ่มน้อยกว่า 25 กลุ่ม (AIAG p.57) → `Cpk 1.83` / `Ppk 1.93` เป็น **ค่าเบื้องต้น**",
+      "interactiveIds": [],
+      "assetIds": [
+        "AST-M4-018"
+      ],
+      "voiceover": {
+        "audioId": "AUD-M4L4-S07",
+        "audioFile": "/audio/module-04/AUD-M4L4-S07.mp3",
+        "duration": "40 sec",
+        "displayScriptTh": "มาดูเฉลยกัน รวม 20 กลุ่มได้ `Cp 1.87, Cpk 1.64` แต่ `Ppk` ร่วงลงมาที่ `1.15` ไม่ผ่านเกณฑ์! ต้นเหตุเกิดจากกะดึกช่วง `SG-15` ถึง `20` ขนาดพินไหลขึ้น `+0.060 มิลลิเมตร` พอแก้การไหลตรงนี้ได้ `Ppk` จะพุ่งขึ้นเป็น `1.93` ซึ่งยังเป็น ค่าเบื้องต้น เพราะมีเพียง 14 กลุ่ม",
+        "ttsCleanTh": "มาดูเฉลยกัน, รวม 20 กลุ่มได้ ซีพี 1.87 ซีพีเค 1.64 แต่ พีพีเค ร่วงลงมาที่ 1.15 ไม่ผ่านเกณฑ์, ต้นเหตุเกิดจากกะดึกช่วง เอสจี 15 ถึง 20 ขนาดพินไหลขึ้น 0.060 มิลลิเมตร พอแก้การไหลตรงนี้ได้ พีพีเค จะพุ่งขึ้นเป็น 1.93 ซึ่งยังเป็นค่าเบื้องต้น เพราะมีเพียง 14 กลุ่ม",
+        "enReference": "The overall study shows Cpk 1.64 but Ppk 1.15—failing release due to a +0.060 mm shift in subgroups 15–20. Using only the stable subgroups, Ppk is 1.93, a preliminary value from 14 subgroups."
+      },
+      "prevScreenId": "M4L4-S06",
+      "nextScreenId": "M4L4-S08"
+    },
+    {
+      "index": 27,
+      "screenId": "M4L4-S08",
+      "lessonId": "M4-L4",
+      "lessonTitle": "AIAG/VDA & JEDEC JESD557C + Capability Workshop",
+      "title": "Module 4 Final Assessment (`EXAM-M4`)",
+      "markdown": "- สอบประมวลผลสุ่ม **20 ข้อ** จากคลัง [06_assessment_bank.md](06_assessment_bank.md) (`M4-Q001`–`M4-Q060`) | เกณฑ์ผ่าน **80% (`16/20`)**",
+      "interactiveIds": [],
+      "assetIds": [],
+      "voiceover": {
+        "audioId": "AUD-M4L4-S08",
+        "audioFile": "/audio/module-04/AUD-M4L4-S08.mp3",
+        "duration": "25 sec",
+        "displayScriptTh": "ยินดีด้วย ตอนนี้คุณเชื่อม VOP, VOC, Cp, Cpk, Pp, Ppk และมาตรฐาน AIAG/JEDEC ได้ครบถ้วนแล้ว ทำแบบทดสอบ 20 ข้อให้ผ่าน 80% แล้วไปเข้าสู่หัวใจหลักใน Module 5 เรื่อง SPC Concept กัน!",
+        "ttsCleanTh": "ยินดีด้วย ตอนนี้คุณเชื่อม วีโอพี วีโอซี ซีพี ซีพีเค พีพี พีพีเค และมาตรฐาน เอไอเอจี กับ เจเด็ค ได้ครบถ้วนแล้ว, ทำแบบทดสอบ 20 ข้อให้ผ่าน 80 เปอร์เซ็นต์ แล้วไปเข้าสู่หัวใจหลักใน โมดูล 5 เรื่อง เอสพีซี คอนเซปต์ กัน",
+        "enReference": "Congratulations! Complete the 20-question final exam with 80% or higher to advance into Module 5: SPC Concept and Methodology. ---"
+      },
+      "prevScreenId": "M4L4-S07",
+      "nextScreenId": null
+    }
+  ],
+  "questions": [
+    {
+      "id": "M4-Q001",
+      "lo": "LO-M4-01",
+      "bloom": "Understand",
+      "difficulty": "Easy",
+      "type": "MC",
+      "question": "ประโยค *\"Stable ≠ Capable\"* ในงานคุณภาพหมายความว่าอย่างไร",
+      "choices": {
+        "A": "กระบวนการที่นิ่งจะไม่มีของเสียเลย 100%",
+        "B": "**กระบวนการที่เดินนิ่งเสถียรทางสถิติ อาจยังผลิตชิ้นงานหลุดสเปกลูกค้าได้หากความแปรปรวนกว้างเกินไปหรือตั้ง Center ผิดที่**",
+        "C": "ห้ามใช้ Control Chart กับเครื่องจักรที่นิ่ง",
+        "D": "ค่า VOP กับ VOC เป็นตัวเลขเดียวกันเสมอ"
+      },
+      "correct": "B",
+      "explanation": "Stability วัดจาก Control Chart (Common Cause only) ส่วน Capability เทียบกับ Spec ลูกค้า ดังนั้นนิ่งแต่อยู่นอก Spec ย่อมเกิดได้"
+    },
+    {
+      "id": "M4-Q002",
+      "lo": "LO-M4-01",
+      "bloom": "Remember",
+      "difficulty": "Easy",
+      "type": "MC",
+      "question": "**Voice of Process (VOP)** ใช้ช่วงกว้างกี่ซิกม่าเป็นตัวแทนความสามารถธรรมชาติของเครื่องจักร (ครอบคลุม `99.73%`)",
+      "choices": {
+        "A": "`±1σ` (`2σ`)",
+        "B": "`±2σ` (`4σ`)",
+        "C": "**`±3σ` (`6σ`)**",
+        "D": "`±6σ` (`12σ`)"
+      },
+      "correct": "C",
+      "explanation": "ตามมาตรฐานสากล Natural Process Spread หรือ VOP คือ $\\mu \\pm 3\\sigma$ รวมความกว้าง `6σ`"
+    },
+    {
+      "id": "M4-Q003",
+      "lo": "LO-M4-01",
+      "bloom": "Remember",
+      "difficulty": "Easy",
+      "type": "MC",
+      "question": "**Voice of Customer (VOC)** ในงานผลิตถูกกำหนดโดยสิ่งใด",
+      "choices": {
+        "A": "ค่า Control Limits บน $\\bar{X}$-$R$ Chart",
+        "B": "**แบบวิศวกรรม (Engineering Drawing) เช่น `Target, LSL, USL`**",
+        "C": "ความสึกหรอของมีดกลึง",
+        "D": "อัตราการป้อนวัตถุดิบ"
+      },
+      "correct": "B",
+      "explanation": "VOC สะท้อนข้อกำหนดและ Tolerance ที่ลูกค้าและแบบวิศวกรรมยอมรับได้"
+    },
+    {
+      "id": "M4-Q004",
+      "lo": "LO-M4-01",
+      "bloom": "Understand",
+      "difficulty": "Medium",
+      "type": "MC",
+      "question": "เหตุใดจึง **ห้ามนำเส้น Specification Limits (`USL/LSL`) ของลูกค้ามาใช้เป็น Control Limits** บน Control Chart",
+      "choices": {
+        "A": "เพราะลูกค้าไม่ให้เปิดเผย Drawing",
+        "B": "**เพราะ Spec เป็นเสียงของลูกค้าสำหรับชิ้นงานรายชิ้น ไม่ได้คำนวณจากพฤติกรรมจริงของกระบวนการและ $\\sqrt{n}$ ของ Subgroup**",
+        "C": "เพราะเส้น Spec แคบกว่า Control Limit เสมอ",
+        "D": "เพราะ Excel วาดเส้นประไม่ได้"
+      },
+      "correct": "B",
+      "explanation": "Control Limits คำนวณจาก VOP ($\\bar{X}, \\bar{R}$) เพื่อดักจับ Special Cause ขณะที่ Spec ใช้ตรวจชิ้นงาน Pass/Fail"
+    },
+    {
+      "id": "M4-Q005",
+      "lo": "LO-M4-01",
+      "bloom": "Understand",
+      "difficulty": "Medium",
+      "type": "MC",
+      "question": "ใน 4-Quadrant Matrix สถานะใดเรียกว่า **Ideal State**",
+      "choices": {
+        "A": "Unstable & Capable",
+        "B": "Stable & Incapable",
+        "C": "**Stable & Capable**",
+        "D": "Unstable & Incapable"
+      },
+      "correct": "C",
+      "explanation": "กระบวนการที่มีเฉพาะ Common Cause (Stable) และ VOP แคบกว่า VOC อย่างเหมาะสมคือสถานะอุดมคติ"
+    },
+    {
+      "id": "M4-Q006",
+      "lo": "LO-M4-01",
+      "bloom": "Analyze",
+      "difficulty": "Medium",
+      "type": "MC",
+      "question": "เครื่องกลึง CNC เดินนิ่งมาก ไม่มีจุด Out of Control เลยตลอดเดือน แต่ **ผลิตชิ้นงานตกสเปกอย่างสม่ำเสมอ 15% ทุกวัน** เครื่องนี้อยู่ใน Quadrant ใดและต้องแก้อย่างไร",
+      "choices": {
+        "A": "Ideal State — ปล่อยเดินต่อได้เลย",
+        "B": "**Predictable Scrap (Stable & Incapable) — ต้องปรับ Centering หรือปรับปรุงระบบ 5M1E เพื่อลด $\\sigma$**",
+        "C": "Brink of Chaos — แค่ลดขนาดตัวอย่าง",
+        "D": "Firefighting — รอให้พังก่อน"
+      },
+      "correct": "B",
+      "explanation": "เครื่องเสถียรแล้ว จึงเป็นปัญหา Common Cause ที่ระบบหรือการตั้งค่า Offset ไม่ใช่การไล่ดับไฟรายจุด"
+    },
+    {
+      "id": "M4-Q007",
+      "lo": "LO-M4-01",
+      "bloom": "Analyze",
+      "difficulty": "Hard",
+      "type": "MC",
+      "question": "กระบวนการหนึ่งได้ชิ้นงานผ่าน Spec 100% ในสัปดาห์นี้ แต่บน Control Chart พบจุด **Out-of-Control กระโดดขึ้นลงข้ามกะ** สถานะนี้คือ Quadrant ใด",
+      "choices": {
+        "A": "Ideal State",
+        "B": "Predictable Scrap",
+        "C": "**Brink of Chaos (Unstable & Temporarily In-Spec) — ห้ามวางใจ ต้องหา Special Cause ทันที**",
+        "D": "World-Class Six Sigma"
+      },
+      "correct": "C",
+      "explanation": "เมื่อกระบวนการไม่เสถียร เราไม่สามารถคาดเดาอนาคตได้ วันพรุ่งนี้ Special Cause อาจดันชิ้นงานหลุด Spec ได้ทุกเมื่อ"
+    },
+    {
+      "id": "M4-Q008",
+      "lo": "LO-M4-01",
+      "bloom": "Understand",
+      "difficulty": "Easy",
+      "type": "MC",
+      "question": "สถานะที่อันตรายที่สุดใน 4-Quadrant Matrix (\"ทั้งไม่นิ่งและผลิตของเสียตก Spec\") เรียกว่าอะไร",
+      "choices": {
+        "A": "Ideal State",
+        "B": "Predictable Scrap",
+        "C": "Brink of Chaos",
+        "D": "**Firefighting (Unstable & Incapable)**"
+      },
+      "correct": "D",
+      "explanation": "สถานะ Firefighting ต้องหยุดควบคุมสถานการณ์ คัดแยก Containment และหา Special Cause ก่อนเป็นอันดับแรก"
+    },
+    {
+      "id": "M4-Q009",
+      "lo": "LO-M4-01",
+      "bloom": "Evaluate",
+      "difficulty": "Hard",
+      "type": "MC",
+      "question": "หากเครื่องจักรอยู่ในสถานะ **ไม่เสถียร (Unstable) และไม่ผ่านสเปก (Incapable)** ลำดับที่ถูกต้องทางวิศวกรรมคือข้อใด",
+      "choices": {
+        "A": "ปรับปรุงลด Tolerance ลูกค้าก่อน",
+        "B": "คำนวณ $C_{pk}$ ส่งลูกค้าทันที",
+        "C": "**สร้างความเสถียร (Stabilize / กำจัด Special Cause) ก่อน แล้วจึงค่อยลดความแปรปรวนเพื่อให้ Capable**",
+        "D": "ซื้อเครื่องวัดใหม่ที่มีทศนิยม 10 ตำแหน่ง"
+      },
+      "correct": "C",
+      "explanation": "กฎหลักของ Deming & Shewhart คือ Stabilize Before Improving Capability เพราะข้อมูลที่ไม่นิ่งทำนายอนาคตไม่ได้"
+    },
+    {
+      "id": "M4-Q010",
+      "lo": "LO-M4-01",
+      "bloom": "Remember",
+      "difficulty": "Easy",
+      "type": "MC",
+      "question": "ตัวแทนความกว้างของ Voice of Customer (Tolerance Width) เท่ากับสูตรใด",
+      "choices": {
+        "A": "`USL + LSL`",
+        "B": "**`USL − LSL`**",
+        "C": "`3 × σ`",
+        "D": "`Mean / SD`"
+      },
+      "correct": "B",
+      "explanation": "Tolerance Width คือระยะห่างทั้งหมดระหว่างขอบบนและขอบล่าง (`USL − LSL`)"
+    },
+    {
+      "id": "M4-Q011",
+      "lo": "LO-M4-01",
+      "bloom": "Apply",
+      "difficulty": "Medium",
+      "type": "MC",
+      "question": "เครื่องปั๊มโลหะมี $\\mu = 10.00\\text{ mm}$ และ $\\sigma = 0.04\\text{ mm}$ ความกว้างธรรมชาติ (**VOP = `6σ`**) เท่ากับเท่าใด",
+      "choices": {
+        "A": "`0.04 mm`",
+        "B": "`0.12 mm`",
+        "C": "**`0.24 mm`**",
+        "D": "`0.40 mm`"
+      },
+      "correct": "C",
+      "explanation": "VOP = $6\\sigma = 6 \\times 0.04 = 0.24\\text{ mm}$"
+    },
+    {
+      "id": "M4-Q012",
+      "lo": "LO-M4-01",
+      "bloom": "Understand",
+      "difficulty": "Medium",
+      "type": "TF",
+      "question": "เมื่อปรับ Offset เครื่องจักร 1 ครั้งแล้วเครื่องยังกว้างเท่าเดิม ค่าความกว้าง VOP (`6σ`) จะยังไม่ลดลง จนกว่าจะลด Common Cause Variation",
+      "choices": {
+        "A": "**ถูก (True)**",
+        "B": "ผิด (False)",
+        "C": "-",
+        "D": "-"
+      },
+      "correct": "A",
+      "explanation": "การเลื่อน Offset เปลี่ยนแค่ตำแหน่ง Center ($\\mu$) ไม่ได้ทำให้ส่วนเบี่ยงเบนมาตรฐาน ($\\sigma$) แคบลง"
+    },
+    {
+      "id": "M4-Q013",
+      "lo": "LO-M4-02",
+      "bloom": "Understand",
+      "difficulty": "Easy",
+      "type": "MC",
+      "question": "แนวคิด **Taguchi Loss Function** แตกต่างจากแนวคิด Goalpost (Traditional View) อย่างไร",
+      "choices": {
+        "A": "Goalpost ดีกว่าเพราะประหยัดที่สุด",
+        "B": "**Taguchi มองว่าแม้ชิ้นงานยังอยู่ภายใน USL/LSL แต่ยิ่งเบี่ยงออกจาก Target ความสูญเสียทางคุณภาพยิ่งเพิ่มขึ้นแบบกำลังสอง**",
+        "C": "Taguchi บอกว่าไม่มีความสูญเสียตราบใดที่ไม่หลุด USL",
+        "D": "Taguchi ใช้ได้เฉพาะงานซอฟต์แวร์"
+      },
+      "correct": "B",
+      "explanation": "ชิ้นงานที่ขอบสเปก (เช่น `10.149 mm` vs `10.00 mm`) ยังสร้างปัญหาในการประกอบ/ความทนทานจึงต้องมุ่ง On-Target"
+    },
+    {
+      "id": "M4-Q014",
+      "lo": "LO-M4-02",
+      "bloom": "Remember",
+      "difficulty": "Easy",
+      "type": "MC",
+      "question": "Spec ประเภทใดถือเป็น **Two-Sided (Bilateral) Specification**",
+      "choices": {
+        "A": "Wire Bond Pull Force $\\ge 5.0\\text{ gf}$",
+        "B": "Leakage Current $\\le 100\\text{ nA}$",
+        "C": "**Pin Length `10.00 ± 0.15 mm` (`LSL = 9.85, USL = 10.15`)**",
+        "D": "ความหนาผิวเคลือบอย่างน้อย `5 µm`"
+      },
+      "correct": "C",
+      "explanation": "Bilateral spec มีทั้งขอบล่าง (LSL) และขอบบน (USL) ชัดเจน"
+    },
+    {
+      "id": "M4-Q015",
+      "lo": "LO-M4-02",
+      "bloom": "Apply",
+      "difficulty": "Medium",
+      "type": "MC",
+      "question": "ข้อกำหนด **Wire Bond Pull Force ขั้นต่ำ `5.0 gf` ($\\ge 5.0\\text{ gf}$)** เป็น Spec ลักษณะใดและคำนวณดัชนีใดได้",
+      "choices": {
+        "A": "2-Sided — คำนวณได้ทั้ง $C_p$ และ $C_{pk}$",
+        "B": "**Unilateral (LSL Only) — ไม่มีค่า $C_p$ ใช้เฉพาะ $C_{pl}$ (`Cpk = Cpl`)**",
+        "C": "Unilateral (USL Only) — ใช้ $C_{pu}$",
+        "D": "หาค่า Capability ไม่ได้เลย"
+      },
+      "correct": "B",
+      "explanation": "เมื่อมีขอบล่างเพียงด้านเดียว จึงหาความกว้าง `USL - LSL` สำหรับ $C_p$ ไม่ได้ ต้องใช้ $C_{pl}$"
+    },
+    {
+      "id": "M4-Q016",
+      "lo": "LO-M4-02",
+      "bloom": "Apply",
+      "difficulty": "Medium",
+      "type": "MC",
+      "question": "ข้อกำหนด **Leakage Current สูงสุดไม่เกิน `100 nA` ($\\le 100\\text{ nA}$)** หรือ **Flatness $\\le 0.05\\text{ mm}$** ต้องใช้ดัชนีใดวัด Capability",
+      "choices": {
+        "A": "$C_p$ เท่านั้น",
+        "B": "$C_{pl}$",
+        "C": "**$C_{pu}$ (`Cpk = Cpu`)**",
+        "D": "$P_p$ เท่านั้น"
+      },
+      "correct": "C",
+      "explanation": "Spec ที่มีเฉพาะขอบบน (ยิ่งน้อยยิ่งดี) วัดระยะห่างถึง USL ด้วย $C_{pu}$"
+    },
+    {
+      "id": "M4-Q017",
+      "lo": "LO-M4-02",
+      "bloom": "Understand",
+      "difficulty": "Medium",
+      "type": "MC",
+      "question": "หากเครื่องทดสอบแรงดึงลวดรายงานค่า $C_{pk} = C_{pl} = 1.85$ สำหรับสเปก $\\ge 5.0\\text{ gf}$ และมีวิศวกรใหม่ถามว่า *\"ทำไมช่อง $C_p$ ในรายงานถึงขึ้นว่า N/A?\"* คำตอบที่ถูกต้องคือข้อใด",
+      "choices": {
+        "A": "โปรแกรมเสีย",
+        "B": "**เพราะสเปกนี้มีเฉพาะ LSL ไม่มี USL จึงไม่สามารถคำนวณ `(USL - LSL)/6σ` ได้**",
+        "C": "เพราะ $C_p$ เท่ากับศูนย์เสมอ",
+        "D": "เพราะข้อมูลมีจำนวนน้อย"
+      },
+      "correct": "B",
+      "explanation": "เป็นคุณสมบัติมาตรฐานของ Unilateral Spec ทั้งใน Minitab, JMP และมาตรฐาน JEDEC"
+    },
+    {
+      "id": "M4-Q018",
+      "lo": "LO-M4-02",
+      "bloom": "Analyze",
+      "difficulty": "Medium",
+      "type": "MC",
+      "question": "ข้อใดเรียงลำดับความกว้างตามหลักสถิติ (ที่ `n = 5`) จาก **แคบที่สุดไปกว้างที่สุด** สำหรับกระบวนการที่เสถียรและ Capable ได้ถูกต้อง",
+      "choices": {
+        "A": "Spec Limit < Natural Spread < Control Limit ($\\bar{X}$)",
+        "B": "**Control Limit ($\\bar{X}$) < Natural Spread (`6σ`) < Spec Limit (`USL - LSL`)**",
+        "C": "Natural Spread < Control Limit < Spec Limit",
+        "D": "ทั้งสามเส้นกว้างเท่ากันเสมอ"
+      },
+      "correct": "B",
+      "explanation": "Control limit ของ $\\bar{X}$ แคบกว่า Natural spread $\\sqrt{n}$ เท่า ส่วนกระบวนการที่ Capable ย่อมมี Natural spread แคบกว่า Spec ลูกค้า"
+    },
+    {
+      "id": "M4-Q019",
+      "lo": "LO-M4-02",
+      "bloom": "Apply",
+      "difficulty": "Medium",
+      "type": "MC",
+      "question": "Tolerance ของลูกค้ากว้าง `0.40 mm` (`10.00 ± 0.20 mm`) และเครื่องจักรมี `6σ = 0.30 mm` เครื่องจักรใช้พื้นที่ Tolerance ไปกี่เปอร์เซ็นต์ (`% Tolerance Used`)",
+      "choices": {
+        "A": "`50%`",
+        "B": "**`75%`**",
+        "C": "`100%`",
+        "D": "`133%`"
+      },
+      "correct": "B",
+      "explanation": "`% Tolerance Used = (0.30 / 0.40) × 100% = 75%` (สอดคล้องกับ $C_p = 1.33$)"
+    },
+    {
+      "id": "M4-Q020",
+      "lo": "LO-M4-02",
+      "bloom": "Analyze",
+      "difficulty": "Hard",
+      "type": "MC",
+      "question": "หากต้องการให้กระบวนการที่ตั้ง Center ตรงกลางได้ **$C_{pk} \\ge 1.33$** ความกว้าง `6σ` ของเครื่องควรใช้พื้นที่ Tolerance ของลูกค้า **ไม่เกินกี่เปอร์เซ็นต์**",
+      "choices": {
+        "A": "`100%`",
+        "B": "`90%`",
+        "C": "**`75%`**",
+        "D": "`50%`"
+      },
+      "correct": "C",
+      "explanation": "เพราะ `% Tol Used = 1 / Cp = 1 / 1.333 ≈ 75%`"
+    },
+    {
+      "id": "M4-Q021",
+      "lo": "LO-M4-02",
+      "bloom": "Analyze",
+      "difficulty": "Hard",
+      "type": "MC",
+      "question": "หากตั้งเป้า World-Class Capability **$C_p = 2.00$** เครื่องจักรจะใช้พื้นที่ Tolerance ของลูกค้าเพียงกี่เปอร์เซ็นต์",
+      "choices": {
+        "A": "`75%`",
+        "B": "`60%`",
+        "C": "**`50%`**",
+        "D": "`25%`"
+      },
+      "correct": "C",
+      "explanation": "`% Tol Used = 1 / 2.00 = 50%` (เหลือ Safety margin ข้างละ 25%)"
+    },
+    {
+      "id": "M4-Q022",
+      "lo": "LO-M4-02",
+      "bloom": "Apply",
+      "difficulty": "Medium",
+      "type": "MC",
+      "question": "แบบ Drawing กำหนดรูเจาะ `8.00 +0.10 / -0.02 mm` ค่า `LSL`, `USL`, และ Tolerance Width คือข้อใด",
+      "choices": {
+        "A": "`LSL=7.90, USL=8.10, Tol=0.20`",
+        "B": "**`LSL=7.98, USL=8.10, Tol=0.12`**",
+        "C": "`LSL=7.98, USL=8.00, Tol=0.02`",
+        "D": "`LSL=8.00, USL=8.10, Tol=0.10`"
+      },
+      "correct": "B",
+      "explanation": "`LSL = 8.00 - 0.02 = 7.98`, `USL = 8.00 + 0.10 = 8.10`, Tolerance = `0.12 mm` (Asymmetric Tolerance!)"
+    },
+    {
+      "id": "M4-Q023",
+      "lo": "LO-M4-02",
+      "bloom": "Understand",
+      "difficulty": "Easy",
+      "type": "MC",
+      "question": "เป้าหมายหลักของการออกแบบและการผลิตตามปรัชญา Taguchi คือข้อใด",
+      "choices": {
+        "A": "ขยาย USL/LSL ให้กว้างที่สุด",
+        "B": "**On-Target with Minimum Variance (เกาะเป้าและลดการกระจาย)**",
+        "C": "ยอมให้ชิ้นงานชิด USL ไว้ก่อน",
+        "D": "ลดความถี่การตรวจสอบทั้งหมด"
+      },
+      "correct": "B",
+      "explanation": "ยิ่งค่าเฉลี่ยใกล้ Nominal และ $\\sigma$ เล็กเท่าใด ความสูญเสียทางคุณภาพยิ่งต่ำสุด"
+    },
+    {
+      "id": "M4-Q024",
+      "lo": "LO-M4-02",
+      "bloom": "Understand",
+      "difficulty": "Easy",
+      "type": "TF",
+      "question": "เส้น Control Limit (`UCL/LCL` ของ $\\bar{X}$) ใช้ตัดสินว่าชิ้นงานแต่ละชิ้นผ่านสเปกหรือไม่เหมือน `USL/LSL`",
+      "choices": {
+        "A": "ถูก (True)",
+        "B": "**ผิด (False)**",
+        "C": "-",
+        "D": "-"
+      },
+      "correct": "B",
+      "explanation": "Control Limit ใช้ตรวจเสถียรภาพของ *ค่าเฉลี่ย Subgroup* ส่วน Spec Limit ใช้ตัดสิน *ชิ้นงานรายชิ้น*"
+    },
+    {
+      "id": "M4-Q025",
+      "lo": "LO-M4-03",
+      "bloom": "Remember",
+      "difficulty": "Easy",
+      "type": "MC",
+      "question": "ข้อใดคือข้อจำกัดอันตรายที่สุดของดัชนี **$C_p$**",
+      "choices": {
+        "A": "คำนวณยากกว่า $C_{pk}$",
+        "B": "**$C_p$ ไม่คำนึงถึงตำแหน่งค่าเฉลี่ย ($\\bar{\\bar{x}}$) เลย แม้เครื่องจะเบี้ยวไปชน USL จนเสีย 50% ค่า $C_p$ ก็ยังสูงหลอกตาได้**",
+        "C": "$C_p$ ต้องใช้ข้อมูลอย่างน้อย 5,000 ชิ้น",
+        "D": "$C_p$ ใช้ได้เฉพาะข้อมูล Attribute"
+      },
+      "correct": "B",
+      "explanation": "สูตร $C_p = (\\text{USL}-\\text{LSL})/(6\\hat{\\sigma})$ ไม่มีตัวแปร $\\bar{\\bar{x}}$ อยู่ในสูตรเลย"
+    },
+    {
+      "id": "M4-Q026",
+      "lo": "LO-M4-03",
+      "bloom": "Apply",
+      "difficulty": "Easy",
+      "type": "MC",
+      "question": "สเปกความยาว `LSL = 9.85 mm, USL = 10.15 mm` ($\\text{Tol} = 0.30\\text{ mm}$) เครื่องจักรมี $\\hat{\\sigma}_{\\text{within}} = 0.025\\text{ mm}$ ค่า **$C_p$** เท่ากับเท่าใด",
+      "choices": {
+        "A": "`1.00`",
+        "B": "`1.33`",
+        "C": "`1.67`",
+        "D": "**`2.00`**"
+      },
+      "correct": "D",
+      "explanation": "$C_p = 0.30 / (6 \\times 0.025) = 0.30 / 0.15 = 2.00$"
+    },
+    {
+      "id": "M4-Q027",
+      "lo": "LO-M4-03",
+      "bloom": "Apply",
+      "difficulty": "Medium",
+      "type": "MC",
+      "question": "จากข้อมูลข้อที่แล้ว (`LSL = 9.85, USL = 10.15`, $\\hat{\\sigma} = 0.025$) หากค่าเฉลี่ยเครื่องจักรเลื่อนไปอยู่ที่ **$\\bar{\\bar{x}} = 10.075\\text{ mm}$** ค่า **$C_{pk}$** จะลดลงเหลือเท่าใด",
+      "choices": {
+        "A": "`2.00`",
+        "B": "`1.50`",
+        "C": "**`1.00`**",
+        "D": "`0.50`"
+      },
+      "correct": "C",
+      "explanation": "$C_{pu} = (10.15 - 10.075)/(3 \\times 0.025) = 0.075/0.075 = 1.00$; $C_{pl} = (10.075 - 9.85)/0.075 = 3.00 \\implies C_{pk} = 1.00$"
+    },
+    {
+      "id": "M4-Q028",
+      "lo": "LO-M4-03",
+      "bloom": "Analyze",
+      "difficulty": "Medium",
+      "type": "MC",
+      "question": "เมื่อค่าเฉลี่ยกระบวนการตั้ง **ตรงจุดกึ่งกลาง Spec พอดี** ($\\bar{\\bar{x}} = (\\text{USL}+\\text{LSL})/2$) ความสัมพันธ์ระหว่าง $C_p$ และ $C_{pk}$ จะเป็นอย่างไร",
+      "choices": {
+        "A": "$C_{pk} > C_p$",
+        "B": "**$C_{pk} = C_p$**",
+        "C": "$C_{pk} = 0$",
+        "D": "$C_{pk} < 0$"
+      },
+      "correct": "B",
+      "explanation": "$C_{pu}$ และ $C_{pl}$ จะเท่ากันพอดีกับ $C_p$ นอกนั้น $C_{pk} < C_p$ เสมอ"
+    },
+    {
+      "id": "M4-Q029",
+      "lo": "LO-M4-03",
+      "bloom": "Understand",
+      "difficulty": "Medium",
+      "type": "MC",
+      "question": "หากรายงานแสดงผล **$C_{pk} = -0.40$** (ติดลบ!) แสดงว่าเกิดอะไรขึ้นกับกระบวนการผลิต",
+      "choices": {
+        "A": "เครื่องจักรเสถียรมาก",
+        "B": "ความแปรปรวน $\\sigma$ ติดลบ",
+        "C": "**ค่าเฉลี่ยของกระบวนการ ($\\bar{\\bar{x}}$) หลุดออกนอกขอบเขตสเปกลูกค้าไปแล้ว (ผลิตของเสียเกิน 50%!)**",
+        "D": "คำนวณ $d_2$ ผิดฝั่ง"
+      },
+      "correct": "C",
+      "explanation": "$\\sigma$ ไม่มีวันติดลบ ดังนั้น $C_{pk}$ ติดลบได้กรณีเดียวคือ $\\bar{\\bar{x}} > \\text{USL}$ หรือ $\\bar{\\bar{x}} < \\text{LSL}$"
+    },
+    {
+      "id": "M4-Q030",
+      "lo": "LO-M4-03",
+      "bloom": "Understand",
+      "difficulty": "Easy",
+      "type": "MC",
+      "question": "ความสัมพันธ์ทางคณิตศาสตร์ที่ถูกต้องเสมอสำหรับ Spec 2 ด้านคือข้อใด",
+      "choices": {
+        "A": "$C_{pk} > C_p$",
+        "B": "**$C_{pk} \\le C_p$**",
+        "C": "$P_{pk} > C_p$ เสมอ",
+        "D": "$C_p \\le 1.00$ เสมอ"
+      },
+      "correct": "B",
+      "explanation": "$C_{pk}$ ไม่มีทางมากกว่า $C_p$ ได้เด็ดขาด หากโปรแกรมแสดง $C_{pk} > C_p$ แสดงว่าสูตรผิด"
+    },
+    {
+      "id": "M4-Q031",
+      "lo": "LO-M4-03",
+      "bloom": "Apply",
+      "difficulty": "Medium",
+      "type": "MC",
+      "question": "ข้อมูล $\\bar{X}$-$R$ Chart ขนาดกลุ่มตัวอย่าง `n = 5` (`d2 = 2.326`) ได้ค่า Range เฉลี่ย **$\\bar{R} = 0.0465\\text{ mm}$** ค่า **$\\hat{\\sigma}_{\\text{within}}$** ประมาณเท่าใด",
+      "choices": {
+        "A": "`0.0465 mm`",
+        "B": "**`0.0200 mm`**",
+        "C": "`0.0100 mm`",
+        "D": "`0.1082 mm`"
+      },
+      "correct": "B",
+      "explanation": "$\\hat{\\sigma}_{\\text{within}} = \\bar{R} / d_2 = 0.0465 / 2.326 \\approx 0.0200\\text{ mm}$"
+    },
+    {
+      "id": "M4-Q032",
+      "lo": "LO-M4-03",
+      "bloom": "Apply",
+      "difficulty": "Medium",
+      "type": "MC",
+      "question": "งานเชื่อมลวดทองคำ **Wire Bond Pull** มีเฉพาะ `LSL = 5.00 gf` วัดตัวอย่างได้ $\\bar{\\bar{x}} = 6.20\\text{ gf}$ และ $\\hat{\\sigma}_{\\text{within}} = 0.25\\text{ gf}$ ค่า **$C_{pk}$ (`Cpl`)** เท่ากับเท่าใด",
+      "choices": {
+        "A": "`1.20`",
+        "B": "**`1.60`**",
+        "C": "`2.40`",
+        "D": "หาไม่ได้เพราะไม่มี USL"
+      },
+      "correct": "B",
+      "explanation": "$C_{pl} = (6.20 - 5.00) / (3 \\times 0.25) = 1.20 / 0.75 = 1.60$"
+    },
+    {
+      "id": "M4-Q033",
+      "lo": "LO-M4-03",
+      "bloom": "Understand",
+      "difficulty": "Medium",
+      "type": "MC",
+      "question": "ความแตกต่างหลักในการคำนวณระหว่าง **`Cp / Cpk`** กับ **`Pp / Ppk`** อยู่ที่ตัวหารใด",
+      "choices": {
+        "A": "ค่า USL และ LSL",
+        "B": "**ตัวหาร $\\sigma$: `Cp/Cpk` ใช้ $\\hat{\\sigma}_{\\text{within}}$ (ความแปรปรวนภายใน Subgroup) ส่วน `Pp/Ppk` ใช้ $s_{\\text{overall}}$ (รวมทุกชิ้นงานข้ามเวลา)**",
+        "C": "ใช้ Mean คนละสูตร",
+        "D": "`Pp` ใช้เฉพาะ Attribute"
+      },
+      "correct": "B",
+      "explanation": "`C` = Within-subgroup (Short-term/Potential), `P` = Overall (Long-term/Actual performance across subgroups)"
+    },
+    {
+      "id": "M4-Q034",
+      "lo": "LO-M4-03",
+      "bloom": "Analyze",
+      "difficulty": "Hard",
+      "type": "MC",
+      "question": "รายงานเครื่องจักรแสดง **`Cp = 1.90, Cpk = 1.85`** แต่ **`Pp = 1.10, Ppk = 1.05`** การวินิจฉัยที่ถูกต้องที่สุดคือข้อใด",
+      "choices": {
+        "A": "ตั้ง Center ผิด ให้ปรับ Offset อย่างเดียว",
+        "B": "**กระบวนการนิ่งดีภายในแต่ละ Subgroup แต่เกิดการไหล/กระโดด (Shift/Drift) ระหว่าง Subgroup (ไม่เสถียร!) — ต้องหา Special Cause ข้ามเวลา**",
+        "C": "เครื่องจักรนี้พร้อมปล่อยผ่าน PPAP แล้ว",
+        "D": "ต้องขยาย USL/LSL ทันที"
+      },
+      "correct": "B",
+      "explanation": "ช่องว่างใหญ่ระหว่าง `Cpk (1.85)` กับ `Ppk (1.05)` เป็นสัญญาณชัดเจนว่า $s_{\\text{overall}} \\gg \\hat{\\sigma}_{\\text{within}}$ จากความไม่เสถียรระหว่างกลุ่ม"
+    },
+    {
+      "id": "M4-Q035",
+      "lo": "LO-M4-03",
+      "bloom": "Analyze",
+      "difficulty": "Hard",
+      "type": "MC",
+      "question": "รายงานเครื่องจักรแสดง **`Cp = 2.10, Cpk = 0.75`** และ **`Pp = 2.05, Ppk = 0.72`** ควรแก้ไขอย่างไรเป็นอันดับแรก",
+      "choices": {
+        "A": "ลดความแปรปรวน $\\sigma$ เพราะเครื่องกว้างมาก",
+        "B": "**กระบวนการเสถียร (`Cp ≈ Pp`) และแคบมากแล้ว เพียงแค่ตั้งศูนย์ (Centering) เบี้ยว! — ให้ปรับ Tool Offset เข้าหา Target**",
+        "C": "รีบูตเครื่องทดสอบ",
+        "D": "ยกเลิก Control Chart"
+      },
+      "correct": "B",
+      "explanation": "`Cpk ≈ Ppk` แปลว่าเสถียรดี แต่ `Cp >> Cpk` แปลว่า Centering เบี้ยวหนัก ปรับ Offset ครั้งเดียว $C_{pk}$ พุ่งขึ้นเกือบ `2.1` ได้ทันที"
+    },
+    {
+      "id": "M4-Q036",
+      "lo": "LO-M4-03",
+      "bloom": "Analyze",
+      "difficulty": "Hard",
+      "type": "MC",
+      "question": "รายงานแสดง **`Cp = 0.85, Cpk = 0.84, Pp = 0.83, Ppk = 0.82`** ข้อใดถูกต้อง",
+      "choices": {
+        "A": "แค่ปรับ Offset ค่า Cpk จะขึ้นเป็น 1.67",
+        "B": "**เครื่องเสถียรและอยู่ตรงกลางแล้ว แต่ Common Cause Variation กว้างเกิน Spec ลูกค้า — ต้องทำ Engineering Redesign / 5M1E Improvement**",
+        "C": "เกิดกะดึก Shift อย่างเดียว",
+        "D": "ข้อมูลไม่เป็น Normal"
+      },
+      "correct": "B",
+      "explanation": "เมื่อทั้ง 4 ดัชนีเท่ากันหมดราว `0.83` ปรับ Offset ไม่ช่วยแล้ว ต้องแก้ที่ระบบเพื่อลด $\\sigma$"
+    },
+    {
+      "id": "M4-Q037",
+      "lo": "LO-M4-03",
+      "bloom": "Remember",
+      "difficulty": "Medium",
+      "type": "MC",
+      "question": "ค่า **$C_{pk} = 1.33$** (เมื่อตั้ง Center ตรงกลางและ Normal) เทียบเท่าความกว้างสเปก `±4σ` คาดการณ์อัตราของเสียประมาณกี่ **PPM**",
+      "choices": {
+        "A": "`2,700 PPM`",
+        "B": "**`63 PPM`**",
+        "C": "`3.4 PPM`",
+        "D": "`45,500 PPM`"
+      },
+      "correct": "B",
+      "explanation": "$C_{pk} = 1.33$ คือระดับ $\\pm 4\\sigma$ ซึ่งมีพื้นที่ 2 หางรวม $\\approx 0.0063\\% = 63\\text{ PPM}$"
+    },
+    {
+      "id": "M4-Q038",
+      "lo": "LO-M4-03",
+      "bloom": "Remember",
+      "difficulty": "Easy",
+      "type": "MC",
+      "question": "ค่า **$C_{pk} = 1.00$** (Normal & Centered, `±3σ`) คาดการณ์อัตราของเสียประมาณกี่ **PPM**",
+      "choices": {
+        "A": "`63 PPM`",
+        "B": "`0.6 PPM`",
+        "C": "**`2,700 PPM`**",
+        "D": "`50,000 PPM`"
+      },
+      "correct": "C",
+      "explanation": "ภายใต้โค้งปกติ $\\pm 3\\sigma$ ครอบคลุม `99.73%` เหลือหลุดขอบ `0.27%` หรือ `2,700 PPM`"
+    },
+    {
+      "id": "M4-Q039",
+      "lo": "LO-M4-03",
+      "bloom": "Remember",
+      "difficulty": "Medium",
+      "type": "MC",
+      "question": "เมื่อปรับปรุงกระบวนการจาก $C_{pk} = 1.33$ ขึ้นเป็น **$C_{pk} = 1.67$** อัตราของเสียที่คาดการณ์จะลดลงเหลือประมาณเท่าใด",
+      "choices": {
+        "A": "`1,000 PPM`",
+        "B": "`100 PPM`",
+        "C": "**`< 1 PPM` (ประมาณ `0.57 PPM`)**",
+        "D": "`30 PPM`"
+      },
+      "correct": "C",
+      "explanation": "`1.67` คือ `±5σ` ซึ่งหาง 2 ข้างรวมกันไม่ถึง `1 ชิ้นในล้านชิ้น`"
+    },
+    {
+      "id": "M4-Q040",
+      "lo": "LO-M4-03",
+      "bloom": "Apply",
+      "difficulty": "Medium",
+      "type": "MC",
+      "question": "สเปก Leak Current ด้านเดียว `USL = 100 nA` วัดได้ Mean `= 40 nA`, $\\hat{\\sigma}_{\\text{within}} = 10\\text{ nA}$ ค่า **$C_{pu}$ (`Cpk`)** เท่ากับเท่าใด",
+      "choices": {
+        "A": "`1.33`",
+        "B": "`1.67`",
+        "C": "**`2.00`**",
+        "D": "`4.00`"
+      },
+      "correct": "C",
+      "explanation": "$C_{pu} = (100 - 40) / (3 \\times 10) = 60 / 30 = 2.00$"
+    },
+    {
+      "id": "M4-Q041",
+      "lo": "LO-M4-03",
+      "bloom": "Understand",
+      "difficulty": "Medium",
+      "type": "MC",
+      "question": "เหตุใดค่า **`1.5σ` Shift** ในแนวคิด Six Sigma จึงทำให้ระดับ $\\pm 6\\sigma$ (`Cp = 2.00`) เกิดของเสีย `3.4 PPM` แทนที่จะเป็น `0.002 PPM`",
+      "choices": {
+        "A": "เพราะสูตรคำนวณผิด",
+        "B": "**เพราะในระยะยาวกระบวนการจริงมักมี Mean เลื่อนไหลออกจากเป้าได้ราว `1.5σ` (เหลือ `4.5σ` ข้างหนึ่ง)**",
+        "C": "เพราะตัวอย่างมีขนาดเล็ก",
+        "D": "เพราะไม่ใช้ Control Chart"
+      },
+      "correct": "B",
+      "explanation": "ความต่าง `0.002 PPM` (Short-term 6σ) vs `3.4 PPM` (Long-term w/ 1.5σ drift) เป็นหลักสำคัญของ Six Sigma"
+    },
+    {
+      "id": "M4-Q042",
+      "lo": "LO-M4-03",
+      "bloom": "Understand",
+      "difficulty": "Easy",
+      "type": "TF",
+      "question": "หากสุ่มข้อมูล 100 ชิ้นโดย **ไม่ได้แบ่ง Subgroup** (เช่น เก็บแบบ Individual หรือรวมคละกัน) โปรแกรมสถิติสามารถคำนวณค่า $P_p, P_{pk}$ ด้วย $s_{\\text{overall}}$ ได้ตรงไปตรงมา",
+      "choices": {
+        "A": "**ถูก (True)**",
+        "B": "ผิด (False)",
+        "C": "-",
+        "D": "-"
+      },
+      "correct": "A",
+      "explanation": "$P_p, P_{pk}$ ใช้ส่วนเบี่ยงเบนมาตรฐานรวม $s_{\\text{overall}}$ ส่วน $C_p, C_{pk}$ ต้องมีโครงสร้าง Subgroup (หรือ MR สำหรับ I-MR) เพื่อหา Within Sigma"
+    },
+    {
+      "id": "M4-Q043",
+      "lo": "LO-M4-04",
+      "bloom": "Understand",
+      "difficulty": "Medium",
+      "type": "MC",
+      "question": "3 เงื่อนไขบังคับ (Prerequisite Gates) ที่ต้องตรวจสอบ **ก่อน** รายงานค่า $C_p/C_{pk}$ อย่างเป็นทางการคือข้อใด",
+      "choices": {
+        "A": "ราคา, น้ำหนัก, สี",
+        "B": "**1) MSA ผ่านเกณฑ์, 2) กระบวนการเสถียรบน Control Chart, 3) ตรวจการแจกแจง (Normality)**",
+        "C": "มีเครื่องพิมพ์สี, มีคอมพิวเตอร์เร็ว, มีสติ๊กเกอร์",
+        "D": "ข้อมูลน้อยกว่า 5 ชิ้น"
+      },
+      "correct": "B",
+      "explanation": "ขาดข้อใดข้อหนึ่งจะทำให้ตัวเลข Capability ที่รายงานหลอกตาหรือเชื่อถือไม่ได้"
+    },
+    {
+      "id": "M4-Q044",
+      "lo": "LO-M4-04",
+      "bloom": "Analyze",
+      "difficulty": "Hard",
+      "type": "MC",
+      "question": "หากเครื่องมือวัดมี Gage R&R สูงถึง **`%GRR = 45%`** (แย่มาก) ผลกระทบต่อค่า $C_{pk}$ ที่วัดได้จะเป็นอย่างไร",
+      "choices": {
+        "A": "ค่า $C_{pk}$ จะสูงเกินจริง",
+        "B": "**Measurement Error จะบวกเข้าไปใน $\\sigma_{\\text{obs}}^2 = \\sigma_{\\text{part}}^2 + \\sigma_{\\text{gage}}^2$ ทำให้ค่า $C_{pk}$ ถูกกดต่ำกว่าความจริง!**",
+        "C": "ไม่มีผลเลย",
+        "D": "ทำให้นิยาม Target เปลี่ยน"
+      },
+      "correct": "B",
+      "explanation": "เครื่องวัดที่แกว่งทำให้ภาพรวมข้อมูลดูกว้างเกินจริง จนเข้าใจผิดว่าเครื่องผลิตแย่ทั้งที่เกจวัดพัง"
+    },
+    {
+      "id": "M4-Q045",
+      "lo": "LO-M4-04",
+      "bloom": "Remember",
+      "difficulty": "Easy",
+      "type": "MC",
+      "question": "ลูกค้ากำหนดเกณฑ์ `Ppk ≥ 1.67` สำหรับ Initial Study (เกณฑ์ตามข้อกำหนดลูกค้า/PPAP ยังไม่ได้ยืนยันจากต้นฉบับ) ควรใช้ดัชนีใดรายงาน",
+      "choices": {
+        "A": "$C_{pk}$",
+        "B": "**$P_{pk}$**",
+        "C": "$C_p$",
+        "D": "$P_p$"
+      },
+      "correct": "B",
+      "explanation": "เป็นเงื่อนไขที่โจทย์กำหนด (ตามข้อกำหนดลูกค้า/PPAP (ยังไม่ได้ยืนยันจากต้นฉบับ)): ดัชนี `Ppk` ต้องได้ `≥ 1.67` สำหรับการอนุมัติเต็มรูปแบบ"
+    },
+    {
+      "id": "M4-Q046",
+      "lo": "LO-M4-04",
+      "bloom": "Apply",
+      "difficulty": "Medium",
+      "type": "MC",
+      "question": "ใน **Initial Process Study (PPAP)** กระบวนการเสถียรแล้วได้ **`Ppk = 1.48`** และลูกค้ากำหนดว่าช่วง `1.33` ถึง `1.66` เป็น \"มีเงื่อนไข\" ต้องดำเนินการอย่างไร",
+      "choices": {
+        "A": "อนุมัติผ่านทันทีโดยไม่ต้องทำอะไร",
+        "B": "**จัดเป็น \"มีเงื่อนไข (Conditional)\" ทำแผนปรับปรุง (Corrective Action Plan) และมาตรการควบคุมตามที่ลูกค้าอนุมัติ**",
+        "C": "ทิ้งเครื่องจักรทันที",
+        "D": "เปลี่ยนชื่อจาก Ppk เป็น Cp แทน"
+      },
+      "correct": "B",
+      "explanation": "ตามข้อกำหนดลูกค้าในโจทย์ ช่วงมีเงื่อนไขต้องมีแผนปรับปรุงและการควบคุมที่ลูกค้าเห็นชอบ"
+    },
+    {
+      "id": "M4-Q047",
+      "lo": "LO-M4-04",
+      "bloom": "Apply",
+      "difficulty": "Medium",
+      "type": "MC",
+      "question": "ใน PPAP ได้ **`Ppk = 1.18`** และลูกค้ากำหนดว่าค่าต่ำกว่า `1.33` คือไม่ผ่าน มาตรการเร่งด่วนคือข้อใด",
+      "choices": {
+        "A": "ปล่อยส่งลูกค้าตามปกติ",
+        "B": "**ไม่ผ่านเกณฑ์ (Unacceptable) — ต้องทำ Containment (คัดกรอง 100% / Stop Shipment risk) และทำ Action Plan แก้ไขด่วน**",
+        "C": "ลดจำนวนการตรวจเหลือเดือนละ 1 ครั้ง",
+        "D": "เปลี่ยน Target บน Drawing เอง"
+      },
+      "correct": "B",
+      "explanation": "ตามข้อกำหนดลูกค้าในโจทย์ ค่าต่ำกว่า 1.33 ไม่ผ่าน จึงต้องคัดกรองเพื่อปกป้องลูกค้าและทำแผนแก้ไข"
+    },
+    {
+      "id": "M4-Q048",
+      "lo": "LO-M4-04",
+      "bloom": "Remember",
+      "difficulty": "Easy",
+      "type": "MC",
+      "question": "สำหรับ **การผลิตประจำที่เสถียรแล้ว (Ongoing Production Monitoring)** เกณฑ์ขั้นต่ำที่บทเรียนใช้ ตามข้อกำหนดลูกค้า/PPAP (ยังไม่ได้ยืนยันจากต้นฉบับ) คือค่าใด",
+      "choices": {
+        "A": "$C_{pk} \\ge 0.67$",
+        "B": "**$C_{pk} \\ge 1.33$** (และ `≥ 1.67` สำหรับ Special/Critical Characteristics)",
+        "C": "$C_{pk} \\ge 0.90$",
+        "D": "ไม่ต้องคำนวณอีกเลย"
+      },
+      "correct": "B",
+      "explanation": "เกณฑ์ตามข้อกำหนดลูกค้า/PPAP (ยังไม่ได้ยืนยันจากต้นฉบับ): Ongoing `Cpk ≥ 1.33` (ประมาณ 63 PPM) และ `≥ 1.67` สำหรับ Special/Critical Characteristics"
+    },
+    {
+      "id": "M4-Q049",
+      "lo": "LO-M4-04",
+      "bloom": "Understand",
+      "difficulty": "Medium",
+      "type": "MC",
+      "question": "ข้อใดอธิบายความเกี่ยวข้องระหว่าง **$C_{pk}$ ของ JEDEC (`JESD557C`) กับ $C_{pk}$ ของ AIAG** ได้ถูกต้องที่สุด",
+      "choices": {
+        "A": "ใช้สูตรและนิยาม σ เดียวกันทุกประการ",
+        "B": "**ชื่อดัชนีเหมือนกันแต่นิยาม σ ต่างกัน: AIAG ใช้ $\\bar{R}/d_2$ กับ `Cp/Cpk` ส่วน `JESD557C` ใช้ SD ของข้อมูลดิบทั้งหมด จึงต้องระบุนิยามเมื่อรายงาน**",
+        "C": "JEDEC ไม่มีค่า `Cpk`",
+        "D": "AIAG ใช้เฉพาะอุตสาหกรรมอาหาร"
+      },
+      "correct": "B",
+      "explanation": "`JESD557C` p.8: `Cp/Cpk` ใช้ `ST` = SD ของข้อมูลดิบทั้งหมด (ใกล้ `Pp/Ppk` ของ AIAG) และให้ระบุนิยามที่ใช้"
+    },
+    {
+      "id": "M4-Q050",
+      "lo": "LO-M4-04",
+      "bloom": "Analyze",
+      "difficulty": "Medium",
+      "type": "MC",
+      "question": "ข้อใดเป็นสิ่งที่มาตรฐาน **JEDEC (`JESD557C`)** ระบุ",
+      "choices": {
+        "A": "กำหนด `Cpk` ค่าเดียว `0.50` สำหรับทุกคุณลักษณะ",
+        "B": "**ผู้ผลิตกำหนด `Cpk` target เองตามความสำคัญของคุณลักษณะ และเมื่อออกนอกการควบคุมต้องมี OCAP**",
+        "C": "ไม่ต้องระบุนิยามของ SD เมื่อรายงาน",
+        "D": "ให้เลิกใช้ Control Chart"
+      },
+      "correct": "B",
+      "explanation": "`JESD557C` p.6 ให้ผู้ผลิตกำหนด `Cpk` target เอง และ p.9 กำหนดให้มี OCAP และสืบสาเหตุ"
+    },
+    {
+      "id": "M4-Q051",
+      "lo": "LO-M4-04",
+      "bloom": "Apply",
+      "difficulty": "Medium",
+      "type": "MC",
+      "question": "โรงงานผลิตชิปและโมดูลสำหรับรถยนต์ไฟฟ้ามีคุณลักษณะ **critical ของกระบวนการใหม่** (สเปก 2 ด้าน) เกณฑ์ Capability ขั้นต่ำตาม **ISQC p.354** คือข้อใด",
+      "choices": {
+        "A": "`0.80`",
+        "B": "**`1.67`**",
+        "C": "`0.50`",
+        "D": "`1.10`"
+      },
+      "correct": "B",
+      "explanation": "ISQC p.354: critical ใหม่ `1.67`; กระบวนการใหม่หรือ critical เดิม `1.50`; กระบวนการเดิม `1.33`"
+    },
+    {
+      "id": "M4-Q052",
+      "lo": "LO-M4-04",
+      "bloom": "Analyze",
+      "difficulty": "Hard",
+      "type": "MC",
+      "question": "วัดค่า Leakage Current ของ IC 200 ตัว พบว่า **Normality Test ได้ `p = 0.002` (เบ้ขวาจัด)** หากใช้สูตร Normal คำนวณ $C_{pu}$ ตรงๆ จะเกิดปัญหาอะไร และควรทำอย่างไร",
+      "choices": {
+        "A": "ไม่มีปัญหา ใช้ได้ทันที",
+        "B": "**ค่าที่คำนวณจาก $\\bar{x} \\pm 3\\sigma$ จะประเมินหางกราฟผิดพลาดอย่างหนัก ต้องทำ Data Transformation (เช่น Log/Box-Cox) หรือใช้ Non-normal Percentile Capability แทน**",
+        "C": "ต้องลบข้อมูลที่สูงออกให้หมด",
+        "D": "เปลี่ยนเป็น Cpl แทน"
+      },
+      "correct": "B",
+      "explanation": "ข้อมูลที่เบ้มีหางยาวด้านขวา ทำให้ $C_{pu}$ แบบ Normal ให้ผลหลอกตา ทั้งสูงเกินหรือต่ำเกินความจริง"
+    },
+    {
+      "id": "M4-Q053",
+      "lo": "LO-M4-04",
+      "bloom": "Apply",
+      "difficulty": "Medium",
+      "type": "MC",
+      "question": "จากข้อมูล Workshop Module 4 (`Pin_Length_mm`, 20 Subgroups, Spec `10.00 ± 0.15 mm`): ได้ $\\bar{\\bar{x}} = 10.0182\\text{ mm}, \\bar{R} = 0.0623\\text{ mm}$ (`d2 = 2.326`) ค่า **$\\hat{\\sigma}_{\\text{within}}$** และ **$C_p$** เท่ากับข้อใด",
+      "choices": {
+        "A": "`σ = 0.0383, Cp = 1.31`",
+        "B": "**`σ = 0.0268, Cp = 1.87`**",
+        "C": "`σ = 0.0623, Cp = 0.80`",
+        "D": "`σ = 0.0150, Cp = 3.33`"
+      },
+      "correct": "B",
+      "explanation": "$\\hat{\\sigma}_{\\text{within}} = 0.0623 / 2.326 = 0.0268\\text{ mm}$; $C_p = 0.30 / (6 \\times 0.0268) = 1.87$"
+    },
+    {
+      "id": "M4-Q054",
+      "lo": "LO-M4-04",
+      "bloom": "Apply",
+      "difficulty": "Medium",
+      "type": "MC",
+      "question": "จากข้อมูล Workshop เดียวกัน ($s_{\\text{overall}} = 0.0383\\text{ mm}$, `USL = 10.15`, $\\bar{\\bar{x}} = 10.0182\\text{ mm}$) ค่า **$C_{pk}$** และ **$P_{pk}$** รวมทั้ง 20 Subgroups เท่ากับข้อใด",
+      "choices": {
+        "A": "`Cpk = 1.87, Ppk = 1.87`",
+        "B": "**`Cpk = 1.64, Ppk = 1.15`**",
+        "C": "`Cpk = 1.15, Ppk = 1.64`",
+        "D": "`Cpk = 2.09, Ppk = 1.46`"
+      },
+      "correct": "B",
+      "explanation": "$C_{pk} = C_{pu} = (10.15 - 10.0182)/(3 \\times 0.02678) = 1.64$; $P_{pk} = P_{pu} = (10.15 - 10.0182)/(3 \\times 0.03828) = 1.15$"
+    },
+    {
+      "id": "M4-Q055",
+      "lo": "LO-M4-04",
+      "bloom": "Evaluate",
+      "difficulty": "Hard",
+      "type": "MC",
+      "question": "จากผล Workshop (`Cpk = 1.64` แต่ `Ppk = 1.15`) ในการตรวจ PPAP Release (`เกณฑ์ ≥ 1.67`) การตัดสินใจที่ถูกต้องคือข้อใด",
+      "choices": {
+        "A": "อนุมัติ Release ทันทีเพราะดู `Cpk ≈ 1.67`",
+        "B": "**Reject / Hold Release — ห้ามอ้าง `Cpk = 1.64` เพราะ `Ppk = 1.15 < 1.33` แสดงว่ากระบวนการยังไม่เสถียร (พบ Drift ช่วงกะดึก `SG-15..20`)**",
+        "C": "ตัดกะดึกออกจากรายงานแล้วส่งลูกค้า",
+        "D": "ขยาย USL เป็น 10.25 เอง"
+      },
+      "correct": "B",
+      "explanation": "ทั้งไม่เสถียรและ `Ppk < 1.33` จึงต้อง Hold, Contain และแก้ Drift กะดึกก่อน"
+    },
+    {
+      "id": "M4-Q056",
+      "lo": "LO-M4-04",
+      "bloom": "Analyze",
+      "difficulty": "Medium",
+      "type": "MC",
+      "question": "ในไฟล์ Workshop `SG-01..14` ค่าเฉลี่ยอยู่ที่ `10.0001 mm` แต่ตั้งแต่ `SG-15..20` (`22:00` กะดึก) ค่าเฉลี่ยกระโดดขึ้นเป็น **`10.0604 mm`** ขณะที่ `R̄` คงที่ เหตุการณ์นี้เรียกว่าอะไร",
+      "choices": {
+        "A": "Tool Wear ชนิด Range ถ่างขึ้น",
+        "B": "**Mean Shift / Level Shift ข้ามกะ (Special Cause Between-Subgroup)**",
+        "C": "Common Cause ปกติ",
+        "D": "Gage Linearity Error"
+      },
+      "correct": "B",
+      "explanation": "ความกว้างภายในกลุ่ม (`R̄ = 0.0597`) ยังแคบดี แต่ระดับค่าเฉลี่ยกระโดดขึ้น `+0.060 mm`"
+    },
+    {
+      "id": "M4-Q057",
+      "lo": "LO-M4-04",
+      "bloom": "Apply",
+      "difficulty": "Medium",
+      "type": "MC",
+      "question": "เมื่อประเมินเฉพาะช่วง `SG-01..14` ของ Workshop ได้ **ค่าเบื้องต้น** `Cpk = 1.83` และ `Ppk = 1.93` ข้อสรุปใดเหมาะสมที่สุด",
+      "choices": {
+        "A": "ต้องเปลี่ยนเครื่องจักรใหม่ราคา 10 ล้านบาท",
+        "B": "**ค่าเบื้องต้นชี้ว่าเครื่องอาจมีศักยภาพสูงกว่า `1.67` แต่ 14 กลุ่มยังน้อยกว่า 25 จึงต้องคุมเสถียรภาพข้ามกะด้วย SPC และเก็บข้อมูลเพิ่มก่อนยืนยัน**",
+        "C": "ค่า `d2` ใช้ผิด",
+        "D": "สเปกลูกค้าแคบเกินไป"
+      },
+      "correct": "B",
+      "explanation": "AIAG p.57: จำนวนกลุ่มควรไม่น้อยกว่า 25 ค่าจาก 14 กลุ่มจึงเป็นค่าเบื้องต้น"
+    },
+    {
+      "id": "M4-Q058",
+      "lo": "LO-M4-04",
+      "bloom": "Evaluate",
+      "difficulty": "Hard",
+      "type": "MC",
+      "question": "ซัพพลายเออร์ส่งรายงาน PPAP โดยสุ่มวัดชิ้นงานจาก **ชั่วโมงแรกเพียงชั่วโมงเดียว 100 ชิ้นรวด** แล้วได้ `Ppk = 1.75` เหตุใด Supplier Quality Engineer (SQE) จึงควรปฏิเสธรายงานนี้",
+      "choices": {
+        "A": "เพราะตัวอย่างมากเกินไป",
+        "B": "**เพราะไม่ครอบคลุมการแปรปรวนระยะยาว (5M1E ข้ามเวลา/ข้ามกะ/ข้าม Lot) ตามเกณฑ์ 25+ Subgroups — ค่า `Ppk` จึงสูงเกินจริงไม่ได้สะท้อนความเสี่ยงข้ามกะ**",
+        "C": "เพราะต้องใช้เฉพาะ `Cp`",
+        "D": "เพราะ `Ppk` ต้องไม่เกิน `1.33`"
+      },
+      "correct": "B",
+      "explanation": "การเก็บตัวอย่างรวดเดียวใน 1 ชม. ทำให้ `s_overall` แคบผิดปกติจนเกือบเท่า `σ_within` จึงกดตัวหารลงและปั้นค่า `Ppk` ให้สูงหลอกตา ปกปิดปัญหา Drift ระหว่างกะ/วัน"
+    },
+    {
+      "id": "M4-Q059",
+      "lo": "LO-M4-04",
+      "bloom": "Remember",
+      "difficulty": "Easy",
+      "type": "MC",
+      "question": "ถ้ากระบวนการผ่านเกณฑ์ `Cpk = 1.33` ในการผลิตประจำ แต่ Control Chart เริ่มแสดงสัญญาณ **Out of Control** ใน Module 5 สิ่งแรกที่ต้องทำคืออะไร",
+      "choices": {
+        "A": "คำนวณ $C_{pk}$ ใหม่อีก 10 รอบ",
+        "B": "**ทำตาม Out-of-Control Action Plan (OCAP) เพื่อควบคุมและหา Special Cause ทันที**",
+        "C": "ปรับลด USL",
+        "D": "หยุดจดข้อมูล"
+      },
+      "correct": "B",
+      "explanation": "ความสามารถ (`Cpk`) มีความหมายก็ต่อเมื่อกระบวนการยังคงความเสถียร (`Stability`)"
+    },
+    {
+      "id": "M4-Q060",
+      "lo": "LO-M4-04",
+      "bloom": "Analyze",
+      "difficulty": "Medium",
+      "type": "MC",
+      "question": "เหตุใด Module 4 จึงทำหน้าที่เป็น **\"จุดเชื่อมก่อนเข้า SPC (Module 5)\"**",
+      "choices": {
+        "A": "เพราะ Module 4 สอนวาด Pareto Chart",
+        "B": "**เพราะต้องรู้ความต่างระหว่าง VOP กับ VOC และ $\\hat{\\sigma}_{\\text{within}}$ กับ $s_{\\text{overall}}$ ก่อน จึงจะเข้าใจว่าทำไม Module 5 ถึงต้องใช้ Control Chart รักษาความเสถียรไว้ให้ได้**",
+        "C": "เพราะ Control Limit เท่ากับ `USL/LSL`",
+        "D": "เพราะ Module 5 ไม่มีการคำนวณเลย"
+      },
+      "correct": "B",
+      "explanation": "Capability (`Cpk/Ppk`) ตอบคำถาม \"ดีพอสำหรับลูกค้าไหม\" ส่วน SPC (Module 5) คือเครื่องมือเฝ้าระวังไม่ให้เกิด Drift อย่าง `SG-15..20` ในหน้างานจริง"
+    }
+  ],
+  "workshops": {
+    "capabilitySubgroups": [
+      {
+        "Subgroup_ID": "SG-01",
+        "Sample_No": "1",
+        "Timestamp": "2026-11-03 08:00",
+        "Shift": "Day",
+        "Pin_Length_mm": "9.996"
+      },
+      {
+        "Subgroup_ID": "SG-01",
+        "Sample_No": "2",
+        "Timestamp": "2026-11-03 08:00",
+        "Shift": "Day",
+        "Pin_Length_mm": "9.995"
+      },
+      {
+        "Subgroup_ID": "SG-01",
+        "Sample_No": "3",
+        "Timestamp": "2026-11-03 08:00",
+        "Shift": "Day",
+        "Pin_Length_mm": "9.997"
+      },
+      {
+        "Subgroup_ID": "SG-01",
+        "Sample_No": "4",
+        "Timestamp": "2026-11-03 08:00",
+        "Shift": "Day",
+        "Pin_Length_mm": "10.021"
+      },
+      {
+        "Subgroup_ID": "SG-01",
+        "Sample_No": "5",
+        "Timestamp": "2026-11-03 08:00",
+        "Shift": "Day",
+        "Pin_Length_mm": "9.996"
+      },
+      {
+        "Subgroup_ID": "SG-02",
+        "Sample_No": "1",
+        "Timestamp": "2026-11-03 09:00",
+        "Shift": "Day",
+        "Pin_Length_mm": "9.955"
+      },
+      {
+        "Subgroup_ID": "SG-02",
+        "Sample_No": "2",
+        "Timestamp": "2026-11-03 09:00",
+        "Shift": "Day",
+        "Pin_Length_mm": "10.01"
+      },
+      {
+        "Subgroup_ID": "SG-02",
+        "Sample_No": "3",
+        "Timestamp": "2026-11-03 09:00",
+        "Shift": "Day",
+        "Pin_Length_mm": "9.992"
+      },
+      {
+        "Subgroup_ID": "SG-02",
+        "Sample_No": "4",
+        "Timestamp": "2026-11-03 09:00",
+        "Shift": "Day",
+        "Pin_Length_mm": "9.993"
+      },
+      {
+        "Subgroup_ID": "SG-02",
+        "Sample_No": "5",
+        "Timestamp": "2026-11-03 09:00",
+        "Shift": "Day",
+        "Pin_Length_mm": "10.003"
+      },
+      {
+        "Subgroup_ID": "SG-03",
+        "Sample_No": "1",
+        "Timestamp": "2026-11-03 10:00",
+        "Shift": "Day",
+        "Pin_Length_mm": "10.007"
+      },
+      {
+        "Subgroup_ID": "SG-03",
+        "Sample_No": "2",
+        "Timestamp": "2026-11-03 10:00",
+        "Shift": "Day",
+        "Pin_Length_mm": "10.035"
+      },
+      {
+        "Subgroup_ID": "SG-03",
+        "Sample_No": "3",
+        "Timestamp": "2026-11-03 10:00",
+        "Shift": "Day",
+        "Pin_Length_mm": "10.02"
+      },
+      {
+        "Subgroup_ID": "SG-03",
+        "Sample_No": "4",
+        "Timestamp": "2026-11-03 10:00",
+        "Shift": "Day",
+        "Pin_Length_mm": "10.003"
+      },
+      {
+        "Subgroup_ID": "SG-03",
+        "Sample_No": "5",
+        "Timestamp": "2026-11-03 10:00",
+        "Shift": "Day",
+        "Pin_Length_mm": "9.978"
+      },
+      {
+        "Subgroup_ID": "SG-04",
+        "Sample_No": "1",
+        "Timestamp": "2026-11-03 11:00",
+        "Shift": "Day",
+        "Pin_Length_mm": "9.97"
+      },
+      {
+        "Subgroup_ID": "SG-04",
+        "Sample_No": "2",
+        "Timestamp": "2026-11-03 11:00",
+        "Shift": "Day",
+        "Pin_Length_mm": "10.007"
+      },
+      {
+        "Subgroup_ID": "SG-04",
+        "Sample_No": "3",
+        "Timestamp": "2026-11-03 11:00",
+        "Shift": "Day",
+        "Pin_Length_mm": "10.039"
+      },
+      {
+        "Subgroup_ID": "SG-04",
+        "Sample_No": "4",
+        "Timestamp": "2026-11-03 11:00",
+        "Shift": "Day",
+        "Pin_Length_mm": "10.001"
+      },
+      {
+        "Subgroup_ID": "SG-04",
+        "Sample_No": "5",
+        "Timestamp": "2026-11-03 11:00",
+        "Shift": "Day",
+        "Pin_Length_mm": "9.997"
+      },
+      {
+        "Subgroup_ID": "SG-05",
+        "Sample_No": "1",
+        "Timestamp": "2026-11-03 12:00",
+        "Shift": "Day",
+        "Pin_Length_mm": "10.016"
+      },
+      {
+        "Subgroup_ID": "SG-05",
+        "Sample_No": "2",
+        "Timestamp": "2026-11-03 12:00",
+        "Shift": "Day",
+        "Pin_Length_mm": "9.956"
+      },
+      {
+        "Subgroup_ID": "SG-05",
+        "Sample_No": "3",
+        "Timestamp": "2026-11-03 12:00",
+        "Shift": "Day",
+        "Pin_Length_mm": "9.991"
+      },
+      {
+        "Subgroup_ID": "SG-05",
+        "Sample_No": "4",
+        "Timestamp": "2026-11-03 12:00",
+        "Shift": "Day",
+        "Pin_Length_mm": "10.015"
+      },
+      {
+        "Subgroup_ID": "SG-05",
+        "Sample_No": "5",
+        "Timestamp": "2026-11-03 12:00",
+        "Shift": "Day",
+        "Pin_Length_mm": "10.026"
+      },
+      {
+        "Subgroup_ID": "SG-06",
+        "Sample_No": "1",
+        "Timestamp": "2026-11-03 13:00",
+        "Shift": "Day",
+        "Pin_Length_mm": "9.993"
+      },
+      {
+        "Subgroup_ID": "SG-06",
+        "Sample_No": "2",
+        "Timestamp": "2026-11-03 13:00",
+        "Shift": "Day",
+        "Pin_Length_mm": "10.011"
+      },
+      {
+        "Subgroup_ID": "SG-06",
+        "Sample_No": "3",
+        "Timestamp": "2026-11-03 13:00",
+        "Shift": "Day",
+        "Pin_Length_mm": "10.007"
+      },
+      {
+        "Subgroup_ID": "SG-06",
+        "Sample_No": "4",
+        "Timestamp": "2026-11-03 13:00",
+        "Shift": "Day",
+        "Pin_Length_mm": "10.023"
+      },
+      {
+        "Subgroup_ID": "SG-06",
+        "Sample_No": "5",
+        "Timestamp": "2026-11-03 13:00",
+        "Shift": "Day",
+        "Pin_Length_mm": "9.967"
+      },
+      {
+        "Subgroup_ID": "SG-07",
+        "Sample_No": "1",
+        "Timestamp": "2026-11-03 14:00",
+        "Shift": "Day",
+        "Pin_Length_mm": "10.017"
+      },
+      {
+        "Subgroup_ID": "SG-07",
+        "Sample_No": "2",
+        "Timestamp": "2026-11-03 14:00",
+        "Shift": "Day",
+        "Pin_Length_mm": "9.955"
+      },
+      {
+        "Subgroup_ID": "SG-07",
+        "Sample_No": "3",
+        "Timestamp": "2026-11-03 14:00",
+        "Shift": "Day",
+        "Pin_Length_mm": "9.921"
+      },
+      {
+        "Subgroup_ID": "SG-07",
+        "Sample_No": "4",
+        "Timestamp": "2026-11-03 14:00",
+        "Shift": "Day",
+        "Pin_Length_mm": "9.982"
+      },
+      {
+        "Subgroup_ID": "SG-07",
+        "Sample_No": "5",
+        "Timestamp": "2026-11-03 14:00",
+        "Shift": "Day",
+        "Pin_Length_mm": "9.973"
+      },
+      {
+        "Subgroup_ID": "SG-08",
+        "Sample_No": "1",
+        "Timestamp": "2026-11-03 15:00",
+        "Shift": "Day",
+        "Pin_Length_mm": "10.026"
+      },
+      {
+        "Subgroup_ID": "SG-08",
+        "Sample_No": "2",
+        "Timestamp": "2026-11-03 15:00",
+        "Shift": "Day",
+        "Pin_Length_mm": "10.02"
+      },
+      {
+        "Subgroup_ID": "SG-08",
+        "Sample_No": "3",
+        "Timestamp": "2026-11-03 15:00",
+        "Shift": "Day",
+        "Pin_Length_mm": "9.963"
+      },
+      {
+        "Subgroup_ID": "SG-08",
+        "Sample_No": "4",
+        "Timestamp": "2026-11-03 15:00",
+        "Shift": "Day",
+        "Pin_Length_mm": "10.025"
+      },
+      {
+        "Subgroup_ID": "SG-08",
+        "Sample_No": "5",
+        "Timestamp": "2026-11-03 15:00",
+        "Shift": "Day",
+        "Pin_Length_mm": "9.97"
+      },
+      {
+        "Subgroup_ID": "SG-09",
+        "Sample_No": "1",
+        "Timestamp": "2026-11-03 16:00",
+        "Shift": "Day",
+        "Pin_Length_mm": "9.997"
+      },
+      {
+        "Subgroup_ID": "SG-09",
+        "Sample_No": "2",
+        "Timestamp": "2026-11-03 16:00",
+        "Shift": "Day",
+        "Pin_Length_mm": "9.991"
+      },
+      {
+        "Subgroup_ID": "SG-09",
+        "Sample_No": "3",
+        "Timestamp": "2026-11-03 16:00",
+        "Shift": "Day",
+        "Pin_Length_mm": "10.003"
+      },
+      {
+        "Subgroup_ID": "SG-09",
+        "Sample_No": "4",
+        "Timestamp": "2026-11-03 16:00",
+        "Shift": "Day",
+        "Pin_Length_mm": "10.025"
+      },
+      {
+        "Subgroup_ID": "SG-09",
+        "Sample_No": "5",
+        "Timestamp": "2026-11-03 16:00",
+        "Shift": "Day",
+        "Pin_Length_mm": "10.019"
+      },
+      {
+        "Subgroup_ID": "SG-10",
+        "Sample_No": "1",
+        "Timestamp": "2026-11-03 17:00",
+        "Shift": "Day",
+        "Pin_Length_mm": "10.01"
+      },
+      {
+        "Subgroup_ID": "SG-10",
+        "Sample_No": "2",
+        "Timestamp": "2026-11-03 17:00",
+        "Shift": "Day",
+        "Pin_Length_mm": "10.019"
+      },
+      {
+        "Subgroup_ID": "SG-10",
+        "Sample_No": "3",
+        "Timestamp": "2026-11-03 17:00",
+        "Shift": "Day",
+        "Pin_Length_mm": "10.014"
+      },
+      {
+        "Subgroup_ID": "SG-10",
+        "Sample_No": "4",
+        "Timestamp": "2026-11-03 17:00",
+        "Shift": "Day",
+        "Pin_Length_mm": "9.981"
+      },
+      {
+        "Subgroup_ID": "SG-10",
+        "Sample_No": "5",
+        "Timestamp": "2026-11-03 17:00",
+        "Shift": "Day",
+        "Pin_Length_mm": "9.978"
+      },
+      {
+        "Subgroup_ID": "SG-11",
+        "Sample_No": "1",
+        "Timestamp": "2026-11-03 18:00",
+        "Shift": "Night",
+        "Pin_Length_mm": "9.986"
+      },
+      {
+        "Subgroup_ID": "SG-11",
+        "Sample_No": "2",
+        "Timestamp": "2026-11-03 18:00",
+        "Shift": "Night",
+        "Pin_Length_mm": "10.015"
+      },
+      {
+        "Subgroup_ID": "SG-11",
+        "Sample_No": "3",
+        "Timestamp": "2026-11-03 18:00",
+        "Shift": "Night",
+        "Pin_Length_mm": "9.992"
+      },
+      {
+        "Subgroup_ID": "SG-11",
+        "Sample_No": "4",
+        "Timestamp": "2026-11-03 18:00",
+        "Shift": "Night",
+        "Pin_Length_mm": "10.07"
+      },
+      {
+        "Subgroup_ID": "SG-11",
+        "Sample_No": "5",
+        "Timestamp": "2026-11-03 18:00",
+        "Shift": "Night",
+        "Pin_Length_mm": "9.975"
+      },
+      {
+        "Subgroup_ID": "SG-12",
+        "Sample_No": "1",
+        "Timestamp": "2026-11-03 19:00",
+        "Shift": "Night",
+        "Pin_Length_mm": "9.967"
+      },
+      {
+        "Subgroup_ID": "SG-12",
+        "Sample_No": "2",
+        "Timestamp": "2026-11-03 19:00",
+        "Shift": "Night",
+        "Pin_Length_mm": "10.023"
+      },
+      {
+        "Subgroup_ID": "SG-12",
+        "Sample_No": "3",
+        "Timestamp": "2026-11-03 19:00",
+        "Shift": "Night",
+        "Pin_Length_mm": "10.043"
+      },
+      {
+        "Subgroup_ID": "SG-12",
+        "Sample_No": "4",
+        "Timestamp": "2026-11-03 19:00",
+        "Shift": "Night",
+        "Pin_Length_mm": "10.015"
+      },
+      {
+        "Subgroup_ID": "SG-12",
+        "Sample_No": "5",
+        "Timestamp": "2026-11-03 19:00",
+        "Shift": "Night",
+        "Pin_Length_mm": "10.025"
+      },
+      {
+        "Subgroup_ID": "SG-13",
+        "Sample_No": "1",
+        "Timestamp": "2026-11-03 20:00",
+        "Shift": "Night",
+        "Pin_Length_mm": "10.043"
+      },
+      {
+        "Subgroup_ID": "SG-13",
+        "Sample_No": "2",
+        "Timestamp": "2026-11-03 20:00",
+        "Shift": "Night",
+        "Pin_Length_mm": "9.997"
+      },
+      {
+        "Subgroup_ID": "SG-13",
+        "Sample_No": "3",
+        "Timestamp": "2026-11-03 20:00",
+        "Shift": "Night",
+        "Pin_Length_mm": "9.957"
+      },
+      {
+        "Subgroup_ID": "SG-13",
+        "Sample_No": "4",
+        "Timestamp": "2026-11-03 20:00",
+        "Shift": "Night",
+        "Pin_Length_mm": "9.984"
+      },
+      {
+        "Subgroup_ID": "SG-13",
+        "Sample_No": "5",
+        "Timestamp": "2026-11-03 20:00",
+        "Shift": "Night",
+        "Pin_Length_mm": "10.029"
+      },
+      {
+        "Subgroup_ID": "SG-14",
+        "Sample_No": "1",
+        "Timestamp": "2026-11-03 21:00",
+        "Shift": "Night",
+        "Pin_Length_mm": "9.957"
+      },
+      {
+        "Subgroup_ID": "SG-14",
+        "Sample_No": "2",
+        "Timestamp": "2026-11-03 21:00",
+        "Shift": "Night",
+        "Pin_Length_mm": "10.001"
+      },
+      {
+        "Subgroup_ID": "SG-14",
+        "Sample_No": "3",
+        "Timestamp": "2026-11-03 21:00",
+        "Shift": "Night",
+        "Pin_Length_mm": "10.008"
+      },
+      {
+        "Subgroup_ID": "SG-14",
+        "Sample_No": "4",
+        "Timestamp": "2026-11-03 21:00",
+        "Shift": "Night",
+        "Pin_Length_mm": "9.991"
+      },
+      {
+        "Subgroup_ID": "SG-14",
+        "Sample_No": "5",
+        "Timestamp": "2026-11-03 21:00",
+        "Shift": "Night",
+        "Pin_Length_mm": "10.022"
+      },
+      {
+        "Subgroup_ID": "SG-15",
+        "Sample_No": "1",
+        "Timestamp": "2026-11-03 22:00",
+        "Shift": "Night",
+        "Pin_Length_mm": "10.072"
+      },
+      {
+        "Subgroup_ID": "SG-15",
+        "Sample_No": "2",
+        "Timestamp": "2026-11-03 22:00",
+        "Shift": "Night",
+        "Pin_Length_mm": "10.125"
+      },
+      {
+        "Subgroup_ID": "SG-15",
+        "Sample_No": "3",
+        "Timestamp": "2026-11-03 22:00",
+        "Shift": "Night",
+        "Pin_Length_mm": "10.074"
+      },
+      {
+        "Subgroup_ID": "SG-15",
+        "Sample_No": "4",
+        "Timestamp": "2026-11-03 22:00",
+        "Shift": "Night",
+        "Pin_Length_mm": "10.037"
+      },
+      {
+        "Subgroup_ID": "SG-15",
+        "Sample_No": "5",
+        "Timestamp": "2026-11-03 22:00",
+        "Shift": "Night",
+        "Pin_Length_mm": "10.038"
+      },
+      {
+        "Subgroup_ID": "SG-16",
+        "Sample_No": "1",
+        "Timestamp": "2026-11-03 23:00",
+        "Shift": "Night",
+        "Pin_Length_mm": "10.03"
+      },
+      {
+        "Subgroup_ID": "SG-16",
+        "Sample_No": "2",
+        "Timestamp": "2026-11-03 23:00",
+        "Shift": "Night",
+        "Pin_Length_mm": "10.084"
+      },
+      {
+        "Subgroup_ID": "SG-16",
+        "Sample_No": "3",
+        "Timestamp": "2026-11-03 23:00",
+        "Shift": "Night",
+        "Pin_Length_mm": "10.038"
+      },
+      {
+        "Subgroup_ID": "SG-16",
+        "Sample_No": "4",
+        "Timestamp": "2026-11-03 23:00",
+        "Shift": "Night",
+        "Pin_Length_mm": "10.053"
+      },
+      {
+        "Subgroup_ID": "SG-16",
+        "Sample_No": "5",
+        "Timestamp": "2026-11-03 23:00",
+        "Shift": "Night",
+        "Pin_Length_mm": "10.077"
+      },
+      {
+        "Subgroup_ID": "SG-17",
+        "Sample_No": "1",
+        "Timestamp": "2026-11-04 00:00",
+        "Shift": "Night",
+        "Pin_Length_mm": "10.033"
+      },
+      {
+        "Subgroup_ID": "SG-17",
+        "Sample_No": "2",
+        "Timestamp": "2026-11-04 00:00",
+        "Shift": "Night",
+        "Pin_Length_mm": "10.046"
+      },
+      {
+        "Subgroup_ID": "SG-17",
+        "Sample_No": "3",
+        "Timestamp": "2026-11-04 00:00",
+        "Shift": "Night",
+        "Pin_Length_mm": "10.0"
+      },
+      {
+        "Subgroup_ID": "SG-17",
+        "Sample_No": "4",
+        "Timestamp": "2026-11-04 00:00",
+        "Shift": "Night",
+        "Pin_Length_mm": "10.023"
+      },
+      {
+        "Subgroup_ID": "SG-17",
+        "Sample_No": "5",
+        "Timestamp": "2026-11-04 00:00",
+        "Shift": "Night",
+        "Pin_Length_mm": "10.038"
+      },
+      {
+        "Subgroup_ID": "SG-18",
+        "Sample_No": "1",
+        "Timestamp": "2026-11-04 01:00",
+        "Shift": "Night",
+        "Pin_Length_mm": "10.067"
+      },
+      {
+        "Subgroup_ID": "SG-18",
+        "Sample_No": "2",
+        "Timestamp": "2026-11-04 01:00",
+        "Shift": "Night",
+        "Pin_Length_mm": "10.091"
+      },
+      {
+        "Subgroup_ID": "SG-18",
+        "Sample_No": "3",
+        "Timestamp": "2026-11-04 01:00",
+        "Shift": "Night",
+        "Pin_Length_mm": "10.054"
+      },
+      {
+        "Subgroup_ID": "SG-18",
+        "Sample_No": "4",
+        "Timestamp": "2026-11-04 01:00",
+        "Shift": "Night",
+        "Pin_Length_mm": "10.063"
+      },
+      {
+        "Subgroup_ID": "SG-18",
+        "Sample_No": "5",
+        "Timestamp": "2026-11-04 01:00",
+        "Shift": "Night",
+        "Pin_Length_mm": "10.06"
+      },
+      {
+        "Subgroup_ID": "SG-19",
+        "Sample_No": "1",
+        "Timestamp": "2026-11-04 02:00",
+        "Shift": "Night",
+        "Pin_Length_mm": "10.088"
+      },
+      {
+        "Subgroup_ID": "SG-19",
+        "Sample_No": "2",
+        "Timestamp": "2026-11-04 02:00",
+        "Shift": "Night",
+        "Pin_Length_mm": "10.082"
+      },
+      {
+        "Subgroup_ID": "SG-19",
+        "Sample_No": "3",
+        "Timestamp": "2026-11-04 02:00",
+        "Shift": "Night",
+        "Pin_Length_mm": "10.063"
+      },
+      {
+        "Subgroup_ID": "SG-19",
+        "Sample_No": "4",
+        "Timestamp": "2026-11-04 02:00",
+        "Shift": "Night",
+        "Pin_Length_mm": "10.025"
+      },
+      {
+        "Subgroup_ID": "SG-19",
+        "Sample_No": "5",
+        "Timestamp": "2026-11-04 02:00",
+        "Shift": "Night",
+        "Pin_Length_mm": "10.082"
+      },
+      {
+        "Subgroup_ID": "SG-20",
+        "Sample_No": "1",
+        "Timestamp": "2026-11-04 03:00",
+        "Shift": "Night",
+        "Pin_Length_mm": "10.066"
+      },
+      {
+        "Subgroup_ID": "SG-20",
+        "Sample_No": "2",
+        "Timestamp": "2026-11-04 03:00",
+        "Shift": "Night",
+        "Pin_Length_mm": "10.092"
+      },
+      {
+        "Subgroup_ID": "SG-20",
+        "Sample_No": "3",
+        "Timestamp": "2026-11-04 03:00",
+        "Shift": "Night",
+        "Pin_Length_mm": "10.054"
+      },
+      {
+        "Subgroup_ID": "SG-20",
+        "Sample_No": "4",
+        "Timestamp": "2026-11-04 03:00",
+        "Shift": "Night",
+        "Pin_Length_mm": "10.114"
+      },
+      {
+        "Subgroup_ID": "SG-20",
+        "Sample_No": "5",
+        "Timestamp": "2026-11-04 03:00",
+        "Shift": "Night",
+        "Pin_Length_mm": "10.044"
+      }
+    ]
+  },
+  "resourcesMarkdown": "# Module 4 Quick Reference: Formula Cheat Sheet & Glossary\n\nเอกสารสรุปสำหรับปุ่ม **`Resources`** ประจำ Module 4 (Process Variation, Capability Indices, AIAG/VDA & JEDEC JESD557C) (เกณฑ์ตัวเลข: ISQC หรือข้อกำหนดลูกค้า ซึ่งยังไม่ยืนยันจากต้นฉบับ)\n\n---\n\n## 1. ความแตกต่างหลัก: VOP vs VOC & 3 เส้นควบคุม\n\n| แนวคิด | ใครเป็นผู้กำหนด | สูตร / ความหมาย | ใช้ตัดสินอะไร |\n|---|---|---|---|\n| **VOC (Specification Limits)** | ลูกค้า / แบบ Drawing | `LSL, Target, USL` (Tolerance = `USL − LSL`) | **ชิ้นงานรายชิ้น** (Pass / Fail) |\n| **VOP (Natural Spread)** | เครื่องจักร / 5M1E | $\\mu \\pm 3\\sigma = 6\\sigma$ (`99.73%`) | สมรรถนะจริงของเครื่อง |\n| **Control Limits (`UCL/LCL`)** | สถิติจาก Subgroup บน SPC Chart | $\\bar{\\bar{x}} \\pm A_2\\bar{R}$ (แคบกว่า `6σ` ชิ้นเดี่ยว) | **ความเสถียรของค่าเฉลี่ย $\\bar{X}$** |\n\n> **กฎทอง:** ห้ามนำ `USL/LSL` ของลูกค้ามาตั้งเป็น Control Limits บน Control Chart เด็ดขาด!\n\n---\n\n## 2. สรุปสูตร $C_p, C_{pk}, P_p, P_{pk}$ (และ Spec 1 ด้าน vs 2 ด้าน)\n\n| ดัชนี | สูตร (Two-Sided Spec) | ตัวหาร $\\sigma$ | วัดอะไร | Spec 1 ด้าน |\n|---|---|---|---|---|\n| **$C_p$** | $\\dfrac{\\text{USL} - \\text{LSL}}{6\\hat{\\sigma}_{\\text{within}}}$ | $\\hat{\\sigma}_{\\text{within}} = \\dfrac{\\bar{R}}{d_2}$ | **ศักยภาพสูงสุด** (ไม่สน Center!) | **ไม่มีค่า $C_p$** (`N/A`) |\n| **$C_{pk}$** | $\\min\\left(\\dfrac{\\text{USL} - \\bar{\\bar{x}}}{3\\hat{\\sigma}_{\\text{within}}},\\; \\dfrac{\\bar{\\bar{x}} - \\text{LSL}}{3\\hat{\\sigma}_{\\text{within}}}\\right)$ | $\\hat{\\sigma}_{\\text{within}} = \\dfrac{\\bar{R}}{d_2}$ | **ความสามารถจริงระยะสั้น** (ต้อง $\\le C_p$ เสมอ) | ใช้ $C_{pl}$ (มีแค่ LSL) หรือ $C_{pu}$ (มีแค่ USL) |\n| **$P_p$** | $\\dfrac{\\text{USL} - \\text{LSL}}{6 s_{\\text{overall}}}$ | $s_{\\text{overall}} = \\sqrt{\\dfrac{\\sum (x_i - \\bar{\\bar{x}})^2}{N - 1}}$ | **สมรรถนะระยะยาว** (รวม Shift/Drift ทั้งหมด) | **ไม่มีค่า $P_p$** (`N/A`) |\n| **$P_{pk}$** | $\\min\\left(\\dfrac{\\text{USL} - \\bar{\\bar{x}}}{3 s_{\\text{overall}}},\\; \\dfrac{\\bar{\\bar{x}} - \\text{LSL}}{3 s_{\\text{overall}}}\\right)$ | $s_{\\text{overall}}$ | **สมรรถนะจริงระยะยาว** (AIAG ใช้ตรวจ PPAP!) | ใช้ $P_{pl}$ หรือ $P_{pu}$ |\n\n**ค่าคงที่ $d_2$ ที่ใช้บ่อย:** `n=2: 1.128` | `n=3: 1.693` | `n=4: 2.059` | **`n=5: 2.326`**\n\n---\n\n## 3. ตารางวินิจฉัย $C_{pk}$ เทียบ $P_{pk}$ และตาราง PPM\n\n| รูปแบบผลลัพธ์ | ความหมายทางวิศวกรรม | วิธีแก้ไข |\n|---|---|---|\n| **$C_{pk} \\approx P_{pk} \\ge 1.33$** | กระบวนการ **เสถียรและเก่งพอ** | รักษาเสถียรภาพด้วย SPC |\n| **$C_{pk} \\gg P_{pk}$** | เครื่องดีในชั่วโมง แต่ **ไหล/กระโดดข้ามเวลา (Unstable!)** | จับ Special Cause ระหว่าง Subgroup ก่อน |\n| **$C_p \\gg C_{pk}$** | การกระจายแคบดีแล้ว แต่ **Center เบี้ยวจาก Target** | ปรับ Offset เข้าหา Target |\n| **$C_p \\approx C_{pk} < 1.00$** | อยู่ตรงกลางและเสถียรแล้ว แต่เครื่องกว้างเกินสเปก | ลด Variation ที่ 5M1E (ห้ามแค่ปรับ Offset) |\n\n- **Capability ↔ PPM (Centered):** `1.00 ≈ 2,700 PPM` | **`1.33 ≈ 63 PPM`** | **`1.67 ≈ 0.57 PPM`** | `2.00 ≈ 0.002 PPM (3.4 PPM w/ 1.5σ shift)`\n\n---\n\n## 4. เกณฑ์ Capability (ลูกค้า/PPAP, ISQC) และ JEDEC `JESD557C` (3 Gates)\n\n**3 ด่านบังคับก่อนรายงาน $C_{pk}$:** `1) MSA ผ่าน (%GRR < 10%)` → `2) Control Chart เสถียร` → `3) Normality ผ่าน (p ≥ 0.05)`\n\n| ช่วงงาน / แหล่งเกณฑ์ | เกณฑ์สีเขียว (Pass) | เหลือง (Conditional) | แดง (Reject / Hold) |\n|---|---|---|---|\n| **Initial PPAP (`Ppk`)** — ตามข้อกำหนดลูกค้า/PPAP (ยังไม่ได้ยืนยันจากต้นฉบับ) | **`Ppk ≥ 1.67`** | `1.33 – 1.66` (ต้องมี Containment & Plan) | **`< 1.33`** (100% Sort / ห้ามปล่อย) |\n| **Ongoing (`Cpk`)** — ตามข้อกำหนดลูกค้า | **`Cpk ≥ 1.33`** (`≥ 1.67` สำหรับ CC/SC) | `1.00 – 1.32` (เฝ้าระวังใกล้ชิด) | `< 1.00` (ของเสียสูงมาก) |\n| **ISQC p.354 (เกณฑ์อ้างอิง)** | เดิม `1.33` · ใหม่/critical เดิม `1.50` · critical ใหม่ `1.67` (ด้านเดียว `1.25/1.45/1.60`) | — | — |\n\n> **$C_{pk}$ ของ JEDEC เทียบ AIAG:** ชื่อดัชนีเหมือนกันแต่นิยาม σ ต่างกัน — **JESD557C p.8:** `Cp/Cpk` ใช้ `ST` = SD ของข้อมูลดิบทั้งหมด (ใกล้ `Pp/Ppk` ของ AIAG) ต้องระบุนิยามเวลารายงาน\n> p.6 ผู้ผลิตกำหนด `Cpk` target เองตามความสำคัญ · p.7 mean chart ใช้ SD ของค่าเฉลี่ยกลุ่ม (p.14 วิธีทางเลือก) · p.9 ต้องมี OCAP และสืบสาเหตุ\n\n---\n\n## 5. อภิธานศัพท์ (Bilingual Glossary)\n\n| Term (EN) | คำศัพท์ / ความหมาย (TH) |\n|---|---|\n| **Voice of Process (VOP)** | สมรรถนะธรรมชาติที่กระบวนการผลิตทำได้จริง ($\\mu \\pm 3\\sigma = 6\\sigma$) |\n| **Voice of Customer (VOC)** | ขอบเขตสเปกที่ลูกค้าและแบบวิศวกรรมกำหนด (`USL, LSL, Target`) |\n| **Taguchi Loss Function** | แนวคิดที่ว่าความสูญเสียทางคุณภาพเพิ่มขึ้นแบบกำลังสองเมื่อค่าเบี่ยงออกจาก Target แม้ยังไม่ตก Spec |\n| **Unilateral Specification** | สเปกด้านเดียว (มีเฉพาะ LSL เช่น Pull Force หรือเฉพาะ USL เช่น Leakage) — ไม่สามารถคำนวณ $C_p$ ได้ |\n| **Within-Subgroup Sigma ($\\hat{\\sigma}_{\\text{within}}$)** | ความแปรปรวนระยะสั้นภายใน Subgroup ($\\bar{R}/d_2$ หรือ $\\bar{s}/c_4$) |\n| **Overall SD ($s_{\\text{overall}}$)** | ส่วนเบี่ยงเบนมาตรฐานรวมทุกชิ้นงาน ซึ่งรวมความแปรปรวนจาก Shift/Drift ข้ามเวลาไว้ด้วย |\n| **Potential Capability ($C_p$)** | ศักยภาพความกว้างของกระบวนการเทียบ Spec โดยยังไม่คิดตำแหน่ง Center |\n| **Actual Capability ($C_{pk}$)** | ความสามารถจริงระยะสั้นที่คิดทั้งความกว้างและระยะใกล้ขอบ Spec ฝั่งที่แย่ที่สุด |\n| **Process Performance ($P_p, P_{pk}$)** | สมรรถนะรวมระยะยาวของกระบวนการที่ใช้ $s_{\\text{overall}}$ เป็นตัวหาร |\n| **PPM / DPPM** | จำนวนชิ้นงานบกพร่องที่คาดว่าจะเกิดขึ้นต่อหนึ่งล้านชิ้น (Parts / Defects Per Million) |\n| **PPAP Initial Process Study** | การศึกษาสมรรถนะเบื้องต้นก่อนอนุมัติผลิตจริงในอุตสาหกรรมยานยนต์ (ใช้ $P_{pk} \\ge 1.67$ ตามข้อกำหนดลูกค้า/PPAP (ยังไม่ได้ยืนยันจากต้นฉบับ)) |\n| **JEDEC `JESD557C` / `AEC-Q`** | มาตรฐานระบบ SPC (`JESD557C`) และคุณสมบัติชิ้นส่วนอิเล็กทรอนิกส์เกรดยานยนต์ (`AEC-Q`) |\n| **OCAP / PAT / SBL / SYL** | แผนจัดการเมื่อหลุดควบคุมอัตโนมัติ (OCAP) และการคัดกรองทางสถิติในสายผลิตเซมิคอนดักเตอร์ (PAT, Bin/Yield Limits) |\n"
+}
