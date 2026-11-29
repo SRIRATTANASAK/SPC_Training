@@ -48,8 +48,6 @@
 - **EN Reference:**  
   Complete these two check questions on common cause, special cause, and tampering.
 
----
-
 ## LESSON M2-L2: Probability Basics & Sampling
 
 ### AUD-M2L2-S01 (40 sec) — Probability Concept & FPY
@@ -99,8 +97,6 @@
   เช็คความเข้าใจเรื่องความน่าจะเป็น เอฟพีวาย และ ป๊อปปูเลชั่น กับ แซมเปิล ด้วยคำถาม 2 ข้อ
 - **EN Reference:**  
   Answer these two check questions on FPY and population versus sample concepts.
-
----
 
 ## LESSON M2-L3: Probability Distributions
 
@@ -175,8 +171,6 @@
   ทดสอบความเข้าใจเรื่อง นอร์มอล แซด สกอร์ ไบโนเมียล และ ปัวส์ซง 3 ข้อ ก่อนเข้าสู่หัวใจสำคัญที่สุดในบทที่ 4
 - **EN Reference:**  
   Answer three check questions on probability distributions before moving to Lesson 4.
-
----
 
 ## LESSON M2-L4: Central Limit Theorem & CTQ Workshop
 
