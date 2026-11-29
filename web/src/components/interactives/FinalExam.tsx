@@ -1,4 +1,4 @@
-import React, { useCallback, useMemo, useState } from 'react';
+import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import type { QuestionItem } from '../../lib/types';
 import { getProgressStore } from '../../lib/storage';
 import { InlineMarkdown } from '../MarkdownContent';
@@ -35,7 +35,7 @@ const EXAM_PLANS: Record<string, Array<[number, number, number]>> = {
   'EXAM-M9': [[1, 15, 5], [16, 30, 5], [31, 45, 5], [46, 60, 5]],
 };
 
-function drawStratified(pool: QuestionItem[], examId: string): ExamQuestionItem[] {
+function drawStratified(pool: QuestionItem[], examId: string, randomize = true): ExamQuestionItem[] {
   const byRange = (lo: number, hi: number) =>
     pool.filter((q) => {
       const n = Number(q.id.split('-Q')[1]);
@@ -44,7 +44,9 @@ function drawStratified(pool: QuestionItem[], examId: string): ExamQuestionItem[
 
   // โมดูลที่ไม่มีในตารางใช้สัดส่วนของ M1 เหมือนเดิม
   const plan = EXAM_PLANS[examId] ?? EXAM_PLANS['EXAM-M1'];
-  const selected = plan.flatMap(([lo, hi, n]) => sampleN(byRange(lo, hi), n));
+  const selected = plan.flatMap(([lo, hi, n]) =>
+    randomize ? sampleN(byRange(lo, hi), n) : byRange(lo, hi).slice(0, n)
+  );
 
   return selected.map((q) => {
     const keys: Array<'A' | 'B' | 'C' | 'D'> = ['A', 'B', 'C', 'D'];
@@ -53,7 +55,7 @@ function drawStratified(pool: QuestionItem[], examId: string): ExamQuestionItem[
       .map((k) => ({ key: k, label: q.choices[k] }));
     return {
       ...q,
-      shuffledChoices: sampleN(valid, valid.length),
+      shuffledChoices: randomize ? sampleN(valid, valid.length) : valid,
     };
   });
 }
@@ -99,10 +101,18 @@ export const FinalExam: React.FC<Props> = ({ questions, examId, moduleId, showQu
   const resolvedExamId = examId ?? `EXAM-${resolvedModuleId}`;
   const modNum = resolvedModuleId.replace(/^M/i, '') || '1';
 
-  const [examSet, setExamSet] = useState<ExamQuestionItem[]>(() => drawStratified(questions, resolvedExamId));
+  // เรนเดอร์ลำดับคงที่ตอน SSR/Hydration เพื่อไม่ให้เกิด React #418 แล้วสุ่มชุดข้อสอบจริงทันทีหลัง mount บนเบราว์เซอร์
+  const [examSet, setExamSet] = useState<ExamQuestionItem[]>(() => drawStratified(questions, resolvedExamId, false));
   const [answers, setAnswers] = useState<Record<string, string>>({});
   const [submitted, setSubmitted] = useState(false);
   const [page, setPage] = useState(0);
+
+  useEffect(() => {
+    setExamSet(drawStratified(questions, resolvedExamId, true));
+    setAnswers({});
+    setSubmitted(false);
+    setPage(0);
+  }, [questions, resolvedExamId]);
 
   const totalPages = Math.ceil(examSet.length / PAGE_SIZE);
   const visibleQuestions = examSet.slice(page * PAGE_SIZE, (page + 1) * PAGE_SIZE);

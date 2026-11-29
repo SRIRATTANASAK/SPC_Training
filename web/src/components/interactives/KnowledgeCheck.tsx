@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import type { QuestionItem } from '../../lib/types';
 import { getProgressStore } from '../../lib/storage';
 import { InlineMarkdown } from '../MarkdownContent';
@@ -76,7 +76,7 @@ export const KnowledgeCheck: React.FC<Props> = ({
     return prefix || 'M1';
   }, [moduleId, lessonId]);
 
-  const preparedQuestions = useMemo<PreparedQuestion[]>(() => {
+  const buildPrepared = (randomize: boolean): PreparedQuestion[] => {
     const fixedIds = fixedQuestionIds ?? FIXED_LESSON_QUESTION_IDS[lessonId];
     let picked: QuestionItem[] = [];
 
@@ -90,9 +90,15 @@ export const KnowledgeCheck: React.FC<Props> = ({
         return num >= lo && num <= hi;
       });
 
-      const shuffled = [...pool].sort(() => 0.5 - Math.random());
+      const ordered = [...pool];
+      if (randomize) {
+        for (let i = ordered.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [ordered[i], ordered[j]] = [ordered[j], ordered[i]];
+        }
+      }
       const count = lessonId.endsWith('-L3') ? 3 : 2;
-      picked = shuffled.slice(0, count);
+      picked = ordered.slice(0, count);
     }
 
     return picked.map((q) => {
@@ -101,9 +107,24 @@ export const KnowledgeCheck: React.FC<Props> = ({
         .filter((k) => q.choices[k] && q.choices[k] !== '-')
         .map((k) => ({ key: k, label: q.choices[k] }));
 
-      const shuffledOptions = [...validChoices].sort(() => 0.5 - Math.random());
-      return { question: q, shuffledChoices: shuffledOptions };
+      const orderedChoices = [...validChoices];
+      if (randomize) {
+        for (let i = orderedChoices.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [orderedChoices[i], orderedChoices[j]] = [orderedChoices[j], orderedChoices[i]];
+        }
+      }
+      return { question: q, shuffledChoices: orderedChoices };
     });
+  };
+
+  // เรนเดอร์ลำดับคงที่ตอน SSR/Hydration เพื่อไม่ให้เกิด React #418 แล้วสุ่มจริงทันทีหลัง mount บนเบราว์เซอร์
+  const [preparedQuestions, setPreparedQuestions] = useState<PreparedQuestion[]>(() => buildPrepared(false));
+
+  useEffect(() => {
+    setPreparedQuestions(buildPrepared(true));
+    setSelected({});
+    setSubmitted(false);
   }, [lessonId, questions, fixedQuestionIds]);
 
   const score = preparedQuestions.filter(

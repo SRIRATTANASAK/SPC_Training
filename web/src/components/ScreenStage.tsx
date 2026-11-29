@@ -1682,7 +1682,7 @@ export const ScreenStage: React.FC<Props> = ({ screen, moduleData }) => {
                       </table>
                     </div>
                   </>
-                ) : (
+                ) : moduleData.workshops?.dimensionsAndDefects ? (
                   <>
                     <p className="text-slate-600">
                       ข้อมูลโรงงานจริงจาก <code>workshop_m1_dimensions_and_defects.csv</code> (30 ตัวอย่าง):
@@ -1699,7 +1699,7 @@ export const ScreenStage: React.FC<Props> = ({ screen, moduleData }) => {
                           </tr>
                         </thead>
                         <tbody className="divide-y divide-slate-100">
-                          {(moduleData.workshops?.dimensionsAndDefects ?? []).map((r) => (
+                          {moduleData.workshops.dimensionsAndDefects.map((r) => (
                             <tr key={r.Sample_No}>
                               <td className="p-2 font-mono">{r.Sample_No}</td>
                               <td className="p-2">{r.Machine}</td>
@@ -1712,6 +1712,63 @@ export const ScreenStage: React.FC<Props> = ({ screen, moduleData }) => {
                       </table>
                     </div>
                   </>
+                ) : (
+                  (() => {
+                    const csvNames: Record<string, string> = {
+                      machineAvsB: 'workshop_m3_machine_a_vs_b.csv',
+                      capabilitySubgroups: 'workshop_m4_capability_subgroups.csv',
+                      controlChartSubgroups: 'workshop_m5_control_chart_subgroups.csv',
+                      attributeInspection: 'workshop_m6_attribute_inspection.csv',
+                      scenarios10Cases: 'workshop_m6_scenarios_10_cases.csv',
+                      controlPlanLine: 'workshop_m7_control_plan_line.csv',
+                      defectPareto: 'workshop_m8_defect_pareto.csv',
+                      oocCaseStudy: 'workshop_m8_ooc_case_study.csv',
+                      gageRrStudy: 'workshop_m9_gage_rr_study.csv',
+                      case1MachiningXbarR: 'case1_machining_xbar_r.csv',
+                      case2AssemblyImrTorque: 'case2_assembly_imr_torque.csv',
+                      case3DefectPuChart: 'case3_defect_p_u_chart.csv',
+                      case4PpapReleasePpk: 'case4_ppap_release_ppk.csv',
+                    };
+                    const entries = Object.entries(
+                      (moduleData.workshops ?? {}) as Record<string, Array<Record<string, string>> | undefined>
+                    ).filter(([, rows]) => Array.isArray(rows) && rows.length > 0);
+                    return entries.map(([wsKey, rows]) => {
+                      const list = rows ?? [];
+                      const cols = Object.keys(list[0] ?? {});
+                      const fileName = csvNames[wsKey] ?? `${wsKey}.csv`;
+                      return (
+                        <div key={wsKey} className="space-y-2">
+                          <p className="text-slate-600">
+                            ข้อมูลโรงงานจริงจาก <code>{fileName}</code> ({list.length} ตัวอย่าง):
+                          </p>
+                          <div className="overflow-x-auto rounded-lg border border-slate-200">
+                            <table className="w-full text-left border-collapse">
+                              <thead className="bg-slate-100">
+                                <tr>
+                                  {cols.map((col) => (
+                                    <th key={col} className="p-2 whitespace-nowrap">
+                                      {col}
+                                    </th>
+                                  ))}
+                                </tr>
+                              </thead>
+                              <tbody className="divide-y divide-slate-100">
+                                {list.map((r, rIdx) => (
+                                  <tr key={rIdx}>
+                                    {cols.map((col) => (
+                                      <td key={col} className="p-2 font-mono">
+                                        {r[col]}
+                                      </td>
+                                    ))}
+                                  </tr>
+                                ))}
+                              </tbody>
+                            </table>
+                          </div>
+                        </div>
+                      );
+                    });
+                  })()
                 )}
               </div>
             )}
