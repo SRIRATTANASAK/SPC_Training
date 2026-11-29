@@ -117,7 +117,7 @@
 - **ผลคำนวณจาก `100` ชิ้น:**
   - $\bar{X} = \mathbf{50.0019\text{ mm}}$, $s_{\text{overall}} = \mathbf{0.01322\text{ mm}}$
   - $P_{pu} = \frac{50.100 - 50.0019}{3 \times 0.01322} = 2.474$, $\quad P_{pl} = \frac{50.0019 - 49.900}{3 \times 0.01322} = 2.569$
-  - **$P_{pk} = \mathbf{2.474} \ge 1.67$** → **APPROVED FOR PPAP RELEASE!** สมมติว่าลูกค้าอนุมัติ · เกณฑ์ `1.67` เป็นข้อกำหนดลูกค้าสำหรับ PPAP ซึ่งยังไม่ได้ยืนยันจากต้นฉบับ · ส่งมอบเข้าไลน์ผลิตจริงและติดตาม Ongoing `Cpk >= 1.33` ตาม Control Plan
+  - **$P_{pk} = \mathbf{2.474} \ge 1.67$** → **ถึงเกณฑ์สมมติของ Case เสนอขออนุมัติ PPAP Release** · เกณฑ์ `1.67` สมมติตามข้อกำหนดลูกค้า ยังไม่ได้ยืนยันจากคู่มือ PPAP · เมื่อได้รับอนุมัติจึงผลิตจริง และติดตาม Ongoing `Cpk >= 1.33` ตาม Control Plan
 
 ## M10L4-S04 — Interactive Capstone Case 4 Dashboard (`PPAP Release`)
 `<Interactive id="INT-M10-L4-01" />`

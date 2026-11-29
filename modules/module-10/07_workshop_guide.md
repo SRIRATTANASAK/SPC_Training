@@ -24,4 +24,4 @@
 ## Case 4: PPAP Process Release Study (`Ppk >= 1.67`)
 - **ไฟล์ข้อมูล:** [data/case4_ppap_release_ppk.csv](data/case4_ppap_release_ppk.csv) (`50.000 ± 0.100 mm`, `20 × 5 = 100` ชิ้น)
 - **3 Gates:** MSA `< 10%` (Pass) + Stability `0` OOC (Pass) + Normality (Pass)
-- **Calculation:** $\bar{X} = 50.0019\text{ mm}$, $s_{\text{overall}} = 0.01322\text{ mm}$ → **`Ppk = 2.474 >= 1.67`** → **APPROVED FOR PPAP RELEASE!** *(เกณฑ์ `1.67` ตามข้อกำหนดลูกค้า/PPAP (ยังไม่ได้ยืนยันจากต้นฉบับ))*
+- **Calculation:** $\bar{X} = 50.0019\text{ mm}$, $s_{\text{overall}} = 0.01322\text{ mm}$ → **`Ppk = 2.474 >= 1.67`** → **ถึงเกณฑ์สมมติของ Case เสนอขออนุมัติ PPAP Release** · เกณฑ์ `1.67` สมมติตามข้อกำหนดลูกค้า ยังไม่ได้ยืนยันจากคู่มือ PPAP

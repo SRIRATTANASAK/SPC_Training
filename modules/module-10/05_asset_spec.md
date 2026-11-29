@@ -17,7 +17,7 @@
 | `AST-M10-010` | Case 3 `LOT-17` Sensitivity Card | `M10L3-S03` | SVG Diagram | 3 defective boards containing 18 total scratches (`p` normal vs `u` OOC) | Scratch count pop |
 | `AST-M10-011` | Case 4 PPAP Run-at-Rate Brief | `M10L4-S01` | SVG Infographic | Bracket Width `50.000 ± 0.100 mm`, `100` parts (`20 × 5`) | Preview highlight |
 | `AST-M10-012` | 3 Prerequisite Gates Checklist | `M10L4-S02` | Animated SVG | `1) MSA < 10%`, `2) Stability 0 OOC`, `3) Normality` all green | Sequential check |
-| `AST-M10-013` | PPAP Approved Scorecard (`Ppk 2.474`) | `M10L4-S03` | Animated SVG | Gauge sweeping past `1.67` to `2.474` with `PPAP APPROVED` stamp | Gauge sweep & stamp |
+| `AST-M10-013` | PPAP Approved Scorecard (`Ppk 2.474`) | `M10L4-S03` | Animated SVG | Gauge sweeping past `1.67` to `2.474` with `CRITERION MET — SUBMIT FOR APPROVAL` stamp | Gauge sweep & stamp |
 | `AST-M10-014` | 10-Module Mastery Map | `M10L4-S05` | SVG Diagram | Full `M1..M10` connected curriculum badge map | Path illuminate |
 | `AST-M10-015` | 4-Case Master Formula Card | `M10L4-S07` | SVG Graphic | Compact pre-exam summary of `X̄-R`, `I-MR`, `p/u`, `Ppk` | Card reveal |
 | `AST-M10-016` | Course Completion Certificate | `M10L4-S08` | SVG Graphic | Official SPC & Manufacturing Statistics Completion Certificate | Gold seal shine |
