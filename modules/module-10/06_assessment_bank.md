@@ -70,7 +70,7 @@
 
 ---
 
-## Section 4: Case 4 — PPAP Release (`Ppk >= 1.67`) & Master Integration (`LO-M10-04` | `M10-Q046`–`M10-Q060`)
+## Section 4: Case 4 — PPAP Release (เกณฑ์สมมติ Ppk ≥ 1.67) & Master Integration (`LO-M10-04` | `M10-Q046`–`M10-Q060`)
 
 | QuestionID | LO | Bloom | Difficulty | Type | Question | Choice A | Choice B | Choice C | Choice D | Correct | Explanation |
 |---|---|---|---|---|---|---|---|---|---|---|---|

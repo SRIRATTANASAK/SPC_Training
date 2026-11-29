@@ -110,7 +110,7 @@
 
 ---
 
-# LESSON M10-L4: Case 4 — PPAP Release (`Ppk >= 1.67`) & Graduation (`10.4`)
+# LESSON M10-L4: Case 4 — PPAP Release (เกณฑ์สมมติ Ppk ≥ 1.67) & Graduation (`10.4`)
 
 ## Screen M10L4-S01 — Case 4 Brief: PPAP Run-at-Rate (`100` Parts)
 - **Learning Objective:** เข้าใจโจทย์ PPAP Release (`Bracket Width 50.000 ± 0.100 mm`)

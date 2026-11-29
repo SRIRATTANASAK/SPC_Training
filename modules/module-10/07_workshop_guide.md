@@ -21,7 +21,7 @@
   - **`LOT-13` (`n=160`):** `14` ชิ้นเสีย → `p = 0.0875 > UCL_p` (**OOC บน `p` Chart**)
   - **`LOT-17` (`n=120`):** `3` ชิ้นเสีย (`p` ปกติ) แต่มี **`18` จุดตำหนิ** → `u = 0.1500 > UCL_u` (**OOC บน `u` Chart**) → กักกัน Lot และทำ Pareto แยกประเภทตำหนิ
 
-## Case 4: PPAP Process Release Study (`Ppk >= 1.67`)
+## Case 4: PPAP Process Release Study (เกณฑ์สมมติ Ppk ≥ 1.67)
 - **ไฟล์ข้อมูล:** [data/case4_ppap_release_ppk.csv](data/case4_ppap_release_ppk.csv) (`50.000 ± 0.100 mm`, `20 × 5 = 100` ชิ้น)
 - **3 Gates:** MSA `< 10%` (Pass) + Stability `0` OOC (Pass) + Normality (Pass)
 - **Calculation:** $\bar{X} = 50.0019\text{ mm}$, $s_{\text{overall}} = 0.01322\text{ mm}$ → **`Ppk = 2.474 >= 1.67`** → **ถึงเกณฑ์สมมติของ Case เสนอขออนุมัติ PPAP Release** · เกณฑ์ `1.67` สมมติตามข้อกำหนดลูกค้า ยังไม่ได้ยืนยันจากคู่มือ PPAP

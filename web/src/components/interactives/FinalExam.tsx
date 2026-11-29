@@ -112,7 +112,7 @@ const WEAK_LESSON_LINKS: Record<string, Record<string, { href: string; label: st
     'LO-M10-01': { href: '/module-10/M10L1-S01', label: "Lesson 1: Case 1 — Machining Process (X̄-R Chart + Cp / Cpk)" },
     'LO-M10-02': { href: '/module-10/M10L2-S01', label: "Lesson 2: Case 2 — Assembly Process (I-MR Torque Monitoring)" },
     'LO-M10-03': { href: '/module-10/M10L3-S01', label: "Lesson 3: Case 3 — Defect Monitoring (p Chart & u Chart)" },
-    'LO-M10-04': { href: '/module-10/M10L4-S01', label: "Lesson 4: Case 4 — PPAP Process Release Study (Ppk >= 1.67) & Graduation" },
+    'LO-M10-04': { href: '/module-10/M10L4-S01', label: "Lesson 4: Case 4 — PPAP Process Release Study (เกณฑ์สมมติ Ppk ≥ 1.67) & Graduation" },
   },
 };
 

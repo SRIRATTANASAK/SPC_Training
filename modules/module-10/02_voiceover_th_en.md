@@ -146,7 +146,7 @@
 
 ---
 
-## LESSON M10-L4: Case 4 — PPAP Release (`Ppk >= 1.67`) & Graduation
+## LESSON M10-L4: Case 4 — PPAP Release (เกณฑ์สมมติ Ppk ≥ 1.67) & Graduation
 
 ### AUD-M10L4-S01 (30 sec) — Case 4 Brief: PPAP Run-at-Rate
 - **Display Script (TH):**  
