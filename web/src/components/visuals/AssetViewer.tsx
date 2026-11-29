@@ -1,12 +1,102 @@
 import React, { useState } from 'react';
 import { X } from 'lucide-react';
 import { CopqIcebergSvg, EmpiricalRuleBellSvg, NoirScaleCards } from './Module1Visuals';
+import {
+  AstM2001VariationHero,
+  AstM2002CommonCauseWave,
+  AstM2003SpecialVsTampering,
+  AstM2005SeriesFpyFlow,
+  AstM2006InspectionRiskMatrix,
+  AstM2007WhySamplingCards,
+  AstM2008PopulationVsSample,
+  AstM2009DistributionRoadmap,
+  AstM2010NormalBellCurve,
+  AstM2012NormalityQQComparison,
+  AstM2013BinomialPmfChart,
+  AstM2014PoissonDefectGrid,
+  AstM2015SubgroupSamplingFlow,
+  AstM2016CltShapeMorph,
+  AstM2017IndividualVsXbarSpread,
+  AstM2018SubgroupSensitivity,
+  AstM2019WorkshopSolutionDashboard,
+} from './Module2Visuals';
 import { withBase } from '../../lib/base';
 
 interface Props {
   assetIds: string[];
   screenId: string;
 }
+
+const MODULE2_VISUAL_MAP: Record<string, { Component: React.FC; caption: string }> = {
+  'AST-M2-001': {
+    Component: AstM2001VariationHero,
+    caption: 'จากความแปรปรวนของขนาดชิ้นงาน (Histogram) สู่โค้งความน่าจะเป็น (Probability Curve)',
+  },
+  'AST-M2-002': {
+    Component: AstM2002CommonCauseWave,
+    caption: 'Common Cause Variation: ความแปรปรวนตามธรรมชาติที่แกว่งตัวสม่ำเสมอในกรอบควบคุม',
+  },
+  'AST-M2-003': {
+    Component: AstM2003SpecialVsTampering,
+    caption: 'เปรียบเทียบสัญญาณ Special Cause (Spike/Shift) กับผลเสียของการปรับเครื่องมั่ว (Tampering)',
+  },
+  'AST-M2-005': {
+    Component: AstM2005SeriesFpyFlow,
+    caption: 'Rolled First Pass Yield (FPY) 3 สถานี: 95% × 95% × 95% = 85.74%',
+  },
+  'AST-M2-006': {
+    Component: AstM2006InspectionRiskMatrix,
+    caption: 'เมทริกซ์ความเสี่ยงการตรวจสอบ 2×2: False Alarm (Type I - α) ปะทะ Escape (Type II - β)',
+  },
+  'AST-M2-007': {
+    Component: AstM2007WhySamplingCards,
+    caption: '3 เหตุผลหลักที่ต้องสุ่มตัวอย่าง: การทดสอบทำลายสภาพ, ความเร็ว/ต้นทุน และความล้าจากการตรวจ 100%',
+  },
+  'AST-M2-008': {
+    Component: AstM2008PopulationVsSample,
+    caption: 'เปรียบเทียบการสุ่มตัวอย่างที่เป็นตัวแทนที่ดีของประชากร กับการสุ่มเฉพาะผิวบนที่เกิดความเอนเอียง (Bias)',
+  },
+  'AST-M2-009': {
+    Component: AstM2009DistributionRoadmap,
+    caption: 'แผนผังเชื่อมโยงการแจกแจง Normal, Binomial และ Poisson สู่การเลือก Control Chart',
+  },
+  'AST-M2-010': {
+    Component: AstM2010NormalBellCurve,
+    caption: 'การแจกแจงปกติ (Normal Distribution): สมมาตรที่ Mean = Median = Mode และพื้นที่ ±1σ, ±2σ, ±3σ',
+  },
+  'AST-M2-012': {
+    Component: AstM2012NormalityQQComparison,
+    caption: 'การตรวจสอบ Normality ด้วย Q-Q Plot และ p-value เปรียบเทียบข้อมูลเกาะเส้นตรงกับข้อมูลเบ้ขวา (Flatness)',
+  },
+  'AST-M2-013': {
+    Component: AstM2013BinomialPmfChart,
+    caption: 'การแจกแจงทวินาม (Binomial Distribution: n = 20, p = 0.05) แสดงโอกาสไม่พบของเสีย P(X = 0) = 35.85%',
+  },
+  'AST-M2-014': {
+    Component: AstM2014PoissonDefectGrid,
+    caption: 'การแจกแจงปัวส์ซง (Poisson Distribution: λ = 0.5) แสดงการนับจุดตำหนิต่อหน่วย P(0) = 60.65%, P(≥2) = 9.02%',
+  },
+  'AST-M2-015': {
+    Component: AstM2015SubgroupSamplingFlow,
+    caption: 'การสุ่มกลุ่มย่อย n = 5 ชิ้นเพื่อคำนวณค่าเฉลี่ย X̄ และสร้าง Sampling Distribution of the Mean',
+  },
+  'AST-M2-016': {
+    Component: AstM2016CltShapeMorph,
+    caption: 'ทฤษฎีบทขีดจำกัดกลาง (CLT): ประชากรตั้งต้นรูปแบบใดก็ตาม เมื่อสุ่มหาค่าเฉลี่ย X̄ จะลู่เข้าสู่โค้งปกติ',
+  },
+  'AST-M2-017': {
+    Component: AstM2017IndividualVsXbarSpread,
+    caption: 'เปรียบเทียบความกว้างโค้งชิ้นงานเดี่ยว (σ) กับโค้งค่าเฉลี่ยกลุ่มย่อย (σ/√n) และคำเตือนห้ามนำ USL/LSL มาเทียบกับ X̄',
+  },
+  'AST-M2-018': {
+    Component: AstM2018SubgroupSensitivity,
+    caption: 'การเปรียบเทียบระยะการเลื่อนของค่าเฉลี่ย 1σ บนกราฟรายชิ้น (1.00 SE) กับกราฟ X̄ เมื่อ n = 5 (2.24 SE)',
+  },
+  'AST-M2-019': {
+    Component: AstM2019WorkshopSolutionDashboard,
+    caption: 'แผนภาพสรุปผลเฉลย Workshop: เปรียบเทียบข้อมูลทั้งหมด (n = 50) กับช่วงเสถียรหลังตัด SG-09 (n = 45)',
+  },
+};
 
 const IMAGE_MAP: Record<string, { src: string; caption: string }> = {
   'AST-M1-001': {
@@ -90,9 +180,12 @@ export const AssetViewer: React.FC<Props> = ({ assetIds, screenId }) => {
     );
   }
 
+  const effectiveAssetIds =
+    screenId === 'M2L1-S01' ? assetIds.filter((id) => id === 'AST-M2-001') : assetIds;
+
   return (
     <div className="space-y-4">
-      {assetIds.map((id) => {
+      {effectiveAssetIds.map((id) => {
         if (IMAGE_MAP[id]) {
           const item = IMAGE_MAP[id];
           const isHotspotScreen = id === 'AST-M1-002' && screenId === 'M1L1-S02';
@@ -201,6 +294,18 @@ export const AssetViewer: React.FC<Props> = ({ assetIds, screenId }) => {
         if (id === 'AST-M1-003') return <CopqIcebergSvg key={id} />;
         if (id === 'AST-M1-010') return <NoirScaleCards key={id} />;
         if (id === 'AST-M1-016') return <EmpiricalRuleBellSvg key={id} />;
+
+        if (MODULE2_VISUAL_MAP[id]) {
+          const { Component, caption } = MODULE2_VISUAL_MAP[id];
+          return (
+            <figure key={id} className="space-y-1.5">
+              <Component />
+              <figcaption className="rounded-lg bg-slate-900 px-3 py-1.5 text-xs text-slate-200 text-center">
+                {caption}
+              </figcaption>
+            </figure>
+          );
+        }
 
         return null;
       })}

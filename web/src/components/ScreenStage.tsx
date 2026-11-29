@@ -12,6 +12,7 @@ import {
   PHASE2_SIMULATOR_SCREENS,
 } from './interactives/InteractiveRouter';
 import { OutlierMeanMedianLab } from './interactives/OutlierMeanMedianLab';
+import { ZScoreCalculator } from './interactives/ZScoreCalculator';
 import { AudioPlayerBar } from './AudioPlayerBar';
 import { withBase } from '../lib/base';
 import {
@@ -116,6 +117,23 @@ const VISIBLE_ASSET_IDS = new Set([
   'AST-M1-007',
   'AST-M1-010',
   'AST-M1-016',
+  'AST-M2-001',
+  'AST-M2-002',
+  'AST-M2-003',
+  'AST-M2-005',
+  'AST-M2-006',
+  'AST-M2-007',
+  'AST-M2-008',
+  'AST-M2-009',
+  'AST-M2-010',
+  'AST-M2-012',
+  'AST-M2-013',
+  'AST-M2-014',
+  'AST-M2-015',
+  'AST-M2-016',
+  'AST-M2-017',
+  'AST-M2-018',
+  'AST-M2-019',
 ]);
 
 interface SlideView {
@@ -186,6 +204,9 @@ export const ScreenStage: React.FC<Props> = ({ screen, moduleData }) => {
           interactiveStep: 1,
         },
       ];
+    }
+    if (sid === 'M2L3-S03') {
+      return [{ id: 'main', label: 'เนื้อหา & เครื่องคำนวณ Z-Score', kind: 'visual-content' }];
     }
     // Screens with both theory/visuals AND an interactive lab (M1L1-S03, M1L1-S04, M1L3-S01, M1L3-S02)
     if (hasInteractive) {
@@ -1479,6 +1500,26 @@ export const ScreenStage: React.FC<Props> = ({ screen, moduleData }) => {
                   <div className="lg:col-span-7 h-full min-h-0 flex flex-col">
                     <RunChart rows={moduleData.workshops.dimensionsAndDefects ?? []} />
                   </div>
+                </div>
+              ) : screen.screenId === 'M2L3-S03' ? (
+                <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start w-full">
+                  <div className="lg:col-span-5">
+                    {cleanMarkdown && <MarkdownContent markdown={cleanMarkdown} />}
+                  </div>
+                  <div className="lg:col-span-7">
+                    <ZScoreCalculator compact={true} />
+                  </div>
+                </div>
+              ) : screen.screenId === 'M2L4-S07' ? (
+                <div className="flex flex-col gap-4 w-full">
+                  <div className="w-full">
+                    <AssetViewer assetIds={screen.assetIds} screenId={screen.screenId} />
+                  </div>
+                  {cleanMarkdown && (
+                    <div className="w-full">
+                      <MarkdownContent markdown={cleanMarkdown} />
+                    </div>
+                  )}
                 </div>
               ) : (
                 <div

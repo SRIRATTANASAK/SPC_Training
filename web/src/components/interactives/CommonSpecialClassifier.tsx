@@ -134,9 +134,9 @@ export const CommonSpecialClassifier: React.FC = () => {
   };
 
   return (
-    <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
-      {/* Part A: 8-Scenario Classifier */}
-      <div className="lg:col-span-7 rounded-xl border border-slate-300 bg-white p-3.5 sm:p-4 shadow-sm space-y-3">
+    <div className="flex flex-col gap-4 w-full">
+      {/* Part A: 8-Scenario Classifier (Top) */}
+      <div className="w-full rounded-xl border border-slate-300 bg-white p-3.5 sm:p-4 shadow-sm space-y-3">
         <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 pb-2">
           <div>
             <h3 className="text-sm sm:text-base font-extrabold text-slate-900">
@@ -149,7 +149,7 @@ export const CommonSpecialClassifier: React.FC = () => {
           </span>
         </div>
 
-        <div className="space-y-2 max-h-[340px] overflow-y-auto pr-1">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-2">
           {SCENARIOS.map((item) => {
             const picked = choices[item.id];
             const isCorrect = picked === item.answer;
@@ -224,8 +224,13 @@ export const CommonSpecialClassifier: React.FC = () => {
         </div>
       </div>
 
-      {/* Part B: Deming Funnel Simulator */}
-      <div className="lg:col-span-5 rounded-xl border border-slate-300 bg-white p-3.5 sm:p-4 shadow-sm space-y-3">
+      {/* Bridging Explanation between Part A and Part B */}
+      <div className="w-full rounded-xl border border-amber-300 bg-amber-50/90 px-4 py-2.5 text-xs sm:text-sm font-semibold text-amber-950 shadow-2xs leading-relaxed">
+        เมื่อเข้าใจความแตกต่างแล้ว Deming Funnel ด้านล่างจะจำลองให้เห็นว่า หากเราเข้าใจผิดคิดว่า Common Cause คือ Special Cause แล้วพยายามปรับเครื่องชดเชย (Tampering) จะส่งผลเสียต่อกระบวนการอย่างไร
+      </div>
+
+      {/* Part B: Deming Funnel Simulator (Bottom) */}
+      <div className="w-full rounded-xl border border-slate-300 bg-white p-3.5 sm:p-4 shadow-sm space-y-3">
         <div className="border-b border-slate-200 pb-2">
           <h3 className="text-sm sm:text-base font-extrabold text-slate-900">
             Part B: Deming Funnel Experiment (30 Marbles)
