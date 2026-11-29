@@ -40,10 +40,10 @@ export const AstM2001VariationHero: React.FC = () => {
     { valNum: 20.06, h: 18, val: '20.06' },
   ];
 
-  // Normal curve with mu = 202 (20.00 mm), sigma = 66px (0.04 mm) so tail extends past USL = 367
+  // Normal curve with mu = 202 (20.00 mm), sigma = 52px (~0.0315 mm) matching histogram spread
   const baseY = 148;
   const muX = 202;
-  const sigmaX = 66;
+  const sigmaX = 52;
   const peakH = 118;
   const curvePts = buildNormalCurvePoints(20, 405, 3, muX, sigmaX, baseY, peakH, sigmaX);
 
@@ -343,7 +343,7 @@ export const AstM2003SpecialVsTampering: React.FC = () => {
                 />
               ))}
               <text x="115" y="82" textAnchor="middle" className="fill-amber-300 text-[8px] font-bold">
-                ⚠️ แกว่งสลับขึ้น-ลงกว้างขึ้น (Variance พุ่ง 2 เท่า / SD ≈ 1.41×)
+                ⚠️ แกว่งกว้างขึ้น (Variance 2 เท่า / SD ≈ 1.41×)
               </text>
             </svg>
           </div>
@@ -935,11 +935,11 @@ export const AstM2012NormalityQQComparison: React.FC = () => {
           <svg viewBox="0 0 205 142" className="w-full bg-slate-950 rounded-lg border border-slate-800">
             <line x1="24" y1="14" x2="24" y2="118" stroke="#334155" strokeWidth="1" />
             <line x1="24" y1="118" x2="188" y2="118" stroke="#334155" strokeWidth="1" />
-            <text x="16" y="68" textAnchor="middle" transform="rotate(-90 16 68)" className="fill-slate-400 text-[7px]">
-              Normal Score (Z)
+            <text x="16" y="68" textAnchor="middle" transform="rotate(-90 16 68)" className="fill-slate-400 text-[6.5px]">
+              ค่าข้อมูลที่วัดได้ (Sample Quantile)
             </text>
             <text x="106" y="127" textAnchor="middle" className="fill-slate-400 text-[7.5px]">
-              ค่าข้อมูลที่วัดได้ (Sample Quantile)
+              Normal Score (Z)
             </text>
             <line x1="24" y1="118" x2="182" y2="20" stroke="#10b981" strokeWidth="1.5" strokeDasharray="4 2" />
             {normalPts.map((p, i) => (
@@ -972,11 +972,11 @@ export const AstM2012NormalityQQComparison: React.FC = () => {
           <svg viewBox="0 0 205 142" className="w-full bg-slate-950 rounded-lg border border-slate-800">
             <line x1="24" y1="14" x2="24" y2="118" stroke="#334155" strokeWidth="1" />
             <line x1="24" y1="118" x2="188" y2="118" stroke="#334155" strokeWidth="1" />
-            <text x="16" y="68" textAnchor="middle" transform="rotate(-90 16 68)" className="fill-slate-400 text-[7px]">
-              Normal Score (Z)
+            <text x="16" y="68" textAnchor="middle" transform="rotate(-90 16 68)" className="fill-slate-400 text-[6.5px]">
+              ค่าข้อมูลที่วัดได้ (Sample Quantile)
             </text>
             <text x="106" y="127" textAnchor="middle" className="fill-slate-400 text-[7.5px]">
-              ค่าข้อมูลที่วัดได้ (Sample Quantile)
+              Normal Score (Z)
             </text>
             <line x1="24" y1="118" x2="182" y2="20" stroke="#64748b" strokeWidth="1.2" strokeDasharray="4 2" />
             <polyline
@@ -1276,22 +1276,27 @@ export const AstM2016CltShapeMorph: React.FC = () => {
         {/* Bottom Resulting Curve for Xbar */}
         <rect x="75" y="98" width="300" height="76" rx="8" fill="#064e3b" fillOpacity="0.4" stroke="#10b981" strokeWidth="1.8" />
         {nStep === 1 ? (
-          <path
-            d="M 110 156 C 125 112, 150 112, 195 138 C 235 152, 280 155, 340 156"
-            fill="none"
-            stroke="#fb7185"
-            strokeWidth="2.6"
-          />
+          <g>
+            <path
+              d="M 110 156 C 125 112, 150 112, 195 138 C 235 152, 280 155, 340 156"
+              fill="none"
+              stroke="#fb7185"
+              strokeWidth="2.6"
+            />
+            <text x="235" y="122" textAnchor="middle" className="fill-rose-300 text-[8.5px] font-bold">
+              ตัวอย่าง n = 1 (ประชากรเบ้ขวา Skewed)
+            </text>
+          </g>
         ) : nStep === 5 ? (
           <polyline
-            points={buildNormalCurvePoints(100, 350, 3, 225, 28, 156, 44, 28)}
+            points={buildNormalCurvePoints(100, 350, 3, 225, 28, 156, 23, 28)}
             fill="none"
             stroke="#38bdf8"
             strokeWidth="2.8"
           />
         ) : (
           <polyline
-            points={buildNormalCurvePoints(100, 350, 2, 225, 11.4, 156, 54, 11.4)}
+            points={buildNormalCurvePoints(100, 350, 2, 225, 11.4, 156, 56.5, 11.4)}
             fill="none"
             stroke="#34d399"
             strokeWidth="2.8"
@@ -1377,7 +1382,7 @@ export const AstM2017IndividualVsXbarSpread: React.FC = () => {
           strokeWidth="2.8"
         />
         <text x="225" y="15" textAnchor="middle" className="fill-sky-300 text-[10px] font-extrabold">
-          กราฟค่าเฉลี่ย X̄ (σ_x̄ = σ/√{nVal} • สูงขึ้นและแคบลง √{nVal} = {Math.sqrt(nVal).toFixed(2)} เท่า)
+          X̄: σ_x̄ = σ/√{nVal}
         </text>
 
         <line x1="15" y1={baseY} x2="435" y2={baseY} stroke="#475569" strokeWidth="1.5" />
@@ -1439,7 +1444,7 @@ export const AstM2018SubgroupSensitivity: React.FC = () => {
         <div className="rounded-lg border border-sky-500/40 bg-slate-900 p-2">
           <div className="font-extrabold text-sky-300">เสาหลักที่ 3: ปฏิบัติและคำนวณง่าย</div>
           <div className="text-slate-300 mt-0.5">
-            เก็บตัวอย่าง 5 ชิ้นต่อชั่วโมงสะท้อนจังหวะการผลิตจริง และหาร 5 คำนวณหน้างานได้สะดวก
+            หาร 5 คำนวณหน้างานง่าย และขนาดกลุ่มย่อย n ≥ 4 เพียงพอให้ CLT ทำงานได้มีประสิทธิภาพ
           </div>
         </div>
       </div>
@@ -1447,13 +1452,13 @@ export const AstM2018SubgroupSensitivity: React.FC = () => {
       <svg viewBox="0 0 460 168" className="w-full">
         {/* Original Mean mu_0 = 165 */}
         <line x1={mu0} y1="18" x2={mu0} y2={baseY} stroke="#10b981" strokeWidth="1.5" strokeDasharray="3 3" />
-        <text x={mu0} y="13" textAnchor="middle" className="fill-emerald-400 text-[9px] font-bold">
+        <text x={mu0 - 4} y="13" textAnchor="end" className="fill-emerald-400 text-[9px] font-bold">
           μ₀ (เป้าหมายเดิม)
         </text>
 
         {/* Shifted Mean mu_1 = mu_0 + 1 sigma = 233 */}
         <line x1={mu1} y1="18" x2={mu1} y2={baseY} stroke="#f59e0b" strokeWidth="1.8" strokeDasharray="4 2" />
-        <text x={mu1} y="13" textAnchor="middle" className="fill-amber-300 text-[9px] font-bold">
+        <text x={mu1 + 4} y="13" textAnchor="start" className="fill-amber-300 text-[9px] font-bold">
           μ₁ = μ₀ + 1σ (เลื่อน 1σ)
         </text>
 
@@ -1465,7 +1470,7 @@ export const AstM2018SubgroupSensitivity: React.FC = () => {
           strokeWidth="2"
           strokeDasharray="4 3"
         />
-        <text x="335" y="112" className="fill-slate-300 text-[9px] font-bold">
+        <text x="456" y="112" textAnchor="end" className="fill-slate-300 text-[9px] font-bold">
           รายชิ้น (σ = ระยะ Shift = 1.00 SE)
         </text>
 
@@ -1725,7 +1730,7 @@ export const AstM2019WorkshopSolutionDashboard: React.FC = () => {
           <svg viewBox="0 0 420 165" className="w-full">
             {/* Target = 20.00 at y=118 (No USL line on Xbar chart per M2L4-S03 rule) */}
             <line x1="34" y1="118" x2="385" y2="118" stroke="#10b981" strokeWidth="1.5" strokeDasharray="3 3" />
-            <text x="388" y="121" className="fill-emerald-400 text-[8.5px] font-mono">
+            <text x="385" y="110" textAnchor="end" className="fill-emerald-400 text-[8.5px] font-mono">
               Target 20.00
             </text>
 

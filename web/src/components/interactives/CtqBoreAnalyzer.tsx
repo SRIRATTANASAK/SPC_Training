@@ -454,7 +454,7 @@ export const CtqBoreAnalyzer: React.FC<Props> = ({ rows }) => {
           <svg viewBox="0 0 540 155" className="w-full">
             {/* Target = 20.00 at y=110 (No USL line on Xbar chart per M2L4-S03 rule) */}
             <line x1="40" y1="110" x2="500" y2="110" stroke="#10b981" strokeWidth="1.5" strokeDasharray="3 3" />
-            <text x="502" y="113" className="fill-emerald-400 text-[9px] font-bold">Target 20.00</text>
+            <text x="500" y="102" textAnchor="end" className="fill-emerald-400 text-[9px] font-bold">Target 20.00</text>
 
             <polyline
               fill="none"
