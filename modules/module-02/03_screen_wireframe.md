@@ -2,17 +2,16 @@
 
 ## Global Layout Standard
 Inherited from `modules/module-01/03_screen_wireframe.md`:
-- Header (10%): Breadcrumb (`Module 2 > Lesson > Screen`), Progress (`X / 28`), Language Toggle (`TH / EN`)
+- Header (10%): Breadcrumb (`Module 2 > Lesson > Screen`), Progress (`X / 26`), Language Toggle (`TH / EN`)
 - Stage (75%): Interactive Visualization / Formula / Simulation Workspace
 - Audio & Caption Bar (5%): Play/Pause `AUD-M2*`, Speed (`1.0x / 1.25x`), Thai/EN Captions
 - Footer (10%): `Back` | Screen Indicator | `Resources (M2 Cheat Sheet)` | `Next`
 
 ---
 
-## M2-L1: Concept of Variation (5 Screens)
+## M2-L1: Concept of Variation (4 Screens)
 - **M2L1-S01 Welcome & Bridge:** Left Animated Curve Morph (`AST-M2-001`) | Right Title & 4 Objectives
-- **M2L1-S02 Common Cause Variation:** Left Steady Run Chart (`AST-M2-002`) | Right System Improvement Explanation
-- **M2L1-S03 Special Cause & Tampering:** Split Chart (`AST-M2-003`: Spike/Shift vs Over-adjustment Chaos) + Toggle Button
+- **M2L1-S02 Common vs Special Cause & Tampering:** Steady Run Chart (`AST-M2-002`) | Split Chart (`AST-M2-003`: Spike/Shift vs Over-adjustment Chaos) + Toggle Button
 - **M2L1-S04 Classifier & Funnel Lab (`INT-M2-L1-01`):** Top 8-Scenario Common/Special Cards | Bottom Interactive Deming Funnel Target Canvas (`AST-M2-004`)
 - **M2L1-S05 Knowledge Check (`KC-M2-L1`):** 2-Question Card + Rationale Drawer
 
@@ -29,17 +28,16 @@ Inherited from `modules/module-01/03_screen_wireframe.md`:
 - **M2L3-S02 Normal Distribution:** Interactive Bell Curve (`AST-M2-010`) with `Mean/SD` preset toggles
 - **M2L3-S03 Z-Score & Tail Probability (`INT-M2-L3-01`):** Left Bore Worked Example | Right Z-Score Calculator + Shaded Tail Area (`AST-M2-011`)
 - **M2L3-S04 Normality Check & Skewed Reality:** Split Q-Q Plot Comparison (`AST-M2-012`: `p = 0.42` Normal vs `p < 0.005` Skewed)
-- **M2L3-S05 Binomial Distribution:** Formula + 4-Rule Checklist + `n=20, p=0.05` PMF Chart (`AST-M2-013`)
-- **M2L3-S06 Poisson Distribution:** Formula + Unit Area Defect Grid + `λ = 0.5` PMF Chart (`AST-M2-014`)
+- **M2L3-S05 Binomial Distribution:** Formula + Step-by-Step Substitution `P(X=0)`, `P(X=1)` (`n=20, p=0.05`) + Real-World Meaning (no chart)
+- **M2L3-S06 Poisson Distribution:** Formula + Step-by-Step Substitution `P(X=0)`, `P(X=1)` (`λ = 0.5`) + Real-World Meaning (no chart)
 - **M2L3-S07 Distribution Explorer (`INT-M2-L3-02`):** Tabbed Live Playground (`Normal` | `Binomial` | `Poisson`)
 - **M2L3-S08 Distribution Selection Matrix (`INT-M2-L3-03`):** 6-Scenario Dropdown/Card Matcher
 - **M2L3-S09 Knowledge Check (`KC-M2-L3`):** 3-Question Assessment Card
 
-## M2-L4: Central Limit Theorem & CTQ Workshop (8 Screens)
+## M2-L4: Central Limit Theorem & CTQ Workshop (7 Screens)
 - **M2L4-S01 Sampling Distribution:** Dual Stage: Subgroup Extraction (`n=5`) → Mean Histogram (`AST-M2-015`)
 - **M2L4-S02 Central Limit Theorem:** 3 Population Presets morphing into Normal $\bar{X}$ (`AST-M2-016`)
-- **M2L4-S03 Standard Error & Spec Trap:** Nested Curves (`AST-M2-017`) comparing Wide $X$ vs Narrow $\bar{X}$ ($\sigma/\sqrt{n}$) + USL/LSL warning
-- **M2L4-S04 Why CLT Drives SPC:** 3-Card Summary (`AST-M2-018`) showing sensitivity gain for `n = 4, 5`
+- **M2L4-S03 Standard Error, Spec Trap & Why CLT Drives SPC:** Nested Curves (`AST-M2-017`) comparing Wide $X$ vs Narrow $\bar{X}$ ($\sigma/\sqrt{n}$) + USL/LSL warning | 3-Card Summary (`AST-M2-018`) showing sensitivity gain for `n = 4, 5`
 - **M2L4-S05 Live CLT Simulator (`INT-M2-L4-01`):** Population Shape Picker + `n` Slider (`1, 2, 5, 15, 30`) + 500-Draw Monte Carlo Animation
 - **M2L4-S06 CTQ Workshop (`INT-M2-L4-02`):** CSV Data Table (`50 parts / 10 subgroups`) + Interactive Histogram, Subgroup Mean Plot & 4 Diagnostic Prompts
 - **M2L4-S07 Workshop Solution:** Side-by-Side Table (`All 50` vs `Baseline 45`, `AST-M2-019`) + Action Plan

@@ -12,8 +12,6 @@ import {
   AstM2009DistributionRoadmap,
   AstM2010NormalBellCurve,
   AstM2012NormalityQQComparison,
-  AstM2013BinomialPmfChart,
-  AstM2014PoissonDefectGrid,
   AstM2015SubgroupSamplingFlow,
   AstM2016CltShapeMorph,
   AstM2017IndividualVsXbarSpread,
@@ -67,14 +65,6 @@ const MODULE2_VISUAL_MAP: Record<string, { Component: React.FC; caption: string 
   'AST-M2-012': {
     Component: AstM2012NormalityQQComparison,
     caption: 'การตรวจสอบ Normality ด้วย Q-Q Plot และ p-value เปรียบเทียบข้อมูลเกาะเส้นตรงกับข้อมูลเบ้ขวา (Flatness)',
-  },
-  'AST-M2-013': {
-    Component: AstM2013BinomialPmfChart,
-    caption: 'การแจกแจงทวินาม (Binomial Distribution: n = 20, p = 0.05) แสดงโอกาสไม่พบของเสีย P(X = 0) = 35.85%',
-  },
-  'AST-M2-014': {
-    Component: AstM2014PoissonDefectGrid,
-    caption: 'การแจกแจงปัวส์ซง (Poisson Distribution: λ = 0.5) แสดงการนับจุดตำหนิต่อหน่วย P(0) = 60.65%, P(≥2) = 9.02%',
   },
   'AST-M2-015': {
     Component: AstM2015SubgroupSamplingFlow,
@@ -183,8 +173,28 @@ export const AssetViewer: React.FC<Props> = ({ assetIds, screenId }) => {
   const effectiveAssetIds =
     screenId === 'M2L1-S01' ? assetIds.filter((id) => id === 'AST-M2-001') : assetIds;
 
+  const isSideBySideM2 = screenId === 'M2L1-S02' || screenId === 'M2L4-S03';
+  const isFullStageM2 =
+    screenId === 'M2L1-S01' ||
+    screenId === 'M2L1-S02' ||
+    screenId === 'M2L2-S03' ||
+    screenId === 'M2L3-S01' ||
+    screenId === 'M2L3-S02' ||
+    screenId === 'M2L3-S04' ||
+    screenId === 'M2L4-S01' ||
+    screenId === 'M2L4-S02' ||
+    screenId === 'M2L4-S03';
+
   return (
-    <div className="space-y-4">
+    <div
+      className={
+        isSideBySideM2
+          ? 'grid grid-cols-1 lg:grid-cols-2 gap-3.5 items-stretch w-full h-full min-h-0'
+          : isFullStageM2
+            ? 'flex flex-col h-full min-h-0 w-full'
+            : 'space-y-4 w-full'
+      }
+    >
       {effectiveAssetIds.map((id) => {
         if (IMAGE_MAP[id]) {
           const item = IMAGE_MAP[id];
@@ -297,10 +307,25 @@ export const AssetViewer: React.FC<Props> = ({ assetIds, screenId }) => {
 
         if (MODULE2_VISUAL_MAP[id]) {
           const { Component, caption } = MODULE2_VISUAL_MAP[id];
+          if (id === 'AST-M2-019') {
+            return (
+              <figure key={id} className="space-y-1.5 w-full">
+                <Component />
+                <figcaption className="rounded-lg bg-slate-900 px-3 py-1.5 text-xs text-slate-200 text-center">
+                  {caption}
+                </figcaption>
+              </figure>
+            );
+          }
           return (
-            <figure key={id} className="space-y-1.5">
-              <Component />
-              <figcaption className="rounded-lg bg-slate-900 px-3 py-1.5 text-xs text-slate-200 text-center">
+            <figure
+              key={id}
+              className="flex flex-col justify-between gap-1 h-full min-h-0 w-full"
+            >
+              <div className="flex-1 min-h-0 flex flex-col [&>div]:flex-1 [&>div]:min-h-0 [&>div]:flex [&>div]:flex-col [&>div]:justify-between [&>div]:!p-2.5 [&>div]:!space-y-1.5">
+                <Component />
+              </div>
+              <figcaption className="rounded-lg bg-slate-900 px-3 py-1 text-[11px] text-slate-200 text-center shrink-0">
                 {caption}
               </figcaption>
             </figure>

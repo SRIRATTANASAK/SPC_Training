@@ -134,7 +134,7 @@ export const KnowledgeCheck: React.FC<Props> = ({
         .map((k) => ({ key: k, label: q.choices[k] }));
 
       const orderedChoices = [...validChoices];
-      if (randomize) {
+      if (randomize && resolvedModuleId !== 'M2') {
         for (let i = orderedChoices.length - 1; i > 0; i--) {
           const j = Math.floor(Math.random() * (i + 1));
           [orderedChoices[i], orderedChoices[j]] = [orderedChoices[j], orderedChoices[i]];

@@ -118,6 +118,7 @@ export const InteractiveRouter: React.FC<Props> = ({ screen, moduleData, stepInd
         />
       )}
 
+      {sid === 'M2L2-S01' && <SeriesFpySimulator fpyOnly />}
       {sid === 'M2L2-S05' && <SeriesFpySimulator />}
       {sid === 'M2L2-S06' && (
         <KnowledgeCheck

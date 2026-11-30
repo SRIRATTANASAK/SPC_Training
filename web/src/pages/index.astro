@@ -31,7 +31,7 @@ export const CURRICULUM_MODULES: CurriculumModuleConfig[] = [
     slug: 'module-02',
     title: 'Probability and Distribution',
     titleTh: 'ความน่าจะเป็นและการแจกแจง',
-    screens: 28,
+    screens: 26,
     webStatus: 'ready',
     startScreen: 'M2L1-S01',
     examScreen: 'M2L4-S08',
@@ -325,8 +325,14 @@ const totalCurriculumScreens = CURRICULUM_MODULES.reduce((sum, m) => sum + m.scr
         if (!raw) return;
         const data = JSON.parse(raw);
 
+        // รหัสหน้าจอที่ยุบไปแล้ว -> หน้าที่รวมเข้าไป (รหัสเก่าไม่นับเป็นความคืบหน้า)
+        const mergedScreens = { 'M2L1-S03': 'M2L1-S02', 'M2L4-S04': 'M2L4-S03' };
+        const retiredScreens = Object.keys(mergedScreens);
         const completed = Array.isArray(data.var_completed_screens)
-          ? data.var_completed_screens.length
+          ? Math.min(
+              total,
+              new Set(data.var_completed_screens.filter((id) => !retiredScreens.includes(id))).size,
+            )
           : 0;
         const pct = Math.min(100, Math.round((completed / total) * 100));
 
@@ -345,9 +351,10 @@ const totalCurriculumScreens = CURRICULUM_MODULES.reduce((sum, m) => sum + m.scr
           barEl.style.width = `${pct}%`;
         }
         if (startLink && data.var_current_screen) {
-          const resumeHref = `${cleanBase ? cleanBase : ''}/${slug}/${data.var_current_screen}`;
+          const currentScreen = mergedScreens[data.var_current_screen] || data.var_current_screen;
+          const resumeHref = `${cleanBase ? cleanBase : ''}/${slug}/${currentScreen}`;
           startLink.setAttribute('href', resumeHref);
-          startLink.textContent = `เรียนต่อ (${data.var_current_screen})`;
+          startLink.textContent = `เรียนต่อ (${currentScreen})`;
         }
       });
     } catch {}

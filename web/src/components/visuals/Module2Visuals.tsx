@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 
 // Helper to generate SVG polyline/path points from exact Normal PDF
 function buildNormalCurvePoints(
@@ -81,7 +81,7 @@ export const AstM2001VariationHero: React.FC = () => {
         </button>
       </div>
 
-      <svg viewBox="0 0 420 185" className="w-full mx-auto">
+      <svg viewBox="0 0 420 185" className="w-full flex-1 min-h-0 mx-auto">
         {/* Spec limits at exact scale: LSL = 37, USL = 367 */}
         <line x1={lslX} y1="18" x2={lslX} y2={baseY} stroke="#f43f5e" strokeWidth="1.5" strokeDasharray="4 3" />
         <text x={lslX} y="13" textAnchor="middle" className="fill-rose-400 text-[9px] font-bold">
@@ -176,7 +176,7 @@ export const AstM2002CommonCauseWave: React.FC = () => {
         </span>
       </div>
 
-      <svg viewBox="0 0 440 155" className="w-full">
+      <svg viewBox="0 0 440 155" className="w-full flex-1 min-h-0 mx-auto">
         {/* Control zone band */}
         <rect x="42" y="28" width="375" height="94" fill="#064e3b" opacity="0.28" rx="4" />
         <line x1="42" y1="28" x2="417" y2="28" stroke="#34d399" strokeWidth="1.2" strokeDasharray="4 3" />
@@ -220,11 +220,11 @@ export const AstM2002CommonCauseWave: React.FC = () => {
       </svg>
 
       {/* Micro-source badges (without 5M1E/4M1E label per Q5) */}
-      <div className="grid grid-cols-2 gap-1.5 pt-1">
+      <div className="grid grid-cols-2 gap-1 pt-0.5">
         {microSources.map((s, idx) => (
-          <div key={idx} className="rounded-lg border border-slate-800 bg-slate-900/90 px-2.5 py-1.5 text-[11px]">
+          <div key={idx} className="rounded border border-slate-800 bg-slate-900/90 px-2 py-1 text-[10px] leading-tight">
             <div className="font-bold text-sky-300">{s.title}</div>
-            <div className="text-[10px] text-slate-400">{s.desc}</div>
+            <div className="text-[9.5px] text-slate-400">{s.desc}</div>
           </div>
         ))}
       </div>
@@ -269,13 +269,13 @@ export const AstM2003SpecialVsTampering: React.FC = () => {
         </div>
       </div>
 
-      <div className={`grid grid-cols-1 ${mode === 'both' ? 'sm:grid-cols-2' : ''} gap-2.5`}>
+      <div className={`grid grid-cols-1 ${mode === 'both' ? 'sm:grid-cols-2' : ''} gap-2.5 flex-1 min-h-0`}>
         {(mode === 'both' || mode === 'special') && (
-          <div className="rounded-lg border border-rose-500/40 bg-slate-900 p-2 space-y-1">
-            <div className="text-[10.5px] font-extrabold text-rose-300">
+          <div className="rounded-lg border border-rose-500/40 bg-slate-900 p-2 flex flex-col justify-between space-y-1 min-h-0">
+            <div className="text-[10.5px] font-extrabold text-rose-300 shrink-0">
               1. Special Cause Signal (มีดกลึงบิ่น / ตั้ง Offset ผิด)
             </div>
-            <svg viewBox="0 0 220 90" className="w-full bg-slate-950 rounded border border-slate-800">
+            <svg viewBox="0 0 220 90" className="w-full flex-1 min-h-0 bg-slate-950 rounded border border-slate-800">
               <line x1="24" y1="20" x2="210" y2="20" stroke="#f43f5e" strokeWidth="1" strokeDasharray="3 2" />
               <text x="20" y="23" textAnchor="end" className="fill-rose-400 text-[7.5px] font-mono">UCL</text>
               <line x1="24" y1="42" x2="210" y2="42" stroke="#64748b" strokeWidth="1" />
@@ -312,11 +312,11 @@ export const AstM2003SpecialVsTampering: React.FC = () => {
         )}
 
         {(mode === 'both' || mode === 'tampering') && (
-          <div className="rounded-lg border border-amber-500/40 bg-slate-900 p-2 space-y-1">
-            <div className="text-[10.5px] font-extrabold text-amber-300">
+          <div className="rounded-lg border border-amber-500/40 bg-slate-900 p-2 flex flex-col justify-between space-y-1 min-h-0">
+            <div className="text-[10.5px] font-extrabold text-amber-300 shrink-0">
               2. Tampering Chaos (ปรับตั้งเครื่องชดเชยทุกชิ้น)
             </div>
-            <svg viewBox="0 0 220 90" className="w-full bg-slate-950 rounded border border-slate-800">
+            <svg viewBox="0 0 220 90" className="w-full flex-1 min-h-0 bg-slate-950 rounded border border-slate-800">
               <line x1="24" y1="20" x2="210" y2="20" stroke="#f43f5e" strokeWidth="1" strokeDasharray="3 2" />
               <text x="20" y="23" textAnchor="end" className="fill-rose-400 text-[7.5px] font-mono">UCL</text>
               <line x1="24" y1="42" x2="210" y2="42" stroke="#64748b" strokeWidth="1" />
@@ -375,10 +375,10 @@ export const AstM2005SeriesFpyFlow: React.FC = () => {
         </span>
       </div>
 
-      <div className="space-y-2.5">
+      <div className="space-y-1">
         {stations.map((st, idx) => (
-          <div key={st.id} className="rounded-lg border border-slate-800 bg-slate-900 p-2.5 space-y-1.5">
-            <div className="flex items-center justify-between text-xs">
+          <div key={st.id} className="rounded-lg border border-slate-800 bg-slate-900 px-2 py-1 space-y-0.5">
+            <div className="flex items-center justify-between text-[10.5px]">
               <span className="font-bold text-slate-100">
                 {idx + 1}. {st.id} <span className="text-sky-400 font-mono">(Y{idx + 1} = {st.yieldPct}%)</span>
               </span>
@@ -386,7 +386,7 @@ export const AstM2005SeriesFpyFlow: React.FC = () => {
                 สะสมคงเหลือ {st.cumPct.toFixed(2)}%
               </span>
             </div>
-            <div className="h-4 w-full rounded-full bg-slate-800 overflow-hidden flex">
+            <div className="h-2 w-full rounded-full bg-slate-800 overflow-hidden flex">
               <div
                 className="h-full bg-gradient-to-r from-emerald-500 to-sky-500 transition-all"
                 style={{ width: `${st.cumPct}%` }}
@@ -401,7 +401,7 @@ export const AstM2005SeriesFpyFlow: React.FC = () => {
         ))}
       </div>
 
-      <div className="rounded-lg border border-rose-500/40 bg-rose-950/40 px-3 py-2 text-xs flex items-center justify-between">
+      <div className="rounded-lg border border-rose-500/40 bg-rose-950/40 px-2 py-1 text-[10.5px] flex items-center justify-between">
         <span className="text-rose-200 font-semibold">
           แม้แต่ละสถานีผ่าน 95% แต่เมื่อต่ออนุกรม 3 สถานี:
         </span>
@@ -556,24 +556,25 @@ export const AstM2007WhySamplingCards: React.FC = () => {
   ];
 
   return (
-    <div className="rounded-xl border border-slate-200 bg-slate-950 p-3.5 text-white shadow-sm space-y-2.5">
+    <div className="rounded-xl border border-slate-200 bg-slate-950 p-4 text-white shadow-sm space-y-3">
       <div className="border-b border-slate-800 pb-2">
         <span className="text-[11px] font-extrabold uppercase tracking-wider text-sky-400">
           AST-M2-007 • 3 เหตุผลหลักที่วิศวกรต้องใช้การสุ่มตัวอย่าง (Why Sampling?)
         </span>
       </div>
-      <div className="space-y-2">
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-3.5 items-stretch">
         {cards.map((c) => (
-          <div key={c.num} className={`rounded-xl border p-3 ${c.color}`}>
-            <div className="flex items-center justify-between gap-2">
-              <span className="text-xs font-extrabold text-white">
-                {c.num}. {c.title}
-              </span>
-              <span className="rounded bg-slate-900/90 px-2 py-0.5 text-[10px] font-bold border border-slate-700">
-                {c.badge}
-              </span>
+          <div key={c.num} className={`rounded-xl border p-4 flex flex-col justify-between gap-2.5 ${c.color}`}>
+            <div className="space-y-2">
+              <div className="flex items-center justify-between gap-2">
+                <span className="text-lg font-extrabold font-mono text-white/90">#{c.num}</span>
+                <span className="rounded-md bg-slate-900/90 px-2.5 py-1 text-[11px] font-bold border border-slate-700">
+                  {c.badge}
+                </span>
+              </div>
+              <h3 className="text-sm font-extrabold text-white leading-snug">{c.title}</h3>
             </div>
-            <p className="mt-1 text-xs text-slate-200 leading-relaxed">{c.desc}</p>
+            <p className="text-xs text-slate-200 leading-relaxed">{c.desc}</p>
           </div>
         ))}
       </div>
@@ -616,7 +617,7 @@ export const AstM2008PopulationVsSample: React.FC = () => {
         </div>
       </div>
 
-      <svg viewBox="0 0 440 165" className="w-full">
+      <svg viewBox="0 0 440 165" className="w-full flex-1 min-h-0 mx-auto">
         {/* Population Bin */}
         <rect x="20" y="22" width="175" height="125" rx="8" fill="#0f172a" stroke="#38bdf8" strokeWidth="1.8" />
         <text x="107" y="16" textAnchor="middle" className="fill-sky-300 text-[10px] font-bold">
@@ -714,7 +715,7 @@ export const AstM2009DistributionRoadmap: React.FC = () => {
         </span>
       </div>
 
-      <svg viewBox="0 0 460 190" className="w-full">
+      <svg viewBox="0 0 460 190" className="w-full flex-1 min-h-0 mx-auto">
         {/* Root node */}
         <rect x="10" y="72" width="92" height="44" rx="6" fill="#1e293b" stroke="#38bdf8" strokeWidth="1.5" />
         <text x="56" y="91" textAnchor="middle" className="fill-white text-[10px] font-extrabold">
@@ -819,7 +820,7 @@ export const AstM2010NormalBellCurve: React.FC = () => {
         </div>
       </div>
 
-      <svg viewBox="0 0 460 175" className="w-full">
+      <svg viewBox="0 0 460 175" className="w-full flex-1 min-h-0 mx-auto">
         {/* Empirical bands matching +-3sigma (65..395), +-2sigma (120..340), +-1sigma (175..285) */}
         <rect x="65" y="25" width="330" height="118" fill="#1e293b" opacity="0.45" rx="4" />
         <rect x="120" y="25" width="220" height="118" fill="#0c4a6e" opacity="0.45" rx="4" />
@@ -917,10 +918,10 @@ export const AstM2012NormalityQQComparison: React.FC = () => {
         </span>
       </div>
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 flex-1 min-h-0">
         {/* Left: Normal Bore Diameter (p = 0.42) */}
-        <div className="rounded-xl border border-emerald-500/40 bg-slate-900 p-2.5 space-y-1.5">
-          <div className="flex items-center justify-between gap-1">
+        <div className="rounded-xl border border-emerald-500/40 bg-slate-900 p-2.5 flex flex-col justify-between space-y-1.5 min-h-0">
+          <div className="flex items-center justify-between gap-1 shrink-0">
             <span className="text-xs font-extrabold text-emerald-300">
               1. Bore Diameter (เกาะเส้นตรง)
             </span>
@@ -928,17 +929,17 @@ export const AstM2012NormalityQQComparison: React.FC = () => {
               p = 0.42 (≥ 0.05)
             </span>
           </div>
-          <div className="rounded bg-amber-500/15 border border-amber-400/40 px-2 py-0.5 text-[10px] font-bold text-amber-200 text-center">
+          <div className="rounded bg-amber-500/15 border border-amber-400/40 px-2 py-0.5 text-[10px] font-bold text-amber-200 text-center shrink-0">
             ข้อมูลตัวอย่างสมมติเพื่อการสอน ไม่ใช่ผลจาก Workshop
           </div>
 
-          <svg viewBox="0 0 205 142" className="w-full bg-slate-950 rounded-lg border border-slate-800">
+          <svg viewBox="0 0 205 142" className="w-full flex-1 min-h-0 mx-auto bg-slate-950 rounded-lg border border-slate-800">
             <line x1="24" y1="14" x2="24" y2="118" stroke="#334155" strokeWidth="1" />
             <line x1="24" y1="118" x2="188" y2="118" stroke="#334155" strokeWidth="1" />
-            <text x="16" y="68" textAnchor="middle" transform="rotate(-90 16 68)" className="fill-slate-400 text-[6.5px]">
+            <text x="16" y="68" textAnchor="middle" transform="rotate(-90 16 68)" className="fill-slate-400 text-[7.5px]">
               ค่าข้อมูลที่วัดได้ (Sample Quantile)
             </text>
-            <text x="106" y="127" textAnchor="middle" className="fill-slate-400 text-[7.5px]">
+            <text x="106" y="127" textAnchor="middle" className="fill-slate-400 text-[8px]">
               Normal Score (Z)
             </text>
             <line x1="24" y1="118" x2="182" y2="20" stroke="#10b981" strokeWidth="1.5" strokeDasharray="4 2" />
@@ -956,8 +957,8 @@ export const AstM2012NormalityQQComparison: React.FC = () => {
         </div>
 
         {/* Right: Skewed Flatness (p < 0.005) */}
-        <div className="rounded-xl border border-rose-500/40 bg-slate-900 p-2.5 space-y-1.5">
-          <div className="flex items-center justify-between gap-1">
+        <div className="rounded-xl border border-rose-500/40 bg-slate-900 p-2.5 flex flex-col justify-between space-y-1.5 min-h-0">
+          <div className="flex items-center justify-between gap-1 shrink-0">
             <span className="text-xs font-extrabold text-rose-300">
               2. Flatness (ความเรียบผิว — เบ้ขวา)
             </span>
@@ -965,17 +966,17 @@ export const AstM2012NormalityQQComparison: React.FC = () => {
               p &lt; 0.005 (&lt; 0.05)
             </span>
           </div>
-          <div className="rounded bg-amber-500/15 border border-amber-400/40 px-2 py-0.5 text-[10px] font-bold text-amber-200 text-center">
+          <div className="rounded bg-amber-500/15 border border-amber-400/40 px-2 py-0.5 text-[10px] font-bold text-amber-200 text-center shrink-0">
             ข้อมูลตัวอย่างสมมติเพื่อการสอน ไม่ใช่ผลจาก Workshop
           </div>
 
-          <svg viewBox="0 0 205 142" className="w-full bg-slate-950 rounded-lg border border-slate-800">
+          <svg viewBox="0 0 205 142" className="w-full flex-1 min-h-0 mx-auto bg-slate-950 rounded-lg border border-slate-800">
             <line x1="24" y1="14" x2="24" y2="118" stroke="#334155" strokeWidth="1" />
             <line x1="24" y1="118" x2="188" y2="118" stroke="#334155" strokeWidth="1" />
-            <text x="16" y="68" textAnchor="middle" transform="rotate(-90 16 68)" className="fill-slate-400 text-[6.5px]">
+            <text x="16" y="68" textAnchor="middle" transform="rotate(-90 16 68)" className="fill-slate-400 text-[7.5px]">
               ค่าข้อมูลที่วัดได้ (Sample Quantile)
             </text>
-            <text x="106" y="127" textAnchor="middle" className="fill-slate-400 text-[7.5px]">
+            <text x="106" y="127" textAnchor="middle" className="fill-slate-400 text-[8px]">
               Normal Score (Z)
             </text>
             <line x1="24" y1="118" x2="182" y2="20" stroke="#64748b" strokeWidth="1.2" strokeDasharray="4 2" />
@@ -1160,16 +1161,16 @@ export const AstM2015SubgroupSamplingFlow: React.FC = () => {
         </span>
       </div>
 
-      <div className="grid grid-cols-1 sm:grid-cols-12 gap-3 items-center">
-        <div className="sm:col-span-7 space-y-1.5">
+      <div className="grid grid-cols-1 sm:grid-cols-12 gap-3 items-stretch flex-1 min-h-0">
+        <div className="sm:col-span-6 flex flex-col justify-between space-y-1.5">
           {subgroups.map((sg) => (
             <div
               key={sg.id}
-              className="rounded-lg border border-slate-800 bg-slate-900 px-2.5 py-2 flex items-center justify-between text-xs"
+              className="rounded-lg border border-slate-800 bg-slate-900 px-3 py-2.5 flex items-center justify-between text-xs flex-1"
             >
               <div>
                 <div className="font-bold text-sky-300">{sg.id}</div>
-                <div className="font-mono text-[10px] text-slate-400">{sg.vals}</div>
+                <div className="font-mono text-[10.5px] text-slate-400">{sg.vals}</div>
               </div>
               <div className="text-right">
                 <span className="text-[10px] text-slate-400 block">หาค่าเฉลี่ย</span>
@@ -1181,11 +1182,11 @@ export const AstM2015SubgroupSamplingFlow: React.FC = () => {
           ))}
         </div>
 
-        <div className="sm:col-span-5 rounded-lg border border-slate-800 bg-slate-900 p-2.5 text-center">
-          <div className="text-[11px] font-bold text-emerald-300 mb-1">
+        <div className="sm:col-span-6 rounded-lg border border-slate-800 bg-slate-900 p-2.5 text-center flex flex-col justify-between min-h-0">
+          <div className="text-xs font-bold text-emerald-300 mb-1 shrink-0">
             พล็อตกราฟของค่าเฉลี่ย X̄
           </div>
-          <svg viewBox="0 0 180 115" className="w-full">
+          <svg viewBox="0 0 180 115" className="w-full flex-1 min-h-0 mx-auto">
             <line x1="15" y1="98" x2="165" y2="98" stroke="#475569" strokeWidth="1.5" />
             <rect x="42" y="68" width="18" height="30" fill="#0284c7" rx="2" />
             <rect x="64" y="42" width="18" height="56" fill="#0284c7" rx="2" />
@@ -1210,25 +1211,169 @@ export const AstM2015SubgroupSamplingFlow: React.FC = () => {
 
 // ---------------------------------------------------------------------------
 // AST-M2-016: CLT Shape Morph (M2L4-S02)
-// 3 initial populations (Skewed, Uniform, Bimodal) approaching Normal Xbar curve as n increases (1 -> 5 -> 30)
+// 3 separate cards for 3 Distributions (Skewed, Uniform, Bimodal)
+// Computed from real deterministic random sampling (CltSimulator logic, fixed seed)
+// With Animation n = 1 -> 5 -> 15 -> 30 converging to Normal
 // ---------------------------------------------------------------------------
+type CltPopShape = 'Skewed' | 'Uniform' | 'Bimodal';
+
+function sampleCltPop(shape: CltPopShape, u1: number, u2: number): number {
+  const safeU1 = Math.max(0.0001, Math.min(0.9999, u1));
+  const safeU2 = Math.max(0.0001, Math.min(0.9999, u2));
+  if (shape === 'Skewed') {
+    const expVal = -Math.log(1 - safeU1);
+    return 20.0 + (expVal - 1.0) * 0.03;
+  }
+  if (shape === 'Uniform') {
+    return 20.0 + (safeU1 - 0.5) * 2 * Math.sqrt(3) * 0.03;
+  }
+  const z = Math.sqrt(-2 * Math.log(safeU1)) * Math.cos(2 * Math.PI * safeU2);
+  const modeShift = safeU2 < 0.5 ? -0.026 : 0.026;
+  return 20.0 + modeShift + z * 0.015;
+}
+
+const CLT_STEPS = [1, 5, 15, 30] as const;
+type CltStep = (typeof CLT_STEPS)[number];
+
 export const AstM2016CltShapeMorph: React.FC = () => {
-  const [nStep, setNStep] = useState<1 | 5 | 30>(5);
+  const [nStep, setNStep] = useState<CltStep>(1);
+  const [isPlaying, setIsPlaying] = useState(false);
+
+  useEffect(() => {
+    if (!isPlaying) return;
+    const timer = setInterval(() => {
+      setNStep((prev) => {
+        const idx = CLT_STEPS.indexOf(prev);
+        if (idx >= CLT_STEPS.length - 1) {
+          setIsPlaying(false);
+          return 30;
+        }
+        return CLT_STEPS[idx + 1];
+      });
+    }, 950);
+    return () => clearInterval(timer);
+  }, [isPlaying]);
+
+  const handlePlayAnimation = () => {
+    setNStep(1);
+    setIsPlaying(true);
+  };
+
+  // Precompute deterministic 500-subgroup simulations for all 3 shapes at current nStep (fixed seed = 1)
+  const cardsData = useMemo(() => {
+    const shapes: Array<{
+      id: CltPopShape;
+      title: string;
+      subtitle: string;
+      borderClass: string;
+      barColor: string;
+      textColor: string;
+    }> = [
+      {
+        id: 'Skewed',
+        title: '1. Right-Skewed (เบ้ขวา)',
+        subtitle: 'เช่น Flatness, Roughness, Cycle Time',
+        borderClass: 'border-rose-500/40',
+        barColor: '#fb7185',
+        textColor: 'text-rose-300',
+      },
+      {
+        id: 'Uniform',
+        title: '2. Uniform (แบนราบ)',
+        subtitle: 'โอกาสเกิดเท่ากันทุกค่าในช่วงสเปก',
+        borderClass: 'border-amber-500/40',
+        barColor: '#fbbf24',
+        textColor: 'text-amber-300',
+      },
+      {
+        id: 'Bimodal',
+        title: '3. Bimodal (2 ยอด)',
+        subtitle: 'เช่น ผสมชิ้นงานจาก 2 เครื่องจักร/กะ',
+        borderClass: 'border-sky-500/40',
+        barColor: '#38bdf8',
+        textColor: 'text-sky-300',
+      },
+    ];
+
+    const fixedSeed = 1;
+    const numSubgroups = 500;
+
+    return shapes.map((sh) => {
+      const means: number[] = [];
+      for (let g = 0; g < numSubgroups; g++) {
+        let sum = 0;
+        for (let i = 0; i < nStep; i++) {
+          const k = fixedSeed * 10007 + g * 37 + i * 13 + 1;
+          const u1 = ((Math.sin(k * 12.9898) * 43758.5453) % 1 + 1) % 1;
+          const u2 = ((Math.cos(k * 78.233) * 43758.5453) % 1 + 1) % 1;
+          sum += sampleCltPop(sh.id, u1, u2);
+        }
+        means.push(sum / nStep);
+      }
+
+      const avgMean = means.reduce((a, b) => a + b, 0) / means.length;
+      const variance = means.reduce((acc, v) => acc + Math.pow(v - avgMean, 2), 0) / (means.length - 1);
+      const actualSe = Math.sqrt(variance);
+
+      // 17 bins from 19.92 to 20.08 (step 0.01); bin 0 is <= 19.92, bin 16 is >= 20.08 (overflow tail)
+      const bins = Array.from({ length: 17 }, (_, idx) => ({
+        center: 19.92 + idx * 0.01,
+        count: 0,
+        isTail: idx === 0 || idx === 16,
+      }));
+      for (const m of means) {
+        const idx = Math.max(0, Math.min(16, Math.round((m - 19.92) / 0.01)));
+        bins[idx].count++;
+      }
+      const maxCount = Math.max(1, ...bins.map((b) => b.count));
+
+      // Fitted Normal overlay curve in bin coordinate space (x: 16..220, bin step = 12px, center 20.00 at idx=8 -> x=16+8*12+4.5=116.5)
+      const sigmaPx = Math.max(4, (actualSe / 0.01) * 12);
+      const normalOverlayPts = buildNormalCurvePoints(14, 218, 2, 116.5, sigmaPx, 108, 84, sigmaPx);
+
+      return {
+        ...sh,
+        avgMean,
+        actualSe,
+        bins,
+        maxCount,
+        normalOverlayPts,
+      };
+    });
+  }, [nStep]);
 
   return (
-    <div className="rounded-xl border border-slate-200 bg-slate-950 p-3.5 text-white shadow-sm space-y-2.5">
-      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-2">
-        <span className="text-[11px] font-extrabold uppercase tracking-wider text-sky-400">
-          AST-M2-016 • Central Limit Theorem (CLT): 3 ประชากรตั้งต้น → โค้งค่าเฉลี่ย X̄
-        </span>
-        <div className="flex gap-1">
-          {([1, 5, 30] as const).map((n) => (
+    <div className="rounded-xl border border-slate-200 bg-slate-950 p-3.5 text-white shadow-sm space-y-3">
+      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-2.5">
+        <div>
+          <span className="text-[11px] font-extrabold uppercase tracking-wider text-sky-400">
+            AST-M2-016 • Central Limit Theorem (CLT): 3 ประชากรตั้งต้น → ลู่เข้าสู่ Normal (500 Subgroups, Seed คงที่)
+          </span>
+          <div className="text-xs text-slate-300 mt-0.5">
+            คำนวณจากการสุ่มจริง 500 กลุ่มย่อย: เมื่อเพิ่มขนาดกลุ่มตัวอย่าง <strong className="text-emerald-300 font-mono">n = 1 → 5 → 15 → 30</strong> ทุกการแจกแจงของ X̄ จะบีบแคบลงและลู่เข้าสู่โค้งปกติ
+          </div>
+        </div>
+
+        <div className="flex flex-wrap items-center gap-1.5">
+          <button
+            type="button"
+            onClick={handlePlayAnimation}
+            className="rounded-lg bg-emerald-600 hover:bg-emerald-500 px-3 py-1 text-xs font-extrabold text-white shadow-xs transition cursor-pointer"
+          >
+            {isPlaying ? '⏳ กำลังจำลอง n = 1 → 30...' : '▶ เล่น Animation (n = 1 → 30)'}
+          </button>
+          {CLT_STEPS.map((n) => (
             <button
               key={n}
               type="button"
-              onClick={() => setNStep(n)}
-              className={`rounded px-2 py-0.5 text-[10px] font-bold transition cursor-pointer ${
-                nStep === n ? 'bg-emerald-600 text-white' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'
+              onClick={() => {
+                setIsPlaying(false);
+                setNStep(n);
+              }}
+              className={`rounded-lg px-2.5 py-1 text-xs font-bold transition cursor-pointer ${
+                nStep === n
+                  ? 'bg-sky-600 text-white ring-1 ring-sky-300'
+                  : 'bg-slate-800 text-slate-300 hover:bg-slate-700'
               }`}
             >
               n = {n}
@@ -1237,75 +1382,99 @@ export const AstM2016CltShapeMorph: React.FC = () => {
         </div>
       </div>
 
-      <svg viewBox="0 0 450 182" className="w-full">
-        {/* Top Row: 3 Raw Populations (n = 1) */}
-        {/* 1. Right-Skewed */}
-        <rect x="15" y="10" width="125" height="58" rx="6" fill="#0f172a" stroke="#fb7185" strokeWidth="1.2" />
-        <path d="M 25 60 C 35 20, 50 20, 75 45 C 95 56, 115 59, 130 60" fill="none" stroke="#fb7185" strokeWidth="2.2" />
-        <text x="77" y="23" textAnchor="middle" className="fill-rose-300 text-[9px] font-bold">
-          1. Skewed (เบ้ขวา)
-        </text>
+      {/* 3 Distribution Cards side-by-side */}
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-2.5 items-stretch flex-1 min-h-0">
+        {cardsData.map((card) => (
+          <div
+            key={card.id}
+            className={`rounded-xl border ${card.borderClass} bg-slate-900 p-2.5 flex flex-col justify-between space-y-1.5 min-h-0`}
+          >
+            <div className="flex items-start justify-between gap-1 shrink-0">
+              <div>
+                <div className={`text-xs font-extrabold ${card.textColor}`}>{card.title}</div>
+                <div className="text-[10px] text-slate-400">{card.subtitle}</div>
+              </div>
+              <span className="rounded bg-slate-950 border border-slate-700 px-2 py-0.5 font-mono text-[10px] font-bold text-emerald-300 shrink-0">
+                n = {nStep}
+              </span>
+            </div>
 
-        {/* 2. Uniform */}
-        <rect x="162" y="10" width="125" height="58" rx="6" fill="#0f172a" stroke="#fbbf24" strokeWidth="1.2" />
-        <path d="M 178 60 L 178 32 L 270 32 L 270 60" fill="none" stroke="#fbbf24" strokeWidth="2.2" />
-        <text x="224" y="23" textAnchor="middle" className="fill-amber-300 text-[9px] font-bold">
-          2. Uniform (แบนราบ)
-        </text>
+            <svg viewBox="0 0 232 132" className="w-full flex-1 min-h-0 bg-slate-950 rounded-lg border border-slate-800">
+              <line x1="12" y1="108" x2="220" y2="108" stroke="#475569" strokeWidth="1.2" />
+              {/* Target mean 20.00 at x = 116.5 */}
+              <line x1="116.5" y1="14" x2="116.5" y2="108" stroke="#10b981" strokeWidth="1.2" strokeDasharray="3 2" />
 
-        {/* 3. Bimodal */}
-        <rect x="310" y="10" width="125" height="58" rx="6" fill="#0f172a" stroke="#38bdf8" strokeWidth="1.2" />
-        <path
-          d="M 320 60 C 335 26, 350 26, 365 50 C 372 56, 378 56, 385 50 C 400 26, 415 26, 425 60"
-          fill="none"
-          stroke="#38bdf8"
-          strokeWidth="2.2"
-        />
-        <text x="372" y="23" textAnchor="middle" className="fill-sky-300 text-[9px] font-bold">
-          3. Bimodal (2 ยอด)
-        </text>
+              {card.bins.map((b, idx) => {
+                const bw = 9;
+                const x = 16 + idx * 12;
+                const h = (b.count / card.maxCount) * 84;
+                const isRightTailBin = idx === 16;
+                const barFill = isRightTailBin && b.count > 0 && nStep === 1
+                  ? '#a855f7'
+                  : nStep >= 5
+                    ? '#34d399'
+                    : card.barColor;
+                return (
+                  <g key={idx}>
+                    <rect
+                      x={x}
+                      y={108 - h}
+                      width={bw}
+                      height={h}
+                      rx="1.5"
+                      fill={barFill}
+                      opacity="0.88"
+                    />
+                    {idx % 4 === 0 && (
+                      <text
+                        x={x + bw / 2}
+                        y="120"
+                        textAnchor={isRightTailBin ? 'end' : 'middle'}
+                        className={`text-[8.5px] font-mono ${isRightTailBin ? 'fill-purple-300 font-bold' : 'fill-slate-400'}`}
+                      >
+                        {idx === 0 ? '≤19.92' : isRightTailBin ? '≥20.08' : b.center.toFixed(2)}
+                      </text>
+                    )}
+                  </g>
+                );
+              })}
 
-        {/* Progression n = 1 -> n = 5 -> n = 30 */}
-        <path d="M 77 70 L 195 96" stroke="#94a3b8" strokeWidth="1.4" strokeDasharray="3 2" />
-        <path d="M 224 70 L 224 96" stroke="#94a3b8" strokeWidth="1.4" strokeDasharray="3 2" />
-        <path d="M 372 70 L 255 96" stroke="#94a3b8" strokeWidth="1.4" strokeDasharray="3 2" />
-        <text x="225" y="87" textAnchor="middle" className="fill-emerald-300 text-[9.5px] font-extrabold">
-          ขนาดกลุ่มตัวอย่างเพิ่มขึ้น: n = 1 → n = 5 → n = 30 (กำลังดู n = {nStep})
-        </text>
+              {/* Fitted Normal reference overlay when n >= 5 */}
+              {nStep >= 5 && (
+                <polyline
+                  points={card.normalOverlayPts}
+                  fill="none"
+                  stroke="#fbbf24"
+                  strokeWidth="1.8"
+                />
+              )}
+            </svg>
 
-        {/* Bottom Resulting Curve for Xbar */}
-        <rect x="75" y="98" width="300" height="76" rx="8" fill="#064e3b" fillOpacity="0.4" stroke="#10b981" strokeWidth="1.8" />
-        {nStep === 1 ? (
-          <g>
-            <path
-              d="M 110 156 C 125 112, 150 112, 195 138 C 235 152, 280 155, 340 156"
-              fill="none"
-              stroke="#fb7185"
-              strokeWidth="2.6"
-            />
-            <text x="235" y="122" textAnchor="middle" className="fill-rose-300 text-[8.5px] font-bold">
-              ตัวอย่าง n = 1 (ประชากรเบ้ขวา Skewed)
-            </text>
-          </g>
-        ) : nStep === 5 ? (
-          <polyline
-            points={buildNormalCurvePoints(100, 350, 3, 225, 28, 156, 23, 28)}
-            fill="none"
-            stroke="#38bdf8"
-            strokeWidth="2.8"
-          />
-        ) : (
-          <polyline
-            points={buildNormalCurvePoints(100, 350, 2, 225, 11.4, 156, 56.5, 11.4)}
-            fill="none"
-            stroke="#34d399"
-            strokeWidth="2.8"
-          />
-        )}
-        <text x="225" y="169" textAnchor="middle" className="fill-emerald-200 text-[9.5px] font-bold">
-          เมื่อ n ใหญ่พอ การแจกแจงของ X̄ เข้าใกล้ Normal (n=1 ยังเบ้ → n=5 ใกล้โค้งปกติ → n=30 แคบและสมมาตร)
-        </text>
-      </svg>
+            <div className="flex items-center justify-between text-[10.5px] font-mono bg-slate-950/80 rounded px-2 py-1 border border-slate-800">
+              <span className="text-slate-300">
+                x̄ = <strong className="text-white">{card.avgMean.toFixed(4)}</strong>
+              </span>
+              <span className="text-emerald-300">
+                SE = <strong>{card.actualSe.toFixed(4)}</strong>
+              </span>
+            </div>
+          </div>
+        ))}
+      </div>
+
+      <div className="rounded-lg border border-emerald-500/40 bg-emerald-950/30 px-3 py-1.5 text-xs text-emerald-200 flex flex-wrap items-center justify-between gap-2">
+        <span>
+          <strong>สรุป CLT (กำลังดู n = {nStep}):</strong>{' '}
+          {nStep === 1
+            ? 'ที่ n = 1 กราฟยังคงรูปร่างดิบของประชากรเดิม (เบ้ขวา / แบนราบ / 2 ยอด)'
+            : nStep === 5
+              ? 'ที่ n = 5 (ขนาดกลุ่มย่อยมาตรฐานโรงงาน) ทั้ง 3 กราฟเริ่มสมมาตรเข้าใกล้โค้งปกติ (เส้นสีทอง)'
+              : `ที่ n = ${nStep} การแจกแจงของค่าเฉลี่ย X̄ ลู่เข้าสู่ Normal Distribution และบีบแคบลงตาม σ/√${nStep}`}
+        </span>
+        <span className="font-mono text-[11px] font-bold text-amber-300">
+          ตัวหารความแคบ √{nStep} = {Math.sqrt(nStep).toFixed(2)}×
+        </span>
+      </div>
     </div>
   );
 };
@@ -1316,8 +1485,28 @@ export const AstM2016CltShapeMorph: React.FC = () => {
 // Individual X has sigma_ind = 60px, height = 38px (area ~ 60 * 38 = 2280)
 // Subgroup Xbar has sigma_xbar = sigma_ind / sqrt(n), height = 38 * sqrt(n) (exact equal area & width ratio sqrt(n))
 // ---------------------------------------------------------------------------
+const AST017_STEPS = [4, 5, 9] as const;
+type Ast017Step = (typeof AST017_STEPS)[number];
+
 export const AstM2017IndividualVsXbarSpread: React.FC = () => {
-  const [nVal, setNVal] = useState<4 | 5 | 9>(5);
+  const [nVal, setNVal] = useState<Ast017Step>(5);
+  const [isPlaying, setIsPlaying] = useState(false);
+
+  useEffect(() => {
+    if (!isPlaying) return;
+    const timer = setInterval(() => {
+      setNVal((prev) => {
+        const idx = AST017_STEPS.indexOf(prev);
+        if (idx >= AST017_STEPS.length - 1) {
+          setIsPlaying(false);
+          return 9;
+        }
+        return AST017_STEPS[idx + 1];
+      });
+    }, 900);
+    return () => clearInterval(timer);
+  }, [isPlaying]);
+
   const baseY = 145;
   const meanX = 225;
   const sigmaInd = 60;
@@ -1334,23 +1523,36 @@ export const AstM2017IndividualVsXbarSpread: React.FC = () => {
         <span className="text-[11px] font-extrabold uppercase tracking-wider text-sky-400">
           AST-M2-017 • โค้งชิ้นงานเดี่ยว (σ) vs โค้งค่าเฉลี่ยกลุ่มย่อย (σ_x̄ = σ/√n)
         </span>
-        <div className="flex gap-1">
-          {([4, 5, 9] as const).map((n) => (
+        <div className="flex flex-wrap gap-1">
+          <button
+            type="button"
+            onClick={() => {
+              setNVal(4);
+              setIsPlaying(true);
+            }}
+            className="rounded px-2 py-0.5 text-[10px] font-bold bg-emerald-600 hover:bg-emerald-500 text-white transition cursor-pointer"
+          >
+            {isPlaying ? '⏳ กำลังเล่น...' : '▶ Animation'}
+          </button>
+          {AST017_STEPS.map((n) => (
             <button
               key={n}
               type="button"
-              onClick={() => setNVal(n)}
+              onClick={() => {
+                setIsPlaying(false);
+                setNVal(n);
+              }}
               className={`rounded px-2 py-0.5 text-[10px] font-bold transition cursor-pointer ${
                 nVal === n ? 'bg-sky-600 text-white' : 'bg-slate-800 text-slate-300'
               }`}
             >
-              n = {n} (แคบลง {Math.sqrt(n).toFixed(2)}×)
+              n = {n} ({Math.sqrt(n).toFixed(2)}×)
             </button>
           ))}
         </div>
       </div>
 
-      <svg viewBox="0 0 450 175" className="w-full">
+      <svg viewBox="0 0 450 175" className="w-full flex-1 min-h-0 mx-auto">
         {/* Spec Limits LSL / USL for individual parts (placed at +-2.5 sigma_ind = 75 and 375) */}
         <line x1="75" y1="18" x2="75" y2={baseY} stroke="#f43f5e" strokeWidth="1.8" />
         <text x="75" y="13" textAnchor="middle" className="fill-rose-400 text-[9.5px] font-bold">
@@ -1388,7 +1590,7 @@ export const AstM2017IndividualVsXbarSpread: React.FC = () => {
         <line x1="15" y1={baseY} x2="435" y2={baseY} stroke="#475569" strokeWidth="1.5" />
       </svg>
 
-      <div className="rounded-lg border border-rose-500/50 bg-rose-950/50 px-3 py-2 text-xs text-rose-200 font-semibold">
+      <div className="rounded-lg border border-rose-500/50 bg-rose-950/50 px-2.5 py-1.5 text-[11px] text-rose-200 font-semibold leading-snug">
         🚨 <strong>คำเตือนสำคัญ:</strong> ห้ามนำเส้น USL / LSL ของชิ้นงานเดี่ยวมาตีบนกราฟ X̄ เด็ดขาด! เพราะแม้จุด X̄ อยู่ในสเปก แต่หางของชิ้นงานเดี่ยว (เส้นประสีเทา) อาจทะลุ USL/LSL ไปแล้ว
       </div>
     </div>
@@ -1417,48 +1619,39 @@ export const AstM2018SubgroupSensitivity: React.FC = () => {
   const xbarFillPolygon = `20.0,${baseY} ${xbarShiftedPts} 440.0,${baseY}`;
 
   return (
-    <div className="rounded-xl border border-slate-200 bg-slate-950 p-3.5 text-white shadow-sm space-y-2.5">
-      <div className="border-b border-slate-800 pb-2">
+    <div className="rounded-xl border border-slate-200 bg-slate-950 p-3.5 text-white shadow-sm space-y-2">
+      <div className="flex flex-wrap items-center justify-between gap-1 border-b border-slate-800 pb-1 shrink-0">
         <span className="text-[11px] font-extrabold uppercase tracking-wider text-sky-400">
           AST-M2-018 • 3 เสาหลักทำไมโรงงานนิยม Subgroup n = 5 (2.24 SE vs 1.00 SE)
         </span>
-        <div className="text-[11px] text-slate-300 mt-0.5">
-          same 1σ shift stands out more on the n=5 X̄ curve (2.24 SE vs 1.00 SE)
+      </div>
+
+      {/* 3 Pillars of n = 5 (compact horizontal cards) */}
+      <div className="grid grid-cols-1 sm:grid-cols-3 gap-1 text-[9.5px] leading-tight shrink-0">
+        <div className="rounded border border-emerald-500/40 bg-slate-900 px-1.5 py-1">
+          <span className="font-extrabold text-emerald-300">1. CLT ทำงาน:</span>{' '}
+          <span className="text-slate-300">n = 4–5 เพียงพอให้ X̄ เข้าใกล้โค้งปกติ ใช้กฎ ±3σ_x̄ ได้</span>
+        </div>
+        <div className="rounded border border-amber-500/40 bg-slate-900 px-1.5 py-1">
+          <span className="font-extrabold text-amber-300">2. 2.24 vs 1.00 SE:</span>{' '}
+          <span className="text-slate-300">Mean เลื่อน 1σ รายชิ้น = 2.24 SE บนกราฟ X̄</span>
+        </div>
+        <div className="rounded border border-sky-500/40 bg-slate-900 px-1.5 py-1">
+          <span className="font-extrabold text-sky-300">3. ปฏิบัติง่าย:</span>{' '}
+          <span className="text-slate-300">หาร 5 คำนวณหน้างานง่าย และ n ≥ 4 เพียงพอให้ CLT ทำงาน</span>
         </div>
       </div>
 
-      {/* 3 Pillars of n = 5 */}
-      <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 text-[11px]">
-        <div className="rounded-lg border border-emerald-500/40 bg-slate-900 p-2">
-          <div className="font-extrabold text-emerald-300">เสาหลักที่ 1: CLT ทำงานได้ผล</div>
-          <div className="text-slate-300 mt-0.5">
-            n = 4–5 เพียงพอให้ค่าเฉลี่ย X̄ เข้าใกล้โค้งปกติ ใช้กฎ ±3σ_x̄ (99.73%) บน Control Chart ได้
-          </div>
-        </div>
-        <div className="rounded-lg border border-amber-500/40 bg-slate-900 p-2">
-          <div className="font-extrabold text-amber-300">เสาหลักที่ 2: 2.24 SE vs 1.00 SE</div>
-          <div className="text-slate-300 mt-0.5">
-            เมื่อ Mean เลื่อน 1σ รายชิ้น จะคิดเป็นระยะห่าง 2.24 SE บนกราฟ X̄ (n=5) เทียบกับ 1.00 SE บนกราฟรายชิ้น
-          </div>
-        </div>
-        <div className="rounded-lg border border-sky-500/40 bg-slate-900 p-2">
-          <div className="font-extrabold text-sky-300">เสาหลักที่ 3: ปฏิบัติและคำนวณง่าย</div>
-          <div className="text-slate-300 mt-0.5">
-            หาร 5 คำนวณหน้างานง่าย และขนาดกลุ่มย่อย n ≥ 4 เพียงพอให้ CLT ทำงานได้มีประสิทธิภาพ
-          </div>
-        </div>
-      </div>
-
-      <svg viewBox="0 0 460 168" className="w-full">
+      <svg viewBox="0 0 460 168" className="w-full flex-1 min-h-0 mx-auto">
         {/* Original Mean mu_0 = 165 */}
         <line x1={mu0} y1="18" x2={mu0} y2={baseY} stroke="#10b981" strokeWidth="1.5" strokeDasharray="3 3" />
-        <text x={mu0 - 4} y="13" textAnchor="end" className="fill-emerald-400 text-[9px] font-bold">
+        <text x={mu0 - 4} y="13" textAnchor="end" className="fill-emerald-400 text-[9.5px] font-bold">
           μ₀ (เป้าหมายเดิม)
         </text>
 
         {/* Shifted Mean mu_1 = mu_0 + 1 sigma = 233 */}
         <line x1={mu1} y1="18" x2={mu1} y2={baseY} stroke="#f59e0b" strokeWidth="1.8" strokeDasharray="4 2" />
-        <text x={mu1 + 4} y="13" textAnchor="start" className="fill-amber-300 text-[9px] font-bold">
+        <text x={mu1 + 4} y="13" textAnchor="start" className="fill-amber-300 text-[9.5px] font-bold">
           μ₁ = μ₀ + 1σ (เลื่อน 1σ)
         </text>
 
@@ -1470,7 +1663,7 @@ export const AstM2018SubgroupSensitivity: React.FC = () => {
           strokeWidth="2"
           strokeDasharray="4 3"
         />
-        <text x="456" y="112" textAnchor="end" className="fill-slate-300 text-[9px] font-bold">
+        <text x="456" y="112" textAnchor="end" className="fill-slate-300 text-[9.5px] font-bold">
           รายชิ้น (σ = ระยะ Shift = 1.00 SE)
         </text>
 
@@ -1485,15 +1678,15 @@ export const AstM2018SubgroupSensitivity: React.FC = () => {
 
         {/* Shift distance arrow between mu0 (165) and mu1 (233) */}
         <line x1={mu0} y1="88" x2={mu1} y2="88" stroke="#fbbf24" strokeWidth="2" />
-        <text x={(mu0 + mu1) / 2} y="81" textAnchor="middle" className="fill-amber-300 text-[9px] font-extrabold">
+        <text x={(mu0 + mu1) / 2} y="81" textAnchor="middle" className="fill-amber-300 text-[9.5px] font-extrabold">
           2.24 SE vs 1.00 SE
         </text>
 
         <line x1="20" y1={baseY} x2="440" y2={baseY} stroke="#475569" strokeWidth="1.5" />
       </svg>
 
-      <div className="rounded-lg border border-sky-500/40 bg-slate-900 px-3 py-2 text-xs text-slate-200 leading-relaxed">
-        <strong className="text-sky-300">หลักการทางสถิติ:</strong> ค่าเฉลี่ยเลื่อน 1σ (ของชิ้นเดี่ยว) = ห่างเส้นกลาง{' '}
+      <div className="rounded border border-sky-500/40 bg-slate-900 px-2 py-0.5 text-[10px] text-slate-200 leading-tight shrink-0">
+        <strong className="text-sky-300">หลักการทางสถิติ:</strong> ค่าเฉลี่ยเลื่อน 1σ (ชิ้นเดี่ยว) = ห่างเส้นกลาง{' '}
         <strong className="font-mono text-white">1.00 SE</strong> บนกราฟรายชิ้น แต่{' '}
         <strong className="font-mono text-amber-300">2.24 SE</strong> บนกราฟ X̄ (n=5) · SE = σ/√n
       </div>

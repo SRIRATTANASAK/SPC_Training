@@ -1,7 +1,7 @@
 # Module 2 Production Storyboard (Developer & Web/LMS Ready)
 
 **Module:** Module 2 — Probability and Distribution  
-**Total Lessons:** 4 Lessons | **Total Screens:** 28 Screens (`M2L1-S01` .. `M2L4-S08`)  
+**Total Lessons:** 4 Lessons | **Total Screens:** 26 Screens (`M2L1-S01` .. `M2L4-S08`)  
 **Estimated Duration:** ~30–35 minutes (including interactive labs & CTQ workshop)  
 **Delivery Target:** Web Interactive Training (MDX/React + Thai Audio Sync) & SCORM 2004 Compatible  
 
@@ -19,31 +19,18 @@
 - **Motion Specification:** Morphing transition from individual shaft bars into smooth probability curve.
 - **Trigger Logic:** Unlock Next on audio complete or review toggle.
 - **Accessibility Notes:** TH/EN captions + keyboard navigation.
-- **Developer Notes:** Preload `AST-M2-002`.
 
-## Screen M2L1-S02 — Common Cause Variation
+## Screen M2L1-S02 — Common Cause & Special Cause Variation (Tampering Trap)
 - **Learning Objective:** อธิบายลักษณะและแนวทางจัดการ Common Cause Variation (System Noise)
-- **Duration:** 35s
+- **Duration:** 75s
 - **Layout:** Left Stable Run Chart + Right Cause Cards
-- **Asset ID:** `AST-M2-002`
+- **Asset ID:** `AST-M2-002`, `AST-M2-003`
 - **On Screen Text:** `Common Cause Variation` — "เสียงรบกวนปกติของระบบ: คาดเดาได้ (Stable) — ต้องแก้ที่ระบบ ไม่ใช่ปรับเครื่องหน้างาน"
 - **Voice Over Script Ref:** `AUD-M2L1-S02`
 - **Motion Specification:** Steady oscillating wave inside uniform band; pulsing 5M1E micro-sources.
 - **Trigger Logic:** Narration complete unlocks Next.
 - **Accessibility Notes:** Alt-text describing steady pattern.
 - **Developer Notes:** Emphasize "Management/Engineering owns system improvement."
-
-## Screen M2L1-S03 — Special Cause Variation & Tampering Trap
-- **Learning Objective:** ระบุ Special Cause Variation (Assignable Signal) และเข้าใจอันตรายของ Tampering
-- **Duration:** 40s
-- **Layout:** Left Split Chart (Signal Spike vs Tampering Chaos) + Right Comparison Table
-- **Asset ID:** `AST-M2-003`
-- **On Screen Text:** `Special Cause Variation` — "สัญญาณผิดปกติที่มีสาเหตุชัด (Unstable) + คำเตือนห้าม Tampering!"
-- **Voice Over Script Ref:** `AUD-M2L1-S03`
-- **Motion Specification:** Red spike & upward shift pulse on chart; side-by-side over-adjustment wave widens.
-- **Trigger Logic:** Toggle "See Tampering Effect" button.
-- **Accessibility Notes:** Shape markers (diamond/triangle) paired with red highlight.
-- **Developer Notes:** Contrast table `Common vs Special`.
 
 ## Screen M2L1-S04 — Interactive Classifier & Deming Funnel Lab
 - **Learning Objective:** จำแนกสถานการณ์ Common vs Special Cause และสังเกตผลของ Funnel Tampering
@@ -200,11 +187,10 @@
 ## Screen M2L3-S05 — Binomial Distribution
 - **Learning Objective:** คำนวณและตีความ Binomial Distribution (Pass/Fail) เพื่อปูทางสู่ P/NP Chart
 - **Duration:** 45s
-- **Layout:** Formula + 4 Assumptions Checklist + Sample `n=20, p=5%` Bar Chart
-- **Asset ID:** `AST-M2-013`
-- **On Screen Text:** `Binomial: μ = np, σ = √(np(1−p))` — "ตรวจ 20 ชิ้นจากล็อตเสีย 5%: โอกาสไม่เจอของเสียเลย (X=0) สูงถึง 35.85%!"
+- **Layout:** Formula + Step-by-Step Substitution `P(X=0)` and `P(X=1)` (`n=20, p=0.05`) + Real-World Meaning
+- **On Screen Text:** `Binomial: P(X = k)` — "ตรวจ 20 ชิ้นจากล็อตเสีย 5%: โอกาสไม่เจอของเสียเลย (X=0) สูงถึง 35.85%!"
 - **Voice Over Script Ref:** `AUD-M2L3-S05`
-- **Motion Specification:** Probability bars animate for `k = 0, 1, 2, 3, ...` highlighting `k = 0`.
+- **Motion Specification:** Formula substitution steps reveal for `P(X=0)` then `P(X=1)`.
 - **Trigger Logic:** Narration complete unlocks Next.
 - **Accessibility Notes:** Tabular PMF readout.
 - **Developer Notes:** Explains why zero-defect in small sample doesn't prove zero defects in lot.
@@ -212,11 +198,10 @@
 ## Screen M2L3-S06 — Poisson Distribution
 - **Learning Objective:** คำนวณและตีความ Poisson Distribution (Defect Count ต่อหน่วย) เพื่อปูทางสู่ C/U Chart
 - **Duration:** 45s
-- **Layout:** Formula + PCB/Surface Defect Unit Visual + `λ = 0.5` Bar Chart
-- **Asset ID:** `AST-M2-014`
+- **Layout:** Formula + Step-by-Step Substitution `P(X=0)` and `P(X=1)` (`λ = 0.5`) + Real-World Meaning
 - **On Screen Text:** `Poisson: μ = λ, σ = √λ` — "นับจำนวนตำหนิต่อหน่วย (0, 1, 2... ไม่จำกัดเพดานบน) | ตัวอย่าง λ=0.5 → P(0)=60.65%"
 - **Voice Over Script Ref:** `AUD-M2L3-S06`
-- **Motion Specification:** Random defect dots drop onto unit area grid; PMF bars build.
+- **Motion Specification:** Formula substitution steps reveal for `P(X=0)` then `P(X=1)`.
 - **Trigger Logic:** Narration complete unlocks Next.
 - **Accessibility Notes:** Clear distinction box: `Binomial (Defective)` vs `Poisson (Defect)`.
 - **Developer Notes:** Reinforces Defect vs Defective difference.
@@ -285,29 +270,17 @@
 - **Accessibility Notes:** Shape descriptions in alt text.
 - **Developer Notes:** Core theoretical justification for Xbar-R charts.
 
-## Screen M2L4-S03 — Standard Error ($\sigma_{\bar{x}} = \sigma / \sqrt{n}$) & The Spec Trap
+## Screen M2L4-S03 — Standard Error, Spec Limits & CLT in SPC
 - **Learning Objective:** คำนวณ Standard Error และเข้าใจเหตุผลที่ **ห้ามเทียบค่าเฉลี่ย $\bar{X}$ กับ USL/LSL ของชิ้นงานเดี่ยว**
-- **Duration:** 45s
+- **Duration:** 80s
 - **Layout:** Nested Curves (Wide Individual $\sigma$ vs Narrow Mean $\sigma/\sqrt{n}$) + Warning Callout
-- **Asset ID:** `AST-M2-017`
+- **Asset ID:** `AST-M2-017`, `AST-M2-018`
 - **On Screen Text:** `σ_x̄ = σ / √n` — "คำเตือน: กราฟ X̄ แคบกว่าชิ้นงานจริง √n เท่า! ห้ามนำจุด X̄ ไปเทียบกับ USL/LSL เด็ดขาด"
 - **Voice Over Script Ref:** `AUD-M2L4-S03`
 - **Motion Specification:** Overlay narrow blue $\bar{X}$ curve inside wide gray Individual $X$ curve showing tails crossing USL.
 - **Trigger Logic:** Interactive toggle `n = 1` vs `n = 5` vs `n = 9`.
 - **Accessibility Notes:** Distinct dashed vs solid curve lines.
 - **Developer Notes:** Classic SPC audit failure point.
-
-## Screen M2L4-S04 — Why CLT Is the Backbone of SPC
-- **Learning Objective:** เชื่อมโยง CLT สู่การเลือก Subgroup Size `n = 4` หรือ `5` ในโรงงานจริง
-- **Duration:** 35s
-- **Layout:** 3 Pillars connecting CLT to Module 5 Control Charts
-- **Asset ID:** `AST-M2-018`
-- **On Screen Text:** "ทำไมโรงงานนิยมเก็บ Subgroup n = 5? — CLT ทำงานเร็ว, จับ Mean Shift ได้ไวกว่าการดูรายชิ้น, และคำนวณง่าย"
-- **Voice Over Script Ref:** `AUD-M2L4-S04`
-- **Motion Specification:** Highlight sensitivity gain (`1σ shift` vs `2.24 SE shift`).
-- **Trigger Logic:** Narration complete unlocks Next.
-- **Accessibility Notes:** Summary cards.
-- **Developer Notes:** Sets up Module 5 & 6 seamlessly.
 
 ## Screen M2L4-S05 — Interactive Live CLT Simulator
 - **Learning Objective:** ทดลองสุ่มซ้ำ 500 ครั้งเพื่อเห็น CLT ทำงานจริงกับตาบนกราฟ

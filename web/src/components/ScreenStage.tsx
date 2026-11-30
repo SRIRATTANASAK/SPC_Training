@@ -45,6 +45,7 @@ const INTERACTIVE_SCREENS = new Set([
   'M1L4-S08',
   'M2L1-S04',
   'M2L1-S05',
+  'M2L2-S01',
   'M2L2-S05',
   'M2L2-S06',
   'M2L3-S03',
@@ -73,6 +74,7 @@ const PAUSE_AUTO_ADVANCE_SCREENS = new Set([
   'M1L4-S08', // Final Exam
   'M2L1-S04', // Classifier & Deming Funnel Lab
   'M2L1-S05', // KC-M2-L1
+  'M2L2-S01', // Interactive FPY Simulator
   'M2L2-S05', // FPY & Random Sampling Simulator
   'M2L2-S06', // KC-M2-L2
   'M2L3-S03', // Z-Score Calculator
@@ -127,8 +129,6 @@ const VISIBLE_ASSET_IDS = new Set([
   'AST-M2-009',
   'AST-M2-010',
   'AST-M2-012',
-  'AST-M2-013',
-  'AST-M2-014',
   'AST-M2-015',
   'AST-M2-016',
   'AST-M2-017',
@@ -205,6 +205,9 @@ export const ScreenStage: React.FC<Props> = ({ screen, moduleData }) => {
         },
       ];
     }
+    if (sid === 'M2L2-S01') {
+      return [{ id: 'main', label: 'เนื้อหา & Interactive FPY Simulator', kind: 'visual-content' }];
+    }
     if (sid === 'M2L3-S03') {
       return [{ id: 'main', label: 'เนื้อหา & เครื่องคำนวณ Z-Score', kind: 'visual-content' }];
     }
@@ -219,6 +222,11 @@ export const ScreenStage: React.FC<Props> = ({ screen, moduleData }) => {
     return [{ id: 'main', label: 'เนื้อหาหลัก', kind: 'visual-content' }];
   }, [screen.screenId, hasInteractive]);
 
+  const validScreenIds = useMemo(
+    () => new Set((moduleData.screens ?? []).map((s) => s.screenId)),
+    [moduleData.screens]
+  );
+
   useEffect(() => {
     setSlideIdx(0);
     setFadeIn(true);
@@ -226,8 +234,9 @@ export const ScreenStage: React.FC<Props> = ({ screen, moduleData }) => {
     setAudioDuration(0);
     setAudioPlaying(false);
     const next = store.markScreenCompleted(screen.screenId);
-    setCompletedCount(next.var_completed_screens.length);
-  }, [screen.screenId, store]);
+    const filteredCompleted = next.var_completed_screens.filter((id) => validScreenIds.has(id));
+    setCompletedCount(filteredCompleted.length);
+  }, [screen.screenId, store, validScreenIds]);
 
   const goToSlide = (nextIdx: number) => {
     if (nextIdx === slideIdx || nextIdx < 0 || nextIdx >= slides.length) return;
@@ -300,8 +309,24 @@ export const ScreenStage: React.FC<Props> = ({ screen, moduleData }) => {
 
   // Strip redundant **หัวข้อ:** line from markdown on screens where the title already shows it
   const cleanMarkdown = useMemo(() => {
+    const sid = screen.screenId;
+    // Per spec_m2_review §3.1: Visual-only M2 screens where theory box is removed and explained via voiceover
+    const visualOnlyM2Screens = new Set([
+      'M2L1-S01',
+      'M2L1-S02',
+      'M2L2-S03',
+      'M2L3-S01',
+      'M2L3-S02',
+      'M2L3-S04',
+      'M2L4-S01',
+      'M2L4-S02',
+      'M2L4-S03',
+    ]);
+    if (visualOnlyM2Screens.has(sid)) {
+      return '';
+    }
     return (screen.markdown ?? '').replace(/^\*\*หัวข้อ:\*\*.*\n?/m, '').trim();
-  }, [screen.markdown]);
+  }, [screen.markdown, screen.screenId]);
 
   return (
     <div className="flex h-screen w-screen flex-col overflow-hidden bg-slate-100 text-slate-900">
@@ -1501,15 +1526,69 @@ export const ScreenStage: React.FC<Props> = ({ screen, moduleData }) => {
                     <RunChart rows={moduleData.workshops.dimensionsAndDefects ?? []} />
                   </div>
                 </div>
+              ) : screen.screenId === 'M2L2-S01' ? (
+                <div className="grid grid-cols-1 lg:grid-cols-12 gap-3.5 items-stretch w-full">
+                  <div className="lg:col-span-6 flex flex-col justify-between space-y-1 [&_figure>div]:!p-2 [&_figure>div]:!space-y-1.5 [&_figcaption]:!py-0.5">
+                    <AssetViewer assetIds={screen.assetIds} screenId={screen.screenId} />
+                    {cleanMarkdown && (
+                      <div className="rounded-lg border border-slate-200 bg-slate-50/90 px-2.5 py-1 text-[10.5px] leading-tight [&_p]:!mb-0 [&_ul]:!my-0 [&_li]:!my-0">
+                        <MarkdownContent markdown={cleanMarkdown} />
+                      </div>
+                    )}
+                  </div>
+                  <div className="lg:col-span-6 flex flex-col">
+                    <InteractiveRouter screen={screen} moduleData={moduleData} stepIndex={0} />
+                  </div>
+                </div>
+              ) : screen.screenId === 'M2L2-S04' ? (
+                <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch w-full">
+                  <div className="lg:col-span-6 flex flex-col [&>div]:h-full [&_figure]:h-full [&_figure]:flex [&_figure]:flex-col [&_figure]:justify-between [&_figure>div]:flex-1">
+                    <AssetViewer assetIds={screen.assetIds} screenId={screen.screenId} />
+                  </div>
+                  <div className="lg:col-span-6 flex flex-col justify-between rounded-xl border border-slate-200 bg-slate-50/60 p-3 [&_div.my-2\.5]:!my-1 [&_th]:!px-2.5 [&_th]:!py-1.5 [&_th]:!text-xs [&_td]:!px-2.5 [&_td]:!py-1 [&_td]:!text-xs [&_td]:!leading-snug [&_p]:!mb-0.5 [&_ul]:!my-0.5 [&_li]:!text-xs [&_li]:!leading-snug">
+                    {cleanMarkdown && <MarkdownContent markdown={cleanMarkdown} />}
+                  </div>
+                </div>
               ) : screen.screenId === 'M2L3-S03' ? (
                 <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start w-full">
-                  <div className="lg:col-span-5">
+                  <div className="lg:col-span-5 [&_.katex-display]:my-3 [&_.katex-display]:rounded-xl [&_.katex-display]:border [&_.katex-display]:border-sky-200 [&_.katex-display]:bg-sky-50/70 [&_.katex-display]:py-2.5 [&_.katex-display]:text-center">
                     {cleanMarkdown && <MarkdownContent markdown={cleanMarkdown} />}
                   </div>
                   <div className="lg:col-span-7">
                     <ZScoreCalculator compact={true} />
                   </div>
                 </div>
+              ) : screen.screenId === 'M2L3-S05' || screen.screenId === 'M2L3-S06' ? (
+                (() => {
+                  const md = cleanMarkdown ?? '';
+                  const p0Idx = md.indexOf('$$\nP(X=0)');
+                  const p1Idx = md.indexOf('$$\nP(X=1)');
+                  if (p0Idx >= 0 && p1Idx > p0Idx) {
+                    const topPart = md.slice(0, p0Idx).trim();
+                    const col0Part = md.slice(p0Idx, p1Idx).trim();
+                    const col1Part = md.slice(p1Idx).trim();
+                    return (
+                      <div className="flex flex-col gap-2.5 w-full max-w-5xl mx-auto">
+                        <div className="rounded-xl border border-slate-200 bg-slate-50/80 px-4 py-2.5 shadow-2xs [&_p]:!mb-1 [&_.katex-display]:!my-1.5 [&_.katex-display]:rounded-lg [&_.katex-display]:border [&_.katex-display]:border-sky-200 [&_.katex-display]:bg-white [&_.katex-display]:py-1.5 [&_.katex-display]:px-3">
+                          <MarkdownContent markdown={topPart} />
+                        </div>
+                        <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5 items-stretch">
+                          <div className="rounded-xl border border-emerald-200 bg-emerald-50/50 px-4 py-2.5 shadow-2xs flex flex-col justify-between [&_p]:!mb-1 [&_ul]:!my-0.5 [&_.katex-display]:!my-1.5 [&_.katex-display]:rounded-lg [&_.katex-display]:border [&_.katex-display]:border-emerald-200 [&_.katex-display]:bg-white [&_.katex-display]:py-1.5 [&_.katex-display]:px-2">
+                            <MarkdownContent markdown={col0Part} />
+                          </div>
+                          <div className="rounded-xl border border-sky-200 bg-sky-50/50 px-4 py-2.5 shadow-2xs flex flex-col justify-between [&_p]:!mb-1 [&_ul]:!my-0.5 [&_.katex-display]:!my-1.5 [&_.katex-display]:rounded-lg [&_.katex-display]:border [&_.katex-display]:border-sky-200 [&_.katex-display]:bg-white [&_.katex-display]:py-1.5 [&_.katex-display]:px-2">
+                            <MarkdownContent markdown={col1Part} />
+                          </div>
+                        </div>
+                      </div>
+                    );
+                  }
+                  return (
+                    <div className="flex flex-col justify-start w-full max-w-4xl mx-auto rounded-2xl border border-slate-200 bg-slate-50/70 p-4 shadow-xs [&_.katex-display]:my-2 [&_.katex-display]:rounded-xl [&_.katex-display]:border [&_.katex-display]:border-sky-200 [&_.katex-display]:bg-white [&_.katex-display]:py-2 [&_.katex-display]:px-3">
+                      {cleanMarkdown && <MarkdownContent markdown={cleanMarkdown} />}
+                    </div>
+                  );
+                })()
               ) : screen.screenId === 'M2L4-S07' ? (
                 <div className="flex flex-col gap-4 w-full">
                   <div className="w-full">
@@ -1526,11 +1605,11 @@ export const ScreenStage: React.FC<Props> = ({ screen, moduleData }) => {
                   className={
                     hasVisibleAsset && cleanMarkdown
                       ? 'grid grid-cols-1 lg:grid-cols-12 gap-5 items-center h-full'
-                      : 'flex flex-col justify-start pt-2 sm:pt-4 h-full w-full max-w-5xl xl:max-w-6xl mx-auto'
+                      : 'flex flex-col justify-start h-full min-h-0 w-full max-w-6xl mx-auto'
                   }
                 >
                   {hasVisibleAsset && (
-                    <div className={cleanMarkdown ? 'lg:col-span-5' : 'w-full'}>
+                    <div className={cleanMarkdown ? 'lg:col-span-5' : 'w-full h-full min-h-0 flex flex-col'}>
                       <AssetViewer assetIds={screen.assetIds} screenId={screen.screenId} />
                     </div>
                   )}
