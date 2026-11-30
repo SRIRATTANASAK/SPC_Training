@@ -23,7 +23,7 @@
   $$\sigma^2_{\text{observed}} = \sigma^2_{\text{part (จริง)}} + \sigma^2_{\text{measurement (gage)}}$$
 - **ผลกระทบ 3 ต่อเมื่อ $\sigma_{\text{gage}}$ ใหญ่เกินไป:**
   1. **Control Limits (`UCL/LCL`) ถ่างกว้างหรือเกิด False OOC Signal:** เส้นควบคุมถูกปนด้วยความแกว่งของคนวัดและเกจ
-  2. **ค่า $C_{pk}$ จริงถูกกดให้ดูต่ำลง (`Artificially Deflated Cpk`):** เช่น กระบวนการจริง $C_{pk} = 1.67$ อาจถูกกดเหลือ `1.20` จนไม่ผ่าน PPAP!
+  2. **ค่า $C_{pk}$ จริงถูกกดให้ดูต่ำลง (`Artificially Deflated Cpk`):** เช่น กระบวนการจริง $C_{pk} = 1.67$ อาจถูกกดเหลือ `1.20` จนไม่ผ่านเกณฑ์งานยานยนต์/ทั่วไป (`≥ 1.67`)!
   3. **การตัดสินใจผิด (`Type I / Type II Error`):** ทิ้งของดี (`Producer's Risk`) หรือปล่อยของเสียหลุด (`Consumer's Risk`)
 
 ## M9L1-S03 — How Bad MSA Distorts Control Charts & Capability
@@ -207,7 +207,7 @@
 ## M9L4-S06 — Module 9 Summary & Bridge to Module 10 (`Capstone Industrial Cases`)
 `<Asset id="AST-M9-017" />`
 - **สรุป 4 กุญแจสำคัญของ Module 9:** $\sigma^2_{\text{obs}} = \sigma^2_{\text{part}} + \sigma^2_{\text{gage}}$ → `Stability` → `Bias / Linearity` → Gage R&R: `EV` vs `AV` (`%GRR < 10%`, `ndc >= 5`) แล้วเฝ้า `Stability` ต่อเนื่อง → Attribute `Kappa`
-- **ก้าวสุดท้ายสู่ Module 10 (`Industrial Case Study`):** เมื่อระบบวัดผ่าน MSA แล้ว เราจะนำความรู้ทั้งหมดตั้งแต่ **Module 1–9** มาลงสนามจริงใน **4 กรณีศึกษาอุตสาหกรรมมาตรฐาน AIAG** (Machining `X̄-R + Cpk`, Assembly `I-MR`, Defect `p/u Chart`, และ PPAP `Ppk` Release Study)!
+- **ก้าวสุดท้ายสู่ Module 10 (`Industrial Case Study`):** เมื่อระบบวัดผ่าน MSA แล้ว เราจะนำความรู้ทั้งหมดตั้งแต่ **Module 1–9** มาลงสนามจริงใน **4 กรณีศึกษาอุตสาหกรรมมาตรฐาน AIAG** (Machining `X̄-R + Cpk`, Assembly `I-MR`, Defect `p/u Chart`, และ PPAP `Cpk` Release Study)!
 
 ## M9L4-S07 — Lesson 4 Knowledge Check (`KC-M9-L4`)
 - ทบทวน 2 ข้อ (`M9-Q046`, `M9-Q052`)

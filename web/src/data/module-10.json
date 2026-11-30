@@ -40,7 +40,7 @@
     },
     {
       "id": "M10-L4",
-      "title": "Case 4 — PPAP Process Release Study (เกณฑ์สมมติ Ppk ≥ 1.67) & Graduation",
+      "title": "Case 4 — PPAP Process Release Study & Graduation",
       "screens": [
         "M10L4-S01",
         "M10L4-S02",
@@ -404,7 +404,7 @@
       "index": 17,
       "screenId": "M10L4-S01",
       "lessonId": "M10-L4",
-      "lessonTitle": "Case 4 — PPAP Process Release Study (เกณฑ์สมมติ Ppk ≥ 1.67) & Graduation",
+      "lessonTitle": "Case 4 — PPAP Process Release Study & Graduation",
       "title": "Case 4 Brief: PPAP Run-at-Rate (`100` Parts)",
       "markdown": "- **โจทย์โรงงาน:** ทดสอบเดินเครื่องผลิตจริงก่อนส่งมอบลูกค้า (**PPAP Initial Process Study / Run-at-Rate**) งาน `Bracket Width` — Spec **`50.000 ± 0.100 mm`** (`LSL = 49.900`, `USL = 50.100`), เก็บ `20 Subgroups × 5 = 100` ชิ้น ([data/case4_ppap_release_ppk.csv](data/case4_ppap_release_ppk.csv))",
       "interactiveIds": [],
@@ -426,9 +426,9 @@
       "index": 18,
       "screenId": "M10L4-S02",
       "lessonId": "M10-L4",
-      "lessonTitle": "Case 4 — PPAP Process Release Study (เกณฑ์สมมติ Ppk ≥ 1.67) & Graduation",
-      "title": "Checking the 3 Prerequisite Gates Before Releasing `Ppk`",
-      "markdown": "- ก่อนคำนวณ $P_{pk}$ ส่งลูกค้า ต้องผ่าน **3 ด่านบังคับสำหรับ PPAP** ตามข้อกำหนดลูกค้า ซึ่งยังไม่ได้ยืนยันจากต้นฉบับ:\n  1. **MSA Gate:** `%GRR < 10%` (ผ่าน!)\n  2. **Stability Gate:** พล็อต `X̄-R` Chart ทั้ง `20` กลุ่มต้อง **`0` OOC** (ผ่าน!)\n  3. **Normality Gate:** ข้อมูล `100` ชิ้นแจกแจงปกติ (ผ่าน!)",
+      "lessonTitle": "Case 4 — PPAP Process Release Study & Graduation",
+      "title": "Checking the 3 Prerequisite Gates Before Releasing `Cpk`",
+      "markdown": "- ก่อนคำนวณ $C_{pk}$ และตัดสินผล ต้องผ่าน **3 ด่านบังคับ**:\n  1. **MSA Gate:** `%GRR < 10%` (ผ่าน!)\n  2. **Stability Gate:** พล็อต `X̄-R` Chart ทั้ง `20` กลุ่มต้อง **`0` OOC** (ผ่าน!)\n  3. **Normality Gate:** ข้อมูล `100` ชิ้นแจกแจงปกติ (ผ่าน!)",
       "interactiveIds": [],
       "assetIds": [
         "AST-M10-012"
@@ -437,9 +437,9 @@
         "audioId": "AUD-M10L4-S02",
         "audioFile": "/audio/module-10/AUD-M10L4-S02.mp3",
         "duration": "35 sec",
-        "displayScriptTh": "ก่อนคำนวณ `Ppk` ส่งลูกค้า ต้องผ่าน 3 ด่านบังคับ ก่อน: หนึ่ง MSA `< 10%`, สอง Stability `0` OOC, และสาม Normality ผ่านทั้งหมด!",
-        "ttsCleanTh": "ก่อนคำนวณ พีพีเค ส่งลูกค้า ต้องผ่าน 3 ด่านบังคับ ก่อน หนึ่ง เอ็มเอสเอ น้อยกว่า 10 เปอร์เซ็นต์ สอง สเตบิลิตี้ 0 โอโอซี และสาม นอร์มอลลิตี้ ผ่านทั้งหมด",
-        "enReference": "Before calculating Ppk, verify all three prerequisite gates: MSA under 10 percent, zero out-of-control points, and normality."
+        "displayScriptTh": "ก่อนคำนวณ `Cpk` ส่งลูกค้า ต้องผ่าน 3 ด่านบังคับ ก่อน: หนึ่ง MSA `< 10%`, สอง Stability `0` OOC, และสาม Normality ผ่านทั้งหมด!",
+        "ttsCleanTh": "ก่อนคำนวณ ซีพีเค ส่งลูกค้า ต้องผ่าน 3 ด่านบังคับ ก่อน หนึ่ง เอ็มเอสเอ น้อยกว่า 10 เปอร์เซ็นต์ สอง สเตบิลิตี้ 0 โอโอซี และสาม นอร์มอลลิตี้ ผ่านทั้งหมด",
+        "enReference": "Before calculating Cpk, verify all three prerequisite gates: MSA under 10 percent, zero out-of-control points, and normality."
       },
       "prevScreenId": "M10L4-S01",
       "nextScreenId": "M10L4-S03"
@@ -448,9 +448,9 @@
       "index": 19,
       "screenId": "M10L4-S03",
       "lessonId": "M10-L4",
-      "lessonTitle": "Case 4 — PPAP Process Release Study (เกณฑ์สมมติ Ppk ≥ 1.67) & Graduation",
-      "title": "Case 4 Calculation & Release Decision (`Ppk = 2.474`)",
-      "markdown": "- **ผลคำนวณจาก `100` ชิ้น:**\n  - $\\bar{X} = \\mathbf{50.0019\\text{ mm}}$, $s_{\\text{overall}} = \\mathbf{0.01322\\text{ mm}}$\n  - $P_{pu} = \\frac{50.100 - 50.0019}{3 \\times 0.01322} = 2.474$, $\\quad P_{pl} = \\frac{50.0019 - 49.900}{3 \\times 0.01322} = 2.569$\n  - **$P_{pk} = \\mathbf{2.474} \\ge 1.67$** → **ถึงเกณฑ์สมมติของ Case เสนอขออนุมัติ PPAP Release** · เกณฑ์ `1.67` สมมติตามข้อกำหนดลูกค้า ยังไม่ได้ยืนยันจากคู่มือ PPAP · เมื่อได้รับอนุมัติจึงผลิตจริง และติดตาม Ongoing `Cpk >= 1.33` ตาม Control Plan",
+      "lessonTitle": "Case 4 — PPAP Process Release Study & Graduation",
+      "title": "Case 4 Calculation & Release Decision (`Cpk = 2.44`)",
+      "markdown": "- **ผลคำนวณจาก `100` ชิ้น:**\n  - $\\bar{X} = \\mathbf{50.0019\\text{ mm}}$, $\\bar{R} = \\mathbf{0.031125\\text{ mm}}$, $\\hat{\\sigma}_{\\text{within}} = \\bar{R}/2.326 = \\mathbf{0.01338\\text{ mm}}$\n  - $C_{pu} = \\frac{50.100 - 50.0019}{3 \\times 0.01338} = 2.44$, $\\quad C_{pl} = \\frac{50.0019 - 49.900}{3 \\times 0.01338} = 2.54$\n  - ตัดสินด้วย Cpk แบบ AIAG (งานยานยนต์): **$C_{pk} = \\mathbf{2.44} \\ge 1.67$** → **ผ่านเกณฑ์ เสนอขออนุมัติ PPAP Release** · เมื่อได้รับอนุมัติจึงผลิตจริง และติดตาม $C_{pk}$ ตามเกณฑ์เดียวกันตาม Control Plan\n  - ข้อมูลประกอบ (ไม่ใช้ตัดสินงานยานยนต์): เมื่อคำนวณด้วย SD ของข้อมูลทั้งชุด (`0.01322 mm`) ซึ่งรวมความแปรปรวนภายในกลุ่มและระหว่างกลุ่ม ได้ `2.47` ใกล้เคียงกับ $C_{pk} = 2.44$",
       "interactiveIds": [],
       "assetIds": [
         "AST-M10-013"
@@ -459,9 +459,9 @@
         "audioId": "AUD-M10L4-S03",
         "audioFile": "/audio/module-10/AUD-M10L4-S03.mp3",
         "duration": "35 sec",
-        "displayScriptTh": "จากข้อมูล 100 ชิ้น ได้ค่าเฉลี่ย `50.0019 mm`, `s_overall = 0.01322` คำนวณได้ `Ppk = 2.474` ซึ่งสูงกว่าเกณฑ์ `1.67` ที่สมมติตามข้อกำหนดลูกค้า → เสนอขออนุมัติ PPAP Release ได้",
-        "ttsCleanTh": "จากข้อมูล 100 ชิ้น ได้ค่าเฉลี่ย 50.0019 มิลลิเมตร เอส โอเวอร์ออล 0.01322 คำนวณได้ พีพีเค เท่ากับ 2.474 ซึ่งสูงกว่าเกณฑ์ 1.67 ที่สมมติตามข้อกำหนดลูกค้า จึงเสนอขออนุมัติ พีแพป รีลีส ได้",
-        "enReference": "With a mean of 50.0019 and an overall standard deviation of 0.01322, Ppk equals 2.474, above the assumed 1.67 customer threshold, so the study can be submitted for PPAP approval."
+        "displayScriptTh": "จากข้อมูล 100 ชิ้น ได้ค่าเฉลี่ย `50.0019 mm`, ซิกม่าภายในกลุ่ม `0.01338` คำนวณได้ `Cpk = 2.44` ผ่านเกณฑ์งานยานยนต์ที่ `1.67` ขึ้นไป → เสนอขออนุมัติ PPAP Release ได้",
+        "ttsCleanTh": "จากข้อมูล 100 ชิ้น ได้ค่าเฉลี่ย 50.0019 มิลลิเมตร ซิกม่า ภายในกลุ่ม 0.01338 คำนวณได้ ซีพีเค เท่ากับ 2.44 ผ่านเกณฑ์งานยานยนต์ที่ 1.67 ขึ้นไป จึงเสนอขออนุมัติ พีแพป รีลีส ได้",
+        "enReference": "With a mean of 50.0019 and a within-subgroup sigma of 0.01338, Cpk equals 2.44, meeting the automotive limit of at least 1.67, so the study can be submitted for PPAP approval."
       },
       "prevScreenId": "M10L4-S02",
       "nextScreenId": "M10L4-S04"
@@ -470,9 +470,9 @@
       "index": 20,
       "screenId": "M10L4-S04",
       "lessonId": "M10-L4",
-      "lessonTitle": "Case 4 — PPAP Process Release Study (เกณฑ์สมมติ Ppk ≥ 1.67) & Graduation",
+      "lessonTitle": "Case 4 — PPAP Process Release Study & Graduation",
       "title": "Interactive Capstone Case 4 Dashboard (`PPAP Release`)",
-      "markdown": "- โหลดข้อมูล `case4_ppap_release_ppk.csv` → ตรวจ 3 Gates, ยืนยัน `Ppk = 2.474`, และกดส่งขออนุมัติ **PPAP Release** (`+15 pts`)",
+      "markdown": "- โหลดข้อมูล `case4_ppap_release_ppk.csv` → ตรวจ 3 Gates, ยืนยัน `Cpk = 2.44`, และกดส่งขออนุมัติ **PPAP Release** (`+15 pts`)",
       "interactiveIds": [
         "INT-M10-L4-01"
       ],
@@ -492,7 +492,7 @@
       "index": 21,
       "screenId": "M10L4-S05",
       "lessonId": "M10-L4",
-      "lessonTitle": "Case 4 — PPAP Process Release Study (เกณฑ์สมมติ Ppk ≥ 1.67) & Graduation",
+      "lessonTitle": "Case 4 — PPAP Process Release Study & Graduation",
       "title": "Capstone Summary: Your Complete 10-Module SPC Playbook",
       "markdown": "- ยินดีด้วยครับ! คุณได้เชื่อมต่อครบทั้ง **10 Modules** ตั้งแต่พื้นฐานสถิติ (`M1–M3`) → Capability (`M4`) → SPC Rules & Chart Selection (`M5–M6`) → Shop-Floor Deployment & LPA (`M7`) → Problem Solving (`M8`) → MSA (`M9`) → **4 AIAG Industrial Cases (`M10`)**!",
       "interactiveIds": [],
@@ -514,7 +514,7 @@
       "index": 22,
       "screenId": "M10L4-S06",
       "lessonId": "M10-L4",
-      "lessonTitle": "Case 4 — PPAP Process Release Study (เกณฑ์สมมติ Ppk ≥ 1.67) & Graduation",
+      "lessonTitle": "Case 4 — PPAP Process Release Study & Graduation",
       "title": "Lesson 4 Knowledge Check (`KC-M10-L4`)",
       "markdown": "- ทบทวน 2 ข้อ (`M10-Q046`, `M10-Q052`)",
       "interactiveIds": [],
@@ -534,7 +534,7 @@
       "index": 23,
       "screenId": "M10L4-S07",
       "lessonId": "M10-L4",
-      "lessonTitle": "Case 4 — PPAP Process Release Study (เกณฑ์สมมติ Ppk ≥ 1.67) & Graduation",
+      "lessonTitle": "Case 4 — PPAP Process Release Study & Graduation",
       "title": "Course Resources & Final Master Checklist",
       "markdown": "- ดาวน์โหลด [08_cheatsheet_and_glossary.md](08_cheatsheet_and_glossary.md) และทบทวนสูตรทั้ง 4 Cases ก่อนเข้าสู่ Final Exam",
       "interactiveIds": [],
@@ -556,7 +556,7 @@
       "index": 24,
       "screenId": "M10L4-S08",
       "lessonId": "M10-L4",
-      "lessonTitle": "Case 4 — PPAP Process Release Study (เกณฑ์สมมติ Ppk ≥ 1.67) & Graduation",
+      "lessonTitle": "Case 4 — PPAP Process Release Study & Graduation",
       "title": "Module 10 Final Assessment (`EXAM-M10`) & Graduation",
       "markdown": "- แบบทดสอบปลาย Module 10 แบบสุ่มแยกบท **20 ข้อ (`M10-Q001`–`M10-Q060`)** — เกณฑ์ผ่าน **`>= 80%` (`16/20`)** เพื่อรับ **Certificate of Completion (SPC & Manufacturing Statistics)**!",
       "interactiveIds": [],
@@ -1302,15 +1302,15 @@
       "bloom": "Remember",
       "difficulty": "Easy",
       "type": "MC",
-      "question": "ใน **Case 4 (PPAP Initial Process Study)** เกณฑ์ `Ppk` ที่ใช้ตัดสินอนุมัติกระบวนการ ต้องยึดจากแหล่งใด",
+      "question": "ใน **Case 4 (PPAP Initial Process Study)** เกณฑ์ `Cpk` ที่ใช้ตัดสินอนุมัติกระบวนการ ต้องยึดจากแหล่งใด",
       "choices": {
-        "A": "ค่า `Ppk` สูงสุดที่เครื่องจักรเคยทำได้",
-        "B": "**ข้อกำหนดของลูกค้าและเอกสาร PPAP ฉบับที่ตกลงใช้ ซึ่งต้องทราบก่อนประเมิน (Case นี้สมมติ `Ppk ≥ 1.67`)**",
+        "A": "ค่า `Cpk` สูงสุดที่เครื่องจักรเคยทำได้",
+        "B": "**เกณฑ์ผ่านของโรงงานตามอุตสาหกรรมของงาน (Case 4 เป็นงานยานยนต์: AIAG `Cpk ≥ 1.67`) ซึ่งต้องทราบก่อนประเมิน**",
         "C": "ตัวเลขที่ฝ่ายผลิตเลือกหลังเห็นผลคำนวณแล้ว",
-        "D": "ใช้ `USL` และ `LSL` แทนเกณฑ์ `Ppk`"
+        "D": "ใช้ `USL` และ `LSL` แทนเกณฑ์ `Cpk`"
       },
       "correct": "B",
-      "explanation": "เกณฑ์อนุมัติเป็นข้อกำหนดที่ต้องตกลงกับลูกค้า · ค่า `1.67` ที่ใช้ใน Case นี้ (ยังไม่ได้ยืนยันจากคู่มือ PPAP) ตำรา Montgomery มีค่าขั้นต่ำแนะนำของตัวเองซึ่งต่างกันตามประเภทกระบวนการ จึงไม่ใช่เกณฑ์เดียวใช้ทุกงาน"
+      "explanation": "ยานยนต์/งานทั่วไปใช้ AIAG `≥ 1.67` ส่วนเซมิคอนดักเตอร์/อิเล็กทรอนิกส์ใช้ JEDEC `≥ 1.50`"
     },
     {
       "id": "M10-Q047",
@@ -1318,7 +1318,7 @@
       "bloom": "Understand",
       "difficulty": "Medium",
       "type": "MC",
-      "question": "ก่อนจะคำนวณค่า **`Ppk`** ส่งลูกค้าใน **Case 4** ต้องผ่าน **3 Prerequisite Gates** ใดบ้าง",
+      "question": "ก่อนจะคำนวณค่า **`Cpk`** ส่งลูกค้าใน **Case 4** ต้องผ่าน **3 Prerequisite Gates** ใดบ้าง",
       "choices": {
         "A": "ราคา, ยอดขาย, กำไร",
         "B": "**1) MSA (`%GRR < 10%`), 2) Stability (`0` OOC บน Control Chart), และ 3) Normality**",
@@ -1326,7 +1326,7 @@
         "D": "`p, np, c`"
       },
       "correct": "B",
-      "explanation": "หากไม่เสถียรหรือวัดเพี้ยน ค่า `Ppk` จะไร้ความหมาย"
+      "explanation": "หากไม่เสถียรหรือวัดเพี้ยน ค่า `Cpk` จะไร้ความหมาย"
     },
     {
       "id": "M10-Q048",
@@ -1334,15 +1334,15 @@
       "bloom": "Apply",
       "difficulty": "Medium",
       "type": "MC",
-      "question": "จากข้อมูล `100` ชิ้นใน **Case 4** (`50.000 ± 0.100 mm`) ได้ $\\bar{X} = 50.0019$, $s_{\\text{overall}} = 0.01322$ ค่า **`Ppk`** ที่คำนวณได้คือเท่าใด",
+      "question": "จากข้อมูล `100` ชิ้นใน **Case 4** (`50.000 ± 0.100 mm`) ได้ $\\bar{X} = 50.0019$, $\\hat{\\sigma}_{\\text{within}} = 0.01338$ ค่า **`Cpk`** ที่คำนวณได้คือเท่าใด",
       "choices": {
         "A": "`1.20`",
-        "B": "**`2.474`**",
+        "B": "**`2.44`**",
         "C": "`0.85`",
         "D": "`5.00`"
       },
       "correct": "B",
-      "explanation": "$\\min((50.100-50.0019)/(3\\times 0.01322), \\dots) = 2.474$ · ถึงเกณฑ์ที่ Case นี้สมมติ `Ppk ≥ 1.67` (ยังไม่ได้ยืนยันจากคู่มือ PPAP)"
+      "explanation": "$\\min((50.100-50.0019)/(3\\times 0.01338), (50.0019-49.900)/(3\\times 0.01338)) = 2.44$ · ผ่านเกณฑ์งานยานยนต์ `≥ 1.67`"
     },
     {
       "id": "M10-Q049",
@@ -1350,15 +1350,15 @@
       "bloom": "Evaluate",
       "difficulty": "Medium",
       "type": "MC",
-      "question": "**Case 4** ได้ `Ppk = 2.474` ซึ่งถึงเกณฑ์ลูกค้าที่สมมติ `Ppk ≥ 1.67` (ยังไม่ได้ยืนยันจากคู่มือ PPAP) และผ่าน 3 ด่าน (MSA, Stability, Normality) การดำเนินการขั้นถัดไปคือข้อใด",
+      "question": "**Case 4** ได้ `Cpk = 2.44` (AIAG) ซึ่งผ่านเกณฑ์โรงงาน `≥ 1.67` และผ่าน 3 ด่าน (MSA, Stability, Normality) การดำเนินการขั้นถัดไปคือข้อใด",
       "choices": {
         "A": "ปิดโรงงาน",
-        "B": "**เสนอผลเพื่อขออนุมัติ PPAP ตามข้อกำหนดลูกค้า เมื่อได้รับอนุมัติจึงผลิตจริง และติดตามต่อเนื่องด้วย SPC ตาม Control Plan**",
+        "B": "**เสนอผลเพื่อขออนุมัติ PPAP เมื่อได้รับอนุมัติจึงผลิตจริง และติดตามต่อเนื่องด้วย SPC ตาม Control Plan**",
         "C": "ยกเลิก Control Plan",
         "D": "เปลี่ยน Spec ให้แคบลงเอง"
       },
       "correct": "B",
-      "explanation": "ค่าดัชนีที่ถึงเกณฑ์เป็นหลักฐานประกอบ การอนุมัติเป็นไปตามข้อกำหนดลูกค้า หลังอนุมัติยังต้องติดตามความเสถียรและความสามารถ (Case นี้สมมติ Ongoing `Cpk ≥ 1.33`)"
+      "explanation": "ค่าดัชนีที่ถึงเกณฑ์เป็นหลักฐานประกอบการอนุมัติ หลังอนุมัติยังต้องติดตามความเสถียร และ Cpk ตามเกณฑ์โรงงาน"
     },
     {
       "id": "M10-Q050",
@@ -1366,15 +1366,15 @@
       "bloom": "Analyze",
       "difficulty": "Hard",
       "type": "MC",
-      "question": "สมมติลูกค้ากำหนดว่า `Ppk ≥ 1.67` ผ่าน และช่วง `1.33` ถึงต่ำกว่า `1.67` เป็น \"มีเงื่อนไข\" (ยังไม่ได้ยืนยันจากคู่มือ PPAP) ถ้า **Case 4** ได้ `Ppk = 1.45` โดยกระบวนการเสถียร ต้องทำอย่างไร",
+      "question": "สมมติ **Case 4** กระบวนการเสถียร ใช้เกณฑ์โรงงานแบบ AIAG แต่ได้ `Cpk = 1.45` ต้องทำอย่างไร",
       "choices": {
         "A": "ทิ้งเครื่องจักรทันที",
-        "B": "**แจ้งลูกค้า เสนอแผนปรับปรุงและการควบคุมระหว่างนั้น แล้วดำเนินการตามที่ลูกค้าอนุมัติ ห้ามถือว่าผ่านเอง**",
+        "B": "**ถือว่าไม่ผ่าน ทำ Containment และเสนอแผนแก้ไข ห้ามถือว่าผ่านเอง**",
         "C": "อนุมัติ 100% โดยไม่ต้องทำอะไร",
         "D": "เปลี่ยนตัวเลขในรายงาน"
       },
       "correct": "B",
-      "explanation": "ตามเงื่อนไขในโจทย์ ค่า `1.45` ยังไม่ผ่านเต็มรูปแบบ จึงต้องมีแผนปรับปรุงและการควบคุมที่ลูกค้าเห็นชอบ รายละเอียดมาตรการขึ้นกับข้อกำหนดลูกค้า"
+      "explanation": "`1.45 < 1.67` ไม่ผ่านเกณฑ์โรงงาน ต้อง Containment และทำแผนแก้ไข"
     },
     {
       "id": "M10-Q051",
@@ -1382,15 +1382,15 @@
       "bloom": "Understand",
       "difficulty": "Medium",
       "type": "MC",
-      "question": "เหตุใด PPAP Study จึงใช้ **`Ppk` (`s_overall`)** แทน `Cpk` (`sigma_within`)",
+      "question": "เหตุใด **Case 4** จึงตัดสินด้วย `Cpk` แบบ AIAG `≥ 1.67`",
       "choices": {
-        "A": "เพราะ `Ppk` สูงกว่าเสมอ",
-        "B": "**เพราะ `Ppk` รวมความแปรปรวนทั้งหมดทั้ง Within และ Between-subgroup ในช่วง Run-at-Rate เพื่อสะท้อนสิ่งที่ลูกค้าจะได้รับจริง**",
-        "C": "เพราะ `Cpk` คำนวณไม่ได้",
-        "D": "ไม่มีเหตุผล"
+        "A": "เพราะแบบ AIAG ให้ค่าสูงกว่าเสมอ",
+        "B": "**เพราะเป็นงานยานยนต์ ซึ่งโรงงานกำหนดให้ใช้เกณฑ์ AIAG**",
+        "C": "เพราะทุกงานต้องผ่านทั้ง AIAG และ JEDEC",
+        "D": "เพราะข้อมูลมีเพียง 100 ชิ้น"
       },
       "correct": "B",
-      "explanation": "`Ppk` = Overall Performance"
+      "explanation": "เกณฑ์เลือกตามอุตสาหกรรม และใช้มาตรฐานเดียว"
     },
     {
       "id": "M10-Q052",
@@ -1398,7 +1398,7 @@
       "bloom": "Remember",
       "difficulty": "Easy",
       "type": "TF",
-      "question": "หากข้อมูลใน **Case 4** เกิดจุด OOC บน `X̄-R` Chart ระหว่างทดสอบ Run-at-Rate จะต้องแก้ไข Special Cause ให้จบก่อนจึงจะคำนวณ `Ppk` ส่ง PPAP ได้",
+      "question": "หากข้อมูลใน **Case 4** เกิดจุด OOC บน `X̄-R` Chart ระหว่างทดสอบ Run-at-Rate จะต้องแก้ไข Special Cause ให้จบก่อนจึงจะคำนวณ `Cpk` ส่ง PPAP ได้",
       "choices": {
         "A": "**ถูก (True)**",
         "B": "ผิด (False)",
@@ -2357,5 +2357,5 @@
       }
     ]
   },
-  "resourcesMarkdown": "# Module 10 Quick Reference: Capstone Master Cheat Sheet\n\nเอกสารสรุปสำหรับปุ่ม **`Resources`** ประจำ Module 10 (สรุปรวม 4 กรณีศึกษา AIAG และสูตรสำคัญทั้งหลักสูตร)\n\n---\n\n## 1. ตารางสรุป 4 กรณีศึกษาอุตสาหกรรม (AIAG-Based)\n\n| Case | กระบวนการ | ข้อมูล & ขนาดกลุ่ม | Chart ที่ใช้ | เกณฑ์ / ผลลัพธ์สำคัญ |\n|---|---|---|---|---|\n| **Case 1** | **Machining** (`Shaft OD`) | Variable, `n = 5` | **`X̄-R` + `Cp/Cpk`** | `UCL_X = 30.0028`, `Cpk = 8.08` → จับ Tool Wear `SG-16..20` |\n| **Case 2** | **Assembly** (`Bolt Torque`) | Variable, `n = 1` (PLC) | **`I-MR`** | `LCL_I = 24.19` → จับ Clutch Slippage `PT-21..25` ก่อนหลุด `LSL` |\n| **Case 3** | **Defect Monitoring** | Attribute (`n_i` เปลี่ยน) | **`p` & `u` Chart** | `LOT-13` OOC `p` (`0.0875`), `LOT-17` OOC `u` (`0.1500`) |\n| **Case 4** | **PPAP Release** (`Bracket`) | `100` ชิ้น (`20 × 5`) | **3 Gates + `Ppk`** | `Ppk = 2.474 >= 1.67` → **ถึงเกณฑ์สมมติ เสนอขออนุมัติ PPAP Release** · เกณฑ์ `1.67` ยังไม่ได้ยืนยันจากคู่มือ PPAP |\n\n---\n\n## 2. Master SPC Deployment Checklist (10-Module Integration)\n1. **CTQ & MSA First:** คัด CTQ จาก PFMEA → ตรวจ `10-to-1` Resolution, Bias/Linearity, และ Gage R&R (`%GRR < 10%`, `ndc >= 5`)\n2. **Chart & Subgroup:** เลือก Chart ให้ถูก (`I-MR`, `X̄-R`, `X̄-S`, `p, np, c, u`) และเก็บ Rational Subgroup ต่อเนื่องไม่ผสม Stream\n3. **Rules & OCAP:** ตั้ง `Mandatory Rules` + `>= 1 Optional Rule` → เกิด OOC ให้ **Pause → Contain Backtrack → Verify Gage/Data → 7 QC + 5 Why + Poka-Yoke**\n4. **Sustain:** ตรวจวินัยหน้างานด้วย **LPA (`AIAG CQI-8`)** และอัปเดต **PFMEA / Control Plan** แบบวงจรปิด\n"
+  "resourcesMarkdown": "# Module 10 Quick Reference: Capstone Master Cheat Sheet\n\nเอกสารสรุปสำหรับปุ่ม **`Resources`** ประจำ Module 10 (สรุปรวม 4 กรณีศึกษา AIAG และสูตรสำคัญทั้งหลักสูตร)\n\n---\n\n## 1. ตารางสรุป 4 กรณีศึกษาอุตสาหกรรม (AIAG-Based)\n\n| Case | กระบวนการ | ข้อมูล & ขนาดกลุ่ม | Chart ที่ใช้ | เกณฑ์ / ผลลัพธ์สำคัญ |\n|---|---|---|---|---|\n| **Case 1** | **Machining** (`Shaft OD`) | Variable, `n = 5` | **`X̄-R` + `Cp/Cpk`** | `UCL_X = 30.0028`, `Cpk = 8.08` → จับ Tool Wear `SG-16..20` |\n| **Case 2** | **Assembly** (`Bolt Torque`) | Variable, `n = 1` (PLC) | **`I-MR`** | `LCL_I = 24.19` → จับ Clutch Slippage `PT-21..25` ก่อนหลุด `LSL` |\n| **Case 3** | **Defect Monitoring** | Attribute (`n_i` เปลี่ยน) | **`p` & `u` Chart** | `LOT-13` OOC `p` (`0.0875`), `LOT-17` OOC `u` (`0.1500`) |\n| **Case 4** | **PPAP Release** (`Bracket`) | `100` ชิ้น (`20 × 5`) | **3 Gates + `Cpk`** | `Cpk = 2.44 >= 1.67` (AIAG, ยานยนต์) → **ผ่านเกณฑ์โรงงาน เสนอขออนุมัติ PPAP Release** |\n\n---\n\n## 2. Master SPC Deployment Checklist (10-Module Integration)\n1. **CTQ & MSA First:** คัด CTQ จาก PFMEA → ตรวจ `10-to-1` Resolution, Bias/Linearity, และ Gage R&R (`%GRR < 10%`, `ndc >= 5`)\n2. **Chart & Subgroup:** เลือก Chart ให้ถูก (`I-MR`, `X̄-R`, `X̄-S`, `p, np, c, u`) และเก็บ Rational Subgroup ต่อเนื่องไม่ผสม Stream\n3. **Rules & OCAP:** ตั้ง `Mandatory Rules` + `>= 1 Optional Rule` → เกิด OOC ให้ **Pause → Contain Backtrack → Verify Gage/Data → 7 QC + 5 Why + Poka-Yoke**\n4. **Sustain:** ตรวจวินัยหน้างานด้วย **LPA (`AIAG CQI-8`)** และอัปเดต **PFMEA / Control Plan** แบบวงจรปิด\n"
 }

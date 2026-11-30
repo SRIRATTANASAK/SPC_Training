@@ -64,7 +64,7 @@
       "lessonId": "M5-L1",
       "lessonTitle": "Introduction to SPC",
       "title": "Welcome & From Capability to Real-Time Control",
-      "markdown": "- **ภาพต่อจาก Module 4:** แม้เครื่องจักรจะมีศักยภาพสูง ($C_{pk} = 1.83$) แต่ในหน้างานจริงหากไม่มีระบบเฝ้าระวัง ปัญหา **Shift/Drift (เช่นกะดึก `SG-15..20`)** จะทำลายสมรรถนะโดยไม่รู้ตัว!\n- **วัตถุประสงค์การเรียนรู้ประจำ Module 5:**\n  1. เข้าใจแนวคิดต้นกำเนิด **Statistical Process Control (SPC)** ของ Walter Shewhart, กรอบ **AIAG SPC** และ **JEDEC `JESD557C`** (เกณฑ์ตัวเลข: ISQC หรือข้อกำหนดลูกค้า ซึ่งยังไม่ยืนยันจากต้นฉบับ)\n  2. แยกแยะ **Control Limits (`UCL/CL/LCL`)** ออกจาก **Specification Limits (`USL/LSL`)** อย่างเด็ดขาด พร้อมเข้าใจ **Phase I vs Phase II**\n  3. ประเมิน **Process Stability** และอ่านสัญญาณรูปทรง Special Cause บนกราฟได้อย่างแม่นยำ\n  4. ประยุกต์ใช้ **Western Electric Rules (1–4)** และ **Nelson Rules** เพื่อจับปัญหาก่อนเกิดของเสีย โดยไม่สร้าง False Alarm ล้นไลน์",
+      "markdown": "- **ภาพต่อจาก Module 4:** แม้เครื่องจักรจะมีศักยภาพสูง ($C_{pk} = 1.83$) แต่ในหน้างานจริงหากไม่มีระบบเฝ้าระวัง ปัญหา **Shift/Drift (เช่นกะดึก `SG-15..20`)** จะทำลายสมรรถนะโดยไม่รู้ตัว!\n- **วัตถุประสงค์การเรียนรู้ประจำ Module 5:**\n  1. เข้าใจแนวคิดต้นกำเนิด **Statistical Process Control (SPC)** ของ Walter Shewhart, กรอบ **AIAG SPC** และ **JEDEC `JESD557C`** (เกณฑ์ผ่าน Cpk: เกณฑ์ของโรงงาน)\n  2. แยกแยะ **Control Limits (`UCL/CL/LCL`)** ออกจาก **Specification Limits (`USL/LSL`)** อย่างเด็ดขาด พร้อมเข้าใจ **Phase I vs Phase II**\n  3. ประเมิน **Process Stability** และอ่านสัญญาณรูปทรง Special Cause บนกราฟได้อย่างแม่นยำ\n  4. ประยุกต์ใช้ **Western Electric Rules (1–4)** และ **Nelson Rules** เพื่อจับปัญหาก่อนเกิดของเสีย โดยไม่สร้าง False Alarm ล้นไลน์",
       "interactiveIds": [],
       "assetIds": [
         "AST-M5-001",
@@ -130,7 +130,7 @@
       "screenId": "M5L1-S04",
       "lessonId": "M5-L1",
       "lessonTitle": "Introduction to SPC",
-      "title": "AIAG SPC Framework & JEDEC `JESD557C` (เกณฑ์ตัวเลข: ISQC หรือข้อกำหนดลูกค้า ซึ่งยังไม่ยืนยันจากต้นฉบับ)",
+      "title": "AIAG SPC Framework & JEDEC `JESD557C` (เกณฑ์ผ่าน Cpk: เกณฑ์ของโรงงาน)",
       "markdown": "- **AIAG SPC (2nd Edition, July 2005) — มาตรฐานยานยนต์ & IATF 16949:**\n  - เน้น **Continual Improvement & Variation Reduction** ผูก Control Chart เข้ากับ **PFMEA** และ **Control Plan**\n  - วงจร 3 ขั้น: *1) Collect Data → 2) Control (Stability) → 3) Analyze Capability ($C_{pk}/P_{pk}$)*\n- **JEDEC `JESD557C` — เซมิคอนดักเตอร์ & อิเล็กทรอนิกส์ (p.9):**\n  - ระบบ SPC แบบ **online / real-time**\n  - ตัวอย่างกฎตรวจจับ เช่น **Western Electric rules** และการมี **OCAP (Out-of-Control Action Plan)**",
       "interactiveIds": [],
       "assetIds": [

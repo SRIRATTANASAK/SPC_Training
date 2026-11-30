@@ -1,6 +1,6 @@
 # Module 4 Production Storyboard (Developer & Web/LMS Ready)
 
-**Module:** Module 4 — Process Variation and Capability (VOP/VOC, Cp/Cpk/Pp/Ppk, AIAG/VDA & JEDEC JESD557C) (เกณฑ์ตัวเลข: ISQC หรือข้อกำหนดลูกค้า ซึ่งยังไม่ยืนยันจากต้นฉบับ)  
+**Module:** Module 4 — Process Variation and Capability (VOP/VOC, Cp/Cpk/Pp/Ppk, AIAG/VDA & JEDEC JESD557C) (เกณฑ์ผ่าน Cpk: เกณฑ์ของโรงงาน)  
 **Total Lessons:** 4 Lessons | **Total Screens:** 27 Screens (`M4L1-S01` .. `M4L4-S08`)  
 **Estimated Duration:** ~35 minutes (including interactive capability labs & workshop)  
 **Delivery Target:** Web Interactive Training (MDX/React + Thai Audio Sync) & SCORM 2004 Compatible  
@@ -114,10 +114,10 @@
 - **Duration:** 50s
 - **Layout:** Interactive Canvas + Tolerance Bar (`INT-M4-L2-01`)
 - **Asset ID:** N/A | **Interactive ID:** `INT-M4-L2-01`
-- **On Screen Text:** "ลองปรับค่า Mean และ SD เพื่อดู % การใช้พื้นที่ Tolerance ของลูกค้า (เป้า ≤ 75% สำหรับ Cpk ≥ 1.33)"
+- **On Screen Text:** "ลองปรับค่า Mean และ SD เพื่อดู % การใช้พื้นที่ Tolerance ของลูกค้า (เมื่อ Mean อยู่กลาง: ≤ 60% สำหรับ Cpk ≥ 1.67 ยานยนต์/ทั่วไป · ≤ 66.7% สำหรับ ≥ 1.50 เซมิคอนดักเตอร์)"
 - **Voice Over Script Ref:** `AUD-M4L2-S04`
 - **Motion Specification:** Live bell curve and tolerance utilization bar resize at 60fps.
-- **Trigger Logic:** Achieve `<= 75%` tolerance utilization (`+10 pts`).
+- **Trigger Logic:** Achieve `round(Cp, 2) >= 1.67` (ประมาณ `<= 60%`) tolerance utilization (`+10 pts`).
 - **Accessibility Notes:** Keyboard slider controls.
 - **Developer Notes:** Visualizes `6σ / (USL - LSL) = 1 / Cp`.
 
@@ -217,7 +217,7 @@
 - **On Screen Text:** "ลองขยับ Mean ออกจากเป้าแล้วดู Cp นิ่งสนิทแต่ Cpk ร่วง! จากนั้นลองลด Sigma เพื่อเพิ่มทั้ง Cp และ Cpk"
 - **Voice Over Script Ref:** `AUD-M4L3-S07`
 - **Motion Specification:** Live curve, LSL/USL tail shading, and KPI cards update smoothly.
-- **Trigger Logic:** Achieve `Cpk >= 1.67` in sandbox (`+10 pts`).
+- **Trigger Logic:** Achieve `round(Cpk, 2) >= 1.67` in sandbox (`+10 pts`).
 - **Accessibility Notes:** Live ARIA KPI readouts.
 - **Developer Notes:** Supports 2-sided and 1-sided spec toggle!
 
@@ -247,7 +247,7 @@
 
 ---
 
-# LESSON M4-L4: AIAG/VDA & JEDEC JESD557C + Capability Workshop (`4.4`) (เกณฑ์ตัวเลข: ISQC หรือข้อกำหนดลูกค้า ซึ่งยังไม่ยืนยันจากต้นฉบับ)
+# LESSON M4-L4: AIAG/VDA & JEDEC JESD557C + Capability Workshop (`4.4`) (เกณฑ์ผ่าน Cpk: เกณฑ์ของโรงงาน)
 
 ## Screen M4L4-S01 — Prerequisite Gate: Stability + Normality + MSA
 - **Learning Objective:** ตรวจ 3 เงื่อนไขบังคับ (MSA ผ่าน, Control Chart เสถียร, ข้อมูล Normal) ก่อนประกาศค่า Capability
@@ -261,12 +261,12 @@
 - **Accessibility Notes:** Step list captions.
 - **Developer Notes:** Links directly to Module 5 (SPC) and Module 9 (MSA).
 
-## Screen M4L4-S02 — เกณฑ์ Capability ตามข้อกำหนดลูกค้า/PPAP
-- **Learning Objective:** เข้าใจเกณฑ์ Initial Study (`Ppk ≥ 1.67`) vs Ongoing (`Cpk ≥ 1.33`) และแผนรับมือ ตามข้อกำหนดลูกค้า/PPAP (ยังไม่ได้ยืนยันจากต้นฉบับ)
+## Screen M4L4-S02 — เกณฑ์ผ่าน Cpk ของโรงงาน
+- **Learning Objective:** เลือกเกณฑ์ผ่านตามอุตสาหกรรม (ยานยนต์/ทั่วไป AIAG `Cpk ≥ 1.67` · เซมิคอนดักเตอร์/อิเล็กทรอนิกส์ JEDEC `Cpk ≥ 1.50`) และแผนรับมือเมื่อไม่ผ่าน
 - **Duration:** 40s
 - **Layout:** Automotive Standard Comparison Matrix (`AST-M4-015`)
 - **Asset ID:** `AST-M4-015`
-- **On Screen Text:** `ข้อกำหนดลูกค้า/PPAP (ยังไม่ได้ยืนยันจากต้นฉบับ)`: "Initial PPAP Study: Ppk ≥ 1.67 | Ongoing Stable: Cpk ≥ 1.33 | 1.33–1.67 ต้องมี Containment/Action Plan"
+- **On Screen Text:** `เกณฑ์ผ่านของโรงงาน`: "ยานยนต์/ทั่วไป (AIAG, σ ภายในกลุ่ม): Cpk ≥ 1.67 | เซมิคอนดักเตอร์/อิเล็กทรอนิกส์ (JEDEC, SD รวม): Cpk ≥ 1.50 | ปัด 2 ตำแหน่ง | ต่ำกว่าเกณฑ์: Containment + แผนแก้ไข"
 - **Voice Over Script Ref:** `AUD-M4L4-S02`
 - **Motion Specification:** Traffic light gates highlight thresholds.
 - **Trigger Logic:** Narration complete unlocks Next.
@@ -286,7 +286,7 @@
 - **Developer Notes:** Cite only what JESD557C states.
 
 ## Screen M4L4-S04 — AIAG vs JEDEC $C_{pk}$: นิยาม σ ต่างกัน & Decision Flow
-- **Learning Objective:** แยกนิยาม σ ของ $C_{pk}$ ระหว่าง AIAG กับ JEDEC และใช้ Traffic-Light Gate ตามข้อกำหนดลูกค้า
+- **Learning Objective:** แยกนิยาม σ ของ $C_{pk}$ ระหว่าง AIAG กับ JEDEC และใช้ Pass/Fail Gate ตามเกณฑ์โรงงาน
 - **Duration:** 45s
 - **Layout:** Top AIAG vs JEDEC σ Definition Table + Bottom Traffic-Light Tree (`AST-M4-017`)
 - **Asset ID:** `AST-M4-017`
@@ -298,13 +298,13 @@
 - **Developer Notes:** Same index names, different σ definitions.
 
 ## Screen M4L4-S05 — Interactive Release Gate Decision Simulator
-- **Learning Objective:** ประเมินผล Capability Study 5 เคสจริงตามข้อกำหนดลูกค้า/PPAP
+- **Learning Objective:** ประเมินผล Capability Study 5 เคสจริงตามเกณฑ์ผ่านของโรงงาน
 - **Duration:** 50s
 - **Layout:** 5-Case Release Gate Console (`INT-M4-L4-01`)
 - **Asset ID:** N/A | **Interactive ID:** `INT-M4-L4-01`
-- **On Screen Text:** "ตัดสินใจ 5 เคส: Approve Release | Conditional (Contain) | Reject (Fix Stability/Non-Normal)"
+- **On Screen Text:** "ตัดสินใจ 5 เคส: Approve Release | Reject (Fix Stability/Non-Normal)"
 - **Voice Over Script Ref:** `AUD-M4L4-S05`
-- **Motion Specification:** Gate stamp (`APPROVED` / `CONDITIONAL` / `HOLD`) animates on choice.
+- **Motion Specification:** Gate stamp (`APPROVED` / `HOLD`) animates on choice.
 - **Trigger Logic:** Score `>= 4/5` (`+10 pts`).
 - **Accessibility Notes:** Keyboard button choices.
 - **Developer Notes:** Includes unstable `Cpk=1.64, Ppk=1.15` & skewed `p=0.002` traps!
@@ -322,7 +322,7 @@
 - **Developer Notes:** Exact verified numbers in `07_workshop_guide.md`.
 
 ## Screen M4L4-S07 — Workshop Solution & Engineering Diagnosis
-- **Learning Objective:** สรุปผลเปรียบเทียบช่วง All (`SG 1–20`) vs Stable (`SG 1–14`) และการตัดสินใจตามข้อกำหนดลูกค้า/PPAP
+- **Learning Objective:** สรุปผลเปรียบเทียบช่วง All (`SG 1–20`) vs Stable (`SG 1–14`) และการตัดสินใจตามเกณฑ์ผ่านของโรงงาน
 - **Duration:** 40s
 - **Layout:** Before/After Drift Fix Dashboard (`AST-M4-018`)
 - **Asset ID:** `AST-M4-018`

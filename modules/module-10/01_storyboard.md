@@ -1,6 +1,6 @@
 # Module 10 Production Storyboard (Developer & Web/LMS Ready)
 
-**Module:** Module 10 — Industrial Case Study (`AIAG-Based Cases 1–4`: Machining `X̄-R`, Assembly `I-MR`, Defect `p/u`, PPAP `Ppk` Release)  
+**Module:** Module 10 — Industrial Case Study (`AIAG-Based Cases 1–4`: Machining `X̄-R`, Assembly `I-MR`, Defect `p/u`, PPAP `Cpk` Release)  
 **Total Lessons:** 4 Lessons | **Total Screens:** 24 Screens (`M10L1-S01..S06`, `M10L2-S01..S05`, `M10L3-S01..S05`, `M10L4-S01..S08`)  
 **Estimated Duration:** ~45 minutes (including 4 Interactive Case Dashboards + Final Capstone Exam)  
 **Delivery Target:** Web Interactive Training (MDX/React + Thai Audio Sync) & SCORM 2004 Compatible
@@ -110,20 +110,20 @@
 
 ---
 
-# LESSON M10-L4: Case 4 — PPAP Release (เกณฑ์สมมติ Ppk ≥ 1.67) & Graduation (`10.4`)
+# LESSON M10-L4: Case 4 — PPAP Release & Graduation (`10.4`)
 
 ## Screen M10L4-S01 — Case 4 Brief: PPAP Run-at-Rate (`100` Parts)
 - **Learning Objective:** เข้าใจโจทย์ PPAP Release (`Bracket Width 50.000 ± 0.100 mm`)
 - **Duration:** 30s | **Asset ID:** `AST-M10-011` | **Voice Over:** `AUD-M10L4-S01`
 - **Layout:** PPAP Brief + CSV Preview
 
-## Screen M10L4-S02 — Checking the 3 Prerequisite Gates Before Releasing `Ppk`
-- **Learning Objective:** ตรวจ 3 Gates (`MSA < 10%`, `Stability 0 OOC`, `Normality`) ก่อนคำนวณ `Ppk`
+## Screen M10L4-S02 — Checking the 3 Prerequisite Gates Before Releasing `Cpk`
+- **Learning Objective:** ตรวจ 3 Gates (`MSA < 10%`, `Stability 0 OOC`, `Normality`) ก่อนคำนวณ `Cpk`
 - **Duration:** 35s | **Asset ID:** `AST-M10-012` | **Voice Over:** `AUD-M10L4-S02`
 - **Layout:** 3-Gate Checklist
 
-## Screen M10L4-S03 — Case 4 Calculation & Release Decision (`Ppk = 2.474`)
-- **Learning Objective:** คำนวณ `Ppk = 2.474 >= 1.67` และส่งขออนุมัติ **PPAP Release** · เกณฑ์ตามข้อกำหนดลูกค้าหรือ PPAP ซึ่งยังไม่ได้ยืนยันจากต้นฉบับ
+## Screen M10L4-S03 — Case 4 Calculation & Release Decision (`Cpk = 2.44`)
+- **Learning Objective:** ตัดสินด้วย `Cpk = 2.44 >= 1.67` (AIAG) แล้วส่งขออนุมัติ **PPAP Release**
 - **Duration:** 35s | **Asset ID:** `AST-M10-013` | **Voice Over:** `AUD-M10L4-S03`
 - **Layout:** PPAP Approval Scorecard
 

@@ -107,7 +107,7 @@
       "lessonId": "M7-L1",
       "lessonTitle": "SPC Implementation Roadmap",
       "title": "Identifying True CTQs (Focus on Critical Few, Not Trivial Many)",
-      "markdown": "- **กับดักที่พบบ่อย:** โรงงานบางแห่งเปิด Control Chart `40` จุดในเครื่องเดียว จนพนักงานใช้เวลาครึ่งกะนั่งวัดแทนที่จะควบคุมเครื่อง → สุดท้ายเกิดอาการ **จดเลขเดา (Pencil-Whipping)!**\n- **เกณฑ์คัดเลือก CTQ เข้า SPC อย่างชาญฉลาด:**\n  - **Safety / Regulatory / Fit & Function (`CC / SC`):** ขนาดที่ส่งผลต่อความปลอดภัยหรือการประกอบ\n  - **PFMEA High Risk (High Severity / High Action Priority `AP`):** จุดที่มีโอกาสหลุดไปหาลูกค้าหรือเกิด Defect ราคาแพง\n  - **Unstable / High-Variation Processes:** จุดที่ไวต่อการสึกหรอของ Tooling, อุณหภูมิ หรือ Batch Changeover (เช่น จุดที่ `Ppk < 1.67`)",
+      "markdown": "- **กับดักที่พบบ่อย:** โรงงานบางแห่งเปิด Control Chart `40` จุดในเครื่องเดียว จนพนักงานใช้เวลาครึ่งกะนั่งวัดแทนที่จะควบคุมเครื่อง → สุดท้ายเกิดอาการ **จดเลขเดา (Pencil-Whipping)!**\n- **เกณฑ์คัดเลือก CTQ เข้า SPC อย่างชาญฉลาด:**\n  - **Safety / Regulatory / Fit & Function (`CC / SC`):** ขนาดที่ส่งผลต่อความปลอดภัยหรือการประกอบ\n  - **PFMEA High Risk (High Severity / High Action Priority `AP`):** จุดที่มีโอกาสหลุดไปหาลูกค้าหรือเกิด Defect ราคาแพง\n  - **Unstable / High-Variation Processes:** จุดที่ไวต่อการสึกหรอของ Tooling, อุณหภูมิ หรือ Batch Changeover (เช่น จุดที่ Cpk ยังต่ำกว่าเกณฑ์โรงงานของอุตสาหกรรมนั้น: `1.67` หรือ `1.50`)",
       "interactiveIds": [],
       "assetIds": [
         "AST-M7-003"

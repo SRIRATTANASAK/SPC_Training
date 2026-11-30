@@ -14,7 +14,7 @@
   "var_ev_pct": 5,
   "var_av_pct": 5,
   "var_true_cpk": 1.67,
-  "var_observed_cpk": 1.66,
+  "var_observed_cpk": 1.67,
   "var_ratchet_stop_applied": false,
   "var_lesson_scores": { "L1": 0, "L2": 0, "L3": 0, "L4": 0 },
   "var_exam_score": 0,

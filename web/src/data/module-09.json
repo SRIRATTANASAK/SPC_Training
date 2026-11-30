@@ -89,7 +89,7 @@
       "lessonId": "M9-L1",
       "lessonTitle": "Why MSA Before SPC",
       "title": "The Observed Variance Equation ($\\sigma^2_{\\text{obs}} = \\sigma^2_{\\text{part}} + \\sigma^2_{\\text{gage}}$)",
-      "markdown": "- **ความจริงที่ซ่อนอยู่ในตัวเลขทุกตัวที่เราวัด:** ค่าที่อ่านได้บนหน้าจอเครื่องวัด ($X_{\\text{obs}}$) ไม่ใช่ขนาดจริงของชิ้นงาน 100% แต่เป็นผลรวมของ:\n  $$\\sigma^2_{\\text{observed}} = \\sigma^2_{\\text{part (จริง)}} + \\sigma^2_{\\text{measurement (gage)}}$$\n- **ผลกระทบ 3 ต่อเมื่อ $\\sigma_{\\text{gage}}$ ใหญ่เกินไป:**\n  1. **Control Limits (`UCL/LCL`) ถ่างกว้างหรือเกิด False OOC Signal:** เส้นควบคุมถูกปนด้วยความแกว่งของคนวัดและเกจ\n  2. **ค่า $C_{pk}$ จริงถูกกดให้ดูต่ำลง (`Artificially Deflated Cpk`):** เช่น กระบวนการจริง $C_{pk} = 1.67$ อาจถูกกดเหลือ `1.20` จนไม่ผ่าน PPAP!\n  3. **การตัดสินใจผิด (`Type I / Type II Error`):** ทิ้งของดี (`Producer's Risk`) หรือปล่อยของเสียหลุด (`Consumer's Risk`)",
+      "markdown": "- **ความจริงที่ซ่อนอยู่ในตัวเลขทุกตัวที่เราวัด:** ค่าที่อ่านได้บนหน้าจอเครื่องวัด ($X_{\\text{obs}}$) ไม่ใช่ขนาดจริงของชิ้นงาน 100% แต่เป็นผลรวมของ:\n  $$\\sigma^2_{\\text{observed}} = \\sigma^2_{\\text{part (จริง)}} + \\sigma^2_{\\text{measurement (gage)}}$$\n- **ผลกระทบ 3 ต่อเมื่อ $\\sigma_{\\text{gage}}$ ใหญ่เกินไป:**\n  1. **Control Limits (`UCL/LCL`) ถ่างกว้างหรือเกิด False OOC Signal:** เส้นควบคุมถูกปนด้วยความแกว่งของคนวัดและเกจ\n  2. **ค่า $C_{pk}$ จริงถูกกดให้ดูต่ำลง (`Artificially Deflated Cpk`):** เช่น กระบวนการจริง $C_{pk} = 1.67$ อาจถูกกดเหลือ `1.20` จนไม่ผ่านเกณฑ์งานยานยนต์/ทั่วไป (`≥ 1.67`)!\n  3. **การตัดสินใจผิด (`Type I / Type II Error`):** ทิ้งของดี (`Producer's Risk`) หรือปล่อยของเสียหลุด (`Consumer's Risk`)",
       "interactiveIds": [],
       "assetIds": [
         "AST-M9-002"
@@ -633,7 +633,7 @@
       "lessonId": "M9-L4",
       "lessonTitle": "Gage R&R Report Workshop & Bridge to Module 10",
       "title": "Module 9 Summary & Bridge to Module 10 (`Capstone Industrial Cases`)",
-      "markdown": "- **สรุป 4 กุญแจสำคัญของ Module 9:** $\\sigma^2_{\\text{obs}} = \\sigma^2_{\\text{part}} + \\sigma^2_{\\text{gage}}$ → `Stability` → `Bias / Linearity` → Gage R&R: `EV` vs `AV` (`%GRR < 10%`, `ndc >= 5`) แล้วเฝ้า `Stability` ต่อเนื่อง → Attribute `Kappa`\n- **ก้าวสุดท้ายสู่ Module 10 (`Industrial Case Study`):** เมื่อระบบวัดผ่าน MSA แล้ว เราจะนำความรู้ทั้งหมดตั้งแต่ **Module 1–9** มาลงสนามจริงใน **4 กรณีศึกษาอุตสาหกรรมมาตรฐาน AIAG** (Machining `X̄-R + Cpk`, Assembly `I-MR`, Defect `p/u Chart`, และ PPAP `Ppk` Release Study)!",
+      "markdown": "- **สรุป 4 กุญแจสำคัญของ Module 9:** $\\sigma^2_{\\text{obs}} = \\sigma^2_{\\text{part}} + \\sigma^2_{\\text{gage}}$ → `Stability` → `Bias / Linearity` → Gage R&R: `EV` vs `AV` (`%GRR < 10%`, `ndc >= 5`) แล้วเฝ้า `Stability` ต่อเนื่อง → Attribute `Kappa`\n- **ก้าวสุดท้ายสู่ Module 10 (`Industrial Case Study`):** เมื่อระบบวัดผ่าน MSA แล้ว เราจะนำความรู้ทั้งหมดตั้งแต่ **Module 1–9** มาลงสนามจริงใน **4 กรณีศึกษาอุตสาหกรรมมาตรฐาน AIAG** (Machining `X̄-R + Cpk`, Assembly `I-MR`, Defect `p/u Chart`, และ PPAP `Cpk` Release Study)!",
       "interactiveIds": [],
       "assetIds": [
         "AST-M9-017"
@@ -754,7 +754,7 @@
       "question": "หากกระบวนการผลิตจริงมีศักยภาพ **$C_{pk} = 1.67$** แต่โรงงานใช้เครื่องวัดที่มี **`%GRR = 70%`** ผลกระทบต่อค่า **$C_{pk}$ ที่วัดได้** คือข้อใด",
       "choices": {
         "A": "$C_{pk}$ จะพุ่งขึ้นเป็น `2.50`",
-        "B": "**$C_{pk}$ ที่วัดได้จะถูกกดต่ำลงอย่างมาก (หดหายไปเกือบ `30%`) จนอาจตกเกณฑ์ PPAP ทั้งที่เครื่องจักรดีอยู่แล้ว**",
+        "B": "**$C_{pk}$ ที่วัดได้จะถูกกดต่ำลงอย่างมาก (หดหายไปเกือบ `30%`) จนตกเกณฑ์โรงงานแบบ AIAG (`≥ 1.67`) ทั้งที่เครื่องจักรดีอยู่แล้ว**",
         "C": "ไม่มีผลต่อค่า $C_{pk}$",
         "D": "$C_{pk}$ จะเท่ากับ `0` เสมอ"
       },
@@ -884,7 +884,7 @@
         "A": "การแบ่งแยกพนักงาน",
         "B": "**ความสามารถของเครื่องวัดในการตรวจจับและแสดงผลความแตกต่างที่เล็กน้อยระหว่างชิ้นงานได้ (Resolution / `ndc`)**",
         "C": "การเลือกใช้ `p` Chart",
-        "D": "การคำนวณ `Ppk`"
+        "D": "การคำนวณ `Cpk`"
       },
       "correct": "B",
       "explanation": "เกจที่ Discrimination ต่ำจะมองไม่เห็นการเปลี่ยนแปลงเล็กๆ ของกระบวนการ"
@@ -1666,7 +1666,7 @@
       "question": "หลังผ่าน **Module 9 (MSA)** แล้ว ก้าวสุดท้ายใน **Module 10 (Industrial Case Study)** เราจะนำความรู้ทั้งหมดไปใช้ทำอะไร",
       "choices": {
         "A": "เรียนทฤษฎีซ้ำเดิม",
-        "B": "**ลงสนามวิเคราะห์ 4 กรณีศึกษาอุตสาหกรรมจริงมาตรฐาน AIAG (`Machining X̄-R + Cpk`, `Assembly I-MR`, `Defect p/u`, `PPAP Ppk Release`) ครบวงจร!**",
+        "B": "**ลงสนามวิเคราะห์ 4 กรณีศึกษาอุตสาหกรรมจริงมาตรฐาน AIAG (`Machining X̄-R + Cpk`, `Assembly I-MR`, `Defect p/u`, `PPAP Cpk Release`) ครบวงจร!**",
         "C": "ออกแบบโลโก้บริษัท",
         "D": "คำนวณเงินเดือน"
       },

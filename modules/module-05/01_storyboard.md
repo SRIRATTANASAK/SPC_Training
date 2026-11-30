@@ -45,7 +45,7 @@
 - **Accessibility Notes:** Accessible comparison table.
 - **Developer Notes:** Connects directly to COPQ reduction from Module 1.
 
-## Screen M5L1-S04 — AIAG SPC Framework & JEDEC `JESD557C` (เกณฑ์ตัวเลข: ISQC หรือข้อกำหนดลูกค้า ซึ่งยังไม่ยืนยันจากต้นฉบับ)
+## Screen M5L1-S04 — AIAG SPC Framework & JEDEC `JESD557C` (เกณฑ์ผ่าน Cpk: เกณฑ์ของโรงงาน)
 - **Learning Objective:** เห็นภาพการใช้งานจริงของระบบ SPC ในกรอบ AIAG/IATF 16949 และ JEDEC `JESD557C`
 - **Duration:** 40s
 - **Layout:** Dual Standard Pillar Visual (`AST-M5-004`: AIAG 3-Step Cycle | JEDEC Online / Real-time SPC + OCAP)

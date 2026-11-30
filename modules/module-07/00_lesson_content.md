@@ -30,7 +30,7 @@
 - **เกณฑ์คัดเลือก CTQ เข้า SPC อย่างชาญฉลาด:**
   - **Safety / Regulatory / Fit & Function (`CC / SC`):** ขนาดที่ส่งผลต่อความปลอดภัยหรือการประกอบ
   - **PFMEA High Risk (High Severity / High Action Priority `AP`):** จุดที่มีโอกาสหลุดไปหาลูกค้าหรือเกิด Defect ราคาแพง
-  - **Unstable / High-Variation Processes:** จุดที่ไวต่อการสึกหรอของ Tooling, อุณหภูมิ หรือ Batch Changeover (เช่น จุดที่ `Ppk < 1.67`)
+  - **Unstable / High-Variation Processes:** จุดที่ไวต่อการสึกหรอของ Tooling, อุณหภูมิ หรือ Batch Changeover (เช่น จุดที่ Cpk ยังต่ำกว่าเกณฑ์โรงงานของอุตสาหกรรมนั้น: `1.67` หรือ `1.50`)
 
 ## M7L1-S04 — Rational Subgrouping & Risk-Based Sampling Plan Design
 `<Asset id="AST-M7-004" />`

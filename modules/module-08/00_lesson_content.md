@@ -162,7 +162,7 @@
 `<Asset id="AST-M8-014" />`
 - **ห้ามปิด Case เพียงเพราะ *"เปลี่ยนซีลแล้วจบ"*!** ก่อนปิด `PDCA / 8D` ต้องผ่าน 4 ด่านยืนยัน:
   1. **Confirmation Run บน SPC Chart:** เก็บข้อมูลหลังแก้ไขอย่างน้อย `8–20 Subgroups` ยืนยันว่า Mean กลับมาชิด Target, Range ลดลง, และ **`0` OOC**
-  2. **Before vs After Capability Check:** เปรียบเทียบ $P_{pk}$ ช่วงเกิดเหตุ vs $C_{pk}$ หลังแก้ไข (ต้องผ่านเกณฑ์ตามข้อกำหนดลูกค้า เช่น $\ge 1.33$ หรือ $1.67$)
+  2. **After Capability Check:** หลังแก้ไขและยืนยันความเสถียรแล้ว $C_{pk}$ ต้องถึงเกณฑ์โรงงานของอุตสาหกรรมนั้น (ยานยนต์/ทั่วไป $\ge 1.67$ · เซมิคอนดักเตอร์/อิเล็กทรอนิกส์ $\ge 1.50$)
   3. **Phase I Limit Update (ถ้าลด Common Cause สำเร็จ):** คำนวณเส้น `UCL/LCL` ใหม่ให้แคบลงตามศักยภาพใหม่ (ห้ามขยายเส้นเพื่อซ่อนปัญหา!)
   4. **Living Documentation & Horizontal Deployment:** อัปเดต **PFMEA (ลด Occurrence/Detection Rating)**, **Control Plan**, **WI**, และขยายผล **Poka-Yoke** ไปยังเครื่องจักรพี่น้อง (`Machine #2, #3`)!
 
@@ -198,7 +198,7 @@
 ## M8L4-S08 — Module 8 Summary & Bridge to Module 9 (`MSA Connection to SPC`)
 `<Asset id="AST-M8-018" />`
 - **สรุป 4 กุญแจสำคัญของ Module 8:** OCAP 5 ด่าน → 7 QC Tools (Stratify + Pareto + Scatter) → 3-Legged 5 Why + Poka-Yoke → PDCA/8D + Before/After SPC Proof
-- **คำถามชวนคิดสู่ Module 9 (`MSA Connection to SPC`):** ใน Gate 3 ของ OCAP เราต้องตรวจเครื่องวัดก่อนปรับเครื่อง... *แล้วถ้าตัวเลขบน Control Chart แกว่งหลุดเส้น หรือ `Cpk` ต่ำกว่า `1.33` เพียงเพราะ "เครื่องวัด (Gage) และคนวัด" มีความแปรปรวนปนอยู่ล่ะ?* สมการ $\sigma^2_{\text{obs}} = \sigma^2_{\text{part}} + \sigma^2_{\text{gage}}$ จะพาเราไปเจาะลึก **Gage R&R, Bias, Linearity, และ Stability** ใน **Module 9**!
+- **คำถามชวนคิดสู่ Module 9 (`MSA Connection to SPC`):** ใน Gate 3 ของ OCAP เราต้องตรวจเครื่องวัดก่อนปรับเครื่อง... *แล้วถ้าตัวเลขบน Control Chart แกว่งหลุดเส้น หรือ `Cpk` ต่ำกว่าเกณฑ์โรงงาน เพียงเพราะ "เครื่องวัด (Gage) และคนวัด" มีความแปรปรวนปนอยู่ล่ะ?* สมการ $\sigma^2_{\text{obs}} = \sigma^2_{\text{part}} + \sigma^2_{\text{gage}}$ จะพาเราไปเจาะลึก **Gage R&R, Bias, Linearity, และ Stability** ใน **Module 9**!
 
 ## M8L4-S09 — Module 8 Final Assessment (`EXAM-M8`)
 - แบบทดสอบปลาย Module 8 แบบสุ่มแยกบท **20 ข้อ (`M8-Q001`–`M8-Q060`)** — เกณฑ์ผ่าน **`>= 80%` (`16/20`)**

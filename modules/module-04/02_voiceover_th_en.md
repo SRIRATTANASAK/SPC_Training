@@ -1,6 +1,6 @@
 # Module 4 Voice Over Script Package (Thai Primary + TTS-Ready + EN Reference)
 
-**Module:** Module 4 — Process Variation and Capability (AIAG/VDA & JEDEC JESD557C) (เกณฑ์ตัวเลข: ISQC หรือข้อกำหนดลูกค้า ซึ่งยังไม่ยืนยันจากต้นฉบับ)  
+**Module:** Module 4 — Process Variation and Capability (AIAG/VDA & JEDEC JESD557C) (เกณฑ์ผ่าน Cpk: เกณฑ์ของโรงงาน)  
 **Total Audio Tracks:** 27 Tracks (`AUD-M4L1-S01` .. `AUD-M4L4-S08`)  
 **Dual Format Ready:** Display Script (TH) สำหรับนักพากย์/Sync Animation + TTS Clean Script (TH) ปลอดสัญลักษณ์ พร้อมป้อน AI Thai TTS ทันที
 
@@ -78,11 +78,11 @@
 
 ### AUD-M4L2-S04 (30 sec) — VOP Inside VOC Explorer
 - **Display Script (TH):**  
-  ลองเลื่อนปรับตำแหน่ง Mean และขนาด Sigma ในหน้าจอด้านล่าง แล้วดูว่าเส้นโค้งของเครื่องจักรกินพื้นที่ Tolerance ของลูกค้าไปกี่เปอร์เซ็นต์ ยิ่งใช้ไม่เกิน 75% ก็จะยิ่งปลอดภัย
+  ลองเลื่อนปรับตำแหน่ง Mean และขนาด Sigma ในหน้าจอด้านล่าง แล้วดูว่าเส้นโค้งของเครื่องจักรกินพื้นที่ Tolerance ของลูกค้าไปกี่เปอร์เซ็นต์ เมื่อค่าเฉลี่ยอยู่ตรงกลาง งานยานยนต์และงานทั่วไปที่ต้องการ Cpk 1.67 ควรใช้ไม่เกิน 60% ส่วนงานเซมิคอนดักเตอร์ที่ต้องการ 1.50 ไม่เกินประมาณ 66.7%
 - **TTS Clean Script (TH):**  
-  ลองเลื่อนปรับตำแหน่ง มีน และขนาด ซิกม่า ในหน้าจอด้านล่าง แล้วดูว่าเส้นโค้งของเครื่องจักรกินพื้นที่ ทอเลอแรนซ์ ของลูกค้าไปกี่เปอร์เซ็นต์ ยิ่งใช้ไม่เกิน 75 เปอร์เซ็นต์ ก็จะยิ่งปลอดภัย
+  ลองเลื่อนปรับตำแหน่ง มีน และขนาด ซิกม่า ในหน้าจอด้านล่าง แล้วดูว่าเส้นโค้งของเครื่องจักรกินพื้นที่ ทอเลอแรนซ์ ของลูกค้าไปกี่เปอร์เซ็นต์ เมื่อค่าเฉลี่ยอยู่ตรงกลาง งานยานยนต์และงานทั่วไปที่ต้องการ ซีพีเค 1.67 ควรใช้ไม่เกิน 60 เปอร์เซ็นต์ ส่วนงาน เซมิคอนดักเตอร์ ที่ต้องการ 1.50 ไม่เกินประมาณ 66.7 เปอร์เซ็นต์
 - **EN Reference:**  
-  Adjust process mean and sigma below to observe tolerance utilization—aiming for 75% or less for Cpk 1.33.
+  Adjust process mean and sigma below to observe tolerance utilization—with a centered mean, automotive and general work targeting Cpk 1.67 should use no more than 60%, and semiconductor work targeting 1.50 no more than about 66.7%.
 
 ### AUD-M4L2-S05 (20 sec) — Lesson 2 Knowledge Check
 - **Display Script (TH):**  
@@ -146,9 +146,9 @@
 
 ### AUD-M4L3-S07 (35 sec) — Cp vs Cpk Live Playground
 - **Display Script (TH):**  
-  มาลองเล่น **Cp vs Cpk Playground** ลองเลื่อน Mean ออกจากเป้าหมายแล้วสังเกตดูว่า Cp ไม่ขยับเลย แต่ Cpk ร่วงลงพร้อมค่า PPM ที่พุ่งสูงขึ้นทันที จากนั้นลองลด Sigma เพื่อให้ผ่านเกณฑ์ 1.67 ดู
+  มาลองเล่น **Cp vs Cpk Playground** ลองเลื่อน Mean ออกจากเป้าหมายแล้วสังเกตดูว่า Cp ไม่ขยับเลย แต่ Cpk ร่วงลงพร้อมค่า PPM ที่พุ่งสูงขึ้นทันที จากนั้นลองลด Sigma เพื่อให้ถึงเกณฑ์งานยานยนต์และงานทั่วไปที่ 1.67 ดู
 - **TTS Clean Script (TH):**  
-  มาลองเล่น ซีพี กับ ซีพีเค เพลย์กราวด์ ลองเลื่อน มีน ออกจากเป้าหมายแล้วสังเกตดูว่า ซีพี ไม่ขยับเลย แต่ ซีพีเค ร่วงลงพร้อมค่า พีพีเอ็ม ที่พุ่งสูงขึ้นทันที จากนั้นลองลด ซิกม่า เพื่อให้ผ่านเกณฑ์ 1.67 ดู
+  มาลองเล่น ซีพี กับ ซีพีเค เพลย์กราวด์ ลองเลื่อน มีน ออกจากเป้าหมายแล้วสังเกตดูว่า ซีพี ไม่ขยับเลย แต่ ซีพีเค ร่วงลงพร้อมค่า พีพีเอ็ม ที่พุ่งสูงขึ้นทันที จากนั้นลองลด ซิกม่า เพื่อให้ถึงเกณฑ์งานยานยนต์และงานทั่วไปที่ 1.67 ดู
 - **EN Reference:**  
   Move the mean and sigma sliders in the playground to see why Cp stays blind to centering while Cpk and PPM respond immediately.
 
@@ -170,7 +170,7 @@
 
 ---
 
-## LESSON M4-L4: AIAG/VDA & JEDEC JESD557C + Workshop (เกณฑ์ตัวเลข: ISQC หรือข้อกำหนดลูกค้า ซึ่งยังไม่ยืนยันจากต้นฉบับ)
+## LESSON M4-L4: AIAG/VDA & JEDEC JESD557C + Workshop (เกณฑ์ผ่าน Cpk: เกณฑ์ของโรงงาน)
 
 ### AUD-M4L4-S01 (35 sec) — 3 Prerequisite Gates
 - **Display Script (TH):**  
@@ -180,13 +180,13 @@
 - **EN Reference:**  
   Never report capability before verified MSA, statistical stability, and checked normality. If a customer insists on an unstable data set, label it as performance of that data only; it cannot predict the future.
 
-### AUD-M4L4-S02 (40 sec) — Customer / PPAP Requirements
+### AUD-M4L4-S02 (40 sec) — Factory Acceptance Criteria
 - **Display Script (TH):**  
-  เกณฑ์ในอุตสาหกรรมยานยนต์ให้ยึด **ข้อกำหนดลูกค้าหรือ PPAP** (หลักสูตรยังไม่ได้ยืนยันจากต้นฉบับ) [PAUSE-1] [ANIM: aiag_table] ตัวอย่างเช่น ช่วงขออนุมัติผลิตใหม่ต้องได้ **`Ppk ≥ 1.67`** [PAUSE-1] หากอยู่ระหว่าง `1.33–1.67` ต้องมีแผนคัดกรองหรือแก้ไข ส่วนช่วงเดินผลิตประจำคุมให้ได้ **`Cpk ≥ 1.33`**
+  เกณฑ์ผ่านของโรงงานเลือกตามอุตสาหกรรม [PAUSE-1] [ANIM: aiag_table] **ยานยนต์และงานทั่วไป** ใช้ Cpk แบบ AIAG ซึ่งใช้ σ ภายในกลุ่ม ต้องได้ **`1.67` ขึ้นไป** [PAUSE-1] ส่วน **เซมิคอนดักเตอร์และอิเล็กทรอนิกส์** ใช้ Cpk แบบ JEDEC ซึ่งใช้ SD ของข้อมูลทั้งชุด ต้องได้ **`1.50` ขึ้นไป** ปัดเป็นทศนิยมสองตำแหน่งก่อนเทียบ ถ้าต่ำกว่าเกณฑ์คือไม่ผ่าน ต้องกักและคัดกรองของ แล้วทำแผนแก้ไข
 - **TTS Clean Script (TH):**  
-  เกณฑ์ในอุตสาหกรรมยานยนต์ให้ยึดข้อกำหนดลูกค้าหรือ พีแพ็ป ซึ่งหลักสูตรยังไม่ได้ยืนยันจากต้นฉบับ, ตัวอย่างเช่น ช่วงขออนุมัติผลิตใหม่ต้องได้ พีพีเค มากกว่าหรือเท่ากับ 1.67, หากอยู่ระหว่าง 1.33 ถึง 1.67 ต้องมีแผนคัดกรองหรือแก้ไข ส่วนช่วงเดินผลิตประจำคุมให้ได้ ซีพีเค มากกว่าหรือเท่ากับ 1.33
+  เกณฑ์ผ่านของโรงงานเลือกตามอุตสาหกรรม, ยานยนต์และงานทั่วไปใช้ ซีพีเค แบบ เอไอเอจี ซึ่งใช้ ซิกม่า ภายในกลุ่ม ต้องได้ 1.67 ขึ้นไป ส่วน เซมิคอนดักเตอร์ และอิเล็กทรอนิกส์ ใช้ ซีพีเค แบบ เจเด็ค ซึ่งใช้ เอสดี ของข้อมูลทั้งชุด ต้องได้ 1.50 ขึ้นไป, ปัดเป็นทศนิยมสองตำแหน่งก่อนเทียบ ถ้าต่ำกว่าเกณฑ์คือไม่ผ่าน ต้องกักและคัดกรองของ แล้วทำแผนแก้ไข
 - **EN Reference:**  
-  Acceptance limits follow the customer or PPAP requirement (not verified against the source here), for example Ppk at least 1.67 for initial studies and Cpk at least 1.33 for ongoing stable production.
+  Automotive and general work uses AIAG-style Cpk (within-subgroup sigma) of at least 1.67; semiconductor and electronics work uses JEDEC-style Cpk (standard deviation of all raw data) of at least 1.50. Round Cpk to two decimals before comparing; below the limit fails and requires containment and a corrective action plan.
 
 ### AUD-M4L4-S03 (50 sec) — JEDEC `JESD557C`
 - **Display Script (TH):**  
@@ -198,35 +198,35 @@
 
 ### AUD-M4L4-S04 (45 sec) — AIAG vs JEDEC $C_{pk}$: Different Sigma Definitions
 - **Display Script (TH):**  
-  หลายคนสงสัยว่า **Cpk ของ JEDEC ต่างจาก Cpk ของ AIAG อย่างไร?** [PAUSE-1] [ANIM: aiag_jedec_bridge] คำตอบคือ **ชื่อดัชนีเหมือนกัน แต่นิยาม σ ต่างกัน** AIAG ใช้ σ ภายในกลุ่มจาก R̄/d2 ส่วน JESD557C ใช้ SD ของข้อมูลดิบทั้งหมด ซึ่งใกล้กับ Ppk ของ AIAG [PAUSE-1] จึงต้องระบุนิยามทุกครั้งที่รายงาน [PAUSE-1] ส่วนไฟจราจรตามข้อกำหนดลูกค้า: **เขียว `≥ 1.67`**, **เหลือง `1.33–1.66` คัดกรองและปรับปรุง**, และ **แดง `< 1.33` หยุดตาม OCAP**
+  หลายคนสงสัยว่า **Cpk ของ JEDEC ต่างจาก Cpk ของ AIAG อย่างไร?** [PAUSE-1] [ANIM: aiag_jedec_bridge] คำตอบคือ **ชื่อดัชนีเหมือนกัน แต่นิยาม σ ต่างกัน** AIAG ใช้ σ ภายในกลุ่มจาก R̄/d2 ส่วน JESD557C ใช้ SD ของข้อมูลดิบทั้งหมด ซึ่งใกล้กับ Ppk ของ AIAG [PAUSE-1] จึงต้องระบุนิยามทุกครั้งที่รายงาน [PAUSE-1] ส่วนเกณฑ์ของโรงงาน: **ยานยนต์และงานทั่วไป ผ่านเมื่อ `≥ 1.67` แบบ AIAG** และ **เซมิคอนดักเตอร์และอิเล็กทรอนิกส์ ผ่านเมื่อ `≥ 1.50` แบบ JEDEC** ถ้าต่ำกว่านั้นคือไม่ผ่าน ต้องกักคัดกรองและทำแผนแก้ไข
 - **TTS Clean Script (TH):**  
-  หลายคนสงสัยว่า ซีพีเค ของ เจเด็ค ต่างจาก ซีพีเค ของ เอไอเอจี อย่างไร, คำตอบคือ ชื่อดัชนีเหมือนกัน แต่นิยาม ซิกม่า ต่างกัน เอไอเอจี ใช้ ซิกม่า ภายในกลุ่มจาก อาร์บาร์ หาร ดีสอง ส่วน เจอีเอสดี 557 ซี ใช้ เอสดี ของข้อมูลดิบทั้งหมด ซึ่งใกล้กับ พีพีเค ของ เอไอเอจี, จึงต้องระบุนิยามทุกครั้งที่รายงาน, ส่วนไฟจราจรตามข้อกำหนดลูกค้า สีเขียว มากกว่าหรือเท่ากับ 1.67 สีเหลือง 1.33 ถึง 1.66 คัดกรองและปรับปรุง และ สีแดง น้อยกว่า 1.33 หยุดตาม โอแค็ป
+  หลายคนสงสัยว่า ซีพีเค ของ เจเด็ค ต่างจาก ซีพีเค ของ เอไอเอจี อย่างไร, คำตอบคือ ชื่อดัชนีเหมือนกัน แต่นิยาม ซิกม่า ต่างกัน เอไอเอจี ใช้ ซิกม่า ภายในกลุ่มจาก อาร์บาร์ หาร ดีสอง ส่วน เจอีเอสดี 557 ซี ใช้ เอสดี ของข้อมูลดิบทั้งหมด ซึ่งใกล้กับ พีพีเค ของ เอไอเอจี, จึงต้องระบุนิยามทุกครั้งที่รายงาน, ส่วนเกณฑ์ของโรงงาน ยานยนต์และงานทั่วไป ผ่านเมื่อได้ 1.67 ขึ้นไปแบบ เอไอเอจี และ เซมิคอนดักเตอร์ และอิเล็กทรอนิกส์ ผ่านเมื่อได้ 1.50 ขึ้นไปแบบ เจเด็ค ถ้าต่ำกว่านั้นคือไม่ผ่าน ต้องกักคัดกรองและทำแผนแก้ไข
 - **EN Reference:**  
-  JEDEC and AIAG use the same index names but different sigma definitions: AIAG uses within-subgroup sigma from R-bar over d2, JESD557C uses the standard deviation of all raw data. State the definition when reporting; the traffic-light limits follow customer requirements.
+  JEDEC and AIAG use the same index names but different sigma definitions: AIAG uses within-subgroup sigma from R-bar over d2, JESD557C uses the standard deviation of all raw data. State the definition when reporting; factory limits follow the industry: at least 1.67 (AIAG method) for automotive and general work, at least 1.50 (JEDEC method) for semiconductor and electronics; anything lower fails and needs containment and corrective action.
 
 ### AUD-M4L4-S05 (25 sec) — Release Gate Simulator
 - **Display Script (TH):**  
-  ลองสวมบทบาท Engineer ตรวจอนุมัติกระบวนการ 5 เคสจริงด้านล่าง ดูว่าจะกด Approve, Conditional, หรือ Hold
+  ลองสวมบทบาท Engineer ตรวจอนุมัติกระบวนการ 5 เคสจริงด้านล่าง ดูว่าจะกด Approve หรือ Hold
 - **TTS Clean Script (TH):**  
-  ลองสวมบทบาท เอนจิเนียร์ ตรวจอนุมัติกระบวนการ 5 เคสจริงด้านล่าง ดูว่าจะกดอนุมัติ มีเงื่อนไข หรือสั่งหยุด
+  ลองสวมบทบาท เอนจิเนียร์ ตรวจอนุมัติกระบวนการ 5 เคสจริงด้านล่าง ดูว่าจะกดอนุมัติ หรือสั่งหยุด
 - **EN Reference:**  
-  Act as the release engineer and evaluate five capability study reports against customer and PPAP requirements.
+  Act as the release engineer and evaluate five capability study reports against the factory acceptance criteria.
 
 ### AUD-M4L4-S06 (45 sec) — Workshop: Capability Calculation
 - **Display Script (TH):**  
-  ถึงเวลา **Workshop ประจำ Module 4** [PAUSE-1] เรามีชุดข้อมูลความยาว Pin 100 ชิ้น แบ่งเป็น 20 Subgroups กลุ่มละ 5 ชิ้น ลองคำนวณค่า `Cp, Cpk, Pp, Ppk` แล้วตัดสินตามข้อกำหนดลูกค้า/PPAP และหาสาเหตุที่แท้จริงในข้อมูลชุดนี้
+  ถึงเวลา **Workshop ประจำ Module 4** [PAUSE-1] เรามีชุดข้อมูลความยาว Pin 100 ชิ้น แบ่งเป็น 20 Subgroups กลุ่มละ 5 ชิ้น ลองคำนวณค่า `Cp, Cpk, Pp, Ppk` แล้วตัดสินด้วย Cpk ตามเกณฑ์งานทั่วไป 1.67 และหาสาเหตุที่แท้จริงในข้อมูลชุดนี้
 - **TTS Clean Script (TH):**  
-  ถึงเวลา เวิร์คช็อป ประจำ โมดูล 4, เรามีชุดข้อมูลความยาวพิน 100 ชิ้น แบ่งเป็น 20 ซับกรุ๊ป กลุ่มละ 5 ชิ้น ลองคำนวณค่า ซีพี ซีพีเค พีพี พีพีเค แล้วตัดสินตามข้อกำหนดลูกค้าหรือ พีแพ็ป และหาสาเหตุที่แท้จริงในข้อมูลชุดนี้
+  ถึงเวลา เวิร์คช็อป ประจำ โมดูล 4, เรามีชุดข้อมูลความยาวพิน 100 ชิ้น แบ่งเป็น 20 ซับกรุ๊ป กลุ่มละ 5 ชิ้น ลองคำนวณค่า ซีพี ซีพีเค พีพี พีพีเค แล้วตัดสินด้วย ซีพีเค ตามเกณฑ์งานทั่วไป 1.67 และหาสาเหตุที่แท้จริงในข้อมูลชุดนี้
 - **EN Reference:**  
   Analyze the 100-part pin length dataset across 20 subgroups, calculate Cp, Cpk, Pp, and Ppk, and make the process release decision.
 
 ### AUD-M4L4-S07 (40 sec) — Workshop Solution
 - **Display Script (TH):**  
-  มาดูเฉลยกัน [ANIM: sg15_drift] รวม 20 กลุ่มได้ `Cp 1.87, Cpk 1.64` แต่ **`Ppk` ร่วงลงมาที่ `1.15` ไม่ผ่านเกณฑ์!** [PAUSE-1] ต้นเหตุเกิดจากกะดึกช่วง `SG-15` ถึง `20` ขนาดพินไหลขึ้น `+0.060 มิลลิเมตร` พอแก้การไหลตรงนี้ได้ `Ppk` จะพุ่งขึ้นเป็น **`1.93`** ซึ่งยังเป็น **ค่าเบื้องต้น** เพราะมีเพียง 14 กลุ่ม
+  มาดูเฉลยกัน [ANIM: sg15_drift] รวม 20 กลุ่มได้ `Cp 1.87, Cpk 1.64` โดย Cpk นี้ **ไม่ถึงเกณฑ์ `1.67` จึงไม่ผ่าน!** ส่วน `Ppk` ที่ร่วงลงมาที่ `1.15` ช่วยชี้ว่ามีการไหลข้ามกลุ่ม [PAUSE-1] ต้นเหตุเกิดจากกะดึกช่วง `SG-15` ถึง `20` ขนาดพินไหลขึ้น `+0.060 มิลลิเมตร` เมื่อดูเฉพาะช่วงเสถียร Cpk เป็น **`1.83`** ซึ่งยังเป็น **ค่าเบื้องต้น** เพราะมีเพียง 14 กลุ่ม
 - **TTS Clean Script (TH):**  
-  มาดูเฉลยกัน, รวม 20 กลุ่มได้ ซีพี 1.87 ซีพีเค 1.64 แต่ พีพีเค ร่วงลงมาที่ 1.15 ไม่ผ่านเกณฑ์, ต้นเหตุเกิดจากกะดึกช่วง เอสจี 15 ถึง 20 ขนาดพินไหลขึ้น 0.060 มิลลิเมตร พอแก้การไหลตรงนี้ได้ พีพีเค จะพุ่งขึ้นเป็น 1.93 ซึ่งยังเป็นค่าเบื้องต้น เพราะมีเพียง 14 กลุ่ม
+  มาดูเฉลยกัน, รวม 20 กลุ่มได้ ซีพี 1.87 ซีพีเค 1.64 โดย ซีพีเค นี้ไม่ถึงเกณฑ์ 1.67 จึงไม่ผ่าน, ส่วน พีพีเค ที่ร่วงลงมาที่ 1.15 ช่วยชี้ว่ามีการไหลข้ามกลุ่ม, ต้นเหตุเกิดจากกะดึกช่วง เอสจี 15 ถึง 20 ขนาดพินไหลขึ้น 0.060 มิลลิเมตร เมื่อดูเฉพาะช่วงเสถียร ซีพีเค เป็น 1.83 ซึ่งยังเป็นค่าเบื้องต้น เพราะมีเพียง 14 กลุ่ม
 - **EN Reference:**  
-  The overall study shows Cpk 1.64 but Ppk 1.15—failing release due to a +0.060 mm shift in subgroups 15–20. Using only the stable subgroups, Ppk is 1.93, a preliminary value from 14 subgroups.
+  The overall study gives Cpk 1.64, below the 1.67 limit, so it fails; the lower Ppk of 1.15 points to a +0.060 mm shift in subgroups 15–20. Using only the stable subgroups, Cpk is 1.83, a preliminary value from 14 subgroups.
 
 ### AUD-M4L4-S08 (25 sec) — Module 4 Wrap-Up & Exam
 - **Display Script (TH):**  

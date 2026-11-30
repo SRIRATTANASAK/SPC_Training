@@ -2,7 +2,7 @@
 
 ## Global Layout Standard
 - Header (10%): Breadcrumb (`Module 10 > Lesson > Screen`), Progress (`X / 24`), Language Toggle (`TH / EN`)
-- Stage (75%): 4 Capstone Case Dashboards (`X̄-R`, `I-MR`, `p/u`, `PPAP Ppk Release`) + Graduation Certificate
+- Stage (75%): 4 Capstone Case Dashboards (`X̄-R`, `I-MR`, `p/u`, `PPAP Cpk Release`) + Graduation Certificate
 - Audio & Caption Bar (5%): Play/Pause `AUD-M10*`, Speed (`1.0x / 1.25x`), Captions
 - Footer (10%): `Back` | Screen Indicator | `Resources (M10 Cheat Sheet)` | `Next`
 
@@ -30,10 +30,10 @@
 - **M10L3-S04 Case 3 Dashboard (`INT-M10-L3-01`):** Interactive `p / u` Switcher
 - **M10L3-S05 Knowledge Check (`KC-M10-L3`):** 2-Question Card
 
-## M10-L4: Case 4 — PPAP Release (เกณฑ์สมมติ Ppk ≥ 1.67) & Graduation (8 Screens)
+## M10-L4: Case 4 — PPAP Release & Graduation (8 Screens)
 - **M10L4-S01 Case 4 Brief:** Bracket Width `50.000 ± 0.100 mm` (`AST-M10-011`)
 - **M10L4-S02 3 Prerequisite Gates:** MSA + Stability + Normality (`AST-M10-012`)
-- **M10L4-S03 Case 4 Calculation:** `Ppk = 2.474 >= 1.67` Submitted for approval (`AST-M10-013`)
+- **M10L4-S03 Case 4 Calculation:** `Cpk = 2.44 >= 1.67` Submitted for approval (`AST-M10-013`)
 - **M10L4-S04 Case 4 Dashboard (`INT-M10-L4-01`):** Interactive PPAP Release Console
 - **M10L4-S05 Capstone Summary:** 10-Module Mastery Map (`AST-M10-014`)
 - **M10L4-S06 Knowledge Check (`KC-M10-L4`):** 2-Question Card

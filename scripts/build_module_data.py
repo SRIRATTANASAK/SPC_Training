@@ -160,7 +160,7 @@ MODULE_CONFIGS: dict[int, dict[str, Any]] = {
             "M10-L1": "Case 1 — Machining Process (X̄-R Chart + Cp / Cpk)",
             "M10-L2": "Case 2 — Assembly Process (I-MR Torque Monitoring)",
             "M10-L3": "Case 3 — Defect Monitoring (p Chart & u Chart)",
-            "M10-L4": "Case 4 — PPAP Process Release Study (เกณฑ์สมมติ Ppk ≥ 1.67) & Graduation",
+            "M10-L4": "Case 4 — PPAP Process Release Study & Graduation",
         },
         "workshops": {
             "case1MachiningXbarR": "case1_machining_xbar_r.csv",

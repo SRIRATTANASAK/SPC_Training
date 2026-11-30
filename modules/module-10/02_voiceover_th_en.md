@@ -1,6 +1,6 @@
 # Module 10 Voice Over Script Package (Thai Primary + TTS-Ready + EN Reference)
 
-**Module:** Module 10 — Industrial Case Study (`AIAG-Based Cases 1–4`: Machining `X̄-R`, Assembly `I-MR`, Defect `p/u`, PPAP `Ppk` Release)  
+**Module:** Module 10 — Industrial Case Study (`AIAG-Based Cases 1–4`: Machining `X̄-R`, Assembly `I-MR`, Defect `p/u`, PPAP `Cpk` Release)  
 **Total Audio Tracks:** 24 Tracks (`AUD-M10L1-S01` .. `AUD-M10L4-S08`)  
 **Dual Format Ready:** Display Script (TH) สำหรับนักพากย์/Sync Animation + TTS Clean Script (TH) ปลอดสัญลักษณ์ พร้อมป้อน AI Thai TTS ทันที
 
@@ -146,7 +146,7 @@
 
 ---
 
-## LESSON M10-L4: Case 4 — PPAP Release (เกณฑ์สมมติ Ppk ≥ 1.67) & Graduation
+## LESSON M10-L4: Case 4 — PPAP Release & Graduation
 
 ### AUD-M10L4-S01 (30 sec) — Case 4 Brief: PPAP Run-at-Rate
 - **Display Script (TH):**  
@@ -158,19 +158,19 @@
 
 ### AUD-M10L4-S02 (35 sec) — Checking the 3 Prerequisite Gates
 - **Display Script (TH):**  
-  ก่อนคำนวณ `Ppk` ส่งลูกค้า ต้องผ่าน **3 ด่านบังคับ** ก่อน: [ANIM: ppap_gates] หนึ่ง **MSA `< 10%`**, สอง **Stability `0` OOC**, และสาม **Normality** ผ่านทั้งหมด!
+  ก่อนคำนวณ `Cpk` ส่งลูกค้า ต้องผ่าน **3 ด่านบังคับ** ก่อน: [ANIM: ppap_gates] หนึ่ง **MSA `< 10%`**, สอง **Stability `0` OOC**, และสาม **Normality** ผ่านทั้งหมด!
 - **TTS Clean Script (TH):**  
-  ก่อนคำนวณ พีพีเค ส่งลูกค้า ต้องผ่าน 3 ด่านบังคับ ก่อน หนึ่ง เอ็มเอสเอ น้อยกว่า 10 เปอร์เซ็นต์ สอง สเตบิลิตี้ 0 โอโอซี และสาม นอร์มอลลิตี้ ผ่านทั้งหมด
+  ก่อนคำนวณ ซีพีเค ส่งลูกค้า ต้องผ่าน 3 ด่านบังคับ ก่อน หนึ่ง เอ็มเอสเอ น้อยกว่า 10 เปอร์เซ็นต์ สอง สเตบิลิตี้ 0 โอโอซี และสาม นอร์มอลลิตี้ ผ่านทั้งหมด
 - **EN Reference:**  
-  Before calculating Ppk, verify all three prerequisite gates: MSA under 10 percent, zero out-of-control points, and normality.
+  Before calculating Cpk, verify all three prerequisite gates: MSA under 10 percent, zero out-of-control points, and normality.
 
 ### AUD-M10L4-S03 (35 sec) — Case 4 Calculation & Release Decision
 - **Display Script (TH):**  
-  จากข้อมูล 100 ชิ้น ได้ค่าเฉลี่ย `50.0019 mm`, `s_overall = 0.01322` [ANIM: ppap_approved] คำนวณได้ **`Ppk = 2.474`** ซึ่งสูงกว่าเกณฑ์ `1.67` ที่สมมติตามข้อกำหนดลูกค้า → **เสนอขออนุมัติ PPAP Release ได้**
+  จากข้อมูล 100 ชิ้น ได้ค่าเฉลี่ย `50.0019 mm`, ซิกม่าภายในกลุ่ม `0.01338` [ANIM: ppap_approved] คำนวณได้ **`Cpk = 2.44`** ผ่านเกณฑ์งานยานยนต์ที่ `1.67` ขึ้นไป → **เสนอขออนุมัติ PPAP Release ได้**
 - **TTS Clean Script (TH):**  
-  จากข้อมูล 100 ชิ้น ได้ค่าเฉลี่ย 50.0019 มิลลิเมตร เอส โอเวอร์ออล 0.01322 คำนวณได้ พีพีเค เท่ากับ 2.474 ซึ่งสูงกว่าเกณฑ์ 1.67 ที่สมมติตามข้อกำหนดลูกค้า จึงเสนอขออนุมัติ พีแพป รีลีส ได้
+  จากข้อมูล 100 ชิ้น ได้ค่าเฉลี่ย 50.0019 มิลลิเมตร ซิกม่า ภายในกลุ่ม 0.01338 คำนวณได้ ซีพีเค เท่ากับ 2.44 ผ่านเกณฑ์งานยานยนต์ที่ 1.67 ขึ้นไป จึงเสนอขออนุมัติ พีแพป รีลีส ได้
 - **EN Reference:**  
-  With a mean of 50.0019 and an overall standard deviation of 0.01322, Ppk equals 2.474, above the assumed 1.67 customer threshold, so the study can be submitted for PPAP approval.
+  With a mean of 50.0019 and a within-subgroup sigma of 0.01338, Cpk equals 2.44, meeting the automotive limit of at least 1.67, so the study can be submitted for PPAP approval.
 
 ### AUD-M10L4-S04 (30 sec) — Interactive Case 4 Dashboard
 - **Display Script (TH):**  
