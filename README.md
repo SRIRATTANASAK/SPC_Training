@@ -4,6 +4,9 @@
 
 > **เป้าหมายโครงการ:** พัฒนาจากคลังเนื้อหา **Markdown (Single Source of Truth)** ไปสู่ **Web-based Interactive Online Training บน Internet** ที่มีครบทั้ง **Animation / Interactive Simulator**, **Workshop ข้อมูลโรงงานจริง**, **คลังข้อสอบวัดผล**, และ **เสียงบรรยายภาษาไทย (Thai Voice Narration)**
 
+> **เว็บที่เผยแพร่จริง:** <https://srirattanasak.github.io/SPC_Training/> — เปิดเรียนครบ 10 โมดูล (270 หน้าจอ, 600 ข้อสอบ) · เสียงบรรยายครบ M1–M2 (53 แทร็ก), M3–M10 ยังรอผลิต (217 แทร็ก)
+> **สถานะงานจริง งานค้าง และ Definition of Done:** [`HANDOFF_AI_AGENTS.md`](HANDOFF_AI_AGENTS.md) · **สำหรับ Claude Code / Antigravity:** [`CLAUDE.md`](CLAUDE.md)
+
 ---
 
 ## โครงสร้างหลักสูตร (10 Modules)

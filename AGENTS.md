@@ -1,5 +1,8 @@
 # AGENTS.md — SPC & Manufacturing Statistics Online Training Platform
 
+> **อัปเดต 1 ธ.ค. 2026:** สถานะงานจริงและงานค้างทั้งหมดอยู่ใน **`HANDOFF_AI_AGENTS.md`** (ตรวจจากโค้ดที่ `main`) — ตารางสถานะในไฟล์นี้/`HANDOFF.md` เป็นข้อมูลประวัติ
+> **Claude Code / Antigravity:** อ่าน `CLAUDE.md` → `AGENTS.md` (ไฟล์นี้) → `HANDOFF_AI_AGENTS.md`
+
 > **Project:** SPC & Manufacturing Statistics Interactive Online Training  
 > **Repository:** `SRIRATTANASAK/SPC_Training`  
 > **Primary Audience & Role:** AI Coding Assistants (Antigravity, Claude Code, Cursor, Copilot) collaborating with ปะป๊า.
@@ -57,9 +60,9 @@
   - เสียงพากย์ภาษาไทยต้องมีจังหวะจะโคน (Natural Cadence), การทอดเสียงและเว้นวรรคหายใจถูกต้อง (Fluid Intonation & Phrasing), มีพลังและน่าฟัง เสมือนวิทยากรผู้เชี่ยวชาญหรือเด็กสาวผู้ช่วย AI (สีนวล) กำลังบรรยายถ่ายทอดความรู้ให้ปะป๊าและผู้เรียนฟังจริงในโรงงาน
   - **ห้ามใช้เสียงสังเคราะห์แบบหุ่นยนต์ หรือเสียงอ่านจาก Google Translate (gTTS) ที่พูดช้า ยืดยาน ขาดวรรคตอน และขาดความเป็นธรรมชาติโดยเด็ดขาด**
 - **มาตรฐานระบบและโมเดลเสียงที่อนุญาตให้ใช้:**
-  - **Gemini TTS:** เลือกใช้เสียง `Achernar` หรือโมเดล Gemini Studio Voice เพื่อให้น้ำเสียงเป็นมืออาชีพ ลื่นไหล และอบอุ่น
-  - **Edge-TTS / Azure Neural:** เลือกใช้เสียง Neural คุณภาพสูง เช่น `th-TH-PremwadeeNeural` (หญิง) หรือ `th-TH-NiwatNeural` (ชาย) โดยปรับ Speaking Rate ที่ `+5%` ถึง `+10%` เพื่อความกระชับ ฉะฉาน และคล่องแคล่วเป็นธรรมชาติ ไม่ยานคาง
-  - **ElevenLabs Neural TTS:** โมเดล Multilingual ที่ให้สำเนียงภาษาไทยที่เป็นธรรมชาติสูง
+  - **นโยบายเสียงที่ใช้จริง (ปรับ 1 ธ.ค. 2026):** เสียงลงหลักสูตรใช้ **Gemini TTS เสียง `Achernar` ความเร็ว 1.0x** ผ่าน **API key แบบจ่ายเงินเท่านั้น** (~฿13/28 วัน) — ห้ามดึงบัญชี subscription (Claude Pro/Max, Google Antigravity) มาใช้ผ่านเครื่องมืออื่น เพราะเสี่ยงบัญชีถูกระงับ
+  - **ห้ามใช้เป็นเสียงจริงในหลักสูตร:** Edge-TTS (คุณภาพ/โทนไม่คงที่) · gTTS · เสียงหุ่นยนต์ · F5-TTS/OmniVoice ในเครื่อง (ใช้ได้เฉพาะร่างบท/ตรวจคำอ่าน เพราะคุณภาพยังต่ำกว่าเกณฑ์) · Higgs v3 (สัญญา non-commercial + สำเนียงผิด)
+  - **กฎบทพูดก่อนสังเคราะห์เสียง (Voice Lock v2):** ห้ามเว้นวรรคกลางวลีไทย · แปลงไม้ยมก `ๆ` เป็นคำซ้ำเต็ม · ตัวเลข/อังกฤษ/สูตรเขียนเป็นคำอ่านไทย · เป้า −16.0 ±0.5 LUFS · รายละเอียดครบใน `HANDOFF_AI_AGENTS.md` ข้อ 6.2
 - **การเกลาคำอ่าน (TTS Clean Script Precision):**
   - ต้องสะกดคำอ่านตามหลักสัทศาสตร์ ถอดรหัสสูตร สัญลักษณ์ ตัวย่อภาษาอังกฤษ และคำทับศัพท์เชิงช่างให้ออกเสียงลื่นไหล เช่น $\bar{X}$ $\rightarrow$ `เอ็กซ์บาร์`, $C_{pk}$ $\rightarrow$ `ซีพีเค`, $\sigma$ $\rightarrow$ `ซิกมา`
 - **การรักษาเอกลักษณ์และมาตรฐานโทนเสียงเดียวกัน (Voice Consistency):**
@@ -75,7 +78,7 @@
 ## 3. Project Mission & Status
 
 - **สรุป Phase A (Curriculum Spec 10 Modules - COMPLETED):**  
-  จัดทำเนื้อหาและสเปกครบทั้ง 10 โมดูล (`modules/module-01/` ถึง `modules/module-10/` รวม 274 หน้าจอ) โดยใช้โครงสร้าง **9 ไฟล์มาตรฐานต่อโมดูล**:
+  จัดทำเนื้อหาและสเปกครบทั้ง 10 โมดูล (`modules/module-01/` ถึง `modules/module-10/` รวม **270 หน้าจอ** — นับจาก `web/src/data/*.json` เมื่อ 1 ธ.ค. 2026) โดยใช้โครงสร้าง **9 ไฟล์มาตรฐานต่อโมดูล**:
   1. `00_lesson_content.md` — เนื้อหาบนหน้าจอฉบับเต็ม พร้อมสูตร ตาราง และตัวอย่างคำนวณ (MDX Ready)
   2. `01_storyboard.md` — Production Storyboard ครบทุกหน้าจอ (`M#L#-S##`), Visual Layouts, บทบรรยาย และบันทึก Technical Director
   3. `02_voiceover_th_en.md` — บทพากย์ภาษาไทย (Display Script) + **TTS Clean Script (TH)** ปลอดอักขระต้องห้าม + EN Reference + Audio Cue (`AUD-M#L#-S##`)
@@ -139,11 +142,13 @@
 SPC_Training/
 ├── README.md                  # ภาพรวมโปรเจกต์ โครงสร้างเนื้อหา และ Quick Start
 ├── CURRICULUM_ROADMAP.md      # แผนผังหลักสูตร วัตถุประสงค์การเรียนรู้ทั้ง 10 โมดูล
-├── HANDOFF.md                 # เอกสารส่งมอบงานสำหรับนักพัฒนา Phase B และทีมลงเสียง
+├── HANDOFF.md                 # เอกสารส่งมอบงานสำหรับนักพัฒนา Phase B และทีมลงเสียง (สถานะเป็นข้อมูลประวัติ)
+├── HANDOFF_AI_AGENTS.md       # สถานะงานจริง + งานค้าง + Definition of Done (ล่าสุด 1 ธ.ค. 2026)
+├── CLAUDE.md                  # คำสั่ง/กฎแบบย่อสำหรับ Claude Code และ Antigravity
 ├── AGENTS.md                  # ไฟล์นี้ — แนวทางและกฎเหล็กสำหรับ AI ผู้ช่วย
 ├── archive/                   # เอกสารอ้างอิงและบันทึกช่วงต้น (module-01-initial)
 └── modules/
-    ├── module-01/             # Statistics Foundation for Manufacturing (29 Screens, 2 CSVs)
+    ├── module-01/             # Statistics Foundation for Manufacturing (27 Screens, 2 CSVs)
     ├── module-02/             # Probability and Distribution (28 Screens, 1 CSV)
     ├── module-03/             # Confidence and Hypothesis Testing (26 Screens, 1 CSV)
     ├── module-04/             # Process Variation and Capability (27 Screens, 1 CSV)
@@ -170,7 +175,7 @@ SPC_Training/
 
 สีนวลต้องมีความรู้ ความเชี่ยวชาญ และความเข้าใจอย่างลึกซึ้งในเครื่องมือและภาษาโปรแกรมต่อไปนี้ เพื่อนำมาประยุกต์ใช้สร้าง Interactive Learning, ระบบคำนวณทางสถิติ, และ Animation จำลองกระบวนการผลิตได้อย่างสมบูรณ์แบบ:
 - **Web Application:** เชี่ยวชาญการสร้าง Frontend และ Full-stack Web Application สมัยใหม่ (HTML5, CSS3, Modern JavaScript/TypeScript, React, Next.js, Web APIs) ที่รองรับ Responsive Design, Accessibility, และ Performance สูง
-- **Java:** เข้าใจสถาปัตยกรรมระดับองค์กร (Enterprise Architecture), Object-Oriented Programming (OOP), และการประมวลผลข้อมูลทางสถิติ
+- **ไม่มี Java ในโปรเจกต์นี้:** ห้ามเสนอหรือสร้างโค้ด Java/Spring — stack คือ Astro/React/TypeScript และ Tauri (Rust) เท่านั้น
 - **C#:** เข้าใจการพัฒนาแอปพลิเคชันเชิงอุตสาหกรรม, .NET Framework / .NET Core, และการประมวลผลเชิงตัวเลข
 - **Python:** เชี่ยวชาญการเขียนสคริปต์ประมวลผลสถิติอุตสาหกรรม (NumPy, SciPy, Pandas), การทำ Automated Verification Script ตรวจสอบความถูกต้องของโปรเจกต์ 100%, และ Data Science Algorithms
 - **Animation:** เข้าใจหลักการเคลื่อนไหวทางฟิสิกส์ (Physics-based motion), SVG Animation, Canvas 2D/WebGL, CSS Keyframes, และ Interactive State Machines เพื่อใช้ถ่ายทอดแนวคิดทางวิศวกรรมที่ซับซ้อน (เช่น การแกว่งตัวของ Control Limits, การกระจายตัวแบบ Normal Curve, Catapult DOE, Virtual Gage R&R, OCAP Decision Flow) ให้เข้าใจง่ายและน่าสนใจ

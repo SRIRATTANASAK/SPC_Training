@@ -1,0 +1,29 @@
+# CLAUDE.md — SPC_Training (สำหรับ Claude Code / Antigravity)
+
+โปรเจกต์: หลักสูตรออนไลน์ **SPC & Manufacturing Statistics** (Astro 5 + React 19 + TypeScript + Tailwind + KaTeX, static, ภาษาไทย)
+
+**อ่านก่อนทำงานทุกครั้ง (ตามลำดับ):**
+1. `AGENTS.md` — กฎเหล็กของผู้ช่วย AI
+2. `HANDOFF_AI_AGENTS.md` — สถานะงานจริง + งานค้าง + มาตรฐานเสียง/สถิติ (แหล่งความจริงล่าสุด 1 ธ.ค. 2026; ตารางใน `HANDOFF.md` ล้าสมัย)
+
+## คำสั่งที่ใช้บ่อย
+```bash
+cd web
+npm ci
+npm run check     # ต้อง 0 errors / 0 warnings / 0 hints
+npm run dev       # http://localhost:4321/SPC_Training/
+npm run build     # 271 หน้า
+```
+- ข้อมูลบทเรียน: `web/src/data/module-XX.json` · สร้างจาก `modules/module-XX/*.md`
+- หน้าจอ: `web/src/components/ScreenStage.tsx`, `interactives/InteractiveRouter.tsx`
+
+## กฎที่พลาดบ่อย (อ่านให้ครบ)
+- **Base path:** ต้องใช้ `withBase()` จาก `web/src/lib/base.ts` — ห้าม hardcode `/audio/...`
+- **push `main` = ขึ้นเว็บจริงทันที** ถ้าแตะ `web/**` (GitHub Pages). ถ้าไม่อยากให้เว็บเปลี่ยน ให้แยก commit
+- **ทดสอบก่อนบอกว่าเสร็จ:** `check` + `build` ผ่าน และเปิดดูหน้าที่แก้จริง
+- **ห้ามแก้ M2/M3** (เนื้อหา/เสียง/ตัวจำลอง) จนปะป๊าแจ้งผลตรวจ
+- **เกณฑ์ Cpk:** AIAG ≥ 1.67, JEDEC ≥ 1.50 — เรียกว่า "เกณฑ์โรงงาน" ห้ามอ้างหนังสือ AIAG SPC/JESD557C เป็นแหล่งเกณฑ์
+- **บทเสียง:** ห้ามเว้นวรรคกลางวลีไทย, แปลง `ๆ` เป็นคำซ้ำ, เลข/อังกฤษเขียนเป็นคำอ่านไทย, เสียงจริงใช้ Gemini TTS `Achernar` 1.0x, −16 ±0.5 LUFS
+- **ห้าม commit** `node_modules/`, `dist/`, `.env`, คีย์ API, ไฟล์ชั่วคราว
+- **ห้ามใช้บัญชี subscription (Claude/Google) ผ่านเครื่องมือบุคคลที่สาม** — ใช้เฉพาะ API key แบบจ่ายเงิน
+- อักขระต้องห้ามในบท TTS: `$ * [ ] ± ² ≠ →` และ backtick

@@ -1,5 +1,7 @@
 # HANDOFF.md — SPC & Manufacturing Statistics Online Training
 
+> **สถานะล่าสุด 1 ธ.ค. 2026:** ตารางสถานะ (หัวข้อ 2) และ Next Action Checklist (หัวข้อ 6) ในไฟล์นี้เป็น **ข้อมูลประวัติ** — สถานะงานจริงที่ตรวจจากโค้ดอยู่ที่ **`HANDOFF_AI_AGENTS.md`**
+
 เอกสารนี้เป็น **ศูนย์กลางส่งต่องาน (Single Source of Truth Handoff)** สำหรับการพัฒนาหลักสูตร **SPC & Manufacturing Statistics Online Training (Modules 1–10)** เพื่อให้ปะป๊า ทีมพัฒนาเว็บ และ AI ผู้ช่วย สามารถทำงานต่อเนื่องกันได้โดยไม่หลุดมาตรฐานและโครงสร้าง
 
 ---
