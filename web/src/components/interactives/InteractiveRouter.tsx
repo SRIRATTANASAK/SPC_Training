@@ -17,6 +17,12 @@ import { DistributionExplorer } from './DistributionExplorer';
 import { DistributionSelectionMatrix } from './DistributionSelectionMatrix';
 import { CltSimulator } from './CltSimulator';
 import { CtqBoreAnalyzer } from './CtqBoreAnalyzer';
+import {
+  VopInsideVocExplorer,
+  CpVsCpkPlayground,
+  CapabilityDiagnosticMatch,
+  ReleaseGateSimulator,
+} from './Module4Simulators';
 
 // M3–M10 เฟส 1: หน้า Knowledge Check (หน้าจอ → บท) และหน้าสอบปลายโมดูล (spec_m3_10_web §3.5)
 export const KC_SCREEN_LESSONS: Record<string, string> = {
@@ -65,7 +71,6 @@ export const PHASE2_SIMULATOR_SCREENS = new Set([
   'M5L2-S05', 'M5L3-S06', 'M5L4-S04', 'M5L4-S06', 'M5L4-S07',
   'M6L1-S07', 'M6L2-S06', 'M6L3-S04', 'M6L4-S01', 'M6L4-S04',
   'M9L1-S04', 'M9L2-S06', 'M9L3-S05', 'M9L4-S03',
-  'M4L2-S04', 'M4L3-S07', 'M4L3-S08', 'M4L4-S05', 'M4L4-S06',
   'M7L1-S04', 'M7L1-S05', 'M7L2-S05', 'M7L3-S04', 'M7L4-S04', 'M7L4-S06',
   'M8L1-S05', 'M8L2-S05', 'M8L2-S06', 'M8L3-S05', 'M8L4-S04', 'M8L4-S06',
   'M10L1-S05', 'M10L2-S04', 'M10L3-S04', 'M10L4-S04',
@@ -144,6 +149,12 @@ export const InteractiveRouter: React.FC<Props> = ({ screen, moduleData, stepInd
       {sid === 'M2L4-S05' && <CltSimulator />}
       {sid === 'M2L4-S06' && <CtqBoreAnalyzer rows={moduleData.workshops.ctqBore ?? []} />}
       {sid === 'M2L4-S08' && <FinalExam examId="EXAM-M2" moduleId="M2" questions={moduleData.questions} />}
+
+      {/* Module 4 Interactives */}
+      {sid === 'M4L2-S04' && <VopInsideVocExplorer />}
+      {sid === 'M4L3-S07' && <CpVsCpkPlayground />}
+      {sid === 'M4L3-S08' && <CapabilityDiagnosticMatch />}
+      {sid === 'M4L4-S05' && <ReleaseGateSimulator />}
 
       {/* Module 3–10: Knowledge Check & Final Exam (phase 1) */}
       {KC_SCREEN_LESSONS[sid] && (

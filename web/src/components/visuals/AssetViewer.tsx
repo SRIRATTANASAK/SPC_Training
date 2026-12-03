@@ -18,6 +18,19 @@ import {
   AstM2018SubgroupSensitivity,
   AstM2019WorkshopSolutionDashboard,
 } from './Module2Visuals';
+import {
+  AstM4001StableVsCapable,
+  AstM4003VopCurve,
+  AstM4004VocSpec,
+  AstM4005QuadrantMatrix,
+  AstM4008CpGraphic,
+  AstM4009CpkInteractive,
+  AstM4010SigmaWithinVsOverall,
+  AstM4011PpPpkDiagnosis,
+  AstM4013WorkedAnimation,
+  AstM4016JedecKeyPoints,
+  AstM4018WorkshopAnimation,
+} from './Module4Visuals';
 import { withBase } from '../../lib/base';
 
 interface Props {
@@ -86,6 +99,20 @@ const MODULE2_VISUAL_MAP: Record<string, { Component: React.FC; caption: string 
     Component: AstM2019WorkshopSolutionDashboard,
     caption: 'แผนภาพสรุปผลเฉลย Workshop: เปรียบเทียบข้อมูลทั้งหมด (n = 50) กับช่วงเสถียรหลังตัด SG-09 (n = 45)',
   },
+};
+
+const MODULE4_VISUAL_MAP: Record<string, { Component: React.FC; caption: string }> = {
+  'AST-M4-001': { Component: AstM4001StableVsCapable, caption: 'Stable ≠ Capable: กระบวนการที่นิ่งแต่อาจยังไม่เข้าสเปก' },
+  'AST-M4-003': { Component: AstM4003VopCurve, caption: 'Voice of Process (VOP): ความกว้างธรรมชาติ ±3σ = 6σ' },
+  'AST-M4-004': { Component: AstM4004VocSpec, caption: 'Voice of Customer (VOC): ขอบเขต LSL – Target – USL' },
+  'AST-M4-005': { Component: AstM4005QuadrantMatrix, caption: 'VOP vs VOC 4-Quadrant Matrix' },
+  'AST-M4-008': { Component: AstM4008CpGraphic, caption: 'Cp (Potential Capability): วัดเฉพาะความกว้างไม่สนจุดกึ่งกลาง' },
+  'AST-M4-009': { Component: AstM4009CpkInteractive, caption: 'จำลองผลของจุดกึ่งกลางต่อค่า Cpk = min(Cpl, Cpu)' },
+  'AST-M4-010': { Component: AstM4010SigmaWithinVsOverall, caption: 'เปรียบเทียบ σ̂_within (R̄/d₂) กับ s_overall (SD รวมทุกจุด)' },
+  'AST-M4-011': { Component: AstM4011PpPpkDiagnosis, caption: 'Pp & Ppk และนิยามของโรงงาน: Cpk = Cpk(AIAG), Ppk = Cpk(JEDEC)' },
+  'AST-M4-013': { Component: AstM4013WorkedAnimation, caption: 'แอนิเมชันการคำนวณ Cp และ Cpk ทีละขั้นตอน' },
+  'AST-M4-016': { Component: AstM4016JedecKeyPoints, caption: 'ข้อกำหนดหลักของมาตรฐาน JEDEC JESD557C' },
+  'AST-M4-018': { Component: AstM4018WorkshopAnimation, caption: 'แอนิเมชันเฉลย Workshop: เปรียบเทียบก่อนและหลังตัด SG-07' },
 };
 
 const IMAGE_MAP: Record<string, { src: string; caption: string }> = {
@@ -305,8 +332,8 @@ export const AssetViewer: React.FC<Props> = ({ assetIds, screenId }) => {
         if (id === 'AST-M1-010') return <NoirScaleCards key={id} />;
         if (id === 'AST-M1-016') return <EmpiricalRuleBellSvg key={id} />;
 
-        if (MODULE2_VISUAL_MAP[id]) {
-          const { Component, caption } = MODULE2_VISUAL_MAP[id];
+        if (MODULE2_VISUAL_MAP[id] || MODULE4_VISUAL_MAP[id]) {
+          const { Component, caption } = MODULE2_VISUAL_MAP[id] ?? MODULE4_VISUAL_MAP[id];
           if (id === 'AST-M2-019') {
             return (
               <figure key={id} className="space-y-1.5 w-full">
