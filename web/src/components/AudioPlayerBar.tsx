@@ -311,7 +311,7 @@ export const AudioPlayerBar: React.FC<MasterAudioPlayerBarProps> = ({
       )}
 
       {/* Row 1: Course & Topic Navigation Bar (Left) + Tools/Drawers (Right) */}
-      <div className="flex h-12 w-full items-center justify-between gap-3 border-b border-slate-100 px-4 sm:px-6">
+      <div className="flex h-12 w-full items-center justify-between gap-3 overflow-hidden [contain:paint] border-b border-slate-100 px-4 sm:px-6">
         {/* Left: Course & Full Topic Breadcrumb */}
         <div className="flex items-center min-w-0 flex-1">{leftSlot}</div>
 
