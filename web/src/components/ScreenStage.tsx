@@ -55,12 +55,11 @@ const INTERACTIVE_SCREENS = new Set([
   'M2L4-S05',
   'M2L4-S06',
   'M2L4-S08',
-  // Module 4: simulators (M4L4-S06 shows the workshop animation as its lab)
+  // Module 4: simulators (M4L4-S06 is pause-only: its animation renders on one slide)
   'M4L2-S04',
   'M4L3-S07',
   'M4L3-S08',
   'M4L4-S05',
-  'M4L4-S06',
   // M3–M10: Knowledge Check & Final Exam
   ...Object.keys(KC_SCREEN_LESSONS),
   ...Object.keys(EXAM_SCREEN_IDS),

@@ -275,7 +275,7 @@ export const AstM4013WorkedAnimation: React.FC = () => {
     {
       title: 'ขั้นที่ 6: คำนวณ Ppk และวินิจฉัย',
       detail:
-        'Ppk = (10.15 − 10.0182) / (3 × 0.0383) = 1.15 | ข้อมูล 20 กลุ่ม = ผ่านเกณฑ์ขั้นต่ำ แต่ Ppk ต่ำกว่า Cpk แปลว่ามี Drift',
+        'Ppk = (10.15 − 10.0182) / (3 × 0.0383) = 1.15 | 20 กลุ่ม < 25 กลุ่มที่แนะนำ → รายงานเป็นค่าเบื้องต้น (Preliminary) · Ppk ต่ำกว่า Cpk แปลว่ามี Drift',
     },
   ];
 
@@ -653,17 +653,13 @@ export const AstM4017AiagVsJedec: React.FC = () => (
         <div className="mt-1 text-slate-600 dark:text-slate-300">ใกล้ Pp/Ppk ของ AIAG — ต้องระบุนิยาม</div>
       </div>
     </div>
-    <div className="grid grid-cols-3 gap-1 text-center">
+    <div className="grid grid-cols-2 gap-1 text-center">
       <div className="rounded-lg border border-emerald-400 bg-emerald-50 px-1.5 py-2 dark:bg-emerald-950/40">
         <div className="font-bold text-emerald-700 dark:text-emerald-300">1. ผ่าน</div>
         <div className="text-slate-600 dark:text-slate-300">≥ 1.67 (AIAG) / ≥ 1.50 (JEDEC)</div>
       </div>
-      <div className="rounded-lg border border-amber-400 bg-amber-50 px-1.5 py-2 dark:bg-amber-950/40">
-        <div className="font-bold text-amber-700 dark:text-amber-300">2. เฝ้าระวัง</div>
-        <div className="text-slate-600 dark:text-slate-300">ใกล้เกณฑ์ — เก็บข้อมูลเพิ่ม</div>
-      </div>
       <div className="rounded-lg border border-rose-400 bg-rose-50 px-1.5 py-2 dark:bg-rose-950/40">
-        <div className="font-bold text-rose-700 dark:text-rose-300">3. ไม่ผ่าน</div>
+        <div className="font-bold text-rose-700 dark:text-rose-300">2. ไม่ผ่าน</div>
         <div className="text-slate-600 dark:text-slate-300">Containment + แผนแก้ไข</div>
       </div>
     </div>
