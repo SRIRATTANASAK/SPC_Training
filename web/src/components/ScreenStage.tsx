@@ -55,6 +55,12 @@ const INTERACTIVE_SCREENS = new Set([
   'M2L4-S05',
   'M2L4-S06',
   'M2L4-S08',
+  // Module 4: simulators (M4L4-S06 shows the workshop animation as its lab)
+  'M4L2-S04',
+  'M4L3-S07',
+  'M4L3-S08',
+  'M4L4-S05',
+  'M4L4-S06',
   // M3–M10: Knowledge Check & Final Exam
   ...Object.keys(KC_SCREEN_LESSONS),
   ...Object.keys(EXAM_SCREEN_IDS),
@@ -84,6 +90,12 @@ const PAUSE_AUTO_ADVANCE_SCREENS = new Set([
   'M2L4-S05', // CLT Simulator
   'M2L4-S06', // CTQ Bore Analyzer Workshop
   'M2L4-S08', // Final Exam M2
+  // Module 4: interactive labs
+  'M4L2-S04', // VOP-Inside-VOC Explorer
+  'M4L3-S07', // Cp vs Cpk Playground
+  'M4L3-S08', // Capability Diagnostic Match
+  'M4L4-S05', // Release Gate Simulator
+  'M4L4-S06', // Workshop & Solution Animation
   // M3–M10: Knowledge Check & Final Exam
   ...Object.keys(KC_SCREEN_LESSONS),
   ...Object.keys(EXAM_SCREEN_IDS),
@@ -134,6 +146,25 @@ const VISIBLE_ASSET_IDS = new Set([
   'AST-M2-017',
   'AST-M2-018',
   'AST-M2-019',
+  // Module 4
+  'AST-M4-001',
+  'AST-M4-002',
+  'AST-M4-003',
+  'AST-M4-004',
+  'AST-M4-005',
+  'AST-M4-006',
+  'AST-M4-007',
+  'AST-M4-008',
+  'AST-M4-009',
+  'AST-M4-010',
+  'AST-M4-011',
+  'AST-M4-012',
+  'AST-M4-013',
+  'AST-M4-014',
+  'AST-M4-015',
+  'AST-M4-016',
+  'AST-M4-017',
+  'AST-M4-018',
 ]);
 
 interface SlideView {
@@ -210,6 +241,10 @@ export const ScreenStage: React.FC<Props> = ({ screen, moduleData }) => {
     }
     if (sid === 'M2L3-S03') {
       return [{ id: 'main', label: 'เนื้อหา & เครื่องคำนวณ Z-Score', kind: 'visual-content' }];
+    }
+    // M4L4-S06: the workshop animation (AST-M4-018) is itself the interactive content — keep one slide
+    if (sid === 'M4L4-S06') {
+      return [{ id: 'main', label: 'เนื้อหา & แอนิเมชัน Workshop', kind: 'visual-content' }];
     }
     // Screens with both theory/visuals AND an interactive lab (M1L1-S03, M1L1-S04, M1L3-S01, M1L3-S02)
     if (hasInteractive) {
