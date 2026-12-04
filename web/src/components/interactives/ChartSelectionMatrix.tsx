@@ -142,17 +142,8 @@ export const ChartSelectionMatrix: React.FC = () => {
         )}
       </div>
 
-      {/* คำชี้แจงขั้นตอน */}
-      <div className="rounded-lg border border-sky-300 bg-sky-50 p-3 text-xs sm:text-sm text-slate-800">
-        <div className="font-bold text-sky-900">วิธีทำกิจกรรม (จับคู่สถานการณ์กับกราฟ 5 คู่)</div>
-        <ol className="mt-1 list-decimal space-y-0.5 pl-5 leading-relaxed">
-          <li>อ่านสถานการณ์ในแต่ละข้อ ว่าต้องการดูรูปร่าง ลำดับความสำคัญ ความสัมพันธ์ การเปรียบเทียบ หรือแนวโน้มตามเวลา</li>
-          <li>ดูภาพประกอบและคำใบ้ใต้ภาพ</li>
-          <li>กดเลือกชนิดกราฟข้อละ 1 ชนิด ให้ครบทั้ง 5 ข้อ</li>
-          <li>กด "ตรวจคำตอบ" เพื่อดูคะแนน (ข้อละ 2 คะแนน เต็ม 10) และเฉลย</li>
-          <li>กด "ส่วนที่ 2: Factory Dashboard" เพื่อวิเคราะห์ข้อมูลจริง 30 ตัวอย่างต่อ</li>
-        </ol>
-      </div>
+      {/* Review R3-3: the how-to box was removed; one short line keeps the only usage hint */}
+      <p className="text-xs sm:text-sm text-slate-700">เลือกชนิดกราฟให้ตรงกับแต่ละสถานการณ์ แล้วกด "ตรวจคำตอบ"</p>
 
       <div className="space-y-4">
         {selectedQuestions.map((q, idx) => {

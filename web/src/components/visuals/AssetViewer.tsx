@@ -228,7 +228,7 @@ export const AssetViewer: React.FC<Props> = ({ assetIds, screenId }) => {
         isSideBySideM2
           ? 'grid grid-cols-1 lg:grid-cols-2 gap-3.5 items-stretch w-full h-full min-h-0'
           : isFullStageM2
-            ? 'flex flex-col h-full min-h-0 w-full'
+            ? 'flex flex-col sm:h-full sm:min-h-0 w-full'
             : 'space-y-4 w-full'
       }
     >
@@ -358,9 +358,9 @@ export const AssetViewer: React.FC<Props> = ({ assetIds, screenId }) => {
           return (
             <figure
               key={id}
-              className="flex flex-col justify-between gap-1 h-full min-h-0 w-full"
+              className="flex flex-col justify-between gap-1 sm:h-full sm:min-h-0 w-full"
             >
-              <div className="flex-1 min-h-0 flex flex-col [&>div]:flex-1 [&>div]:min-h-0 [&>div]:flex [&>div]:flex-col [&>div]:justify-between [&>div]:!p-2.5 [&>div]:!space-y-1.5">
+              <div className="sm:flex-1 sm:min-h-0 flex flex-col [&>div]:flex-1 sm:[&>div]:min-h-0 [&>div]:flex [&>div]:flex-col [&>div]:justify-between [&>div]:!p-2.5 [&>div]:!space-y-1.5">
                 <Component />
               </div>
               <figcaption className="rounded-lg bg-slate-900 px-3 py-1 text-[11px] text-slate-200 text-center shrink-0">

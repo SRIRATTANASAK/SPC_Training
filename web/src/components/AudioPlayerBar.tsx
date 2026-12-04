@@ -358,7 +358,6 @@ export const AudioPlayerBar: React.FC<MasterAudioPlayerBarProps> = ({
 
           {/* Audio Track Badge */}
           <div className="flex items-center gap-1.5 px-1 text-[11px] font-bold text-white shrink-0">
-            <span className="font-mono text-sky-400">{voiceover?.audioId}</span>
             <span className="text-slate-400 font-normal">({voiceover?.duration})</span>
             {isQuizOrWorkshop && (
               <span className="hidden md:inline rounded bg-amber-500/20 px-1.5 py-0.5 text-[10px] font-semibold text-amber-300">
