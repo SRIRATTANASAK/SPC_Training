@@ -62,7 +62,7 @@
       "lessonId": "M7-L1",
       "lessonTitle": "SPC Implementation Roadmap",
       "title": "Welcome & Bridging Statistical Theory to the Shop Floor",
-      "markdown": "- **จากห้องเรียนสู่สายการผลิตจริง:** ใน Module 1–6 คุณเรียนรู้สถิติ $C_{pk}$ กฎ Western Electric และวิธีเลือก Control Chart ทั้ง 7 ชนิดแล้ว — แต่ในโรงงานจริง 80% ของความล้มเหลวไม่ได้เกิดจากการคำนวณสูตรผิด **แต่เกิดจากวางระบบหน้าไลน์ไม่ถูกต้อง** (เลือก CTQ เยอะจนวัดไม่ไหว, เก็บ Subgroup ผิดจังหวะ, หรือมีกราฟติดผนังไว้สวยๆ แต่ไม่มีคนแก้ปัญหาเมื่อจุดหลุด!)\n- **วัตถุประสงค์การเรียนรู้ประจำ Module 7:**\n  1. วางแผน **4-Phase SPC Implementation Roadmap** ตั้งแต่คัดเลือก CTQ จนถึง Sustain บน Control Plan\n  2. ออกแบบ **Rational Subgroup** และความถี่สุ่มตัวอย่าง (`Sampling Plan`) ที่สมดุลระหว่างต้นทุนตรวจกับปริมาณความเสี่ยง (`Parts at Risk`)\n  3. ประยุกต์ใช้ SPC ให้ตรงธรรมชาติของ 4 กระบวนการหลัก: **Machining, Assembly, Injection Molding, Stamping**\n  4. สร้าง **Reaction Plan, 3-Tier Escalation Process**, และตรวจสอบความยั่งยืนด้วย **Layered Process Audit (LPA)**",
+      "markdown": "- **จากห้องเรียนสู่สายการผลิตจริง:** ใน Module 1–6 คุณเรียนรู้สถิติ $C_{pk}$ กฎ Western Electric และวิธีเลือก Control Chart ทั้ง 7 ชนิดแล้ว — แต่ในโรงงานจริง ความล้มเหลวหลายครั้งไม่ได้เกิดจากการคำนวณสูตรผิด **แต่เกิดจากการวางระบบหน้าไลน์ไม่ถูกต้อง** (เลือก CTQ เยอะจนวัดไม่ไหว, เก็บ Subgroup ผิดจังหวะ, หรือมีกราฟติดผนังไว้สวยๆ แต่ไม่มีคนแก้ปัญหาเมื่อจุดหลุด!)\n- **วัตถุประสงค์การเรียนรู้ประจำ Module 7:**\n  1. วางแผน **4-Phase SPC Implementation Roadmap** ตั้งแต่คัดเลือก CTQ จนถึง Sustain บน Control Plan\n  2. ออกแบบ **Rational Subgroup** และความถี่สุ่มตัวอย่าง (`Sampling Plan`) ที่สมดุลระหว่างต้นทุนตรวจกับปริมาณความเสี่ยง (`Parts at Risk`)\n  3. ประยุกต์ใช้ SPC ให้ตรงธรรมชาติของ 4 กระบวนการหลัก: **Machining, Assembly, Injection Molding, Stamping**\n  4. สร้าง **Reaction Plan, 3-Tier Escalation Process**, และตรวจสอบความยั่งยืนด้วย **Layered Process Audit (LPA)**",
       "interactiveIds": [],
       "assetIds": [
         "AST-M7-001",
@@ -85,7 +85,7 @@
       "lessonId": "M7-L1",
       "lessonTitle": "SPC Implementation Roadmap",
       "title": "The 4-Phase SPC Implementation Roadmap",
-      "markdown": "- **ขั้นตอนวางระบบ SPC ลงสายการผลิตใหม่ตามแนวทาง AIAG / IATF 16949:**\n  1. **Phase 1 — Identify CTQ:** คัดเฉพาะขนาด/ลักษณะสำคัญจาก **Customer Drawing, Special Characteristics (CC/SC), และ PFMEA** (ห้ามทำ SPC ทุกจุดบน Drawing จน Operator วัดไม่ทัน!)\n  2. **Phase 2 — Select Process & Check Readiness:** ตรวจสอบว่าเครื่องมือวัดผ่าน **MSA / Gage R&R (`%GRR < 10%` — เตรียมเจาะลึกใน Module 9)** และเลือกชนิด Control Chart ที่ถูกต้องจาก Module 6\n  3. **Phase 3 — Data Collection & Sampling Plan:** ออกแบบ **Rational Subgroup** (วิธีหยิบชิ้นงานให้ Within-subgroup เล็กที่สุด) + ความถี่ (`Frequency`) ตามความเร็วสายพานและโอกาสไหลของเครื่อง\n  4. **Phase 4 — Control Rules, Reaction & Sustain:** กำหนด **Mandatory + Optional SPC Rules**, ผูก **Reaction Plan / Escalation**, บรรจุลง **Control Plan**, และตรวจติดตามด้วย **LPA**",
+      "markdown": "- **ขั้นตอนวางระบบ SPC ลงสายการผลิตใหม่ตามแนวทาง AIAG / IATF 16949:**\n  1. **Phase 1 — Identify CTQ:** คัดเฉพาะขนาด/ลักษณะสำคัญจาก **Customer Drawing, Special Characteristics (CC/SC), และ PFMEA** (ห้ามทำ SPC ทุกจุดบน Drawing จน Operator วัดไม่ทัน!)\n  2. **Phase 2 — Select Process & Check Readiness:** ตรวจสอบว่าเครื่องมือวัดผ่าน **MSA / Gage R&R** (`%GRR < 10%` ใช้ได้ · `10–30%` ใช้ได้ตามเงื่อนไขของงานหรือต้นทุน · `> 30%` ยังไม่ควรใช้ตัดสิน — เตรียมเจาะลึกใน Module 9) และเลือกชนิด Control Chart ที่ถูกต้องจาก Module 6 · **ลำดับที่ถูกต้อง: ตรวจความเสถียรของกระบวนการด้วย Control Chart (ไม่มีสัญญาณ Special Cause) ก่อน แล้วจึงประเมินความสามารถ (Cp/Cpk) ห้ามสรุปความสามารถจากกระบวนการที่ยังไม่เสถียร**\n  3. **Phase 3 — Data Collection & Sampling Plan:** ออกแบบ **Rational Subgroup** (วิธีหยิบชิ้นงานให้ Within-subgroup เล็กที่สุด) + ความถี่ (`Frequency`) ตามความเร็วสายพานและโอกาสไหลของเครื่อง\n  4. **Phase 4 — Control Rules, Reaction & Sustain:** กำหนด **Mandatory + Optional SPC Rules**, ผูก **Reaction Plan / Escalation**, บรรจุลง **Control Plan**, และตรวจติดตามด้วย **LPA**",
       "interactiveIds": [],
       "assetIds": [
         "AST-M7-002"
@@ -369,7 +369,7 @@
       "lessonId": "M7-L3",
       "lessonTitle": "Process Monitoring, Reaction Plan & Escalation",
       "title": "3-Tier Escalation Matrix & SLA (Service Level Agreement)",
-      "markdown": "- เมื่อเกิดสัญญาณ Out-of-Control และแก้ไขเบื้องต้นไม่หาย ต้องมีระบบ **Escalation เป็นลำดับขั้นพร้อมเวลา (Time-Bound SLA):**\n  - **Tier 1 — Operator (`0–15 นาที`):** หยุด/Auto-Pause → Verify การวัด (ตัดปัญหา Measure Error) → กักกันชิ้นงาน (`Containment Block`) → ตรวจ Condition พื้นฐาน (เปลี่ยนมีด/ทำความสะอาด/Event Log)\n  - **Tier 2 — Line Leader / Process Technician (`15–60 นาที`):** หากยัง OOC ซ้ำ 2 จุดติด หรือแก้ไม่จบ → ตรวจพารามิเตอร์เครื่อง, Setup, Fixture, และตรวจสอบสินค้าในโซนกักกัน (`Sort 100%`)\n  - **Tier 3 — Quality Engineer / Process Engineer (`> 60 นาที` หรือ Raw Data > Spec ร้ายแรง / Multi-lot OOC):** สั่ง **Hold Lot (แนวปฏิบัติตาม `OCAP` ของโรงงาน ไม่ใช่ข้อกำหนดมาตรฐาน)** เปิด MRB / 8D / Root Cause Analysis (Module 8) ก่อน Release ไลน์ใหม่!",
+      "markdown": "- เมื่อเกิดสัญญาณ Out-of-Control และแก้ไขเบื้องต้นไม่หาย ต้องมีระบบ **Escalation เป็นลำดับขั้นพร้อมเวลา (Time-Bound SLA):**\n  - *(เวลา Tier ด้านล่างเป็นตัวอย่างนโยบายโรงงาน ปรับตามกำลังคนได้)*\n  - **Tier 1 — Operator (`0–15 นาที`):** หยุด/Auto-Pause → Verify การวัด (ตัดปัญหา Measure Error) → กักกันชิ้นงาน (`Containment Block`) → ตรวจ Condition พื้นฐาน (เปลี่ยนมีด/ทำความสะอาด/Event Log)\n  - **Tier 2 — Line Leader / Process Technician (`15–60 นาที`):** หากยัง OOC ซ้ำ 2 จุดติด หรือแก้ไม่จบ → ตรวจพารามิเตอร์เครื่อง, Setup, Fixture, และตรวจสอบสินค้าในโซนกักกัน (`Sort 100%`)\n  - **Tier 3 — Quality Engineer / Process Engineer (`> 60 นาที` หรือ Raw Data > Spec ร้ายแรง / Multi-lot OOC):** สั่ง **Hold Lot (แนวปฏิบัติตาม `OCAP` ของโรงงาน ไม่ใช่ข้อกำหนดมาตรฐาน)** เปิด MRB / 8D / Root Cause Analysis (Module 8) ก่อน Release ไลน์ใหม่!",
       "interactiveIds": [],
       "assetIds": [
         "AST-M7-011"
@@ -433,7 +433,7 @@
       "lessonId": "M7-L4",
       "lessonTitle": "Layered Process Audit (LPA) & Control Plan Workshop",
       "title": "What Is Layered Process Audit (LPA / `AIAG CQI-8`)?",
-      "markdown": "- **ทำไมระบบ SPC ดีๆ ถึงมัก \"ตายลงใน 6 เดือน\"?** เพราะขาดความสม่ำเสมอในการตรวจติดตามจากหัวหน้างาน!\n- **Layered Process Audit (LPA):** ระบบตรวจประเมินกระบวนการผลิตซ้ำๆ แบบหลายชั้น (Multi-layered) ใช้เวลาตรวจจุดละ 5–10 นาทีที่หน้างานจริง (**Gemba**):\n  - **Layer 1 — Line Supervisor:** ตรวจ **ทุกวัน/ทุกกะ** (เช็กว่าพนักงานพล็อตจริงและปฏิบัติตาม Reaction Plan)\n  - **Layer 2 — Department Manager (Prod / QA / Eng):** ตรวจ **รายสัปดาห์** (เช็กคุณภาพของ Rational Subgroup และแนวโน้มจุด OOC ที่ค้าง)\n  - **Layer 3 — Plant Manager / Leadership:** ตรวจ **รายเดือน** (แสดงความมุ่งมั่นของฝ่ายบริหารและตรวจการแก้ปัญหาระบบ)",
+      "markdown": "- **ทำไมระบบ SPC ดีๆ ถึงค่อยๆ เสื่อมลง?** เพราะขาดความสม่ำเสมอในการตรวจติดตามจากหัวหน้างาน!\n- **Layered Process Audit (LPA):** ระบบตรวจประเมินกระบวนการผลิตซ้ำๆ แบบหลายชั้น (Multi-layered) ใช้เวลาตรวจจุดละ 5–10 นาทีที่หน้างานจริง (**Gemba**):\n  - **Layer 1 — Line Supervisor:** ตรวจ **ทุกวัน/ทุกกะ** (เช็กว่าพนักงานพล็อตจริงและปฏิบัติตาม Reaction Plan)\n  - **Layer 2 — Department Manager (Prod / QA / Eng):** ตรวจ **รายสัปดาห์** (เช็กคุณภาพของ Rational Subgroup และแนวโน้มจุด OOC ที่ค้าง)\n  - **Layer 3 — Plant Manager / Leadership:** ตรวจ **รายเดือน** (แสดงความมุ่งมั่นของฝ่ายบริหารและตรวจการแก้ปัญหาระบบ)",
       "interactiveIds": [],
       "assetIds": [
         "AST-M7-012"
@@ -587,7 +587,7 @@
       "lessonId": "M7-L4",
       "lessonTitle": "Layered Process Audit (LPA) & Control Plan Workshop",
       "title": "Module 7 Summary & Bridge to Module 8",
-      "markdown": "- ตอนนี้ระบบตรวจจับและเฝ้าระวัง SPC บนสายการผลิตพร้อมทำงาน 100% แล้ว — ใน **Module 8** เมื่อระบบส่งสัญญาณเตือน OOC ขึ้นมา เราจะไปเรียนรู้ **SPC Problem Solving** ฉบับเต็ม: **OCAP เต็มรูปแบบ, 7 QC Tools, 5 Why / Fishbone / Fault Tree และ PDCA / Kaizen / DMAIC**!",
+      "markdown": "- ตอนนี้ระบบตรวจจับและเฝ้าระวัง SPC บนสายการผลิตพร้อมใช้งานตามแผนการควบคุมแล้ว — ใน **Module 8** เมื่อระบบส่งสัญญาณเตือน OOC ขึ้นมา เราจะไปเรียนรู้ **SPC Problem Solving** ฉบับเต็ม: **OCAP เต็มรูปแบบ, 7 QC Tools, 5 Why / Fishbone / Fault Tree และ PDCA / Kaizen / DMAIC**!",
       "interactiveIds": [],
       "assetIds": [
         "AST-M7-017"
