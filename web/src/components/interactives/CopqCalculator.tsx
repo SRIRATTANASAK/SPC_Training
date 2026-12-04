@@ -42,7 +42,6 @@ export const CopqCalculator: React.FC = () => {
     <div className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
       <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
         <div>
-          <span className="text-xs font-bold uppercase tracking-wider text-sky-700">INT-M1-L1-02</span>
           <h3 className="text-lg font-bold text-slate-900">COPQ Calculator (THB / เดือน)</h3>
         </div>
         <div className="flex gap-2">

@@ -88,7 +88,7 @@ export const DistributionSelectionMatrix: React.FC = () => {
       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 pb-2">
         <div>
           <h3 className="text-sm sm:text-base font-extrabold text-slate-900">
-            Distribution Selection Matrix (INT-M2-L3-03)
+            Distribution Selection Matrix
           </h3>
           <p className="text-xs text-slate-600">
             จับคู่โจทย์หน้างานโรงงาน 6 สถานการณ์ให้ตรงกับการแจกแจงความน่าจะเป็น (เกณฑ์ผ่าน ≥ 5/6)

@@ -173,7 +173,7 @@
       "lessonId": "M2-L2",
       "lessonTitle": "Probability Basics & Sampling",
       "title": "Conditional Probability & Inspection Risk",
-      "markdown": "- **เหตุการณ์ไม่เป็นอิสระ (Conditional Probability $P(B \\mid A)$):** เช่น *(ตัวอย่างสมมติ)* โอกาสเกิดรอยขีดข่วน *เมื่อใช้เครื่อง MC-B* สูงกว่า *เมื่อใช้ MC-A*\n- **เชื่อมสู่ Module 3 & 9:** ความน่าจะเป็นช่วยให้เข้าใจความเสี่ยง 2 ด้านของการตรวจงานและ SPC:\n  - **False Alarm ($\\alpha$ Risk):** ของดีแต่ระบบฟ้องว่าเสีย / เครื่องปกติแต่ Chart ร้องเตือน\n  - **Escape Risk ($\\beta$ Risk):** ของเสียหรือเครื่องเพี้ยนแล้ว แต่ตรวจไม่เจอหลุดไปหาลูกค้า",
+      "markdown": "- **เหตุการณ์ไม่เป็นอิสระ (Conditional Probability $P(B \\mid A)$):** เช่น *(ตัวอย่างสมมติ)* โอกาสเกิดรอยขีดข่วน *เมื่อใช้เครื่อง MC-B* สูงกว่า *เมื่อใช้เครื่อง MC-A*",
       "interactiveIds": [],
       "assetIds": [
         "AST-M2-006"
@@ -1246,7 +1246,7 @@
         "D": "$I$-$MR$ Chart"
       },
       "correct": "B",
-      "explanation": "P และ NP Chart ใช้วิเคราะห์สัดส่วน/จำนวนชิ้นงานเสีย (`Defective`) ซึ่งแจกแจงแบบ Binomial"
+      "explanation": "p และ np chart ใช้วิเคราะห์สัดส่วน/จำนวนชิ้นงานเสีย (`Defective`) ซึ่งแจกแจงแบบ Binomial"
     },
     {
       "id": "M2-Q040",

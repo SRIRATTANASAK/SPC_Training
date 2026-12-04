@@ -86,7 +86,7 @@ export const CltSimulator: React.FC = () => {
       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 pb-2.5">
         <div>
           <h3 className="text-sm sm:text-base font-extrabold text-slate-900">
-            Live Central Limit Theorem (CLT) Simulator — 500 Subgroups (INT-M2-L4-01)
+            Live Central Limit Theorem (CLT) Simulator — 500 Subgroups
           </h3>
           <p className="text-xs text-slate-600">
             เลือกรูปทรงประชากรดิบ (σ = 0.0300 mm) แล้วปรับขนาดตัวอย่าง n เพื่อดูการแจกแจงของค่าเฉลี่ย X̄ ลู่เข้าสู่ Normal

@@ -106,7 +106,7 @@ export const ZScoreCalculator: React.FC<Props> = ({ compact = false }) => {
       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 pb-2">
         <div>
           <h3 className={`${compact ? 'text-xs sm:text-sm' : 'text-sm sm:text-base'} font-extrabold text-slate-900`}>
-            Z-Score &amp; Tail Area Defect Calculator (INT-M2-L3-01)
+            Z-Score &amp; Tail Area Defect Calculator
           </h3>
           {!compact && (
             <p className="text-xs text-slate-600">

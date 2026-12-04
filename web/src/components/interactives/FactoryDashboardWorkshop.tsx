@@ -95,9 +95,20 @@ export const FactoryDashboardWorkshop: React.FC<Props> = ({ rows }) => {
     <div className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm space-y-5">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div>
-          <span className="text-xs font-bold uppercase tracking-wider text-sky-700">INT-M1-L4-02</span>
           <h3 className="text-lg font-bold text-slate-900">Workshop 2: Factory Dashboard (30 Samples)</h3>
         </div>
+      </div>
+
+      <details className="rounded-lg border border-slate-300 bg-white">
+        <summary className="cursor-pointer px-3 py-2 text-xs sm:text-sm font-bold text-slate-900">
+          ดูตารางข้อมูลจริง {rows.length} ตัวอย่าง (จาก workshop_m1_dimensions_and_defects.csv)
+        </summary>
+        <div className="p-2">
+          <Workshop2DataPreview rows={rows} />
+        </div>
+      </details>
+
+      <div className="space-y-2">
         <div className="flex flex-wrap gap-1.5">
           {(
             [
@@ -120,29 +131,8 @@ export const FactoryDashboardWorkshop: React.FC<Props> = ({ rows }) => {
             </button>
           ))}
         </div>
-      </div>
 
-      {/* คำชี้แจงขั้นตอน */}
-      <div className="rounded-lg border border-sky-300 bg-sky-50 p-3 text-xs sm:text-sm text-slate-800">
-        <div className="font-bold text-sky-900">วิธีทำกิจกรรม (สำรวจข้อมูลหน้างานแล้ววินิจฉัย)</div>
-        <ol className="mt-1 list-decimal space-y-0.5 pl-5 leading-relaxed">
-          <li>เปิดตารางข้อมูลจริง {rows.length} ตัวอย่างด้านล่าง ดูเวลา เครื่องจักร อุณหภูมิแม่พิมพ์ ขนาดเพลา และของเสียที่พบ</li>
-          <li>กดสลับกราฟทั้ง 5 แบบ ซึ่งสร้างจากข้อมูลชุดเดียวกันนี้ เพื่อหาว่าของเสียใดพบมาก เครื่องใดแกว่งกว่า และขนาดเปลี่ยนตามอุณหภูมิและเวลาอย่างไร</li>
-          <li>ตอบคำถามวินิจฉัย 3 ข้อ โดยอ้างอิงจากกราฟที่โจทย์ระบุ</li>
-          <li>กด "ตรวจคำตอบ Workshop 2" เพื่อดูเฉลยและคำอธิบาย</li>
-        </ol>
-      </div>
-
-      <details className="rounded-lg border border-slate-300 bg-white">
-        <summary className="cursor-pointer px-3 py-2 text-xs sm:text-sm font-bold text-slate-900">
-          ดูตารางข้อมูลจริง {rows.length} ตัวอย่าง (จาก workshop_m1_dimensions_and_defects.csv)
-        </summary>
-        <div className="p-2">
-          <Workshop2DataPreview rows={rows} />
-        </div>
-      </details>
-
-      <div className="rounded-xl border border-slate-200 bg-slate-50 p-4">
+        <div className="rounded-xl border border-slate-200 bg-slate-50 p-4">
         {tab === 'pareto' && (
           <svg viewBox="0 0 520 200" className="w-full max-w-2xl mx-auto">
             <line x1="50" y1="160" x2="470" y2="160" stroke="#94a3b8" strokeWidth="1.5" />
@@ -285,6 +275,7 @@ export const FactoryDashboardWorkshop: React.FC<Props> = ({ rows }) => {
             </text>
           </svg>
         )}
+        </div>
       </div>
 
       <div className="space-y-3">

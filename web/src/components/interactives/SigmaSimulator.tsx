@@ -40,7 +40,6 @@ export const SigmaSimulator: React.FC = () => {
     <div className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
       <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
         <div>
-          <span className="text-xs font-bold uppercase tracking-wider text-sky-700">INT-M1-L3-02</span>
           <h3 className="text-lg font-bold text-slate-900">Sigma Variation Simulator (Spec Fixed at Target ± 3.0)</h3>
         </div>
         <span className="font-mono text-sm font-bold text-sky-800">σ = {sigma.toFixed(1)}</span>
@@ -56,15 +55,15 @@ export const SigmaSimulator: React.FC = () => {
         className="w-full accent-sky-700 mb-3"
       />
 
-      <svg viewBox="0 0 480 170" className="w-full rounded-lg border border-slate-200 bg-slate-50 mb-3">
+      <svg viewBox="0 0 480 180" className="w-full rounded-lg border border-slate-200 bg-slate-50 mb-3">
         <line x1="20" y1="145" x2="460" y2="145" stroke="#94a3b8" strokeWidth="1.5" />
         {/* LSL (-3.0) and USL (+3.0) */}
         <line x1="93" y1="15" x2="93" y2="145" stroke="#dc2626" strokeWidth="2" strokeDasharray="5 3" />
         <line x1="240" y1="15" x2="240" y2="145" stroke="#0284c7" strokeWidth="1.5" strokeDasharray="3 3" />
         <line x1="387" y1="15" x2="387" y2="145" stroke="#dc2626" strokeWidth="2" strokeDasharray="5 3" />
-        <text x="93" y="160" textAnchor="middle" className="fill-rose-700 text-[10px] font-bold">LSL (-3.0)</text>
-        <text x="240" y="160" textAnchor="middle" className="fill-sky-700 text-[10px] font-bold">Target (0)</text>
-        <text x="387" y="160" textAnchor="middle" className="fill-rose-700 text-[10px] font-bold">USL (+3.0)</text>
+        <text x="93" y="166" textAnchor="middle" className="fill-rose-700 text-[14px] font-extrabold">LSL (-3.0)</text>
+        <text x="240" y="166" textAnchor="middle" className="fill-sky-700 text-[14px] font-extrabold">Target (0)</text>
+        <text x="387" y="166" textAnchor="middle" className="fill-rose-700 text-[14px] font-extrabold">USL (+3.0)</text>
         <path d={metrics.pathD} fill="none" stroke="#1e40af" strokeWidth="3" />
       </svg>
 

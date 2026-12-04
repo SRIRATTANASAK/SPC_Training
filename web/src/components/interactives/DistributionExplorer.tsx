@@ -85,7 +85,7 @@ export const DistributionExplorer: React.FC = () => {
       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 pb-2.5">
         <div>
           <h3 className="text-sm sm:text-base font-extrabold text-slate-900">
-            Interactive Distribution Explorer (INT-M2-L3-02)
+            Interactive Distribution Explorer
           </h3>
           <p className="text-xs text-slate-600">
             สลับสำรวจการแจกแจงทั้ง 3 แบบหลัก (Normal, Binomial, Poisson) และปรับพารามิเตอร์แบบ Real-time

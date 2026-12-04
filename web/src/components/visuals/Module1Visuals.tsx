@@ -6,7 +6,7 @@ export const CopqIcebergSvg: React.FC = () => {
     <div className="rounded-xl border border-slate-200 bg-gradient-to-b from-sky-50 via-sky-100 to-slate-900 p-4 text-slate-900">
       <div className="mb-3 flex items-center justify-between">
         <span className="text-xs font-bold uppercase tracking-wider text-sky-900">
-          AST-M1-003 • COPQ Iceberg Model
+          COPQ Iceberg Model
         </span>
         <button
           type="button"
@@ -125,7 +125,7 @@ export const EmpiricalRuleBellSvg: React.FC = () => {
     <div className="rounded-xl border border-slate-200 bg-white p-4">
       <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
         <span className="text-xs font-bold uppercase tracking-wider text-slate-600">
-          AST-M1-016 • Empirical Rule (Normal Curve)
+          Empirical Rule (Normal Curve)
         </span>
         <div className="flex gap-1.5">
           {([1, 2, 3] as const).map((b) => (
@@ -172,3 +172,80 @@ export const EmpiricalRuleBellSvg: React.FC = () => {
     </div>
   );
 };
+
+// ---------------------------------------------------------------------------
+// AST-M1-018: Scale comparison Small Pin 10.0 mm vs Long Shaft 500.0 mm (M1L3-S05)
+// Drawn at true relative scale (pin = 2% of shaft length) plus a 10x inset zoom,
+// so the pin stays readable at 375 px.
+// ---------------------------------------------------------------------------
+export const AstM1018ScaleComparisonSvg: React.FC = () => {
+  return (
+    <div className="rounded-xl border border-slate-200 bg-gradient-to-b from-slate-50 to-white p-3 shadow-sm">
+      <svg viewBox="0 0 360 236" className="mx-auto block w-full max-w-[520px]">
+        <defs>
+          <linearGradient id="m1-shaft-steel" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stopColor="#e2e8f0" />
+            <stop offset="45%" stopColor="#94a3b8" />
+            <stop offset="100%" stopColor="#475569" />
+          </linearGradient>
+        </defs>
+
+        {/* Long shaft — 500.0 mm */}
+        <text x="180" y="18" textAnchor="middle" className="fill-slate-800 text-[13px] font-extrabold">
+          เพลายาว (Long Shaft) — 500.0 mm
+        </text>
+        <rect x="16" y="26" width="328" height="18" rx="4" fill="url(#m1-shaft-steel)" stroke="#334155" strokeWidth="1.2" />
+        <line x1="16" y1="54" x2="16" y2="63" stroke="#0f172a" strokeWidth="1.2" />
+        <line x1="344" y1="54" x2="344" y2="63" stroke="#0f172a" strokeWidth="1.2" />
+        <line x1="16" y1="58" x2="344" y2="58" stroke="#0f172a" strokeWidth="1" />
+        <text x="180" y="76" textAnchor="middle" className="fill-slate-700 text-[12px] font-bold">
+          500.0 mm (เต็มความกว้างสเกล)
+        </text>
+
+        {/* Small pin at true relative scale (10 / 500 = 2%) */}
+        <text x="16" y="100" className="fill-amber-800 text-[12.5px] font-extrabold">
+          พินเล็ก (Small Pin) — 10.0 mm
+        </text>
+        <rect x="16" y="106" width="6.6" height="15" rx="1" fill="#f59e0b" stroke="#b45309" strokeWidth="1.2" />
+        <text x="30" y="136" className="fill-slate-600 text-[11px] font-semibold">
+          กว้าง ~2% ของเพลา
+        </text>
+        <text x="30" y="150" className="fill-slate-600 text-[11px] font-semibold">
+          (มองแทบไม่เห็น)
+        </text>
+
+        {/* Zoom inset: pin enlarged 10x */}
+        <line x1="24" y1="104" x2="204" y2="156" stroke="#b45309" strokeWidth="1.2" strokeDasharray="4 3" />
+        <circle cx="250" cy="176" r="58" fill="#fffbeb" stroke="#f59e0b" strokeWidth="1.5" strokeDasharray="5 3" />
+        <text x="250" y="132" textAnchor="middle" className="fill-amber-800 text-[11px] font-extrabold">
+          ขยาย 10 เท่า
+        </text>
+        <rect x="217" y="150" width="66" height="20" rx="2" fill="#f59e0b" stroke="#b45309" strokeWidth="1.2" />
+        <line x1="217" y1="182" x2="217" y2="189" stroke="#92400e" strokeWidth="1.1" />
+        <line x1="283" y1="182" x2="283" y2="189" stroke="#92400e" strokeWidth="1.1" />
+        <line x1="217" y1="186" x2="283" y2="186" stroke="#92400e" strokeWidth="1" />
+        <text x="250" y="204" textAnchor="middle" className="fill-amber-900 text-[13px] font-extrabold">
+          10.0 mm
+        </text>
+        <text x="250" y="220" textAnchor="middle" className="fill-amber-800 text-[10.5px] font-semibold">
+          หัวพินจริง
+        </text>
+
+        {/* Explanation block */}
+        <text x="16" y="172" className="fill-slate-700 text-[11.5px] font-bold">
+          เทียบที่สเกลจริง 1:50
+        </text>
+        <text x="16" y="189" className="fill-slate-600 text-[11.5px]">
+          ยาว 500 mm กับ 10 mm
+        </text>
+        <text x="16" y="206" className="fill-slate-600 text-[11.5px]">
+          ต่างกัน 50 เท่า
+        </text>
+        <text x="16" y="223" className="fill-slate-600 text-[11.5px]">
+          จึงต้องซูมหัวพิน
+        </text>
+      </svg>
+    </div>
+  );
+};
+

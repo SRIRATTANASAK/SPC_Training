@@ -1515,7 +1515,7 @@
       "choices": {
         "A": "**Mann-Whitney U Test (Non-parametric)**",
         "B": "1-Sample Z-Test",
-        "C": "P Chart",
+        "C": "p chart",
         "D": "เพิ่ม Sample Size ลดลงเหลือ 3"
       },
       "correct": "A",

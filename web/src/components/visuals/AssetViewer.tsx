@@ -1,11 +1,10 @@
 import React, { useState } from 'react';
 import { X } from 'lucide-react';
-import { CopqIcebergSvg, EmpiricalRuleBellSvg, NoirScaleCards } from './Module1Visuals';
+import { CopqIcebergSvg, EmpiricalRuleBellSvg, NoirScaleCards, AstM1018ScaleComparisonSvg } from './Module1Visuals';
 import {
   AstM2001VariationHero,
   AstM2002CommonCauseWave,
   AstM2003SpecialVsTampering,
-  AstM2005SeriesFpyFlow,
   AstM2006InspectionRiskMatrix,
   AstM2007WhySamplingCards,
   AstM2008PopulationVsSample,
@@ -57,10 +56,6 @@ const MODULE2_VISUAL_MAP: Record<string, { Component: React.FC; caption: string 
   'AST-M2-003': {
     Component: AstM2003SpecialVsTampering,
     caption: 'เปรียบเทียบสัญญาณ Special Cause (Spike/Shift) กับผลเสียของการปรับเครื่องมั่ว (Tampering)',
-  },
-  'AST-M2-005': {
-    Component: AstM2005SeriesFpyFlow,
-    caption: 'Rolled First Pass Yield (FPY) 3 สถานี: 95% × 95% × 95% = 85.74%',
   },
   'AST-M2-006': {
     Component: AstM2006InspectionRiskMatrix,
@@ -218,6 +213,7 @@ export const AssetViewer: React.FC<Props> = ({ assetIds, screenId }) => {
   const isFullStageM2 =
     screenId === 'M2L1-S01' ||
     screenId === 'M2L1-S02' ||
+    screenId === 'M2L2-S02' ||
     screenId === 'M2L2-S03' ||
     screenId === 'M2L3-S01' ||
     screenId === 'M2L3-S02' ||
@@ -345,6 +341,7 @@ export const AssetViewer: React.FC<Props> = ({ assetIds, screenId }) => {
         if (id === 'AST-M1-003') return <CopqIcebergSvg key={id} />;
         if (id === 'AST-M1-010') return <NoirScaleCards key={id} />;
         if (id === 'AST-M1-016') return <EmpiricalRuleBellSvg key={id} />;
+        if (id === 'AST-M1-018') return <AstM1018ScaleComparisonSvg key={id} />;
 
         if (MODULE2_VISUAL_MAP[id] || MODULE4_VISUAL_MAP[id]) {
           const { Component, caption } = MODULE2_VISUAL_MAP[id] ?? MODULE4_VISUAL_MAP[id];

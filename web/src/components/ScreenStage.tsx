@@ -131,10 +131,10 @@ const VISIBLE_ASSET_IDS = new Set([
   'AST-M1-007',
   'AST-M1-010',
   'AST-M1-016',
+  'AST-M1-018',
   'AST-M2-001',
   'AST-M2-002',
   'AST-M2-003',
-  'AST-M2-005',
   'AST-M2-006',
   'AST-M2-007',
   'AST-M2-008',
@@ -165,6 +165,19 @@ const VISIBLE_ASSET_IDS = new Set([
   'AST-M4-016',
   'AST-M4-017',
   'AST-M4-018',
+]);
+
+// Review A5: only these screens actually read moduleData.workshops, so only they show the CSV drawer button.
+const WORKSHOP_CSV_SCREENS = new Set([
+  'M1L2-S04',
+  'M1L4-S01',
+  'M1L4-S02',
+  'M1L4-S03',
+  'M1L4-S04',
+  'M1L4-S05',
+  'M1L4-S06',
+  'M1L4-S07',
+  'M2L4-S06',
 ]);
 
 interface SlideView {
@@ -1491,6 +1504,17 @@ export const ScreenStage: React.FC<Props> = ({ screen, moduleData }) => {
                 <ModeVisualCard />
               ) : screen.screenId === 'M1L3-S04' ? (
                 <DispersionUnifiedCard />
+              ) : screen.screenId === 'M1L3-S05' ? (
+                <div className="flex h-full min-h-0 w-full flex-col gap-3">
+                  {cleanMarkdown && (
+                    <div className="w-full shrink-0">
+                      <MarkdownContent markdown={cleanMarkdown} />
+                    </div>
+                  )}
+                  <div className="flex min-h-0 w-full flex-1 flex-col">
+                    <AssetViewer assetIds={screen.assetIds} screenId={screen.screenId} />
+                  </div>
+                </div>
               ) : screen.screenId === 'M1L4-S01' ? (
                 <div className="flex flex-col gap-2 h-full w-full">
                   <div className="w-full shrink-0 [&_p]:mb-0 [&_ul]:my-0 [&_li]:my-0 text-xs sm:text-sm">
@@ -1562,17 +1586,25 @@ export const ScreenStage: React.FC<Props> = ({ screen, moduleData }) => {
                   </div>
                 </div>
               ) : screen.screenId === 'M2L2-S01' ? (
-                <div className="grid grid-cols-1 lg:grid-cols-12 gap-3.5 items-stretch w-full">
-                  <div className="lg:col-span-6 flex flex-col justify-between space-y-1 [&_figure>div]:!p-2 [&_figure>div]:!space-y-1.5 [&_figcaption]:!py-0.5">
-                    <AssetViewer assetIds={screen.assetIds} screenId={screen.screenId} />
-                    {cleanMarkdown && (
-                      <div className="rounded-lg border border-slate-200 bg-slate-50/90 px-2.5 py-1 text-[10.5px] leading-tight [&_p]:!mb-0 [&_ul]:!my-0 [&_li]:!my-0">
-                        <MarkdownContent markdown={cleanMarkdown} />
-                      </div>
-                    )}
-                  </div>
-                  <div className="lg:col-span-6 flex flex-col">
+                <div className="flex flex-col gap-3 w-full">
+                  <div className="w-full">
                     <InteractiveRouter screen={screen} moduleData={moduleData} stepIndex={0} />
+                  </div>
+                  {cleanMarkdown && (
+                    <div className="w-full rounded-lg border border-slate-200 bg-slate-50/90 px-3 py-2 text-xs leading-relaxed [&_p]:!mb-0 [&_ul]:!my-0 [&_li]:!my-0">
+                      <MarkdownContent markdown={cleanMarkdown} />
+                    </div>
+                  )}
+                </div>
+              ) : screen.screenId === 'M2L2-S02' ? (
+                <div className="flex h-full min-h-0 w-full flex-col gap-3">
+                  {cleanMarkdown && (
+                    <div className="w-full shrink-0 rounded-xl border border-slate-200 bg-slate-50/80 px-4 py-2.5 text-sm [&_p]:!mb-1 [&_ul]:!my-0 [&_li]:!my-1">
+                      <MarkdownContent markdown={cleanMarkdown} />
+                    </div>
+                  )}
+                  <div className="flex min-h-0 w-full flex-1 flex-col">
+                    <AssetViewer assetIds={screen.assetIds} screenId={screen.screenId} />
                   </div>
                 </div>
               ) : screen.screenId === 'M2L2-S04' ? (
@@ -1705,14 +1737,16 @@ export const ScreenStage: React.FC<Props> = ({ screen, moduleData }) => {
               )}
             </div>
 
-            <button
-              type="button"
-              onClick={() => setDrawer((d) => (d === 'workshop' ? 'none' : 'workshop'))}
-              className="flex items-center gap-1.5 rounded-lg border border-amber-300 bg-amber-50 px-3 py-1.5 text-xs font-bold text-amber-900 hover:bg-amber-100"
-            >
-              <Database className="h-3.5 w-3.5" />
-              <span>Workshop Data (CSV)</span>
-            </button>
+            {WORKSHOP_CSV_SCREENS.has(screen.screenId) && (
+              <button
+                type="button"
+                onClick={() => setDrawer((d) => (d === 'workshop' ? 'none' : 'workshop'))}
+                className="flex items-center gap-1.5 rounded-lg border border-amber-300 bg-amber-50 px-3 py-1.5 text-xs font-bold text-amber-900 hover:bg-amber-100"
+              >
+                <Database className="h-3.5 w-3.5" />
+                <span>Workshop Data (CSV)</span>
+              </button>
+            )}
 
             <div className="flex items-center gap-2">
               {slides.length > 1 && slideIdx < slides.length - 1 && (
