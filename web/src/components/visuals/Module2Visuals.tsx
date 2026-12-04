@@ -649,7 +649,28 @@ export const AstM2009DistributionRoadmap: React.FC = () => {
         </span>
       </div>
 
-      <svg viewBox="0 0 460 190" className="w-full flex-1 min-h-0 mx-auto">
+      {/* Review A10(c): below 640px the 460-wide SVG shrinks text to ~6px, so show the same roadmap as readable HTML rows */}
+      <div className="space-y-2 sm:hidden">
+        <div className="rounded-md border border-sky-400 bg-slate-800 px-3 py-2 text-center">
+          <div className="text-sm font-extrabold text-white">ข้อมูลคุณภาพ</div>
+          <div className="text-xs text-sky-300">(Shopfloor Data)</div>
+        </div>
+        {[
+          { title: '1. Normal Distribution', sub: 'วัดค่าต่อเนื่อง (mm, g, N·m)', chart: 'X̄-R, X̄-S, I-MR', box: 'border-sky-400 bg-sky-950', t: 'text-sky-200', c: 'text-sky-300' },
+          { title: '2. Binomial Distribution', sub: 'นับชิ้นเสีย Pass/Fail (Defective)', chart: 'p chart, np chart', box: 'border-amber-400 bg-amber-950', t: 'text-amber-200', c: 'text-amber-300' },
+          { title: '3. Poisson Distribution', sub: 'นับจุดตำหนิต่อหน่วย (Defects)', chart: 'c chart, u chart', box: 'border-emerald-400 bg-emerald-950', t: 'text-emerald-200', c: 'text-emerald-300' },
+        ].map((n) => (
+          <div key={n.title} className={`flex items-center justify-between gap-2 rounded-md border px-3 py-2 ${n.box}`}>
+            <div>
+              <div className={`text-sm font-extrabold ${n.t}`}>{n.title}</div>
+              <div className="text-xs text-white">{n.sub}</div>
+            </div>
+            <div className={`shrink-0 rounded border border-slate-600 bg-slate-900 px-2 py-1 text-sm font-extrabold ${n.c}`}>→ {n.chart}</div>
+          </div>
+        ))}
+      </div>
+
+      <svg viewBox="0 0 460 190" className="hidden sm:block w-full flex-1 min-h-0 mx-auto">
         {/* Root node */}
         <rect x="10" y="72" width="92" height="44" rx="6" fill="#1e293b" stroke="#38bdf8" strokeWidth="1.5" />
         <text x="56" y="91" textAnchor="middle" className="fill-white text-[12px] font-extrabold">
@@ -675,7 +696,7 @@ export const AstM2009DistributionRoadmap: React.FC = () => {
         <line x1="305" y1="34" x2="335" y2="34" stroke="#38bdf8" strokeWidth="1.8" />
         <rect x="335" y="16" width="115" height="36" rx="6" fill="#0f172a" stroke="#38bdf8" strokeWidth="1.2" />
         <text x="392" y="38" textAnchor="middle" className="fill-sky-300 text-[12px] font-extrabold">
-          X̄-R, X̄-S, I-MR
+          <tspan textDecoration="overline">X</tspan>-R, <tspan textDecoration="overline">X</tspan>-S, I-MR
         </text>
 
         {/* Node 2: Binomial */}

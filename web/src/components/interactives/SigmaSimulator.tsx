@@ -61,9 +61,9 @@ export const SigmaSimulator: React.FC = () => {
         <line x1="93" y1="15" x2="93" y2="145" stroke="#dc2626" strokeWidth="2" strokeDasharray="5 3" />
         <line x1="240" y1="15" x2="240" y2="145" stroke="#0284c7" strokeWidth="1.5" strokeDasharray="3 3" />
         <line x1="387" y1="15" x2="387" y2="145" stroke="#dc2626" strokeWidth="2" strokeDasharray="5 3" />
-        <text x="93" y="166" textAnchor="middle" className="fill-rose-700 text-[14px] font-extrabold">LSL (-3.0)</text>
-        <text x="240" y="166" textAnchor="middle" className="fill-sky-700 text-[14px] font-extrabold">Target (0)</text>
-        <text x="387" y="166" textAnchor="middle" className="fill-rose-700 text-[14px] font-extrabold">USL (+3.0)</text>
+        <text x="93" y="170" textAnchor="middle" className="fill-rose-700 text-[20px] sm:text-[14px] font-extrabold">LSL (-3.0)</text>
+        <text x="240" y="170" textAnchor="middle" className="fill-sky-700 text-[20px] sm:text-[14px] font-extrabold">Target (0)</text>
+        <text x="387" y="170" textAnchor="middle" className="fill-rose-700 text-[20px] sm:text-[14px] font-extrabold">USL (+3.0)</text>
         <path d={metrics.pathD} fill="none" stroke="#1e40af" strokeWidth="3" />
       </svg>
 

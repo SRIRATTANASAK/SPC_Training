@@ -173,7 +173,7 @@
       "lessonId": "M2-L2",
       "lessonTitle": "Probability Basics & Sampling",
       "title": "Conditional Probability & Inspection Risk",
-      "markdown": "- **เหตุการณ์ไม่เป็นอิสระ (Conditional Probability $P(B \\mid A)$):** เช่น *(ตัวอย่างสมมติ)* โอกาสเกิดรอยขีดข่วน *เมื่อใช้เครื่อง MC-B* สูงกว่า *เมื่อใช้เครื่อง MC-A*",
+      "markdown": "- **เหตุการณ์ไม่เป็นอิสระ (Conditional Probability $P(B \\mid A)$):** เช่น *(ตัวอย่างสมมติ)* โอกาสเกิดรอยขีดข่วน *เมื่อใช้เครื่อง MC-B* สูงกว่า *เมื่อใช้ MC-A*",
       "interactiveIds": [],
       "assetIds": [
         "AST-M2-006"
@@ -432,7 +432,7 @@
       "screenId": "M2L3-S08",
       "lessonId": "M2-L3",
       "lessonTitle": "Probability Distributions",
-      "title": "Distribution Selection Matrix (`INT-M2-L3-03`)",
+      "title": "Distribution Selection Matrix",
       "markdown": "- จับคู่โจทย์โรงงาน 6 สถานการณ์ให้ตรงกับการแจกแจง (Normal vs Binomial vs Poisson vs Non-normal/Skewed)",
       "interactiveIds": [
         "INT-M2-L3-03"
