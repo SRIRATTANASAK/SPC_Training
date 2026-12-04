@@ -87,7 +87,7 @@
       "lessonId": "M6-L1",
       "lessonTitle": "Variable Data Control Charts",
       "title": "Variable Data Foundation & Subgroup Size Branches",
-      "markdown": "- **Variable Data (ข้อมูลต่อเนื่องที่วัดค่าได้):** เช่น ความยาว (`mm`), แรงบิด (`N·m`), อุณหภูมิ (`°C`), ความต้านทาน (`Ω`), ความหยาบผิว ($R_a$) — ให้ข้อมูลเชิงปริมาณละเอียดกว่า Attribute มาก ใช้ Sample Size น้อยก็เห็น Drift ชัด\n- **คำถามเดียวสำหรับสาย Variable Chart — \"Rational Subgroup Size (`n`) เท่ากับเท่าไร?\"**\n  - **`n = 1`** (วัดทีละ 1 ค่าต่อช่วงเวลา/Batch) → ใช้ **`I-MR` Chart**\n  - **`n = 2–10`** (แนะนำหน้างานจริง `n = 3–5`) → ใช้ **$\\bar{X}$-$R$ Chart**\n  - **`n > 10`** (กลุ่มตัวอย่างขนาดใหญ่ / Automated Inspection) → ใช้ **$\\bar{X}$-$S$ Chart**",
+      "markdown": "- **Variable Data (ข้อมูลต่อเนื่องที่วัดค่าได้):** เช่น ความยาว (`mm`), แรงบิด (`N·m`), อุณหภูมิ (`°C`), ความต้านทาน (`Ω`), ความหยาบผิว ($R_a$) — ให้ข้อมูลเชิงปริมาณละเอียดกว่า Attribute มาก ใช้ Sample Size น้อยก็เห็น Drift ชัด\n- **คำถามเดียวสำหรับสาย Variable Chart — \"Rational Subgroup Size (`n`) เท่ากับเท่าไร?\"**\n  - **`n = 1`** (วัดทีละ 1 ค่าต่อช่วงเวลา/Batch) → ใช้ **`I-MR` Chart**\n  - **`n = 2–10`** (มักใช้ `n = 3–5` ในงานจริง · ไม่ใช่ข้อบังคับ) → ใช้ **$\\bar{X}$-$R$ Chart**\n  - **`n > 10`** (กลุ่มตัวอย่างขนาดใหญ่ / Automated Inspection) → ใช้ **$\\bar{X}$-$S$ Chart**",
       "interactiveIds": [],
       "assetIds": [
         "AST-M6-002"
@@ -131,7 +131,7 @@
       "lessonId": "M6-L1",
       "lessonTitle": "Variable Data Control Charts",
       "title": "$\\bar{X}$-$R$ Chart (`n = 2–10`, Recommended `n = 3–5`)",
-      "markdown": "- **พระเอกตลอดกาลในโรงงาน (`n = 2–10`):**\n  - ใช้ **Sample Range ($R = X_{\\max} - X_{\\min}$)** ประเมินความแปรปรวนภายในกลุ่ม คำนวณง่ายหน้าเครื่องจักรแม้ไม่ต้องพึ่งคอมพิวเตอร์\n  - แม่นยำเทียบเท่า SD เมื่อ `n <= 10` (AIAG แนะนำ **`n = 4` หรือ `5`** เพื่อใช้ประโยชน์จาก CLT และคง Within-group Homogeneity)\n- **ตัวอย่างงานจริง:** เส้นผ่านศูนย์กลางเพลา CNC `5` ชิ้น/ชั่วโมง, น้ำหนักชิ้นงานพลาสติกจาก Cavity เดียวกัน `4` ชิ้น/รอบ, แรงกดปั๊มโลหะ Stamping `5` ชิ้น/ชม.\n- **สูตร (ทบทวนจาก M5):** $\\text{UCL}_{\\bar{X}}/\\text{LCL}_{\\bar{X}} = \\bar{\\bar{x}} \\pm A_2\\bar{R}$, $\\text{UCL}_R = D_4\\bar{R}$, $\\text{LCL}_R = D_3\\bar{R}$ (`D3 = 0` เมื่อ `n <= 6`)",
+      "markdown": "- **พระเอกตลอดกาลในโรงงาน (`n = 2–10`):**\n  - ใช้ **Sample Range ($R = X_{\\max} - X_{\\min}$)** ประเมินความแปรปรวนภายในกลุ่ม คำนวณง่ายหน้าเครื่องจักรแม้ไม่ต้องพึ่งคอมพิวเตอร์\n  - แม่นยำเทียบเท่า SD เมื่อ `n <= 10` (มักใช้ **`n = 4` หรือ `5`** เป็นค่าทั่วไป เพื่อใช้ประโยชน์จาก CLT และคง Within-group Homogeneity · ไม่ใช่ข้อบังคับ)\n- **ตัวอย่างงานจริง:** เส้นผ่านศูนย์กลางเพลา CNC `5` ชิ้น/ชั่วโมง, น้ำหนักชิ้นงานพลาสติกจาก Cavity เดียวกัน `4` ชิ้น/รอบ, แรงกดปั๊มโลหะ Stamping `5` ชิ้น/ชม.\n- **สูตร (ทบทวนจาก M5):** $\\text{UCL}_{\\bar{X}}/\\text{LCL}_{\\bar{X}} = \\bar{\\bar{x}} \\pm A_2\\bar{R}$, $\\text{UCL}_R = D_4\\bar{R}$, $\\text{LCL}_R = D_3\\bar{R}$ (`D3 = 0` เมื่อ `n <= 6`)",
       "interactiveIds": [],
       "assetIds": [
         "AST-M6-004"
@@ -153,7 +153,7 @@
       "lessonId": "M6-L1",
       "lessonTitle": "Variable Data Control Charts",
       "title": "$\\bar{X}$-$S$ Chart (`n > 10`, Standard Deviation Chart)",
-      "markdown": "- **ทำไมเมื่อ `n > 10` จึงห้ามใช้ $R$ Chart แต่ต้องเปลี่ยนเป็น $\\bar{X}$-$S$ Chart?**\n  - ค่า **Range ($R$)** ใช้เพียงข้อมูล **ค่ามากสุดและน้อยสุด (`2` ตัว)** โดย **ทิ้งข้อมูลตัวเลขตรงกลางทั้งหมด!**\n  - เมื่อ `n = 15` หรือ `n = 25` ค่า `R` จะสูญเสีย **Statistical Efficiency** อย่างรุนแรงและไวต่อ Outlier แค่ตัวเดียว!\n- **สูตรมาตรฐานของ $\\bar{X}$-$S$ Chart (ใช้ Sample SD: $S_i$):**\n  $$\\text{CL}_{\\bar{X}} = \\bar{\\bar{x}}, \\quad \\text{UCL}_{\\bar{X}}/\\text{LCL}_{\\bar{X}} = \\bar{\\bar{x}} \\pm A_3\\bar{S}$$\n  $$\\text{CL}_S = \\bar{S}, \\quad \\text{UCL}_S = B_4\\bar{S}, \\quad \\text{LCL}_S = B_3\\bar{S} \\quad (\\text{และ } \\hat{\\sigma} = \\bar{S}/c_4)$$\n- **ข้อสังเกต:** เมื่อ `n >= 6` ค่า **`B3 > 0`** แล้ว! (เช่น `n = 15`: $A_3 = 0.789, B_3 = 0.428, B_4 = 1.572, c_4 = 0.9823$) และใน Variation Chart เมื่อ $B_3 = 0$ (ที่ $n \\le 5$) `LCL_S = 0` ก็ไม่จำเป็นต้องตั้งกฎเช็ก `< LCL_S` เช่นกัน!",
+      "markdown": "- **ทำไมเมื่อ `n > 10` แนวปฏิบัติทั่วไปจึงเปลี่ยนไปใช้ $\\bar{X}$-$S$ Chart แทน $R$ Chart?**\n  - ค่า **Range ($R$)** ใช้เพียงข้อมูล **ค่ามากสุดและน้อยสุด (`2` ตัว)** โดย **ทิ้งข้อมูลตัวเลขตรงกลางทั้งหมด!**\n  - เมื่อ `n = 15` หรือ `n = 25` ค่า `R` จะสูญเสีย **Statistical Efficiency** อย่างรุนแรงและไวต่อ Outlier แค่ตัวเดียว!\n- **สูตรมาตรฐานของ $\\bar{X}$-$S$ Chart (ใช้ Sample SD: $S_i$):**\n  $$\\text{CL}_{\\bar{X}} = \\bar{\\bar{x}}, \\quad \\text{UCL}_{\\bar{X}}/\\text{LCL}_{\\bar{X}} = \\bar{\\bar{x}} \\pm A_3\\bar{S}$$\n  $$\\text{CL}_S = \\bar{S}, \\quad \\text{UCL}_S = B_4\\bar{S}, \\quad \\text{LCL}_S = B_3\\bar{S} \\quad (\\text{และ } \\hat{\\sigma} = \\bar{S}/c_4)$$\n- **ข้อสังเกต:** เมื่อ `n >= 6` ค่า **`B3 > 0`** แล้ว! (เช่น `n = 15`: $A_3 = 0.789, B_3 = 0.428, B_4 = 1.572, c_4 = 0.9823$) และใน Variation Chart เมื่อ $B_3 = 0$ (ที่ $n \\le 5$) `LCL_S = 0` ก็ไม่จำเป็นต้องตั้งกฎเช็ก `< LCL_S` เช่นกัน!",
       "interactiveIds": [],
       "assetIds": [
         "AST-M6-005"
@@ -239,7 +239,7 @@
       "lessonId": "M6-L2",
       "lessonTitle": "Attribute Control Charts",
       "title": "When & Why We Use Attribute Control Charts",
-      "markdown": "- **Attribute Data (ข้อมูลนับจำนวน/คุณลักษณะ):** ใช้เมื่อวัดเป็นตัวเลขต่อเนื่องไม่ได้หรือไม่คุ้ม เช่น การตรวจรอยขีดข่วนด้วยสายตา (Visual Check), ชิ้นงานร้าว/บิ่น, Go/No-Go Gauge, จำนวน Error บนแผ่น PCB\n- **ข้อแลกเปลี่ยนที่ต้องรู้:**\n  - ข้อดี: เก็บข้อมูลเร็ว ใช้ข้อมูล Audit เดิมที่มีในโรงงานได้ทันที\n  - ข้อจำกัด: **ต้องใช้ Sample Size ใหญ่กว่า Variable Chart มาก** (`n = 50–200+` ชิ้นต่อจุด) เพื่อให้เห็นค่าเฉลี่ยและจับจุดผิดปกติได้!",
+      "markdown": "- **Attribute Data (ข้อมูลนับจำนวน/คุณลักษณะ):** ใช้เมื่อวัดเป็นตัวเลขต่อเนื่องไม่ได้หรือไม่คุ้ม เช่น การตรวจรอยขีดข่วนด้วยสายตา (Visual Check), ชิ้นงานร้าว/บิ่น, Go/No-Go Gauge, จำนวน Error บนแผ่น PCB\n- **ข้อแลกเปลี่ยนที่ต้องรู้:**\n  - ข้อดี: เก็บข้อมูลเร็ว ใช้ข้อมูล Audit เดิมที่มีในโรงงานได้ทันที\n  - ข้อจำกัด: **มักต้องใช้ Sample Size ใหญ่กว่า Variable Chart มาก** (ในทางปฏิบัติหลายสิบถึงหลายร้อยชิ้นต่อจุด) เพื่อให้เห็นค่าเฉลี่ยและจับจุดผิดปกติได้!",
       "interactiveIds": [],
       "assetIds": [
         "AST-M6-007"
@@ -327,7 +327,7 @@
       "lessonId": "M6-L2",
       "lessonTitle": "Attribute Control Charts",
       "title": "Attribute Zero-Bounds (`LCL < 0`) & High-Volume Overdispersion",
-      "markdown": "- **เชื่อมโยงกฎ Zero-Bound จาก Module 5 (`M5L4-S04`):**\n  - บน `p, np, c, u` Chart สัดส่วนหรือจำนวนจุดเสียมีค่าต่ำสุดคือ **`0`** (ไม่มีทางติดลบ!)\n  - เมื่อคำนวณได้ **`LCL < 0` (พบบ่อยมากเมื่อ % เสียต่ำ!)** → `LCL` ที่ติดลบ **ไม่ Valid** ต้องปัดเป็น **`LCL = 0`** (และไม่ตั้ง Rule เช็ก `< LCL` — คุมเฉพาะ `> UCL` เว้นแต่ `LCL > 0` จริงๆ ซึ่งถ้าจุดตก `< LCL` แปลว่าอาจเป็น **Improvement น่าดีใจ** หรือ **คนตรวจหลุดเกณฑ์!**)\n- **ระวังกับดัก Big-$n$ Overdispersion:** ในโรงงานยุคใหม่ที่ตรวจหลายหมื่นชิ้นต่อวัน (`n` ใหญ่มาก), `p` และ `u` Chart แบบดั้งเดิมอาจแคบจนเกิด False Alarm บ่อยผิดปกติ (เพราะ Overdispersion) — ในกรณีนี้มาตรฐานสากลแนะนำใช้ **Laney `p'` / Laney `u'` Chart** เพื่อปรับ Scaling ของความแปรปรวนตามข้อมูลจริง!",
+      "markdown": "- **เชื่อมโยงกฎ Zero-Bound จาก Module 5 (`M5L4-S04`):**\n  - บน `p, np, c, u` Chart สัดส่วนหรือจำนวนจุดเสียมีค่าต่ำสุดคือ **`0`** (ไม่มีทางติดลบ!)\n  - เมื่อคำนวณได้ **`LCL < 0` (พบบ่อยมากเมื่อ % เสียต่ำ!)** → `LCL` ที่ติดลบ **ไม่ Valid** ต้องปัดเป็น **`LCL = 0`** (และไม่ตั้ง Rule เช็ก `< LCL` — คุมเฉพาะ `> UCL` เว้นแต่ `LCL > 0` จริงๆ ซึ่งถ้าจุดตก `< LCL` แปลว่าอาจเป็น **Improvement น่าดีใจ** หรือ **คนตรวจหลุดเกณฑ์!**)\n- **ระวังกับดัก Big-$n$ Overdispersion:** ในโรงงานยุคใหม่ที่ตรวจหลายหมื่นชิ้นต่อวัน (`n` ใหญ่มาก), `p` และ `u` Chart แบบดั้งเดิมอาจแคบจนเกิด False Alarm บ่อยผิดปกติ (เพราะ Overdispersion) — ในกรณีนี้วิธีที่นิยมใช้คือ **Laney `p'` / Laney `u'` Chart** เพื่อปรับ Scaling ของความแปรปรวนตามข้อมูลจริง!",
       "interactiveIds": [],
       "assetIds": [
         "AST-M6-011"
@@ -391,7 +391,7 @@
       "lessonId": "M6-L3",
       "lessonTitle": "Control Chart Selection Matrix",
       "title": "Master 3-Step Control Chart Decision Tree",
-      "markdown": "- **ถาม 3 คำถามจบ เลือกได้ครบทั้ง 7 Control Charts มาตรฐาน:**\n  1. **Step 1 — ข้อมูลเป็นแบบใด?**\n     - วัดค่าต่อเนื่องมีหน่วย (`mm, °C, g, N·m, Ω`) → ไปสาย **Variable**\n     - นับ Pass/Fail หรือจำนวนตำหนิ → ไปสาย **Attribute**\n  2. **Step 2 — โครงสร้างการนับ / ขนาด Subgroup:**\n     - *สาย Variable:* Subgroup Size `n` เท่าไร? → **`n = 1` (`I-MR`)** | **`n = 2–10` ($\\bar{X}$-$R$)** | **`n > 10` ($\\bar{X}$-$S$)**\n     - *สาย Attribute:* นับ **\"ชิ้นเสีย (Defective)\"** หรือ **\"จุดตำหนิ (Defect)\"**?\n  3. **Step 3 — ขนาดกลุ่มตัวอย่างคงที่หรือไม่? *(สำหรับ Attribute)***\n     - *Defective:* `n` คงที่ (`np` หรือ `p`) vs **`n` ไม่คงที่ (`p` เท่านั้น)**\n     - *Defect:* ขนาดพื้นที่/หน่วยคงที่ (`c` หรือ `u`) vs **ไม่คงที่ (`u` เท่านั้น)**",
+      "markdown": "- **ถาม 3 คำถามจบ เลือกได้ครบทั้ง 7 Control Charts มาตรฐาน:**\n  1. **Step 1 — ข้อมูลเป็นแบบใด?**\n     - วัดค่าต่อเนื่องมีหน่วย (`mm, °C, g, N·m, Ω`) → ไปสาย **Variable**\n     - นับ Pass/Fail หรือจำนวนตำหนิ → ไปสาย **Attribute**\n  2. **Step 2 — โครงสร้างการนับ / ขนาด Subgroup:**\n     - *สาย Variable:* Subgroup Size `n` เท่าไร? → **`n = 1` (`I-MR`)** | **`n = 2–10` ($\\bar{X}$-$R$)** | **`n > 10` ($\\bar{X}$-$S$)**\n     - *ข้อยกเว้น:* ถ้า `n > 10` แต่ข้อมูลมาจาก **คนละจุด/คนละ stream** (เช่น 16 จุดบนแผ่นเดียว หรือ 12 หัวเครื่อง) → ใช้ **`I-MR` แยกราย stream** แทน $\\bar{X}$-$S$\n     - *สาย Attribute:* นับ **\"ชิ้นเสีย (Defective)\"** หรือ **\"จุดตำหนิ (Defect)\"**?\n  3. **Step 3 — ขนาดกลุ่มตัวอย่างคงที่หรือไม่? *(สำหรับ Attribute)***\n     - *Defective:* `n` คงที่ (`np` หรือ `p`) vs **`n` ไม่คงที่ (`p` เท่านั้น)**\n     - *Defect:* ขนาดพื้นที่/หน่วยคงที่ (`c` หรือ `u`) vs **ไม่คงที่ (`u` เท่านั้น)**",
       "interactiveIds": [],
       "assetIds": [
         "AST-M6-012"
@@ -435,7 +435,7 @@
       "lessonId": "M6-L3",
       "lessonTitle": "Control Chart Selection Matrix",
       "title": "Top 5 Chart-Selection Mistakes in Real Factories",
-      "markdown": "1. **เอา $\\bar{X}$-$R$ ไปจับข้อมูล `n = 1` โดยแอบจัด 5 ชั่วโมงมารวมกันเป็น 1 Subgroup!** → ผิด Rational Subgroup (ทำให้ R บวมข้ามกะ) ต้องใช้ `I-MR`\n2. **ใช้ $\\bar{X}$-$R$ กับ `n = 20`** → Range ใช้แค่ Max–Min โยนข้อมูล 18 ตัวกลางทิ้ง ต้องเปลี่ยนเป็น **$\\bar{X}$-$S$**\n3. **ใช้ `np` หรือ `c` ทั้งที่ยอดผลิต/ยอดตรวจแต่ละวันไม่เท่ากัน** → วันไหนผลิตเยอะจุดจะพุ่งทะลุ UCL หลอก! ต้องใช้ **`p`** หรือ **`u`**\n4. **นับจำนวนจุดตำหนิหลายจุดต่อชิ้น แต่จับไปใส่ `np` หรือ `p` Chart** → ค่ารวมเกิน `100%` ทันที! ถ้านับตำหนิต่อหน่วยต้องใช้ **`c` / `u`**\n5. **ไม่รู้ความสำคัญของ Variable over Attribute:** วัดขนาดด้วย Vernier ได้เป็นตัวเลข (`mm`) แต่กลับบันทึกแค่ Pass/Fail ไปลง `p Chart` → สูญเสียความไวในการเตือนล่วงหน้ามหาศาล!",
+      "markdown": "1. **เอา $\\bar{X}$-$R$ ไปจับข้อมูล `n = 1` โดยแอบจัด 5 ชั่วโมงมารวมกันเป็น 1 Subgroup!** → ผิด Rational Subgroup (ทำให้ R บวมข้ามกะ) ต้องใช้ `I-MR`\n2. **ใช้ $\\bar{X}$-$R$ กับ `n = 20`** → Range ใช้แค่ Max–Min โยนข้อมูล 18 ตัวกลางทิ้ง จึงมักใช้ **$\\bar{X}$-$S$** แทน\n3. **ใช้ `np` หรือ `c` ทั้งที่ยอดผลิต/ยอดตรวจแต่ละวันไม่เท่ากัน** → วันไหนผลิตเยอะจุดจะพุ่งทะลุ UCL หลอก! ต้องใช้ **`p`** หรือ **`u`**\n4. **นับจำนวนจุดตำหนิหลายจุดต่อชิ้น แต่จับไปใส่ `np` หรือ `p` Chart** → ค่ารวมเกิน `100%` ทันที! ถ้านับตำหนิต่อหน่วยต้องใช้ **`c` / `u`**\n5. **ไม่รู้ความสำคัญของ Variable over Attribute:** วัดขนาดด้วย Vernier ได้เป็นตัวเลข (`mm`) แต่กลับบันทึกแค่ Pass/Fail ไปลง `p Chart` → สูญเสียความไวในการเตือนล่วงหน้ามหาศาล!",
       "interactiveIds": [],
       "assetIds": [
         "AST-M6-014"
@@ -521,7 +521,7 @@
       "lessonId": "M6-L4",
       "lessonTitle": "Workshop — 10 Real Factory Scenarios & Calculation",
       "title": "Workshop Part A Solution: Scenarios 1–5",
-      "markdown": "1. **SCEN-01 (Chemical Bath Temp, 1 reading/4hr):** Variable, `n = 1` → **`I-MR Chart`**\n2. **SCEN-02 (CNC Shaft OD, 5 parts/hr):** Variable, `n = 5` (`2–10`) → **$\\bar{X}$-$R$ Chart**\n3. **SCEN-03 (Wafer Oxide Thickness, 16 จุดต่อแผ่น):** Variable → **`I-MR Chart`** — I-MR ของค่าเฉลี่ยต่อ wafer + chart ความแปรปรวนภายใน wafer แยกต่างหาก — 16 จุดบนแผ่นเดียวไม่ใช่ subgroup ของ X̄–S (ISQC)\n4. **SCEN-04 (PCB Solder Defects, 8–20 panels varying):** Attribute Defects, Varying Size → **`u Chart`**\n5. **SCEN-05 (Fixed 100 Motors/Shift Pass/Fail count):** Attribute Defective, Constant `n = 100` → **`np Chart`** *(หรือ `p` ก็ได้ แต่ `np` อ่านง่ายตรงๆ)*",
+      "markdown": "1. **SCEN-01 (Chemical Bath Temp, 1 reading/4hr):** Variable, `n = 1` → **`I-MR Chart`**\n2. **SCEN-02 (CNC Shaft OD, 5 parts/hr):** Variable, `n = 5` (`2–10`) → **$\\bar{X}$-$R$ Chart**\n3. **SCEN-03 (Wafer Oxide Thickness, 16 จุดต่อแผ่น):** Variable → **`I-MR Chart`** — ใช้ I-MR ของค่าเฉลี่ยต่อ wafer และแยก chart ความแปรปรวนภายใน wafer — 16 จุดบนแผ่นเดียวเป็นคนละตำแหน่ง จึงไม่รวมเป็น subgroup ของ X̄–S\n4. **SCEN-04 (PCB Solder Defects, 8–20 panels varying):** Attribute Defects, Varying Size → **`u Chart`**\n5. **SCEN-05 (Fixed 100 Motors/Shift Pass/Fail count):** Attribute Defective, Constant `n = 100` → **`np Chart`** *(หรือ `p` ก็ได้ แต่ `np` อ่านง่ายตรงๆ)*",
       "interactiveIds": [],
       "assetIds": [
         "AST-M6-015"
@@ -543,7 +543,7 @@
       "lessonId": "M6-L4",
       "lessonTitle": "Workshop — 10 Real Factory Scenarios & Calculation",
       "title": "Workshop Part A Solution: Scenarios 6–10",
-      "markdown": "6. **SCEN-06 (Incoming Brackets % Defective, Lot `n = 80..250`):** Attribute Defective, Varying `n` → **`p Chart`**\n7. **SCEN-07 (Paint Scratches per 1 Car Body, fixed 1 car):** Attribute Defects, Fixed Unit → **`c Chart`**\n8. **SCEN-08 (Destructive Weld Pull-Force, 1 part/shift):** Variable, `n = 1` → **`I-MR Chart`**\n9. **SCEN-09 (12-Spindle Hole Size, 12 หัว หัวละ 1 ค่า ทุก 2 ชม.):** Variable → **`I-MR Chart`** — I-MR แยกราย Spindle (หรือ Group Chart) — ห้ามรวม 12 หัวเป็น subgroup เดียว เพราะเป็นคนละ stream (AIAG; ISQC)\n10. **SCEN-10 (Plastic Cover Weight, 4 parts/hr same group):** Variable, `n = 4` (`2–10`) → **$\\bar{X}$-$R$ Chart**",
+      "markdown": "6. **SCEN-06 (Incoming Brackets % Defective, Lot `n = 80..250`):** Attribute Defective, Varying `n` → **`p Chart`**\n7. **SCEN-07 (Paint Scratches per 1 Car Body, fixed 1 car):** Attribute Defects, Fixed Unit → **`c Chart`**\n8. **SCEN-08 (Destructive Weld Pull-Force, 1 part/shift):** Variable, `n = 1` → **`I-MR Chart`**\n9. **SCEN-09 (12-Spindle Hole Size, 12 หัว หัวละ 1 ค่า ทุก 2 ชม.):** Variable → **`I-MR Chart`** — I-MR แยกราย Spindle (หรือ Group Chart) — ไม่รวม 12 หัวเป็น subgroup เดียว เพราะเป็นคนละ stream\n10. **SCEN-10 (Plastic Cover Weight, 4 parts/hr same group):** Variable, `n = 4` (`2–10`) → **$\\bar{X}$-$R$ Chart**",
       "interactiveIds": [],
       "assetIds": [
         "AST-M6-016"
@@ -587,7 +587,7 @@
       "lessonId": "M6-L4",
       "lessonTitle": "Workshop — 10 Real Factory Scenarios & Calculation",
       "title": "Workshop Part B Solution: Staircase Limits & OOC Lots",
-      "markdown": "- **`p` Chart (Defective Parts, `∑d = 80 / ∑n = 2,835`):**\n  - Center Line $\\bar{p} = 0.02822$ (`2.82%`)\n  - **เงื่อนไขก่อนใช้ `p` Chart:** ควรให้ $n\\bar{p} \\ge 5$ (AIAG; IGNOU: $nP > 5$ และ $nQ > 5$) — ข้อมูลชุดนี้ $n\\bar{p} \\approx 2.8$–$5.1$ ผ่านเพียง **1 จาก 20 lot** เส้น `p` Chart จึงเป็น **ค่าประมาณหยาบ**\n  - **Zero-Bound Check:** `LCL_p` Raw ของทุก Lot (`20/20`) คำนวณได้ติดลบ (`-0.0215` ถึง `-0.0088`) → ไม่ Valid ทั้งหมด ให้ปัดเป็น **`LCL = 0`**!\n  - **Out-of-Control Signal:** **`LOT-12`** (`n = 150, d = 14 → p = 0.0933 > UCL_p = 0.0688`) → Revised $\\bar{p}$ หลังตัด `LOT-12` = **`0.02458` (`2.46%`)**\n- **`u` Chart (Defects per Unit, `∑c = 183 / ∑n = 2,835`):**\n  - Center Line $\\bar{u} = 0.06455$ จุด/ชิ้น\n  - **Out-of-Control Signal:** **`LOT-17`** (`n = 140, c = 24 → u = 0.1714 > UCL_u = 0.1290`) — **น่าทึ่ง:** ใน `LOT-17` มีชิ้นเสียเพียง 4 ชิ้น (`2.86%` ผ่าน `p Chart`!) แต่แต่ละชิ้นกลับมีรอยตำหนิเฉลี่ยถึง 6 จุด จน **`u` Chart จับเจอทันที!** ดูเฉลยครบใน [07_workshop_guide.md](07_workshop_guide.md)",
+      "markdown": "- **`p` Chart (Defective Parts, `∑d = 80 / ∑n = 2,835`):**\n  - Center Line $\\bar{p} = 0.02822$ (`2.82%`)\n  - **เงื่อนไขก่อนใช้ `p` Chart:** เงื่อนไขที่นิยมใช้คือ $n\\bar{p} \\ge 5$ และ $n\\bar{q} \\ge 5$ — ข้อมูลชุดนี้ $n\\bar{p} \\approx 2.8$–$5.1$ ผ่านเพียง **1 จาก 20 lot** เส้น `p` Chart จึงเป็น **ค่าประมาณหยาบ**\n  - **Zero-Bound Check:** `LCL_p` Raw ของทุก Lot (`20/20`) คำนวณได้ติดลบ (`-0.0215` ถึง `-0.0088`) → ไม่ Valid ทั้งหมด ให้ปัดเป็น **`LCL = 0`**!\n  - **Out-of-Control Signal:** **`LOT-12`** (`n = 150, d = 14 → p = 0.0933 > UCL_p = 0.0688`) → Revised $\\bar{p}$ หลังตัด `LOT-12` = **`0.02458` (`2.46%`)**\n- **`u` Chart (Defects per Unit, `∑c = 183 / ∑n = 2,835`):**\n  - Center Line $\\bar{u} = 0.06455$ จุด/ชิ้น\n  - **Out-of-Control Signal:** **`LOT-17`** (`n = 140, c = 24 → u = 0.1714 > UCL_u = 0.1290`) — **น่าทึ่ง:** ใน `LOT-17` มีชิ้นเสียเพียง 4 ชิ้น (`2.86%` ผ่าน `p Chart`!) แต่แต่ละชิ้นกลับมีรอยตำหนิเฉลี่ยถึง 6 จุด จน **`u` Chart จับเจอทันที!** ดูเฉลยครบใน [07_workshop_guide.md](07_workshop_guide.md)",
       "interactiveIds": [],
       "assetIds": [
         "AST-M6-017"
