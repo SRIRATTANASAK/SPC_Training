@@ -340,7 +340,7 @@ export const AstM4018WorkshopAnimation: React.FC = () => {
     <div className="rounded-xl border border-teal-500/40 bg-slate-50 dark:bg-slate-900/70 p-4 space-y-3">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div className="text-sm font-bold text-teal-700 dark:text-teal-300">
-          Workshop & Solution: ข้อมูล 14 กลุ่มย่อย (SG-01..14)
+          Workshop & Solution: ข้อมูล 20 กลุ่มย่อย (SG-01..20)
         </div>
         <div className="flex gap-2">
           <button
@@ -348,29 +348,29 @@ export const AstM4018WorkshopAnimation: React.FC = () => {
             onClick={() => setPhase('raw')}
             className={`px-3 py-1 rounded-lg text-xs font-semibold ${phase === 'raw' ? 'bg-rose-600 text-white' : 'bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-200'}`}
           >
-            1. ข้อมูลดิบ (รวม SG-07)
+            1. ข้อมูลดิบ (20 กลุ่ม)
           </button>
           <button
             type="button"
             onClick={() => setPhase('cleaned')}
             className={`px-3 py-1 rounded-lg text-xs font-semibold ${phase === 'cleaned' ? 'bg-emerald-600 text-white' : 'bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-200'}`}
           >
-            2. หลังตัด SG-07 (เฉลย)
+            2. หลังตัด 6 กลุ่มที่หลุดเส้น (เหลือ 14)
           </button>
         </div>
       </div>
       {phase === 'raw' ? (
         <div className="p-3 rounded-lg bg-rose-50 dark:bg-rose-950/30 border border-rose-300 text-xs space-y-1">
-          <div className="font-bold text-rose-700 dark:text-rose-300">พบจุดนอกเส้นควบคุมที่ SG-07!</div>
+          <div className="font-bold text-rose-700 dark:text-rose-300">พบจุดนอกเส้นควบคุม 6 กลุ่ม: SG-07, SG-15, SG-16, SG-18, SG-19, SG-20</div>
           <p className="text-slate-600 dark:text-slate-300">
-            ไม่สามารถใช้ค่า Cpk/Ppk สรุปผลถาวรได้ทันที ต้องสืบหา Special Cause ที่ SG-07 ก่อน
+            ไม่สามารถใช้ค่า Cpk/Ppk สรุปผลถาวรได้ทันที (Gate 2 ไม่ผ่าน) ต้องสืบหา Special Cause ของทั้ง 6 กลุ่มก่อน
           </p>
         </div>
       ) : (
         <div className="p-3 rounded-lg bg-emerald-50 dark:bg-emerald-950/30 border border-emerald-300 text-xs space-y-1">
-          <div className="font-bold text-emerald-700 dark:text-emerald-300">ผลคำนวณหลังตัด SG-07: Cpk = 1.83 | Ppk = 1.93</div>
+          <div className="font-bold text-emerald-700 dark:text-emerald-300">ผลคำนวณหลังตัดทั้ง 6 กลุ่ม: Cp = 1.94 | Cpk = 1.89 | Pp = 2.06 | Ppk = 2.01</div>
           <p className="text-slate-600 dark:text-slate-300">
-            หมายเหตุ: เหลือ 13–14 กลุ่ม (น้อยกว่า 25 กลุ่ม) จึงต้องรายงานเป็น <strong>ค่าเบื้องต้น (Preliminary)</strong> เท่านั้น
+            หมายเหตุ: เหลือ 14 กลุ่ม (น้อยกว่า 25 กลุ่ม) จึงต้องรายงานเป็น <strong>ค่าเบื้องต้น (Preliminary)</strong> เท่านั้น
           </p>
         </div>
       )}
