@@ -64,7 +64,7 @@
       "lessonId": "M8-L1",
       "lessonTitle": "Out of Control Action Plan (OCAP)",
       "title": "Welcome: When the Alarm Rings, What Happens Next?",
-      "markdown": "- **จากสัญญาณเตือนสู่การปิดปัญหาถาวร:** ใน Module 7 เราเรียนรู้วิธีวาง SPC ลงสายการผลิตและสร้าง Reaction Plan / 3-Tier Escalation แล้ว — แต่เมื่อปัญหาถูกส่งต่อเข้าสู่ **Tier 2 / Tier 3 (`OCAP`)** คำถามสำคัญคือ *\"เราจะสืบค้นและกำจัดต้นตออย่างไรไม่ให้ของเสียกลับมาเป็นซ้ำอีก?\"*\n- **มาตรฐานที่เชื่อมโยง:** **AIAG SPC (Chapter I — การปฏิบัติต่อสาเหตุ)** และ **JEDEC `JESD557C`** (เอกสาร **OCAP**, สืบ **Root Cause** และ **Corrective Action** ตามความเหมาะสม)\n- **วัตถุประสงค์การเรียนรู้ประจำ Module 8:**\n  1. ออกแบบและดำเนินการตาม **5-Gate Out of Control Action Plan (`OCAP`)**\n  2. ใช้ **7 QC Tools** ร่วมกับ Control Chart เพื่อแยกชั้น (`Stratify`), จัดลำดับ (`Pareto`), ระดมสาเหตุ (`Fishbone`), และพิสูจน์ความสัมพันธ์ (`Scatter`)\n  3. วิเคราะห์ต้นตอเชิงลึกด้วย **3-Legged 5 Why**, **Is/Is-Not Matrix**, **Fault Tree Analysis (`FTA`)**, และป้องกันซ้ำด้วย **Poka-Yoke**\n  4. ปิดวงจรแก้ปัญหาด้วย **PDCA / Kaizen / DMAIC / 8D** พร้อมพิสูจน์ผลบนกราฟ SPC (`Before vs After`) จากชุดข้อมูลโรงงานจริง",
+      "markdown": "- **จากสัญญาณเตือนสู่การปิดปัญหาถาวร:** ใน Module 7 เราเรียนรู้วิธีวาง SPC ลงสายการผลิตและสร้าง Reaction Plan / 3-Tier Escalation แล้ว — แต่เมื่อปัญหาถูกส่งต่อเข้าสู่ **Tier 2 / Tier 3 (`OCAP`)** คำถามสำคัญคือ *\"เราจะสืบค้นและกำจัดต้นตออย่างไรไม่ให้ของเสียกลับมาเป็นซ้ำอีก?\"*\n- **มาตรฐานที่เชื่อมโยง:** **JEDEC `JESD557C` §5.4** กำหนดให้มีแผนปฏิบัติเมื่อกระบวนการออกนอกการควบคุม (*out-of-control corrective action plan* — หลักสูตรนี้เรียกสั้น ๆ ว่า **OCAP**) และให้สืบ **Root Cause** พร้อม **Corrective Action** ตามความเหมาะสม\n- **วัตถุประสงค์การเรียนรู้ประจำ Module 8:**\n  1. ออกแบบและดำเนินการตาม **5-Gate Out of Control Action Plan (`OCAP`)**\n  2. ใช้ **7 QC Tools** ร่วมกับ Control Chart เพื่อแยกชั้น (`Stratify`), จัดลำดับ (`Pareto`), ระดมสาเหตุ (`Fishbone`), และพิสูจน์ความสัมพันธ์ (`Scatter`)\n  3. วิเคราะห์ต้นตอเชิงลึกด้วย **3-Legged 5 Why**, **Is/Is-Not Matrix**, **Fault Tree Analysis (`FTA`)**, และป้องกันซ้ำด้วย **Poka-Yoke**\n  4. ปิดวงจรแก้ปัญหาด้วย **PDCA / Kaizen / DMAIC / 8D** พร้อมพิสูจน์ผลบนกราฟ SPC (`Before vs After`) จากชุดข้อมูลโรงงานจริง",
       "interactiveIds": [],
       "assetIds": [
         "AST-M8-001",
@@ -87,7 +87,7 @@
       "lessonId": "M8-L1",
       "lessonTitle": "Out of Control Action Plan (OCAP)",
       "title": "Anatomy of OCAP: The 5-Gate Closed-Loop Flow",
-      "markdown": "- **ความหมายของ OCAP (`Out of Control Action Plan`):** แผนผังคำสั่งมาตรฐาน (**Flowchart**) ที่กำหนดขั้นตอนล่วงหน้าว่าเมื่อ Control Chart ส่งสัญญาณผิดปกติ ทีมงานต้องทำอะไรตามลำดับ **ไม่ให้คิดสดหน้าเครื่องจนเกิดการปรับมั่ว (`Tampering`)**:\n  1. **Gate 1 — Detection:** ระบุชนิดสัญญาณ (เช่น `Rule 1 > UCL`, `Trend 6 pts`, `R > UCL_R`, หรือ `Raw Data > Spec`) และลงเวลาเกิดเหตุ\n  2. **Gate 2 — Immediate Containment:** หยุด/Hold (แนวปฏิบัติ) สินค้าในโซนเสี่ยงย้อนหลังถึง **Last Good Subgroup (`100% Backtrack`)** ป้องกันของเสียหลุดไปสถานีถัดไปหรือลูกค้า\n  3. **Gate 3 — Data & Measurement Verification:** ตรวจการคีย์ตัวเลข วัดชิ้นงานเดิมซ้ำ และตรวจเครื่องวัดเบื้องต้น (*ตัด Human/Gage Error ก่อนแตะเครื่องจักร!*)\n  4. **Gate 4 — Root Cause Investigation (`RCA`):** ใช้ **7 QC Tools + 5 Why + FTA** ค้นหา Special Cause ตัวจริง\n  5. **Gate 5 — Corrective Action, Verification & Closure:** แก้ต้นตอ + สร้าง **Poka-Yoke** + เก็บ Confirmation Run พิสูจน์บนกราฟ SPC + อัปเดต `PFMEA / Control Plan`",
+      "markdown": "- **ความหมายของ OCAP ในหลักสูตรนี้:** แผนผังขั้นตอน (**Flowchart**) ที่กำหนดไว้ล่วงหน้าว่าเมื่อ Control Chart ส่งสัญญาณผิดปกติ ทีมงานต้องทำอะไรตามลำดับ **ไม่ให้คิดสดหน้าเครื่องจนเกิดการปรับมั่ว (`Tampering`)** — โครง 5 ประตูด้านล่างเป็นรูปแบบของหลักสูตร อ้างอิงแนวคิดแผนปฏิบัติเมื่อหลุดการควบคุมของ **JEDEC `JESD557C` §5.4**:\n  1. **Gate 1 — Detection:** ระบุชนิดสัญญาณ (เช่น `Rule 1 > UCL`, `Trend 6 pts`, `R > UCL_R`, หรือ `Raw Data > Spec`) และลงเวลาเกิดเหตุ\n  2. **Gate 2 — Immediate Containment:** หยุด/Hold (แนวปฏิบัติ) สินค้าในโซนเสี่ยงย้อนหลังถึง **Last Good Subgroup (`100% Backtrack`)** ป้องกันของเสียหลุดไปสถานีถัดไปหรือลูกค้า\n  3. **Gate 3 — Data & Measurement Verification:** ตรวจการคีย์ตัวเลข วัดชิ้นงานเดิมซ้ำ และตรวจเครื่องวัดเบื้องต้น (*ตัด Human/Gage Error ก่อนแตะเครื่องจักร!*)\n  4. **Gate 4 — Root Cause Investigation (`RCA`):** ใช้ **7 QC Tools + 5 Why + FTA** ค้นหา Special Cause ตัวจริง\n  5. **Gate 5 — Corrective Action, Verification & Closure:** แก้ต้นตอ + สร้าง **Poka-Yoke** + เก็บ Confirmation Run พิสูจน์บนกราฟ SPC + อัปเดต `PFMEA / Control Plan`",
       "interactiveIds": [],
       "assetIds": [
         "AST-M8-002"
@@ -131,7 +131,7 @@
       "lessonId": "M8-L1",
       "lessonTitle": "Out of Control Action Plan (OCAP)",
       "title": "Mapping Control Chart Signatures to Root Cause Direction",
-      "markdown": "- ใช้ลักษณะความผิดปกติบน Control Chart เป็น \"เข็มทิศ\" ชี้ทางสืบค้นก่อนลงมือรื้อเครื่องจักร:\n\n| อาการที่พบบน Control Chart | แนวโน้มสาเหตุระดับกระบวนการ (Likely Special Cause Direction) | จุดแรกที่ต้องตรวจใน OCAP |\n|---|---|---|\n| **Sudden Single Spike** (`Rule 1` จุดเดียว) | คีย์เลขผิด, วัดผิด, ชิ้นงานหล่น/เบี้ยว 1 ชิ้น, เศษโลหะติด Datum ชั่วคราว | Verify การวัด/คีย์ซ้ำ, เป่าลมทำความสะอาด Datum Pin, ตรวจชิ้นนั้น |\n| **Trend / Gradual Drift** (เดินขึ้น/ลง `>= 6` จุด) | มีดกลึง/หินเจียรสึกหรอ, น้ำมันหล่อเย็นร้อนขึ้น, ความดันลม/ไฮดรอลิกค่อยๆ รั่ว | ตรวจคมมีด (`Tool Life`), อุณหภูมิน้ำยา, แรงดันยึดจับ (`Clamp Pressure`) |\n| **Sudden Step Shift** (`>= 7` จุดฝั่งเดียว ตาม AIAG; ISQC ใช้ 8 จุด) | เปลี่ยน Lot วัตถุดิบ, เปลี่ยนกะคนตั้งเครื่อง, เปลี่ยน Offset / Fixture | ตรวจ Event Log: เปลี่ยน Material Coil/Lot, ตรวจ Shift Handover |\n| **Range ($R$ หรือ $S$) ทะลุ `UCL_R`** | เครื่องหลวม (`Fixture/Spindle Clamping`), ผสม Multi-Stream (`Cavity 1–4`), เกจวัดพัง | **หยุดแก้ $\\bar{X}$ ก่อน!** แก้แคลมป์หลวม/สั่น, แยก Stream, เช็ก Gage |\n| **Cyclic (ขึ้น-ลงเป็นจังหวะ)** | อุณหภูมิห้องเปิด-ปิดแอร์เป็นรอบ, แรงดันไฟ/ลมแกว่ง, รอบหมุน Gear/Cam | จับเวลาครบรอบ (Period) เทียบกับวงจรเครื่องกำเนิดพลังงาน/สภาพแวดล้อม |",
+      "markdown": "- ใช้ลักษณะความผิดปกติบน Control Chart เป็น \"เข็มทิศ\" ชี้ทางสืบค้นก่อนลงมือรื้อเครื่องจักร:\n\n| อาการที่พบบน Control Chart | แนวโน้มสาเหตุระดับกระบวนการ (Likely Special Cause Direction) | จุดแรกที่ต้องตรวจใน OCAP |\n|---|---|---|\n| **Sudden Single Spike** (`Rule 1` จุดเดียว) | คีย์เลขผิด, วัดผิด, ชิ้นงานหล่น/เบี้ยว 1 ชิ้น, เศษโลหะติด Datum ชั่วคราว | Verify การวัด/คีย์ซ้ำ, เป่าลมทำความสะอาด Datum Pin, ตรวจชิ้นนั้น |\n| **Trend / Gradual Drift** (เดินขึ้น/ลง `>= 6` จุด) | มีดกลึง/หินเจียรสึกหรอ, น้ำมันหล่อเย็นร้อนขึ้น, ความดันลม/ไฮดรอลิกค่อยๆ รั่ว | ตรวจคมมีด (`Tool Life`), อุณหภูมิน้ำยา, แรงดันยึดจับ (`Clamp Pressure`) |\n| **Shift (run ≥ 7 จุดฝั่งเดียว ตาม AIAG; ISQC ใช้ 8 จุด)** | เปลี่ยน Lot วัตถุดิบ, เปลี่ยนกะคนตั้งเครื่อง, เปลี่ยน Offset / Fixture | ตรวจ Event Log: เปลี่ยน Material Coil/Lot, ตรวจ Shift Handover |\n| **Range ($R$ หรือ $S$) ทะลุ `UCL_R`** | เครื่องหลวม (`Fixture/Spindle Clamping`), ผสม Multi-Stream (`Cavity 1–4`), เกจวัดพัง | **หยุดแก้ $\\bar{X}$ ก่อน!** แก้แคลมป์หลวม/สั่น, แยก Stream, เช็ก Gage |\n| **Cyclic (ขึ้น-ลงเป็นจังหวะ)** | อุณหภูมิห้องเปิด-ปิดแอร์เป็นรอบ, แรงดันไฟ/ลมแกว่ง, รอบหมุน Gear/Cam | จับเวลาครบรอบ (Period) เทียบกับวงจรเครื่องกำเนิดพลังงาน/สภาพแวดล้อม |",
       "interactiveIds": [],
       "assetIds": [
         "AST-M8-004"
@@ -195,7 +195,7 @@
       "lessonId": "M8-L2",
       "lessonTitle": "SPC + 7 QC Tools",
       "title": "Control Chart Tells \"WHEN\", 7 QC Tools Tell \"WHO & WHY\"",
-      "markdown": "- Control Chart (หนึ่งใน **7 QC Tools**) บอกได้แม่นยำว่ากระบวนการผิดปกติ **เมื่อไร (`When`)** และรูปแบบใด (**Mean Shift vs Variance**), แต่ไม่สามารถบอกลึกได้ว่า *เกิดจากชิ้นส่วนใด เครื่องใด กะใด หรือพารามิเตอร์ใด*\n- **การทำงานประสานกัน (`SPC + 6 Other QC Tools`):**\n  - เก็บบันทึกบริบทด้วย **Check Sheet** → แยกกลุ่มด้วย **Stratification** → จัดอันดับผู้ร้ายตัวใหญ่ด้วย **Pareto Chart** → ส่องรูปทรงประชากรด้วย **Histogram** → ระดมสมมติฐานครบด้านด้วย **Fishbone (`4M1E+M`)** → พิสูจน์ความสัมพันธ์ตัวเลขด้วย **Scatter Diagram** → แล้วกลับมายืนยันบน **Control Chart**!",
+      "markdown": "- Control Chart (หนึ่งใน **7 QC Tools**) บอกได้แม่นยำว่ากระบวนการผิดปกติ **เมื่อไร (`When`)** และรูปแบบใด (**Mean Shift vs Variance**), แต่ไม่สามารถบอกลึกได้ว่า *เกิดจากชิ้นส่วนใด เครื่องใด กะใด หรือพารามิเตอร์ใด*\n- **การทำงานประสานกัน (`SPC + 6 Other QC Tools` — ชุดที่ใช้ในหลักสูตรนี้):**\n  - เก็บบันทึกบริบทด้วย **Check Sheet** → แยกกลุ่มด้วย **Stratification** → จัดอันดับผู้ร้ายตัวใหญ่ด้วย **Pareto Chart** → ส่องรูปทรงประชากรด้วย **Histogram** → ระดมสมมติฐานครบด้านด้วย **Fishbone (`4M1E+M`)** → พิสูจน์ความสัมพันธ์ตัวเลขด้วย **Scatter Diagram** → แล้วกลับมายืนยันบน **Control Chart**!",
       "interactiveIds": [],
       "assetIds": [
         "AST-M8-005"
@@ -261,7 +261,7 @@
       "lessonId": "M8-L2",
       "lessonTitle": "SPC + 7 QC Tools",
       "title": "Tools 6–7: Scatter Diagram (`r` Correlation vs Causation) & Control Chart Proof",
-      "markdown": "- **6. Scatter Diagram (แผนภาพการกระจาย):** พล็อตปัจจัยที่สงสัย ($X$) เทียบกับผลผลิต CTQ ($Y$) เพื่อดูทิศทางและความแรงของค่าสัมประสิทธิ์สหสัมพันธ์ **$r \\in [-1, +1]$**:\n  - $|r| \\ge 0.80$: สัมพันธ์เชิงเส้นแข็งแรงมาก (**ตัวการน่าสงสัยสูง!** เช่น `Clamp Pressure` vs `Bore Diameter` $r = -0.996$)\n  - $|r| < 0.30$: ไม่สัมพันธ์เชิงเส้น (เช่น `Coolant Temp` $r = -0.207$ → **ตัดผู้บริสุทธิ์ออก** ไม่ต้องเสียเงินเปลี่ยน Chiller!)\n- **ข้อควรระวัง (Correlation $\\neq$ Causation):** ตัวเลขสองตัวอาจวิ่งตามกันเพราะบังเอิญหรือมีตัวแปรที่ 3 ซ่อนอยู่ (**Spurious Correlation**) — วิศวกรต้องทดสอบยืนยันเชิงฟิสิกส์ (เปิด/ปิดหรือปรับ $X$) และดูผลกลับบน **7. Control Chart** เสมอ!",
+      "markdown": "- **6. Scatter Diagram (แผนภาพการกระจาย):** พล็อตปัจจัยที่สงสัย ($X$) เทียบกับผลผลิต CTQ ($Y$) เพื่อดูทิศทางและความแรงของค่าสัมประสิทธิ์สหสัมพันธ์ **$r \\in [-1, +1]$**:\n  - *(เกณฑ์ประมาณการที่ใช้สอน)* $|r| \\ge 0.80$: สัมพันธ์เชิงเส้นแข็งแรงมาก (**ตัวการน่าสงสัยสูง!** เช่น `Clamp Pressure` vs `Bore Diameter` $r = -0.996$)\n  - $|r| < 0.30$: ไม่สัมพันธ์เชิงเส้น (เช่น `Coolant Temp` $r = -0.207$ → **ตัดผู้บริสุทธิ์ออก** ไม่ต้องเสียเงินเปลี่ยน Chiller!)\n- **ข้อควรระวัง (Correlation $\\neq$ Causation):** ตัวเลขสองตัวอาจวิ่งตามกันเพราะบังเอิญหรือมีตัวแปรที่ 3 ซ่อนอยู่ (**Spurious Correlation**) — วิศวกรต้องทดสอบยืนยันเชิงฟิสิกส์ (เปิด/ปิดหรือปรับ $X$) และดูผลกลับบน **7. Control Chart** เสมอ!",
       "interactiveIds": [],
       "assetIds": [
         "AST-M8-008"
@@ -499,7 +499,7 @@
       "lessonId": "M8-L4",
       "lessonTitle": "PDCA / Kaizen / DMAIC / 8D & Production OOC Workshop",
       "title": "Closing the Loop: SPC Before/After Proof & Living PFMEA / Control Plan",
-      "markdown": "- **ห้ามปิด Case เพียงเพราะ *\"เปลี่ยนซีลแล้วจบ\"*!** ก่อนปิด `PDCA / 8D` ต้องผ่าน 4 ด่านยืนยัน:\n  1. **Confirmation Run บน SPC Chart:** เก็บข้อมูลหลังแก้ไขอย่างน้อย `8–20 Subgroups` ยืนยันว่า Mean กลับมาชิด Target, Range ลดลง, และ **`0` OOC**\n  2. **After Capability Check:** หลังแก้ไขและยืนยันความเสถียรแล้ว $C_{pk}$ ต้องถึงเกณฑ์โรงงานของอุตสาหกรรมนั้น (ยานยนต์/ทั่วไป $\\ge 1.67$ · เซมิคอนดักเตอร์/อิเล็กทรอนิกส์ $\\ge 1.50$)\n  3. **Phase I Limit Update (ถ้าลด Common Cause สำเร็จ):** คำนวณเส้น `UCL/LCL` ใหม่ให้แคบลงตามศักยภาพใหม่ (ห้ามขยายเส้นเพื่อซ่อนปัญหา!)\n  4. **Living Documentation & Horizontal Deployment:** อัปเดต **PFMEA (ลด Occurrence/Detection Rating)**, **Control Plan**, **WI**, และขยายผล **Poka-Yoke** ไปยังเครื่องจักรพี่น้อง (`Machine #2, #3`)!",
+      "markdown": "- **ห้ามปิด Case เพียงเพราะ *\"เปลี่ยนซีลแล้วจบ\"*!** ก่อนปิด `PDCA / 8D` ต้องผ่าน 4 ด่านยืนยัน:\n  1. **Confirmation Run บน SPC Chart:** เก็บข้อมูลหลังแก้ไขอย่างน้อย `8–20 Subgroups` *(กฎของทีม ปรับตามความเสี่ยงของงาน)* ยืนยันว่า Mean กลับมาชิด Target, Range ลดลง, และ **`0` OOC**\n  2. **After Capability Check:** หลังแก้ไขและยืนยันความเสถียรแล้ว $C_{pk}$ ต้องถึงเกณฑ์โรงงานของอุตสาหกรรมนั้น (เกณฑ์โรงงาน: AIAG $\\ge 1.67$ · JEDEC $\\ge 1.50$)\n  3. **Phase I Limit Update (ถ้าลด Common Cause สำเร็จ):** คำนวณเส้น `UCL/LCL` ใหม่ให้แคบลงตามศักยภาพใหม่ (ห้ามขยายเส้นเพื่อซ่อนปัญหา!)\n  4. **Living Documentation & Horizontal Deployment:** อัปเดต **PFMEA (ลด Occurrence/Detection Rating)**, **Control Plan**, **WI**, และขยายผล **Poka-Yoke** ไปยังเครื่องจักรพี่น้อง (`Machine #2, #3`)!",
       "interactiveIds": [],
       "assetIds": [
         "AST-M8-014"
@@ -521,7 +521,7 @@
       "lessonId": "M8-L4",
       "lessonTitle": "PDCA / Kaizen / DMAIC / 8D & Production OOC Workshop",
       "title": "Workshop Intro: Housing Bore OOC Incident (`SG-01` .. `SG-24`)",
-      "markdown": "- **โจทย์โรงงานจริง (`CNC Housing Bore ID` — Spec `40.000 ± 0.050 mm`, Baseline `X̄̄ = 40.000`, `R̄ = 0.020`, `UCL_X = 40.0115`, `UCL_R = 0.0423`):**\n  - ไฟล์ข้อมูล: [data/workshop_m8_ooc_case_study.csv](data/workshop_m8_ooc_case_study.csv) (`24 Subgroups × 5` ชิ้น = `120 ชิ้น` ครอบคลุม Before / OOC Incident / After PDCA) และ [data/workshop_m8_defect_pareto.csv](data/workshop_m8_defect_pareto.csv) (`200` Defects / COPQ `61,740 THB`)\n  - กะดึกพบค่าหลุดทั้ง **`UCL_X`**, **`UCL_R`**, และ **`Raw Data > 40.050 USL`** จนต้องสั่ง **Tier 3 OCAP Lot Hold** (แนวปฏิบัติ)! ภารกิจของคุณคือใช้ **OCAP + 7 QC Tools + 5 Why + Poka-Yoke + PDCA/8D** ปิดปัญหาให้จบขาด!",
+      "markdown": "- **โจทย์โรงงานจริง (`CNC Housing Bore ID` — Spec `40.000 ± 0.050 mm`, Baseline `X̄̄ = 40.0003`, `R̄ = 0.019`, `UCL_X = 40.0113`, `UCL_R = 0.0402`):**\n  - ไฟล์ข้อมูล: [data/workshop_m8_ooc_case_study.csv](data/workshop_m8_ooc_case_study.csv) (`24 Subgroups × 5` ชิ้น = `120 ชิ้น` ครอบคลุม Before / OOC Incident / After PDCA) และ [data/workshop_m8_defect_pareto.csv](data/workshop_m8_defect_pareto.csv) (`200` Defects / COPQ `61,740 THB`)\n  - กะดึกพบค่าหลุดทั้ง **`UCL_X`**, **`UCL_R`**, และ **`Raw Data > 40.050 USL`** จนต้องสั่ง **Tier 3 OCAP Lot Hold** (แนวปฏิบัติ)! ภารกิจของคุณคือใช้ **OCAP + 7 QC Tools + 5 Why + Poka-Yoke + PDCA/8D** ปิดปัญหาให้จบขาด!",
       "interactiveIds": [],
       "assetIds": [
         "AST-M8-015"
@@ -565,7 +565,7 @@
       "lessonId": "M8-L4",
       "lessonTitle": "PDCA / Kaizen / DMAIC / 8D & Production OOC Workshop",
       "title": "Workshop Part A Solution: Root Cause Revealed",
-      "markdown": "- **สรุปหลักฐานจาก 7 QC Tools (`FIX-B Hydraulic Clamp Leak`):**\n  - **Control Chart + Stratification:** `FIX-A` เสถียรตลอด 3 กะ (`Clamp_Pressure = 60.4–61.0 bar`), แต่ `FIX-B` แรงดันตกจาก `53.5 → 40.0 bar` ทำให้รูเจาะโต (`X̄ = 40.0146 → 40.0350 mm`) และชิ้นงานสั่น (`R = 0.0440, 0.0480 > 0.0423` + `Max Raw = 40.059 > 40.050 USL`!)\n  - **Scatter Proof:** `Clamp Pressure` สัมพันธ์เชิงลบกับ `X̄` ที่ **$r = -0.9955$** และกับ `Range` ที่ **$r = -0.8921$** ขณะที่ `Coolant Temp` ($r = -0.2066$) ไม่ใช่ต้นเหตุ!",
+      "markdown": "- **สรุปหลักฐานจาก 7 QC Tools (`FIX-B Hydraulic Clamp Leak`):**\n  - **Control Chart + Stratification:** `FIX-A` เสถียรตลอด 3 กะ (`Clamp_Pressure = 60.4–61.1 bar`), แต่ `FIX-B` แรงดันตกจาก `53.5 → 40.0 bar` ทำให้รูเจาะโต (`X̄ = 40.0146 → 40.0350 mm`) และชิ้นงานสั่น (`R = 0.0440, 0.0480 > 0.0402` + `Max Raw = 40.059 > 40.050 USL`!)\n  - **Scatter Proof:** `Clamp Pressure` สัมพันธ์เชิงลบกับ `X̄` ที่ **$r = -0.9955$** และกับ `Range` ที่ **$r = -0.8921$** ขณะที่ `Coolant Temp` ($r = -0.2066$) ไม่ใช่ต้นเหตุ!",
       "interactiveIds": [],
       "assetIds": [
         "AST-M8-016"
@@ -609,7 +609,7 @@
       "lessonId": "M8-L4",
       "lessonTitle": "PDCA / Kaizen / DMAIC / 8D & Production OOC Workshop",
       "title": "Workshop Part B Verified Closure: Before vs After SPC Proof",
-      "markdown": "- **Before (`SG-01..16`):** Mean = `40.0102 mm`, $s_{\\text{overall}} = 0.01575$, **`Ppk = 0.843`** (ช่วง Incident `SG-05..16`: **`Ppk = 0.737`**, `6` OOC Subgroups, `Raw > USL`)\n- **After PDCA (`SG-17..24`):** Mean = `40.0000 mm`, $\\bar{R} = 0.01900$, $\\hat{\\sigma}_{\\text{within}} = 0.00817$, **`Cpk = 2.040`** (`Ppk = 2.637`) *(ค่าเบื้องต้น / ข้อมูลตัวอย่าง: 8 กลุ่ม 40 ชิ้น; AIAG; ISQC)*, **`0` OOC** — พร้อม Horizontal Deployment ไปยัง CNC เครื่องพี่น้อง!",
+      "markdown": "- **Before (`SG-01..16`):** Mean = `40.0102 mm`, $s_{\\text{overall}} = 0.01575$, **`Ppk = 0.843`** (ช่วง Incident `SG-05..16`: **`Ppk = 0.737`**, `6` OOC Subgroups, `Raw > USL`)\n- **After PDCA (`SG-17..24`):** Mean = `40.0000 mm`, $\\bar{R} = 0.01900$, $\\hat{\\sigma}_{\\text{within}} = 0.00817$, **`Cpk = 2.040`** (`Ppk = 2.637`) *(ค่าเบื้องต้น / ข้อมูลตัวอย่าง: 8 กลุ่ม 40 ชิ้น)*, **`0` OOC** — พร้อม Horizontal Deployment ไปยัง CNC เครื่องพี่น้อง!",
       "interactiveIds": [],
       "assetIds": [
         "AST-M8-017"
@@ -1491,7 +1491,7 @@
       "bloom": "Apply",
       "difficulty": "Medium",
       "type": "MC",
-      "question": "จากข้อมูลจริงใน **Workshop Part A** ([workshop_m8_ooc_case_study.csv](data/workshop_m8_ooc_case_study.csv)) ที่เกณฑ์ฐาน `UCL_X = 40.0115`, `UCL_R = 0.0423`, `USL = 40.050` กลุ่มย่อยใดบ้างที่ **เกิด OOC จริง** และเกิดบน Fixture ใด",
+      "question": "จากข้อมูลจริงใน **Workshop Part A** ([workshop_m8_ooc_case_study.csv](data/workshop_m8_ooc_case_study.csv)) ที่เกณฑ์ฐาน `UCL_X = 40.0113`, `UCL_R = 0.0402`, `USL = 40.050` กลุ่มย่อยใดบ้างที่ **เกิด OOC จริง** และเกิดบน Fixture ใด",
       "choices": {
         "A": "`SG-01` ถึง `SG-04` บน `FIX-A`",
         "B": "**`SG-08, SG-10, SG-12, SG-14, SG-15, SG-16` ซึ่ง 100% เกิดบน `FIX-B` ทั้งหมด (โดย `SG-15, 16` ทะลุทั้ง `UCL_X`, `UCL_R` และ `USL`)**",
@@ -1846,7 +1846,7 @@
         "Range_mm": "0.0200",
         "Max_Raw_mm": "40.0240",
         "SPC_Status": "OOC_Xbar",
-        "Action_Event": "Rule 1 OOC Xbar (>40.0115)"
+        "Action_Event": "Rule 1 OOC Xbar (>40.0113)"
       },
       {
         "Subgroup_ID": "SG-09",
@@ -1882,7 +1882,7 @@
         "Range_mm": "0.0230",
         "Max_Raw_mm": "40.0290",
         "SPC_Status": "OOC_Xbar",
-        "Action_Event": "Rule 1 OOC Xbar (>40.0115)"
+        "Action_Event": "Rule 1 OOC Xbar (>40.0113)"
       },
       {
         "Subgroup_ID": "SG-11",
@@ -1918,7 +1918,7 @@
         "Range_mm": "0.0280",
         "Max_Raw_mm": "40.0360",
         "SPC_Status": "OOC_Xbar",
-        "Action_Event": "Rule 1 OOC Xbar (>40.0115)"
+        "Action_Event": "Rule 1 OOC Xbar (>40.0113)"
       },
       {
         "Subgroup_ID": "SG-13",
@@ -1954,7 +1954,7 @@
         "Range_mm": "0.0380",
         "Max_Raw_mm": "40.0480",
         "SPC_Status": "OOC_Xbar",
-        "Action_Event": "Rule 1 OOC Xbar (>40.0115)"
+        "Action_Event": "Rule 1 OOC Xbar (>40.0113)"
       },
       {
         "Subgroup_ID": "SG-15",
@@ -1972,7 +1972,7 @@
         "Range_mm": "0.0440",
         "Max_Raw_mm": "40.0560",
         "SPC_Status": "OOC_Xbar+OOC_R+Raw>Spec",
-        "Action_Event": "OOC Xbar & R (>0.0423) & Raw>USL"
+        "Action_Event": "OOC Xbar & R (>0.0402) & Raw>USL"
       },
       {
         "Subgroup_ID": "SG-16",
