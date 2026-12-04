@@ -64,7 +64,7 @@
       "lessonId": "M8-L1",
       "lessonTitle": "Out of Control Action Plan (OCAP)",
       "title": "Welcome: When the Alarm Rings, What Happens Next?",
-      "markdown": "- **จากสัญญาณเตือนสู่การปิดปัญหาถาวร:** ใน Module 7 เราเรียนรู้วิธีวาง SPC ลงสายการผลิตและสร้าง Reaction Plan / 3-Tier Escalation แล้ว — แต่เมื่อปัญหาถูกส่งต่อเข้าสู่ **Tier 2 / Tier 3 (`OCAP`)** คำถามสำคัญคือ *\"เราจะสืบค้นและกำจัดต้นตออย่างไรไม่ให้ของเสียกลับมาเป็นซ้ำอีก?\"*\n- **มาตรฐานที่เชื่อมโยง:** **AIAG SPC (Chapter I — การปฏิบัติต่อสาเหตุ)** และ **JEDEC `JESD557C` p.9** (เอกสาร **OCAP**, สืบ **Root Cause** และ **Corrective Action** ตามความเหมาะสม)\n- **วัตถุประสงค์การเรียนรู้ประจำ Module 8:**\n  1. ออกแบบและดำเนินการตาม **5-Gate Out of Control Action Plan (`OCAP`)**\n  2. ใช้ **7 QC Tools** ร่วมกับ Control Chart เพื่อแยกชั้น (`Stratify`), จัดลำดับ (`Pareto`), ระดมสาเหตุ (`Fishbone`), และพิสูจน์ความสัมพันธ์ (`Scatter`)\n  3. วิเคราะห์ต้นตอเชิงลึกด้วย **3-Legged 5 Why**, **Is/Is-Not Matrix**, **Fault Tree Analysis (`FTA`)**, และป้องกันซ้ำด้วย **Poka-Yoke**\n  4. ปิดวงจรแก้ปัญหาด้วย **PDCA / Kaizen / DMAIC / 8D** พร้อมพิสูจน์ผลบนกราฟ SPC (`Before vs After`) จากชุดข้อมูลโรงงานจริง",
+      "markdown": "- **จากสัญญาณเตือนสู่การปิดปัญหาถาวร:** ใน Module 7 เราเรียนรู้วิธีวาง SPC ลงสายการผลิตและสร้าง Reaction Plan / 3-Tier Escalation แล้ว — แต่เมื่อปัญหาถูกส่งต่อเข้าสู่ **Tier 2 / Tier 3 (`OCAP`)** คำถามสำคัญคือ *\"เราจะสืบค้นและกำจัดต้นตออย่างไรไม่ให้ของเสียกลับมาเป็นซ้ำอีก?\"*\n- **มาตรฐานที่เชื่อมโยง:** **AIAG SPC (Chapter I — การปฏิบัติต่อสาเหตุ)** และ **JEDEC `JESD557C`** (เอกสาร **OCAP**, สืบ **Root Cause** และ **Corrective Action** ตามความเหมาะสม)\n- **วัตถุประสงค์การเรียนรู้ประจำ Module 8:**\n  1. ออกแบบและดำเนินการตาม **5-Gate Out of Control Action Plan (`OCAP`)**\n  2. ใช้ **7 QC Tools** ร่วมกับ Control Chart เพื่อแยกชั้น (`Stratify`), จัดลำดับ (`Pareto`), ระดมสาเหตุ (`Fishbone`), และพิสูจน์ความสัมพันธ์ (`Scatter`)\n  3. วิเคราะห์ต้นตอเชิงลึกด้วย **3-Legged 5 Why**, **Is/Is-Not Matrix**, **Fault Tree Analysis (`FTA`)**, และป้องกันซ้ำด้วย **Poka-Yoke**\n  4. ปิดวงจรแก้ปัญหาด้วย **PDCA / Kaizen / DMAIC / 8D** พร้อมพิสูจน์ผลบนกราฟ SPC (`Before vs After`) จากชุดข้อมูลโรงงานจริง",
       "interactiveIds": [],
       "assetIds": [
         "AST-M8-001",
@@ -609,7 +609,7 @@
       "lessonId": "M8-L4",
       "lessonTitle": "PDCA / Kaizen / DMAIC / 8D & Production OOC Workshop",
       "title": "Workshop Part B Verified Closure: Before vs After SPC Proof",
-      "markdown": "- **Before (`SG-01..16`):** Mean = `40.0102 mm`, $s_{\\text{overall}} = 0.01575$, **`Ppk = 0.843`** (ช่วง Incident `SG-05..16`: **`Ppk = 0.737`**, `6` OOC Subgroups, `Raw > USL`)\n- **After PDCA (`SG-17..24`):** Mean = `40.0000 mm`, $\\bar{R} = 0.01900$, $\\hat{\\sigma}_{\\text{within}} = 0.00817$, **`Cpk = 2.040`** (`Ppk = 2.637`) *(ค่าเบื้องต้น / ข้อมูลตัวอย่าง: 8 กลุ่ม 40 ชิ้น; AIAG p.57; ISQC p.354)*, **`0` OOC** — พร้อม Horizontal Deployment ไปยัง CNC เครื่องพี่น้อง!",
+      "markdown": "- **Before (`SG-01..16`):** Mean = `40.0102 mm`, $s_{\\text{overall}} = 0.01575$, **`Ppk = 0.843`** (ช่วง Incident `SG-05..16`: **`Ppk = 0.737`**, `6` OOC Subgroups, `Raw > USL`)\n- **After PDCA (`SG-17..24`):** Mean = `40.0000 mm`, $\\bar{R} = 0.01900$, $\\hat{\\sigma}_{\\text{within}} = 0.00817$, **`Cpk = 2.040`** (`Ppk = 2.637`) *(ค่าเบื้องต้น / ข้อมูลตัวอย่าง: 8 กลุ่ม 40 ชิ้น; AIAG; ISQC)*, **`0` OOC** — พร้อม Horizontal Deployment ไปยัง CNC เครื่องพี่น้อง!",
       "interactiveIds": [],
       "assetIds": [
         "AST-M8-017"

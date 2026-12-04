@@ -12,6 +12,7 @@ import module07Data from '../../data/module-07.json';
 import module08Data from '../../data/module-08.json';
 import module10Data from '../../data/module-10.json';
 import type { ModulePayload, ScreenItem } from '../../lib/types';
+import { plainTitle } from '../../lib/title';
 
 export function getStaticPaths() {
   const modules: Array<{ slug: string; payload: ModulePayload }> = [
@@ -42,6 +43,6 @@ interface Props {
 
 const { screen, moduleData: payload } = Astro.props;
 ---
-<BaseLayout title={`${screen.screenId} — ${screen.title} | SPC Training`}>
+<BaseLayout title={`${screen.screenId} — ${plainTitle(screen.title)} | SPC Training`}>
   <ScreenStage client:load screen={screen} moduleData={payload} />
 </BaseLayout>

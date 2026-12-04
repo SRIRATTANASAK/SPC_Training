@@ -15,6 +15,7 @@ import { OutlierMeanMedianLab } from './interactives/OutlierMeanMedianLab';
 import { ZScoreCalculator } from './interactives/ZScoreCalculator';
 import { AudioPlayerBar } from './AudioPlayerBar';
 import { withBase } from '../lib/base';
+import { plainTitle } from '../lib/title';
 import {
   ModeVisualCard,
   DispersionUnifiedCard,
@@ -299,7 +300,7 @@ export const ScreenStage: React.FC<Props> = ({ screen, moduleData }) => {
         <span className="text-slate-300 shrink-0">—</span>
         <span
           className="font-semibold text-slate-800 truncate"
-          title={`${screen.lessonTitle}: ${screen.title.replace(/\$\\bar\{[xX]\}\$/g, 'X̄').replace(/\$([^$]+)\$/g, '$1')}`}
+          title={`${screen.lessonTitle}: ${plainTitle(screen.title)}`}
         >
           <span className="text-slate-800 font-bold">{screen.lessonTitle}</span>
           <span className="mx-1.5 text-slate-400 font-normal">:</span>
