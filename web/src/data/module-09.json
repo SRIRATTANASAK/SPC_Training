@@ -66,7 +66,7 @@
       "lessonId": "M9-L1",
       "lessonTitle": "Why MSA Before SPC",
       "title": "Welcome: Is Your Control Chart Lying to You?",
-      "markdown": "- **จุดเชื่อมสำคัญจาก Module 8 (Gate 3) & Module 7 (Phase 2):** ในโรงงานจริง วิศวกรจำนวนมากรีบตั้ง Control Chart ทันทีโดยไม่เคยตรวจสอบเครื่องมือวัด (**Measurement System Analysis: `MSA`**) — ผลคือเห็นจุด OOC เต็มกราฟ หรือ $C_{pk}$ ตกต่ำ ทั้งที่เครื่องจักรดีอยู่แล้ว!\n- **กฎเหล็กของ AIAG MSA 4th Edition & IATF 16949:** **ต้องทำ MSA ให้ผ่านก่อนเชื่อถือ Control Chart และค่า Capability (`Cpk / Ppk`) เสมอ!**\n- **วัตถุประสงค์การเรียนรู้ประจำ Module 9:**\n  1. เข้าใจสมการแยกความแปรปรวน $\\sigma^2_{\\text{obs}} = \\sigma^2_{\\text{part}} + \\sigma^2_{\\text{gage}}$ และผลกระทบต่อ **False Signal & $C_{pk}$**\n  2. แยกแยะและคำนวณ **Gage R&R (`Repeatability` vs `Reproducibility`, `%GRR`, `%Tolerance`, `ndc >= 5`)**\n  3. ตรวจสอบ **Bias, Linearity, และ Stability** ของระบบการวัด\n  4. อ่านและวินิจฉัย **Gage R&R Report** จากข้อมูลโรงงานจริง (`10 Parts × 3 Appraisers × 3 Trials`)",
+      "markdown": "- **จุดเชื่อมสำคัญจาก Module 8 (Gate 3) & Module 7 (Phase 2):** ในโรงงานจริง วิศวกรจำนวนมากรีบตั้ง Control Chart ทันทีโดยไม่เคยตรวจสอบเครื่องมือวัด (**Measurement System Analysis: `MSA`**) — ผลคือเห็นจุด OOC เต็มกราฟ หรือ $C_{pk}$ ตกต่ำ ทั้งที่เครื่องจักรดีอยู่แล้ว!\n- **หลักการของ AIAG MSA 4th Edition & ข้อกำหนดของ IATF 16949:** IATF 16949 กำหนดให้มีระบบ MSA — **ควรประเมิน MSA ให้ผ่านก่อนเชื่อถือ Control Chart และค่า Capability (`Cpk / Ppk`)**\n- **วัตถุประสงค์การเรียนรู้ประจำ Module 9:**\n  1. เข้าใจสมการแยกความแปรปรวน $\\sigma^2_{\\text{obs}} = \\sigma^2_{\\text{part}} + \\sigma^2_{\\text{gage}}$ และผลกระทบต่อ **False Signal & $C_{pk}$**\n  2. แยกแยะและคำนวณ **Gage R&R (`Repeatability` vs `Reproducibility`, `%GRR`, `%Tolerance`, `ndc >= 5`)**\n  3. ตรวจสอบ **Bias, Linearity, และ Stability** ของระบบการวัด\n  4. อ่านและวินิจฉัย **Gage R&R Report** จากข้อมูลโรงงานจริง (`10 Parts × 3 Appraisers × 3 Trials`)",
       "interactiveIds": [],
       "assetIds": [
         "AST-M9-001",
@@ -89,7 +89,7 @@
       "lessonId": "M9-L1",
       "lessonTitle": "Why MSA Before SPC",
       "title": "The Observed Variance Equation ($\\sigma^2_{\\text{obs}} = \\sigma^2_{\\text{part}} + \\sigma^2_{\\text{gage}}$)",
-      "markdown": "- **ความจริงที่ซ่อนอยู่ในตัวเลขทุกตัวที่เราวัด:** ค่าที่อ่านได้บนหน้าจอเครื่องวัด ($X_{\\text{obs}}$) ไม่ใช่ขนาดจริงของชิ้นงาน 100% แต่เป็นผลรวมของ:\n  $$\\sigma^2_{\\text{observed}} = \\sigma^2_{\\text{part (จริง)}} + \\sigma^2_{\\text{measurement (gage)}}$$\n- **ผลกระทบ 3 ต่อเมื่อ $\\sigma_{\\text{gage}}$ ใหญ่เกินไป:**\n  1. **Control Limits (`UCL/LCL`) ถ่างกว้างหรือเกิด False OOC Signal:** เส้นควบคุมถูกปนด้วยความแกว่งของคนวัดและเกจ\n  2. **ค่า $C_{pk}$ จริงถูกกดให้ดูต่ำลง (`Artificially Deflated Cpk`):** เช่น กระบวนการจริง $C_{pk} = 1.67$ อาจถูกกดเหลือ `1.20` จนไม่ผ่านเกณฑ์งานยานยนต์/ทั่วไป (`≥ 1.67`)!\n  3. **การตัดสินใจผิด (`Type I / Type II Error`):** ทิ้งของดี (`Producer's Risk`) หรือปล่อยของเสียหลุด (`Consumer's Risk`)",
+      "markdown": "- **ความจริงที่ซ่อนอยู่ในตัวเลขทุกตัวที่เราวัด:** ค่าที่อ่านได้บนหน้าจอเครื่องวัด ($X_{\\text{obs}}$) ไม่ใช่ขนาดจริงของชิ้นงาน 100% แต่เป็นผลรวมของ:\n  $$\\sigma^2_{\\text{observed}} = \\sigma^2_{\\text{part (จริง)}} + \\sigma^2_{\\text{measurement (gage)}}$$\n- **ผลกระทบ 3 ต่อเมื่อ $\\sigma_{\\text{gage}}$ ใหญ่เกินไป:**\n  1. **Control Limits (`UCL/LCL`) ถ่างกว้างหรือเกิด False OOC Signal:** เส้นควบคุมถูกปนด้วยความแกว่งของคนวัดและเกจ\n  2. **ค่า $C_{pk}$ จริงถูกกดให้ดูต่ำลง (`Artificially Deflated Cpk`):** เช่น กระบวนการจริง $C_{pk} = 1.67$ อาจถูกกดเหลือ `1.20` จนไม่ผ่านเกณฑ์โรงงาน: AIAG (`≥ 1.67`)!\n  3. **การตัดสินใจผิด (`Type I / Type II Error`):** ทิ้งของดี (`Producer's Risk`) หรือปล่อยของเสียหลุด (`Consumer's Risk`)",
       "interactiveIds": [],
       "assetIds": [
         "AST-M9-002"
@@ -111,7 +111,7 @@
       "lessonId": "M9-L1",
       "lessonTitle": "Why MSA Before SPC",
       "title": "How Bad MSA Distorts Control Charts & Capability",
-      "markdown": "- **ตัวอย่างตัวเลขชัดเจน:** สมมติความแปรปรวนจริงของชิ้นงาน $\\sigma_{\\text{part}} = 0.010\\text{ mm}$:\n  - ถ้าใช้เครื่องวัดดี (`%GRR = 8%`): $\\sigma_{\\text{obs}} \\approx 0.01003$ → **แทบไม่เพี้ยน!**\n  - ถ้าใช้เครื่องวัดแย่ (`%GRR = 50%`): $\\sigma_{\\text{obs}}$ พองขึ้นเป็น **`0.01155`** และหาก `%GRR = 70%` ค่า `Cpk` ที่วัดได้จะหดหายไปเกือบ **`30%`**!\n- **กฎ 10-to-1 Resolution Rule (Discrimination):** ความละเอียดของเครื่องวัด (`Resolution`) ต้องละเอียดอย่างน้อย **1 ใน 10 ของ Tolerance** (หรือ $0.1 \\times 6\\sigma_{\\text{part}}$) — เช่น Spec `±0.05 mm` (Tol `0.10`) ห้ามใช้เวอร์เนียร์ความละเอียด `0.05 mm` เด็ดขาด ต้องใช้ **`0.001–0.01 mm`**!",
+      "markdown": "- **ตัวอย่างตัวเลขชัดเจน:** สมมติความแปรปรวนจริงของชิ้นงาน $\\sigma_{\\text{part}} = 0.010\\text{ mm}$:\n  - ถ้าใช้เครื่องวัดดี (`%GRR = 8%`): $\\sigma_{\\text{obs}} \\approx 0.01003$ → **แทบไม่เพี้ยน!**\n  - ถ้าใช้เครื่องวัดแย่ (`%GRR = 50%`): $\\sigma_{\\text{obs}}$ พองขึ้นเป็น **`0.01155`** และหาก `%GRR = 70%` ค่า `Cpk` ที่วัดได้จะหดหายไปเกือบ **`30%`**!\n- **กฎ 10-to-1 Resolution Rule (Discrimination):** ที่ใช้กันทั่วไปแนะนำให้ความละเอียดของเครื่องวัด (`Resolution`) ละเอียดอย่างน้อย **1 ใน 10 ของ Tolerance** (หรือ $0.1 \\times 6\\sigma_{\\text{part}}$) — เช่น Spec `±0.05 mm` (Tol `0.10`) ห้ามใช้เวอร์เนียร์ความละเอียด `0.05 mm` เด็ดขาด ต้องใช้ **`0.001–0.01 mm`**!",
       "interactiveIds": [],
       "assetIds": [
         "AST-M9-003"
@@ -241,7 +241,7 @@
       "lessonId": "M9-L2",
       "lessonTitle": "Gage R&R (Repeatability, Reproducibility, %GRR, ndc)",
       "title": "AIAG Acceptance Criteria (`< 10%`, `10–30%`, `> 30%` & `ndc >= 5`)",
-      "markdown": "| ตัวชี้วัด | ผ่านสมบูรณ์ (Acceptable) | ยอมรับแบบมีเงื่อนไข (Marginal) | ไม่ผ่าน (Unacceptable — ห้ามใช้!) |\n|---|---|---|---|\n| **`%GRR` & `%Tolerance`** | **`< 10%`** | `10% – 30%` *(ขึ้นอยู่กับความสำคัญ/ต้นทุน)* | **`> 30%`** *(ต้องแก้ไขทันที!)* |\n| **`ndc`** | **`>= 5`** | `3 – 4` *(แยกได้หยาบ)* | **`< 5`** *(ใช้คุม SPC ไม่ได้!)* |\n\n- **ข้อควรระวัง:** หาก **`%Tolerance < 10%`** แต่ **`%GRR (%SV) > 30%`** แปลว่าเกจพอใช้คัด Spec ได้ แต่ **ไม่ไวพอสำหรับทำ SPC Control Chart** เพราะชิ้นงานจริงดีมากจนความแปรปรวนเกจกลบความแปรปรวนชิ้นงาน!",
+      "markdown": "| ตัวชี้วัด | ผ่านสมบูรณ์ (Acceptable) | ยอมรับแบบมีเงื่อนไข (Marginal) | ไม่ผ่าน (Unacceptable — ห้ามใช้!) |\n|---|---|---|---|\n| **`%GRR` & `%Tolerance`** | **`< 10%`** | `10% – 30%` *(ขึ้นอยู่กับความสำคัญ/ต้นทุน)* | **`> 30%`** *(ต้องแก้ไขทันที!)* |\n| **`ndc`** | **`>= 5`** | `—` *(เกณฑ์ AIAG ใช้ ≥ 5 อย่างเดียว; ค่า 3–4 เป็นเกณฑ์ประมาณการที่บางตำราใช้)* | **`< 5`** *(ใช้คุม SPC ไม่ได้!)* |\n\n- **ข้อควรระวัง:** หาก **`%Tolerance < 10%`** แต่ **`%GRR (%SV) > 30%`** แปลว่าเกจพอใช้คัด Spec ได้ แต่ **ไม่ไวพอสำหรับทำ SPC Control Chart** เพราะชิ้นงานจริงดีมากจนความแปรปรวนเกจกลบความแปรปรวนชิ้นงาน!",
       "interactiveIds": [],
       "assetIds": [
         "AST-M9-007"
@@ -307,7 +307,7 @@
       "lessonId": "M9-L2",
       "lessonTitle": "Gage R&R (Repeatability, Reproducibility, %GRR, ndc)",
       "title": "Calculation Methods: `X̄-R` (Average & Range) vs `ANOVA`",
-      "markdown": "- **วิธีคำนวณ Gage R&R มี 2 วิธีหลัก — เลือกใช้เมื่อไร?**\n\n| เกณฑ์เปรียบเทียบ | `X̄-R` Method (Average & Range) | `ANOVA` Method (Analysis of Variance) |\n|---|---|---|\n| **หลักการคำนวณ** | ใช้ค่าเฉลี่ยและพิสัย ($\\bar{\\bar{R}}, \\bar{X}_{\\text{diff}}, R_p$) คูณค่าคงที่ $K_1, K_2, K_3$ | วิเคราะห์ความแปรปรวนเชิงสถิติแยกองค์ประกอบทั้งหมด |\n| **จุดเด่น** | คำนวณมือ/Excel ง่าย รวดเร็ว เหมาะกับหน้างานที่ไม่มีซอฟต์แวร์ | **แม่นยำกว่า** และ **แยก `Part × Appraiser Interaction` ได้!** |\n| **ข้อจำกัด** | **แยก Interaction ไม่ได้**, ใช้ไม่ได้กับข้อมูลไม่สมดุล | ต้องใช้ซอฟต์แวร์สถิติ (Minitab, JMP, R/Python) |\n| **เมื่อไรควรเลือกใช้** | ต้องการ **Quick Check หน้าไลน์** หรือสอนพื้นฐานให้เข้าใจกลไก | **รายงานส่งลูกค้า (PPAP / AIAG 4th Ed. แนะนำหลัก)** หรือสงสัย Interaction |",
+      "markdown": "- **วิธีคำนวณ Gage R&R มี 2 วิธีหลัก — เลือกใช้เมื่อไร?**\n\n| เกณฑ์เปรียบเทียบ | `X̄-R` Method (Average & Range) | `ANOVA` Method (Analysis of Variance) |\n|---|---|---|\n| **หลักการคำนวณ** | ใช้ค่าเฉลี่ยและพิสัย ($\\bar{\\bar{R}}, \\bar{X}_{\\text{diff}}, R_p$) คูณค่าคงที่ $K_1, K_2, K_3$ | วิเคราะห์ความแปรปรวนเชิงสถิติแยกองค์ประกอบทั้งหมด |\n| **จุดเด่น** | คำนวณมือ/Excel ง่าย รวดเร็ว เหมาะกับหน้างานที่ไม่มีซอฟต์แวร์ | **แม่นยำกว่า** และ **แยก `Part × Appraiser Interaction` ได้!** |\n| **ข้อจำกัด** | **แยก Interaction ไม่ได้**, ใช้ไม่ได้กับข้อมูลไม่สมดุล | ต้องใช้ซอฟต์แวร์สถิติ (Minitab, JMP, R/Python) |\n| **เมื่อไรควรเลือกใช้** | ต้องการ **Quick Check หน้าไลน์** หรือสอนพื้นฐานให้เข้าใจกลไก | **รายงานส่งลูกค้า (PPAP)** หรือเมื่อสงสัย **Part × Appraiser Interaction** |",
       "interactiveIds": [],
       "assetIds": [
         "AST-M9-019"
@@ -437,7 +437,7 @@
       "lessonId": "M9-L3",
       "lessonTitle": "Bias, Linearity & Stability",
       "title": "Linearity (`9.4`): Is Bias Constant Across the Operating Range?",
-      "markdown": "- **นิยาม Linearity:** การเปลี่ยนแปลงของ **Bias ตลอดช่วงการใช้งาน (`Operating Range`)** ของเครื่องวัด\n- **วิธีตรวจ:** ใช้ Master Reference อย่างน้อย **`5` ขนาด** ครอบคลุมช่วงต่ำสุดถึงสูงสุดที่ใช้งานจริง (เช่น `10, 20, 30, 40, 50 mm`) → พล็อตกราฟ **Bias vs Reference Value**:\n  - **Linearity ดี:** ความชัน (`Slope`) ใกล้ `0` (Bias คงที่ทุกขนาด)\n  - **Linearity แย่:** วัดชิ้นเล็กแม่น แต่พอวัดชิ้นใหญ่ค่าเพี้ยนมากขึ้นเรื่อยๆ → ต้องส่งสอบเทียบ/ซ่อมกลไก!",
+      "markdown": "- **นิยาม Linearity:** การเปลี่ยนแปลงของ **Bias ตลอดช่วงการใช้งาน (`Operating Range`)** ของเครื่องวัด\n- **วิธีตรวจ:** ใช้ Master Reference อย่างน้อย **`5` ขนาด** *(แนวปฏิบัติทั่วไป)* ครอบคลุมช่วงต่ำสุดถึงสูงสุดที่ใช้งานจริง (เช่น `10, 20, 30, 40, 50 mm`) → พล็อตกราฟ **Bias vs Reference Value**:\n  - **Linearity ดี:** ความชัน (`Slope`) ใกล้ `0` (Bias คงที่ทุกขนาด)\n  - **Linearity แย่:** วัดชิ้นเล็กแม่น แต่พอวัดชิ้นใหญ่ค่าเพี้ยนมากขึ้นเรื่อยๆ → ต้องส่งสอบเทียบ/ซ่อมกลไก!",
       "interactiveIds": [],
       "assetIds": [
         "AST-M9-011"
@@ -459,7 +459,7 @@
       "lessonId": "M9-L3",
       "lessonTitle": "Bias, Linearity & Stability",
       "title": "Stability (`9.5`): Consistency Over Time Using Control Chart",
-      "markdown": "- **นิยาม Stability:** การเปลี่ยนแปลงของ **Bias และ Variation เมื่อเวลาผ่านไป** (เช่น ผลจากอุณหภูมิ, การสึกหรอหัววัด, แบตเตอรี่อ่อน)\n- **วิธีตรวจ (ใช้ SPC คุมเครื่องวัดเอง!):** นำ **Master Check Standard** มาวัดซ้ำทุกกะ/ทุกวัน (`n = 3–5` ครั้ง) แล้วพล็อตลงบน **$\\bar{X}$-$R$ Control Chart** — หากเกิดจุด OOC แสดงว่าเครื่องวัดเริ่ม Drift ต้องหยุดใช้งานและ Calibrate ทันที!",
+      "markdown": "- **นิยาม Stability:** การเปลี่ยนแปลงของ **Bias และ Variation เมื่อเวลาผ่านไป** (เช่น ผลจากอุณหภูมิ, การสึกหรอหัววัด, แบตเตอรี่อ่อน)\n- **วิธีตรวจ (ใช้ SPC คุมเครื่องวัดเอง!):** นำ **Master Check Standard** มาวัดซ้ำทุกกะ/ทุกวัน *(ตัวอย่างการตั้งค่า: `n = 3–5` ครั้ง)* แล้วพล็อตลงบน **$\\bar{X}$-$R$ Control Chart** — หากเกิดจุด OOC แสดงว่าเครื่องวัดเริ่ม Drift ต้องหยุดใช้งานและ Calibrate ทันที!",
       "interactiveIds": [],
       "assetIds": [
         "AST-M9-012"
@@ -545,7 +545,7 @@
       "lessonId": "M9-L4",
       "lessonTitle": "Gage R&R Report Workshop & Bridge to Module 10",
       "title": "Workshop Intro: Pin OD Gage R&R Study (`10 Parts × 3 × 3`)",
-      "markdown": "- **โจทย์โรงงานจริง (`Pin OD`: Spec `12.000 ± 0.100 mm`, Tolerance = `0.200 mm`):**\n  - ไฟล์ข้อมูล: [data/workshop_m9_gage_rr_study.csv](data/workshop_m9_gage_rr_study.csv) (`10 Parts × 3 Appraisers × 3 Trials = 90` การวัด)\n  - ทีม QC ส่งรายงาน Gage R&R มาว่าไม่ผ่านเกณฑ์ ภารกิจของคุณคือ **อ่านตัวเลข `EV, AV, %GRR, %Tol, ndc`**, ชี้ตัวการที่ทำให้ไม่ผ่าน, และเลือกมาตรการแก้ไข!",
+      "markdown": "- **โจทย์โรงงานจริง (`Pin OD`: Spec `12.000 ± 0.100 mm` — *ข้อกำหนดสมมติของโจทย์*, Tolerance = `0.200 mm`):**\n  - ไฟล์ข้อมูล: [data/workshop_m9_gage_rr_study.csv](data/workshop_m9_gage_rr_study.csv) (`10 Parts × 3 Appraisers × 3 Trials = 90` การวัด)\n  - ทีม QC ส่งรายงาน Gage R&R มาว่าไม่ผ่านเกณฑ์ ภารกิจของคุณคือ **อ่านตัวเลข `EV, AV, %GRR, %Tol, ndc`**, ชี้ตัวการที่ทำให้ไม่ผ่าน, และเลือกมาตรการแก้ไข!",
       "interactiveIds": [],
       "assetIds": [
         "AST-M9-014"
@@ -567,7 +567,7 @@
       "lessonId": "M9-L4",
       "lessonTitle": "Gage R&R Report Workshop & Bridge to Module 10",
       "title": "Interactive Workshop: Reading & Fixing the Gage R&R Report",
-      "markdown": "- วิเคราะห์ข้อมูลจาก CSV (`Appraiser A = 12.0003`, `B = 11.9783`, `C = 12.0022`, `R̄̄ = 0.00213`, `X̄_diff = 0.02393`, `R_p = 0.06700`) → คำนวณ/ตรวจผล:\n  - `EV = 0.00126 mm`, **`AV = 0.01252 mm`**, `GRR = 0.01258 mm`, `TV = 0.02455 mm`\n  - **`%GRR (SV) = 51.25%`** (`FAIL > 30%`), **`%GRR (Tol) = 37.74%`** (`FAIL > 30%`), **`ndc = 2`** (`FAIL < 5`)\n  - **วินิจฉัย:** `AV >> EV` (`Reproducibility` พังเพราะ **Appraiser B กดไมโครมิเตอร์แรงเกินไป `-0.022 mm`**) → แก้ด้วย **Ratchet Stop / Constant-Force Micrometer + WI มาตรฐานแรงกด**! (`+15 pts`)",
+      "markdown": "- วิเคราะห์ข้อมูลจาก CSV (`Appraiser A = 12.0003`, `B = 11.9783`, `C = 12.0022`, `R̄ = 0.00213`, `X̄_diff = 0.02393`, `R_p = 0.06700`) → คำนวณ/ตรวจผล:\n  - `EV = 0.00126 mm`, **`AV = 0.01252 mm`**, `GRR = 0.01258 mm`, `TV = 0.02455 mm`\n  - **`%GRR (SV) = 51.25%`** (`FAIL > 30%`), **`%GRR (Tol) = 37.74%`** (`FAIL > 30%`), **`ndc = 2`** (`FAIL < 5`)\n  - **วินิจฉัย:** `AV >> EV` (`Reproducibility` พัง) — **Appraiser B มีค่าเฉลี่ยต่ำกว่า A และ C ราว `0.022–0.024 mm`** สาเหตุที่เป็นไปได้คือแรงกดต่างกัน *(ต้องวัดแรงกดยืนยันก่อนสรุป)* → แก้ด้วย **Ratchet Stop / Constant-Force Micrometer + WI มาตรฐานแรงกด**! (`+15 pts`)",
       "interactiveIds": [
         "INT-M9-L4-01"
       ],
@@ -589,7 +589,7 @@
       "lessonId": "M9-L4",
       "lessonTitle": "Gage R&R Report Workshop & Bridge to Module 10",
       "title": "Workshop Solution: Before vs After Gage R&R Improvement",
-      "markdown": "- **Before:** `%GRR = 51.25%`, `%Tol = 37.74%`, `ndc = 2` (ใช้คุม SPC ไม่ได้!)\n- **After Standardizing Ratchet Stop (`X̄_diff` ลดเหลือ `0.0019`):** `AV` ลดฮวบ → **`%GRR < 8%`**, **`%Tol < 6%`**, **`ndc >= 15`** → **ผ่านเกณฑ์ AIAG 100% พร้อมขึ้น Control Chart!**",
+      "markdown": "- **Before:** `%GRR = 51.25%`, `%Tol = 37.74%`, `ndc = 2` (ใช้คุม SPC ไม่ได้!)\n- **ตัวอย่างผลหลัง Standardizing Ratchet Stop (ข้อมูลสมมติเพื่อการสอน — ยังไม่มีชุดข้อมูลจริงในหลักสูตร):** `AV` ลดลงมาก → `%GRR < 8%`, `%Tol < 6%`, `ndc >= 15` → ผ่านเกณฑ์ทุกตัว พร้อมขึ้น Control Chart",
       "interactiveIds": [],
       "assetIds": [
         "AST-M9-015"
@@ -611,7 +611,7 @@
       "lessonId": "M9-L4",
       "lessonTitle": "Gage R&R Report Workshop & Bridge to Module 10",
       "title": "Attribute MSA (`Kappa`): การเตรียมงานและแนวทางการพิจารณา",
-      "markdown": "- สำหรับงาน **Attribute (ตรวจด้วยสายตา Pass/Fail หรือ Go/No-Go)** ที่ไม่มีตัวเลขต่อเนื่อง ใช้ **Attribute Agreement Analysis**:\n- **วิธีเตรียมการวัดที่ถูกต้อง (AIAG MSA):**\n  1. **คัดชิ้นงาน `50 ชิ้น`:** ต้องมีครบทั้ง **ชิ้นดีชัดเจน (Good)**, **ชิ้นเสียชัดเจน (Bad)**, และ **ชิ้นงานก้ำกึ่งใกล้ขอบ Spec (`Marginal / Borderline` ~20–30%)** — *ห้ามเลือกเฉพาะชิ้นที่ดีสุดกับเสียสุด เพราะจะทำให้คะแนนหลอกตา!*\n  2. **กำหนด Master / Expert Reference:** ให้ผู้เชี่ยวชาญตัดสินค่าจริงของทุกชิ้นไว้ก่อนล่วงหน้า\n  3. **ให้ `2–3 Appraisers` ตรวจซ้ำคนละ `2–3 รอบ`** แบบ **Blind & Randomized**\n- **แนวทางการพิจารณาผล:**\n  - ดูทั้ง **`%Agreement`** (ตัวเองซ้ำกัน, ตรงกับ Master, ตรงกันทุกคน) และค่า **Kappa ($\\kappa$)**\n  - **$\\kappa \\ge 0.75$:** ยอมรับได้ดี (Good Agreement) | **$\\kappa < 0.40$:** แย่ (Poor — ต้องทำ **Visual Boundary Samples** วางเทียบหน้าจุดตรวจและอบรมใหม่!)",
+      "markdown": "- สำหรับงาน **Attribute (ตรวจด้วยสายตา Pass/Fail หรือ Go/No-Go)** ที่ไม่มีตัวเลขต่อเนื่อง ใช้ **Attribute Agreement Analysis**:\n- **วิธีเตรียมการวัดที่ถูกต้อง (AIAG MSA):**\n  1. **คัดชิ้นงาน `50 ชิ้น`:** ต้องมีครบทั้ง **ชิ้นดีชัดเจน (Good)**, **ชิ้นเสียชัดเจน (Bad)**, และ **ชิ้นงานก้ำกึ่งใกล้ขอบ Spec (`Marginal / Borderline` ~20–30%)** — *ห้ามเลือกเฉพาะชิ้นที่ดีสุดกับเสียสุด เพราะจะทำให้คะแนนหลอกตา!*\n  2. **กำหนด Master / Expert Reference:** ให้ผู้เชี่ยวชาญตัดสินค่าจริงของทุกชิ้นไว้ก่อนล่วงหน้า\n  3. **ให้ `2–3 Appraisers` ตรวจซ้ำคนละ `2–3 รอบ`** แบบ **Blind & Randomized**\n- **แนวทางการพิจารณาผล:**\n  - ดูทั้ง **`%Agreement`** (ตัวเองซ้ำกัน, ตรงกับ Master, ตรงกันทุกคน) และค่า **Kappa ($\\kappa$)**\n  - **กฎทั่วไป (rule of thumb) ของ $\\kappa$:** **$\\kappa \\ge 0.75$** ยอมรับได้ดี (Good Agreement) | **$\\kappa < 0.40$** แย่ (Poor — ต้องทำ **Visual Boundary Samples** วางเทียบหน้าจุดตรวจและอบรมใหม่!)",
       "interactiveIds": [],
       "assetIds": [
         "AST-M9-016"
