@@ -51,6 +51,7 @@ import * as M6 from './Module6Visuals';
 import * as M7 from './Module7Visuals';
 import * as M8 from './Module8Visuals';
 import * as M9 from './Module9Visuals';
+import * as M10 from './Module10Visuals';
 import * as M3 from './Module3Visuals';
 import { withBase } from '../../lib/base';
 
@@ -238,6 +239,26 @@ const MODULE9_VISUAL_MAP: Record<string, { Component: React.FC<VisualProps>; cap
   'AST-M9-019': { Component: M9.AstM9019XrVsAnova, caption: 'วิธีคำนวณ X̄-R เทียบ ANOVA · แยก Part × Appraiser Interaction' },
   'AST-M9-020': { Component: M9.AstM9020DestructiveSplit, caption: 'Non-Destructive (Crossed) เทียบ Destructive (Nested)' },
   'AST-M9-021': { Component: M9.AstM9021SpecialCases, caption: 'กรณีพิเศษ: ผู้วัดคนเดียว และเครื่องวัดอัตโนมัติ' },
+};
+
+// M10-VISUALS-2026-12-05 (static, step-ready)
+const MODULE10_VISUAL_MAP: Record<string, { Component: React.FC<VisualProps>; caption: string }> = {
+  'AST-M10-001': { Component: M10.AstM10001Hero, caption: 'เครื่องมือ Module 1–9 รวมพลังสู่ 4 กรณีศึกษา AIAG ของ Module 10' },
+  'AST-M10-002': { Component: M10.AstM10002Case1Brief, caption: 'โจทย์ Case 1: เพลากลึง CNC 30.000 ± 0.050 mm · n = 5 × 20 กลุ่ม → X̄-R Chart' },
+  'AST-M10-003': { Component: M10.AstM10003XbarR, caption: 'Case 1: ลิมิตจาก SG-01..15 · SG-16..20 ไหลทะลุ UCL_X ขณะ R ยังนิ่ง (Tool Wear Drift)' },
+  'AST-M10-004': { Component: M10.AstM10004Ocap, caption: 'Case 1 OCAP: X̄ หลุด UCL_X แม้ยังไม่หลุด USL → เปลี่ยนเม็ดมีด และตั้ง Tool Life Counter' },
+  'AST-M10-005': { Component: M10.AstM10005Case2Brief, caption: 'โจทย์ Case 2: ขันสกรูอัตโนมัติ 25.0 ± 3.0 Nm · PLC อ่านทุกชิ้น n = 1 → I-MR Chart' },
+  'AST-M10-006': { Component: M10.AstM10006Imr, caption: 'Case 2: ลิมิตจาก PT-01..20 · PT-21..25 ต่ำกว่า LCL_I และ MR พุ่งที่รอยต่อ' },
+  'AST-M10-007': { Component: M10.AstM10007Interlock, caption: 'Case 2: ยังไม่หลุด LSL แต่ต่ำกว่า LCL_I → เปลี่ยน Clutch และตั้ง PLC Auto-Interlock' },
+  'AST-M10-008': { Component: M10.AstM10008Case3Brief, caption: 'โจทย์ Case 3: 20 Lots ขนาดไม่เท่ากัน · p (ชิ้นเสีย) เทียบ u (จุดตำหนิต่อหน่วย)' },
+  'AST-M10-009': { Component: M10.AstM10009Staircase, caption: 'Case 3: p Chart และ u Chart ลิมิตขั้นบันไดตาม nᵢ · LOT-13 หลุดฝั่ง p · LOT-17 หลุดฝั่ง u' },
+  'AST-M10-010': { Component: M10.AstM10010Lot17, caption: 'LOT-17: ชิ้นเสียแค่ 3 ชิ้น (p ปกติ) แต่จุดตำหนิ 18 จุด ทำให้ u Chart ร้องเตือน' },
+  'AST-M10-011': { Component: M10.AstM10011Case4Brief, caption: 'โจทย์ Case 4: PPAP Run-at-Rate · Bracket Width 50.000 ± 0.100 mm · 20 × 5 = 100 ชิ้น' },
+  'AST-M10-012': { Component: M10.AstM10012Gates, caption: '3 ด่านบังคับก่อนปล่อย Cpk: MSA · Stability · Normality' },
+  'AST-M10-013': { Component: M10.AstM10013Scorecard, caption: 'Case 4: Cpk = min(Cpu, Cpl) = 2.44 ≥ AIAG 1.67 → เสนอขออนุมัติ PPAP' },
+  'AST-M10-014': { Component: M10.AstM10014MasteryMap, caption: 'แผนที่ความรู้ครบ 10 Modules จากพื้นฐานสถิติถึง 4 กรณีศึกษา AIAG' },
+  'AST-M10-015': { Component: M10.AstM10015FormulaCard, caption: 'การ์ดสรุปสูตร 4 เคส: X̄-R · I-MR · p/u · Cpk' },
+  'AST-M10-016': { Component: M10.AstM10016Certificate, caption: 'ตัวอย่างใบประกาศเมื่อผ่าน Final Exam ≥ 80% (16/20)' },
 };
 
 // M3-VISUALS-2026-12-05 (static SVG, step-ready)
@@ -504,6 +525,10 @@ export const AssetViewer: React.FC<Props> = ({ assetIds, screenId }) => {
         }
         if (MODULE9_VISUAL_MAP[id]) {
           const { Component, caption } = MODULE9_VISUAL_MAP[id];
+          return <Component key={id} caption={caption} />;
+        }
+        if (MODULE10_VISUAL_MAP[id]) {
+          const { Component, caption } = MODULE10_VISUAL_MAP[id];
           return <Component key={id} caption={caption} />;
         }
 

@@ -216,6 +216,8 @@ const VISIBLE_ASSET_IDS = new Set([
   ...Array.from({ length: 18 }, (_, i) => `AST-M8-${String(i + 1).padStart(3, '0')}`),
   // M9-VISUALS-2026-12-05
   ...Array.from({ length: 21 }, (_, i) => `AST-M9-${String(i + 1).padStart(3, '0')}`),
+  // M10-VISUALS-2026-12-05
+  ...Array.from({ length: 16 }, (_, i) => `AST-M10-${String(i + 1).padStart(3, '0')}`),
 ]);
 
 // PILOT-VISUALS-2026-12-05: these screens show their visual full width above the text (not in the 5/12 column)
