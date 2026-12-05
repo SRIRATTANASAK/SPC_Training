@@ -54,12 +54,13 @@ export const IndexScale: React.FC<{
       </text>
       {arrow && byKey[arrow[0]] && byKey[arrow[1]] && (
         <g data-arrow={`${arrow[0]}-${arrow[1]}`}>
+          {/* marker id carries the drawn width: ResponsiveSvg renders a phone and a wide copy, and a shared id would resolve to the hidden copy */}
           <defs>
-            <marker id={`ia-${arrow.join('-')}`} markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
+            <marker id={`ia-${arrow.join('-')}-${w}`} markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
               <path d="M0,0 L8,4 L0,8 z" fill="#059669" />
             </marker>
           </defs>
-          <line x1={sx(byKey[arrow[0]].v) + 6} x2={sx(byKey[arrow[1]].v) - 8} y1={ty} y2={ty} stroke="#059669" strokeWidth="2.5" markerEnd={`url(#ia-${arrow.join('-')})`} />
+          <line x1={sx(byKey[arrow[0]].v) + 6} x2={sx(byKey[arrow[1]].v) - 8} y1={ty} y2={ty} stroke="#059669" strokeWidth="2.5" markerEnd={`url(#ia-${arrow.join('-')}-${w})`} />
         </g>
       )}
       {markers.map((m) => {
