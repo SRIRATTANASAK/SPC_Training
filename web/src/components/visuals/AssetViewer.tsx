@@ -48,6 +48,7 @@ import {
 } from './Module5Visuals';
 import { AstM6003IMR, AstM6004XbarR } from './Module6Visuals';
 import * as M6 from './Module6Visuals';
+import * as M7 from './Module7Visuals';
 import * as M3 from './Module3Visuals';
 import { withBase } from '../../lib/base';
 
@@ -169,6 +170,27 @@ const MODULE6_VISUAL_MAP: Record<string, { Component: React.FC<VisualProps>; cap
   'AST-M6-019': { Component: M6.AstM6019Summary, caption: 'สรุป Module 6: 7 กราฟ และสะพานสู่ Module 7' },
 };
 
+// M7-VISUALS-2026-12-05 (static, step-ready)
+const MODULE7_VISUAL_MAP: Record<string, { Component: React.FC<VisualProps>; caption: string }> = {
+  'AST-M7-001': { Component: M7.AstM7001LineOverview, caption: 'สายการผลิต 4 กระบวนการ + จุดควบคุม SPC หน้าไลน์ + ระบบตรวจ LPA' },
+  'AST-M7-002': { Component: M7.AstM7002Roadmap, caption: 'แผนวางระบบ SPC 4 เฟส และด่านเครื่องมือวัด (%GRR) ก่อนเก็บข้อมูล' },
+  'AST-M7-003': { Component: M7.AstM7003CtqFunnel, caption: 'กรวยคัด CTQ: จากจุดบนแบบจำนวนมาก เหลือ Critical Few ที่ควรทำ SPC' },
+  'AST-M7-004': { Component: M7.AstM7004Sampling, caption: 'ข้อมูลชุดเดียว 2 วิธีหยิบ: ต่อเนื่อง เทียบ กระจาย และ Parts at Risk ตามช่วงตรวจ' },
+  'AST-M7-005': { Component: M7.AstM7005Machining, caption: 'CNC: X̄-R พร้อมหมุดเปลี่ยน Insert และ Ra ที่คุมเฉพาะ UCL' },
+  'AST-M7-006': { Component: M7.AstM7006Assembly, caption: 'Assembly: I-MR แรงบิดจาก PLC พร้อม interlock และ SMT ค่าเฉลี่ยต่อแผ่น' },
+  'AST-M7-007': { Component: M7.AstM7007Injection, caption: 'แม่พิมพ์ 4 Cavity: ผสมกลุ่ม (ผิด) เทียบ แยกกราฟต่อ Cavity บนข้อมูลชุดเดียวกัน' },
+  'AST-M7-008': { Component: M7.AstM7008Stamping, caption: 'Stamping: X̄-R มุมพับพร้อมหมุดเปลี่ยน Coil และ np Chart n = 100 คงที่' },
+  'AST-M7-009': { Component: M7.AstM7009Wallpaper, caption: 'Wallpaper SPC 16:45 เทียบ Real-time พล็อตทันทีหลังวัด' },
+  'AST-M7-010': { Component: M7.AstM7010ReactionPlan, caption: 'Reaction Plan: "แจ้งหัวหน้างาน" เทียบ 4 ขั้นที่มีเวลาและจำนวนชิ้นชัด' },
+  'AST-M7-011': { Component: M7.AstM7011Escalation, caption: 'Escalation 3 Tier ตามเวลา (ตัวอย่างนโยบายโรงงาน)' },
+  'AST-M7-012': { Component: M7.AstM7012LpaPyramid, caption: 'ปิรามิด LPA 3 ชั้น และความถี่การตรวจ' },
+  'AST-M7-013': { Component: M7.AstM7013LpaChecklist, caption: 'เช็กลิสต์ LPA 6 ข้อสำหรับ SPC' },
+  'AST-M7-014': { Component: M7.AstM7014ClosedLoop, caption: 'วงจรปิด PFMEA → Control Plan → SPC → LPA และการป้อนกลับรายไตรมาส' },
+  'AST-M7-015': { Component: M7.AstM7015Dashboard, caption: 'แดชบอร์ด Control Plan 6 สถานีจาก CSV ของ Workshop' },
+  'AST-M7-016': { Component: M7.AstM7016Sustain, caption: 'สรุปผลการตรวจแผนควบคุม และตัวอย่างลดปริมาณกักกัน 1,200 → 300 ชิ้น' },
+  'AST-M7-017': { Component: M7.AstM7017Bridge, caption: 'สะพานสู่ Module 8: เครื่องมือแก้ปัญหาหลังจับสัญญาณ OOC ได้' },
+};
+
 // M3-VISUALS-2026-12-05 (static SVG, step-ready)
 const MODULE3_VISUAL_MAP: Record<string, { Component: React.FC<VisualProps>; caption: string }> = {
   'AST-M3-001': { Component: M3.AstM3001PopulationSample, caption: 'ประชากร vs ตัวอย่าง: ค่าเฉลี่ยตัวอย่างต่างจากค่าจริงเพราะ sampling error' },
@@ -278,6 +300,7 @@ export const AssetViewer: React.FC<Props> = ({ assetIds, screenId }) => {
       : screenId === 'M3L1-S01'
         ? assetIds.filter((id) => id === 'AST-M3-001')
         : screenId === 'M6L1-S01' ? assetIds.filter((id) => id === 'AST-M6-001')
+        : screenId === 'M7L1-S01' ? assetIds.filter((id) => id === 'AST-M7-001')
         : assetIds;
 
   const isSideBySideM2 = screenId === 'M2L1-S02' || screenId === 'M2L4-S03';
@@ -416,6 +439,11 @@ export const AssetViewer: React.FC<Props> = ({ assetIds, screenId }) => {
 
         if (MODULE3_VISUAL_MAP[id]) {
           const { Component, caption } = MODULE3_VISUAL_MAP[id];
+          return <Component key={id} caption={caption} />;
+        }
+
+        if (MODULE7_VISUAL_MAP[id]) {
+          const { Component, caption } = MODULE7_VISUAL_MAP[id];
           return <Component key={id} caption={caption} />;
         }
 
