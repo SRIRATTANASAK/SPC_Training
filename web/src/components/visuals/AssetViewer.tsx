@@ -49,6 +49,7 @@ import {
 import { AstM6003IMR, AstM6004XbarR } from './Module6Visuals';
 import * as M6 from './Module6Visuals';
 import * as M7 from './Module7Visuals';
+import * as M8 from './Module8Visuals';
 import * as M3 from './Module3Visuals';
 import { withBase } from '../../lib/base';
 
@@ -191,6 +192,28 @@ const MODULE7_VISUAL_MAP: Record<string, { Component: React.FC<VisualProps>; cap
   'AST-M7-017': { Component: M7.AstM7017Bridge, caption: 'สะพานสู่ Module 8: เครื่องมือแก้ปัญหาหลังจับสัญญาณ OOC ได้' },
 };
 
+// M8-VISUALS-2026-12-05 (static, step-ready; numbers computed from the Module 8 workshop CSV files)
+const MODULE8_VISUAL_MAP: Record<string, { Component: React.FC<VisualProps>; caption: string }> = {
+  'AST-M8-001': { Component: M8.AstM8001Hero, caption: 'จากสัญญาณ OOC บนกราฟหน้าไลน์ สู่ OCAP · 7 QC Tools · 5 Why · PDCA / 8D' },
+  'AST-M8-002': { Component: M8.AstM8002OcapGates, caption: 'OCAP 5 ประตู: ตรวจจับ → กักกัน → ทวนข้อมูลและเครื่องวัด → สืบต้นตอ → แก้ไขและปิดงาน' },
+  'AST-M8-003': { Component: M8.AstM8003VerifyFirst, caption: 'หมุน Offset ทันที (ผิด) เทียบ ทำตาม OCAP: หยุด กักกันย้อนหลัง วัดซ้ำ ดู Event Log' },
+  'AST-M8-004': { Component: M8.AstM8004Signatures, caption: 'ลายเซ็นบน Control Chart 5 แบบ → จุดตรวจแรกใน OCAP' },
+  'AST-M8-005': { Component: M8.AstM8005ToolsRing, caption: 'Control Chart บอก "เมื่อไร" · อีก 6 เครื่องมือช่วยหาว่า "ใคร / ทำไม" แล้วกลับมายืนยัน' },
+  'AST-M8-006': { Component: M8.AstM8006DualPareto, caption: 'Stratification + Dual Pareto (จำนวนชิ้น / ต้นทุน COPQ) จาก CSV Workshop Module 8' },
+  'AST-M8-007': { Component: M8.AstM8007HistFishbone, caption: 'Histogram ค่าดิบแยก Fixture จาก CSV และก้างปลา 6 หมวด' },
+  'AST-M8-008': { Component: M8.AstM8008Scatter, caption: 'Scatter: แรงดันแคลมป์ (สัมพันธ์แรง) เทียบ อุณหภูมิน้ำยา (ไม่สัมพันธ์) · Correlation ≠ Causation' },
+  'AST-M8-009': { Component: M8.AstM8009Iceberg, caption: 'ภูเขาน้ำแข็งของสาเหตุ: Direct → Technical Root Cause → Systemic' },
+  'AST-M8-010': { Component: M8.AstM8010ThreeLegWhy, caption: '3-Legged 5 Why และ Therefore Test' },
+  'AST-M8-011': { Component: M8.AstM8011IsIsNotFta, caption: 'Is / Is-Not Matrix และ Fault Tree (AND Gate / OR Gate)' },
+  'AST-M8-012': { Component: M8.AstM8012PokaYoke, caption: 'ลำดับความแข็งแกร่งของการแก้ไข: อบรม → ตรวจ 100% → Poka-Yoke' },
+  'AST-M8-013': { Component: M8.AstM8013Frameworks, caption: 'PDCA · Kaizen · DMAIC · 8D ใช้กับปัญหาแบบไหน' },
+  'AST-M8-014': { Component: M8.AstM8014BeforeAfter, caption: 'ปิดวงจร: X̄ ก่อน/หลังบนลิมิตเดิม และ 4 ด่านก่อนปิดงาน' },
+  'AST-M8-015': { Component: M8.AstM8015CaseCard, caption: 'การ์ดเคส Workshop: CNC Housing Bore ID (SG-01..24)' },
+  'AST-M8-016': { Component: M8.AstM8016EvidenceBoard, caption: 'กระดานหลักฐาน Part A: OOC 6 กลุ่ม · อนุกรม FIX-B · FIX-A นิ่ง · Scatter' },
+  'AST-M8-017': { Component: M8.AstM8017Closure, caption: 'Part B: Ppk และ Cpk คนละแถว ก่อน/หลังแก้ไข' },
+  'AST-M8-018': { Component: M8.AstM8018Bridge, caption: 'สรุป Module 8 และสะพานสู่ Module 9 (MSA)' },
+};
+
 // M3-VISUALS-2026-12-05 (static SVG, step-ready)
 const MODULE3_VISUAL_MAP: Record<string, { Component: React.FC<VisualProps>; caption: string }> = {
   'AST-M3-001': { Component: M3.AstM3001PopulationSample, caption: 'ประชากร vs ตัวอย่าง: ค่าเฉลี่ยตัวอย่างต่างจากค่าจริงเพราะ sampling error' },
@@ -301,6 +324,7 @@ export const AssetViewer: React.FC<Props> = ({ assetIds, screenId }) => {
         ? assetIds.filter((id) => id === 'AST-M3-001')
         : screenId === 'M6L1-S01' ? assetIds.filter((id) => id === 'AST-M6-001')
         : screenId === 'M7L1-S01' ? assetIds.filter((id) => id === 'AST-M7-001')
+        : screenId === 'M8L1-S01' ? assetIds.filter((id) => id === 'AST-M8-001')
         : assetIds;
 
   const isSideBySideM2 = screenId === 'M2L1-S02' || screenId === 'M2L4-S03';
@@ -444,6 +468,11 @@ export const AssetViewer: React.FC<Props> = ({ assetIds, screenId }) => {
 
         if (MODULE7_VISUAL_MAP[id]) {
           const { Component, caption } = MODULE7_VISUAL_MAP[id];
+          return <Component key={id} caption={caption} />;
+        }
+
+        if (MODULE8_VISUAL_MAP[id]) {
+          const { Component, caption } = MODULE8_VISUAL_MAP[id];
           return <Component key={id} caption={caption} />;
         }
 
