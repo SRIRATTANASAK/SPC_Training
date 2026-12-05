@@ -37,6 +37,16 @@ import {
   AstM4017AiagVsJedec,
   AstM4018WorkshopAnimation,
 } from './Module4Visuals';
+import {
+  AstM5005ChartAnatomy,
+  AstM5006ControlVsSpec,
+  AstM5007LimitCalc,
+  AstM5010ShiftTrend,
+  AstM5011CyclicMixture,
+  AstM5015WeRules,
+  type VisualProps,
+} from './Module5Visuals';
+import { AstM6003IMR, AstM6004XbarR } from './Module6Visuals';
 import { withBase } from '../../lib/base';
 
 interface Props {
@@ -122,6 +132,21 @@ const MODULE4_VISUAL_MAP: Record<string, { Component: React.FC; caption: string 
   'AST-M4-016': { Component: AstM4016JedecKeyPoints, caption: 'ข้อกำหนดหลักของมาตรฐาน JEDEC JESD557C' },
   'AST-M4-017': { Component: AstM4017AiagVsJedec, caption: 'AIAG vs JEDEC: นิยาม σ (R̄/d₂ เทียบ SD ข้อมูลดิบ) เหนือลำดับขั้นตัดสิน ผ่าน / ไม่ผ่าน' },
   'AST-M4-018': { Component: AstM4018WorkshopAnimation, caption: 'แอนิเมชันเฉลย Workshop: เปรียบเทียบก่อนและหลังตัด SG-07' },
+};
+
+// PILOT-VISUALS-2026-12-05: these components draw their own <figure> + Thai figcaption (kit/SvgFigure)
+const MODULE5_VISUAL_MAP: Record<string, { Component: React.FC<VisualProps>; caption: string }> = {
+  'AST-M5-005': { Component: AstM5005ChartAnatomy, caption: 'โครงสร้าง Control Chart: เส้น CL / UCL / LCL และแถบโซน C · B · A (แถบละ 1σ)' },
+  'AST-M5-006': { Component: AstM5006ControlVsSpec, caption: 'Control Limits (เสียงของกระบวนการ) เทียบ Spec Limits (เสียงของลูกค้า) บนค่าชิ้นงานเดี่ยวชุดเดียวกัน' },
+  'AST-M5-007': { Component: AstM5007LimitCalc, caption: 'การคำนวณ UCL / CL / LCL ของกราฟ X̄ ด้วยค่าคงที่ A2 และ R̄' },
+  'AST-M5-010': { Component: AstM5010ShiftTrend, caption: 'รูปแบบ Special Cause: (ก) Shift กระโดดเปลี่ยนระดับ (ข) Trend เอียงต่อเนื่อง' },
+  'AST-M5-011': { Component: AstM5011CyclicMixture, caption: 'รูปแบบ Special Cause: (ก) Cyclic ขึ้นลงเป็นรอบ (ข) Mixture ข้อมูล 2 แหล่งปนกัน' },
+  'AST-M5-015': { Component: AstM5015WeRules, caption: 'Western Electric Rules 1–4 บนแถบโซน C · B · A' },
+};
+
+const MODULE6_VISUAL_MAP: Record<string, { Component: React.FC<VisualProps>; caption: string }> = {
+  'AST-M6-003': { Component: AstM6003IMR, caption: 'I-MR Chart: กราฟค่าเดี่ยว (I) คู่กับกราฟผลต่างจุดติดกัน (MR) บนแกนเวลาเดียวกัน' },
+  'AST-M6-004': { Component: AstM6004XbarR, caption: 'X̄-R Chart: กราฟค่าเฉลี่ยกลุ่มย่อย (X̄) คู่กับกราฟช่วงกว้าง (R) ขนาดกลุ่ม n = 5' },
 };
 
 const IMAGE_MAP: Record<string, { src: string; caption: string }> = {
@@ -342,6 +367,11 @@ export const AssetViewer: React.FC<Props> = ({ assetIds, screenId }) => {
         if (id === 'AST-M1-010') return <NoirScaleCards key={id} />;
         if (id === 'AST-M1-016') return <EmpiricalRuleBellSvg key={id} />;
         if (id === 'AST-M1-018') return <AstM1018ScaleComparisonSvg key={id} />;
+
+        if (MODULE5_VISUAL_MAP[id] || MODULE6_VISUAL_MAP[id]) {
+          const { Component, caption } = MODULE5_VISUAL_MAP[id] ?? MODULE6_VISUAL_MAP[id];
+          return <Component key={id} caption={caption} />;
+        }
 
         if (MODULE2_VISUAL_MAP[id] || MODULE4_VISUAL_MAP[id]) {
           const { Component, caption } = MODULE2_VISUAL_MAP[id] ?? MODULE4_VISUAL_MAP[id];

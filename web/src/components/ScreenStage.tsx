@@ -165,7 +165,19 @@ const VISIBLE_ASSET_IDS = new Set([
   'AST-M4-016',
   'AST-M4-017',
   'AST-M4-018',
+  // PILOT-VISUALS-2026-12-05 (static SVG)
+  'AST-M5-005',
+  'AST-M5-006',
+  'AST-M5-007',
+  'AST-M5-010',
+  'AST-M5-011',
+  'AST-M5-015',
+  'AST-M6-003',
+  'AST-M6-004',
 ]);
+
+// PILOT-VISUALS-2026-12-05: these screens show their visual full width above the text (not in the 5/12 column)
+const STACKED_VISUAL_SCREENS = new Set(['M5L2-S03', 'M5L4-S02', 'M6L1-S03', 'M6L1-S04']);
 
 // Review A5: only these screens actually read moduleData.workshops, so only they show the CSV drawer button.
 const WORKSHOP_CSV_SCREENS = new Set([
@@ -1663,6 +1675,17 @@ export const ScreenStage: React.FC<Props> = ({ screen, moduleData }) => {
                   </div>
                   {cleanMarkdown && (
                     <div className="w-full">
+                      <MarkdownContent markdown={cleanMarkdown} />
+                    </div>
+                  )}
+                </div>
+              ) : STACKED_VISUAL_SCREENS.has(screen.screenId) && hasVisibleAsset ? (
+                <div className="flex w-full flex-col justify-start gap-4">
+                  <div className="w-full min-w-0">
+                    <AssetViewer assetIds={screen.assetIds} screenId={screen.screenId} />
+                  </div>
+                  {cleanMarkdown && (
+                    <div className="w-full min-w-0">
                       <MarkdownContent markdown={cleanMarkdown} />
                     </div>
                   )}
