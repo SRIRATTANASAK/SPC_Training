@@ -258,7 +258,7 @@ const MODULE10_VISUAL_MAP: Record<string, { Component: React.FC<VisualProps>; ca
   'AST-M10-013': { Component: M10.AstM10013Scorecard, caption: 'Case 4: Cpk = min(Cpu, Cpl) = 2.44 ≥ AIAG 1.67 → เสนอขออนุมัติ PPAP' },
   'AST-M10-014': { Component: M10.AstM10014MasteryMap, caption: 'แผนที่ความรู้ครบ 10 Modules จากพื้นฐานสถิติถึง 4 กรณีศึกษา AIAG' },
   'AST-M10-015': { Component: M10.AstM10015FormulaCard, caption: 'การ์ดสรุปสูตร 4 เคส: X̄-R · I-MR · p/u · Cpk' },
-  'AST-M10-016': { Component: M10.AstM10016Certificate, caption: 'ตัวอย่างใบประกาศเมื่อผ่าน Final Exam ≥ 80% (16/20)' },
+  'AST-M10-016': { Component: M10.AstM10016Certificate, caption: 'ตัวอย่างใบประกาศ Certificate of Completion ที่จะได้รับเมื่อผ่าน Final Exam' },
 };
 
 // M3-VISUALS-2026-12-05 (static SVG, step-ready)

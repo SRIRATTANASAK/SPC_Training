@@ -1123,9 +1123,9 @@ export const AstM10015FormulaCard: React.FC<VisualProps> = ({ caption, step }) =
 
 /* ========== V16 · M10L4-S08 · AST-M10-016 ========== */
 export const V16_SAMPLE_LABEL = 'ตัวอย่างใบประกาศ (ไม่ใช่เอกสารรับรองจริง)';
-export const V16_EXAM = { items: 20, pass: 16 };
 const Certificate: React.FC<{ w: number }> = ({ w }) => {
-  const h = 196;
+  // seal ends at y 176; the sample line sits below it (no overlap)
+  const h = 208;
   return (
     <SvgShell w={w} h={h} title="ตัวอย่างใบประกาศนียบัตร Certificate of Completion หลักสูตร SPC and Manufacturing Statistics ไม่ใช่เอกสารรับรองจริง" data={{ sample: 1 }}>
       <rect x={3} y={3} width={w - 6} height={h - 6} rx={8} fill="#fffbeb" stroke="#b45309" strokeWidth="2.5" />
@@ -1141,7 +1141,7 @@ const Certificate: React.FC<{ w: number }> = ({ w }) => {
       </text>
       <line x1={w * 0.2} x2={w * 0.8} y1={110} y2={110} stroke="#94a3b8" strokeDasharray="3 3" />
       <text x={w / 2} y={134} textAnchor="middle" fontSize={FONT} fill="#334155">
-        Module 1–10 · Final Exam ≥ 80% ({V16_EXAM.pass}/{V16_EXAM.items})
+        Module 1–10 · ผ่าน Final Exam
       </text>
       <g aria-hidden="true">
         <circle cx={w / 2} cy={162} r={14} fill="#fde68a" stroke="#b45309" strokeWidth="2" />
@@ -1156,16 +1156,12 @@ const Certificate: React.FC<{ w: number }> = ({ w }) => {
 export const AstM10016Certificate: React.FC<VisualProps> = ({ caption, step }) => {
   const show = (k: number) => step === undefined || step >= k;
   return (
-    <SvgFigure caption={caption} teachingData={false} stepCount={2}>
+    // the pass rule (≥ 80% · 16/20) is not typed here: ScreenStage prints it under the slide, parsed from the page markdown
+    <SvgFigure caption={caption} teachingData={false} stepCount={1}>
       <div data-sample-label="" className="inline-block rounded bg-rose-100 px-2 py-0.5 text-xs font-bold text-rose-900">
         {V16_SAMPLE_LABEL}
       </div>
       {show(1) && <Pair render={(w) => <Certificate w={w} />} />}
-      {show(2) && (
-        <div data-criterion="" className="rounded-lg border-2 border-amber-400 bg-amber-50 px-3 py-1 text-sm text-amber-950">
-          Final Exam {V16_EXAM.items} ข้อ · เกณฑ์ผ่าน <b>≥ 80% ({V16_EXAM.pass}/{V16_EXAM.items})</b>
-        </div>
-      )}
     </SvgFigure>
   );
 };
@@ -1244,8 +1240,5 @@ export const M10_STEP_CUES: Record<string, { seg: number; cue: string }[]> = {
     { seg: 0, cue: 'p / u ขั้นบันได' },
     { seg: 0, cue: 'Cpk = min(Cpu, Cpl)' },
   ],
-  'M10L4-S08': [
-    { seg: 0, cue: 'ใบประกาศตัวอย่าง' },
-    { seg: 0, cue: 'เกณฑ์ผ่าน ≥ 80% (16/20)' },
-  ],
+  'M10L4-S08': [{ seg: 0, cue: 'ใบประกาศตัวอย่าง (เกณฑ์ผ่านแสดงใต้ภาพจากข้อความในหน้า)' }],
 };

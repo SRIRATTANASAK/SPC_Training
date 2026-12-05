@@ -236,6 +236,14 @@ const WORKSHOP_CSV_SCREENS = new Set([
   'M2L4-S06',
 ]);
 
+// M10-VISUALS-2026-12-05: the final exam screen that also shows the sample certificate (targeted exception, no other exam changes)
+const CERTIFICATE_SLIDE_SCREEN = 'M10L4-S08';
+/** pass rule as written on the page, e.g. "`>= 80%` (`16/20`)" → { pct: 80, pass: 16, items: 20 } */
+const examRequirementFromMarkdown = (md: string) => {
+  const m = md.match(/(\d+)%`?\s*\(`?(\d+)\s*\/\s*(\d+)`?\)/);
+  return m ? { pct: Number(m[1]), pass: Number(m[2]), items: Number(m[3]) } : null;
+};
+
 interface SlideView {
   id: string;
   label: string;
@@ -275,6 +283,13 @@ export const ScreenStage: React.FC<Props> = ({ screen, moduleData }) => {
   // Build sub-slides so every view fits comfortably on a single viewport without vertical scrolling
   const slides = useMemo<SlideView[]>(() => {
     const sid = screen.screenId;
+    // M10-VISUALS-2026-12-05: M10L4-S08 only — one certificate slide before the (unchanged) Final Exam slide
+    if (sid === CERTIFICATE_SLIDE_SCREEN) {
+      return [
+        { id: 'certificate', label: 'ใบประกาศที่จะได้รับ', kind: 'visual-content' },
+        { id: 'interactive-0', label: 'กิจกรรม / แบบทดสอบ', kind: 'interactive', interactiveStep: 0 },
+      ];
+    }
     // Pure Quiz / Workshop / Exam screens where the markdown is just a 1-line intro
     if (PURE_INTERACTIVE_SCREENS.has(sid)) {
       return [{ id: 'interactive-0', label: 'กิจกรรม / แบบทดสอบ', kind: 'interactive', interactiveStep: 0 }];
@@ -565,6 +580,22 @@ export const ScreenStage: React.FC<Props> = ({ screen, moduleData }) => {
                   </div>
                 </div>
               </div>
+            ) : screen.screenId === CERTIFICATE_SLIDE_SCREEN && currentSlide.id === 'certificate' ? (
+              (() => {
+                const req = examRequirementFromMarkdown(screen.markdown ?? '');
+                return (
+                  <div className="mx-auto flex w-full max-w-xl flex-col justify-start gap-3">
+                    <div className="w-full min-w-0">
+                      <AssetViewer assetIds={screen.assetIds} screenId={screen.screenId} />
+                    </div>
+                    {req && (
+                      <div data-exam-requirement="" className="w-full rounded-lg border-2 border-amber-400 bg-amber-50 px-3 py-2 text-center text-sm font-bold text-amber-950">
+                        ผ่าน Final Exam ≥ {req.pct}% ({req.pass}/{req.items} ข้อ) เพื่อรับใบประกาศนี้
+                      </div>
+                    )}
+                  </div>
+                );
+              })()
             ) : screen.screenId === 'M1L1-S04' && currentSlide.id === 'theory' ? (
               <div className="flex h-full flex-col items-center justify-start gap-2.5 w-full max-w-5xl xl:max-w-6xl mx-auto pt-0 sm:pt-1">
                 {/* หมายเลข 1: ปรับตารางตัวอย่างอุตสาหกรรมให้สูงขึ้นและสวยงามเด่นชัด */}
