@@ -10,6 +10,7 @@ import {
   KC_SCREEN_LESSONS,
   EXAM_SCREEN_IDS,
   PHASE2_SIMULATOR_SCREENS,
+  SIM_SET1_SCREENS,
 } from './interactives/InteractiveRouter';
 import { OutlierMeanMedianLab } from './interactives/OutlierMeanMedianLab';
 import { ZScoreCalculator } from './interactives/ZScoreCalculator';
@@ -61,6 +62,8 @@ const INTERACTIVE_SCREENS = new Set([
   'M4L3-S07',
   'M4L3-S08',
   'M4L4-S05',
+  // M3 / M5: phase-2 simulators set 1 (theory slide + lab slide)
+  ...SIM_SET1_SCREENS,
   // M3–M10: Knowledge Check & Final Exam
   ...Object.keys(KC_SCREEN_LESSONS),
   ...Object.keys(EXAM_SCREEN_IDS),
@@ -96,6 +99,8 @@ const PAUSE_AUTO_ADVANCE_SCREENS = new Set([
   'M4L3-S08', // Capability Diagnostic Match
   'M4L4-S05', // Release Gate Simulator
   'M4L4-S06', // Workshop & Solution Animation
+  // M3 / M5: phase-2 simulators set 1
+  ...SIM_SET1_SCREENS,
   // M3–M10: Knowledge Check & Final Exam
   ...Object.keys(KC_SCREEN_LESSONS),
   ...Object.keys(EXAM_SCREEN_IDS),

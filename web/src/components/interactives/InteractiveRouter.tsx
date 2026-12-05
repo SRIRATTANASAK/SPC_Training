@@ -23,6 +23,8 @@ import {
   CapabilityDiagnosticMatch,
   ReleaseGateSimulator,
 } from './Module4Simulators';
+import { StrategyMatcher, CiCaptureExplorer, PowerVisualizer, TestSelectionWizard, HypothesisTestLab } from './Module3Simulators';
+import { LimitBuilder, PatternMatcher, RuleSelector, RuleTriggerLab, XbarRAnalyzer } from './Module5Simulators';
 
 // M3–M10 เฟส 1: หน้า Knowledge Check (หน้าจอ → บท) และหน้าสอบปลายโมดูล (spec_m3_10_web §3.5)
 export const KC_SCREEN_LESSONS: Record<string, string> = {
@@ -67,14 +69,18 @@ export const EXAM_SCREEN_IDS: Record<string, string> = {
 
 // หน้าตัวจำลองที่ยังไม่มีในเฟส 1 (แสดงเนื้อหา + ข้อความเฟส 2; spec_m3_10_web §3.6)
 export const PHASE2_SIMULATOR_SCREENS = new Set([
-  'M3L1-S04', 'M3L2-S04', 'M3L3-S06', 'M3L4-S05', 'M3L4-S06',
-  'M5L2-S05', 'M5L3-S06', 'M5L4-S04', 'M5L4-S06', 'M5L4-S07',
   'M6L1-S07', 'M6L2-S06', 'M6L3-S04', 'M6L4-S01', 'M6L4-S04',
   'M9L1-S04', 'M9L2-S06', 'M9L3-S05', 'M9L4-S03',
   'M7L1-S04', 'M7L1-S05', 'M7L2-S05', 'M7L3-S04', 'M7L4-S04', 'M7L4-S06',
   'M8L1-S05', 'M8L2-S05', 'M8L2-S06', 'M8L3-S05', 'M8L4-S04', 'M8L4-S06',
   'M10L1-S05', 'M10L2-S04', 'M10L3-S04', 'M10L4-S04',
 ]);
+
+// SIM-PHASE2-2026-12-06: phase-2 simulators set 1 (removed from PHASE2_SIMULATOR_SCREENS above)
+export const SIM_SET1_SCREENS = [
+  'M3L1-S04', 'M3L2-S04', 'M3L3-S06', 'M3L4-S05', 'M3L4-S06',
+  'M5L2-S05', 'M5L3-S06', 'M5L4-S04', 'M5L4-S06', 'M5L4-S07',
+];
 
 interface Props {
   screen: ScreenItem;
@@ -155,6 +161,18 @@ export const InteractiveRouter: React.FC<Props> = ({ screen, moduleData, stepInd
       {sid === 'M4L3-S07' && <CpVsCpkPlayground />}
       {sid === 'M4L3-S08' && <CapabilityDiagnosticMatch />}
       {sid === 'M4L4-S05' && <ReleaseGateSimulator />}
+
+      {/* Module 3 & 5: phase-2 simulators set 1 (SIM-PHASE2-2026-12-06) */}
+      {sid === 'M3L1-S04' && <StrategyMatcher />}
+      {sid === 'M3L2-S04' && <CiCaptureExplorer />}
+      {sid === 'M3L3-S06' && <PowerVisualizer />}
+      {sid === 'M3L4-S05' && <TestSelectionWizard />}
+      {sid === 'M3L4-S06' && <HypothesisTestLab />}
+      {sid === 'M5L2-S05' && <LimitBuilder />}
+      {sid === 'M5L3-S06' && <PatternMatcher />}
+      {sid === 'M5L4-S04' && <RuleSelector />}
+      {sid === 'M5L4-S06' && <RuleTriggerLab />}
+      {sid === 'M5L4-S07' && <XbarRAnalyzer />}
 
       {/* Module 3–10: Knowledge Check & Final Exam (phase 1) */}
       {KC_SCREEN_LESSONS[sid] && (
