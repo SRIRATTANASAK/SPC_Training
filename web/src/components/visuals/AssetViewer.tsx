@@ -50,6 +50,7 @@ import { AstM6003IMR, AstM6004XbarR } from './Module6Visuals';
 import * as M6 from './Module6Visuals';
 import * as M7 from './Module7Visuals';
 import * as M8 from './Module8Visuals';
+import * as M9 from './Module9Visuals';
 import * as M3 from './Module3Visuals';
 import { withBase } from '../../lib/base';
 
@@ -214,6 +215,31 @@ const MODULE8_VISUAL_MAP: Record<string, { Component: React.FC<VisualProps>; cap
   'AST-M8-018': { Component: M8.AstM8018Bridge, caption: 'สรุป Module 8 และสะพานสู่ Module 9 (MSA)' },
 };
 
+// M9-VISUALS-2026-12-05 (static, step-ready)
+const MODULE9_VISUAL_MAP: Record<string, { Component: React.FC<VisualProps>; caption: string }> = {
+  'AST-M9-001': { Component: M9.AstM9001Hero, caption: 'เครื่องวัดส่งค่าที่แกว่งเข้า Control Chart · ต้องผ่านโล่ MSA ก่อนเชื่อกราฟ' },
+  'AST-M9-002': { Component: M9.AstM9002VarianceStack, caption: 'σ²obs = σ²part + σ²gage และผลกระทบ 3 ต่อเมื่อ σgage ใหญ่เกินไป' },
+  'AST-M9-003': { Component: M9.AstM9003CpkTenToOne, caption: '%GRR สูงทำ σobs พองและ Cpk หด · กฎ 10-to-1 เลือกความละเอียดเครื่องวัด' },
+  'AST-M9-004': { Component: M9.AstM9004EvAv, caption: 'Repeatability (EV) เทียบ Reproducibility (AV) บนเป้า' },
+  'AST-M9-005': { Component: M9.AstM9005StudyMatrix, caption: 'แผนการทดลอง 10 ชิ้น × 3 ผู้วัด × 3 รอบ = 90 การวัด แบบ Blind & Randomized' },
+  'AST-M9-006': { Component: M9.AstM9006Formulas, caption: 'สูตร EV · AV · GRR · PV · TV และตัวชี้วัด %GRR · %Tolerance · ndc' },
+  'AST-M9-007': { Component: M9.AstM9007TrafficLight, caption: 'เกณฑ์ AIAG: < 10% · 10–30% · > 30% และ ndc ≥ 5' },
+  'AST-M9-008': { Component: M9.AstM9008FixRouter, caption: 'EV > AV ซ่อมเกจ / Fixture · AV > EV ปรับวิธีจับ / Ratchet Stop' },
+  'AST-M9-009': { Component: M9.AstM9009AccPrec, caption: 'Accuracy × Precision บนเป้า 4 ช่อง และลำดับการทำ MSA 4 ขั้น' },
+  'AST-M9-010': { Component: M9.AstM9010Bias, caption: 'Bias = X̄obs − ค่าอ้างอิงของ Master → ต้อง Zero / Calibrate ใหม่' },
+  'AST-M9-011': { Component: M9.AstM9011Linearity, caption: 'Linearity: Bias เทียบ Reference 5 ขนาด เส้นแบนดี เส้นเอียงแย่' },
+  'AST-M9-012': { Component: M9.AstM9012Stability, caption: 'Stability: X̄-R Chart ของ Master Check Standard รายวัน' },
+  'AST-M9-013': { Component: M9.AstM9013ReportPanels, caption: 'อ่านรายงาน Gage R&R 6 แผง: R ในลิมิต · Xbar นอกลิมิต' },
+  'AST-M9-014': { Component: M9.AstM9014Brief, caption: 'โจทย์ Workshop: Pin OD 12.000 ± 0.100 mm · 10 × 3 × 3 = 90 การวัด' },
+  'AST-M9-015': { Component: M9.AstM9015BeforeAfter, caption: 'Before (CSV) เทียบ After (ข้อมูลสมมติเพื่อการสอน) ของ Gage R&R' },
+  'AST-M9-016': { Component: M9.AstM9016Kappa, caption: 'Attribute MSA: Kappa และการเตรียมชิ้นงาน 50 ชิ้น' },
+  'AST-M9-017': { Component: M9.AstM9017Bridge, caption: 'สรุป Module 9 และสะพานสู่ 4 กรณีศึกษาของ Module 10' },
+  'AST-M9-018': { Component: M9.AstM9018QuickRef, caption: 'การ์ดสรุปเกณฑ์ AIAG MSA ฉบับพกพา' },
+  'AST-M9-019': { Component: M9.AstM9019XrVsAnova, caption: 'วิธีคำนวณ X̄-R เทียบ ANOVA · แยก Part × Appraiser Interaction' },
+  'AST-M9-020': { Component: M9.AstM9020DestructiveSplit, caption: 'Non-Destructive (Crossed) เทียบ Destructive (Nested)' },
+  'AST-M9-021': { Component: M9.AstM9021SpecialCases, caption: 'กรณีพิเศษ: ผู้วัดคนเดียว และเครื่องวัดอัตโนมัติ' },
+};
+
 // M3-VISUALS-2026-12-05 (static SVG, step-ready)
 const MODULE3_VISUAL_MAP: Record<string, { Component: React.FC<VisualProps>; caption: string }> = {
   'AST-M3-001': { Component: M3.AstM3001PopulationSample, caption: 'ประชากร vs ตัวอย่าง: ค่าเฉลี่ยตัวอย่างต่างจากค่าจริงเพราะ sampling error' },
@@ -325,6 +351,7 @@ export const AssetViewer: React.FC<Props> = ({ assetIds, screenId }) => {
         : screenId === 'M6L1-S01' ? assetIds.filter((id) => id === 'AST-M6-001')
         : screenId === 'M7L1-S01' ? assetIds.filter((id) => id === 'AST-M7-001')
         : screenId === 'M8L1-S01' ? assetIds.filter((id) => id === 'AST-M8-001')
+        : screenId === 'M9L1-S01' ? assetIds.filter((id) => id === 'AST-M9-001')
         : assetIds;
 
   const isSideBySideM2 = screenId === 'M2L1-S02' || screenId === 'M2L4-S03';
@@ -473,6 +500,10 @@ export const AssetViewer: React.FC<Props> = ({ assetIds, screenId }) => {
 
         if (MODULE8_VISUAL_MAP[id]) {
           const { Component, caption } = MODULE8_VISUAL_MAP[id];
+          return <Component key={id} caption={caption} />;
+        }
+        if (MODULE9_VISUAL_MAP[id]) {
+          const { Component, caption } = MODULE9_VISUAL_MAP[id];
           return <Component key={id} caption={caption} />;
         }
 
