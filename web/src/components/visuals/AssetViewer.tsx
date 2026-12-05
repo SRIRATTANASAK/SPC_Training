@@ -47,6 +47,7 @@ import {
   type VisualProps,
 } from './Module5Visuals';
 import { AstM6003IMR, AstM6004XbarR } from './Module6Visuals';
+import * as M3 from './Module3Visuals';
 import { withBase } from '../../lib/base';
 
 interface Props {
@@ -149,6 +150,27 @@ const MODULE6_VISUAL_MAP: Record<string, { Component: React.FC<VisualProps>; cap
   'AST-M6-004': { Component: AstM6004XbarR, caption: 'X̄-R Chart: กราฟค่าเฉลี่ยกลุ่มย่อย (X̄) คู่กับกราฟช่วงกว้าง (R) ขนาดกลุ่ม n = 5' },
 };
 
+// M3-VISUALS-2026-12-05 (static SVG, step-ready)
+const MODULE3_VISUAL_MAP: Record<string, { Component: React.FC<VisualProps>; caption: string }> = {
+  'AST-M3-001': { Component: M3.AstM3001PopulationSample, caption: 'ประชากร vs ตัวอย่าง: ค่าเฉลี่ยตัวอย่างต่างจากค่าจริงเพราะ sampling error' },
+  'AST-M3-002': { Component: M3.AstM3002RandomSystematic, caption: 'Simple Random เทียบ Systematic (หยิบทุก ๆ k ชิ้น)' },
+  'AST-M3-003': { Component: M3.AstM3003Stratified, caption: 'Stratified Sampling: แบ่งชั้นก่อน แล้วสุ่มตามสัดส่วน' },
+  'AST-M3-005': { Component: M3.AstM3005PointInterval, caption: 'Point Estimate เทียบ Interval Estimate (95% CI) ของแรงดึง MC-A' },
+  'AST-M3-006': { Component: M3.AstM3006CiCoverage, caption: 'ความหมายของ 95% CI: ตัวอย่างการจำลอง 1 รอบ 20 ช่วง' },
+  'AST-M3-007': { Component: M3.AstM3007MeVsN, caption: 'Margin of Error ลดลงตาม 1/√n: เพิ่ม n 4 เท่า ME ลดครึ่ง' },
+  'AST-M3-008': { Component: M3.AstM3008H0H1, caption: 'H₀ เทียบ H₁ และค่าวิกฤต' },
+  'AST-M3-009': { Component: M3.AstM3009AlphaTails, caption: 'Alpha Risk: α รวม 0.05 แบ่งเป็นหางละ α/2 = 0.025' },
+  'AST-M3-010': { Component: M3.AstM3010BetaPower, caption: 'β Risk และ Power: พื้นที่ใต้โค้ง H₁ ซ้าย/ขวาของค่าวิกฤต' },
+  'AST-M3-011': { Component: M3.AstM3011PValue, caption: 'p-value สองด้าน = พื้นที่สองหางของโค้ง t' },
+  'AST-M3-012': { Component: M3.AstM3012StatVsPractical, caption: 'นัยสำคัญทางสถิติ เทียบ นัยสำคัญทางวิศวกรรม' },
+  'AST-M3-013': { Component: M3.AstM3013TestRoadmap, caption: 'แผนผังเลือกการทดสอบ + 3 ด่าน Assumption' },
+  'AST-M3-014': { Component: M3.AstM3014OneSampleT, caption: '1-Sample T-Test ของ MC-A บนโค้ง t (df = 19)' },
+  'AST-M3-015': { Component: M3.AstM3015IndependentPaired, caption: '2-Sample (อิสระ) เทียบ Paired T-Test' },
+  'AST-M3-016': { Component: M3.AstM3016Anova, caption: 'ANOVA: ความแปรปรวนระหว่างกลุ่ม เทียบ ภายในกลุ่ม (4 Cavity)' },
+  'AST-M3-017': { Component: M3.AstM3017WorkshopSolution, caption: 'เฉลย Workshop: 2-Sample T-Test ของ MC-B − MC-A' },
+  'AST-M3-018': { Component: M3.AstM3018Bridge, caption: 'สรุป Module 3 และสะพานสู่ Module 4 (Process Capability)' },
+};
+
 const IMAGE_MAP: Record<string, { src: string; caption: string }> = {
   'AST-M1-001': {
     src: withBase('/images/module-01/AST-M1-001.jpg'),
@@ -232,7 +254,11 @@ export const AssetViewer: React.FC<Props> = ({ assetIds, screenId }) => {
   }
 
   const effectiveAssetIds =
-    screenId === 'M2L1-S01' ? assetIds.filter((id) => id === 'AST-M2-001') : assetIds;
+    screenId === 'M2L1-S01'
+      ? assetIds.filter((id) => id === 'AST-M2-001')
+      : screenId === 'M3L1-S01'
+        ? assetIds.filter((id) => id === 'AST-M3-001')
+        : assetIds;
 
   const isSideBySideM2 = screenId === 'M2L1-S02' || screenId === 'M2L4-S03';
   const isFullStageM2 =
@@ -367,6 +393,11 @@ export const AssetViewer: React.FC<Props> = ({ assetIds, screenId }) => {
         if (id === 'AST-M1-010') return <NoirScaleCards key={id} />;
         if (id === 'AST-M1-016') return <EmpiricalRuleBellSvg key={id} />;
         if (id === 'AST-M1-018') return <AstM1018ScaleComparisonSvg key={id} />;
+
+        if (MODULE3_VISUAL_MAP[id]) {
+          const { Component, caption } = MODULE3_VISUAL_MAP[id];
+          return <Component key={id} caption={caption} />;
+        }
 
         if (MODULE5_VISUAL_MAP[id] || MODULE6_VISUAL_MAP[id]) {
           const { Component, caption } = MODULE5_VISUAL_MAP[id] ?? MODULE6_VISUAL_MAP[id];

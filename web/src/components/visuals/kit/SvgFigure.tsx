@@ -14,6 +14,8 @@ interface Props {
   children: React.ReactNode;
   /** short HTML notes under the chart(s) */
   notes?: React.ReactNode;
+  /** number of reveal steps (rendered as data-step-count; omitted when undefined so earlier figures are unchanged) */
+  stepCount?: number;
 }
 
 export const TEACHING_DATA_LABEL = 'ข้อมูลตัวอย่างเพื่อการสอน';
@@ -56,9 +58,10 @@ export const withBars = (node: React.ReactNode): React.ReactNode =>
     return child;
   });
 
-export const SvgFigure: React.FC<Props> = ({ caption, teachingData = true, mode = 'column', children, notes }) => (
+export const SvgFigure: React.FC<Props> = ({ caption, teachingData = true, mode = 'column', children, notes, stepCount }) => (
   <figure
     data-svg-figure=""
+    data-step-count={stepCount}
     className={`w-full min-w-0 overflow-hidden rounded-xl border border-slate-200 bg-white p-2 shadow-sm sm:p-3 ${
       mode === 'column' ? 'mx-auto max-w-2xl lg:max-w-none' : ''
     }`}
