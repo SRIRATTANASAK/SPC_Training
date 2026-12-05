@@ -429,10 +429,10 @@ export const AstM8005ToolsRing: React.FC<VisualProps> = ({ caption, step }) => {
           return (
             <SvgShell w={w} h={cy + ry + bh / 2 + 34} title="กราฟควบคุมอยู่ตรงกลาง ล้อมด้วยเครื่องมือ 6 อย่าง เช็กชีต แยกชั้น พาเรโต ฮิสโตแกรม ก้างปลา และสแคตเตอร์ แล้วย้อนกลับมายืนยันบนกราฟควบคุม">
               <defs>
-                <marker id="m8r" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
+                <marker id={`m8r-${w}`} markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
                   <path d="M0,0 L8,4 L0,8 z" fill="#0369a1" />
                 </marker>
-                <marker id="m8g" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
+                <marker id={`m8g-${w}`} markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
                   <path d="M0,0 L8,4 L0,8 z" fill="#059669" />
                 </marker>
               </defs>
@@ -453,7 +453,7 @@ export const AstM8005ToolsRing: React.FC<VisualProps> = ({ caption, step }) => {
                   const seg = cut(p.x, p.y, nx.x, nx.y, 26, 28);
                   return (
                     <g key={i} data-tool={i + 1}>
-                      {i < pos.length - 1 && <line {...seg} stroke="#0369a1" strokeWidth="1.5" markerEnd="url(#m8r)" />}
+                      {i < pos.length - 1 && <line {...seg} stroke="#0369a1" strokeWidth="1.5" markerEnd={`url(#m8r-${w})`} />}
                       <rect x={p.x - bw / 2} y={p.y - bh / 2} width={bw} height={bh} rx={6} fill="#e0f2fe" stroke="#0369a1" strokeWidth="1.5" />
                       {V5_TOOLS[i].map((t, k, a) => (
                         <text key={k} x={p.x} y={p.y + 4 + (k - (a.length - 1) / 2) * 13} textAnchor="middle" fontSize={FONT} fontWeight={k === 0 ? 700 : 400} fill="#0c4a6e">
@@ -465,7 +465,7 @@ export const AstM8005ToolsRing: React.FC<VisualProps> = ({ caption, step }) => {
                 })}
               {show(3) && (
                 <g data-return="">
-                  <line {...cut(pos[5].x, pos[5].y, cx, cy, 24, 30)} stroke="#059669" strokeWidth="2.2" markerEnd="url(#m8g)" />
+                  <line {...cut(pos[5].x, pos[5].y, cx, cy, 24, 30)} stroke="#059669" strokeWidth="2.2" markerEnd={`url(#m8g-${w})`} />
                   <text x={cx} y={cy + ry + bh / 2 + 26} textAnchor="middle" fontSize={FONT} fontWeight={700} fill="#047857">
                     ย้อนกลับมายืนยันผลบน Control Chart
                   </text>

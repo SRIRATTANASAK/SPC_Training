@@ -949,10 +949,10 @@ export const AstM7014ClosedLoop: React.FC<VisualProps> = ({ caption, step }) => 
     return (
       <SvgShell w={w} h={h} title="วงจรปิด PFMEA ไป Control Plan ไป SPC ไป LPA และลูกศรป้อนกลับจาก LPA ไป PFMEA และ Control Plan รายไตรมาส" data={{ forward: 3, feedback: show(2) ? 1 : 0 }}>
         <defs>
-          <marker id="m7a" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
+          <marker id={`m7a-${w}`} markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
             <path d="M0,0 L8,4 L0,8 z" fill="#0369a1" />
           </marker>
-          <marker id="m7b" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
+          <marker id={`m7b-${w}`} markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
             <path d="M0,0 L8,4 L0,8 z" fill="#7c3aed" />
           </marker>
         </defs>
@@ -962,13 +962,13 @@ export const AstM7014ClosedLoop: React.FC<VisualProps> = ({ caption, step }) => 
             <text x={x + bw / 2} y={y(i) + 21} textAnchor="middle" fontSize={FONT} fontWeight={700} fill="#0c4a6e">
               {b}
             </text>
-            {i < 3 && <line data-arrow="forward" x1={x + bw / 2} x2={x + bw / 2} y1={y(i) + bh} y2={y(i + 1) - 3} stroke="#0369a1" strokeWidth="2" markerEnd="url(#m7a)" />}
+            {i < 3 && <line data-arrow="forward" x1={x + bw / 2} x2={x + bw / 2} y1={y(i) + bh} y2={y(i + 1) - 3} stroke="#0369a1" strokeWidth="2" markerEnd={`url(#m7a-${w})`} />}
           </g>
         ))}
         {show(2) && (
           <g data-arrow="feedback">
-            <path d={`M${x + bw},${y(3) + bh / 2} H${x + bw + 30} V${y(0) + bh / 2 + 6} H${x + bw + 4}`} fill="none" stroke="#7c3aed" strokeWidth="2" strokeDasharray="5 3" markerEnd="url(#m7b)" />
-            <line x1={x + bw + 30} x2={x + bw + 4} y1={y(1) + bh / 2} y2={y(1) + bh / 2} stroke="#7c3aed" strokeWidth="2" strokeDasharray="5 3" markerEnd="url(#m7b)" />
+            <path d={`M${x + bw},${y(3) + bh / 2} H${x + bw + 30} V${y(0) + bh / 2 + 6} H${x + bw + 4}`} fill="none" stroke="#7c3aed" strokeWidth="2" strokeDasharray="5 3" markerEnd={`url(#m7b-${w})`} />
+            <line x1={x + bw + 30} x2={x + bw + 4} y1={y(1) + bh / 2} y2={y(1) + bh / 2} stroke="#7c3aed" strokeWidth="2" strokeDasharray="5 3" markerEnd={`url(#m7b-${w})`} />
             <text x={x + bw + 36} y={y(2) + 4} fontSize={FONT} fontWeight={700} fill="#6d28d9">
               ป้อนกลับ
             </text>

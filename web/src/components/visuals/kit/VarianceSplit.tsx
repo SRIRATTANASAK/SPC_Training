@@ -13,7 +13,7 @@ export const VarianceSplit: React.FC<{ w: number; title: string; step?: number }
   return (
     <SvgShell w={w} h={150} title={title} data={{ proportion: 'none' }}>
       <defs>
-        <linearGradient id="vs-unknown" x1="0" x2="1" y1="0" y2="0">
+        <linearGradient id={`vs-unknown-${w}`} x1="0" x2="1" y1="0" y2="0">
           <stop offset="0" stopColor="#38bdf8" />
           <stop offset="1" stopColor="#f59e0b" />
         </linearGradient>
@@ -31,7 +31,7 @@ export const VarianceSplit: React.FC<{ w: number; title: string; step?: number }
       {show(1) && (
         <g data-split="">
           <rect x={PAD} y={84} width={unk0 - PAD} height={22} fill="#38bdf8" />
-          <rect x={unk0} y={84} width={unk1 - unk0} height={22} fill="url(#vs-unknown)" />
+          <rect x={unk0} y={84} width={unk1 - unk0} height={22} fill={`url(#vs-unknown-${w})`} />
           <rect x={unk1} y={84} width={PAD + bw - unk1} height={22} fill="#f59e0b" />
           <rect x={PAD} y={84} width={bw} height={22} rx={4} fill="none" stroke="#334155" />
           <text x={PAD + 6} y={100} fontSize={FONT} fontWeight={700} fill="#0c4a6e">
