@@ -192,10 +192,28 @@ const VISIBLE_ASSET_IDS = new Set([
   'AST-M3-016',
   'AST-M3-017',
   'AST-M3-018',
+  // M6-VISUALS-2026-12-05 (AST-M6-003/004 already listed above — not repeated)
+  'AST-M6-001',
+  'AST-M6-002',
+  'AST-M6-005',
+  'AST-M6-006',
+  'AST-M6-007',
+  'AST-M6-008',
+  'AST-M6-009',
+  'AST-M6-010',
+  'AST-M6-011',
+  'AST-M6-012',
+  'AST-M6-013',
+  'AST-M6-014',
+  'AST-M6-015',
+  'AST-M6-016',
+  'AST-M6-017',
+  'AST-M6-018',
+  'AST-M6-019',
 ]);
 
 // PILOT-VISUALS-2026-12-05: these screens show their visual full width above the text (not in the 5/12 column)
-const STACKED_VISUAL_SCREENS = new Set(['M5L2-S03', 'M5L4-S02', 'M6L1-S03', 'M6L1-S04', 'M3L3-S03', 'M3L4-S01', 'M3L4-S04']);
+const STACKED_VISUAL_SCREENS = new Set(['M5L2-S03', 'M5L4-S02', 'M6L1-S03', 'M6L1-S04', 'M3L3-S03', 'M3L4-S01', 'M3L4-S04', 'M6L1-S06', 'M6L3-S01', 'M6L3-S02', 'M6L4-S05']);
 
 // Review A5: only these screens actually read moduleData.workshops, so only they show the CSV drawer button.
 const WORKSHOP_CSV_SCREENS = new Set([

@@ -47,6 +47,7 @@ import {
   type VisualProps,
 } from './Module5Visuals';
 import { AstM6003IMR, AstM6004XbarR } from './Module6Visuals';
+import * as M6 from './Module6Visuals';
 import * as M3 from './Module3Visuals';
 import { withBase } from '../../lib/base';
 
@@ -148,6 +149,24 @@ const MODULE5_VISUAL_MAP: Record<string, { Component: React.FC<VisualProps>; cap
 const MODULE6_VISUAL_MAP: Record<string, { Component: React.FC<VisualProps>; caption: string }> = {
   'AST-M6-003': { Component: AstM6003IMR, caption: 'I-MR Chart: กราฟค่าเดี่ยว (I) คู่กับกราฟผลต่างจุดติดกัน (MR) บนแกนเวลาเดียวกัน' },
   'AST-M6-004': { Component: AstM6004XbarR, caption: 'X̄-R Chart: กราฟค่าเฉลี่ยกลุ่มย่อย (X̄) คู่กับกราฟช่วงกว้าง (R) ขนาดกลุ่ม n = 5' },
+  // M6-VISUALS-2026-12-05 (AST-M6-003/004 above are the live pilot)
+  'AST-M6-001': { Component: M6.AstM6001WrongChart, caption: 'เลือกกราฟผิด: np บนขนาดตรวจที่เปลี่ยนทุกวัน เตือนหลอกและซ่อนของเสีย เทียบ p Chart' },
+  'AST-M6-002': { Component: M6.AstM6002VariableBranches, caption: 'Variable Data และคำถามเดียว: Subgroup Size n → I-MR / X̄-R / X̄-S' },
+  'AST-M6-005': { Component: M6.AstM6005XbarS, caption: 'n = 15: R ใช้แค่ 2 จุด แต่ S ใช้ทุกจุด' },
+  'AST-M6-006': { Component: M6.AstM6006Constants, caption: 'ตารางค่าคงที่ n = 2, 4, 5, 10, 15 และ B₃ ตาม n' },
+  'AST-M6-007': { Component: M6.AstM6007AttributeWhy, caption: 'Variable เทียบ Attribute: ชนิดการวัดและจำนวนตัวอย่าง (เชิงคุณภาพ)' },
+  'AST-M6-008': { Component: M6.AstM6008DefectiveVsDefect, caption: '1 ชิ้นมี 5 จุดตำหนิ = 1 Defective แต่ = 5 Defects' },
+  'AST-M6-009': { Component: M6.AstM6009PvsNp, caption: 'p Chart (n เปลี่ยน ลิมิตขั้นบันได) เทียบ np Chart (n คงที่)' },
+  'AST-M6-010': { Component: M6.AstM6010CvsU, caption: 'c Chart (หน่วยคงที่) เทียบ u Chart (หน่วยเปลี่ยน ลิมิตขั้นบันได)' },
+  'AST-M6-011': { Component: M6.AstM6011ZeroBound, caption: 'Zero-Bound: LCL ดิบที่ติดลบ ปัดเป็น 0 บนกราฟ' },
+  'AST-M6-012': { Component: M6.AstM6012DecisionTree, caption: 'Decision Tree 3 ขั้น เลือกได้ครบ 7 กราฟ' },
+  'AST-M6-013': { Component: M6.AstM6013Matrix, caption: 'Selection Matrix ของ 7 Control Charts' },
+  'AST-M6-014': { Component: M6.AstM6014Mistakes, caption: '5 ความผิดพลาดในการเลือกกราฟ: ทำผิด → ควรเป็น' },
+  'AST-M6-015': { Component: M6.AstM6015Scen1to5, caption: 'เฉลย Workshop Part A: SCEN-01 ถึง SCEN-05' },
+  'AST-M6-016': { Component: M6.AstM6016Scen6to10, caption: 'เฉลย Workshop Part A: SCEN-06 ถึง SCEN-10' },
+  'AST-M6-017': { Component: M6.AstM6017WorkshopB, caption: 'เฉลย Workshop Part B: p Chart และ u Chart ลิมิตขั้นบันได + Zero-Bound' },
+  'AST-M6-018': { Component: M6.AstM6018ControlPlan, caption: 'Control Plan 7 ช่อง จาก CTQ ถึง Reaction Plan' },
+  'AST-M6-019': { Component: M6.AstM6019Summary, caption: 'สรุป Module 6: 7 กราฟ และสะพานสู่ Module 7' },
 };
 
 // M3-VISUALS-2026-12-05 (static SVG, step-ready)
@@ -258,6 +277,7 @@ export const AssetViewer: React.FC<Props> = ({ assetIds, screenId }) => {
       ? assetIds.filter((id) => id === 'AST-M2-001')
       : screenId === 'M3L1-S01'
         ? assetIds.filter((id) => id === 'AST-M3-001')
+        : screenId === 'M6L1-S01' ? assetIds.filter((id) => id === 'AST-M6-001')
         : assetIds;
 
   const isSideBySideM2 = screenId === 'M2L1-S02' || screenId === 'M2L4-S03';
