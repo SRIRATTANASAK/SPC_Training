@@ -1092,12 +1092,18 @@ export const AstM7016Sustain: React.FC<VisualProps> = ({ caption, step }) => {
           <div className="text-sm text-slate-900">
             STN-40 Stamping {s.rate} pcs/hr: ตรวจทุก 120 นาที = <b>{fmtInt(s.before)}</b> ชิ้น → ทุก {STAMPING_NEW_INTERVAL} นาที = <b>{fmtInt(s.after)}</b> ชิ้น (ลด <b>{Math.round(s.cut * 100)}%</b>)
           </div>
-          <div className="flex items-center gap-2">
-            <div className="h-4 min-w-0 flex-1 rounded bg-rose-500" />
-            <span aria-hidden="true">→</span>
-            <div className="h-4 min-w-0 rounded bg-emerald-600" style={{ flexBasis: `${(s.after / s.before) * 100}%`, flexGrow: 0 }} />
-            <div className="flex-[3]" />
-          </div>
+          {[
+            { label: 'ทุก 120 นาที', val: s.before, color: 'bg-rose-500', key: 'before' },
+            { label: `ทุก ${STAMPING_NEW_INTERVAL} นาที`, val: s.after, color: 'bg-emerald-600', key: 'after' },
+          ].map((b) => (
+            <div key={b.key} className="flex items-center gap-2 text-xs sm:text-sm">
+              <span className="w-20 shrink-0">{b.label}</span>
+              <div className="h-4 min-w-0 flex-1 rounded bg-slate-100">
+                <div data-bar={b.key} className={`h-4 rounded ${b.color}`} style={{ width: `${(b.val / s.before) * 100}%` }} />
+              </div>
+              <b className="w-14 shrink-0 text-right">{fmtInt(b.val)}</b>
+            </div>
+          ))}
         </div>
       )}
     </SvgFigure>
