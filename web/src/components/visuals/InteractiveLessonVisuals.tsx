@@ -236,9 +236,74 @@ export const ModeVisualCard: React.FC = () => {
 // =============================================================
 // 2. M1L3-S04: Unified Measures of Dispersion (Range + Var + SD)
 // =============================================================
+/* REVIEW #1 helpers: true normal curve in σ units (z), x: 160 ± 42 per σ */
+const SIGMA_AUDIO_SECONDS = 54.93; // measured: ffprobe AUD-M1L3-S04.mp3
+const SIGMA_STEP_MS = Math.round((SIGMA_AUDIO_SECONDS * 1000) / 3);
+const SIGMA_BANDS = [
+  { k: 1 as const, pct: '68.27', fill: '#38bdf8', edge: '#0369a1', ring: 'ring-sky-400', text: 'text-sky-900' },
+  { k: 2 as const, pct: '95.45', fill: '#818cf8', edge: '#4338ca', ring: 'ring-indigo-400', text: 'text-indigo-900' },
+  { k: 3 as const, pct: '99.73', fill: '#34d399', edge: '#047857', ring: 'ring-emerald-400', text: 'text-emerald-900' },
+];
+const SX = (z: number) => 160 + z * 42;
+const sigmaY = (z: number) => 138 - 100 * Math.exp(-(z * z) / 2);
+const sigmaCurve = () => {
+  const pts: string[] = [];
+  for (let i = 0; i <= 68; i++) {
+    const z = -3.4 + (6.8 * i) / 68;
+    pts.push(`${i === 0 ? 'M' : 'L'}${SX(z).toFixed(1)} ${sigmaY(z).toFixed(1)}`);
+  }
+  return pts.join(' ');
+};
+const sigmaArea = (a: number, b: number) => {
+  const pts: string[] = [`M${SX(a).toFixed(1)} 138`];
+  const n = Math.max(8, Math.round((b - a) * 10));
+  for (let i = 0; i <= n; i++) {
+    const z = a + ((b - a) * i) / n;
+    pts.push(`L${SX(z).toFixed(1)} ${sigmaY(z).toFixed(1)}`);
+  }
+  pts.push(`L${SX(b).toFixed(1)} 138 Z`);
+  return pts.join(' ');
+};
+
 export const DispersionUnifiedCard: React.FC = () => {
   const [outlier, setOutlier] = useState(false);
   const [activeSigma, setActiveSigma] = useState<1 | 2 | 3>(3);
+  // REVIEW #1: "เล่นตามลำดับ" walks 1σ → 2σ → 3σ. No word-timing data exists for AUD-M1L3-S04, so each zone lasts
+  // (real mp3 length 54.93 s) / 3 — an ESTIMATE, not word-level sync with the narration.
+  const [seqPlaying, setSeqPlaying] = useState(false);
+  const [reducedMotion, setReducedMotion] = useState(false);
+  useEffect(() => {
+    if (typeof window === 'undefined' || !window.matchMedia) return;
+    const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const apply = () => {
+      setReducedMotion(mq.matches);
+      if (mq.matches) setSeqPlaying(false); // disables autoplay only; the band buttons keep working
+    };
+    apply();
+    mq.addEventListener?.('change', apply);
+    return () => mq.removeEventListener?.('change', apply);
+  }, []);
+  useEffect(() => {
+    if (!seqPlaying) return;
+    const t = setTimeout(() => {
+      if (activeSigma >= 3) setSeqPlaying(false);
+      else setActiveSigma((k) => (k + 1) as 1 | 2 | 3);
+    }, SIGMA_STEP_MS);
+    return () => clearTimeout(t);
+  }, [seqPlaying, activeSigma]);
+  const startSequence = () => {
+    if (reducedMotion) return;
+    if (seqPlaying) {
+      setSeqPlaying(false);
+      return;
+    }
+    setActiveSigma(1);
+    setSeqPlaying(true);
+  };
+  const pickSigma = (k: 1 | 2 | 3) => {
+    setSeqPlaying(false);
+    setActiveSigma(k);
+  };
 
   // Dataset calculation: normal vs outlier
   const data = outlier ? [49.99, 50.00, 50.00, 50.01, 50.50] : [49.99, 50.00, 50.00, 50.01, 50.02];
@@ -324,79 +389,74 @@ export const DispersionUnifiedCard: React.FC = () => {
           </button>
         </div>
 
-        {/* Sigma Range Tabs */}
-        <div className="flex gap-1.5 p-1 rounded-lg bg-slate-100 text-xs">
+        {/* Sigma band buttons (REVIEW #1) */}
+        <div className="grid grid-cols-3 gap-1.5 rounded-lg bg-slate-100 p-1 text-xs" role="group" aria-label="เลือกช่วงซิกมาที่ต้องการไฮไลต์">
+          {SIGMA_BANDS.map((b) => (
+            <button
+              key={b.k}
+              type="button"
+              data-sigma-btn={b.k}
+              aria-pressed={activeSigma === b.k}
+              aria-label={`ไฮไลต์ช่วงบวกลบ ${b.k} ซิกมา ครอบคลุม ${b.pct} เปอร์เซ็นต์`}
+              onClick={() => pickSigma(b.k)}
+              className={`rounded px-1 py-1.5 text-center font-bold leading-tight ${
+                activeSigma === b.k ? `bg-white shadow-2xs ring-1 ${b.ring} ${b.text}` : 'text-slate-600 hover:text-slate-900'
+              }`}
+            >
+              <span className="block">±{b.k}σ</span>
+              <span className="block font-mono">{b.pct}%</span>
+            </button>
+          ))}
+        </div>
+        <div className="flex flex-wrap items-center gap-2 text-xs">
           <button
             type="button"
-            onClick={() => setActiveSigma(1)}
-            className={`flex-1 py-1 text-center font-bold rounded ${
-              activeSigma === 1 ? 'bg-white text-sky-900 shadow-2xs' : 'text-slate-600 hover:text-slate-900'
-            }`}
+            data-sigma-play
+            aria-label={seqPlaying ? 'หยุดเล่นตามลำดับ' : 'เล่นตามลำดับ ไฮไลต์ 1 ซิกมา 2 ซิกมา 3 ซิกมา'}
+            disabled={reducedMotion}
+            onClick={startSequence}
+            className="rounded-lg bg-sky-600 px-3 py-1.5 font-bold text-white disabled:cursor-not-allowed disabled:opacity-40"
           >
-            ±1σ (~68.27%)
+            {seqPlaying ? '⏸ หยุด' : '▶ เล่นตามลำดับ'}
           </button>
-          <button
-            type="button"
-            onClick={() => setActiveSigma(2)}
-            className={`flex-1 py-1 text-center font-bold rounded ${
-              activeSigma === 2 ? 'bg-white text-indigo-900 shadow-2xs' : 'text-slate-600 hover:text-slate-900'
-            }`}
-          >
-            ±2σ (~95.45%)
-          </button>
-          <button
-            type="button"
-            onClick={() => setActiveSigma(3)}
-            className={`flex-1 py-1 text-center font-bold rounded ${
-              activeSigma === 3 ? 'bg-white text-emerald-900 shadow-2xs ring-1 ring-emerald-400' : 'text-slate-600 hover:text-slate-900'
-            }`}
-          >
-            ±3σ (~99.73%) ★
-          </button>
+          <span className="text-slate-600" data-sigma-note>
+            {reducedMotion
+              ? 'ตั้งค่าลดการเคลื่อนไหวเปิดอยู่: ปิดการเล่นอัตโนมัติ เลือกช่วงด้วยปุ่มด้านบนแทน'
+              : `จังหวะประมาณจากความยาวเสียง ${SIGMA_AUDIO_SECONDS} วินาที ÷ 3 (ไม่ใช่ซิงก์คำต่อคำ)`}
+          </span>
         </div>
 
-        {/* SVG Normal Distribution Curve */}
-        <div className="relative rounded-xl border border-sky-200 bg-sky-50 p-3 overflow-hidden">
-          <svg viewBox="-12 0 344 140" className="w-full h-48">
-            {/* Shaded Areas */}
-            <path
-              d="M 20 120 C 60 120 110 30 160 30 C 210 30 260 120 300 120 Z"
-              fill={activeSigma === 3 ? '#34d399' : '#bae6fd'}
-              opacity={activeSigma === 3 ? '0.55' : '0.4'}
-            />
-            {activeSigma >= 2 && (
-              <path
-                d="M 60 120 C 90 120 120 30 160 30 C 200 30 230 120 260 120 Z"
-                fill="#818cf8"
-                opacity="0.55"
-              />
-            )}
-            {activeSigma >= 1 && (
-              <path
-                d="M 110 120 C 130 120 140 30 160 30 C 180 30 190 120 210 120 Z"
-                fill="#38bdf8"
-                opacity="0.7"
-              />
-            )}
-            {/* Outline curve */}
-            <path
-              d="M 20 120 C 60 120 110 30 160 30 C 210 30 260 120 300 120"
-              fill="none"
-              stroke="#0284c7"
-              strokeWidth="2.5"
-            />
-            {/* Mean Center line */}
-            <line x1="160" y1="20" x2="160" y2="125" stroke="#0f172a" strokeWidth="1.5" strokeDasharray="3 3" />
-            <text x="160" y="16" textAnchor="middle" fill="#0f172a" fontSize="10" fontWeight="bold">
+        {/* SVG Normal Distribution Curve: only the selected ±kσ band is highlighted */}
+        <div className="relative overflow-hidden rounded-xl border border-sky-200 bg-sky-50 p-2" data-sigma-active={activeSigma} data-sigma-playing={seqPlaying ? 'true' : 'false'}>
+          <svg viewBox="0 0 320 168" className="h-auto w-full" role="img" aria-label={`กราฟ Normal ไฮไลต์ช่วงบวกลบ ${activeSigma} ซิกมา ครอบคลุม ${SIGMA_BANDS[activeSigma - 1].pct} เปอร์เซ็นต์`}>
+            <title>{`กราฟ Normal: ช่วง ±${activeSigma}σ = ${SIGMA_BANDS[activeSigma - 1].pct}%`}</title>
+            <path d={sigmaArea(-3.4, 3.4)} fill="#e0f2fe" />
+            <path d={sigmaArea(-activeSigma, activeSigma)} fill={SIGMA_BANDS[activeSigma - 1].fill} opacity="0.75" data-sigma-band />
+            <path d={sigmaCurve()} fill="none" stroke="#0284c7" strokeWidth="2.5" />
+            <line x1="20" y1="138" x2="300" y2="138" stroke="#94a3b8" />
+            <line x1={SX(0)} y1="24" x2={SX(0)} y2="138" stroke="#0f172a" strokeWidth="1.5" strokeDasharray="3 3" />
+            <text x={SX(0)} y="14" textAnchor="middle" fill="#0f172a" fontSize="13" fontWeight="700">
               Mean ({mean.toFixed(3)})
             </text>
-            {/* Bottom labels */}
-            <text x="110" y="135" textAnchor="middle" fill="#334155" fontSize="9">−1σ</text>
-            <text x="60" y="135" textAnchor="middle" fill="#334155" fontSize="9">−2σ</text>
-            <text x="20" y="135" textAnchor="middle" fill="#047857" fontSize="9" fontWeight="bold">−3σ (LCL)</text>
-            <text x="210" y="135" textAnchor="middle" fill="#334155" fontSize="9">+1σ</text>
-            <text x="260" y="135" textAnchor="middle" fill="#334155" fontSize="9">+2σ</text>
-            <text x="300" y="135" textAnchor="middle" fill="#047857" fontSize="9" fontWeight="bold">+3σ (UCL)</text>
+            {[-activeSigma, activeSigma].map((z) => (
+              <line key={z} x1={SX(z)} y1={sigmaY(z) - 4} x2={SX(z)} y2="138" stroke={SIGMA_BANDS[activeSigma - 1].edge} strokeWidth="2.5" />
+            ))}
+            <text x={SX(0)} y="112" textAnchor="middle" fontSize="18" fontWeight="800" fill="#0f172a" stroke="#ffffff" strokeWidth="4" paintOrder="stroke" data-sigma-label>
+              {SIGMA_BANDS[activeSigma - 1].pct}%
+            </text>
+            {[-3, -2, -1, 1, 2, 3].map((z) => (
+              <text
+                key={z}
+                x={SX(z)}
+                y="156"
+                textAnchor="middle"
+                fontSize="13"
+                fontWeight={Math.abs(z) === activeSigma ? 800 : 400}
+                fill={Math.abs(z) === activeSigma ? SIGMA_BANDS[activeSigma - 1].edge : '#475569'}
+              >
+                {z > 0 ? `+${z}σ` : `−${Math.abs(z)}σ`}
+              </text>
+            ))}
           </svg>
         </div>
 
