@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { FONT, SvgShell } from './kit/ResponsiveSvg';
 
 /* 1. M4L1-S01: Stable ≠ Capable */
 export const AstM4001StableVsCapable: React.FC = () => (
@@ -486,33 +487,65 @@ export const AstM4006BilateralUnilateral: React.FC = () => {
   );
 };
 
-/* 14. M4L2-S03: Spec vs Natural vs Control Limits */
-export const AstM4007ThreeLimitsStack: React.FC = () => {
-  const rows = [
-    { label: 'Spec Limits (USL/LSL)', desc: 'เส้นของลูกค้า — ตัดสินรายชิ้น', width: '100%', cls: 'bg-rose-400/70 border-rose-500' },
-    { label: 'Natural 6σ (μ ± 3σ)', desc: 'เส้นของกระบวนการ — VOP', width: '72%', cls: 'bg-sky-400/70 border-sky-500' },
-    { label: 'Control Limits X̄ (UCL/LCL)', desc: 'เส้นสถิติของค่าเฉลี่ยกลุ่ม — แคบกว่า √n', width: '42%', cls: 'bg-emerald-400/70 border-emerald-500' },
+/* 14. M4L2-S03: ONE Normal graph — VOC (USL/LSL) · VOP (μ±3σ) · ±6σ · subgroup-mean limits (REVIEW-2026-12-06) */
+export const M4007 = { spec: 4, vop: 3, six: 6, n: 4 }; // σ units; spec position is illustrative, n = 4 only for the √n note
+const VocVopSvg: React.FC<{ w: number }> = ({ w }) => {
+  const cx = w / 2;
+  const u = (w - 20) / 13; // px per σ, axis ±6.5σ
+  const base = 138;
+  const peak = 62;
+  const X = (z: number) => cx + z * u;
+  const pts = Array.from({ length: 131 }, (_, i) => {
+    const z = -6.5 + (13 * i) / 130;
+    return `${X(z).toFixed(1)},${(base - peak * Math.exp(-0.5 * z * z)).toFixed(1)}`;
+  }).join(' ');
+  const { spec, vop, six, n } = M4007;
+  const lim = vop / Math.sqrt(n);
+  const lines = [
+    { z: spec, y: 30, color: '#e11d48', label: 'USL', left: 'LSL', dash: undefined as string | undefined, k: 'voc' },
+    { z: vop, y: 44, color: '#0369a1', label: '+3σ', left: '−3σ', dash: '5 3', k: 'vop' },
+    { z: six, y: 58, color: '#7c3aed', label: '+6σ', left: '−6σ', dash: '2 3', k: 'six' },
   ];
+  const h = 236;
   return (
-    <div className="rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-900/60 p-3 space-y-2">
-      <div className="text-xs font-bold text-slate-800 dark:text-slate-100">เส้น 3 ชนิดที่ห้ามสับสน</div>
-      {rows.map((r) => (
-        <div key={r.label} className="space-y-1">
-          <div className="flex flex-wrap items-baseline justify-between gap-1 text-[11px]">
-            <span className="font-bold text-slate-800 dark:text-slate-100">{r.label}</span>
-            <span className="text-slate-500 dark:text-slate-400">{r.desc}</span>
-          </div>
-          <div className="h-2.5 w-full rounded-full bg-slate-200 dark:bg-slate-800">
-            <div className={`h-full rounded-full border ${r.cls}`} style={{ width: r.width }} />
-          </div>
-        </div>
+    <SvgShell w={w} h={h} title="กราฟ Normal เส้นเดียว: VOC คือ USL/LSL, VOP คือ μ±3σ, เส้น ±6σ และ UCL/LCL ของค่าเฉลี่ยกลุ่มที่แคบกว่า √n เท่า" data={{ voc: 1, vop: 1, six: 1 }}>
+      <polyline points={pts} fill="none" stroke="#0f172a" strokeWidth="2" />
+      <line x1="4" y1={base} x2={w - 4} y2={base} stroke="#94a3b8" />
+      <line x1={cx} y1="24" x2={cx} y2={base} stroke="#047857" strokeWidth="1.2" strokeDasharray="3 3" />
+      <text x={cx} y="14" textAnchor="middle" fontSize={FONT} fontWeight={700} fill="#047857">μ</text>
+      {lines.map((l) =>
+        [-1, 1].map((sg) => (
+          <g key={`${l.k}${sg}`} data-line={l.k}>
+            <line x1={X(sg * l.z)} x2={X(sg * l.z)} y1={l.y} y2={base} stroke={l.color} strokeWidth="2" strokeDasharray={l.dash} />
+            <text x={X(sg * l.z) + (sg < 0 ? 3 : -3)} y={l.y - 3} textAnchor={sg < 0 ? 'start' : 'end'} fontSize={FONT} fontWeight={700} fill={l.color}>{sg < 0 ? l.left : l.label}</text>
+          </g>
+        )),
+      )}
+      {[-6, -3, 0, 3, 6].map((z) => (
+        <text key={z} x={X(z)} y={base + 14} textAnchor="middle" fontSize={11} fill="#334155">{z === 0 ? 'μ' : `${z > 0 ? '+' : '−'}${Math.abs(z)}σ`}</text>
       ))}
-      <p className="text-[11px] text-slate-600 dark:text-slate-300">
-        Control Limit คำนวณจากค่าเฉลี่ยกลุ่มย่อย จึงแคบกว่าเส้นรายชิ้นไม่กี่เท่า (√n) — ใช้ตัดสินคนละเรื่องกับสเปก
-      </p>
-    </div>
+      <line x1={X(-lim)} x2={X(lim)} y1={base + 28} y2={base + 28} stroke="#059669" strokeWidth="5" strokeLinecap="round" data-line="control-limits-mean" />
+      <text x={cx} y={base + 48} textAnchor="middle" fontSize={FONT} fontWeight={700} fill="#047857">UCL/LCL ของค่าเฉลี่ยกลุ่ม x̄ (n = {n})</text>
+      <text x={cx} y={base + 64} textAnchor="middle" fontSize={FONT} fill="#047857">= ±3σ/√n = ±{lim}σ (แคบกว่า √n เท่า)</text>
+      <text x={cx} y={base + 80} textAnchor="middle" fontSize={FONT} fill="#334155">ใช้กับ x̄ เท่านั้น ไม่ใช่ชิ้นงานเดี่ยว</text>
+    </SvgShell>
   );
 };
+
+export const AstM4007ThreeLimitsStack: React.FC = () => (
+  <div className="rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-900/60 p-3 space-y-2" data-asset-m4-007>
+    <div className="text-xs font-bold text-slate-800 dark:text-slate-100">Normal Distribution เส้นเดียว: VOC · VOP · ±6σ</div>
+    <div className="mx-auto w-full max-w-xl">
+      <div className="sm:hidden"><VocVopSvg w={260} /></div>
+      <div className="hidden sm:block"><VocVopSvg w={360} /></div>
+    </div>
+    <ul className="space-y-0.5 text-[12px] text-slate-700 dark:text-slate-200">
+      <li><b className="text-rose-600">VOC (เสียงลูกค้า)</b> = USL/LSL ใช้ตัดสินชิ้นงานรายชิ้น · ตำแหน่งในภาพเป็นตัวอย่าง</li>
+      <li><b className="text-sky-700">VOP (เสียงกระบวนการ)</b> = μ ± 3σ ช่วงธรรมชาติของชิ้นงานเดี่ยว</li>
+      <li><b className="text-violet-700">±6σ</b> = ถ้า USL/LSL อยู่ที่ ±6σ จะได้ Cp = (USL−LSL)/6σ = 2.00</li>
+    </ul>
+  </div>
+);
 
 /* 15. M4L3-S05: Capability → PPM Ladder (6 ขั้น) */
 export const AstM4012PpmLadder: React.FC = () => {

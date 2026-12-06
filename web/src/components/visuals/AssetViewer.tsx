@@ -91,7 +91,7 @@ const MODULE2_VISUAL_MAP: Record<string, { Component: React.FC; caption: string 
   },
   'AST-M2-010': {
     Component: AstM2010NormalBellCurve,
-    caption: 'การแจกแจงปกติ (Normal Distribution): สมมาตรที่ Mean = Median = Mode และพื้นที่ ±1σ, ±2σ, ±3σ',
+    caption: 'การแจกแจงปกติ (Normal Distribution): สมมาตรที่ Mean = Median = Mode และพื้นที่ ±1σ, ±2σ, ±3σ และ ±6σ',
   },
   'AST-M2-012': {
     Component: AstM2012NormalityQQComparison,
@@ -126,7 +126,7 @@ const MODULE4_VISUAL_MAP: Record<string, { Component: React.FC; caption: string 
   'AST-M4-004': { Component: AstM4005QuadrantMatrix, caption: 'VOP vs VOC 4-Quadrant Matrix: สถานะเสถียร × ความสามารถ' },
   'AST-M4-005': { Component: AstM4005GoalpostTaguchi, caption: 'Goalpost vs Taguchi Loss: ขั้นบันได 0/1 เทียบพาราโบลาขาดทุนรอบ Target' },
   'AST-M4-006': { Component: AstM4006BilateralUnilateral, caption: 'Bilateral vs Unilateral: 2 ด้านใช้ Cp+Cpk · ด้านเดียวใช้ Cpl หรือ Cpu' },
-  'AST-M4-007': { Component: AstM4007ThreeLimitsStack, caption: '3 เส้นลิมิตซ้อนกัน: Spec (รายชิ้น) / Natural 6σ / Control Limit ของ X̄' },
+  'AST-M4-007': { Component: AstM4007ThreeLimitsStack, caption: 'Normal Distribution เส้นเดียว: VOC (USL/LSL) · VOP (μ±3σ) · ±6σ และ UCL/LCL ของค่าเฉลี่ยกลุ่มที่แคบกว่า √n เท่า' },
   'AST-M4-008': { Component: AstM4008CpGraphic, caption: 'Cp (Potential Capability): วัดเฉพาะความกว้างไม่สนจุดกึ่งกลาง' },
   'AST-M4-009': { Component: AstM4009CpkInteractive, caption: 'จำลองผลของจุดกึ่งกลางต่อค่า Cpk = min(Cpl, Cpu)' },
   'AST-M4-010': { Component: AstM4010SigmaWithinVsOverall, caption: 'เปรียบเทียบ σ̂_within (R̄/d₂) กับ s_overall (SD รวมทุกจุด)' },
@@ -264,8 +264,8 @@ const MODULE10_VISUAL_MAP: Record<string, { Component: React.FC<VisualProps>; ca
 // M3-VISUALS-2026-12-05 (static SVG, step-ready)
 const MODULE3_VISUAL_MAP: Record<string, { Component: React.FC<VisualProps>; caption: string }> = {
   'AST-M3-001': { Component: M3.AstM3001PopulationSample, caption: 'ประชากร vs ตัวอย่าง: ค่าเฉลี่ยตัวอย่างต่างจากค่าจริงเพราะ sampling error' },
-  'AST-M3-002': { Component: M3.AstM3002RandomSystematic, caption: 'Simple Random เทียบ Systematic (หยิบทุก ๆ k ชิ้น)' },
-  'AST-M3-003': { Component: M3.AstM3003Stratified, caption: 'Stratified Sampling: แบ่งชั้นก่อน แล้วสุ่มตามสัดส่วน' },
+  'AST-M3-002': { Component: M3.AstM3002RandomSystematic, caption: 'ผังการสุ่ม 2 ตระกูล (Probability / Non-probability) และตำแหน่งของ Simple Random กับ Systematic' },
+  'AST-M3-003': { Component: M3.AstM3003Stratified, caption: 'Stratified (แบ่งชั้นก่อนสุ่มตามสัดส่วน) เทียบ Cluster และ Multi-stage' },
   'AST-M3-005': { Component: M3.AstM3005PointInterval, caption: 'Point Estimate เทียบ Interval Estimate (95% CI) ของแรงดึง MC-A' },
   'AST-M3-006': { Component: M3.AstM3006CiCoverage, caption: 'ความหมายของ 95% CI: ตัวอย่างการจำลอง 1 รอบ 20 ช่วง' },
   'AST-M3-007': { Component: M3.AstM3007MeVsN, caption: 'Margin of Error ลดลงตาม 1/√n: เพิ่ม n 4 เท่า ME ลดครึ่ง' },

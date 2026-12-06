@@ -464,10 +464,53 @@ export const AstM2006InspectionRiskMatrix: React.FC = () => {
 // AST-M2-007: Why Sampling Cards (M2L2-S03)
 // 3 cards: Destructive testing, Speed/Cost, Visual 100% Inspection Fatigue (~80-85%)
 // ---------------------------------------------------------------------------
+const WhyIcon: React.FC<{ kind: 'destructive' | 'speed' | 'fatigue' }> = ({ kind }) => (
+  <svg viewBox="0 0 200 84" className="block h-auto w-full max-w-[220px] mx-auto" role="img" data-why-icon={kind}>
+    <title>
+      {kind === 'destructive' ? 'ภาพชิ้นงานถูกดึงจนขาดสองท่อน' : kind === 'speed' ? 'ภาพสายพานลำเลียงชิ้นงานจำนวนมากผ่านจุดตรวจ' : 'ภาพดวงตาล้าตรวจชิ้นงานซ้ำ ๆ'}
+    </title>
+    <rect x="1" y="1" width="198" height="82" rx="8" fill="#0f172a" stroke="#334155" />
+    {kind === 'destructive' && (
+      <g>
+        <polygon points="22,32 88,32 94,38 86,44 94,50 88,56 22,56" fill="#fda4af" stroke="#fb7185" />
+        <polygon points="112,32 178,32 178,56 112,56 106,50 114,44 106,38" fill="#fda4af" stroke="#fb7185" />
+        <path d="M10 44 H20 M16 38 L22 44 L16 50" stroke="#fff" strokeWidth="2" fill="none" />
+        <path d="M190 44 H180 M184 38 L178 44 L184 50" stroke="#fff" strokeWidth="2" fill="none" />
+        <text x="100" y="20" textAnchor="middle" fontSize="12" fontWeight="700" fill="#fecdd3">ดึงจนขาด</text>
+        <text x="100" y="74" textAnchor="middle" fontSize="12" fill="#e2e8f0">ใช้แล้วไม่เหลือขาย</text>
+      </g>
+    )}
+    {kind === 'speed' && (
+      <g>
+        <rect x="10" y="50" width="180" height="8" rx="4" fill="#475569" />
+        {[16, 46, 76, 106, 136, 166].map((x) => (
+          <rect key={x} x={x} y="36" width="16" height="14" rx="2" fill="#7dd3fc" stroke="#0ea5e9" />
+        ))}
+        <circle cx="30" cy="62" r="3" fill="#94a3b8" />
+        <circle cx="100" cy="62" r="3" fill="#94a3b8" />
+        <circle cx="170" cy="62" r="3" fill="#94a3b8" />
+        <text x="100" y="20" textAnchor="middle" fontSize="12" fontWeight="700" fill="#bae6fd">ไหลเร็ว วัดไม่ทัน</text>
+        <text x="100" y="77" textAnchor="middle" fontSize="12" fill="#e2e8f0">CMM วัดช้า · ต้นทุนสูง</text>
+      </g>
+    )}
+    {kind === 'fatigue' && (
+      <g>
+        <path d="M40 44 Q100 6 160 44 Q100 82 40 44 Z" fill="#fff" stroke="#fbbf24" strokeWidth="2" />
+        <circle cx="100" cy="44" r="14" fill="#f59e0b" />
+        <circle cx="100" cy="44" r="6" fill="#0f172a" />
+        <path d="M40 44 Q100 26 160 44 L160 40 Q100 4 40 40 Z" fill="#78350f" opacity="0.85" />
+        <text x="170" y="22" fontSize="12" fontWeight="700" fill="#fde68a">z z</text>
+        <text x="100" y="78" textAnchor="middle" fontSize="12" fill="#e2e8f0">ตาล้า ของเสียหลุดรอด</text>
+      </g>
+    )}
+  </svg>
+);
+
 export const AstM2007WhySamplingCards: React.FC = () => {
   const cards = [
     {
       num: '01',
+      kind: 'destructive' as const,
       title: 'Destructive Testing (การทดสอบทำลายชิ้นงาน)',
       badge: 'ตรวจ 100% ไม่ได้เด็ดขาด',
       desc: 'เช่น ทดสอบดึงขาด (Tensile Pull Test), ผ่าเช็ครอยเชื่อมทะลุ, หรือกระแทกแตกหัก หากตรวจทุกชิ้นจะไม่มีสินค้าส่งลูกค้า',
@@ -475,6 +518,7 @@ export const AstM2007WhySamplingCards: React.FC = () => {
     },
     {
       num: '02',
+      kind: 'speed' as const,
       title: 'High Speed & Cost (ความเร็วและต้นทุนการวัด)',
       badge: '10,000 ชิ้น/ชม.',
       desc: 'สายการผลิตความเร็วสูงไม่สามารถใช้ CMM หรือ Micrometer วัดละเอียดทุกชิ้นได้ทันเวลาและคุ้มต้นทุน',
@@ -482,6 +526,7 @@ export const AstM2007WhySamplingCards: React.FC = () => {
     },
     {
       num: '03',
+      kind: 'fatigue' as const,
       title: '100% Inspection Fatigue (ความล้าจากการตรวจ 100%)',
       badge: 'จับได้เพียง ~80–85%*',
       desc: 'พนักงานตรวจด้วยสายตาซ้ำๆ เกิดความล้า ทำให้ของเสียยังหลุดรอด (*ค่าประมาณเพื่อการสอน ไม่ใช่ค่ามาตรฐานจากงานวิจัย)',
@@ -491,6 +536,7 @@ export const AstM2007WhySamplingCards: React.FC = () => {
 
   return (
     <div className="rounded-xl border border-slate-200 bg-slate-950 p-4 text-white shadow-sm space-y-3">
+      <div className="space-y-3">
       <div className="border-b border-slate-800 pb-2">
         <span className="text-[11px] font-extrabold uppercase tracking-wider text-sky-400">
           3 เหตุผลหลักที่วิศวกรต้องใช้การสุ่มตัวอย่าง (Why Sampling?)
@@ -507,10 +553,12 @@ export const AstM2007WhySamplingCards: React.FC = () => {
                 </span>
               </div>
               <h3 className="text-sm font-extrabold text-white leading-snug">{c.title}</h3>
+              <WhyIcon kind={c.kind} />
             </div>
             <p className="text-xs text-slate-200 leading-relaxed">{c.desc}</p>
           </div>
         ))}
+      </div>
       </div>
     </div>
   );
@@ -736,6 +784,50 @@ export const AstM2009DistributionRoadmap: React.FC = () => {
 // Symmetry axis Mean=Median=Mode, +-1/2/3 sigma areas, toggle Shifted Mean vs Widened Sigma
 // Uses exact Normal PDF equation matching the 55px per 1-sigma tick spacing
 // ---------------------------------------------------------------------------
+// REVIEW-2026-12-06: ±6σ position strip for AST-M2-010 (values are exact normal-tail areas, checked in numbers_check.json)
+const SIGMA_LEVELS = [
+  { k: 1, pct: '68.27', color: '#0284c7' },
+  { k: 2, pct: '95.45', color: '#0891b2' },
+  { k: 3, pct: '99.73', color: '#059669' },
+  { k: 6, pct: '99.9999998', color: '#7c3aed' },
+] as const;
+const SixSigmaSvg: React.FC<{ W: number }> = ({ W }) => {
+  const cx = W / 2;
+  const u = (W - 24) / 13; // px per sigma, axis ±6.5σ
+  const base = 84;
+  const pts = Array.from({ length: 131 }, (_, i) => {
+    const z = -6.5 + (13 * i) / 130;
+    return `${(cx + z * u).toFixed(1)},${(base - 54 * Math.exp(-0.5 * z * z)).toFixed(1)}`;
+  }).join(' ');
+  const rowY: Record<number, number> = { 1: 14, 2: 28, 3: 14, 6: 14 };
+  return (
+    <svg viewBox={`0 0 ${W} 150`} className="block h-auto w-full" role="img">
+      <title>แกน ±6σ: เส้น ±1σ ±2σ ±3σ และ ±6σ พร้อมพื้นที่ 68.27 95.45 99.73 และ 99.9999998 เปอร์เซ็นต์ (0.002 ppm นอก ±6σ)</title>
+      <polyline points={pts} fill="none" stroke="#0369a1" strokeWidth="2" />
+      <line x1="4" y1={base} x2={W - 4} y2={base} stroke="#94a3b8" />
+      {SIGMA_LEVELS.map((l) =>
+        [-1, 1].map((sg) => (
+          <g key={`${l.k}${sg}`} data-sigma-line={l.k}>
+            <line x1={cx + sg * l.k * u} x2={cx + sg * l.k * u} y1={l.k === 6 ? 24 : 40} y2={base} stroke={l.color} strokeWidth="1.5" strokeDasharray={l.k === 6 ? undefined : '4 3'} />
+            <text x={cx + sg * l.k * u} y={base + rowY[l.k]} textAnchor="middle" fontSize="12" fontWeight="700" fill={l.color}>{`${sg < 0 ? '−' : '+'}${l.k}σ`}</text>
+          </g>
+        )),
+      )}
+      <text x={cx} y="14" textAnchor="middle" fontSize="12" fontWeight="700" fill="#6d28d9">±6σ = 99.9999998%</text>
+      <text x={cx} y="124" textAnchor="middle" fontSize="12" fill="#334155">นอก ±6σ เหลือ 0.002 ppm</text>
+      <text x={cx} y="142" textAnchor="middle" fontSize="12" fill="#334155">±3σ 99.73% · ±2σ 95.45% · ±1σ 68.27%</text>
+    </svg>
+  );
+};
+const SixSigmaStrip: React.FC = () => (
+  <div className="rounded-lg border border-violet-200 bg-white p-2" data-six-strip>
+    <div className="mx-auto w-full max-w-md">
+      <div className="sm:hidden"><SixSigmaSvg W={260} /></div>
+      <div className="hidden sm:block"><SixSigmaSvg W={400} /></div>
+    </div>
+  </div>
+);
+
 export const AstM2010NormalBellCurve: React.FC = () => {
   const [preset, setPreset] = useState<'baseline' | 'shifted' | 'widened'>('baseline');
   const baseY = 143;
@@ -820,7 +912,7 @@ export const AstM2010NormalBellCurve: React.FC = () => {
         ))}
       </svg>
 
-      <div className="grid grid-cols-3 gap-1.5 text-center text-[11px]">
+      <div className="grid grid-cols-2 sm:grid-cols-4 gap-1.5 text-center text-[11px]">
         <div className="rounded bg-sky-50 p-1.5 border border-sky-200 text-slate-700">
           <span className="font-bold text-sky-700">±1σ:</span> 68.27%
         </div>
@@ -830,7 +922,11 @@ export const AstM2010NormalBellCurve: React.FC = () => {
         <div className="rounded bg-emerald-50 p-1.5 border border-emerald-200 text-slate-700">
           <span className="font-bold text-emerald-700">±3σ:</span> 99.73%
         </div>
+        <div className="rounded bg-violet-50 p-1.5 border border-violet-300 text-slate-700" data-six-sigma>
+          <span className="font-bold text-violet-700">±6σ:</span> 99.9999998%
+        </div>
       </div>
+      <SixSigmaStrip />
     </div>
   );
 };

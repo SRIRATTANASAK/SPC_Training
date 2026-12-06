@@ -221,7 +221,7 @@
       "lessonId": "M4-L2",
       "lessonTitle": "Specification vs Process",
       "title": "Spec Limits vs Natural Spread vs Control Limits",
-      "markdown": "- **Specification Limits (`USL/LSL`):** เส้นของลูกค้า (VOC) ใช้ตัดสินชิ้นงานรายชิ้น (Pass / Fail)\n- **Natural Process Limits (`μ ± 3σ`):** เส้นของกระบวนการรายชิ้น (VOP)\n- **Control Limits (`UCL/LCL`):** เส้นสถิติของ **Subgroup Mean ($\\bar{X}$)** บน Control Chart ซึ่งแคบกว่าชิ้นงานเดี่ยว $\\sqrt{n}$ เท่า (เชื่อมต่อสู่ Module 5!)",
+      "markdown": "- **Specification Limits (`USL/LSL`) = VOC (เสียงลูกค้า):** เส้นของลูกค้า ใช้ตัดสินชิ้นงานรายชิ้น (Pass / Fail)\n- **Natural Process Limits (`μ ± 3σ`) = VOP (เสียงกระบวนการ):** ช่วงธรรมชาติของชิ้นงานเดี่ยว\n- **เส้น `±6σ`:** ถ้า `USL/LSL` อยู่ที่ `±6σ` จะได้ `Cp = (USL−LSL)/6σ = 2.00`\n- **Control Limits (`UCL/LCL`):** เส้นสถิติของ **Subgroup Mean ($\\bar{X}$)** บน Control Chart ซึ่งแคบกว่าชิ้นงานเดี่ยว $\\sqrt{n}$ เท่า — **ไม่ใช่เส้นของชิ้นงานเดี่ยว** (เชื่อมต่อสู่ Module 5!)\n",
       "interactiveIds": [],
       "assetIds": [
         "AST-M4-007"

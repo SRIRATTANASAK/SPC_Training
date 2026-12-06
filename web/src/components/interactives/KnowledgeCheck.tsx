@@ -53,7 +53,7 @@ const FIXED_LESSON_QUESTION_IDS: Record<string, string[]> = {
   'M2-L2': ['M2-Q012', 'M2-Q018'],
   'M2-L3': ['M2-Q026', 'M2-Q033', 'M2-Q040'],
   // M3–M10: ข้อบังคับจาก 00_lesson_content.md (spec_m3_10_web §3.5)
-  'M3-L1': ['M3-Q001', 'M3-Q006'],
+  'M3-L1': ['M3-Q001', 'M3-Q006', 'M3-Q061', 'M3-Q062'], // REVIEW-2026-12-06: 2 → 4 questions
   'M3-L2': ['M3-Q014', 'M3-Q020'],
   'M3-L3': ['M3-Q027', 'M3-Q034', 'M3-Q039'],
   'M5-L1': ['M5-Q001', 'M5-Q006'],

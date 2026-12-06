@@ -70,6 +70,80 @@ export const AstM3001PopulationSample: React.FC<VisualProps> = ({ caption, step 
   );
 };
 
+/* ---------- REVIEW-2026-12-06 · sampling families (AST-M3-002 / AST-M3-003) ---------- */
+export const PROB_METHODS = ['Simple Random', 'Systematic', 'Stratified', 'Cluster', 'Multi-stage'];
+export const NONPROB_METHODS = ['Convenience', 'Purposive', 'Quota', 'Snowball'];
+export const NONPROB_LABEL = 'หลักการสุ่มตัวอย่างทั่วไป (เสริม) · ระดับความมั่นใจต่ำ';
+const FamilyMapSvg: React.FC<{ w: number }> = ({ w }) => {
+  const gap = 8;
+  const bw = (w - 12 - gap) / 2;
+  const x0 = 6;
+  const x1 = x0 + bw + gap;
+  const rh = 26;
+  const top = 44;
+  const h = top + PROB_METHODS.length * rh + 62;
+  return (
+    <SvgShell w={w} h={h} title="ผังการสุ่ม 2 ตระกูล: Probability 5 วิธี และ Non-probability 4 วิธี โดย Simple Random กับ Systematic อยู่ในตระกูล Probability" data={{ families: 2, prob: PROB_METHODS.length, nonprob: NONPROB_METHODS.length }}>
+      <rect x={x0} y={4} width={bw} height={34} rx={6} fill="#0369a1" />
+      <text x={x0 + bw / 2} y={19} textAnchor="middle" fontSize={FONT} fontWeight={700} fill="#fff">Probability (5)</text>
+      <text x={x0 + bw / 2} y={33} textAnchor="middle" fontSize={FONT} fill="#e0f2fe">ใช้กับ SPC ได้</text>
+      <rect x={x1} y={4} width={bw} height={34} rx={6} fill="#b45309" />
+      <text x={x1 + bw / 2} y={19} textAnchor="middle" fontSize={FONT} fontWeight={700} fill="#fff">Non-probability (4)</text>
+      <text x={x1 + bw / 2} y={33} textAnchor="middle" fontSize={FONT} fill="#fef3c7">ใช้กับ SPC ไม่ได้</text>
+      {PROB_METHODS.map((m, i) => {
+        const here = i < 2;
+        return (
+          <g key={m} data-method={m} data-here={here ? 1 : 0}>
+            <rect x={x0} y={top + i * rh} width={bw} height={rh - 4} rx={4} fill={here ? '#bae6fd' : '#f0f9ff'} stroke={here ? '#0369a1' : '#7dd3fc'} strokeWidth={here ? 2 : 1} />
+            <text x={x0 + 6} y={top + i * rh + 15} fontSize={FONT} fontWeight={here ? 700 : 400} fill="#0f172a">{here ? '★ ' : ''}{m}</text>
+          </g>
+        );
+      })}
+      {NONPROB_METHODS.map((m, i) => (
+        <g key={m} data-method={m}>
+          <rect x={x1} y={top + i * rh} width={bw} height={rh - 4} rx={4} fill="#fffbeb" stroke="#f59e0b" />
+          <text x={x1 + 6} y={top + i * rh + 15} fontSize={FONT} fill="#0f172a">{m}</text>
+        </g>
+      ))}
+      <text x={x0} y={top + PROB_METHODS.length * rh + 14} fontSize={FONT} fontWeight={700} fill="#0369a1">★ = วิธีที่อธิบายในหน้านี้ (SRS + Systematic)</text>
+      <text x={x0} y={top + PROB_METHODS.length * rh + 32} fontSize={FONT} fill="#92400e">ฝั่งขวา: หลักการทั่วไป (เสริม) ความมั่นใจต่ำ</text>
+      <text x={x0} y={top + PROB_METHODS.length * rh + 48} fontSize={FONT} fill="#92400e">อคติสูง จึงไม่ใช้สรุปผล SPC</text>
+    </SvgShell>
+  );
+};
+
+/** cluster (take whole clusters) vs multi-stage (clusters first, then units inside) — 6 clusters of 2×2 units */
+const ClusterSvg: React.FC<{ w: number; multi: boolean }> = ({ w, multi }) => {
+  const cols = 3;
+  const cw = (w - 12) / cols;
+  const cellH = 54;
+  const h = 26 + 2 * cellH + 26;
+  const chosen = multi ? [0, 3, 5] : [1, 4];
+  const innerPick = [0, 3]; // two units inside each chosen cluster (multi-stage)
+  return (
+    <SvgShell w={w} h={h} title={multi ? 'Multi-stage: สุ่มเลือกกลุ่มก่อน แล้วสุ่มบางชิ้นภายในกลุ่มที่ได้' : 'Cluster: สุ่มเลือกทั้งกลุ่ม แล้วตรวจทุกชิ้นในกลุ่มนั้น'} data={{ panel: multi ? 'multistage' : 'cluster' }}>
+      <text x={6} y={14} fontSize={FONT} fontWeight={700} fill="#0f172a">{multi ? 'Multi-stage: เลือกกลุ่ม → สุ่มบางชิ้นในกลุ่ม' : 'Cluster: เลือกทั้งกลุ่ม → ตรวจทุกชิ้น'}</text>
+      {Array.from({ length: 6 }, (_, c) => {
+        const gx = 6 + (c % cols) * cw;
+        const gy = 22 + Math.floor(c / cols) * cellH;
+        const on = chosen.includes(c);
+        return (
+          <g key={c} data-cluster={c} data-picked={on ? 1 : 0}>
+            <rect x={gx + 2} y={gy} width={cw - 6} height={cellH - 6} rx={5} fill={on ? '#e0f2fe' : '#f8fafc'} stroke={on ? '#0369a1' : '#cbd5e1'} strokeWidth={on ? 2 : 1} />
+            {Array.from({ length: 4 }, (_, u) => {
+              const ux = gx + cw / 2 - 12 + (u % 2) * 18;
+              const uy = gy + 14 + Math.floor(u / 2) * 18;
+              const filled = on && (!multi || innerPick.includes(u));
+              return <circle key={u} cx={ux} cy={uy} r={6} fill={filled ? '#0369a1' : '#fff'} stroke={on ? '#0369a1' : '#94a3b8'} />;
+            })}
+          </g>
+        );
+      })}
+      <text x={6} y={h - 8} fontSize={FONT} fill="#334155">{multi ? 'เช่น สุ่มพาเลท 3 จาก 6 → หยิบ 2 ชิ้นจากแต่ละพาเลท' : 'เช่น สุ่มพาเลท 2 จาก 6 → วัดทุกชิ้นในพาเลทนั้น'}</text>
+    </SvgShell>
+  );
+};
+
 /* ========== V2 · M3L1-S02 · AST-M3-002 ========== */
 export const V2_RANDOM = pick(311, 30, 6);
 export const V2_K = 5;
@@ -80,6 +154,7 @@ export const AstM3002RandomSystematic: React.FC<VisualProps> = ({ caption, step 
     stepCount={3}
     notes={<p>ภาพย่อ 30 ชิ้น: สุ่มอย่างง่าย {V2_RANDOM.length} ชิ้น · Systematic ทุก ๆ k = {V2_K} ชิ้น (บทยกตัวอย่าง k = {PAGE.systematicK})</p>}
   >
+    <ResponsiveSvg wide={COLUMN} render={(w) => <FamilyMapSvg w={w} />} />
     <ResponsiveSvg
       wide={COLUMN}
       render={(w) => (
@@ -142,6 +217,8 @@ export const AstM3003Stratified: React.FC<VisualProps> = ({ caption, step }) => 
           />
         )}
       />
+      <ResponsiveSvg wide={COLUMN} render={(w) => <ClusterSvg w={w} multi={false} />} />
+      <ResponsiveSvg wide={COLUMN} render={(w) => <ClusterSvg w={w} multi />} />
     </SvgFigure>
   );
 };
