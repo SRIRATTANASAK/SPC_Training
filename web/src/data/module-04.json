@@ -427,7 +427,7 @@
       "lessonId": "M4-L3",
       "lessonTitle": "Process Capability Indices — Cp, Cpk, Pp, Ppk",
       "title": "Interactive Cp vs Cpk Live Playground",
-      "markdown": "- เลื่อน Slider ปรับ `Mean` และ `SD` ในกรอบ `LSL = 9.85 .. USL = 10.15` ดู `Cp, Cpk, Cpu, Cpl, PPM, Yield %` อัปเดตแบบ Real-time",
+      "markdown": "- เลื่อน Slider ปรับ `Mean` และ `SD` ในกรอบ `LSL = 9.70 .. USL = 10.30` ดู `Cp, Cpk, Cpu, Cpl, PPM, Yield %` อัปเดตแบบ Real-time",
       "interactiveIds": [
         "INT-M4-L3-01"
       ],
