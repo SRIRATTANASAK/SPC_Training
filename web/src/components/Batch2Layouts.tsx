@@ -324,7 +324,7 @@ const CpPage: React.FC<{ screen: ScreenItem; md: string }> = ({ screen, md }) =>
   const tones: ('sky' | 'rose')[] = ['sky', 'rose'];
   return (
     <div className="mx-auto w-full max-w-5xl space-y-3">
-      <Asset screen={screen} className="mx-auto w-full max-w-2xl" />
+      <Asset screen={screen} className="mx-auto w-full max-w-3xl" />
       <div className="rounded-xl border-2 border-indigo-300 bg-indigo-50/60 px-3 py-2 text-center [&_.katex-display]:my-1">
         <MarkdownContent markdown={displayBlock(md)} />
       </div>

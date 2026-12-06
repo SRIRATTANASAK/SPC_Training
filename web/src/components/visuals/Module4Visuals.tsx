@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useId } from 'react';
 import { FONT, SvgShell } from './kit/ResponsiveSvg';
 import { withBars } from './kit/SvgFigure';
 import { WorkshopAnimation, type WorkshopRow } from './WorkshopAnimation';
@@ -106,24 +106,74 @@ export const AstM4005QuadrantMatrix: React.FC = () => (
 );
 
 /* 5. M4L3-S01: Cp (Potential Capability) */
-export const AstM4008CpGraphic: React.FC = () => (
-  <div className="rounded-xl border border-indigo-500/30 bg-slate-50 dark:bg-slate-900/60 p-4">
-    <div className="text-sm font-semibold text-indigo-700 dark:text-indigo-300 mb-2">
-      Cp = (USL − LSL) / 6σ̂ — วัดเฉพาะ "ความกว้าง" (ไม่สนจุดกึ่งกลาง)
+export const AstM4008CpGraphic: React.FC = () => {
+  const uid = useId().replace(/[:]/g, '');
+  return (
+    <div className="rounded-xl border border-indigo-500/30 bg-slate-50 dark:bg-slate-900/60 p-4">
+      <div className="text-sm font-semibold text-indigo-700 dark:text-indigo-300 mb-2">
+        Cp = (USL − LSL) / 6σ̂ — วัดเฉพาะ "ความกว้าง" (ไม่สนจุดกึ่งกลาง)
+      </div>
+      <svg
+        viewBox="0 0 360 210"
+        className="w-full h-auto"
+        role="img"
+        aria-label="กราฟ Cp: ความกว้างสเปก VOC (USL − LSL) เทียบความกว้างกระบวนการ VOP (6σ̂)"
+      >
+        <title>กราฟ Cp: ความกว้างสเปก VOC (USL − LSL) เทียบความกว้างกระบวนการ VOP (6σ̂)</title>
+        <defs>
+          <marker id={`arrowRed-${uid}`} markerWidth="6" markerHeight="6" refX="3" refY="3" orient="auto">
+            <path d="M 0 0 L 6 3 L 0 6 z" fill="#ef4444" />
+          </marker>
+          <marker id={`arrowPurple-${uid}`} markerWidth="6" markerHeight="6" refX="3" refY="3" orient="auto">
+            <path d="M 0 0 L 6 3 L 0 6 z" fill="#4f46e5" />
+          </marker>
+        </defs>
+        <line x1="40" y1="30" x2="40" y2="98" stroke="#ef4444" strokeWidth="2" />
+        <text x="40" y="112" textAnchor="middle" fontSize="14" fill="#ef4444">LSL</text>
+        <line x1="320" y1="30" x2="320" y2="98" stroke="#ef4444" strokeWidth="2" />
+        <text x="320" y="112" textAnchor="middle" fontSize="14" fill="#ef4444">USL</text>
+        <path d="M 70 98 C 110 98, 135 42, 180 42 C 225 42, 250 98, 290 98" fill="rgba(99,102,241,0.18)" stroke="#4f46e5" strokeWidth="2.5" />
+        <line
+          x1="40"
+          y1="22"
+          x2="320"
+          y2="22"
+          stroke="#ef4444"
+          strokeWidth="1.8"
+          markerStart={`url(#arrowRed-${uid})`}
+          markerEnd={`url(#arrowRed-${uid})`}
+        />
+        <text x="180" y="16" textAnchor="middle" fontSize="12" fill="#ef4444">VOC = USL − LSL (ความกว้างสเปก · ตัวตั้ง)</text>
+        <line
+          x1="70"
+          y1="90"
+          x2="290"
+          y2="90"
+          stroke="#4f46e5"
+          strokeWidth="1.8"
+          markerStart={`url(#arrowPurple-${uid})`}
+          markerEnd={`url(#arrowPurple-${uid})`}
+        />
+        <text x="180" y="104" textAnchor="middle" fontSize="12" fill="#4f46e5">VOP = 6σ̂ (ความกว้างกระบวนการ · ตัวหาร)</text>
+      </svg>
+      <ul className="mt-3 space-y-1.5 text-[13px] leading-snug text-slate-700 dark:text-slate-300">
+        <li>
+          <span className="inline-block h-0.5 w-5 align-middle bg-[#ef4444] mr-1.5" aria-hidden="true" /> เส้นแดงตั้ง = ขอบสเปก LSL / USL (ขอบเขตที่ลูกค้ายอมรับ)
+        </li>
+        <li>
+          <span className="inline-block h-0.5 w-5 align-middle bg-[#ef4444] mr-1.5" aria-hidden="true" /> เส้นแดงนอน = VOC = USL − LSL → ความกว้างสเปก (ตัวตั้ง)
+        </li>
+        <li>
+          <span className="inline-block h-0.5 w-5 align-middle bg-[#4f46e5] mr-1.5" aria-hidden="true" /> เส้นโค้งม่วง = การกระจายตัวจริงของข้อมูลจากกระบวนการ
+        </li>
+        <li>
+          <span className="inline-block h-0.5 w-5 align-middle bg-[#4f46e5] mr-1.5" aria-hidden="true" /> เส้นม่วงนอน = VOP = 6σ̂ → ความกว้างกระบวนการ (ตัวหาร)
+        </li>
+        <li className="pt-0.5 font-semibold text-indigo-700 dark:text-indigo-300">Cp = แดง ÷ ม่วง — ถ้าสเปกกว้างกว่ากระบวนการ Cp จะมากกว่า 1</li>
+      </ul>
     </div>
-    <svg viewBox="0 0 360 120" className="w-full h-32">
-      <line x1="40" y1="20" x2="40" y2="95" stroke="#ef4444" strokeWidth="2" />
-      <text x="40" y="108" textAnchor="middle" fontSize="10" fill="#ef4444">LSL</text>
-      <line x1="320" y1="20" x2="320" y2="95" stroke="#ef4444" strokeWidth="2" />
-      <text x="320" y="108" textAnchor="middle" fontSize="10" fill="#ef4444">USL</text>
-      <path d="M 90 95 C 125 95, 145 25, 180 25 C 215 25, 235 95, 270 95" fill="rgba(99,102,241,0.18)" stroke="#4f46e5" strokeWidth="2.5" />
-      <line x1="40" y1="15" x2="320" y2="15" stroke="#ef4444" strokeWidth="1.5" />
-      <text x="180" y="11" textAnchor="middle" fontSize="9" fill="#ef4444">VOC = USL − LSL</text>
-      <line x1="90" y1="85" x2="270" y2="85" stroke="#4f46e5" strokeWidth="1.5" />
-      <text x="180" y="80" textAnchor="middle" fontSize="9" fill="#4f46e5">VOP = 6σ̂</text>
-    </svg>
-  </div>
-);
+  );
+};
 
 /* 6. M4L3-S02: Cpk Interactive (แทนเนื้อหาเดิม) */
 export const AstM4009CpkInteractive: React.FC = () => {
