@@ -784,47 +784,58 @@ export const AstM2009DistributionRoadmap: React.FC = () => {
 // Symmetry axis Mean=Median=Mode, +-1/2/3 sigma areas, toggle Shifted Mean vs Widened Sigma
 // Uses exact Normal PDF equation matching the 55px per 1-sigma tick spacing
 // ---------------------------------------------------------------------------
-// REVIEW-2026-12-06: ±6σ position strip for AST-M2-010 (values are exact normal-tail areas, checked in numbers_check.json)
+// REVIEW-2026-12-06 (item 03): four small-multiple normal curves, ascending ±1σ → ±2σ → ±3σ → ±6σ.
+// Each draws the same curve over ±6.5σ and shades only its own band (values are exact normal areas, see numbers_check.json).
 const SIGMA_LEVELS = [
-  { k: 1, pct: '68.27', color: '#0284c7' },
-  { k: 2, pct: '95.45', color: '#0891b2' },
-  { k: 3, pct: '99.73', color: '#059669' },
-  { k: 6, pct: '99.9999998', color: '#7c3aed' },
+  { k: 1, pct: '68.27', color: '#0284c7', fill: '#bae6fd' },
+  { k: 2, pct: '95.45', color: '#0891b2', fill: '#a5f3fc' },
+  { k: 3, pct: '99.73', color: '#059669', fill: '#a7f3d0' },
+  { k: 6, pct: '99.9999998', color: '#7c3aed', fill: '#ddd6fe' },
 ] as const;
-const SixSigmaSvg: React.FC<{ W: number }> = ({ W }) => {
+const SixSigmaMini: React.FC<{ k: number; pct: string; color: string; fill: string }> = ({ k, pct, color, fill }) => {
+  const W = 150;
   const cx = W / 2;
-  const u = (W - 24) / 13; // px per sigma, axis ±6.5σ
-  const base = 84;
-  const pts = Array.from({ length: 131 }, (_, i) => {
-    const z = -6.5 + (13 * i) / 130;
-    return `${(cx + z * u).toFixed(1)},${(base - 54 * Math.exp(-0.5 * z * z)).toFixed(1)}`;
+  const u = (W - 12) / 13; // px per sigma, axis ±6.5σ
+  const base = 62;
+  const y = (z: number) => base - 50 * Math.exp(-0.5 * z * z);
+  const curve = Array.from({ length: 105 }, (_, i) => {
+    const z = -6.5 + (13 * i) / 104;
+    return `${(cx + z * u).toFixed(1)},${y(z).toFixed(1)}`;
   }).join(' ');
-  const rowY: Record<number, number> = { 1: 14, 2: 28, 3: 14, 6: 14 };
+  const n = Math.max(12, k * 16);
+  const band = Array.from({ length: n + 1 }, (_, i) => {
+    const z = -k + (2 * k * i) / n;
+    return `${(cx + z * u).toFixed(1)},${y(z).toFixed(1)}`;
+  }).join(' ');
   return (
-    <svg viewBox={`0 0 ${W} 150`} className="block h-auto w-full" role="img">
-      <title>แกน ±6σ: เส้น ±1σ ±2σ ±3σ และ ±6σ พร้อมพื้นที่ 68.27 95.45 99.73 และ 99.9999998 เปอร์เซ็นต์ (0.002 ppm นอก ±6σ)</title>
-      <polyline points={pts} fill="none" stroke="#0369a1" strokeWidth="2" />
+    <svg viewBox={`0 0 ${W} 115`} className="block h-auto w-full" role="img">
+      <title>{`ช่วง ±${k}σ ครอบคลุม ${pct} เปอร์เซ็นต์ของข้อมูล`}</title>
+      <polygon points={`${(cx - k * u).toFixed(1)},${base} ${band} ${(cx + k * u).toFixed(1)},${base}`} fill={fill} />
+      <polyline points={curve} fill="none" stroke="#0369a1" strokeWidth="1.8" />
       <line x1="4" y1={base} x2={W - 4} y2={base} stroke="#94a3b8" />
-      {SIGMA_LEVELS.map((l) =>
-        [-1, 1].map((sg) => (
-          <g key={`${l.k}${sg}`} data-sigma-line={l.k}>
-            <line x1={cx + sg * l.k * u} x2={cx + sg * l.k * u} y1={l.k === 6 ? 24 : 40} y2={base} stroke={l.color} strokeWidth="1.5" strokeDasharray={l.k === 6 ? undefined : '4 3'} />
-            <text x={cx + sg * l.k * u} y={base + rowY[l.k]} textAnchor="middle" fontSize="12" fontWeight="700" fill={l.color}>{`${sg < 0 ? '−' : '+'}${l.k}σ`}</text>
-          </g>
-        )),
-      )}
-      <text x={cx} y="14" textAnchor="middle" fontSize="12" fontWeight="700" fill="#6d28d9">±6σ = 99.9999998%</text>
-      <text x={cx} y="124" textAnchor="middle" fontSize="12" fill="#334155">นอก ±6σ เหลือ 0.002 ppm</text>
-      <text x={cx} y="142" textAnchor="middle" fontSize="12" fill="#334155">±3σ 99.73% · ±2σ 95.45% · ±1σ 68.27%</text>
+      <line x1={cx - k * u} x2={cx - k * u} y1={y(k) - 4} y2={base} stroke={color} strokeWidth="1.5" />
+      <line x1={cx + k * u} x2={cx + k * u} y1={y(k) - 4} y2={base} stroke={color} strokeWidth="1.5" />
+      <text x={cx} y="77" textAnchor="middle" fontSize="13" fill="#475569">μ</text>
+      <text x={cx} y="93" textAnchor="middle" fontSize="14" fontWeight="700" fill={color}>{`±${k}σ`}</text>
+      <text x={cx} y="108" textAnchor="middle" fontSize="14" fontWeight="700" fill={color}>{`${pct}%`}</text>
     </svg>
   );
 };
 const SixSigmaStrip: React.FC = () => (
-  <div className="rounded-lg border border-violet-200 bg-white p-2" data-six-strip>
-    <div className="mx-auto w-full max-w-md">
-      <div className="sm:hidden"><SixSigmaSvg W={260} /></div>
-      <div className="hidden sm:block"><SixSigmaSvg W={400} /></div>
+  <div className="rounded-lg border border-violet-200 bg-white p-1.5" data-six-strip>
+    <div className="grid grid-cols-2 gap-1.5 sm:grid-cols-4">
+      {SIGMA_LEVELS.map((l) => (
+        <figure
+          key={l.k}
+          className="m-0 rounded-md border border-slate-200 bg-slate-50/60 p-0.5"
+          data-sigma-mini={l.k}
+          {...(l.k === 6 ? { 'data-six-sigma': '' } : {})}
+        >
+          <SixSigmaMini k={l.k} pct={l.pct} color={l.color} fill={l.fill} />
+        </figure>
+      ))}
     </div>
+    <p className="mt-1.5 text-center text-xs leading-snug text-slate-600">หางนอก ±6σ (สองข้างรวม) ≈ 0.002 ppm · ประมาณ 2 ใน 1 พันล้านชิ้น</p>
   </div>
 );
 
@@ -912,7 +923,7 @@ export const AstM2010NormalBellCurve: React.FC = () => {
         ))}
       </svg>
 
-      <div className="grid grid-cols-2 sm:grid-cols-4 gap-1.5 text-center text-[11px]">
+      <div className="grid grid-cols-2 sm:grid-cols-3 gap-1.5 text-center text-[11px]">
         <div className="rounded bg-sky-50 p-1.5 border border-sky-200 text-slate-700">
           <span className="font-bold text-sky-700">±1σ:</span> 68.27%
         </div>
@@ -921,9 +932,6 @@ export const AstM2010NormalBellCurve: React.FC = () => {
         </div>
         <div className="rounded bg-emerald-50 p-1.5 border border-emerald-200 text-slate-700">
           <span className="font-bold text-emerald-700">±3σ:</span> 99.73%
-        </div>
-        <div className="rounded bg-violet-50 p-1.5 border border-violet-300 text-slate-700" data-six-sigma>
-          <span className="font-bold text-violet-700">±6σ:</span> 99.9999998%
         </div>
       </div>
       <SixSigmaStrip />
