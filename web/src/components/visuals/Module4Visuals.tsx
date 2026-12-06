@@ -114,7 +114,7 @@ export const AstM4008CpGraphic: React.FC = () => {
         Cp = (USL − LSL) / 6σ̂ — วัดเฉพาะ "ความกว้าง" (ไม่สนจุดกึ่งกลาง)
       </div>
       <svg
-        viewBox="0 0 360 210"
+        viewBox="0 0 360 160"
         className="w-full h-auto"
         role="img"
         aria-label="กราฟ Cp: ความกว้างสเปก VOC (USL − LSL) เทียบความกว้างกระบวนการ VOP (6σ̂)"
@@ -128,33 +128,34 @@ export const AstM4008CpGraphic: React.FC = () => {
             <path d="M 0 0 L 6 3 L 0 6 z" fill="#4f46e5" />
           </marker>
         </defs>
-        <line x1="40" y1="30" x2="40" y2="98" stroke="#ef4444" strokeWidth="2" />
-        <text x="40" y="112" textAnchor="middle" fontSize="14" fill="#ef4444">LSL</text>
-        <line x1="320" y1="30" x2="320" y2="98" stroke="#ef4444" strokeWidth="2" />
-        <text x="320" y="112" textAnchor="middle" fontSize="14" fill="#ef4444">USL</text>
-        <path d="M 70 98 C 110 98, 135 42, 180 42 C 225 42, 250 98, 290 98" fill="rgba(99,102,241,0.18)" stroke="#4f46e5" strokeWidth="2.5" />
+        <line x1="40" y1="44" x2="40" y2="110" stroke="#ef4444" strokeWidth="2" />
+        <text x="40" y="126" textAnchor="middle" fontSize="15" fill="#ef4444">LSL</text>
+        <line x1="320" y1="44" x2="320" y2="110" stroke="#ef4444" strokeWidth="2" />
+        <text x="320" y="126" textAnchor="middle" fontSize="15" fill="#ef4444">USL</text>
+        <path d="M 70 110 C 110 110, 135 50, 180 50 C 225 50, 250 110, 290 110" fill="rgba(99,102,241,0.18)" stroke="#4f46e5" strokeWidth="2.5" />
         <line
           x1="40"
-          y1="22"
+          y1="34"
           x2="320"
-          y2="22"
+          y2="34"
           stroke="#ef4444"
           strokeWidth="1.8"
           markerStart={`url(#arrowRed-${uid})`}
           markerEnd={`url(#arrowRed-${uid})`}
         />
-        <text x="180" y="16" textAnchor="middle" fontSize="12" fill="#ef4444">VOC = USL − LSL (ความกว้างสเปก · ตัวตั้ง)</text>
+        <text x="180" y="22" textAnchor="middle" fontSize="15" fill="#ef4444">VOC = USL − LSL (ความกว้างสเปก · ตัวตั้ง)</text>
         <line
           x1="70"
-          y1="90"
+          y1="100"
           x2="290"
-          y2="90"
+          y2="100"
           stroke="#4f46e5"
           strokeWidth="1.8"
           markerStart={`url(#arrowPurple-${uid})`}
           markerEnd={`url(#arrowPurple-${uid})`}
         />
-        <text x="180" y="104" textAnchor="middle" fontSize="12" fill="#4f46e5">VOP = 6σ̂ (ความกว้างกระบวนการ · ตัวหาร)</text>
+        <text x="180" y="118" textAnchor="middle" fontSize="15" fill="#4f46e5">VOP = 6σ̂</text>
+        <text x="180" y="145" textAnchor="middle" fontSize="15" fill="#4f46e5">(ความกว้างกระบวนการ · ตัวหาร)</text>
       </svg>
       <ul className="mt-3 space-y-1.5 text-[13px] leading-snug text-slate-700 dark:text-slate-300">
         <li>
