@@ -314,7 +314,8 @@
       "markdown": "### $C_{pk}$ (Actual Capability)\n\n> ศึกษาความหมาย สูตรคำนวณ และการเปรียบเทียบจุดกึ่งกลางกระบวนการจากภาพและแอนิเมชันด้านล่าง",
       "interactiveIds": [],
       "assetIds": [
-        "AST-M4-009"
+        "AST-M4-009",
+        "AST-M4-019"
       ],
       "voiceover": {
         "audioId": "AUD-M4L3-S02",

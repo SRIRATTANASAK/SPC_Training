@@ -36,6 +36,7 @@ import {
   AstM4016JedecKeyPoints,
   AstM4017AiagVsJedec,
   AstM4018WorkshopAnimation,
+  AstM4019CapabilityIndices,
 } from './Module4Visuals';
 import {
   AstM5005ChartAnatomy,
@@ -44,6 +45,7 @@ import {
   AstM5010ShiftTrend,
   AstM5011CyclicMixture,
   AstM5015WeRules,
+  AstM5021ChartSelection,
   type VisualProps,
 } from './Module5Visuals';
 import { AstM6003IMR, AstM6004XbarR } from './Module6Visuals';
@@ -129,6 +131,7 @@ const MODULE4_VISUAL_MAP: Record<string, { Component: React.FC; caption: string 
   'AST-M4-007': { Component: AstM4007ThreeLimitsStack, caption: 'Normal Distribution เส้นเดียว: VOC (USL/LSL) · VOP (μ±3σ) · ±6σ และ UCL/LCL ของค่าเฉลี่ยกลุ่มที่แคบกว่า √n เท่า' },
   'AST-M4-008': { Component: AstM4008CpGraphic, caption: 'Cp (Potential Capability): วัดเฉพาะความกว้างไม่สนจุดกึ่งกลาง' },
   'AST-M4-009': { Component: AstM4009CpkInteractive, caption: 'จำลองผลของจุดกึ่งกลางต่อค่า Cpk = min(Cpl, Cpu)' },
+  'AST-M4-019': { Component: AstM4019CapabilityIndices, caption: 'นิยามดัชนี Cp / Cpk / Pp / Ppk: within-sample เทียบ total variation และสูตรสำหรับข้อมูลไม่ปกติ' },
   'AST-M4-010': { Component: AstM4010SigmaWithinVsOverall, caption: 'เปรียบเทียบ σ̂_within (R̄/d₂) กับ s_overall (SD รวมทุกจุด)' },
   'AST-M4-011': { Component: AstM4011PpPpkDiagnosis, caption: 'Pp & Ppk วินิจฉัย 3 เคส: Cpk≈Ppk · Cpk>>Ppk · Cp>>Cpk' },
   'AST-M4-012': { Component: AstM4012PpmLadder, caption: 'Capability → PPM บันได 6 ขั้น: 0.67 ถึง 2.00 (รวมขั้น 1.50 → 6.8 PPM)' },
@@ -144,6 +147,7 @@ const MODULE4_VISUAL_MAP: Record<string, { Component: React.FC; caption: string 
 const MODULE5_VISUAL_MAP: Record<string, { Component: React.FC<VisualProps>; caption: string }> = {
   'AST-M5-005': { Component: AstM5005ChartAnatomy, caption: 'โครงสร้าง Control Chart: เส้น CL / UCL / LCL และแถบโซน C · B · A (แถบละ 1σ)' },
   'AST-M5-006': { Component: AstM5006ControlVsSpec, caption: 'Control Limits (เสียงของกระบวนการ) เทียบ Spec Limits (เสียงของลูกค้า) บนค่าชิ้นงานเดี่ยวชุดเดียวกัน' },
+  'AST-M5-021': { Component: AstM5021ChartSelection, caption: 'แผนผังเลือก Control Chart: ชนิดข้อมูล ขนาดตัวอย่าง และการแจกแจง' },
   'AST-M5-007': { Component: AstM5007LimitCalc, caption: 'การคำนวณ UCL / CL / LCL ของกราฟ X̄ ด้วยค่าคงที่ A2 และ R̄' },
   'AST-M5-010': { Component: AstM5010ShiftTrend, caption: 'รูปแบบ Special Cause: (ก) Shift กระโดดเปลี่ยนระดับ (ข) Trend เอียงต่อเนื่อง' },
   'AST-M5-011': { Component: AstM5011CyclicMixture, caption: 'รูปแบบ Special Cause: (ก) Cyclic ขึ้นลงเป็นรอบ (ข) Mixture ข้อมูล 2 แหล่งปนกัน' },
@@ -279,6 +283,7 @@ const MODULE3_VISUAL_MAP: Record<string, { Component: React.FC<VisualProps>; cap
   'AST-M3-015': { Component: M3.AstM3015IndependentPaired, caption: '2-Sample (อิสระ) เทียบ Paired T-Test' },
   'AST-M3-016': { Component: M3.AstM3016Anova, caption: 'ANOVA: ความแปรปรวนระหว่างกลุ่ม เทียบ ภายในกลุ่ม (4 Cavity)' },
   'AST-M3-017': { Component: M3.AstM3017WorkshopSolution, caption: 'เฉลย Workshop: 2-Sample T-Test ของ MC-B − MC-A' },
+  'AST-M3-019': { Component: M3.AstM3019TestRoadmap, caption: 'แผนผังเลือกการทดสอบทางสถิติ: เปรียบเทียบความแตกต่าง และหาความสัมพันธ์' },
   'AST-M3-018': { Component: M3.AstM3018Bridge, caption: 'สรุป Module 3 และสะพานสู่ Module 4 (Process Capability)' },
 };
 

@@ -1042,3 +1042,62 @@ export const M3_STEP_CUES: Record<string, string[]> = {
   'M3L4-S07': ['เส้นศูนย์', 'ผลต่าง + CI', 't, df, p'],
   'M3L4-S08': ['Sample Strategy', 'CI / ME', 'Assumptions + Test', 'Practical Action', 'Module 4'],
 };
+
+/* ========== REVIEW-2026-12-06 add.1 · M3L4-S01 · AST-M3-019 — Statistical test selection roadmap ========== */
+export const M3019_PARAMETRIC: [string, string][] = [
+  ['1 กลุ่ม เทียบค่ามาตรฐาน', 'One-sample t'],
+  ['2 กลุ่มอิสระ', 'Independent t'],
+  ['2 กลุ่มจับคู่', 'Paired t'],
+  ['3+ กลุ่มอิสระ', 'One-way ANOVA'],
+  ['3+ กลุ่มวัดซ้ำ', 'Repeated Measures ANOVA'],
+];
+export const M3019_NONPARAMETRIC: [string, string][] = [
+  ['1 กลุ่ม / 2 กลุ่มวัดซ้ำ', 'Wilcoxon Signed-Rank'],
+  ['2 กลุ่มอิสระ', 'Mann-Whitney U'],
+  ['3+ กลุ่มอิสระ', 'Kruskal-Wallis'],
+  ['3+ กลุ่มวัดซ้ำ', 'Friedman Test'],
+];
+const RmRow: React.FC<{ when: string; test: string; tone: 'p' | 'n' }> = ({ when, test, tone }) => (
+  <li className="flex items-baseline justify-between gap-2 rounded-md border px-2 py-1 text-xs sm:text-sm" style={{ borderColor: tone === 'p' ? '#7dd3fc' : '#fcd34d', background: tone === 'p' ? '#f0f9ff' : '#fffbeb' }}>
+    <span className="text-slate-700">{when}</span>
+    <span className="shrink-0 font-bold text-slate-900">→ {test}</span>
+  </li>
+);
+export const AstM3019TestRoadmap: React.FC<VisualProps> = ({ caption }) => (
+  <SvgFigure caption={caption} teachingData={false} mode="stacked">
+    <div role="group" aria-label="แผนผังเลือกการทดสอบทางสถิติ: กิ่งเปรียบเทียบความแตกต่าง และกิ่งหาความสัมพันธ์" data-roadmap="m3-019" className="space-y-2">
+      <div className="rounded-lg bg-slate-900 px-3 py-1.5 text-center text-sm font-bold text-white">1. วัตถุประสงค์การวิเคราะห์</div>
+      <div className="grid gap-3 md:grid-cols-2">
+        <section className="space-y-2 rounded-lg border border-sky-300 bg-white p-2.5" data-branch="compare">
+          <h4 className="text-sm font-bold text-sky-800">เปรียบเทียบความแตกต่าง / ค่าเฉลี่ย</h4>
+          <div className="text-xs font-bold text-slate-700 sm:text-sm">2. ชนิดข้อมูล</div>
+          <div className="rounded-md border border-violet-300 bg-violet-50 px-2 py-1 text-xs sm:text-sm">
+            <b>Categorical</b> → <b>Chi-square Test</b> <span className="text-slate-600">(ตัวอย่างน้อย → Fisher&apos;s Exact)</span>
+          </div>
+          <div className="rounded-md border border-emerald-300 bg-emerald-50 px-2 py-1 text-xs sm:text-sm">
+            <b>Continuous</b> → 3. แจกแจงปกติไหม? <span className="text-slate-600">(Shapiro-Wilk / KS)</span>
+          </div>
+          <div>
+            <div className="mb-1 text-xs font-bold text-sky-800 sm:text-sm">ปกติ → Parametric</div>
+            <ul className="space-y-1">{M3019_PARAMETRIC.map(([w, t]) => <RmRow key={t} when={w} test={t} tone="p" />)}</ul>
+          </div>
+          <div>
+            <div className="mb-1 text-xs font-bold text-amber-800 sm:text-sm">ไม่ปกติ → Non-parametric</div>
+            <ul className="space-y-1">{M3019_NONPARAMETRIC.map(([w, t]) => <RmRow key={t} when={w} test={t} tone="n" />)}</ul>
+          </div>
+        </section>
+        <section className="space-y-2 rounded-lg border border-emerald-300 bg-white p-2.5" data-branch="relate">
+          <h4 className="text-sm font-bold text-emerald-800">หาความสัมพันธ์ / ทำนายผล</h4>
+          <ul className="space-y-1">
+            <RmRow when="ข้อมูลแจกแจงปกติ" test="Pearson Correlation (r)" tone="p" />
+            <RmRow when="ไม่ปกติ / เชิงอันดับ" test="Spearman's Rank Correlation" tone="n" />
+            <RmRow when="ตัวแปรตาม (Y) เป็น categorical" test="Logistic Regression" tone="p" />
+            <RmRow when="ตัวแปรตาม (Y) เป็น continuous" test="Linear Regression" tone="p" />
+          </ul>
+        </section>
+      </div>
+      <p className="rounded-md bg-amber-50 px-2 py-1 text-xs text-amber-900 sm:text-sm">2 กลุ่มที่ความแปรปรวนต่างกัน ใช้ Welch t-test (ตรวจด้วย Levene&apos;s Test)</p>
+      <p className="text-xs font-semibold text-slate-600 sm:text-sm" data-source>ที่มา: statistical_roadmap.png (Statistical_Handbook)</p>
+    </div>
+  </SvgFigure>
+);

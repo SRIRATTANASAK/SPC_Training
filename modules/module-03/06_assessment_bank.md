@@ -1,7 +1,7 @@
 # Module 3 Assessment Bank (Production Ready — Full Q001–Q060)
 
 ## Assessment Blueprint
-- **Total Question Pool:** 60 Questions (`M3-Q001` .. `M3-Q060`)
+- **Total Question Pool:** 62 Questions (`M3-Q001` .. `M3-Q062`) — `M3-Q061`–`M3-Q062` เพิ่มสำหรับ KC-M3-L1 และอยู่นอกช่วงสุ่มสอบ `Q001`–`Q060`
 - **Mapping by Learning Objective:**
   - `LO-M3-01` (Sampling Strategy): `M3-Q001` – `M3-Q012` (12 Questions)
   - `LO-M3-02` (Confidence Interval & Margin of Error): `M3-Q013` – `M3-Q024` (12 Questions)

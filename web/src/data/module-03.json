@@ -436,7 +436,8 @@
       "markdown": "- **ก่อนรัน T-Test หรือ ANOVA ต้องเช็ค 3 ข้อเสมอ:**\n  1. **Independence:** ข้อมูลสุ่มอิสระ ไม่ปนกัน\n  2. **Normality Check:** Anderson-Darling `p-value >= 0.05` (หรือถ้า $n$ ใหญ่ CLT ช่วยได้; หากเบ้มากใช้ Non-parametric เช่น Mann-Whitney / Kruskal-Wallis)\n  3. **Equal Variance Check (สำหรับ 2-Sample / ANOVA):** Levene's / F-test `p-value >= 0.05` → ถ้าความแปรปรวนไม่เท่ากัน ใช้ **Welch's T-Test** (เป็นค่า Default ของ Minitab!)",
       "interactiveIds": [],
       "assetIds": [
-        "AST-M3-013"
+        "AST-M3-013",
+        "AST-M3-019"
       ],
       "voiceover": {
         "audioId": "AUD-M3L4-S01",

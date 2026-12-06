@@ -437,3 +437,35 @@ export const AstM5015WeRules: React.FC<VisualProps> = ({ caption, step }) => {
   );
 };
 
+/* ---------------- REVIEW-2026-12-06 add.1 · M5L2-S03 · AST-M5-021 — control chart selection tree ---------------- */
+const TreeBox: React.FC<{ tone: string; children: React.ReactNode }> = ({ tone, children }) => (
+  <div className={`rounded-md border px-2 py-1 text-xs sm:text-sm ${tone}`}>{children}</div>
+);
+export const AstM5021ChartSelection: React.FC<VisualProps> = ({ caption }) => (
+  <SvgFigure caption={caption} teachingData={false} mode="stacked">
+    <div role="group" aria-label="แผนผังเลือก Control Chart ตามชนิดข้อมูล ขนาดตัวอย่าง และการแจกแจง" data-tree="m5-021" className="space-y-2">
+      <div className="rounded-lg bg-slate-900 px-3 py-1.5 text-center text-sm font-bold text-white">ชนิดข้อมูล?</div>
+      <div className="grid gap-3 md:grid-cols-2">
+        <section className="space-y-2 rounded-lg border border-sky-300 bg-white p-2.5" data-branch="continuous">
+          <h4 className="text-sm font-bold text-sky-800">Continuous (ข้อมูลต่อเนื่อง)</h4>
+          <div className="text-xs font-bold text-slate-700 sm:text-sm">ขนาดตัวอย่าง n?</div>
+          <TreeBox tone="border-sky-300 bg-sky-50"><b>n = 1</b> → <b>X–MR</b></TreeBox>
+          <TreeBox tone="border-sky-300 bg-sky-50"><b>n &gt; 1</b> → <b>X̄–R</b> / <b>X̄–s</b> / <b>X̄–σ</b> <span className="text-slate-600">(เลือกตาม n และความสะดวกในการเก็บ)</span></TreeBox>
+          <div className="text-xs font-bold text-slate-700 sm:text-sm">ข้อมูลที่พล็อตแจกแจงปกติไหม?</div>
+          <TreeBox tone="border-amber-300 bg-amber-50"><b>ไม่ปกติ:</b> (1) แปลงข้อมูลให้ปกติ หรือ (2) ใช้ percentile control limits</TreeBox>
+          <TreeBox tone="border-emerald-300 bg-emerald-50"><b>ข้อมูลค่าเฉลี่ย:</b> ใช้ R̄/d2 หรือ s̄/c4 · หรือ robust sigma จาก median MR (Clifford) · หรือ long-term common-cause sigma (Levey–Jennings)</TreeBox>
+        </section>
+        <section className="space-y-2 rounded-lg border border-emerald-300 bg-white p-2.5" data-branch="attribute">
+          <h4 className="text-sm font-bold text-emerald-800">Attribute (ข้อมูลนับ)</h4>
+          <TreeBox tone="border-emerald-300 bg-emerald-50"><b>Defectives (ชิ้นเสีย)</b> → <b>p</b> (สัดส่วนของเสีย) / <b>np</b> (จำนวนของเสีย)</TreeBox>
+          <TreeBox tone="border-emerald-300 bg-emerald-50"><b>Defects (จุดบกพร่อง)</b> → <b>c</b> (จำนวนจุดบกพร่อง) / <b>u</b> (จุดบกพร่องต่อหน่วย)</TreeBox>
+        </section>
+      </div>
+      <div className="rounded-md border border-violet-300 bg-violet-50 px-2 py-1 text-xs text-violet-950 sm:text-sm" data-special>
+        <b>Special Cases:</b> ข้อมูล correlated (lag) → diff charts / ปรับลิมิต · หลาย stream ต่าง target หรือการกระจาย → D2T หรือ standardized chart · shift เล็กต่อเนื่อง → high-order rules, MA/EWMA/CUSUM หรือ APC
+      </div>
+      <p className="text-xs text-slate-700 sm:text-sm">ค่าคงที่ A2 / d2 / D3 / D4 ดูที่ภาพ AST-M5-007 และไฟล์ CSV ของ Workshop (ไม่ซ้ำในภาพนี้)</p>
+      <p className="text-xs font-semibold text-slate-600 sm:text-sm" data-source>ที่มา: Control_Limits_Selection.pdf p.43–46 (Appendix B1–B4)</p>
+    </div>
+  </SvgFigure>
+);

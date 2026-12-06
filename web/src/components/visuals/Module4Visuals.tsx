@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { FONT, SvgShell } from './kit/ResponsiveSvg';
+import { withBars } from './kit/SvgFigure';
 
 /* 1. M4L1-S01: Stable ≠ Capable */
 export const AstM4001StableVsCapable: React.FC = () => (
@@ -699,3 +700,92 @@ export const AstM4017AiagVsJedec: React.FC = () => (
   </div>
 );
 
+/* REVIEW-2026-12-06 add.1 · M4L3-S02 · AST-M4-019 — Cp / Cpk / Pp / Ppk definitions (Capability Metrics.pdf p.48) */
+const Hat: React.FC<{ c: string }> = ({ c }) => (
+  <span className="relative inline-block">
+    {c}
+    <span aria-hidden="true" className="absolute inset-x-0 -top-1 text-center text-[10px] leading-none">^</span>
+  </span>
+);
+const SigX: React.FC<{ bar?: boolean }> = ({ bar }) => (
+  <span>
+    <Hat c="σ" />
+    <sub>{bar ? 'x̄' : 'x'}</sub>
+  </span>
+);
+interface IdxRow { id: string; name: string; basis: string; formula: React.ReactNode; sigma: React.ReactNode; avg: React.ReactNode }
+const IDX_ROWS: IdxRow[] = [
+  {
+    id: 'Cpk', name: 'Process Capability', basis: 'ใช้ within-sample variation · ข้อมูลระยะสั้น',
+    formula: <>min[(USL − X̄)/3<SigX />, (X̄ − LSL)/3<SigX />]</>,
+    sigma: <><SigX /> = R̄/d2 หรือ s̄/c4</>,
+    avg: <><SigX bar /> = R̄/(d2√n) หรือ s̄/(c4√n)</>,
+  },
+  {
+    id: 'Ppk', name: 'Process Performance', basis: 'ใช้ total variation · ข้อมูลระยะยาว',
+    formula: <>min[(USL − X̄)/3<SigX />, (X̄ − LSL)/3<SigX />]</>,
+    sigma: <><SigX /> = s (SD ของข้อมูลดิบทั้งหมด)</>,
+    avg: <><SigX bar /> = s<sub>x̄</sub></>,
+  },
+  {
+    id: 'Cp', name: 'Potential Capability', basis: 'ใช้ within-sample variation',
+    formula: <>(USL − LSL)/6<SigX /></>,
+    sigma: <><SigX /> = R̄/d2 หรือ s̄/c4 (within)</>,
+    avg: <><SigX bar /> = R̄/(d2√n) หรือ s̄/(c4√n)</>,
+  },
+  {
+    id: 'Pp', name: 'Potential Performance', basis: 'ใช้ total variation',
+    formula: <>(USL − LSL)/6<SigX /></>,
+    sigma: <><SigX /> = s (SD ของข้อมูลดิบทั้งหมด)</>,
+    avg: <><SigX bar /> = s<sub>x̄</sub></>,
+  },
+];
+export const AstM4019CapabilityIndices: React.FC = () => (
+  <div className="space-y-2 rounded-xl border border-slate-300 bg-slate-50 p-3 text-slate-900 dark:border-slate-700 dark:bg-slate-900/60 dark:text-slate-100" data-asset-m4-019>
+    <div className="text-xs font-bold sm:text-sm">นิยามดัชนีความสามารถ Cp / Cpk / Pp / Ppk</div>
+    {/* phone: one card per index */}
+    <div className="space-y-2 md:hidden">
+      {IDX_ROWS.map((r) => (
+        <div key={r.id} className="rounded-lg border border-slate-300 bg-white p-2 text-xs leading-6 text-slate-900" data-idx={r.id}>
+          <div className="font-bold text-sky-800">{r.id} <span className="font-normal text-slate-600">— {r.name}</span></div>
+          <div className="text-slate-600">{r.basis}</div>
+          <div className="mt-1"><b>สูตร (raw data):</b> {r.id} = {withBars(r.formula)}</div>
+          <div><b>Sigma ที่ใช้:</b> {withBars(r.sigma)}</div>
+          <div><b>เมื่อใช้ sample averages:</b> {withBars(r.avg)}</div>
+        </div>
+      ))}
+    </div>
+    {/* tablet/desktop: table */}
+    <div className="hidden overflow-x-auto md:block">
+      <table className="w-full border-collapse bg-white text-sm leading-7 text-slate-900" data-table="indices">
+        <thead>
+          <tr className="bg-slate-800 text-white">
+            {['Index', 'Definition', 'สูตร (raw data)', 'Sigma ที่ใช้', 'สูตรเมื่อใช้ sample averages'].map((h) => (
+              <th key={h} className="border border-slate-300 px-2 py-1 text-left">{h}</th>
+            ))}
+          </tr>
+        </thead>
+        <tbody>
+          {IDX_ROWS.map((r) => (
+            <tr key={r.id} data-idx={r.id}>
+              <td className="border border-slate-300 px-2 py-1 font-bold text-sky-800">{r.id}</td>
+              <td className="border border-slate-300 px-2 py-1"><b>{r.name}</b><br />{r.basis}</td>
+              <td className="border border-slate-300 px-2 py-1">{r.id} = {withBars(r.formula)}</td>
+              <td className="border border-slate-300 px-2 py-1">{withBars(r.sigma)}</td>
+              <td className="border border-slate-300 px-2 py-1">{withBars(r.avg)}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+    <div className="rounded-lg border border-violet-300 bg-violet-50 p-2 text-xs text-violet-950 sm:text-sm" data-nonnormal>
+      <b>Ppk / Pp สำหรับข้อมูลไม่ปกติ (ใช้เปอร์เซ็นไทล์):</b>
+      <div>Ppk% = min[(USL − P50)/(P99.865 − P50), (P50 − LSL)/(P50 − P0.135)]</div>
+      <div>Pp% = (USL − LSL)/(P99.865 − P0.135)</div>
+    </div>
+    <div className="text-[11px] text-slate-700 dark:text-slate-300 sm:text-xs">
+      n = ขนาดตัวอย่าง · {withBars('X̄')} = ค่าเฉลี่ย · {withBars('X̿')} = grand average · {withBars('R̄')} = ค่าเฉลี่ยพิสัย · {withBars('s̄')} = ค่าเฉลี่ย SD · <Hat c="σ" /><sub>x</sub> = sigma ประมาณของกระบวนการ · <Hat c="σ" /><sub>x̄</sub> = sigma ประมาณของค่าเฉลี่ยตัวอย่าง
+    </div>
+    <p className="text-xs font-semibold text-slate-600 dark:text-slate-300 sm:text-sm" data-source>ที่มา: Capability Metrics.pdf p.48 (Cypress Statistical Analysis Guidelines, Appendix D)</p>
+  </div>
+);
