@@ -391,7 +391,7 @@
       "lessonId": "M3-L3",
       "lessonTitle": "Hypothesis Testing",
       "title": "Interactive Alpha–Beta–Power Visualizer",
-      "markdown": "- เลื่อน Slider ปรับ `α (0.01–0.10)`, `Delta / Effect Size`, `Sample Size (n)` แล้วสังเกตการขยับของพื้นที่สีแดง ($\\alpha$) สีส้ม ($\\beta$) และค่า **Power ($1-\\beta$)** แบบ Real-time",
+      "markdown": "- **จุดสำคัญ:** α กับ β แลกกัน — ลด α อย่างเดียวจะทำให้ β สูงขึ้น ทางที่ลดได้ทั้งคู่คือเพิ่มขนาดตัวอย่าง (n) หรือจับความต่างที่ใหญ่ขึ้น (Δ)",
       "interactiveIds": [
         "INT-M3-L3-01"
       ],

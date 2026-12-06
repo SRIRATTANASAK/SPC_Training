@@ -264,8 +264,8 @@ export const SimFrame: React.FC<{ title: string; badge?: string; children: React
   </section>
 );
 
-export const PassBadge: React.FC<{ done: boolean; text: string }> = ({ done, text }) => (
+export const PassBadge: React.FC<{ done: boolean; text: string; doneText?: string }> = ({ done, text, doneText = '✓ ผ่านเกณฑ์ บันทึกคะแนนบทนี้แล้ว' }) => (
   <div aria-live="polite" data-pass={done ? 1 : 0} className={`rounded-lg px-3 py-1.5 text-xs font-bold sm:text-sm ${done ? 'bg-emerald-100 text-emerald-900' : 'bg-slate-100 text-slate-700'}`}>
-    {done ? '✓ ผ่านเกณฑ์ บันทึกคะแนนบทนี้แล้ว' : text}
+    {done ? doneText : text}
   </div>
 );

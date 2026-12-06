@@ -298,6 +298,9 @@ export const PowerVisualizer: React.FC = () => {
   };
   return (
     <SimFrame name="M3L3-S06" title="Alpha–Beta–Power Visualizer (การทดสอบสองทาง)">
+      <p className="min-w-0 border-l-4 border-sky-600 bg-sky-50 px-3 py-1.5 text-xs text-sky-900 sm:text-sm" data-howto>
+        เลื่อนสไลเดอร์ 3 ตัวข้างล่าง แล้วดูพื้นที่สีขยับทันที: แดง = α · ส้ม = β · เขียว = Power
+      </p>
       <div className="grid gap-3 sm:grid-cols-3">
         <label className="rounded-lg border border-slate-200 bg-white p-2.5 text-xs font-bold text-slate-700">
           α = <span className="text-rose-700">{fx(alpha, 2)}</span>
@@ -329,7 +332,37 @@ export const PowerVisualizer: React.FC = () => {
           แกนนอน = ค่าเฉลี่ยตัวอย่างในหน่วย σ · ค่าวิกฤต ±z(1−α/2)/√n = ±{fx(r.crit, 3)} · ใช้ z (ประมาณแบบรู้ σ) · β = พื้นที่ใต้ H₁ ระหว่างค่าวิกฤต
         </p>
       </div>
-      <PassBadge done={done} text="เพิ่ม n จนได้ Power ≥ 80% เพื่อบันทึกคะแนนบทที่ 3" />
+      <section className="min-w-0 space-y-2 rounded-lg border border-sky-200 bg-white p-3 text-xs leading-relaxed text-slate-800 sm:text-sm" data-explainer>
+        <h5 className="text-sm font-bold text-sky-900 sm:text-base">อ่านกราฟนี้อย่างไร (สำหรับผู้เริ่มต้น)</h5>
+        <p>เรามีข้อมูลตัวอย่างชุดหนึ่ง แล้วต้องตัดสินว่า "ความต่างที่สงสัยมีจริง หรือเป็นแค่ความผันแปรปกติ" — นี่คือหัวใจของ Hypothesis Test</p>
+        <ol className="list-decimal space-y-1 pl-5" data-explainer-list>
+          <li>เส้นโค้งซ้าย (H₀: 0) = สมมติฐานว่า "ยังไม่มีอะไรเปลี่ยน" · เส้นโค้งขวา (H₁: Δ) = สมมติฐานว่า "มีความต่างจริง Δ หน่วย σ"</li>
+          <li>เส้นประแดง = ค่าวิกฤต — ถ้าค่าเฉลี่ยตัวอย่างตกนอกเส้นนี้ เราฟันธงว่า "มีนัยสำคัญ"</li>
+          <li>แดง (α) = ระดับนัยสำคัญที่ยอมรับได้: โอกาสฟันธงว่า "มีของ" ทั้งที่จริงไม่มี = เตือนผิด (False Alarm)</li>
+          <li>ส้ม (β) = มีของจริงแต่ตรวจไม่เจอ = พลาดของจริง (พื้นที่ใต้ H₁ ระหว่างค่าวิกฤต)</li>
+          <li>เขียว (Power = 1−β) = พื้นที่ใต้ H₁ ที่ตกนอกค่าวิกฤตทั้งสองข้าง = จับของจริงได้ — เป้า ≥ 80%</li>
+        </ol>
+        <div className="min-w-0 space-y-1 rounded-md bg-amber-50 p-2 text-amber-950" aria-live="polite" data-live-example>
+          <p>
+            ตอนนี้ α = {fx(alpha * 100, 0)}%, Δ = {fx(delta, 1)}σ, n = {n} → β = {fx(r.beta * 100, 1)}%, Power = {fx(r.power * 100, 1)}%
+          </p>
+          <p>
+            ถ้ามีของจริงขนาด {fx(delta, 1)}σ และตรวจซ้ำ 100 ครั้ง → จับได้ประมาณ {Math.round(r.power * 100)} ครั้ง พลาดประมาณ {Math.round(r.beta * 100)} ครั้ง · ถ้าไม่มีของจริงเลย → ฟันธงผิด (เตือนผิด) ประมาณ {Math.round(alpha * 100)} ครั้ง จาก 100
+          </p>
+        </div>
+        <div className="font-bold text-sky-900">ลองทำ 3 อย่าง</div>
+        <ol className="list-decimal space-y-1 pl-5" data-try-list>
+          <li>ลาก α ลงเป็น 0.01 → แดงเล็กลง แต่ส้มใหญ่ขึ้น = พลาดของจริงมากขึ้น</li>
+          <li>ลาก Δ ขึ้น → โค้งขวาถอยห่างจาก H₀ → Power สูงขึ้น (ของต่างกันชัด = จับง่าย)</li>
+          <li>ลาก n ขึ้น → โค้งแคบลงทั้งสอง → β ลด และ Power เพิ่ม โดย α คงเดิม</li>
+        </ol>
+        <p className="text-slate-700">ตัวอย่างจากสูตร: α = 0.05, Δ = 0.5σ → n = 10 ได้ Power 35.3% · n = 30 ได้ 78.2% · n = 64 ได้ 97.9%</p>
+      </section>
+      <PassBadge
+        done={done}
+        text="ภารกิจบทนี้: เพิ่ม n จนได้ Power ≥ 80% → รับ 10 คะแนนกิจกรรม (ไม่ใช่ข้อสอบ)"
+        doneText="✓ ภารกิจบทนี้สำเร็จ — ได้ 10 คะแนนกิจกรรมแล้ว"
+      />
     </SimFrame>
   );
 };
