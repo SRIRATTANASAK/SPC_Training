@@ -248,14 +248,14 @@ const cueAt = (t: number): 1 | 2 | 3 | null => {
   for (const q of SIGMA_CUES) if (t >= q.start) c = q.k;
   return c;
 };
-const SIGMA_STEP_MS = 3500; // silent "เล่นตามลำดับ" pacing only (not tied to the narration)
 const SIGMA_BANDS = [
-  { k: 1 as const, pct: '68.27', fill: '#38bdf8', edge: '#0369a1', ring: 'ring-sky-400', text: 'text-sky-900' },
-  { k: 2 as const, pct: '95.45', fill: '#818cf8', edge: '#4338ca', ring: 'ring-indigo-400', text: 'text-indigo-900' },
-  { k: 3 as const, pct: '99.73', fill: '#34d399', edge: '#047857', ring: 'ring-emerald-400', text: 'text-emerald-900' },
+  { k: 1 as const, pct: '68.27', fill: '#38bdf8', edge: '#0369a1' },
+  { k: 2 as const, pct: '95.45', fill: '#818cf8', edge: '#4338ca' },
+  { k: 3 as const, pct: '99.73', fill: '#34d399', edge: '#047857' },
 ];
 const SX = (z: number) => 160 + z * 42;
-const sigmaY = (z: number) => 138 - 100 * Math.exp(-(z * z) / 2);
+const SIGMA_BASE = 190; // baseline y in the 320×225 viewBox
+const sigmaY = (z: number) => SIGMA_BASE - 150 * Math.exp(-(z * z) / 2);
 const sigmaCurve = () => {
   const pts: string[] = [];
   for (let i = 0; i <= 68; i++) {
@@ -265,36 +265,20 @@ const sigmaCurve = () => {
   return pts.join(' ');
 };
 const sigmaArea = (a: number, b: number) => {
-  const pts: string[] = [`M${SX(a).toFixed(1)} 138`];
+  const pts: string[] = [`M${SX(a).toFixed(1)} ${SIGMA_BASE}`];
   const n = Math.max(8, Math.round((b - a) * 10));
   for (let i = 0; i <= n; i++) {
     const z = a + ((b - a) * i) / n;
     pts.push(`L${SX(z).toFixed(1)} ${sigmaY(z).toFixed(1)}`);
   }
-  pts.push(`L${SX(b).toFixed(1)} 138 Z`);
+  pts.push(`L${SX(b).toFixed(1)} ${SIGMA_BASE} Z`);
   return pts.join(' ');
 };
 
 export const DispersionUnifiedCard: React.FC = () => {
-  const [outlier, setOutlier] = useState(false);
   const [activeSigma, setActiveSigma] = useState<1 | 2 | 3>(3);
-  // REVIEW #1: the band follows the real narration cues (SIGMA_CUES). A manual click wins until the next cue boundary.
-  // "เล่นตามลำดับ" is the silent fallback (fixed pacing) and is ignored while the narration is playing.
-  const [seqPlaying, setSeqPlaying] = useState(false);
-  const [reducedMotion, setReducedMotion] = useState(false);
+  // REVIEW #1/#2: the band follows the real narration cues (SIGMA_CUES); without audio it stays on ±3σ.
   const lastCue = useRef<1 | 2 | 3 | null>(null);
-  const narrating = useRef(false);
-  useEffect(() => {
-    if (typeof window === 'undefined' || !window.matchMedia) return;
-    const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
-    const apply = () => {
-      setReducedMotion(mq.matches);
-      if (mq.matches) setSeqPlaying(false); // disables the timed walk only; audio-driven bands and buttons keep working
-    };
-    apply();
-    mq.addEventListener?.('change', apply);
-    return () => mq.removeEventListener?.('change', apply);
-  }, []);
   useEffect(() => {
     // media events do not bubble: capture them on document so a re-mounted <audio> is still seen
     const onTime = (e: Event) => {
@@ -303,55 +287,15 @@ export const DispersionUnifiedCard: React.FC = () => {
       const cue = cueAt((el as HTMLAudioElement).currentTime);
       if (cue === lastCue.current) return; // same cue: do not fight a manual click
       lastCue.current = cue;
-      if (cue !== null) {
-        setSeqPlaying(false);
-        setActiveSigma(cue);
-      }
-    };
-    const onPlay = (e: Event) => {
-      if ((e.target as HTMLElement | null)?.tagName === 'AUDIO') {
-        narrating.current = true;
-        setSeqPlaying(false);
-      }
-    };
-    const onStop = (e: Event) => {
-      if ((e.target as HTMLElement | null)?.tagName === 'AUDIO') narrating.current = false;
+      if (cue !== null) setActiveSigma(cue);
     };
     document.addEventListener('timeupdate', onTime, true);
-    document.addEventListener('play', onPlay, true);
-    document.addEventListener('pause', onStop, true);
-    document.addEventListener('ended', onStop, true);
     return () => {
       document.removeEventListener('timeupdate', onTime, true);
-      document.removeEventListener('play', onPlay, true);
-      document.removeEventListener('pause', onStop, true);
-      document.removeEventListener('ended', onStop, true);
     };
   }, []);
-  useEffect(() => {
-    if (!seqPlaying) return;
-    const t = setTimeout(() => {
-      if (activeSigma >= 3) setSeqPlaying(false);
-      else setActiveSigma((k) => (k + 1) as 1 | 2 | 3);
-    }, SIGMA_STEP_MS);
-    return () => clearTimeout(t);
-  }, [seqPlaying, activeSigma]);
-  const startSequence = () => {
-    if (reducedMotion || narrating.current) return;
-    if (seqPlaying) {
-      setSeqPlaying(false);
-      return;
-    }
-    setActiveSigma(1);
-    setSeqPlaying(true);
-  };
-  const pickSigma = (k: 1 | 2 | 3) => {
-    setSeqPlaying(false);
-    setActiveSigma(k);
-  };
-
-  // Dataset calculation: normal vs outlier
-  const data = outlier ? [49.99, 50.00, 50.00, 50.01, 50.50] : [49.99, 50.00, 50.00, 50.01, 50.02];
+  // Dataset calculation (fixed normal data set)
+  const data = [49.99, 50.00, 50.00, 50.01, 50.02];
   const mean = data.reduce((a, b) => a + b, 0) / data.length;
   const range = Math.max(...data) - Math.min(...data);
   const variance = data.reduce((acc, x) => acc + Math.pow(x - mean, 2), 0) / (data.length - 1);
@@ -417,83 +361,31 @@ export const DispersionUnifiedCard: React.FC = () => {
         </div>
       </div>
 
-      {/* Right 6 cols: Empirical Rule (68-95-99.7) & Outlier Test */}
-      <div className="lg:col-span-7 rounded-2xl border border-sky-200 bg-white p-4 shadow-sm space-y-3">
-        <div className="flex items-center justify-between">
-          <span className="text-xs font-bold uppercase tracking-wider text-slate-900">
-            กฎการกระจายตัวปกติ (Empirical Rule)
-          </span>
-          <button
-            type="button"
-            onClick={() => setOutlier((v) => !v)}
-            className={`rounded-lg px-2.5 py-1 text-xs font-bold transition shadow-2xs ${
-              outlier ? 'bg-rose-600 text-white' : 'bg-slate-100 text-slate-800 hover:bg-slate-200'
-            }`}
-          >
-            {outlier ? 'คืนค่าปกติ (ไร้ Outlier)' : 'ทดสอบใส่ Outlier 50.50 mm'}
-          </button>
-        </div>
-
-        {/* Sigma band buttons (REVIEW #1) */}
-        <div className="grid grid-cols-3 gap-1.5 rounded-lg bg-slate-100 p-1 text-xs" role="group" aria-label="เลือกช่วงซิกมาที่ต้องการไฮไลต์">
-          {SIGMA_BANDS.map((b) => (
-            <button
-              key={b.k}
-              type="button"
-              data-sigma-btn={b.k}
-              aria-pressed={activeSigma === b.k}
-              aria-label={`ไฮไลต์ช่วงบวกลบ ${b.k} ซิกมา ครอบคลุม ${b.pct} เปอร์เซ็นต์`}
-              onClick={() => pickSigma(b.k)}
-              className={`rounded px-1 py-1.5 text-center font-bold leading-tight ${
-                activeSigma === b.k ? `bg-white shadow-2xs ring-1 ${b.ring} ${b.text}` : 'text-slate-600 hover:text-slate-900'
-              }`}
-            >
-              <span className="block">±{b.k}σ</span>
-              <span className="block font-mono">{b.pct}%</span>
-            </button>
-          ))}
-        </div>
-        <div className="flex flex-wrap items-center gap-2 text-xs">
-          <button
-            type="button"
-            data-sigma-play
-            aria-label={seqPlaying ? 'หยุดเล่นตามลำดับ' : 'เล่นตามลำดับ ไฮไลต์ 1 ซิกมา 2 ซิกมา 3 ซิกมา'}
-            disabled={reducedMotion}
-            onClick={startSequence}
-            className="rounded-lg bg-sky-600 px-3 py-1.5 font-bold text-white disabled:cursor-not-allowed disabled:opacity-40"
-          >
-            {seqPlaying ? '⏸ หยุด' : '▶ เล่นตามลำดับ'}
-          </button>
-          <span className="text-slate-600" data-sigma-note>
-            {reducedMotion
-              ? 'ลดการเคลื่อนไหวเปิดอยู่: ปิดปุ่มเล่นตามลำดับ แต่ไฮไลต์ยังเปลี่ยนตามเสียงบรรยายและปุ่มด้านบนได้'
-              : 'ไฮไลต์จะเปลี่ยนตามเสียงบรรยายจริงเมื่อพูดถึง ±1σ / ±2σ / ±3σ (68.27% / 95.45% / 99.73%) · ปุ่มเล่นตามลำดับใช้เมื่อไม่เปิดเสียง'}
-          </span>
-        </div>
-
+      {/* Right 7 cols: Normal curve only; the highlighted band follows the narration */}
+      <div className="flex flex-col gap-2 rounded-2xl border border-sky-200 bg-white p-3 shadow-sm lg:col-span-7 lg:self-stretch">
         {/* SVG Normal Distribution Curve: only the selected ±kσ band is highlighted */}
-        <div className="relative overflow-hidden rounded-xl border border-sky-200 bg-sky-50 p-2" data-sigma-active={activeSigma} data-sigma-playing={seqPlaying ? 'true' : 'false'}>
-          <svg viewBox="0 0 320 168" className="h-auto w-full" role="img" aria-label={`กราฟ Normal ไฮไลต์ช่วงบวกลบ ${activeSigma} ซิกมา ครอบคลุม ${SIGMA_BANDS[activeSigma - 1].pct} เปอร์เซ็นต์`}>
+        <div className="relative min-h-0 flex-1 overflow-hidden rounded-xl border border-sky-200 bg-sky-50 p-2" data-sigma-active={activeSigma}>
+          <svg viewBox="0 0 320 225" preserveAspectRatio="xMidYMid meet" className="block h-full w-full" role="img" aria-label={`กราฟ Normal ไฮไลต์ช่วงบวกลบ ${activeSigma} ซิกมา ครอบคลุม ${SIGMA_BANDS[activeSigma - 1].pct} เปอร์เซ็นต์`}>
             <title>{`กราฟ Normal: ช่วง ±${activeSigma}σ = ${SIGMA_BANDS[activeSigma - 1].pct}%`}</title>
             <path d={sigmaArea(-3.4, 3.4)} fill="#e0f2fe" />
             <path d={sigmaArea(-activeSigma, activeSigma)} fill={SIGMA_BANDS[activeSigma - 1].fill} opacity="0.75" data-sigma-band />
             <path d={sigmaCurve()} fill="none" stroke="#0284c7" strokeWidth="2.5" />
-            <line x1="20" y1="138" x2="300" y2="138" stroke="#94a3b8" />
-            <line x1={SX(0)} y1="24" x2={SX(0)} y2="138" stroke="#0f172a" strokeWidth="1.5" strokeDasharray="3 3" />
+            <line x1="20" y1={SIGMA_BASE} x2="300" y2={SIGMA_BASE} stroke="#94a3b8" />
+            <line x1={SX(0)} y1="28" x2={SX(0)} y2={SIGMA_BASE} stroke="#0f172a" strokeWidth="1.5" strokeDasharray="3 3" />
             <text x={SX(0)} y="14" textAnchor="middle" fill="#0f172a" fontSize="13" fontWeight="700">
               Mean ({mean.toFixed(3)})
             </text>
             {[-activeSigma, activeSigma].map((z) => (
-              <line key={z} x1={SX(z)} y1={sigmaY(z) - 4} x2={SX(z)} y2="138" stroke={SIGMA_BANDS[activeSigma - 1].edge} strokeWidth="2.5" />
+              <line key={z} x1={SX(z)} y1={sigmaY(z) - 4} x2={SX(z)} y2={SIGMA_BASE} stroke={SIGMA_BANDS[activeSigma - 1].edge} strokeWidth="2.5" />
             ))}
-            <text x={SX(0)} y="112" textAnchor="middle" fontSize="18" fontWeight="800" fill="#0f172a" stroke="#ffffff" strokeWidth="4" paintOrder="stroke" data-sigma-label>
+            <text x={SX(0)} y="150" textAnchor="middle" fontSize="20" fontWeight="800" fill="#0f172a" stroke="#ffffff" strokeWidth="4" paintOrder="stroke" data-sigma-label>
               {SIGMA_BANDS[activeSigma - 1].pct}%
             </text>
             {[-3, -2, -1, 1, 2, 3].map((z) => (
               <text
                 key={z}
                 x={SX(z)}
-                y="156"
+                y="212"
                 textAnchor="middle"
                 fontSize="13"
                 fontWeight={Math.abs(z) === activeSigma ? 800 : 400}
@@ -505,7 +397,7 @@ export const DispersionUnifiedCard: React.FC = () => {
           </svg>
         </div>
 
-        <div className="text-xs text-slate-700 bg-slate-50 p-2.5 rounded-lg border border-slate-200 leading-relaxed">
+        <div className="text-xs leading-snug text-slate-700" data-sigma-caption>
           {activeSigma === 1 && (
             <span><strong>ช่วง ±1σ:</strong> ครอบคลุมชิ้นงานประมาณ <strong>68.27%</strong> เกาะกลุ่มแน่นรอบค่าเฉลี่ย</span>
           )}
