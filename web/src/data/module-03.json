@@ -162,7 +162,7 @@
         "duration": "20 sec",
         "displayScriptTh": "มาเช็คความเข้าใจเรื่องกลยุทธ์การสุ่มตัวอย่าง 4 ข้อ ก่อนไปเรื่อง Confidence Interval",
         "ttsCleanTh": "มาเช็คความเข้าใจเรื่องกลยุทธ์การสุ่มตัวอย่าง 4 ข้อ ก่อนไปเรื่อง ช่วงความเชื่อมั่น",
-        "enReference": "Answer these two check questions on sampling strategy before moving to Lesson 2. ---"
+        "enReference": "Answer these four check questions on sampling strategy before moving to Lesson 2. ---"
       },
       "prevScreenId": "M3L1-S04",
       "nextScreenId": "M3L2-S01"
