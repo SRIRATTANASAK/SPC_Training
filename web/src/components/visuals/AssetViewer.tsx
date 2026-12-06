@@ -139,7 +139,7 @@ const MODULE4_VISUAL_MAP: Record<string, { Component: React.FC; caption: string 
   'AST-M4-014': { Component: AstM4014PrerequisiteGates, caption: '3 ด่านก่อนอ้าง Capability: MSA < 10% → แผนภูมิเสถียร → ข้อมูลปกติ' },
   'AST-M4-015': { Component: AstM4015FactoryCriteria, caption: 'ตารางเกณฑ์ของโรงงาน: AIAG Cpk ≥ 1.67 · JEDEC Cpk ≥ 1.50' },
   'AST-M4-016': { Component: AstM4016JedecKeyPoints, caption: 'ข้อกำหนดหลักของมาตรฐาน JEDEC JESD557C' },
-  'AST-M4-017': { Component: AstM4017AiagVsJedec, caption: 'AIAG vs JEDEC: นิยาม σ (R̄/d₂ เทียบ SD ข้อมูลดิบ) เหนือลำดับขั้นตัดสิน ผ่าน / ไม่ผ่าน' },
+  'AST-M4-017': { Component: AstM4017AiagVsJedec, caption: 'AIAG vs JEDEC: นิยาม σ (R̄/d₂ เทียบ SD ข้อมูลดิบ) ของ Cp/Cpk' },
   'AST-M4-018': { Component: AstM4018WorkshopAnimation, caption: 'แอนิเมชันเฉลย Workshop: เปรียบเทียบก่อนและหลังตัด SG-07' },
 };
 

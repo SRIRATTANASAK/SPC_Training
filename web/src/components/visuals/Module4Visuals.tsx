@@ -188,69 +188,169 @@ export const AstM4009CpkInteractive: React.FC = () => {
   );
 };
 
-/* 7. M4L3-S03: sigma_within vs s_overall (เน้นสำคัญมาก) */
-export const AstM4010SigmaWithinVsOverall: React.FC = () => {
+/* 7. M4L3-S03: sigma_within vs s_overall — with a labelled example picture for each part (REVIEW-2026-12-06 batch 2 #20) */
+const GROUP_OFFSETS = [-0.5, -0.2, 0, 0.25, 0.45];
+const SigmaExample: React.FC<{ kind: 'within' | 'overall'; shift: boolean }> = ({ kind, shift }) => {
+  const centers = shift ? [-34, -14, 4, 24, 40] : [-3, 2, -2, 3, 0];
+  const unit = 22; // px of spread inside a subgroup
+  const mid = 74;
+  const xs = [38, 83, 128, 173, 218];
+  const dots = centers.flatMap((c, gi) => GROUP_OFFSETS.map((o) => ({ x: xs[gi] + o * 12, y: mid - c - o * unit })));
+  const ys = dots.map((d) => d.y);
+  const top = Math.min(...ys);
+  const bottom = Math.max(...ys);
+  return (
+    <svg viewBox="0 0 300 158" className="block h-auto w-full" role="img" data-example={kind}>
+      <title>{kind === 'within' ? 'ตัวอย่าง σ within: วัดความกว้างภายในแต่ละกลุ่มย่อย แล้วเฉลี่ย' : 'ตัวอย่าง s overall: วัดความกว้างของข้อมูลทุกจุดรวมกัน รวมการเลื่อนระหว่างกลุ่ม'}</title>
+      <line x1="14" y1="132" x2="286" y2="132" stroke="#94a3b8" />
+      {xs.map((x, i) => (
+        <text key={x} x={x} y="146" textAnchor="middle" fontSize="12" fill="#475569">กลุ่ม {i + 1}</text>
+      ))}
+      {kind === 'within'
+        ? xs.map((x, gi) => {
+            const g = dots.slice(gi * 5, gi * 5 + 5).map((d) => d.y);
+            return (
+              <g key={x}>
+                <line x1={x + 14} x2={x + 14} y1={Math.min(...g)} y2={Math.max(...g)} stroke="#0284c7" strokeWidth="3" />
+                <line x1={x + 10} x2={x + 18} y1={Math.min(...g)} y2={Math.min(...g)} stroke="#0284c7" strokeWidth="3" />
+                <line x1={x + 10} x2={x + 18} y1={Math.max(...g)} y2={Math.max(...g)} stroke="#0284c7" strokeWidth="3" />
+                {gi === 0 && <text x={x + 22} y={(Math.min(...g) + Math.max(...g)) / 2 + 4} fontSize="12" fontWeight="700" fill="#0369a1">R</text>}
+              </g>
+            );
+          })
+        : (
+          <g>
+            <line x1="14" x2="286" y1={top} y2={top} stroke="#e11d48" strokeDasharray="4 3" />
+            <line x1="14" x2="286" y1={bottom} y2={bottom} stroke="#e11d48" strokeDasharray="4 3" />
+            <line x1="270" x2="270" y1={top} y2={bottom} stroke="#e11d48" strokeWidth="3" />
+            <line x1="265" x2="275" y1={top} y2={top} stroke="#e11d48" strokeWidth="3" />
+            <line x1="265" x2="275" y1={bottom} y2={bottom} stroke="#e11d48" strokeWidth="3" />
+            <text x="262" y={(top + bottom) / 2 + 4} textAnchor="end" fontSize="12" fontWeight="700" fill="#be123c">s_overall</text>
+          </g>
+        )}
+      {dots.map((d, i) => (
+        <circle key={i} cx={d.x} cy={d.y} r="4" fill={kind === 'within' ? '#0ea5e9' : '#f43f5e'} stroke="#fff" strokeWidth="1" />
+      ))}
+      <text x="150" y="14" textAnchor="middle" fontSize="12" fontWeight="700" fill={kind === 'within' ? '#0369a1' : '#be123c'}>
+        {kind === 'within' ? 'วัดความกว้างภายในแต่ละกลุ่ม แล้วเฉลี่ย' : 'วัดความกว้างของทุกจุดรวมกัน'}
+      </text>
+    </svg>
+  );
+};
+
+export const AstM4010SigmaWithinVsOverall: React.FC<{ notes?: [React.ReactNode, React.ReactNode] }> = ({ notes }) => {
   const [hasShift, setHasShift] = useState(true);
   return (
-    <div className="rounded-xl border-2 border-amber-500/60 bg-amber-50/40 dark:bg-amber-950/20 p-4 space-y-3">
+    <div className="space-y-3 rounded-xl border-2 border-amber-500/60 bg-amber-50/40 p-3 dark:bg-amber-950/20" data-asset-m4-010>
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div className="text-sm font-bold text-amber-800 dark:text-amber-300">
           จุดที่ Engineer มักงง: σ̂_within (R̄/d2) vs s_overall (รวมทุกจุด)
         </div>
         <button
           type="button"
+          aria-label="สลับตัวอย่างข้อมูล: มีหรือไม่มี Shift ระหว่างกลุ่มย่อย"
           onClick={() => setHasShift(!hasShift)}
-          className="px-3 py-1 rounded-lg text-xs font-semibold bg-amber-600 text-white hover:bg-amber-700 transition"
+          className="rounded-lg bg-amber-600 px-3 py-1 text-xs font-semibold text-white transition hover:bg-amber-700"
         >
           {hasShift ? 'จำลอง: มี Shift ระหว่างกลุ่ม' : 'จำลอง: ไม่มี Shift (นิ่ง)'}
         </button>
       </div>
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
-        <div className="p-3 rounded-lg bg-white dark:bg-slate-900 border border-sky-300 dark:border-sky-800">
-          <div className="font-bold text-sky-700 dark:text-sky-300 mb-1">1. σ̂_within = R̄ / d₂ (ใช้คำนวณ Cp, Cpk)</div>
+      <div className="grid grid-cols-1 gap-3 text-xs md:grid-cols-2 sm:text-sm">
+        <div className="min-w-0 rounded-lg border border-sky-300 bg-white p-3 dark:border-sky-800 dark:bg-slate-900">
+          <div className="mb-1 font-bold text-sky-700 dark:text-sky-300">1. σ̂_within = R̄ / d₂ (ใช้คำนวณ Cp, Cpk)</div>
+          <div className="mx-auto max-w-sm"><SigmaExample kind="within" shift={hasShift} /></div>
           <p className="text-slate-600 dark:text-slate-300">
             วัดความแปรปรวน <strong>"ภายในแต่ละกลุ่มย่อย"</strong> เท่านั้น จึงสะท้อนศักยภาพที่ดีที่สุดของเครื่องจักร
           </p>
-          <div className="mt-2 font-mono font-bold text-sky-700 dark:text-sky-300">
-            σ̂_within ≈ 0.050 (คงที่แม้กลุ่มย่อยจะเลื่อน)
-          </div>
+          <div className="mt-2 font-mono font-bold text-sky-700 dark:text-sky-300">σ̂_within ≈ 0.050 (คงที่แม้กลุ่มย่อยจะเลื่อน)</div>
+          {notes?.[0] && <div className="mt-2 rounded-md border border-sky-200 bg-sky-50 p-2 text-slate-700" data-note="within">{notes[0]}</div>}
         </div>
-        <div className="p-3 rounded-lg bg-white dark:bg-slate-900 border border-rose-300 dark:border-rose-800">
-          <div className="font-bold text-rose-700 dark:text-rose-300 mb-1">2. s_overall = SD ของข้อมูลดิบทั้งหมด (ใช้คำนวณ Pp, Ppk)</div>
+        <div className="min-w-0 rounded-lg border border-rose-300 bg-white p-3 dark:border-rose-800 dark:bg-slate-900">
+          <div className="mb-1 font-bold text-rose-700 dark:text-rose-300">2. s_overall = SD ของข้อมูลดิบทั้งหมด (ใช้คำนวณ Pp, Ppk)</div>
+          <div className="mx-auto max-w-sm"><SigmaExample kind="overall" shift={hasShift} /></div>
           <p className="text-slate-600 dark:text-slate-300">
             รวมความแปรปรวน <strong>"ภายในกลุ่ม + ระหว่างกลุ่ม (Shift/Drift)"</strong> ที่ลูกค้าได้รับจริง
           </p>
           <div className="mt-2 font-mono font-bold text-rose-700 dark:text-rose-300">
             {hasShift ? 's_overall ≈ 0.095 (ใหญ่ขึ้นเพราะมี Shift!)' : 's_overall ≈ 0.052 (ใกล้เคียง σ̂_within)'}
           </div>
+          {notes?.[1] && <div className="mt-2 rounded-md border border-rose-200 bg-rose-50 p-2 text-slate-700" data-note="overall">{notes[1]}</div>}
         </div>
       </div>
     </div>
   );
 };
 
-/* 8. M4L3-S04: Pp & Ppk + นิยามโรงงาน (แทนเนื้อหาเดิม) */
+/* 8. M4L3-S04: Pp & Ppk + นิยามโรงงาน — each case has a labelled example picture (REVIEW-2026-12-06 batch 2 #21) */
+const bell = (cx: number, sd: number, h: number, base: number, x0 = 6, x1 = 294) =>
+  Array.from({ length: 97 }, (_, i) => {
+    const x = x0 + ((x1 - x0) * i) / 96;
+    return `${x.toFixed(1)},${(base - h * Math.exp(-0.5 * ((x - cx) / sd) ** 2)).toFixed(1)}`;
+  }).join(' ');
+const CaseSvg: React.FC<{ kind: 'same' | 'drift' | 'offcenter' }> = ({ kind }) => (
+  <svg viewBox="0 0 300 150" className="block h-auto w-full" role="img" data-case={kind}>
+    <title>
+      {kind === 'same' ? 'ตัวอย่าง Cpk ใกล้เคียง Ppk: เส้นโค้งภายในกลุ่มและรวมทุกจุดกว้างเท่ากัน' : kind === 'drift' ? 'ตัวอย่าง Cpk มากกว่า Ppk: ค่าเฉลี่ยของกลุ่มเลื่อนไปมา ทำให้โค้งรวมกว้างกว่าโค้งภายในกลุ่ม' : 'ตัวอย่าง Cp มากกว่า Cpk: โค้งแคบแต่ค่าเฉลี่ยเบี้ยวเข้าใกล้ USL'}
+    </title>
+    <line x1="6" y1="104" x2="294" y2="104" stroke="#94a3b8" />
+    <line x1="30" y1="14" x2="30" y2="104" stroke="#ef4444" strokeWidth="2" />
+    <line x1="270" y1="14" x2="270" y2="104" stroke="#ef4444" strokeWidth="2" />
+    <text x="30" y="120" textAnchor="middle" fontSize="12" fontWeight="700" fill="#dc2626">LSL</text>
+    <text x="270" y="120" textAnchor="middle" fontSize="12" fontWeight="700" fill="#dc2626">USL</text>
+    {kind === 'same' && (
+      <>
+        <polyline points={bell(150, 34, 70, 104)} fill="rgba(16,185,129,0.20)" stroke="#059669" strokeWidth="2.5" />
+        <line x1="116" x2="184" y1="60" y2="60" stroke="#047857" strokeWidth="2" />
+        <text x="150" y="26" textAnchor="middle" fontSize="12" fontWeight="700" fill="#047857">within = overall</text>
+        <text x="150" y="136" textAnchor="middle" fontSize="12" fill="#334155">Cpk ≈ Ppk</text>
+      </>
+    )}
+    {kind === 'drift' && (
+      <>
+        {[110, 150, 190].map((c) => (
+          <polyline key={c} points={bell(c, 22, 66, 104)} fill="none" stroke="#0284c7" strokeWidth="2" opacity="0.75" />
+        ))}
+        <polyline points={bell(150, 52, 54, 104)} fill="rgba(244,63,94,0.12)" stroke="#e11d48" strokeWidth="2.5" strokeDasharray="5 3" />
+        <text x="150" y="30" textAnchor="middle" fontSize="12" fontWeight="700" fill="#0369a1">within แคบ (กลุ่มเลื่อน)</text>
+        <text x="150" y="136" textAnchor="middle" fontSize="12" fill="#be123c">overall กว้าง → Ppk ต่ำ</text>
+      </>
+    )}
+    {kind === 'offcenter' && (
+      <>
+        <polyline points={bell(228, 18, 72, 104)} fill="rgba(245,158,11,0.22)" stroke="#d97706" strokeWidth="2.5" />
+        <line x1="150" x2="150" y1="22" y2="104" stroke="#64748b" strokeDasharray="3 3" />
+        <text x="150" y="18" textAnchor="middle" fontSize="12" fill="#475569">กึ่งกลางสเปก</text>
+        <line x1="150" x2="228" y1="86" y2="86" stroke="#d97706" strokeWidth="2" />
+        <text x="172" y="78" textAnchor="middle" fontSize="12" fontWeight="700" fill="#b45309">เบี้ยว</text>
+        <text x="150" y="136" textAnchor="middle" fontSize="12" fill="#b45309">Cp 2.00 แต่ Cpk 0.67</text>
+      </>
+    )}
+  </svg>
+);
 export const AstM4011PpPpkDiagnosis: React.FC = () => (
-  <div className="rounded-xl border border-indigo-500/40 bg-slate-50 dark:bg-slate-900/70 p-4 space-y-3">
-    <div className="rounded-lg bg-indigo-600 text-white px-3 py-2 text-xs font-semibold">
+  <div className="space-y-3 rounded-xl border border-indigo-500/40 bg-slate-50 p-3 dark:bg-slate-900/70" data-asset-m4-011>
+    <div className="rounded-lg bg-indigo-600 px-3 py-2 text-xs font-semibold text-white sm:text-sm">
       ข้อกำหนดโรงงาน: Cpk หมายถึง Cpk(AIAG) [ใช้ σ̂_within] ส่วน Ppk หมายถึง Cpk(JEDEC) [ใช้ s_overall]
     </div>
-    <div className="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
-      <div className="p-3 rounded-lg bg-white dark:bg-slate-800 border border-emerald-400">
+    <div className="grid grid-cols-1 gap-3 text-xs sm:grid-cols-2 lg:grid-cols-3 sm:text-sm">
+      <div className="min-w-0 rounded-lg border-2 border-emerald-400 bg-white p-3 dark:bg-slate-800">
         <div className="font-bold text-emerald-700 dark:text-emerald-300">กรณี Cpk ≈ Ppk</div>
-        <p className="text-slate-600 dark:text-slate-300 mt-1">
+        <CaseSvg kind="same" />
+        <p className="mt-1 text-slate-600 dark:text-slate-300">
           กระบวนการเสถียร ไม่มี Shift/Drift ระหว่างกลุ่มย่อย — ใช้ Cpk(AIAG) รายงานได้มั่นใจ
         </p>
       </div>
-      <div className="p-3 rounded-lg bg-white dark:bg-slate-800 border border-rose-400">
+      <div className="min-w-0 rounded-lg border-2 border-rose-400 bg-white p-3 dark:bg-slate-800">
         <div className="font-bold text-rose-700 dark:text-rose-300">กรณี Cpk &gt;&gt; Ppk</div>
-        <p className="text-slate-600 dark:text-slate-300 mt-1">
+        <CaseSvg kind="drift" />
+        <p className="mt-1 text-slate-600 dark:text-slate-300">
           เครื่องจักรดี (Cpk สูง) แต่มี Shift/Drift ระหว่างล็อตหรือกะ (Ppk ต่ำ) — ต้องแก้ Special Cause ก่อน!
         </p>
       </div>
-      <div className="p-3 rounded-lg bg-white dark:bg-slate-800 border border-amber-400">
+      <div className="min-w-0 rounded-lg border-2 border-amber-400 bg-white p-3 sm:col-span-2 lg:col-span-1 dark:bg-slate-800">
         <div className="font-bold text-amber-700 dark:text-amber-300">กรณี Cp &gt;&gt; Cpk</div>
-        <p className="text-slate-600 dark:text-slate-300 mt-1">
+        <CaseSvg kind="offcenter" />
+        <p className="mt-1 text-slate-600 dark:text-slate-300">
           Cp 2.00 แต่ Cpk 0.67 — ความกว้างผ่าน แต่จุดกึ่งกลางเบี้ยว ต้องจัด Center กระบวนการก่อน
         </p>
       </div>
@@ -380,63 +480,49 @@ export const AstM4018WorkshopAnimation: React.FC = () => {
   );
 };
 
-/* 12. M4L2-S01: Goalpost vs Taguchi Loss */
-export const AstM4005GoalpostTaguchi: React.FC = () => {
-  const [mode, setMode] = useState<'goalpost' | 'taguchi'>('goalpost');
-  return (
-    <div className="rounded-xl border border-amber-500/40 bg-slate-50 dark:bg-slate-900/60 p-3 space-y-2">
-      <div className="flex flex-wrap items-center justify-between gap-2">
-        <div className="text-xs font-bold text-amber-800 dark:text-amber-300">
-          Goalpost vs Taguchi Loss Function
-        </div>
-        <button
-          type="button"
-          onClick={() => setMode(mode === 'goalpost' ? 'taguchi' : 'goalpost')}
-          className="rounded-lg bg-amber-600 px-2.5 py-1 text-xs font-semibold text-white hover:bg-amber-700 transition"
-        >
-          {mode === 'goalpost' ? 'สลับไปดู Taguchi Loss' : 'สลับไปดูแบบ Goalpost'}
-        </button>
-      </div>
-      <svg viewBox="0 0 360 160" className="w-full h-40">
-        <line x1="20" y1="120" x2="345" y2="120" stroke="#94a3b8" strokeWidth="1" />
-        <line x1="70" y1="15" x2="70" y2="120" stroke="#ef4444" strokeWidth="1.2" strokeDasharray="4 3" />
-        <text x="70" y="134" textAnchor="middle" fontSize="9" fill="#ef4444">LSL</text>
-        <line x1="290" y1="15" x2="290" y2="120" stroke="#ef4444" strokeWidth="1.2" strokeDasharray="4 3" />
-        <text x="290" y="134" textAnchor="middle" fontSize="9" fill="#ef4444">USL</text>
-        <line x1="180" y1="15" x2="180" y2="120" stroke="#0ea5e9" strokeWidth="1" strokeDasharray="2 3" />
-        <text x="180" y="134" textAnchor="middle" fontSize="9" fill="#0ea5e9">Target</text>
-        <text x="14" y="20" fontSize="8" fill="#64748b">Loss</text>
-        {mode === 'goalpost' ? (
-          <path
-            d="M 25 25 L 70 25 L 70 112 L 290 112 L 290 25 L 335 25"
-            fill="none"
-            stroke="#f59e0b"
-            strokeWidth="2.5"
-          />
-        ) : (
-          <path d="M 25 25 Q 180 185 335 25" fill="none" stroke="#0284c7" strokeWidth="2.5" />
-        )}
-        {mode === 'goalpost' ? (
-          <text x="180" y="104" textAnchor="middle" fontSize="10" fontWeight="bold" fill="#b45309">
-            ในสเปก = ดีเท่ากันหมด (0 Loss)
-          </text>
-        ) : (
-          <text x="180" y="152" textAnchor="middle" fontSize="10" fontWeight="bold" fill="#0284c7">
-            ยิ่งห่าง Target ยิ่งสูญเสีย (โค้งพาราโบลา)
-          </text>
-        )}
-      </svg>
-      <p className="text-[11px] leading-relaxed text-slate-600 dark:text-slate-300">
-        {mode === 'goalpost'
-          ? 'แบบ Goalpost: ขอแค่ไม่หลุด LSL/USL ถือว่าเท่ากันทั้งหมด แต่ไม่สะท้อนคุณภาพจริงเมื่อเข้าใกล้ขอบสเปก'
-          : 'แบบ Taguchi: ความสูญเสียเพิ่มขึ้นแบบกำลังสองเมื่อห่างจาก Target เป้าหมายจึงคือ On-Target with Minimum Variance'}
-      </p>
+/* 12. M4L2-S01: Goalpost vs Taguchi Loss — both views side by side (REVIEW-2026-12-06 batch 2 #14) */
+const LossAxis: React.FC = () => (
+  <>
+    <line x1="14" y1="120" x2="348" y2="120" stroke="#94a3b8" strokeWidth="1" />
+    <line x1="70" y1="22" x2="70" y2="120" stroke="#ef4444" strokeWidth="1.5" strokeDasharray="4 3" />
+    <text x="70" y="138" textAnchor="middle" fontSize="14" fontWeight="700" fill="#dc2626">LSL</text>
+    <line x1="290" y1="22" x2="290" y2="120" stroke="#ef4444" strokeWidth="1.5" strokeDasharray="4 3" />
+    <text x="290" y="138" textAnchor="middle" fontSize="14" fontWeight="700" fill="#dc2626">USL</text>
+    <line x1="180" y1="22" x2="180" y2="120" stroke="#0ea5e9" strokeWidth="1.5" strokeDasharray="2 3" />
+    <text x="180" y="138" textAnchor="middle" fontSize="14" fontWeight="700" fill="#0284c7">Target</text>
+    <text x="8" y="16" fontSize="14" fill="#475569">Loss</text>
+  </>
+);
+export const AstM4005GoalpostTaguchi: React.FC = () => (
+  <div className="space-y-3 rounded-xl border border-amber-500/40 bg-slate-50 p-3 dark:bg-slate-900/60" data-asset-m4-005>
+    <div className="text-sm font-bold text-amber-800 dark:text-amber-300">Goalpost vs Taguchi Loss Function</div>
+    <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
+      <section className="min-w-0 rounded-lg border border-amber-300 bg-white p-2.5" data-panel="goalpost">
+        <h4 className="text-xs font-bold text-amber-800 sm:text-sm">แบบ Goalpost (ขั้นบันได 0/1)</h4>
+        <svg viewBox="0 0 360 150" className="block h-auto w-full" role="img">
+          <title>กราฟ Goalpost: ในสเปกไม่มีความสูญเสีย นอกสเปกสูญเสียเต็มที่</title>
+          <LossAxis />
+          <path d="M 14 28 L 70 28 L 70 112 L 290 112 L 290 28 L 348 28" fill="none" stroke="#f59e0b" strokeWidth="3" />
+          <text x="180" y="98" textAnchor="middle" fontSize="14" fontWeight="700" fill="#b45309" stroke="#fff" strokeWidth="4" paintOrder="stroke">ในสเปก = ดีเท่ากันหมด (0 Loss)</text>
+        </svg>
+        <p className="text-xs leading-relaxed text-slate-600">แบบ Goalpost: ขอแค่ไม่หลุด LSL/USL ถือว่าเท่ากันทั้งหมด แต่ไม่สะท้อนคุณภาพจริงเมื่อเข้าใกล้ขอบสเปก</p>
+      </section>
+      <section className="min-w-0 rounded-lg border border-sky-300 bg-white p-2.5" data-panel="taguchi">
+        <h4 className="text-xs font-bold text-sky-800 sm:text-sm">แบบ Taguchi (พาราโบลาขาดทุน)</h4>
+        <svg viewBox="0 0 360 150" className="block h-auto w-full" role="img">
+          <title>กราฟ Taguchi: ความสูญเสียเพิ่มขึ้นแบบกำลังสองเมื่อห่างจาก Target</title>
+          <LossAxis />
+          <path d="M 14 28 Q 180 196 348 28" fill="none" stroke="#0284c7" strokeWidth="3" />
+          <text x="180" y="56" textAnchor="middle" fontSize="14" fontWeight="700" fill="#0369a1" stroke="#fff" strokeWidth="4" paintOrder="stroke">ยิ่งห่าง Target ยิ่งสูญเสีย</text>
+        </svg>
+        <p className="text-xs leading-relaxed text-slate-600">แบบ Taguchi: ความสูญเสียเพิ่มขึ้นแบบกำลังสองเมื่อห่างจาก Target เป้าหมายจึงคือ On-Target with Minimum Variance</p>
+      </section>
     </div>
-  );
-};
+  </div>
+);
 
-/* 13. M4L2-S02: Bilateral vs Unilateral */
-export const AstM4006BilateralUnilateral: React.FC = () => {
+/* 13. M4L2-S02: Bilateral vs Unilateral — right-hand explanations merged into each card (REVIEW-2026-12-06 batch 2 #15) */
+export const AstM4006BilateralUnilateral: React.FC<{ notes?: React.ReactNode[] }> = ({ notes }) => {
   const cards = [
     {
       title: '2 ด้าน (Bilateral)',
@@ -444,6 +530,7 @@ export const AstM4006BilateralUnilateral: React.FC = () => {
       limits: 'มีทั้ง LSL และ USL',
       use: 'ใช้ Cp + Cpk',
       cpDim: false,
+      tone: 'border-emerald-400 bg-emerald-50/50',
     },
     {
       title: '1 ด้าน ล่าง (LSL only)',
@@ -451,6 +538,7 @@ export const AstM4006BilateralUnilateral: React.FC = () => {
       limits: 'มีเฉพาะ LSL (ยิ่งมากยิ่งดี)',
       use: 'ใช้ Cpl เท่านั้น (Cpk = Cpl)',
       cpDim: true,
+      tone: 'border-sky-400 bg-sky-50/50',
     },
     {
       title: '1 ด้าน บน (USL only)',
@@ -458,30 +546,40 @@ export const AstM4006BilateralUnilateral: React.FC = () => {
       limits: 'มีเฉพาะ USL (ยิ่งน้อยยิ่งดี)',
       use: 'ใช้ Cpu เท่านั้น (Cpk = Cpu)',
       cpDim: true,
+      tone: 'border-indigo-400 bg-indigo-50/50',
     },
   ];
   return (
-    <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-xs">
-      {cards.map((c) => (
-        <div
-          key={c.title}
-          className="rounded-xl border border-sky-400/40 bg-white dark:bg-slate-900/70 p-3 space-y-1.5"
-        >
-          <div className="font-bold text-sky-700 dark:text-sky-300">{c.title}</div>
-          <div className="font-mono text-[11px] text-slate-700 dark:text-slate-200">{c.example}</div>
-          <div className="text-slate-600 dark:text-slate-300">{c.limits}</div>
-          <div className={`font-semibold ${c.cpDim ? 'text-slate-400 dark:text-slate-500' : 'text-emerald-700 dark:text-emerald-300'}`}>
-            {c.use}
-          </div>
+    <div className="grid grid-cols-1 gap-3 text-xs sm:text-sm md:grid-cols-3" data-asset-m4-006>
+      {cards.map((c, i) => (
+        <div key={c.title} className={`flex min-w-0 flex-col gap-2 rounded-xl border-2 p-3 ${c.tone}`} data-card={i}>
+          <div className="text-sm font-extrabold text-slate-900 sm:text-base">{c.title}</div>
+          <svg viewBox="0 0 200 60" className="block h-auto w-full" role="img">
+            <title>{`ภาพสเปก ${c.title}`}</title>
+            <line x1="10" y1="40" x2="190" y2="40" stroke="#94a3b8" />
+            {(i === 0 || i === 1) && <line x1="45" y1="10" x2="45" y2="40" stroke="#ef4444" strokeWidth="3" />}
+            {(i === 0 || i === 2) && <line x1="155" y1="10" x2="155" y2="40" stroke="#ef4444" strokeWidth="3" />}
+            {i === 0 && <rect x="45" y="18" width="110" height="22" fill="rgba(16,185,129,0.18)" />}
+            {i === 1 && <rect x="45" y="18" width="145" height="22" fill="rgba(14,165,233,0.18)" />}
+            {i === 2 && <rect x="10" y="18" width="145" height="22" fill="rgba(99,102,241,0.18)" />}
+            {(i === 0 || i === 1) && <text x="45" y="52" textAnchor="middle" fontSize="12" fontWeight="700" fill="#b91c1c">LSL</text>}
+            {(i === 0 || i === 2) && <text x="155" y="52" textAnchor="middle" fontSize="12" fontWeight="700" fill="#b91c1c">USL</text>}
+          </svg>
+          <div className="font-mono text-xs font-bold text-slate-800">{c.example}</div>
+          <div className="text-slate-600">{c.limits}</div>
+          <div className={`font-semibold ${c.cpDim ? 'text-slate-500' : 'text-emerald-700'}`}>{c.use}</div>
           <div
-            className={`inline-flex items-center rounded-md border px-2 py-0.5 text-[11px] font-bold ${
-              c.cpDim
-                ? 'border-slate-200 text-slate-300 line-through dark:border-slate-700 dark:text-slate-600'
-                : 'border-emerald-300 bg-emerald-50 text-emerald-800 dark:border-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-200'
+            className={`inline-flex w-fit items-center rounded-md border px-2 py-0.5 text-xs font-bold ${
+              c.cpDim ? 'border-slate-300 text-slate-400 line-through' : 'border-emerald-300 bg-emerald-50 text-emerald-800'
             }`}
           >
             Cp {c.cpDim ? 'ใช้ไม่ได้ (ไม่มีขอบ 2 ด้าน)' : 'คำนวณได้'}
           </div>
+          {notes?.[i] && (
+            <div className="mt-auto rounded-lg border border-slate-200 bg-white p-2 text-xs leading-relaxed text-slate-700 sm:text-sm" data-note={i}>
+              {notes[i]}
+            </div>
+          )}
         </div>
       ))}
     </div>
@@ -596,105 +694,129 @@ export const AstM4012PpmLadder: React.FC = () => {
   );
 };
 
-/* 16. M4L4-S01: 3 Prerequisite Gates */
+/* 16. M4L4-S01: 3 Prerequisite Gates — larger cards with an example picture each (REVIEW-2026-12-06 batch 2 #25) */
+const GateIcon: React.FC<{ kind: 'msa' | 'stable' | 'normal' }> = ({ kind }) => (
+  <svg viewBox="0 0 200 120" className="block h-auto w-full" role="img" data-gate-icon={kind}>
+    <title>{kind === 'msa' ? 'ภาพตัวอย่างระบบวัด: ความคลาดเคลื่อนจากการวัดต้องต่ำกว่า 10 เปอร์เซ็นต์' : kind === 'stable' ? 'ภาพตัวอย่าง Control Chart ที่เสถียร จุดอยู่ภายในเส้น UCL และ LCL' : 'ภาพตัวอย่างข้อมูลปกติ รูประฆังสมมาตร'}</title>
+    {kind === 'msa' && (
+      <>
+        <path d="M 30 86 A 70 70 0 0 1 170 86" fill="none" stroke="#cbd5e1" strokeWidth="14" />
+        <path d="M 30 86 A 70 70 0 0 1 72 28" fill="none" stroke="#10b981" strokeWidth="14" />
+        <line x1="100" y1="86" x2="64" y2="40" stroke="#0f172a" strokeWidth="3" strokeLinecap="round" />
+        <circle cx="100" cy="86" r="6" fill="#0f172a" />
+        <text x="100" y="106" textAnchor="middle" fontSize="12" fontWeight="700" fill="#047857">%GRR &lt; 10%</text>
+      </>
+    )}
+    {kind === 'stable' && (
+      <>
+        <line x1="10" x2="190" y1="24" y2="24" stroke="#ef4444" strokeDasharray="4 3" />
+        <line x1="10" x2="190" y1="86" y2="86" stroke="#ef4444" strokeDasharray="4 3" />
+        <line x1="10" x2="190" y1="55" y2="55" stroke="#64748b" />
+        <text x="12" y="19" fontSize="12" fontWeight="700" fill="#dc2626">UCL</text>
+        <text x="12" y="102" fontSize="12" fontWeight="700" fill="#dc2626">LCL</text>
+        <polyline points="20,58 42,48 64,62 86,50 108,60 130,46 152,58 174,52" fill="none" stroke="#0284c7" strokeWidth="2.5" />
+        {[[20, 58], [42, 48], [64, 62], [86, 50], [108, 60], [130, 46], [152, 58], [174, 52]].map(([x, y]) => (
+          <circle key={x} cx={x} cy={y} r="3.5" fill="#0284c7" />
+        ))}
+      </>
+    )}
+    {kind === 'normal' && (
+      <>
+        <line x1="10" x2="190" y1="86" y2="86" stroke="#94a3b8" />
+        <polyline
+          points={Array.from({ length: 61 }, (_, i) => {
+            const x = 14 + (172 * i) / 60;
+            return `${x.toFixed(1)},${(86 - 58 * Math.exp(-0.5 * ((x - 100) / 28) ** 2)).toFixed(1)}`;
+          }).join(' ')}
+          fill="rgba(99,102,241,0.18)"
+          stroke="#4f46e5"
+          strokeWidth="2.5"
+        />
+        <text x="100" y="104" textAnchor="middle" fontSize="12" fontWeight="700" fill="#4338ca">p ≥ 0.05</text>
+      </>
+    )}
+  </svg>
+);
 export const AstM4014PrerequisiteGates: React.FC = () => {
-  const [unlocked, setUnlocked] = useState(0);
+  const [unlocked, setUnlocked] = useState(3);
   const gates = [
-    { title: '1) MSA Ready', detail: '%GRR < 10% ระบบวัดผ่าน' },
-    { title: '2) Stability', detail: 'Control Chart เสถียร ไม่มี Special Cause' },
-    { title: '3) Normality', detail: 'ข้อมูลปกติ p ≥ 0.05' },
+    { title: '1) MSA Ready', detail: '%GRR < 10% ระบบวัดผ่าน', kind: 'msa' as const, tone: 'border-emerald-400' },
+    { title: '2) Stability', detail: 'Control Chart เสถียร ไม่มี Special Cause', kind: 'stable' as const, tone: 'border-sky-400' },
+    { title: '3) Normality', detail: 'ข้อมูลปกติ p ≥ 0.05', kind: 'normal' as const, tone: 'border-indigo-400' },
   ];
   return (
-    <div className="rounded-xl border border-emerald-500/40 bg-slate-50 dark:bg-slate-900/60 p-3 space-y-2">
+    <div className="space-y-3 rounded-xl border-2 border-emerald-500/50 bg-slate-50 p-3 sm:p-4 dark:bg-slate-900/60" data-asset-m4-014>
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <div className="text-xs font-bold text-emerald-700 dark:text-emerald-300">
-          3 ด่านก่อนอ้าง Capability
-        </div>
+        <div className="text-sm font-bold text-emerald-700 dark:text-emerald-300 sm:text-base">3 ด่านก่อนอ้าง Capability</div>
         <button
           type="button"
+          aria-label="ปลดล็อกด่านถัดไป หรือเริ่มปลดล็อกใหม่"
           onClick={() => setUnlocked((u) => (u + 1) % 4)}
-          className="rounded-lg bg-emerald-600 px-2.5 py-1 text-xs font-semibold text-white hover:bg-emerald-700 transition"
+          className="rounded-lg bg-emerald-600 px-3 py-1.5 text-xs font-semibold text-white transition hover:bg-emerald-700"
         >
           {unlocked === 3 ? 'เริ่มปลดล็อกใหม่' : 'ปลดล็อกด่านถัดไป'}
         </button>
       </div>
-      <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 text-[11px]">
+      <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
         {gates.map((g, i) => {
           const open = i < unlocked;
           return (
             <div
               key={g.title}
-              className={`rounded-lg border p-2 transition ${
-                open
-                  ? 'border-emerald-400 bg-emerald-50 dark:bg-emerald-950/40'
-                  : 'border-slate-300 bg-white dark:border-slate-700 dark:bg-slate-800/60'
+              data-gate={i}
+              className={`min-w-0 rounded-xl border-2 p-3 transition ${
+                open ? `${g.tone} bg-white shadow-sm` : 'border-slate-300 bg-slate-100 opacity-70'
               }`}
             >
-              <div className={`font-bold ${open ? 'text-emerald-700 dark:text-emerald-300' : 'text-slate-600 dark:text-slate-300'}`}>
+              <div className={`text-sm font-extrabold sm:text-base ${open ? 'text-emerald-700 dark:text-emerald-300' : 'text-slate-600'}`}>
                 {open ? '✓ ' : '🔒 '}
                 {g.title}
               </div>
-              <div className="mt-1 text-slate-600 dark:text-slate-300">{g.detail}</div>
+              <div className={open ? '' : 'grayscale'}><GateIcon kind={g.kind} /></div>
+              <div className="text-xs text-slate-700 sm:text-sm">{g.detail}</div>
             </div>
           );
         })}
       </div>
-      <p className="text-[11px] text-slate-600 dark:text-slate-300">
+      <p className={`rounded-lg px-3 py-1.5 text-xs font-semibold sm:text-sm ${unlocked < 3 ? 'bg-amber-100 text-amber-900' : 'bg-emerald-100 text-emerald-900'}`}>
         {unlocked < 3 ? 'ยังไม่ครบทุกด่าน — ห้ามรายงาน Cp/Cpk' : 'ครบทั้ง 3 ด่าน — รายงาน Capability ได้'}
       </p>
     </div>
   );
 };
 
-/* 17. M4L4-S02: Factory Cpk Criteria */
+/* 17. M4L4-S02: Factory Cpk Criteria (REVIEW-2026-12-06 batch 2 #26: notes under the cards moved to the narration) */
 export const AstM4015FactoryCriteria: React.FC = () => (
-  <div className="rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-900/60 p-3 space-y-2 text-[11px]">
-    <div className="text-xs font-bold text-slate-800 dark:text-slate-100">เกณฑ์ของโรงงานตามอุตสาหกรรม</div>
-    <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-      <div className="rounded-lg border border-sky-400 bg-white p-2.5 dark:border-sky-700 dark:bg-slate-800/70">
-        <div className="font-bold text-sky-700 dark:text-sky-300">ยานยนต์ / งานทั่วไป · AIAG</div>
-        <div className="mt-1 font-mono text-slate-700 dark:text-slate-200">σ = R̄/d₂ (ภายในกลุ่ม)</div>
-        <div className="mt-1 text-base font-extrabold text-sky-700 dark:text-sky-300">Cpk ≥ 1.67</div>
+  <div className="space-y-2 rounded-xl border border-slate-300 bg-slate-50 p-3 sm:p-4 dark:border-slate-700 dark:bg-slate-900/60" data-asset-m4-015>
+    <div className="text-sm font-bold text-slate-800 dark:text-slate-100 sm:text-base">เกณฑ์ของโรงงานตามอุตสาหกรรม</div>
+    <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+      <div className="rounded-xl border-2 border-sky-400 bg-white p-4 dark:border-sky-700 dark:bg-slate-800/70">
+        <div className="text-sm font-bold text-sky-700 dark:text-sky-300 sm:text-base">ยานยนต์ / งานทั่วไป · AIAG</div>
+        <div className="mt-2 font-mono text-xs text-slate-700 dark:text-slate-200 sm:text-sm">σ = R̄/d₂ (ภายในกลุ่ม)</div>
+        <div className="mt-3 text-4xl font-extrabold text-sky-700 dark:text-sky-300">Cpk ≥ 1.67</div>
       </div>
-      <div className="rounded-lg border border-indigo-400 bg-white p-2.5 dark:border-indigo-700 dark:bg-slate-800/70">
-        <div className="font-bold text-indigo-700 dark:text-indigo-300">เซมิคอนดักเตอร์ · JEDEC</div>
-        <div className="mt-1 font-mono text-slate-700 dark:text-slate-200">σ = SD ข้อมูลดิบทั้งชุด</div>
-        <div className="mt-1 text-base font-extrabold text-indigo-700 dark:text-indigo-300">Cpk ≥ 1.50</div>
+      <div className="rounded-xl border-2 border-indigo-400 bg-white p-4 dark:border-indigo-700 dark:bg-slate-800/70">
+        <div className="text-sm font-bold text-indigo-700 dark:text-indigo-300 sm:text-base">เซมิคอนดักเตอร์ · JEDEC</div>
+        <div className="mt-2 font-mono text-xs text-slate-700 dark:text-slate-200 sm:text-sm">σ = SD ข้อมูลดิบทั้งชุด</div>
+        <div className="mt-3 text-4xl font-extrabold text-indigo-700 dark:text-indigo-300">Cpk ≥ 1.50</div>
       </div>
-    </div>
-    <div className="space-y-0.5 text-slate-600 dark:text-slate-300">
-      <div>ปัด Cpk เป็นทศนิยม 2 ตำแหน่งก่อนเทียบเกณฑ์</div>
-      <div>ต่ำกว่าเกณฑ์ = ไม่ผ่าน → Containment + แผนแก้ไข (Corrective Action Plan)</div>
-    </div>
-    <div className="rounded-lg bg-slate-900 px-2.5 py-1.5 text-slate-200">
-      ในโรงงานนี้ Cpk = Cpk(AIAG) และ Ppk = Cpk(JEDEC)
     </div>
   </div>
 );
 
-/* 18. M4L4-S04: AIAG vs JEDEC σ Definitions + 3-tier Decision */
+/* 18. M4L4-S04: AIAG vs JEDEC σ Definitions (REVIEW-2026-12-06 batch 2 #28: pass/fail tiles under the cards moved to the narration) */
 export const AstM4017AiagVsJedec: React.FC = () => (
-  <div className="rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-900/60 p-3 space-y-2 text-[11px]">
-    <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-      <div className="rounded-lg border border-sky-400 bg-white p-2.5 dark:border-sky-700 dark:bg-slate-800/70">
-        <div className="font-bold text-sky-700 dark:text-sky-300">AIAG</div>
-        <div className="mt-1 font-mono text-slate-700 dark:text-slate-200">Cp/Cpk ใช้ σ̂_within = R̄/d₂</div>
-        <div className="mt-1 text-slate-600 dark:text-slate-300">วัดความแปรปรวนภายในกลุ่มย่อย</div>
+  <div className="space-y-2 rounded-xl border border-slate-300 bg-slate-50 p-3 sm:p-4 dark:border-slate-700 dark:bg-slate-900/60" data-asset-m4-017>
+    <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+      <div className="rounded-xl border-2 border-sky-400 bg-white p-4 dark:border-sky-700 dark:bg-slate-800/70">
+        <div className="text-base font-bold text-sky-700 dark:text-sky-300">AIAG</div>
+        <div className="mt-2 font-mono text-xs text-slate-700 dark:text-slate-200 sm:text-sm">Cp/Cpk ใช้ σ̂_within = R̄/d₂</div>
+        <div className="mt-2 text-xs text-slate-600 dark:text-slate-300 sm:text-sm">วัดความแปรปรวนภายในกลุ่มย่อย</div>
       </div>
-      <div className="rounded-lg border border-indigo-400 bg-white p-2.5 dark:border-indigo-700 dark:bg-slate-800/70">
-        <div className="font-bold text-indigo-700 dark:text-indigo-300">JEDEC JESD557C</div>
-        <div className="mt-1 font-mono text-slate-700 dark:text-slate-200">Cp/Cpk ใช้ ST = SD ข้อมูลดิบ</div>
-        <div className="mt-1 text-slate-600 dark:text-slate-300">ใกล้ Pp/Ppk ของ AIAG — ต้องระบุนิยาม</div>
-      </div>
-    </div>
-    <div className="grid grid-cols-2 gap-1 text-center">
-      <div className="rounded-lg border border-emerald-400 bg-emerald-50 px-1.5 py-2 dark:bg-emerald-950/40">
-        <div className="font-bold text-emerald-700 dark:text-emerald-300">1. ผ่าน</div>
-        <div className="text-slate-600 dark:text-slate-300">≥ 1.67 (AIAG) / ≥ 1.50 (JEDEC)</div>
-      </div>
-      <div className="rounded-lg border border-rose-400 bg-rose-50 px-1.5 py-2 dark:bg-rose-950/40">
-        <div className="font-bold text-rose-700 dark:text-rose-300">2. ไม่ผ่าน</div>
-        <div className="text-slate-600 dark:text-slate-300">Containment + แผนแก้ไข</div>
+      <div className="rounded-xl border-2 border-indigo-400 bg-white p-4 dark:border-indigo-700 dark:bg-slate-800/70">
+        <div className="text-base font-bold text-indigo-700 dark:text-indigo-300">JEDEC JESD557C</div>
+        <div className="mt-2 font-mono text-xs text-slate-700 dark:text-slate-200 sm:text-sm">Cp/Cpk ใช้ ST = SD ข้อมูลดิบ</div>
+        <div className="mt-2 text-xs text-slate-600 dark:text-slate-300 sm:text-sm">ใกล้ Pp/Ppk ของ AIAG — ต้องระบุนิยาม</div>
       </div>
     </div>
   </div>

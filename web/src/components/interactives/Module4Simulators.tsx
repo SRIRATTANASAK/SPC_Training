@@ -1,48 +1,130 @@
-import React, { useState } from 'react';
+import React, { useId, useState } from 'react';
 
-/* 1. M4L2-S04: Interactive VOP-Inside-VOC Explorer */
+/* shared normal-curve helpers (no external chart library) */
+const erf = (x: number) => {
+  const sign = x < 0 ? -1 : 1;
+  const ax = Math.abs(x);
+  const t = 1 / (1 + 0.3275911 * ax);
+  const y = 1 - (((((1.061405429 * t - 1.453152027) * t + 1.421413741) * t - 0.284496736) * t + 0.254829592) * t) * Math.exp(-ax * ax);
+  return sign * y;
+};
+const phi = (z: number) => 0.5 * (1 + erf(z / Math.SQRT2));
+const fmtPpm = (v: number) => (v >= 100 ? Math.round(v).toLocaleString('en-US') : v >= 1 ? v.toFixed(1) : v.toFixed(2));
+
+/* 1. M4L2-S04: Interactive VOP-Inside-VOC Explorer (REVIEW-2026-12-06 batch 2 #17: Normal graph + results on one page) */
 export const VopInsideVocExplorer: React.FC = () => {
   const [sigma, setSigma] = useState(0.05);
   const [mean, setMean] = useState(10.0);
+  const uid = useId().replace(/:/g, '');
   const lsl = 9.7;
   const usl = 10.3;
   const vopWidth = 6 * sigma;
   const vocWidth = usl - lsl;
   const cpk = Math.min((usl - mean) / (3 * sigma), (mean - lsl) / (3 * sigma));
-  const fits = mean - 3 * sigma >= lsl && mean + 3 * sigma <= usl;
+  const fits = mean - 3 * sigma >= lsl - 1e-9 && mean + 3 * sigma <= usl + 1e-9;
+  const toleranceUsed = (vopWidth / vocWidth) * 100;
+  const below = phi((lsl - mean) / sigma);
+  const above = 1 - phi((usl - mean) / sigma);
+  const outPpm = (below + above) * 1e6;
+  const within = (1 - below - above) * 100;
+
+  // graph geometry (viewBox 360 × 200, shape scaled so the peak always fills the frame; areas keep their proportion)
+  const W = 360;
+  const x0 = 9.3;
+  const x1 = 10.7;
+  const X = (v: number) => 10 + ((v - x0) / (x1 - x0)) * (W - 20);
+  const base = 150;
+  const top = 44;
+  const pdf = (v: number) => Math.exp(-0.5 * ((v - mean) / sigma) ** 2);
+  const pts = Array.from({ length: 141 }, (_, i) => {
+    const v = x0 + ((x1 - x0) * i) / 140;
+    return `${X(v).toFixed(1)},${(base - (base - top) * pdf(v)).toFixed(1)}`;
+  });
+  const areaPath = `M ${X(x0)},${base} L ${pts.join(' L ')} L ${X(x1)},${base} Z`;
+  const verdict = fits ? `VOP อยู่ใน VOC (Cpk = ${cpk.toFixed(2)})` : `VOP ล้น VOC! (Cpk = ${cpk.toFixed(2)})`;
+  const verdictTone = fits && cpk >= 1.67 ? 'bg-emerald-100 text-emerald-800' : fits ? 'bg-amber-100 text-amber-800' : 'bg-rose-100 text-rose-800';
 
   return (
-    <div className="rounded-xl border border-sky-500/40 bg-slate-50 dark:bg-slate-900/70 p-4 space-y-3">
+    <div className="space-y-3 rounded-xl border border-sky-500/40 bg-slate-50 p-3 sm:p-4" data-explorer="vop-voc">
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <h4 className="text-sm font-bold text-sky-700 dark:text-sky-300">
-          VOP-Inside-VOC Explorer (LSL = 9.70, USL = 10.30)
-        </h4>
-        <span className={`px-2.5 py-0.5 rounded-full text-xs font-bold ${fits && cpk >= 1.67 ? 'bg-emerald-100 text-emerald-800' : fits ? 'bg-amber-100 text-amber-800' : 'bg-rose-100 text-rose-800'}`}>
-          {fits ? `VOP อยู่ใน VOC (Cpk = ${cpk.toFixed(2)})` : `VOP ล้น VOC! (Cpk = ${cpk.toFixed(2)})`}
-        </span>
+        <h4 className="text-sm font-bold text-sky-700">VOP-Inside-VOC Explorer (LSL = 9.70, USL = 10.30)</h4>
+        <span className={`rounded-full px-2.5 py-0.5 text-xs font-bold ${verdictTone}`} data-verdict>{verdict}</span>
       </div>
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
-        <div>
-          <label className="font-medium text-slate-700 dark:text-slate-300">
-            ค่าเฉลี่ย X̄ = {mean.toFixed(2)}
-          </label>
-          <input type="range" min="9.75" max="10.25" step="0.01" value={mean} onChange={(e) => setMean(parseFloat(e.target.value))} className="w-full accent-sky-600" />
+      <div className="grid grid-cols-1 gap-3 lg:grid-cols-12">
+        <div className="min-w-0 rounded-lg border border-slate-200 bg-white p-2 lg:col-span-7">
+          <svg viewBox={`0 0 ${W} 216`} className="mx-auto block h-auto w-full max-w-md" role="img" data-normal-graph>
+            <title>กราฟ Normal Distribution ของกระบวนการเทียบกับขอบเขต LSL และ USL แสดงพื้นที่ที่หลุดสเปกเป็นสีแดง</title>
+            <defs>
+              <clipPath id={`${uid}-lo`}><rect x="0" y="0" width={X(lsl)} height="216" /></clipPath>
+              <clipPath id={`${uid}-mid`}><rect x={X(lsl)} y="0" width={X(usl) - X(lsl)} height="216" /></clipPath>
+              <clipPath id={`${uid}-hi`}><rect x={X(usl)} y="0" width={W - X(usl)} height="216" /></clipPath>
+            </defs>
+            <path d={areaPath} fill="rgba(14,165,233,0.30)" clipPath={`url(#${uid}-mid)`} />
+            <path d={areaPath} fill="rgba(225,29,72,0.55)" clipPath={`url(#${uid}-lo)`} />
+            <path d={areaPath} fill="rgba(225,29,72,0.55)" clipPath={`url(#${uid}-hi)`} />
+            <polyline points={pts.join(' ')} fill="none" stroke="#0f172a" strokeWidth="2" />
+            <line x1="6" x2={W - 6} y1={base} y2={base} stroke="#94a3b8" />
+            {[
+              { v: lsl, label: 'LSL', anchor: 'end' as const },
+              { v: usl, label: 'USL', anchor: 'start' as const },
+            ].map((l) => (
+              <g key={l.label}>
+                <line x1={X(l.v)} x2={X(l.v)} y1="24" y2={base} stroke="#e11d48" strokeWidth="2" />
+                <text x={X(l.v) + (l.anchor === 'end' ? -4 : 4)} y="34" textAnchor={l.anchor} fontSize="14" fontWeight="700" fill="#be123c">{l.label} {l.v.toFixed(2)}</text>
+              </g>
+            ))}
+            <line x1={X(mean)} x2={X(mean)} y1={top - 6} y2={base} stroke="#047857" strokeDasharray="4 3" strokeWidth="1.5" />
+            <text x={X(mean)} y={top - 10} textAnchor="middle" fontSize="14" fontWeight="700" fill="#047857">μ = {mean.toFixed(2)}</text>
+            {/* VOC bracket and VOP bracket */}
+            <line x1={X(lsl)} x2={X(usl)} y1={base + 16} y2={base + 16} stroke="#be123c" strokeWidth="3" />
+            <text x={(X(lsl) + X(usl)) / 2} y={base + 32} textAnchor="middle" fontSize="14" fontWeight="700" fill="#be123c">VOC = USL − LSL = {vocWidth.toFixed(2)}</text>
+            <line x1={X(mean - 3 * sigma)} x2={X(mean + 3 * sigma)} y1={base + 40} y2={base + 40} stroke="#0369a1" strokeWidth="3" />
+            <text x={X(mean)} y={base + 56} textAnchor="middle" fontSize="14" fontWeight="700" fill="#0369a1">VOP = 6σ = {vopWidth.toFixed(3)}</text>
+          </svg>
+          <p className="px-1 text-[11px] leading-relaxed text-slate-600 sm:text-xs">พื้นที่สีแดง = ชิ้นงานที่หลุด LSL/USL · สีฟ้า = อยู่ในสเปก (ปรับสเกลแนวตั้งให้เห็นรูปร่าง พื้นที่รวมใต้กราฟเท่ากับ 100% เสมอ)</p>
         </div>
-        <div>
-          <label className="font-medium text-slate-700 dark:text-slate-300">
-            ความแปรปรวน σ = {sigma.toFixed(3)} (6σ = {vopWidth.toFixed(3)})
-          </label>
-          <input type="range" min="0.02" max="0.14" step="0.005" value={sigma} onChange={(e) => setSigma(parseFloat(e.target.value))} className="w-full accent-indigo-600" />
+        <div className="min-w-0 space-y-3 lg:col-span-5">
+          <div className="space-y-2.5 text-xs">
+            <label className="block">
+              <span className="font-medium text-slate-700">ค่าเฉลี่ย X̄ = {mean.toFixed(2)}</span>
+              <input type="range" min="9.75" max="10.25" step="0.01" value={mean} aria-label="ปรับค่าเฉลี่ย X̄ ของกระบวนการ" onChange={(e) => setMean(parseFloat(e.target.value))} className="w-full accent-sky-600" />
+            </label>
+            <label className="block">
+              <span className="font-medium text-slate-700">ความแปรปรวน σ = {sigma.toFixed(3)} (6σ = {vopWidth.toFixed(3)})</span>
+              <input type="range" min="0.02" max="0.14" step="0.005" value={sigma} aria-label="ปรับค่าเบี่ยงเบนมาตรฐาน σ ของกระบวนการ" onChange={(e) => setSigma(parseFloat(e.target.value))} className="w-full accent-indigo-600" />
+            </label>
+          </div>
+          <div className="grid grid-cols-2 gap-2 text-center text-xs" data-results>
+            <div className="rounded-lg border border-slate-200 bg-white p-2">
+              <div className="text-slate-500">% Tolerance Used</div>
+              <div className="text-lg font-extrabold text-sky-700">{toleranceUsed.toFixed(1)}%</div>
+              <div className="text-[11px] text-slate-500">= 6σ / (USL − LSL) × 100%</div>
+            </div>
+            <div className="rounded-lg border border-slate-200 bg-white p-2">
+              <div className="text-slate-500">Cpk</div>
+              <div className="text-lg font-extrabold text-indigo-700">{cpk.toFixed(2)}</div>
+              <div className="text-[11px] text-slate-500">เกณฑ์โรงงาน 1.67 / 1.50</div>
+            </div>
+            <div className="rounded-lg border border-slate-200 bg-white p-2">
+              <div className="text-slate-500">อยู่ในสเปก</div>
+              <div className="text-lg font-extrabold text-emerald-700">{within.toFixed(2)}%</div>
+            </div>
+            <div className="rounded-lg border border-rose-200 bg-rose-50 p-2">
+              <div className="text-rose-700">หลุดสเปก (PPM)</div>
+              <div className="text-lg font-extrabold text-rose-700">{fmtPpm(outPpm)}</div>
+              <div className="text-[11px] text-rose-700">ต่ำกว่า LSL {fmtPpm(below * 1e6)} · เกิน USL {fmtPpm(above * 1e6)}</div>
+            </div>
+          </div>
         </div>
       </div>
-      <div className="text-xs text-slate-600 dark:text-slate-300 bg-white dark:bg-slate-800 p-2.5 rounded-lg border border-slate-200 dark:border-slate-700">
+      <div className="rounded-lg border border-slate-200 bg-white p-2.5 text-xs text-slate-600">
         VOC Width = <strong>{vocWidth.toFixed(2)}</strong> | VOP Width (6σ) = <strong>{vopWidth.toFixed(3)}</strong> | ช่วงกระบวนการ: [{(mean - 3 * sigma).toFixed(2)}, {(mean + 3 * sigma).toFixed(2)}]
       </div>
     </div>
   );
 };
 
-/* 2. M4L3-S07: Interactive Cp vs Cpk Live Playground */
+/* 2. M4L3-S07: Interactive Cp vs Cpk Live Playground (REVIEW-2026-12-06 batch 2 #23: presentation only — formulas unchanged) */
 export const CpVsCpkPlayground: React.FC = () => {
   const [usl, setUsl] = useState(10.3);
   const [lsl, setLsl] = useState(9.7);
@@ -51,38 +133,100 @@ export const CpVsCpkPlayground: React.FC = () => {
 
   const cp = (usl - lsl) / (6 * sigma);
   const cpk = Math.min((usl - mean) / (3 * sigma), (mean - lsl) / (3 * sigma));
+  // the same two terms that make up Cpk, shown separately
+  const cpu = (usl - mean) / (3 * sigma);
+  const cpl = (mean - lsl) / (3 * sigma);
+  const cpkRounded = Math.round(cpk * 100) / 100;
+  const aiag = cpkRounded >= 1.67;
+  const jedec = cpkRounded >= 1.5;
+  const gap = cp - cpk;
+  const needCenter = cp >= 1.5 && cpkRounded < 1.5;
+  const reading = cpkRounded < 1.5
+    ? needCenter
+      ? 'Cp สูงแต่ Cpk ต่ำ — ความกว้างผ่าน แต่ค่าเฉลี่ยเบี่ยงจากกึ่งกลาง ต้องจัด Center'
+      : 'ทั้ง Cp และ Cpk ต่ำ — ต้องลดความแปรปรวน (σ) ก่อน'
+    : gap > 0.005
+      ? 'Cpk ผ่านเกณฑ์ แต่ยังต่ำกว่า Cp — จัด Center ให้ใกล้กึ่งกลางจะได้ค่าเพิ่ม'
+      : 'Cp = Cpk — ค่าเฉลี่ยอยู่กึ่งกลางพอดี';
+  const side = cpu < cpl ? 'ฝั่ง USL (Cpu)' : cpl < cpu ? 'ฝั่ง LSL (Cpl)' : 'สมดุลทั้งสองฝั่ง';
+
+  // sketch of the curve between the limits (viewBox 360 × 120)
+  const W = 360;
+  const span = Math.max(usl - lsl, 0.01);
+  const x0 = lsl - span * 0.3;
+  const x1 = usl + span * 0.3;
+  const X = (v: number) => 8 + ((v - x0) / (x1 - x0)) * (W - 16);
+  const pdf = (v: number) => Math.exp(-0.5 * ((v - mean) / sigma) ** 2);
+  const pts = Array.from({ length: 121 }, (_, i) => {
+    const v = x0 + ((x1 - x0) * i) / 120;
+    return `${X(v).toFixed(1)},${(98 - 70 * pdf(v)).toFixed(1)}`;
+  }).join(' ');
+
+  const tile = (label: string, v: number, tone: string, hint: string) => (
+    <div className={`rounded-lg border p-2.5 text-center ${tone}`} data-metric={label}>
+      <div className="text-[11px] font-semibold text-slate-500">{label}</div>
+      <div className="text-xl font-extrabold">{v.toFixed(2)}</div>
+      <div className="text-[11px] text-slate-500">{hint}</div>
+    </div>
+  );
 
   return (
-    <div className="rounded-xl border border-indigo-500/40 bg-slate-50 dark:bg-slate-900/70 p-4 space-y-3">
-      <h4 className="text-sm font-bold text-indigo-700 dark:text-indigo-300">
-        Cp vs Cpk Live Playground
-      </h4>
-      <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs">
+    <div className="space-y-3 rounded-xl border border-indigo-500/40 bg-slate-50 p-3 sm:p-4" data-playground="cp-cpk">
+      <h4 className="text-sm font-bold text-indigo-700">Cp vs Cpk Live Playground</h4>
+      <div className="grid grid-cols-2 gap-2 text-xs sm:grid-cols-4">
         <label className="block">
-          <span className="text-slate-600 dark:text-slate-300">LSL</span>
-          <input type="number" step="0.05" value={lsl} onChange={(e) => setLsl(parseFloat(e.target.value) || 0)} className="mt-1 w-full rounded border px-2 py-1 bg-white dark:bg-slate-800" />
+          <span className="text-slate-600">LSL</span>
+          <input type="number" step="0.05" value={lsl} aria-label="ขอบล่างของสเปก LSL" onChange={(e) => setLsl(parseFloat(e.target.value) || 0)} className="mt-1 w-full rounded border bg-white px-2 py-1" />
         </label>
         <label className="block">
-          <span className="text-slate-600 dark:text-slate-300">USL</span>
-          <input type="number" step="0.05" value={usl} onChange={(e) => setUsl(parseFloat(e.target.value) || 0)} className="mt-1 w-full rounded border px-2 py-1 bg-white dark:bg-slate-800" />
+          <span className="text-slate-600">USL</span>
+          <input type="number" step="0.05" value={usl} aria-label="ขอบบนของสเปก USL" onChange={(e) => setUsl(parseFloat(e.target.value) || 0)} className="mt-1 w-full rounded border bg-white px-2 py-1" />
         </label>
         <label className="block">
-          <span className="text-slate-600 dark:text-slate-300">Mean (X̄)</span>
-          <input type="number" step="0.01" value={mean} onChange={(e) => setMean(parseFloat(e.target.value) || 0)} className="mt-1 w-full rounded border px-2 py-1 bg-white dark:bg-slate-800" />
+          <span className="text-slate-600">Mean (X̄)</span>
+          <input type="number" step="0.01" value={mean} aria-label="ค่าเฉลี่ยของกระบวนการ X̄" onChange={(e) => setMean(parseFloat(e.target.value) || 0)} className="mt-1 w-full rounded border bg-white px-2 py-1" />
         </label>
         <label className="block">
-          <span className="text-slate-600 dark:text-slate-300">σ̂_within</span>
-          <input type="number" step="0.005" min="0.005" value={sigma} onChange={(e) => setSigma(Math.max(0.005, parseFloat(e.target.value) || 0.01))} className="mt-1 w-full rounded border px-2 py-1 bg-white dark:bg-slate-800" />
+          <span className="text-slate-600">σ̂_within</span>
+          <input type="number" step="0.005" min="0.005" value={sigma} aria-label="ค่าเบี่ยงเบนมาตรฐานภายในกลุ่ม σ̂ within" onChange={(e) => setSigma(Math.max(0.005, parseFloat(e.target.value) || 0.01))} className="mt-1 w-full rounded border bg-white px-2 py-1" />
         </label>
       </div>
-      <div className="grid grid-cols-2 gap-3 text-center text-xs">
-        <div className="p-3 rounded-lg bg-white dark:bg-slate-800 border">
-          <div className="text-slate-500">Cp (Potential)</div>
-          <div className="text-lg font-bold text-indigo-600">{cp.toFixed(2)}</div>
+      <div className="grid grid-cols-1 gap-3 lg:grid-cols-12">
+        <div className="min-w-0 rounded-lg border border-slate-200 bg-white p-2 lg:col-span-6">
+          <svg viewBox={`0 0 ${W} 128`} className="mx-auto block h-auto w-full max-w-md" role="img" data-normal-graph>
+            <title>ภาพร่างโค้ง Normal ของกระบวนการระหว่างเส้น LSL และ USL</title>
+            <line x1="6" x2={W - 6} y1="98" y2="98" stroke="#94a3b8" />
+            <polyline points={pts} fill="rgba(99,102,241,0.18)" stroke="#4338ca" strokeWidth="2" />
+            {[{ v: lsl, t: 'LSL' }, { v: usl, t: 'USL' }].map((l) => (
+              <g key={l.t}>
+                <line x1={X(l.v)} x2={X(l.v)} y1="14" y2="98" stroke="#e11d48" strokeWidth="2" />
+                <text x={X(l.v)} y="112" textAnchor="middle" fontSize="14" fontWeight="700" fill="#be123c">{l.t} {l.v.toFixed(2)}</text>
+              </g>
+            ))}
+            <line x1={X(mean)} x2={X(mean)} y1="22" y2="98" stroke="#047857" strokeDasharray="4 3" />
+            <text x={X(mean)} y="16" textAnchor="middle" fontSize="14" fontWeight="700" fill="#047857">X̄ = {mean.toFixed(2)}</text>
+          </svg>
+          <p className="px-1 text-[11px] text-slate-600 sm:text-xs" data-looking>
+            กำลังดู: Cp วัดความกว้างสเปกเทียบ 6σ̂ (ไม่สนตำแหน่ง Mean) · Cpk = min(Cpu, Cpl) วัดฝั่งที่ใกล้ขอบสเปกที่สุด — ตอนนี้ฝั่งที่จำกัดคือ <strong>{side}</strong>
+          </p>
         </div>
-        <div className="p-3 rounded-lg bg-white dark:bg-slate-800 border">
-          <div className="text-slate-500">Cpk (Actual)</div>
-          <div className="text-lg font-bold text-sky-600">{cpk.toFixed(2)}</div>
+        <div className="min-w-0 space-y-2 lg:col-span-6">
+          <div className="grid grid-cols-2 gap-2 sm:grid-cols-4" data-metrics>
+            {tile('Cp', cp, 'border-indigo-300 bg-white text-indigo-700', 'ศักยภาพ (ไม่ดู Mean)')}
+            {tile('Cpk', cpk, 'border-sky-400 bg-sky-50 text-sky-700', '= min(Cpu, Cpl)')}
+            {tile('Cpu', cpu, 'border-slate-200 bg-white text-slate-800', '(USL − X̄) / 3σ')}
+            {tile('Cpl', cpl, 'border-slate-200 bg-white text-slate-800', '(X̄ − LSL) / 3σ')}
+          </div>
+          <div className="grid grid-cols-1 gap-2 sm:grid-cols-2" data-badges>
+            <div className={`rounded-lg border px-2.5 py-1.5 text-xs font-bold ${aiag ? 'border-emerald-400 bg-emerald-50 text-emerald-800' : 'border-rose-400 bg-rose-50 text-rose-800'}`} data-badge="aiag">
+              AIAG ≥ 1.67 (ยานยนต์/ทั่วไป): {aiag ? 'ใช้ได้' : 'ต้องจัด Center / ลด σ'}
+            </div>
+            <div className={`rounded-lg border px-2.5 py-1.5 text-xs font-bold ${jedec ? 'border-emerald-400 bg-emerald-50 text-emerald-800' : 'border-rose-400 bg-rose-50 text-rose-800'}`} data-badge="jedec">
+              JEDEC ≥ 1.50 (เซมิฯ/อิเล็กทรอนิกส์): {jedec ? 'ใช้ได้' : 'ต้องจัด Center / ลด σ'}
+            </div>
+          </div>
+          <p className="rounded-lg border border-amber-300 bg-amber-50 px-2.5 py-1.5 text-xs text-amber-900" data-reading>{reading}</p>
+          <p className="text-[11px] text-slate-500">เทียบ Cpk ที่ปัด 2 ตำแหน่ง ({cpkRounded.toFixed(2)}) กับเกณฑ์ของโรงงาน · ตัวเลขทั้งหมดคำนวณด้วยสูตรเดิมของหน้านี้</p>
         </div>
       </div>
     </div>

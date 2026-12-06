@@ -1007,7 +1007,8 @@ export const AstM3017WorkshopSolution: React.FC<VisualProps> = ({ caption, step 
 
 /* ========== V17 · M3L4-S08 · AST-M3-018 ========== */
 export const AstM3018Bridge: React.FC<VisualProps> = ({ caption, step }) => (
-  <SvgFigure caption={caption} teachingData={false} stepCount={5}>
+  <SvgFigure caption={caption} teachingData={false} stepCount={5} mode="stacked">
+    <div className="[&_svg]:!h-3">
     <FlowDiagram
       title="แผนที่สรุป Module 3 สี่ขั้นตอน เชื่อมต่อไป Module 4 Process Capability"
       step={step}
@@ -1016,9 +1017,10 @@ export const AstM3018Bridge: React.FC<VisualProps> = ({ caption, step }) => (
         { title: '2. CI / ME', lines: ['ช่วงความเชื่อมั่น'], tone: 'sky', step: 2 },
         { title: '3. Assumptions + Test', lines: ['H₀/H₁ · p-value'], tone: 'sky', step: 3 },
         { title: '4. Practical Action', lines: ['เทียบสเปก แล้วลงมือ'], tone: 'amber', step: 4 },
+        { title: 'Module 4: Process Capability', lines: ['Cp · Cpk · Pp · Ppk'], tone: 'emerald', step: 5 },
       ]}
-      branches={[{ title: '→ Module 4: Process Capability', lines: ['Cp · Cpk · Pp · Ppk'], tone: 'emerald', step: 5 }]}
     />
+    </div>
   </SvgFigure>
 );
 

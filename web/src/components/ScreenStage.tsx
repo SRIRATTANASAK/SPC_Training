@@ -4,6 +4,7 @@ import type { ModulePayload, ScreenItem } from '../lib/types';
 import { getProgressStore } from '../lib/storage';
 import { InlineMarkdown, MarkdownContent } from './MarkdownContent';
 import { AssetViewer } from './visuals/AssetViewer';
+import { Batch2Layout, BATCH2_LAYOUT_SCREENS } from './Batch2Layouts';
 import { FishboneDiagram } from './visuals/FishboneDiagram';
 import {
   InteractiveRouter,
@@ -334,6 +335,10 @@ export const ScreenStage: React.FC<Props> = ({ screen, moduleData }) => {
     }
     if (sid === 'M2L3-S03') {
       return [{ id: 'main', label: 'เนื้อหา & เครื่องคำนวณ Z-Score', kind: 'visual-content' }];
+    }
+    // REVIEW batch 2 #17/#23: theory text and live lab share one view (no separate lab slide)
+    if (sid === 'M4L2-S04' || sid === 'M4L3-S07') {
+      return [{ id: 'main', label: 'เนื้อหา & ทดลองจำลอง', kind: 'visual-content' }];
     }
     // M4L4-S06: the workshop animation (AST-M4-018) is itself the interactive content — keep one slide
     if (sid === 'M4L4-S06') {
@@ -1460,7 +1465,9 @@ export const ScreenStage: React.FC<Props> = ({ screen, moduleData }) => {
                 </div>
               </div>
             ) : currentSlide.kind === 'visual-content' ? (
-              screen.screenId === 'M1L3-S01' ? (
+              BATCH2_LAYOUT_SCREENS.has(screen.screenId) ? (
+                <Batch2Layout screen={screen} markdown={cleanMarkdown} />
+              ) : screen.screenId === 'M1L3-S01' ? (
                 <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 items-start w-full">
                   <div className="flex flex-col justify-start">
                     <div className="rounded-2xl border border-sky-200 bg-sky-50/60 p-3.5 sm:p-4 shadow-xs">
