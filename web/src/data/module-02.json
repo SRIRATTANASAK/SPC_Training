@@ -131,7 +131,7 @@
       "lessonId": "M2-L1",
       "lessonTitle": "Concept of Variation",
       "title": "Lesson 1 Knowledge Check (`KC-M2-L1`)",
-      "markdown": "- ทบทวน 2 ข้อ (`M2-Q001`, `M2-Q005`) จาก [06_assessment_bank.md](06_assessment_bank.md)",
+      "markdown": "- ทบทวน 2 ข้อ (`M2-Q001`, `M2-Q005`)",
       "interactiveIds": [],
       "assetIds": [],
       "voiceover": {
@@ -261,7 +261,7 @@
       "lessonId": "M2-L2",
       "lessonTitle": "Probability Basics & Sampling",
       "title": "Lesson 2 Knowledge Check (`KC-M2-L2`)",
-      "markdown": "- ทบทวน 2 ข้อ (`M2-Q012`, `M2-Q018`) จาก [06_assessment_bank.md](06_assessment_bank.md)",
+      "markdown": "- ทบทวน 2 ข้อ (`M2-Q012`, `M2-Q018`)",
       "interactiveIds": [],
       "assetIds": [],
       "voiceover": {
@@ -564,7 +564,7 @@
       "lessonId": "M2-L4",
       "lessonTitle": "Central Limit Theorem & CTQ Workshop",
       "title": "Workshop: วิเคราะห์ข้อมูล CTQ ชิ้นงานจริง",
-      "markdown": "- **ไฟล์ข้อมูล:** [data/workshop_m2_ctq_parts.csv](data/workshop_m2_ctq_parts.csv) — ขนาดรูเจาะ `Bore_Diameter_mm` (`Target = 20.00 ± 0.10 mm`, `LSL = 19.90`, `USL = 20.10`) จำนวน `50` ชิ้น (`10 Subgroups × 5 ชิ้น`)\n- **ภารกิจ 4 ขั้นตอน:**\n  1. คำนวณ Mean, SD, Z-score และ % Out of Spec ของข้อมูลทั้งหมด (`n=50`)\n  2. พล็อต Subgroup Means (`SG-01` .. `SG-10`) เพื่อตรวจหา **Special Cause**\n  3. เปรียบเทียบ Baseline ที่เสถียร (`n=45`, ตัด `SG-09` ออก) vs ภาพรวมทั้งหมด (`n=50`) และตรวจดูการลดลงของความกว้างตาม CLT ($\\sigma_{\\bar{x}} = s / \\sqrt{5}$)\n  4. คำนวณอัตราของเสีย Binomial ($\\hat{p}$) และค่าเฉลี่ยจุดตำหนิ Poisson ($\\hat{\\lambda}$) จากคอลัมน์ Attribute",
+      "markdown": "- **ไฟล์ข้อมูล:** [data/workshop_m2_ctq_parts.csv](../../data/workshop_m2_ctq_parts.csv) — ขนาดรูเจาะ `Bore_Diameter_mm` (`Target = 20.00 ± 0.10 mm`, `LSL = 19.90`, `USL = 20.10`) จำนวน `50` ชิ้น (`10 Subgroups × 5 ชิ้น`)\n- **ภารกิจ 4 ขั้นตอน:**\n  1. คำนวณ Mean, SD, Z-score และ % Out of Spec ของข้อมูลทั้งหมด (`n=50`)\n  2. พล็อต Subgroup Means (`SG-01` .. `SG-10`) เพื่อตรวจหา **Special Cause**\n  3. เปรียบเทียบ Baseline ที่เสถียร (`n=45`, ตัด `SG-09` ออก) vs ภาพรวมทั้งหมด (`n=50`) และตรวจดูการลดลงของความกว้างตาม CLT ($\\sigma_{\\bar{x}} = s / \\sqrt{5}$)\n  4. คำนวณอัตราของเสีย Binomial ($\\hat{p}$) และค่าเฉลี่ยจุดตำหนิ Poisson ($\\hat{\\lambda}$) จากคอลัมน์ Attribute",
       "interactiveIds": [
         "INT-M2-L4-02"
       ],
@@ -586,7 +586,7 @@
       "lessonId": "M2-L4",
       "lessonTitle": "Central Limit Theorem & CTQ Workshop",
       "title": "Workshop Solution & Engineering Interpretation",
-      "markdown": "- **ภาพรวม (`n=50`):** $\\bar{x} = 20.0102$, $s = 0.0356\\text{ mm}$, $Z_{\\text{USL}} = +2.52$, คาดการณ์ OOS = `0.68%` ❌ **ตัวอย่างว่าใช้ไม่ได้** — ข้อมูล `n=50` มี Special Cause (`SG-09`) และ Shapiro-Wilk `p=0.0005` (ไม่ปกติ) จึงห้ามใช้ทำนาย ให้รายงานผลทำนายเฉพาะช่วงเสถียร `n=45`\n- **พบ Special Cause ชัดเจนที่ `SG-09` (`16:00`):** ค่าเฉลี่ยพุ่งขึ้นเป็น **`20.0940 mm`** (ห่าง Target ถึง `+0.094 mm` หรือ ~`9.5` เท่าของ Standard Error!) และมีชิ้นงานทะลุ `USL 20.10` (`20.11, 20.12 mm`)\n- **Baseline เสถียร (`SG 1–8, 10`, `n=45`):** $\\bar{x} = 20.0009$, $s = 0.0220\\text{ mm}$, $Z_{\\text{USL}} = +4.50$, Shapiro-Wilk `p=0.26`, คาดการณ์ OOS ≈ `5.8 PPM` (สองด้าน), $\\sigma_{\\bar{x}} = 0.0220/\\sqrt{5} = 0.0099\\text{ mm}$ → หากคุมไม่มี Special Cause กระบวนการนี้แข็งแรงมาก!\n- **หมายเหตุวิธีทดสอบความปกติ:** เวิร์กชอปนี้ใช้ **Shapiro-Wilk** (เหมาะกับตัวอย่างขนาด `n=45–50`) ส่วนบทที่ 2.3 แสดงตัวอย่างด้วย **Anderson-Darling** เพื่อการสอน — ทั้งสองวิธีตอบคำถามเดียวกันคือ \"มีหลักฐานพอจะบอกว่าไม่ปกติหรือไม่\"\n- ดูเฉลยละเอียดใน [07_workshop_guide.md](07_workshop_guide.md)",
+      "markdown": "- **ภาพรวม (`n=50`):** $\\bar{x} = 20.0102$, $s = 0.0356\\text{ mm}$, $Z_{\\text{USL}} = +2.52$, คาดการณ์ OOS = `0.68%` ❌ **ตัวอย่างว่าใช้ไม่ได้** — ข้อมูล `n=50` มี Special Cause (`SG-09`) และ Shapiro-Wilk `p=0.0005` (ไม่ปกติ) จึงห้ามใช้ทำนาย ให้รายงานผลทำนายเฉพาะช่วงเสถียร `n=45`\n- **พบ Special Cause ชัดเจนที่ `SG-09` (`16:00`):** ค่าเฉลี่ยพุ่งขึ้นเป็น **`20.0940 mm`** (ห่าง Target ถึง `+0.094 mm` หรือ ~`9.5` เท่าของ Standard Error!) และมีชิ้นงานทะลุ `USL 20.10` (`20.11, 20.12 mm`)\n- **Baseline เสถียร (`SG 1–8, 10`, `n=45`):** $\\bar{x} = 20.0009$, $s = 0.0220\\text{ mm}$, $Z_{\\text{USL}} = +4.50$, Shapiro-Wilk `p=0.26`, คาดการณ์ OOS ≈ `5.8 PPM` (สองด้าน), $\\sigma_{\\bar{x}} = 0.0220/\\sqrt{5} = 0.0099\\text{ mm}$ → หากคุมไม่มี Special Cause กระบวนการนี้แข็งแรงมาก!\n- **หมายเหตุวิธีทดสอบความปกติ:** เวิร์กชอปนี้ใช้ **Shapiro-Wilk** (เหมาะกับตัวอย่างขนาด `n=45–50`) ส่วนบทที่ 2.3 แสดงตัวอย่างด้วย **Anderson-Darling** เพื่อการสอน — ทั้งสองวิธีตอบคำถามเดียวกันคือ \"มีหลักฐานพอจะบอกว่าไม่ปกติหรือไม่\"",
       "interactiveIds": [],
       "assetIds": [
         "AST-M2-019"
@@ -608,7 +608,7 @@
       "lessonId": "M2-L4",
       "lessonTitle": "Central Limit Theorem & CTQ Workshop",
       "title": "Module 2 Final Assessment (`EXAM-M2`)",
-      "markdown": "- สอบประมวลผลสุ่ม **20 ข้อ** จากคลัง [06_assessment_bank.md](06_assessment_bank.md) (`M2-Q001`–`M2-Q060`) | เกณฑ์ผ่าน **80% (`16/20`)**",
+      "markdown": "- สอบประมวลผลสุ่ม **20 ข้อ** (`M2-Q001`–`M2-Q060`) | เกณฑ์ผ่าน **80% (`16/20`)**",
       "interactiveIds": [],
       "assetIds": [],
       "voiceover": {

@@ -219,7 +219,7 @@
       "lessonId": "M6-L1",
       "lessonTitle": "Variable Data Control Charts",
       "title": "Lesson 1 Knowledge Check (`KC-M6-L1`)",
-      "markdown": "- ทบทวน 2 ข้อ (`M6-Q001`, `M6-Q008`) จาก [06_assessment_bank.md](06_assessment_bank.md)",
+      "markdown": "- ทบทวน 2 ข้อ (`M6-Q001`, `M6-Q008`)",
       "interactiveIds": [],
       "assetIds": [],
       "voiceover": {
@@ -499,7 +499,7 @@
       "lessonId": "M6-L4",
       "lessonTitle": "Workshop — 10 Real Factory Scenarios & Calculation",
       "title": "Workshop Briefing: 10 Real Factory Scenarios + Attribute Lab",
-      "markdown": "- **Part A — 10 Real Factory Case Studies:** [data/workshop_m6_scenarios_10_cases.csv](data/workshop_m6_scenarios_10_cases.csv)\n  - ฝึกตัดสินใจเลือก Control Chart จากสถานการณ์จริง 10 สายการผลิต (เคมี, CNC, เซมิคอนดักเตอร์ Wafer, PCB, มอเตอร์, ตรวจรับเข้า, สีตัวถังรถ, Destructive Weld, Multi-spindle, ฉีดพลาสติก) ให้ได้คะแนน `>= 8/10`\n- **Part B — Attribute Inspection Calculation Lab:** [data/workshop_m6_attribute_inspection.csv](data/workshop_m6_attribute_inspection.csv)\n  - วิเคราะห์ข้อมูลตรวจงาน 20 Lots (`Sample_Size_n` เปลี่ยนตั้งแต่ `100–180`, `Defective_Parts`, `Total_Defects`) เพื่อคำนวณ **`p` Chart** และ **`u` Chart**",
+      "markdown": "- **Part A — 10 Real Factory Case Studies:** [data/workshop_m6_scenarios_10_cases.csv](../../data/workshop_m6_scenarios_10_cases.csv)\n  - ฝึกตัดสินใจเลือก Control Chart จากสถานการณ์จริง 10 สายการผลิต (เคมี, CNC, เซมิคอนดักเตอร์ Wafer, PCB, มอเตอร์, ตรวจรับเข้า, สีตัวถังรถ, Destructive Weld, Multi-spindle, ฉีดพลาสติก) ให้ได้คะแนน `>= 8/10`\n- **Part B — Attribute Inspection Calculation Lab:** [data/workshop_m6_attribute_inspection.csv](../../data/workshop_m6_attribute_inspection.csv)\n  - วิเคราะห์ข้อมูลตรวจงาน 20 Lots (`Sample_Size_n` เปลี่ยนตั้งแต่ `100–180`, `Defective_Parts`, `Total_Defects`) เพื่อคำนวณ **`p` Chart** และ **`u` Chart**",
       "interactiveIds": [
         "INT-M6-L4-01"
       ],
@@ -565,7 +565,7 @@
       "lessonId": "M6-L4",
       "lessonTitle": "Workshop — 10 Real Factory Scenarios & Calculation",
       "title": "Workshop Part B Lab: `p` Chart & `u` Chart Analysis (20 Lots)",
-      "markdown": "- โหลด [data/workshop_m6_attribute_inspection.csv](data/workshop_m6_attribute_inspection.csv) (`20 Lots`, `∑n = 2,835`):\n  - เลือก Chart ที่เหมาะกับคอลัมน์ `Defective_Parts` (`p` Chart) vs `Total_Defects` (`u` Chart) เพราะ `Sample_Size_n` เปลี่ยนแปลงทุก Lot!\n  - สังเกตเส้น Staircase UCL/LCL, จุดที่มี `LCL < 0` และจับ Lot ที่หลุดการควบคุม!",
+      "markdown": "- โหลด [data/workshop_m6_attribute_inspection.csv](../../data/workshop_m6_attribute_inspection.csv) (`20 Lots`, `∑n = 2,835`):\n  - เลือก Chart ที่เหมาะกับคอลัมน์ `Defective_Parts` (`p` Chart) vs `Total_Defects` (`u` Chart) เพราะ `Sample_Size_n` เปลี่ยนแปลงทุก Lot!\n  - สังเกตเส้น Staircase UCL/LCL, จุดที่มี `LCL < 0` และจับ Lot ที่หลุดการควบคุม!",
       "interactiveIds": [
         "INT-M6-L4-02"
       ],
@@ -587,7 +587,7 @@
       "lessonId": "M6-L4",
       "lessonTitle": "Workshop — 10 Real Factory Scenarios & Calculation",
       "title": "Workshop Part B Solution: Staircase Limits & OOC Lots",
-      "markdown": "- **`p` Chart (Defective Parts, `∑d = 80 / ∑n = 2,835`):**\n  - Center Line $\\bar{p} = 0.02822$ (`2.82%`)\n  - **เงื่อนไขก่อนใช้ `p` Chart:** เงื่อนไขที่นิยมใช้คือ $n\\bar{p} \\ge 5$ และ $n\\bar{q} \\ge 5$ — ข้อมูลชุดนี้ $n\\bar{p} \\approx 2.8$–$5.1$ ผ่านเพียง **1 จาก 20 lot** เส้น `p` Chart จึงเป็น **ค่าประมาณหยาบ**\n  - **Zero-Bound Check:** `LCL_p` Raw ของทุก Lot (`20/20`) คำนวณได้ติดลบ (`-0.0215` ถึง `-0.0088`) → ไม่ Valid ทั้งหมด ให้ปัดเป็น **`LCL = 0`**!\n  - **Out-of-Control Signal:** **`LOT-12`** (`n = 150, d = 14 → p = 0.0933 > UCL_p = 0.0688`) → Revised $\\bar{p}$ หลังตัด `LOT-12` = **`0.02458` (`2.46%`)**\n- **`u` Chart (Defects per Unit, `∑c = 183 / ∑n = 2,835`):**\n  - Center Line $\\bar{u} = 0.06455$ จุด/ชิ้น\n  - **Out-of-Control Signal:** **`LOT-17`** (`n = 140, c = 24 → u = 0.1714 > UCL_u = 0.1290`) — **น่าทึ่ง:** ใน `LOT-17` มีชิ้นเสียเพียง 4 ชิ้น (`2.86%` ผ่าน `p Chart`!) แต่แต่ละชิ้นกลับมีรอยตำหนิเฉลี่ยถึง 6 จุด จน **`u` Chart จับเจอทันที!** ดูเฉลยครบใน [07_workshop_guide.md](07_workshop_guide.md)",
+      "markdown": "- **`p` Chart (Defective Parts, `∑d = 80 / ∑n = 2,835`):**\n  - Center Line $\\bar{p} = 0.02822$ (`2.82%`)\n  - **เงื่อนไขก่อนใช้ `p` Chart:** เงื่อนไขที่นิยมใช้คือ $n\\bar{p} \\ge 5$ และ $n\\bar{q} \\ge 5$ — ข้อมูลชุดนี้ $n\\bar{p} \\approx 2.8$–$5.1$ ผ่านเพียง **1 จาก 20 lot** เส้น `p` Chart จึงเป็น **ค่าประมาณหยาบ**\n  - **Zero-Bound Check:** `LCL_p` Raw ของทุก Lot (`20/20`) คำนวณได้ติดลบ (`-0.0215` ถึง `-0.0088`) → ไม่ Valid ทั้งหมด ให้ปัดเป็น **`LCL = 0`**!\n  - **Out-of-Control Signal:** **`LOT-12`** (`n = 150, d = 14 → p = 0.0933 > UCL_p = 0.0688`) → Revised $\\bar{p}$ หลังตัด `LOT-12` = **`0.02458` (`2.46%`)**\n- **`u` Chart (Defects per Unit, `∑c = 183 / ∑n = 2,835`):**\n  - Center Line $\\bar{u} = 0.06455$ จุด/ชิ้น\n  - **Out-of-Control Signal:** **`LOT-17`** (`n = 140, c = 24 → u = 0.1714 > UCL_u = 0.1290`) — **น่าทึ่ง:** ใน `LOT-17` มีชิ้นเสียเพียง 4 ชิ้น (`2.86%` ผ่าน `p Chart`!) แต่แต่ละชิ้นกลับมีรอยตำหนิเฉลี่ยถึง 6 จุด จน **`u` Chart จับเจอทันที!**",
       "interactiveIds": [],
       "assetIds": [
         "AST-M6-017"
@@ -653,7 +653,7 @@
       "lessonId": "M6-L4",
       "lessonTitle": "Workshop — 10 Real Factory Scenarios & Calculation",
       "title": "Module 6 Final Assessment (`EXAM-M6`)",
-      "markdown": "- สอบประมวลผลสุ่ม **20 ข้อ** จากคลัง [06_assessment_bank.md](06_assessment_bank.md) (`M6-Q001`–`M6-Q060`) | เกณฑ์ผ่าน **80% (`16/20`)**",
+      "markdown": "- สอบประมวลผลสุ่ม **20 ข้อ** (`M6-Q001`–`M6-Q060`) | เกณฑ์ผ่าน **80% (`16/20`)**",
       "interactiveIds": [],
       "assetIds": [],
       "voiceover": {

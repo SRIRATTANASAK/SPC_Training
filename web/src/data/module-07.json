@@ -175,7 +175,7 @@
       "lessonId": "M7-L1",
       "lessonTitle": "SPC Implementation Roadmap",
       "title": "Lesson 1 Knowledge Check (`KC-M7-L1`)",
-      "markdown": "- ทบทวน 2 ข้อ (`M7-Q001`, `M7-Q008`) จาก [06_assessment_bank.md](06_assessment_bank.md)",
+      "markdown": "- ทบทวน 2 ข้อ (`M7-Q001`, `M7-Q008`)",
       "interactiveIds": [],
       "assetIds": [],
       "voiceover": {
@@ -499,7 +499,7 @@
       "lessonId": "M7-L4",
       "lessonTitle": "Layered Process Audit (LPA) & Control Plan Workshop",
       "title": "Workshop Part A: ออกแบบ SPC Monitoring Plan เชื่อม Control Plan (6 Stations)",
-      "markdown": "- **ไฟล์ข้อมูล:** [data/workshop_m7_control_plan_line.csv](data/workshop_m7_control_plan_line.csv)\n- **ภารกิจ:** ตรวจสอบข้อมูลสายการผลิต 6 สถานีจริง (`STN-10 CNC Turning`, `STN-20 Grinding Ra`, `STN-30 4-Cavity Injection`, `STN-40 Stamping Burr`, `STN-50 Auto Torque`, `STN-60 Final SMT Solder`) เพื่อวาง **Chart Type, Subgroup Strategy, SPC Rule Bounds, Containment Risk & LPA Check** ให้สมบูรณ์ครบทุกช่อง!",
+      "markdown": "- **ไฟล์ข้อมูล:** [data/workshop_m7_control_plan_line.csv](../../data/workshop_m7_control_plan_line.csv)\n- **ภารกิจ:** ตรวจสอบข้อมูลสายการผลิต 6 สถานีจริง (`STN-10 CNC Turning`, `STN-20 Grinding Ra`, `STN-30 4-Cavity Injection`, `STN-40 Stamping Burr`, `STN-50 Auto Torque`, `STN-60 Final SMT Solder`) เพื่อวาง **Chart Type, Subgroup Strategy, SPC Rule Bounds, Containment Risk & LPA Check** ให้สมบูรณ์ครบทุกช่อง!",
       "interactiveIds": [
         "INT-M7-L4-01"
       ],
@@ -521,7 +521,7 @@
       "lessonId": "M7-L4",
       "lessonTitle": "Layered Process Audit (LPA) & Control Plan Workshop",
       "title": "Workshop Part A Solution: Station-by-Station Plan (STN-10 to STN-60)",
-      "markdown": "- **STN-10 (CNC Shaft OD):** `Xbar-R`, `n=5` ต่อเนื่อง/30 นาที (`60 pcs risk`) | เปิด `Rule 1 + Raw Spec + Trend (6)` | LPA เช็กไม่ Cherry-pick & Event log\n- **STN-20 (Grinding Roughness Ra):** `Xbar-R`, `n=5/60 นาที` (`90 pcs`) | **Mandatory `Rule 1 > UCL ONLY` (`LCL < 0` ไม่ Valid!)** + `Trend` | LPA ยืนยันไม่เปิด `< LCL` เตือนมั่ว\n- **STN-30 (Injection 4-Cavity):** **ห้ามผสม Cavities!** ใช้ **`Xbar-R` แยกตาม Cavity (`n=4/60 นาที`)** (`240 pcs total`) | LPA สุ่มตรวจวิธีหยิบแยก Cavity\n- **STN-40 (Stamping Burr, Go/No-Go `n=100` คงที่):** **`np Chart`** (`LCL=0`) | ความเร็ว `600 pcs/hr`, สุ่มทุก `120 นาที` = **ความเสี่ยงกักกันสูงถึง `1,200 ชิ้น`**!\n- **STN-50 (Auto Torque PLC 100%):** **`I-MR (Auto PLC)`** (`60 pcs/hr`, สุ่มทุก `1 นาที` = **`1 pc` containment**) พร้อม Auto-interlock\n- **STN-60 (SMT Solder Defects, 20–50 แผง):** **`u Chart`** (Staircase limits) | สุ่มทุก 2 ชม. (`80 boards max`) ดูรายละเอียดใน [07_workshop_guide.md](07_workshop_guide.md)",
+      "markdown": "- **STN-10 (CNC Shaft OD):** `Xbar-R`, `n=5` ต่อเนื่อง/30 นาที (`60 pcs risk`) | เปิด `Rule 1 + Raw Spec + Trend (6)` | LPA เช็กไม่ Cherry-pick & Event log\n- **STN-20 (Grinding Roughness Ra):** `Xbar-R`, `n=5/60 นาที` (`90 pcs`) | **Mandatory `Rule 1 > UCL ONLY` (`LCL < 0` ไม่ Valid!)** + `Trend` | LPA ยืนยันไม่เปิด `< LCL` เตือนมั่ว\n- **STN-30 (Injection 4-Cavity):** **ห้ามผสม Cavities!** ใช้ **`Xbar-R` แยกตาม Cavity (`n=4/60 นาที`)** (`240 pcs total`) | LPA สุ่มตรวจวิธีหยิบแยก Cavity\n- **STN-40 (Stamping Burr, Go/No-Go `n=100` คงที่):** **`np Chart`** (`LCL=0`) | ความเร็ว `600 pcs/hr`, สุ่มทุก `120 นาที` = **ความเสี่ยงกักกันสูงถึง `1,200 ชิ้น`**!\n- **STN-50 (Auto Torque PLC 100%):** **`I-MR (Auto PLC)`** (`60 pcs/hr`, สุ่มทุก `1 นาที` = **`1 pc` containment**) พร้อม Auto-interlock\n- **STN-60 (SMT Solder Defects, 20–50 แผง):** **`u Chart`** (Staircase limits) | สุ่มทุก 2 ชม. (`80 boards max`)",
       "interactiveIds": [],
       "assetIds": [
         "AST-M7-015"
@@ -609,7 +609,7 @@
       "lessonId": "M7-L4",
       "lessonTitle": "Layered Process Audit (LPA) & Control Plan Workshop",
       "title": "Module 7 Final Assessment (`EXAM-M7`)",
-      "markdown": "- สอบประมวลผลสุ่ม **20 ข้อ** จากคลัง [06_assessment_bank.md](06_assessment_bank.md) (`M7-Q001`–`M7-Q060`) | เกณฑ์ผ่าน **80% (`16/20`)**",
+      "markdown": "- สอบประมวลผลสุ่ม **20 ข้อ** (`M7-Q001`–`M7-Q060`) | เกณฑ์ผ่าน **80% (`16/20`)**",
       "interactiveIds": [],
       "assetIds": [],
       "voiceover": {

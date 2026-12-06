@@ -153,7 +153,7 @@
       "lessonId": "M4-L1",
       "lessonTitle": "Understanding Process Variation — VOP vs VOC",
       "title": "Lesson 1 Knowledge Check (`KC-M4-L1`)",
-      "markdown": "- ทบทวน 2 ข้อ (`M4-Q001`, `M4-Q006`) จาก [06_assessment_bank.md](06_assessment_bank.md)",
+      "markdown": "- ทบทวน 2 ข้อ (`M4-Q001`, `M4-Q006`)",
       "interactiveIds": [],
       "assetIds": [],
       "voiceover": {
@@ -607,7 +607,7 @@
       "lessonId": "M4-L4",
       "lessonTitle": "AIAG/VDA & JEDEC JESD557C + Capability Workshop",
       "title": "Module 4 Final Assessment (`EXAM-M4`)",
-      "markdown": "- สอบประมวลผลสุ่ม **20 ข้อ** จากคลัง [06_assessment_bank.md](06_assessment_bank.md) (`M4-Q001`–`M4-Q060`) | เกณฑ์ผ่าน **80% (`16/20`)**",
+      "markdown": "- สอบประมวลผลสุ่ม **20 ข้อ** (`M4-Q001`–`M4-Q060`) | เกณฑ์ผ่าน **80% (`16/20`)**",
       "interactiveIds": [],
       "assetIds": [],
       "voiceover": {

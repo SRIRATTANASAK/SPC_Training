@@ -82,7 +82,7 @@
       "lessonId": "M10-L1",
       "lessonTitle": "Case 1 — Machining Process (X̄-R Chart + Cp / Cpk)",
       "title": "Case 1 Brief: CNC Shaft Turning (`30.000 ± 0.050 mm`)",
-      "markdown": "- **โจทย์โรงงาน:** สายการกลึงเพลา CNC (`Shaft OD`) — Spec **`30.000 ± 0.050 mm`** (`LSL = 29.950`, `USL = 30.050`)\n- **ความพร้อม MSA:** ผ่าน Gage R&R ด้วยไมโครมิเตอร์ `0.001 mm` (`%GRR = 6.5% < 10%`, `ndc = 18`) *(ข้อกำหนดสมมติของโจทย์ — ไม่มีไฟล์ผล MSA ของ Case 1 ในชุดข้อมูล)*\n- **แผนสุ่มตัวอย่าง:** เก็บ `n = 5` ชิ้นต่อเนื่องทุก 30 นาที (`20 Subgroups = 100 ชิ้น`) → ใช้ **`X̄-R` Chart** ([data/case1_machining_xbar_r.csv](data/case1_machining_xbar_r.csv))",
+      "markdown": "- **โจทย์โรงงาน:** สายการกลึงเพลา CNC (`Shaft OD`) — Spec **`30.000 ± 0.050 mm`** (`LSL = 29.950`, `USL = 30.050`)\n- **ความพร้อม MSA:** ผ่าน Gage R&R ด้วยไมโครมิเตอร์ `0.001 mm` (`%GRR = 6.5% < 10%`, `ndc = 18`) *(ข้อกำหนดสมมติของโจทย์ — ไม่มีไฟล์ผล MSA ของ Case 1 ในชุดข้อมูล)*\n- **แผนสุ่มตัวอย่าง:** เก็บ `n = 5` ชิ้นต่อเนื่องทุก 30 นาที (`20 Subgroups = 100 ชิ้น`) → ใช้ **`X̄-R` Chart** ([data/case1_machining_xbar_r.csv](../../data/case1_machining_xbar_r.csv))",
       "interactiveIds": [],
       "assetIds": [
         "AST-M10-002"
@@ -170,7 +170,7 @@
       "lessonId": "M10-L1",
       "lessonTitle": "Case 1 — Machining Process (X̄-R Chart + Cp / Cpk)",
       "title": "Lesson 1 Knowledge Check (`KC-M10-L1`)",
-      "markdown": "- ทบทวน 2 ข้อ (`M10-Q001`, `M10-Q008`) จาก [06_assessment_bank.md](06_assessment_bank.md)",
+      "markdown": "- ทบทวน 2 ข้อ (`M10-Q001`, `M10-Q008`)",
       "interactiveIds": [],
       "assetIds": [],
       "voiceover": {
@@ -190,7 +190,7 @@
       "lessonId": "M10-L2",
       "lessonTitle": "Case 2 — Assembly Process (I-MR Torque Monitoring)",
       "title": "Case 2 Brief: Automated Bolt Torque (`25.0 ± 3.0 Nm`)",
-      "markdown": "- **โจทย์โรงงาน:** สถานีขันสกรูอัตโนมัติ (`Automated Torque Driver`) — Spec **`25.0 ± 3.0 Nm`** (`LSL = 22.0`, `USL = 28.0`)\n- **เหตุผลที่เลือก `I-MR` Chart:** PLC อ่านค่าทุกชิ้น (`n = 1`, `25` จุดต่อเนื่อง) ([data/case2_assembly_imr_torque.csv](data/case2_assembly_imr_torque.csv))",
+      "markdown": "- **โจทย์โรงงาน:** สถานีขันสกรูอัตโนมัติ (`Automated Torque Driver`) — Spec **`25.0 ± 3.0 Nm`** (`LSL = 22.0`, `USL = 28.0`)\n- **เหตุผลที่เลือก `I-MR` Chart:** PLC อ่านค่าทุกชิ้น (`n = 1`, `25` จุดต่อเนื่อง) ([data/case2_assembly_imr_torque.csv](../../data/case2_assembly_imr_torque.csv))",
       "interactiveIds": [],
       "assetIds": [
         "AST-M10-005"
@@ -298,7 +298,7 @@
       "lessonId": "M10-L3",
       "lessonTitle": "Case 3 — Defect Monitoring (p Chart & u Chart)",
       "title": "Case 3 Brief: Surface Defective (`p`) vs Assembly Defects (`u`)",
-      "markdown": "- **โจทย์โรงงาน:** ตรวจสอบชิ้นงาน **`20 Lots` (`∑n = 2,835` ชิ้น)** ที่ขนาด Lot (`n_i`) ไม่เท่ากัน (`100–180` ชิ้น) ([data/case3_defect_p_u_chart.csv](data/case3_defect_p_u_chart.csv))\n  - **`p` Chart:** ติดตามสัดส่วน **ชิ้นเสีย (Defective Units)** ต่อ Lot\n  - **`u` Chart:** ติดตามค่าเฉลี่ย **จุดตำหนิ (Total Defects per Unit)** ต่อ Lot",
+      "markdown": "- **โจทย์โรงงาน:** ตรวจสอบชิ้นงาน **`20 Lots` (`∑n = 2,835` ชิ้น)** ที่ขนาด Lot (`n_i`) ไม่เท่ากัน (`100–180` ชิ้น) ([data/case3_defect_p_u_chart.csv](../../data/case3_defect_p_u_chart.csv))\n  - **`p` Chart:** ติดตามสัดส่วน **ชิ้นเสีย (Defective Units)** ต่อ Lot\n  - **`u` Chart:** ติดตามค่าเฉลี่ย **จุดตำหนิ (Total Defects per Unit)** ต่อ Lot",
       "interactiveIds": [],
       "assetIds": [
         "AST-M10-008"
@@ -406,7 +406,7 @@
       "lessonId": "M10-L4",
       "lessonTitle": "Case 4 — PPAP Process Release Study & Graduation",
       "title": "Case 4 Brief: PPAP Run-at-Rate (`100` Parts)",
-      "markdown": "- **โจทย์โรงงาน:** ทดสอบเดินเครื่องผลิตจริงก่อนส่งมอบลูกค้า (**PPAP Initial Process Study / Run-at-Rate**) งาน `Bracket Width` — Spec **`50.000 ± 0.100 mm`** (`LSL = 49.900`, `USL = 50.100`), เก็บ `20 Subgroups × 5 = 100` ชิ้น ([data/case4_ppap_release_ppk.csv](data/case4_ppap_release_ppk.csv))",
+      "markdown": "- **โจทย์โรงงาน:** ทดสอบเดินเครื่องผลิตจริงก่อนส่งมอบลูกค้า (**PPAP Initial Process Study / Run-at-Rate**) งาน `Bracket Width` — Spec **`50.000 ± 0.100 mm`** (`LSL = 49.900`, `USL = 50.100`), เก็บ `20 Subgroups × 5 = 100` ชิ้น ([data/case4_ppap_release_ppk.csv](../../data/case4_ppap_release_ppk.csv))",
       "interactiveIds": [],
       "assetIds": [
         "AST-M10-011"
@@ -536,7 +536,7 @@
       "lessonId": "M10-L4",
       "lessonTitle": "Case 4 — PPAP Process Release Study & Graduation",
       "title": "Course Resources & Final Master Checklist",
-      "markdown": "- ดาวน์โหลด [08_cheatsheet_and_glossary.md](08_cheatsheet_and_glossary.md) และทบทวนสูตรทั้ง 4 Cases ก่อนเข้าสู่ Final Exam",
+      "markdown": "- ดาวน์โหลด [08_cheatsheet_and_glossary.md](../../data/08_cheatsheet_and_glossary_m10.md) และทบทวนสูตรทั้ง 4 Cases ก่อนเข้าสู่ Final Exam",
       "interactiveIds": [],
       "assetIds": [
         "AST-M10-015"

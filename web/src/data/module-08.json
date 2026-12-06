@@ -175,7 +175,7 @@
       "lessonId": "M8-L1",
       "lessonTitle": "Out of Control Action Plan (OCAP)",
       "title": "Lesson 1 Knowledge Check (`KC-M8-L1`)",
-      "markdown": "- ทบทวน 2 ข้อ (`M8-Q001`, `M8-Q008`) จาก [06_assessment_bank.md](06_assessment_bank.md)",
+      "markdown": "- ทบทวน 2 ข้อ (`M8-Q001`, `M8-Q008`)",
       "interactiveIds": [],
       "assetIds": [],
       "voiceover": {
@@ -521,7 +521,7 @@
       "lessonId": "M8-L4",
       "lessonTitle": "PDCA / Kaizen / DMAIC / 8D & Production OOC Workshop",
       "title": "Workshop Intro: Housing Bore OOC Incident (`SG-01` .. `SG-24`)",
-      "markdown": "- **โจทย์โรงงานจริง (`CNC Housing Bore ID` — Spec `40.000 ± 0.050 mm`, Baseline `X̄̄ = 40.0003`, `R̄ = 0.019`, `UCL_X = 40.0113`, `UCL_R = 0.0402`):**\n  - ไฟล์ข้อมูล: [data/workshop_m8_ooc_case_study.csv](data/workshop_m8_ooc_case_study.csv) (`24 Subgroups × 5` ชิ้น = `120 ชิ้น` ครอบคลุม Before / OOC Incident / After PDCA) และ [data/workshop_m8_defect_pareto.csv](data/workshop_m8_defect_pareto.csv) (`200` Defects / COPQ `61,740 THB`)\n  - กะดึกพบค่าหลุดทั้ง **`UCL_X`**, **`UCL_R`**, และ **`Raw Data > 40.050 USL`** จนต้องสั่ง **Tier 3 OCAP Lot Hold** (แนวปฏิบัติ)! ภารกิจของคุณคือใช้ **OCAP + 7 QC Tools + 5 Why + Poka-Yoke + PDCA/8D** ปิดปัญหาให้จบขาด!",
+      "markdown": "- **โจทย์โรงงานจริง (`CNC Housing Bore ID` — Spec `40.000 ± 0.050 mm`, Baseline `X̄̄ = 40.0003`, `R̄ = 0.019`, `UCL_X = 40.0113`, `UCL_R = 0.0402`):**\n  - ไฟล์ข้อมูล: [data/workshop_m8_ooc_case_study.csv](../../data/workshop_m8_ooc_case_study.csv) (`24 Subgroups × 5` ชิ้น = `120 ชิ้น` ครอบคลุม Before / OOC Incident / After PDCA) และ [data/workshop_m8_defect_pareto.csv](../../data/workshop_m8_defect_pareto.csv) (`200` Defects / COPQ `61,740 THB`)\n  - กะดึกพบค่าหลุดทั้ง **`UCL_X`**, **`UCL_R`**, และ **`Raw Data > 40.050 USL`** จนต้องสั่ง **Tier 3 OCAP Lot Hold** (แนวปฏิบัติ)! ภารกิจของคุณคือใช้ **OCAP + 7 QC Tools + 5 Why + Poka-Yoke + PDCA/8D** ปิดปัญหาให้จบขาด!",
       "interactiveIds": [],
       "assetIds": [
         "AST-M8-015"

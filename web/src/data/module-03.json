@@ -153,7 +153,7 @@
       "lessonId": "M3-L1",
       "lessonTitle": "Sampling Strategy",
       "title": "Lesson 1 Knowledge Check (`KC-M3-L1`)",
-      "markdown": "- ทบทวน 4 ข้อ (`M3-Q001`, `M3-Q006`, `M3-Q061`, `M3-Q062`) จาก [06_assessment_bank.md](06_assessment_bank.md)",
+      "markdown": "- ทบทวน 4 ข้อ (`M3-Q001`, `M3-Q006`, `M3-Q061`, `M3-Q062`)",
       "interactiveIds": [],
       "assetIds": [],
       "voiceover": {
@@ -544,7 +544,7 @@
       "lessonId": "M3-L4",
       "lessonTitle": "Practical Tests & Machine A vs B Workshop",
       "title": "Workshop: เปรียบเทียบ Machine A vs Machine B",
-      "markdown": "- **ไฟล์ข้อมูล:** [data/workshop_m3_machine_a_vs_b.csv](data/workshop_m3_machine_a_vs_b.csv) (`Pull_Force_N` ของ `MC-A` 20 ชิ้น vs `MC-B` 20 ชิ้น, Target = `120.0 N`, `LSL = 105.0 N`)\n- **ภารกิจ 4 ขั้นตอน:**\n  1. ตรวจ 95% CI ของ `MC-A` และ `MC-B` รวมถึงทำ **1-Sample T-Test** ของ `MC-A` เทียบเป้า `120.0 N`\n  2. ตรวจ **Equal Variance (F-Test)** ระหว่าง `MC-A` และ `MC-B`\n  3. รัน **2-Sample T-Test** ($H_0: \\mu_A = \\mu_B$) และอ่านค่า `t-stat`, `p-value`, และ `95% CI ของผลต่าง`\n  4. สรุปการตัดสินใจเชิงวิศวกรรม (Statistical vs Practical Significance)",
+      "markdown": "- **ไฟล์ข้อมูล:** [data/workshop_m3_machine_a_vs_b.csv](../../data/workshop_m3_machine_a_vs_b.csv) (`Pull_Force_N` ของ `MC-A` 20 ชิ้น vs `MC-B` 20 ชิ้น, Target = `120.0 N`, `LSL = 105.0 N`)\n- **ภารกิจ 4 ขั้นตอน:**\n  1. ตรวจ 95% CI ของ `MC-A` และ `MC-B` รวมถึงทำ **1-Sample T-Test** ของ `MC-A` เทียบเป้า `120.0 N`\n  2. ตรวจ **Equal Variance (F-Test)** ระหว่าง `MC-A` และ `MC-B`\n  3. รัน **2-Sample T-Test** ($H_0: \\mu_A = \\mu_B$) และอ่านค่า `t-stat`, `p-value`, และ `95% CI ของผลต่าง`\n  4. สรุปการตัดสินใจเชิงวิศวกรรม (Statistical vs Practical Significance)",
       "interactiveIds": [
         "INT-M3-L4-02"
       ],
@@ -566,7 +566,7 @@
       "lessonId": "M3-L4",
       "lessonTitle": "Practical Tests & Machine A vs B Workshop",
       "title": "Workshop Step-by-Step Solution",
-      "markdown": "- **`MC-A`:** Mean = `119.500 N`, SD = `1.581 N`, 95% CI = `[118.760, 120.240] N` → 1-Sample `t = -1.415, p = 0.173` (ตรงเป้า `120 N`)\n- **`MC-B`:** Mean = `125.150 N`, SD = `1.290 N`, 95% CI = `[124.546, 125.754] N`\n- **Variance Check:** `F = 1.501` (`< 2.53`, `p = 0.382 >= 0.05`) → ความแปรปรวนใกล้เคียงกัน\n- **2-Sample T-Test (`MC-B - MC-A`):** ผลต่าง = **`+5.650 N`**, `t = 12.383`, `df = 38`, **`p < 0.0001`**, 95% CI ของผลต่าง = **`[4.726, 6.574] N`** → **Reject $H_0$** (`MC-B` แข็งแรงกว่า `MC-A` อย่างชัดเจนทั้งทางสถิติและทางวิศวกรรม แถม Cycle Time เร็วกว่าเล็กน้อย!)\n- ดูเฉลยละเอียดใน [07_workshop_guide.md](07_workshop_guide.md)",
+      "markdown": "- **`MC-A`:** Mean = `119.500 N`, SD = `1.581 N`, 95% CI = `[118.760, 120.240] N` → 1-Sample `t = -1.415, p = 0.173` (ตรงเป้า `120 N`)\n- **`MC-B`:** Mean = `125.150 N`, SD = `1.290 N`, 95% CI = `[124.546, 125.754] N`\n- **Variance Check:** `F = 1.501` (`< 2.53`, `p = 0.382 >= 0.05`) → ความแปรปรวนใกล้เคียงกัน\n- **2-Sample T-Test (`MC-B - MC-A`):** ผลต่าง = **`+5.650 N`**, `t = 12.383`, `df = 38`, **`p < 0.0001`**, 95% CI ของผลต่าง = **`[4.726, 6.574] N`** → **Reject $H_0$** (`MC-B` แข็งแรงกว่า `MC-A` อย่างชัดเจนทั้งทางสถิติและทางวิศวกรรม แถม Cycle Time เร็วกว่าเล็กน้อย!)",
       "interactiveIds": [],
       "assetIds": [
         "AST-M3-017"
@@ -610,7 +610,7 @@
       "lessonId": "M3-L4",
       "lessonTitle": "Practical Tests & Machine A vs B Workshop",
       "title": "Module 3 Final Assessment (`EXAM-M3`)",
-      "markdown": "- สอบประมวลผลสุ่ม **20 ข้อ** จากคลัง [06_assessment_bank.md](06_assessment_bank.md) (`M3-Q001`–`M3-Q060`) | เกณฑ์ผ่าน **80% (`16/20`)**",
+      "markdown": "- สอบประมวลผลสุ่ม **20 ข้อ** (`M3-Q001`–`M3-Q060`) | เกณฑ์ผ่าน **80% (`16/20`)**",
       "interactiveIds": [],
       "assetIds": [],
       "voiceover": {

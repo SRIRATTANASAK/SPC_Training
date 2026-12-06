@@ -155,7 +155,7 @@
       "lessonId": "M9-L1",
       "lessonTitle": "Why MSA Before SPC",
       "title": "Lesson 1 Knowledge Check (`KC-M9-L1`)",
-      "markdown": "- ทบทวน 2 ข้อ (`M9-Q001`, `M9-Q008`) จาก [06_assessment_bank.md](06_assessment_bank.md)",
+      "markdown": "- ทบทวน 2 ข้อ (`M9-Q001`, `M9-Q008`)",
       "interactiveIds": [],
       "assetIds": [],
       "voiceover": {
@@ -545,7 +545,7 @@
       "lessonId": "M9-L4",
       "lessonTitle": "Gage R&R Report Workshop & Bridge to Module 10",
       "title": "Workshop Intro: Pin OD Gage R&R Study (`10 Parts × 3 × 3`)",
-      "markdown": "- **โจทย์โรงงานจริง (`Pin OD`: Spec `12.000 ± 0.100 mm` — *ข้อกำหนดสมมติของโจทย์*, Tolerance = `0.200 mm`):**\n  - ไฟล์ข้อมูล: [data/workshop_m9_gage_rr_study.csv](data/workshop_m9_gage_rr_study.csv) (`10 Parts × 3 Appraisers × 3 Trials = 90` การวัด)\n  - ทีม QC ส่งรายงาน Gage R&R มาว่าไม่ผ่านเกณฑ์ ภารกิจของคุณคือ **อ่านตัวเลข `EV, AV, %GRR, %Tol, ndc`**, ชี้ตัวการที่ทำให้ไม่ผ่าน, และเลือกมาตรการแก้ไข!",
+      "markdown": "- **โจทย์โรงงานจริง (`Pin OD`: Spec `12.000 ± 0.100 mm` — *ข้อกำหนดสมมติของโจทย์*, Tolerance = `0.200 mm`):**\n  - ไฟล์ข้อมูล: [data/workshop_m9_gage_rr_study.csv](../../data/workshop_m9_gage_rr_study.csv) (`10 Parts × 3 Appraisers × 3 Trials = 90` การวัด)\n  - ทีม QC ส่งรายงาน Gage R&R มาว่าไม่ผ่านเกณฑ์ ภารกิจของคุณคือ **อ่านตัวเลข `EV, AV, %GRR, %Tol, ndc`**, ชี้ตัวการที่ทำให้ไม่ผ่าน, และเลือกมาตรการแก้ไข!",
       "interactiveIds": [],
       "assetIds": [
         "AST-M9-014"
@@ -675,7 +675,7 @@
       "lessonId": "M9-L4",
       "lessonTitle": "Gage R&R Report Workshop & Bridge to Module 10",
       "title": "Module 9 Resources & Quick Checklist",
-      "markdown": "- สรุปเกณฑ์ AIAG MSA 4th Edition ครบทุกค่าพร้อมลิงก์เปิด [08_cheatsheet_and_glossary.md](08_cheatsheet_and_glossary.md) ก่อนเข้าสู่การสอบปลายบท",
+      "markdown": "- สรุปเกณฑ์ AIAG MSA 4th Edition ครบทุกค่าพร้อมลิงก์เปิด [08_cheatsheet_and_glossary.md](../../data/08_cheatsheet_and_glossary_m09.md) ก่อนเข้าสู่การสอบปลายบท",
       "interactiveIds": [],
       "assetIds": [
         "AST-M9-018"

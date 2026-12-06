@@ -179,7 +179,7 @@
       "lessonId": "M1-L1",
       "lessonTitle": "Why Statistics in Manufacturing?",
       "title": "Lesson 1 Knowledge Check (`KC-M1-L1`)",
-      "markdown": "- ทบทวน 2 ข้อ (`M1-Q001`, `M1-Q005`) จาก [06_assessment_bank.md](06_assessment_bank.md)",
+      "markdown": "- ทบทวน 2 ข้อ (`M1-Q001`, `M1-Q005`)",
       "interactiveIds": [],
       "assetIds": [],
       "voiceover": {
@@ -267,7 +267,7 @@
       "lessonId": "M1-L2",
       "lessonTitle": "Types of Data & Measurement Scales",
       "title": "Workshop 1 : การจำแนกข้อมูล",
-      "markdown": "- ใช้ชุดข้อมูลจริงจาก [data/workshop_m1_data_classification.csv](data/workshop_m1_data_classification.csv)\n- จำแนกประเภท Variable / Attribute และจับคู่ Measurement Scale (`Nominal / Ordinal / Interval / Ratio`)",
+      "markdown": "- ใช้ชุดข้อมูลจริงจาก [data/workshop_m1_data_classification.csv](../../data/workshop_m1_data_classification.csv)\n- จำแนกประเภท Variable / Attribute และจับคู่ Measurement Scale (`Nominal / Ordinal / Interval / Ratio`)",
       "interactiveIds": [
         "INT-M1-L2-01",
         "INT-M1-L2-02"
@@ -313,7 +313,7 @@
       "lessonId": "M1-L2",
       "lessonTitle": "Types of Data & Measurement Scales",
       "title": "Lesson 2 Summary & Knowledge Check",
-      "markdown": "- ทบทวน 2 ข้อ (`M1-Q012`, `M1-Q018`) จาก [06_assessment_bank.md](06_assessment_bank.md)",
+      "markdown": "- ทบทวน 2 ข้อ (`M1-Q012`, `M1-Q018`)",
       "interactiveIds": [],
       "assetIds": [],
       "voiceover": {
@@ -625,7 +625,7 @@
       "lessonId": "M1-L4",
       "lessonTitle": "Data Visualization & Final Assessment",
       "title": "Workshop 2: Real Defect & Dimension Visualization",
-      "markdown": "- ดาวน์โหลดและวิเคราะห์ชุดข้อมูลจริง [data/workshop_m1_dimensions_and_defects.csv](data/workshop_m1_dimensions_and_defects.csv) ดูคู่มือเฉลยใน [07_workshop_guide.md](07_workshop_guide.md)",
+      "markdown": "- ดาวน์โหลดและวิเคราะห์ชุดข้อมูลจริง [data/workshop_m1_dimensions_and_defects.csv](../../data/workshop_m1_dimensions_and_defects.csv)",
       "interactiveIds": [
         "INT-M1-L4-01",
         "INT-M1-L4-02"
@@ -648,7 +648,7 @@
       "lessonId": "M1-L4",
       "lessonTitle": "Data Visualization & Final Assessment",
       "title": "Module 1 Final Assessment (`EXAM-M1`)",
-      "markdown": "- สอบประมวลผลสุ่ม **20 ข้อ** จากคลัง [06_assessment_bank.md](06_assessment_bank.md) (`M1-Q001`–`M1-Q060`) | เกณฑ์ผ่าน **80% (`16/20`)**",
+      "markdown": "- สอบประมวลผลสุ่ม **20 ข้อ** (`M1-Q001`–`M1-Q060`) | เกณฑ์ผ่าน **80% (`16/20`)**",
       "interactiveIds": [],
       "assetIds": [],
       "voiceover": {
