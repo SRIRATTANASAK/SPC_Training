@@ -237,8 +237,18 @@ export const ModeVisualCard: React.FC = () => {
 // 2. M1L3-S04: Unified Measures of Dispersion (Range + Var + SD)
 // =============================================================
 /* REVIEW #1 helpers: true normal curve in σ units (z), x: 160 ± 42 per σ */
-const SIGMA_AUDIO_SECONDS = 54.93; // measured: ffprobe AUD-M1L3-S04.mp3
-const SIGMA_STEP_MS = Math.round((SIGMA_AUDIO_SECONDS * 1000) / 3);
+// Real cue times from word timings of AUD-M1L3-S04.mp3 (faster-whisper; D:\OpenBot\_Team	asks\REVIEW-2026-12-06udio_timings_m1l3s04.json)
+const SIGMA_CUES = [
+  { k: 1 as const, start: 40.62 },
+  { k: 2 as const, start: 44.42 },
+  { k: 3 as const, start: 47.28 },
+];
+const cueAt = (t: number): 1 | 2 | 3 | null => {
+  let c: 1 | 2 | 3 | null = null;
+  for (const q of SIGMA_CUES) if (t >= q.start) c = q.k;
+  return c;
+};
+const SIGMA_STEP_MS = 3500; // silent "เล่นตามลำดับ" pacing only (not tied to the narration)
 const SIGMA_BANDS = [
   { k: 1 as const, pct: '68.27', fill: '#38bdf8', edge: '#0369a1', ring: 'ring-sky-400', text: 'text-sky-900' },
   { k: 2 as const, pct: '95.45', fill: '#818cf8', edge: '#4338ca', ring: 'ring-indigo-400', text: 'text-indigo-900' },
@@ -268,20 +278,55 @@ const sigmaArea = (a: number, b: number) => {
 export const DispersionUnifiedCard: React.FC = () => {
   const [outlier, setOutlier] = useState(false);
   const [activeSigma, setActiveSigma] = useState<1 | 2 | 3>(3);
-  // REVIEW #1: "เล่นตามลำดับ" walks 1σ → 2σ → 3σ. No word-timing data exists for AUD-M1L3-S04, so each zone lasts
-  // (real mp3 length 54.93 s) / 3 — an ESTIMATE, not word-level sync with the narration.
+  // REVIEW #1: the band follows the real narration cues (SIGMA_CUES). A manual click wins until the next cue boundary.
+  // "เล่นตามลำดับ" is the silent fallback (fixed pacing) and is ignored while the narration is playing.
   const [seqPlaying, setSeqPlaying] = useState(false);
   const [reducedMotion, setReducedMotion] = useState(false);
+  const lastCue = useRef<1 | 2 | 3 | null>(null);
+  const narrating = useRef(false);
   useEffect(() => {
     if (typeof window === 'undefined' || !window.matchMedia) return;
     const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
     const apply = () => {
       setReducedMotion(mq.matches);
-      if (mq.matches) setSeqPlaying(false); // disables autoplay only; the band buttons keep working
+      if (mq.matches) setSeqPlaying(false); // disables the timed walk only; audio-driven bands and buttons keep working
     };
     apply();
     mq.addEventListener?.('change', apply);
     return () => mq.removeEventListener?.('change', apply);
+  }, []);
+  useEffect(() => {
+    // media events do not bubble: capture them on document so a re-mounted <audio> is still seen
+    const onTime = (e: Event) => {
+      const el = e.target as HTMLElement | null;
+      if (!el || el.tagName !== 'AUDIO') return;
+      const cue = cueAt((el as HTMLAudioElement).currentTime);
+      if (cue === lastCue.current) return; // same cue: do not fight a manual click
+      lastCue.current = cue;
+      if (cue !== null) {
+        setSeqPlaying(false);
+        setActiveSigma(cue);
+      }
+    };
+    const onPlay = (e: Event) => {
+      if ((e.target as HTMLElement | null)?.tagName === 'AUDIO') {
+        narrating.current = true;
+        setSeqPlaying(false);
+      }
+    };
+    const onStop = (e: Event) => {
+      if ((e.target as HTMLElement | null)?.tagName === 'AUDIO') narrating.current = false;
+    };
+    document.addEventListener('timeupdate', onTime, true);
+    document.addEventListener('play', onPlay, true);
+    document.addEventListener('pause', onStop, true);
+    document.addEventListener('ended', onStop, true);
+    return () => {
+      document.removeEventListener('timeupdate', onTime, true);
+      document.removeEventListener('play', onPlay, true);
+      document.removeEventListener('pause', onStop, true);
+      document.removeEventListener('ended', onStop, true);
+    };
   }, []);
   useEffect(() => {
     if (!seqPlaying) return;
@@ -292,7 +337,7 @@ export const DispersionUnifiedCard: React.FC = () => {
     return () => clearTimeout(t);
   }, [seqPlaying, activeSigma]);
   const startSequence = () => {
-    if (reducedMotion) return;
+    if (reducedMotion || narrating.current) return;
     if (seqPlaying) {
       setSeqPlaying(false);
       return;
@@ -421,8 +466,8 @@ export const DispersionUnifiedCard: React.FC = () => {
           </button>
           <span className="text-slate-600" data-sigma-note>
             {reducedMotion
-              ? 'ตั้งค่าลดการเคลื่อนไหวเปิดอยู่: ปิดการเล่นอัตโนมัติ เลือกช่วงด้วยปุ่มด้านบนแทน'
-              : `จังหวะประมาณจากความยาวเสียง ${SIGMA_AUDIO_SECONDS} วินาที ÷ 3 (ไม่ใช่ซิงก์คำต่อคำ)`}
+              ? 'ลดการเคลื่อนไหวเปิดอยู่: ปิดปุ่มเล่นตามลำดับ แต่ไฮไลต์ยังเปลี่ยนตามเสียงบรรยายและปุ่มด้านบนได้'
+              : 'ไฮไลต์จะเปลี่ยนตามเสียงบรรยายจริงเมื่อพูดถึง ±1σ / ±2σ / ±3σ (68.27% / 95.45% / 99.73%) · ปุ่มเล่นตามลำดับใช้เมื่อไม่เปิดเสียง'}
           </span>
         </div>
 
