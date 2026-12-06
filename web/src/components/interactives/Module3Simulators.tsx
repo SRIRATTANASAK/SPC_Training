@@ -569,7 +569,7 @@ export const HypothesisTestLab: React.FC = () => {
             }}
           />
           <p className="text-xs text-slate-600">
-            หมายเหตุ: Cycle time คำนวณจาก CSV ได้ {fx(st.A.cycle, 3)} → {fx(st.B.cycle, 3)} s (ไฟล์คู่มือ 07_workshop_guide.md เขียน 14.33 → 13.98 s ซึ่งคลาดจาก CSV เล็กน้อย)
+            หมายเหตุ: Cycle time คำนวณจาก CSV ได้ {fx(st.A.cycle, 3)} → {fx(st.B.cycle, 3)} s
           </p>
         </>
       )}
