@@ -287,16 +287,21 @@ const SpecAnatomy: React.FC<{ screen: ScreenItem; md: string }> = ({ screen, md 
 
 /* ---------- #15 M4L2-S02 ---------- */
 const SpecSides: React.FC<{ md: string }> = ({ md }) => {
-  const [two, one] = parseBullets(md);
-  const notes = [
-    <p key="2"><span className="font-extrabold"><Md text={two.label} />:</span> <Md text={two.body} /></p>,
-    <p key="l"><span className="font-extrabold"><Md text={one.label} />: </span><Md text={one.children[0] ?? ''} /></p>,
-    <p key="u"><span className="font-extrabold"><Md text={one.label} />: </span><Md text={one.children[1] ?? ''} /></p>,
-  ];
+  const items = parseBullets(md);
+  const notes = [0, 1, 2].map((i) =>
+    items[i]?.children?.length ? (
+      <ul key={i} className="mt-1 list-disc space-y-1 pl-4" data-spec-note={i}>
+        {items[i].children.map((c, j) => (
+          <li key={j}>
+            <Md text={c} />
+          </li>
+        ))}
+      </ul>
+    ) : null,
+  );
   return (
     <div className="mx-auto w-full max-w-6xl space-y-2">
       <AstM4006BilateralUnilateral notes={notes} />
-      <p className="text-center text-xs font-semibold text-slate-600">Bilateral vs Unilateral: 2 ด้านใช้ Cp+Cpk · ด้านเดียวใช้ Cpl หรือ Cpu</p>
     </div>
   );
 };

@@ -197,7 +197,7 @@
       "lessonId": "M4-L2",
       "lessonTitle": "Specification vs Process",
       "title": "Bilateral (2-Sided) vs Unilateral (1-Sided) Specifications",
-      "markdown": "- **Two-Sided Spec (มีทั้ง LSL และ USL):** เช่น ความยาวพิน `10.00 ± 0.15 mm`, เส้นผ่านศูนย์กลางเพลา → คำนวณได้ทั้ง $C_p$ และ $C_{pk}$\n- **One-Sided Spec (มีขอบเดียว):**\n - *(ตัวอย่างสมมติ)* *มีเฉพาะ `LSL` (ยิ่งมากยิ่งดี):* แรงดึง Wire Bond Pull Force ($\\ge 5.0\\text{ gf}$), แรงเฉือน Die Shear → มีเฉพาะ **$C_{pl}$ (`Cpk = Cpl`)** ไม่มี $C_p$!\n - *(ตัวอย่างสมมติ)* *มีเฉพาะ `USL` (ยิ่งน้อยยิ่งดี):* ความเรียบผิว Flatness ($\\le 0.05\\text{ mm}$), ค่ากระแสรั่วไหล Leakage Current → มีเฉพาะ **$C_{pu}$ (`Cpk = Cpu`)** ไม่มี $C_p$!",
+      "markdown": "- **Two-Sided Spec (มีทั้ง LSL และ USL):**\n - **$C_p$** = ความกว้างสเปก ÷ $6\\sigma$ → บอกว่า \"แคบพอไหม\"\n - **$C_{pk}$** = ระยะถึงขอบที่ใกล้กว่า ÷ $3\\sigma$ → บอกว่า \"แคบพอไหม + อยู่กลางหรือไม่\"\n - **$C_{pk} \\le C_p$ เสมอ** (เท่ากันเมื่อ $\\mu$ อยู่กลางสเปกพอดี)\n- **One-Sided Spec — มีเฉพาะ LSL (ยิ่งมากยิ่งดี):**\n - **$C_{pl}$** = $(\\bar{x} - LSL) / 3\\sigma$ → วัดระยะห่างจาก**ขอบล่าง**\n - **$C_{pk} = C_{pl}$** เพราะมีขอบเดียว\n - ไม่มี **$C_p$** — ไม่มีขอบบนให้วัดความกว้างสเปก\n- **One-Sided Spec — มีเฉพาะ USL (ยิ่งน้อยยิ่งดี):**\n - **$C_{pu}$** = $(USL - \\bar{x}) / 3\\sigma$ → วัดระยะห่างจาก**ขอบบน**\n - **$C_{pk} = C_{pu}$** เพราะมีขอบเดียว\n - ไม่มี **$C_p$** — ไม่มีขอบล่างให้วัดความกว้างสเปก",
       "interactiveIds": [],
       "assetIds": [
         "AST-M4-006"
