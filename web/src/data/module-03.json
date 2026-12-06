@@ -160,8 +160,8 @@
         "audioId": "AUD-M3L1-S05",
         "audioFile": "/audio/module-03/AUD-M3L1-S05.mp3",
         "duration": "20 sec",
-        "displayScriptTh": "มาเช็คความเข้าใจเรื่องกลยุทธ์การสุ่มตัวอย่าง 2 ข้อ ก่อนไปเรื่อง Confidence Interval",
-        "ttsCleanTh": "มาเช็คความเข้าใจเรื่องกลยุทธ์การสุ่มตัวอย่าง 2 ข้อ ก่อนไปเรื่อง ช่วงความเชื่อมั่น",
+        "displayScriptTh": "มาเช็คความเข้าใจเรื่องกลยุทธ์การสุ่มตัวอย่าง 4 ข้อ ก่อนไปเรื่อง Confidence Interval",
+        "ttsCleanTh": "มาเช็คความเข้าใจเรื่องกลยุทธ์การสุ่มตัวอย่าง 4 ข้อ ก่อนไปเรื่อง ช่วงความเชื่อมั่น",
         "enReference": "Answer these two check questions on sampling strategy before moving to Lesson 2. ---"
       },
       "prevScreenId": "M3L1-S04",
