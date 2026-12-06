@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { FONT, SvgShell } from './kit/ResponsiveSvg';
 import { withBars } from './kit/SvgFigure';
+import { WorkshopAnimation, type WorkshopRow } from './WorkshopAnimation';
 
 /* 1. M4L1-S01: Stable ≠ Capable */
 export const AstM4001StableVsCapable: React.FC = () => (
@@ -413,7 +414,7 @@ export const AstM4013WorkedAnimation: React.FC = () => {
   );
 };
 
-/* 10. M4L4-S03: JEDEC JESD557C Key Points (ไม่มีเลขหน้า) */
+/* 10. JEDEC JESD557C Key Points (AST-M4-016) — ไม่มีหน้าใช้งานแล้ว (หน้าถูกลบตามรีวิว #27) */
 export const AstM4016JedecKeyPoints: React.FC = () => (
   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
     <div className="p-3 rounded-xl border border-sky-400/50 bg-sky-50/60 dark:bg-sky-950/20">
@@ -435,50 +436,8 @@ export const AstM4016JedecKeyPoints: React.FC = () => (
   </div>
 );
 
-/* 11. M4L4-S06: Workshop & Solution Animation */
-export const AstM4018WorkshopAnimation: React.FC = () => {
-  const [phase, setPhase] = useState<'raw' | 'cleaned'>('raw');
-  return (
-    <div className="rounded-xl border border-teal-500/40 bg-slate-50 dark:bg-slate-900/70 p-4 space-y-3">
-      <div className="flex flex-wrap items-center justify-between gap-2">
-        <div className="text-sm font-bold text-teal-700 dark:text-teal-300">
-          Workshop & Solution: ข้อมูล 20 กลุ่มย่อย (SG-01..20)
-        </div>
-        <div className="flex gap-2">
-          <button
-            type="button"
-            onClick={() => setPhase('raw')}
-            className={`px-3 py-1 rounded-lg text-xs font-semibold ${phase === 'raw' ? 'bg-rose-600 text-white' : 'bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-200'}`}
-          >
-            1. ข้อมูลดิบ (20 กลุ่ม)
-          </button>
-          <button
-            type="button"
-            onClick={() => setPhase('cleaned')}
-            className={`px-3 py-1 rounded-lg text-xs font-semibold ${phase === 'cleaned' ? 'bg-emerald-600 text-white' : 'bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-200'}`}
-          >
-            2. หลังตัด 6 กลุ่มที่หลุดเส้น (เหลือ 14)
-          </button>
-        </div>
-      </div>
-      {phase === 'raw' ? (
-        <div className="p-3 rounded-lg bg-rose-50 dark:bg-rose-950/30 border border-rose-300 text-xs space-y-1">
-          <div className="font-bold text-rose-700 dark:text-rose-300">พบจุดนอกเส้นควบคุม 6 กลุ่ม: SG-07, SG-15, SG-16, SG-18, SG-19, SG-20</div>
-          <p className="text-slate-600 dark:text-slate-300">
-            ไม่สามารถใช้ค่า Cpk/Ppk สรุปผลถาวรได้ทันที (Gate 2 ไม่ผ่าน) ต้องสืบหา Special Cause ของทั้ง 6 กลุ่มก่อน
-          </p>
-        </div>
-      ) : (
-        <div className="p-3 rounded-lg bg-emerald-50 dark:bg-emerald-950/30 border border-emerald-300 text-xs space-y-1">
-          <div className="font-bold text-emerald-700 dark:text-emerald-300">ผลคำนวณหลังตัดทั้ง 6 กลุ่ม: Cp = 1.94 | Cpk = 1.89 | Pp = 2.06 | Ppk = 2.01</div>
-          <p className="text-slate-600 dark:text-slate-300">
-            หมายเหตุ: เหลือ 14 กลุ่ม (น้อยกว่า 25 กลุ่ม) จึงต้องรายงานเป็น <strong>ค่าเบื้องต้น (Preliminary)</strong> เท่านั้น
-          </p>
-        </div>
-      )}
-    </div>
-  );
-};
+/* 11. M4L4-S06: Workshop & Solution Animation — 7-step walkthrough, see WorkshopAnimation.tsx (REVIEW batch 3 #30) */
+export const AstM4018WorkshopAnimation: React.FC<{ rows?: WorkshopRow[] }> = ({ rows }) => <WorkshopAnimation rows={rows} />;
 
 /* 12. M4L2-S01: Goalpost vs Taguchi Loss — both views side by side (REVIEW-2026-12-06 batch 2 #14) */
 const LossAxis: React.FC = () => (

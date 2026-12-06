@@ -4,6 +4,8 @@ import type { ModulePayload, ScreenItem } from '../lib/types';
 import { getProgressStore } from '../lib/storage';
 import { InlineMarkdown, MarkdownContent } from './MarkdownContent';
 import { AssetViewer } from './visuals/AssetViewer';
+import { AstM4018WorkshopAnimation } from './visuals/Module4Visuals';
+import type { WorkshopRow } from './visuals/WorkshopAnimation';
 import { Batch2Layout, BATCH2_LAYOUT_SCREENS } from './Batch2Layouts';
 import { FishboneDiagram } from './visuals/FishboneDiagram';
 import {
@@ -69,6 +71,9 @@ const INTERACTIVE_SCREENS = new Set([
   ...Object.keys(KC_SCREEN_LESSONS),
   ...Object.keys(EXAM_SCREEN_IDS),
 ]);
+
+// REVIEW batch 3: theory text + simulator merged into one continuously scrolling page
+const SINGLE_PAGE_LAB_SCREENS = new Set(['M3L2-S04', 'M3L3-S06', 'M3L4-S06', 'M4L3-S08', 'M4L4-S05']);
 
 // Screens that have 2 separate interactive steps
 const TWO_STEP_INTERACTIVE_SCREENS = new Set(['M1L3-S06', 'M1L4-S07']);
@@ -332,6 +337,10 @@ export const ScreenStage: React.FC<Props> = ({ screen, moduleData }) => {
     }
     if (sid === 'M2L2-S01') {
       return [{ id: 'main', label: 'เนื้อหา & Interactive FPY Simulator', kind: 'visual-content' }];
+    }
+    // REVIEW batch 3 #5/#6/#8/#24: same single-segment pattern as M2L2-S01 (content + lab on one scrolling page)
+    if (SINGLE_PAGE_LAB_SCREENS.has(sid)) {
+      return [{ id: 'main', label: 'เนื้อหา & ทดลองจำลอง', kind: 'visual-content' }];
     }
     if (sid === 'M2L3-S03') {
       return [{ id: 'main', label: 'เนื้อหา & เครื่องคำนวณ Z-Score', kind: 'visual-content' }];
@@ -1688,7 +1697,16 @@ export const ScreenStage: React.FC<Props> = ({ screen, moduleData }) => {
                     <RunChart rows={moduleData.workshops.dimensionsAndDefects ?? []} />
                   </div>
                 </div>
-              ) : screen.screenId === 'M2L2-S01' ? (
+              ) : screen.screenId === 'M4L4-S06' ? (
+                <div className="flex w-full min-w-0 flex-col gap-3">
+                  <AstM4018WorkshopAnimation rows={((moduleData.workshops as unknown as { capabilitySubgroups?: WorkshopRow[] } | undefined)?.capabilitySubgroups ?? [])} />
+                  {cleanMarkdown && (
+                    <div className="w-full rounded-lg border border-slate-200 bg-slate-50/90 px-3 py-2 text-xs leading-relaxed [&_p]:!mb-1 [&_ul]:!my-1 [&_li]:!my-0.5">
+                      <MarkdownContent markdown={cleanMarkdown} />
+                    </div>
+                  )}
+                </div>
+              ) : (screen.screenId === 'M2L2-S01' || SINGLE_PAGE_LAB_SCREENS.has(screen.screenId)) ? (
                 <div className="flex flex-col gap-3 w-full">
                   <div className="w-full">
                     <InteractiveRouter screen={screen} moduleData={moduleData} stepIndex={0} />

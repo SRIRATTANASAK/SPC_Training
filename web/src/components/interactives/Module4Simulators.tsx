@@ -258,6 +258,43 @@ const DIAG_CASES = [
   },
 ];
 
+
+/* REVIEW batch 3 #24: Normal curve + LSL/USL graph drawn from the case's own Cp/Cpk/Pp numbers.
+   Spec is normalised to LSL = −1, USL = +1: σ̂ = 1/(3·Cp), σ_overall = 1/(3·Pp), mean = 1 − Cpk/Cp. */
+const DiagGraph: React.FC<{ clue: string }> = ({ clue }) => {
+  const v = (clue.match(/[0-9.]+/g) ?? []).map(Number); // Cp, Cpk, Pp, Ppk
+  const [cp, cpk, pp, ppk] = v;
+  const m = 1 - cpk / cp;
+  const sw = 1 / (3 * cp);
+  const so = 1 / (3 * pp);
+  const X = (u: number) => 180 + u * 100;
+  const path = (sd: number) => {
+    const pts: string[] = [];
+    for (let i = 0; i <= 90; i++) {
+      const u = -1.6 + (3.2 * i) / 90;
+      const y = Math.exp(-0.5 * ((u - m) / sd) ** 2) * (sd ? 1 : 0);
+      pts.push(`${i === 0 ? 'M' : 'L'}${X(u).toFixed(1)} ${(118 - 78 * (sw / sd) * y).toFixed(1)}`);
+    }
+    return pts.join(' ');
+  };
+  return (
+    <svg viewBox="0 0 360 158" className="block h-auto w-full rounded-lg border bg-white" role="img" aria-label={`กราฟ Normal และเส้นสเปก LSL USL ของเคส ${clue}`}>
+      <title>{`กราฟ Normal เทียบสเปก: ${clue}`}</title>
+      <line x1="10" y1="118" x2="350" y2="118" stroke="#94a3b8" />
+      <line x1={X(-1)} y1="20" x2={X(-1)} y2="118" stroke="#dc2626" strokeWidth="2" />
+      <line x1={X(1)} y1="20" x2={X(1)} y2="118" stroke="#dc2626" strokeWidth="2" />
+      <line x1={X(0)} y1="30" x2={X(0)} y2="118" stroke="#0ea5e9" strokeDasharray="3 3" />
+      <text x={X(-1)} y="14" textAnchor="middle" fontSize="14" fontWeight="700" fill="#dc2626">LSL</text>
+      <text x={X(1)} y="14" textAnchor="middle" fontSize="14" fontWeight="700" fill="#dc2626">USL</text>
+      <text x={X(0)} y="132" textAnchor="middle" fontSize="14" fill="#0284c7">Target</text>
+      {pp < cp * 0.9 && <path d={path(so)} fill="none" stroke="#d97706" strokeWidth="2.5" strokeDasharray="5 3" />}
+      <path d={path(sw)} fill="none" stroke="#0d9488" strokeWidth="2.5" />
+      <text x="8" y="152" fontSize="14" fill="#0f766e">— σ ภายในกลุ่ม</text>
+      {pp < cp * 0.9 && <text x="160" y="152" fontSize="14" fill="#b45309">- - σ รวมทุกกลุ่ม (กว้างกว่า)</text>}
+    </svg>
+  );
+};
+
 export const CapabilityDiagnosticMatch: React.FC = () => {
   const [idx, setIdx] = useState(0);
   const [selected, setSelected] = useState<number | null>(null);
@@ -282,6 +319,9 @@ export const CapabilityDiagnosticMatch: React.FC = () => {
       </div>
       <div className="p-3 rounded-lg bg-white dark:bg-slate-800 border font-mono text-xs font-bold text-slate-800 dark:text-slate-100">
         {item.clue}
+      </div>
+      <div className="mx-auto w-full max-w-[520px]">
+        <DiagGraph clue={item.clue} />
       </div>
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
         {item.options.map((opt, i) => (
@@ -311,60 +351,102 @@ export const CapabilityDiagnosticMatch: React.FC = () => {
   );
 };
 
-/* 4. M4L4-S05: Interactive Release Gate Decision Simulator */
+/* 4. M4L4-S05: Interactive Release Gate Decision Simulator (REVIEW-2026-12-06 batch 3 #29)
+   Rules unchanged: target AIAG 1.67 / JEDEC 1.50, value rounded to 2 decimals, 25 subgroups.
+   Verdicts: ผ่าน (release) · กัก (hold: cannot conclude yet) · ปฏิเสธ (reject: stable but below target). */
 export const ReleaseGateSimulator: React.FC = () => {
   const [industry, setIndustry] = useState<'AIAG' | 'JEDEC'>('AIAG');
   const [stable, setStable] = useState(true);
   const [subgroups, setSubgroups] = useState(25);
   const [cpk, setCpk] = useState(1.72);
 
-  const target = industry === 'AIAG' ? 1.67 : 1.50;
+  const target = industry === 'AIAG' ? 1.67 : 1.5;
+  const idx = industry === 'AIAG' ? 'Cpk' : 'Ppk';
   const cpkRounded = Math.round(cpk * 100) / 100;
-  let decision = 'ผ่าน (Approve Release)';
-  let color = 'bg-emerald-100 text-emerald-800 border-emerald-400';
+  const okCap = cpkRounded >= target;
+  const okN = subgroups >= 25;
+  const margin = cpkRounded - target;
 
+  let verdict: 'pass' | 'hold' | 'reject' = 'pass';
+  const reasons: string[] = [];
   if (!stable) {
-    decision = 'ไม่ผ่าน — Control Chart ยังไม่เสถียร ต้องแก้ Special Cause ก่อน';
-    color = 'bg-rose-100 text-rose-800 border-rose-400';
-  } else if (cpkRounded < target) {
-    decision = `ไม่ผ่าน — ค่า ${cpkRounded.toFixed(2)} ต่ำกว่าเกณฑ์โรงงาน (${target.toFixed(2)}) ต้องทำ Containment`;
-    color = 'bg-rose-100 text-rose-800 border-rose-400';
-  } else if (subgroups < 25) {
-    decision = `ผ่านชั่วคราว (Preliminary) — ค่า ${cpkRounded.toFixed(2)} ≥ ${target.toFixed(2)} แต่กลุ่มย่อย < 25`;
-    color = 'bg-amber-100 text-amber-800 border-amber-400';
+    verdict = 'hold';
+    reasons.push('Control Chart ยังไม่เสถียร (มีจุดหลุดเส้น) จึงยังสรุปความสามารถไม่ได้ ต้องหา Special Cause ก่อน');
+  } else if (!okCap) {
+    verdict = 'reject';
+  } else if (!okN) {
+    verdict = 'hold';
   }
+  reasons.push(
+    okCap
+      ? `${idx} = ${cpkRounded.toFixed(2)} ≥ เกณฑ์ ${industry} ${target.toFixed(2)} (เกินเกณฑ์ ${margin.toFixed(2)})`
+      : `${idx} = ${cpkRounded.toFixed(2)} < เกณฑ์ ${industry} ${target.toFixed(2)} (ขาดอีก ${Math.abs(margin).toFixed(2)})`
+  );
+  reasons.push(
+    okN
+      ? `กลุ่มย่อย ${subgroups} ≥ 25 เพียงพอสำหรับสรุปผลถาวร`
+      : `กลุ่มย่อย ${subgroups} < 25 เป็นได้เพียงค่าเบื้องต้น (Preliminary) ต้องเก็บข้อมูลเพิ่ม`
+  );
+  const next =
+    verdict === 'pass'
+      ? 'ลงนามปล่อยงานได้'
+      : verdict === 'hold'
+        ? 'กักล็อตไว้ก่อน: แก้สาเหตุ/เก็บข้อมูลเพิ่มแล้วตัดสินใหม่'
+        : 'ไม่ปล่อยงาน: ทำ Containment และปรับปรุงกระบวนการก่อนศึกษาใหม่';
+  const tone = {
+    pass: ['ผ่าน', 'border-emerald-500 bg-emerald-50 text-emerald-900', '✅'],
+    hold: ['กัก', 'border-amber-500 bg-amber-50 text-amber-900', '⏸'],
+    reject: ['ปฏิเสธ', 'border-rose-500 bg-rose-50 text-rose-900', '⛔'],
+  }[verdict];
 
   return (
-    <div className="rounded-xl border border-teal-500/40 bg-slate-50 dark:bg-slate-900/70 p-4 space-y-3">
-      <h4 className="text-sm font-bold text-teal-700 dark:text-teal-300">
-        Release Gate Decision Simulator (เกณฑ์โรงงาน)
-      </h4>
-      <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs">
+    <div className="min-w-0 space-y-3 rounded-xl border border-teal-500/40 bg-slate-50 p-3 sm:p-4 dark:bg-slate-900/70" data-release-gate>
+      <div className="flex flex-wrap items-center gap-2 text-xs" data-release-nav>
+        <span className="rounded-full border border-slate-300 bg-white px-2.5 py-1 text-slate-700">
+          ← ต่อจากหน้า M4L4-S04: Cpk ของ JEDEC เทียบ AIAG
+        </span>
+        <span className="rounded-full border border-slate-300 bg-white px-2.5 py-1 text-slate-700">
+          หน้าถัดไป → M4L4-S06: Workshop คำนวณจากข้อมูลจริง
+        </span>
+      </div>
+      <h4 className="text-sm font-bold text-teal-700 dark:text-teal-300">Release Gate: ตัดสินใจปล่อยงานจริงตามเกณฑ์โรงงาน</h4>
+      <p className="text-xs leading-relaxed text-slate-700 dark:text-slate-200">
+        สถานการณ์: คุณเป็นวิศวกรปล่อยงาน ล็อตรอ sign-off อยู่ ใช้ผล Process Study ที่ได้ตัดสินว่าจะ <strong>ผ่าน</strong> ปล่อยงาน, <strong>กัก</strong> ไว้ก่อน หรือ <strong>ปฏิเสธ</strong> ปรับค่าด้านล่างแล้วดูเหตุผลที่คำนวณได้
+      </p>
+      <div className="grid grid-cols-2 gap-2 text-xs sm:grid-cols-4">
         <label className="block">
           <span>อุตสาหกรรม</span>
-          <select value={industry} onChange={(e) => setIndustry(e.target.value as 'AIAG' | 'JEDEC')} className="mt-1 w-full rounded border px-2 py-1 bg-white dark:bg-slate-800">
+          <select aria-label="เลือกเกณฑ์อุตสาหกรรม" value={industry} onChange={(e) => setIndustry(e.target.value as 'AIAG' | 'JEDEC')} className="mt-1 w-full rounded border bg-white px-2 py-1.5 dark:bg-slate-800">
             <option value="AIAG">AIAG (≥ 1.67)</option>
             <option value="JEDEC">JEDEC (≥ 1.50)</option>
           </select>
         </label>
         <label className="block">
           <span>Control Chart</span>
-          <select value={stable ? 'yes' : 'no'} onChange={(e) => setStable(e.target.value === 'yes')} className="mt-1 w-full rounded border px-2 py-1 bg-white dark:bg-slate-800">
+          <select aria-label="สถานะ Control Chart" value={stable ? 'yes' : 'no'} onChange={(e) => setStable(e.target.value === 'yes')} className="mt-1 w-full rounded border bg-white px-2 py-1.5 dark:bg-slate-800">
             <option value="yes">Stable (นิ่ง)</option>
             <option value="no">Unstable (หลุด)</option>
           </select>
         </label>
         <label className="block">
           <span>จำนวนกลุ่มย่อย</span>
-          <input type="number" min="1" max="100" value={subgroups} onChange={(e) => setSubgroups(parseInt(e.target.value, 10) || 1)} className="mt-1 w-full rounded border px-2 py-1 bg-white dark:bg-slate-800" />
+          <input aria-label="จำนวนกลุ่มย่อย" type="number" min="1" max="100" value={subgroups} onChange={(e) => setSubgroups(parseInt(e.target.value, 10) || 1)} className="mt-1 w-full rounded border bg-white px-2 py-1.5 dark:bg-slate-800" />
         </label>
         <label className="block">
-          <span>ค่า {industry === 'AIAG' ? 'Cpk' : 'Ppk'}</span>
-          <input type="number" step="0.01" value={cpk} onChange={(e) => setCpk(parseFloat(e.target.value) || 0)} className="mt-1 w-full rounded border px-2 py-1 bg-white dark:bg-slate-800" />
+          <span>ค่า {idx}</span>
+          <input aria-label={`ค่า ${idx}`} type="number" step="0.01" value={cpk} onChange={(e) => setCpk(parseFloat(e.target.value) || 0)} className="mt-1 w-full rounded border bg-white px-2 py-1.5 dark:bg-slate-800" />
         </label>
       </div>
-      <div className={`p-3 rounded-lg border text-xs font-bold ${color}`}>
-        ผลการตัดสิน: {decision}
+      <div className={`rounded-lg border-2 p-3 ${tone[1]}`} data-verdict={verdict} aria-live="polite">
+        <div className="text-base font-extrabold">
+          {tone[2]} ผลการตัดสิน: {tone[0]}
+        </div>
+        <ul className="mt-1.5 list-disc space-y-0.5 pl-5 text-xs leading-relaxed sm:text-sm">
+          {reasons.map((r) => (
+            <li key={r}>{r}</li>
+          ))}
+        </ul>
+        <div className="mt-1.5 text-xs font-bold sm:text-sm">ขั้นต่อไป: {next}</div>
       </div>
     </div>
   );
