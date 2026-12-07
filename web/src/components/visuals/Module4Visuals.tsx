@@ -918,6 +918,5 @@ export const AstM4019CapabilityIndices: React.FC = () => (
     <div className="text-[11px] text-slate-700 dark:text-slate-300 sm:text-xs">
       n = ขนาดตัวอย่าง · {withBars('X̄')} = ค่าเฉลี่ย · {withBars('X̿')} = grand average · {withBars('R̄')} = ค่าเฉลี่ยพิสัย · {withBars('s̄')} = ค่าเฉลี่ย SD · <Hat c="σ" /><sub>x</sub> = sigma ประมาณของกระบวนการ · <Hat c="σ" /><sub>x̄</sub> = sigma ประมาณของค่าเฉลี่ยตัวอย่าง
     </div>
-    <p className="text-xs font-semibold text-slate-600 dark:text-slate-300 sm:text-sm" data-source>ที่มา: Capability Metrics.pdf p.48 (Cypress Statistical Analysis Guidelines, Appendix D)</p>
   </div>
 );
