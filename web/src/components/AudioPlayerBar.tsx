@@ -509,7 +509,15 @@ export const AudioPlayerBar: React.FC<MasterAudioPlayerBarProps> = ({
               onPlayStateChange?.(false);
             }
           }}
-          onError={() => {
+          onError={(e) => {
+            const el = e.currentTarget;
+            if (Number.isFinite(el.duration) && el.duration > 0 && el.currentTime > 0) {
+              saveAudioPosition(screenId, el.currentTime, el.duration);
+            }
+            dragRef.current.active = false;
+            dragRef.current.wasPlaying = false;
+            setDragValue(null);
+            setAudioStatus('loading');
             setDuration(0);
             setPlaying(false);
             onPlayStateChange?.(false);
