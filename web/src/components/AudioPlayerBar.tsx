@@ -4,6 +4,55 @@ import type { VoiceoverTrack } from '../lib/types';
 import { progressStore } from '../lib/storage';
 import { withBase } from '../lib/base';
 import { InlineMarkdown } from './MarkdownContent';
+import { SeekBar, type AudioStatus } from './SeekBar';
+import { getAudioCueRatios } from '../lib/audioCues';
+
+const AUDIO_POSITIONS_KEY = 'spc_audio_positions_v1';
+const SPEEDS: readonly (1 | 1.25 | 1.5 | 2)[] = [1, 1.25, 1.5, 2];
+
+function readAudioPositions(): Record<string, number> {
+  try {
+    const raw = localStorage.getItem(AUDIO_POSITIONS_KEY);
+    if (!raw) return {};
+    const parsed = JSON.parse(raw);
+    return parsed && typeof parsed === 'object' ? parsed : {};
+  } catch {
+    return {};
+  }
+}
+
+function loadSavedPosition(screenId: string): number {
+  const map = readAudioPositions();
+  const val = map[screenId];
+  return typeof val === 'number' && Number.isFinite(val) && val > 0 ? val : 0;
+}
+
+function saveAudioPosition(screenId: string, seconds: number, duration: number): void {
+  if (!Number.isFinite(duration) || duration <= 0) return;
+  try {
+    const map = readAudioPositions();
+    if (duration - seconds < 3) {
+      delete map[screenId];
+    } else {
+      map[screenId] = Math.max(0, Math.round(seconds * 100) / 100);
+    }
+    localStorage.setItem(AUDIO_POSITIONS_KEY, JSON.stringify(map));
+  } catch {
+    // ignore storage errors
+  }
+}
+
+function clearSavedPosition(screenId: string): void {
+  try {
+    const map = readAudioPositions();
+    if (screenId in map) {
+      delete map[screenId];
+      localStorage.setItem(AUDIO_POSITIONS_KEY, JSON.stringify(map));
+    }
+  } catch {
+    // ignore storage errors
+  }
+}
 
 /**
  * Master Template Props สำหรับ AudioPlayerBar
@@ -49,11 +98,23 @@ export const AudioPlayerBar: React.FC<MasterAudioPlayerBarProps> = ({
   rightSlot,
 }) => {
   const audioRef = useRef<HTMLAudioElement | null>(null);
-  const playPromiseRef = useRef<Promise<void> | null>(null);
+  const playIntentRef = useRef(0);
+  const dragRef = useRef<{ active: boolean; wasPlaying: boolean; lastWrite: number }>({
+    active: false,
+    wasPlaying: false,
+    lastWrite: 0,
+  });
+  const lastSavedAtRef = useRef(0);
+  const appliedResumeRef = useRef<string | null>(null);
   const [playing, setPlaying] = useState(false);
-  const [hasMp3, setHasMp3] = useState<boolean>(() => Boolean(voiceover?.audioFile));
+  const [audioStatus, setAudioStatus] = useState<AudioStatus>(() =>
+    voiceover?.audioFile ? 'loading' : 'missing'
+  );
+  const [currentTime, setCurrentTime] = useState(0);
+  const [duration, setDuration] = useState(0);
+  const [dragValue, setDragValue] = useState<number | null>(null);
   const [autoplayBlocked, setAutoplayBlocked] = useState(false);
-  const [speed, setSpeed] = useState<1 | 1.25>(1);
+  const [speed, setSpeed] = useState<1 | 1.25 | 1.5 | 2>(1);
   const [captionLang, setCaptionLang] = useState<'th' | 'en'>('th');
   const [showCaptions, setShowCaptions] = useState(true);
   const [autoPlay, setAutoPlay] = useState(true);
@@ -92,19 +153,19 @@ export const AudioPlayerBar: React.FC<MasterAudioPlayerBarProps> = ({
     el.volume = volume;
     el.muted = muted;
 
+    const intent = ++playIntentRef.current;
     const promise = el.play();
-    playPromiseRef.current = promise;
 
     promise
       .then(() => {
-        if (playPromiseRef.current === promise) {
+        if (playIntentRef.current === intent) {
           setPlaying(true);
           setAutoplayBlocked(false);
           onPlayStateChange?.(true);
         }
       })
       .catch((err: unknown) => {
-        if (playPromiseRef.current === promise) {
+        if (playIntentRef.current === intent) {
           setPlaying(false);
           onPlayStateChange?.(false);
           // หากเบราว์เซอร์บล็อก Autoplay เนื่องจากยังไม่มี User Gesture
@@ -115,66 +176,101 @@ export const AudioPlayerBar: React.FC<MasterAudioPlayerBarProps> = ({
       });
   };
 
-  // ฟังก์ชันหยุดเล่นเสียงชั่วคราวอย่างปลอดภัย (ป้องกัน AbortError)
+  // ฟังก์ชันหยุดเล่นเสียงชั่วคราวแบบ synchronous (ป้องกัน race condition)
   const pausePlayback = () => {
-    if (!audioRef.current) return;
-    if (playPromiseRef.current) {
-      playPromiseRef.current
-        .then(() => {
-          audioRef.current?.pause();
-          setPlaying(false);
-          onPlayStateChange?.(false);
-        })
-        .catch(() => {
-          // ละเว้นกรณี play promise ถูกปฏิเสธ
-          audioRef.current?.pause();
-          setPlaying(false);
-          onPlayStateChange?.(false);
-        });
-    } else {
-      audioRef.current.pause();
-      setPlaying(false);
-      onPlayStateChange?.(false);
+    const el = audioRef.current;
+    if (!el) return;
+    playIntentRef.current++;
+    el.pause();
+    setPlaying(false);
+    onPlayStateChange?.(false);
+    if (audioStatus === 'ready' && Number.isFinite(el.duration) && el.duration > 0) {
+      saveAudioPosition(screenId, el.currentTime, el.duration);
+    }
+  };
+
+  const applyMetadataAndResume = (el: HTMLAudioElement) => {
+    if (!Number.isFinite(el.duration) || el.duration <= 0) return;
+    setDuration(el.duration);
+    setAudioStatus('ready');
+
+    if (appliedResumeRef.current !== screenId) {
+      appliedResumeRef.current = screenId;
+      const savedPos = loadSavedPosition(screenId);
+      if (savedPos > 0 && savedPos < el.duration - 0.25) {
+        el.currentTime = savedPos;
+        setCurrentTime(savedPos);
+        onTimeUpdate?.(savedPos, el.duration);
+      }
+      if (hydrated && autoPlay) {
+        startPlayback(el);
+      }
     }
   };
 
   // จัดการโหลดและเล่นเสียงเมื่อเปลี่ยนหน้าจอหรือเมื่อ Hydrated สำเร็จ
   useEffect(() => {
+    playIntentRef.current++;
+    dragRef.current.active = false;
+    dragRef.current.wasPlaying = false;
+    setDragValue(null);
     setPlaying(false);
     setAutoplayBlocked(false);
+    setCurrentTime(0);
+    setDuration(0);
+    appliedResumeRef.current = null;
+    lastSavedAtRef.current = 0;
 
     if (!voiceover?.audioFile) {
-      setHasMp3(false);
+      setAudioStatus('missing');
       return;
     }
 
-    setHasMp3(true);
+    setAudioStatus('loading');
 
-    if (audioRef.current) {
-      audioRef.current.playbackRate = speed;
-      audioRef.current.volume = volume;
-      audioRef.current.muted = muted;
-      audioRef.current.currentTime = 0;
-      audioRef.current.load();
-
-      if (hydrated && autoPlay) {
-        startPlayback(audioRef.current);
+    const el = audioRef.current;
+    if (el) {
+      el.playbackRate = speed;
+      el.volume = volume;
+      el.muted = muted;
+      if (el.readyState >= 1 && Number.isFinite(el.duration) && el.duration > 0) {
+        applyMetadataAndResume(el);
+      } else {
+        el.load();
       }
     }
   }, [screenId, voiceover?.audioFile, hydrated]);
 
-  // ปลดล็อกเสียงอัตโนมัติทันทีเมื่อผู้ใช้แตะหรือคลิกที่ใดก็ได้บนหน้าจอ (แก้ปัญหา Autoplay Policy ของเบราว์เซอร์)
+  // บันทึกตำแหน่งเสียงเมื่อปิด/เปลี่ยนหน้า
+  useEffect(() => {
+    const handlePageHide = () => {
+      const el = audioRef.current;
+      if (el && audioStatus === 'ready' && Number.isFinite(el.duration) && el.duration > 0) {
+        saveAudioPosition(screenId, el.currentTime, el.duration);
+      }
+    };
+    window.addEventListener('pagehide', handlePageHide);
+    return () => window.removeEventListener('pagehide', handlePageHide);
+  }, [screenId, audioStatus]);
+
+  // ปลดล็อกเสียงอัตโนมัติทันทีเมื่อผู้ใช้แตะหรือคลิกที่ใดก็ได้บนหน้าจอ (ยกเว้นแถบ seek)
   useEffect(() => {
     if (!autoplayBlocked || !autoPlay) return;
 
-    const handleUnlockInteraction = () => {
+    const handleUnlockInteraction = (e: Event) => {
+      const target = e.target as HTMLElement | null;
+      if (target?.closest('[data-seek-row="true"]')) return;
+
+      window.removeEventListener('pointerdown', handleUnlockInteraction, { capture: true });
+      window.removeEventListener('keydown', handleUnlockInteraction, { capture: true });
+
       if (audioRef.current && audioRef.current.paused) {
         startPlayback(audioRef.current);
       }
     };
 
-    window.addEventListener('pointerdown', handleUnlockInteraction, { once: true, capture: true });
-    window.addEventListener('keydown', handleUnlockInteraction, { once: true, capture: true });
+    window.addEventListener('pointerdown', handleUnlockInteraction, { capture: true });
+    window.addEventListener('keydown', handleUnlockInteraction, { capture: true });
 
     return () => {
       window.removeEventListener('pointerdown', handleUnlockInteraction, { capture: true });
@@ -183,12 +279,77 @@ export const AudioPlayerBar: React.FC<MasterAudioPlayerBarProps> = ({
   }, [autoplayBlocked, autoPlay, speed, volume, muted]);
 
   const togglePlay = () => {
-    if (!hasMp3 || !audioRef.current) return;
+    if (audioStatus !== 'ready' || !audioRef.current) return;
     if (playing) {
       pausePlayback();
     } else {
       startPlayback(audioRef.current);
     }
+  };
+
+  const handleSeekStart = () => {
+    const el = audioRef.current;
+    if (!el || audioStatus !== 'ready') return;
+    dragRef.current.active = true;
+    dragRef.current.wasPlaying = !el.paused;
+    if (!el.paused) {
+      playIntentRef.current++;
+      el.pause();
+    }
+  };
+
+  const handleSeekInput = (val: number) => {
+    if (audioStatus !== 'ready') return;
+    setDragValue(val);
+    const now = performance.now();
+    if (now - dragRef.current.lastWrite >= 100) {
+      dragRef.current.lastWrite = now;
+      const el = audioRef.current;
+      if (el) {
+        el.currentTime = val;
+        onTimeUpdate?.(val, el.duration || 0);
+      }
+    }
+  };
+
+  const handleSeekEnd = (val: number) => {
+    const el = audioRef.current;
+    if (!el || audioStatus !== 'ready') return;
+    const dur = Number.isFinite(el.duration) ? el.duration : duration;
+    const target = Math.max(0, Math.min(dur, val));
+    const wasPlaying = dragRef.current.wasPlaying;
+    dragRef.current.active = false;
+    dragRef.current.wasPlaying = false;
+    setDragValue(null);
+
+    el.currentTime = target;
+    setCurrentTime(target);
+    onTimeUpdate?.(target, dur);
+    saveAudioPosition(screenId, target, dur);
+
+    if (wasPlaying && target < dur - 0.25) {
+      startPlayback(el);
+    }
+  };
+
+  const handleSeekStep = (deltaSeconds: number) => {
+    const el = audioRef.current;
+    if (!el || audioStatus !== 'ready') return;
+    const dur = Number.isFinite(el.duration) ? el.duration : duration;
+    const target = Math.max(0, Math.min(dur, el.currentTime + deltaSeconds));
+    el.currentTime = target;
+    setCurrentTime(target);
+    onTimeUpdate?.(target, dur);
+    saveAudioPosition(screenId, target, dur);
+  };
+
+  const handleRestart = () => {
+    const el = audioRef.current;
+    clearSavedPosition(screenId);
+    if (!el) return;
+    el.currentTime = 0;
+    setCurrentTime(0);
+    onTimeUpdate?.(0, el.duration || 0);
   };
 
   /**
@@ -242,7 +403,8 @@ export const AudioPlayerBar: React.FC<MasterAudioPlayerBarProps> = ({
   };
 
   const handleSpeedToggle = () => {
-    const nextSpeed: 1 | 1.25 = speed === 1 ? 1.25 : 1;
+    const idx = SPEEDS.indexOf(speed);
+    const nextSpeed = SPEEDS[(idx + 1) % SPEEDS.length];
     setSpeed(nextSpeed);
     if (audioRef.current) {
       audioRef.current.playbackRate = nextSpeed;
@@ -271,7 +433,11 @@ export const AudioPlayerBar: React.FC<MasterAudioPlayerBarProps> = ({
   const handleEnded = () => {
     setPlaying(false);
     onPlayStateChange?.(false);
+    clearSavedPosition(screenId);
   };
+
+  const cueRatios = getAudioCueRatios(screenId, duration);
+  const displayTime = dragValue ?? currentTime;
 
   const captionText =
     captionLang === 'th' ? voiceover?.displayScriptTh || voiceover?.ttsCleanTh : voiceover?.enReference;
@@ -286,25 +452,49 @@ export const AudioPlayerBar: React.FC<MasterAudioPlayerBarProps> = ({
           ref={audioRef}
           src={withBase(voiceover.audioFile)}
           onEnded={handleEnded}
-          onTimeUpdate={(e) =>
-            onTimeUpdate?.(e.currentTarget.currentTime, e.currentTarget.duration || 0)
-          }
+          onLoadedMetadata={(e) => applyMetadataAndResume(e.currentTarget)}
+          onTimeUpdate={(e) => {
+            const t = e.currentTarget.currentTime;
+            const dur = e.currentTarget.duration || 0;
+            if (!dragRef.current.active) {
+              setCurrentTime(t);
+            }
+            onTimeUpdate?.(t, dur);
+            const now = performance.now();
+            if (audioStatus === 'ready' && dur > 0 && now - lastSavedAtRef.current >= 5000) {
+              lastSavedAtRef.current = now;
+              saveAudioPosition(screenId, t, dur);
+            }
+          }}
+          onSeeked={(e) => {
+            const t = e.currentTarget.currentTime;
+            const dur = e.currentTarget.duration || 0;
+            if (!dragRef.current.active) {
+              setCurrentTime(t);
+            }
+            onTimeUpdate?.(t, dur);
+          }}
           onPlay={() => {
             setPlaying(true);
             setAutoplayBlocked(false);
             onPlayStateChange?.(true);
           }}
           onPause={() => {
-            setPlaying(false);
-            onPlayStateChange?.(false);
+            if (!dragRef.current.active) {
+              setPlaying(false);
+              onPlayStateChange?.(false);
+            }
           }}
           onError={() => {
-            setHasMp3(false);
+            setAudioStatus('missing');
+            setDuration(0);
             setPlaying(false);
             onPlayStateChange?.(false);
           }}
-          onCanPlay={() => {
-            setHasMp3(true);
+          onCanPlay={(e) => {
+            if (audioStatus !== 'ready' && Number.isFinite(e.currentTarget.duration) && e.currentTarget.duration > 0) {
+              applyMetadataAndResume(e.currentTarget);
+            }
           }}
           preload="auto"
         />
@@ -326,7 +516,7 @@ export const AudioPlayerBar: React.FC<MasterAudioPlayerBarProps> = ({
           <button
             type="button"
             onClick={togglePlay}
-            disabled={!hasMp3}
+            disabled={audioStatus !== 'ready'}
             className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-white transition ${
               autoplayBlocked
                 ? 'bg-amber-500 hover:bg-amber-400 ring-2 ring-amber-300 animate-pulse'
@@ -455,7 +645,7 @@ export const AudioPlayerBar: React.FC<MasterAudioPlayerBarProps> = ({
           <button
             type="button"
             onClick={handleSpeedToggle}
-            title="ปรับความเร็วการเล่นเสียง (1x หรือ 1.25x)"
+            title="ปรับความเร็วการเล่นเสียง (1x / 1.25x / 1.5x / 2x)"
             className="flex h-6 items-center rounded border border-slate-700 bg-slate-800 px-2 text-[11px] font-bold text-slate-200 hover:bg-slate-700 shrink-0"
           >
             {speed}x
@@ -487,6 +677,20 @@ export const AudioPlayerBar: React.FC<MasterAudioPlayerBarProps> = ({
           </button>
         </div>
       </div>
+
+      {/* Seek Bar Row (above caption strip) */}
+      <SeekBar
+        currentTime={displayTime}
+        duration={duration}
+        status={audioStatus}
+        cueRatios={cueRatios}
+        onSeekStart={handleSeekStart}
+        onSeekInput={handleSeekInput}
+        onSeekEnd={handleSeekEnd}
+        onStep={handleSeekStep}
+        onTogglePlay={togglePlay}
+        onRestart={handleRestart}
+      />
 
       {/* Row 3: Caption Strip Directly Below Top Bar */}
       {showCaptions && captionText && (

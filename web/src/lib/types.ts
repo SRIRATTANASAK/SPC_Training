@@ -98,7 +98,7 @@ export interface CourseProgressState {
   captionLang: 'th' | 'en';
   showCaptions: boolean;
   autoPlay: boolean;
-  audioSpeed: 1 | 1.25;
+  audioSpeed: 1 | 1.25 | 1.5 | 2;
   audioVolume?: number;
   audioMuted?: boolean;
 }
