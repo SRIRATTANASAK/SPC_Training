@@ -1615,7 +1615,7 @@ export const ScreenStage: React.FC<Props> = ({ screen, moduleData }) => {
               ) : screen.screenId === 'M1L3-S03' ? (
                 <ModeVisualCard />
               ) : screen.screenId === 'M1L3-S04' ? (
-                <DispersionUnifiedCard />
+                <DispersionUnifiedCard audioTime={audioTime} />
               ) : screen.screenId === 'M1L3-S05' ? (
                 <div className="flex h-full min-h-0 w-full flex-col gap-3">
                   {cleanMarkdown && (

@@ -1,4 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
+import { AUDIO_CUES_SECONDS } from '../../lib/audioCues';
 import { InlineMarkdown } from '../MarkdownContent';
 import type { DimensionDefectRow } from '../../lib/types';
 
@@ -238,10 +239,11 @@ export const ModeVisualCard: React.FC = () => {
 // =============================================================
 /* REVIEW #1 helpers: true normal curve in σ units (z), x: 160 ± 42 per σ */
 // Real cue times from word timings of AUD-M1L3-S04.mp3 (faster-whisper; D:\OpenBot\_Team	asks\REVIEW-2026-12-06udio_timings_m1l3s04.json)
+const M1L3_S04_CUES = AUDIO_CUES_SECONDS['M1L3-S04'];
 const SIGMA_CUES = [
-  { k: 1 as const, start: 40.62 },
-  { k: 2 as const, start: 44.42 },
-  { k: 3 as const, start: 47.28 },
+  { k: 1 as const, start: M1L3_S04_CUES[0] },
+  { k: 2 as const, start: M1L3_S04_CUES[1] },
+  { k: 3 as const, start: M1L3_S04_CUES[2] },
 ];
 const cueAt = (t: number): 1 | 2 | 3 | null => {
   let c: 1 | 2 | 3 | null = null;
@@ -275,25 +277,18 @@ const sigmaArea = (a: number, b: number) => {
   return pts.join(' ');
 };
 
-export const DispersionUnifiedCard: React.FC = () => {
+export const DispersionUnifiedCard: React.FC<{ audioTime?: number }> = ({
+  audioTime = 0,
+}) => {
   const [activeSigma, setActiveSigma] = useState<1 | 2 | 3>(3);
   // REVIEW #1/#2: the band follows the real narration cues (SIGMA_CUES); without audio it stays on ±3σ.
   const lastCue = useRef<1 | 2 | 3 | null>(null);
   useEffect(() => {
-    // media events do not bubble: capture them on document so a re-mounted <audio> is still seen
-    const onTime = (e: Event) => {
-      const el = e.target as HTMLElement | null;
-      if (!el || el.tagName !== 'AUDIO') return;
-      const cue = cueAt((el as HTMLAudioElement).currentTime);
-      if (cue === lastCue.current) return; // same cue: do not fight a manual click
-      lastCue.current = cue;
-      if (cue !== null) setActiveSigma(cue);
-    };
-    document.addEventListener('timeupdate', onTime, true);
-    return () => {
-      document.removeEventListener('timeupdate', onTime, true);
-    };
-  }, []);
+    const cue = cueAt(audioTime);
+    if (cue === lastCue.current) return; // same cue: do not fight a manual click
+    lastCue.current = cue;
+    setActiveSigma(cue ?? 3);
+  }, [audioTime]);
   // Dataset calculation (fixed normal data set)
   const data = [49.99, 50.00, 50.00, 50.01, 50.02];
   const mean = data.reduce((a, b) => a + b, 0) / data.length;
