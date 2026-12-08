@@ -288,6 +288,7 @@ export const AudioPlayerBar: React.FC<MasterAudioPlayerBarProps> = ({
   };
 
   const handleSeekStart = () => {
+    if (dragRef.current.active) return;
     const el = audioRef.current;
     if (!el || audioStatus !== 'ready') return;
     dragRef.current.active = true;
@@ -299,16 +300,23 @@ export const AudioPlayerBar: React.FC<MasterAudioPlayerBarProps> = ({
   };
 
   const handleSeekInput = (val: number) => {
-    if (audioStatus !== 'ready') return;
+    const el = audioRef.current;
+    if (!el || audioStatus !== 'ready') return;
+    if (!dragRef.current.active) {
+      const dur = Number.isFinite(el.duration) ? el.duration : duration;
+      const target = Math.max(0, Math.min(dur, val));
+      el.currentTime = target;
+      setCurrentTime(target);
+      onTimeUpdate?.(target, dur);
+      saveAudioPosition(screenId, target, dur);
+      return;
+    }
     setDragValue(val);
     const now = performance.now();
     if (now - dragRef.current.lastWrite >= 100) {
       dragRef.current.lastWrite = now;
-      const el = audioRef.current;
-      if (el) {
-        el.currentTime = val;
-        onTimeUpdate?.(val, el.duration || 0);
-      }
+      el.currentTime = val;
+      onTimeUpdate?.(val, el.duration || 0);
     }
   };
 
@@ -329,7 +337,18 @@ export const AudioPlayerBar: React.FC<MasterAudioPlayerBarProps> = ({
 
     if (wasPlaying && target < dur - 0.25) {
       startPlayback(el);
+    } else if (wasPlaying) {
+      setPlaying(false);
+      onPlayStateChange?.(false);
     }
+  };
+
+  const handleRetry = () => {
+    const el = audioRef.current;
+    if (!el || !voiceover?.audioFile) return;
+    appliedResumeRef.current = null;
+    setAudioStatus('loading');
+    el.load();
   };
 
   const handleSeekStep = (deltaSeconds: number) => {
@@ -486,7 +505,7 @@ export const AudioPlayerBar: React.FC<MasterAudioPlayerBarProps> = ({
             }
           }}
           onError={() => {
-            setAudioStatus('missing');
+            setAudioStatus('error');
             setDuration(0);
             setPlaying(false);
             onPlayStateChange?.(false);
@@ -690,6 +709,7 @@ export const AudioPlayerBar: React.FC<MasterAudioPlayerBarProps> = ({
         onStep={handleSeekStep}
         onTogglePlay={togglePlay}
         onRestart={handleRestart}
+        onRetry={handleRetry}
       />
 
       {/* Row 3: Caption Strip Directly Below Top Bar */}

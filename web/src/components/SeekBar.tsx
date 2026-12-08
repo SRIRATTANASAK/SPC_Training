@@ -1,7 +1,7 @@
 import React, { useRef } from 'react';
 import { RotateCcw } from 'lucide-react';
 
-export type AudioStatus = 'loading' | 'ready' | 'missing';
+export type AudioStatus = 'loading' | 'ready' | 'missing' | 'error';
 
 export interface SeekBarProps {
   currentTime: number;
@@ -14,6 +14,7 @@ export interface SeekBarProps {
   onStep: (deltaSeconds: number) => void;
   onTogglePlay: () => void;
   onRestart: () => void;
+  onRetry: () => void;
 }
 
 export function formatTime(seconds: number): string {
@@ -43,12 +44,15 @@ export const SeekBar: React.FC<SeekBarProps> = ({
   onStep,
   onTogglePlay,
   onRestart,
+  onRetry,
 }) => {
   const rangeRef = useRef<HTMLInputElement | null>(null);
+  const pointerActiveRef = useRef(false);
   const isReady = status === 'ready' && Number.isFinite(duration) && duration > 0;
   const clampedTime = isReady ? Math.max(0, Math.min(duration, currentTime)) : 0;
 
   const handleKeyDown = (e: React.KeyboardEvent<HTMLDivElement>) => {
+    if (e.altKey || e.ctrlKey || e.metaKey) return;
     const target = e.target as HTMLElement | null;
     if (!target) return;
 
@@ -76,6 +80,35 @@ export const SeekBar: React.FC<SeekBarProps> = ({
       onSeekEnd(0);
     }
   };
+
+  if (status === 'error') {
+    return (
+      <div
+        data-seek-row="true"
+        className="flex min-h-[32px] w-full items-center justify-center gap-2 border-t border-slate-800 bg-slate-900/95 px-2 sm:px-4 py-1 text-slate-400"
+      >
+        <input
+          type="range"
+          min={0}
+          max={0}
+          value={0}
+          disabled
+          aria-label="แถบเลื่อนเวลาเสียงบรรยาย (โหลดเสียงไม่สำเร็จ)"
+          className="h-1.5 w-24 sm:w-40 accent-slate-600 bg-slate-800 rounded-lg opacity-40 cursor-not-allowed"
+        />
+        <span className="text-[11px] font-medium text-rose-300">
+          โหลดเสียงไม่สำเร็จ
+        </span>
+        <button
+          type="button"
+          onClick={onRetry}
+          className="flex min-h-[24px] items-center justify-center rounded border border-slate-700 bg-slate-800 px-2 text-[10px] font-bold text-slate-200 hover:bg-slate-700 transition"
+        >
+          ลองใหม่
+        </button>
+      </div>
+    );
+  }
 
   if (status === 'missing') {
     return (
@@ -131,6 +164,7 @@ export const SeekBar: React.FC<SeekBarProps> = ({
           aria-valuetext={`${formatThaiAriaTime(clampedTime)} จาก ${formatThaiAriaTime(isReady ? duration : 0)}`}
           onPointerDown={() => {
             if (!isReady) return;
+            pointerActiveRef.current = true;
             onSeekStart();
           }}
           onInput={(e) => {
@@ -142,15 +176,18 @@ export const SeekBar: React.FC<SeekBarProps> = ({
             onSeekInput(parseFloat(e.target.value));
           }}
           onPointerUp={(e) => {
-            if (!isReady) return;
+            if (!isReady || !pointerActiveRef.current) return;
+            pointerActiveRef.current = false;
             onSeekEnd(parseFloat((e.target as HTMLInputElement).value));
           }}
           onPointerCancel={(e) => {
-            if (!isReady) return;
+            if (!isReady || !pointerActiveRef.current) return;
+            pointerActiveRef.current = false;
             onSeekEnd(parseFloat((e.target as HTMLInputElement).value));
           }}
           onLostPointerCapture={(e) => {
-            if (!isReady) return;
+            if (!isReady || !pointerActiveRef.current) return;
+            pointerActiveRef.current = false;
             onSeekEnd(parseFloat((e.target as HTMLInputElement).value));
           }}
           className="relative z-10 h-6 w-full cursor-pointer accent-sky-400 bg-transparent disabled:cursor-not-allowed disabled:opacity-40 focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-400 rounded"
@@ -163,7 +200,7 @@ export const SeekBar: React.FC<SeekBarProps> = ({
             {cueRatios.map((ratio, idx) => (
               <span
                 key={idx}
-                style={{ left: `${ratio * 100}%` }}
+                style={{ left: `calc(8px + ${ratio} * (100% - 16px))` }}
                 className="absolute top-0 h-3 w-[1.5px] -translate-x-1/2 rounded-full bg-amber-400/85"
               />
             ))}
