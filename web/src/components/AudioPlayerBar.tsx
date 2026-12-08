@@ -106,6 +106,9 @@ export const AudioPlayerBar: React.FC<MasterAudioPlayerBarProps> = ({
   });
   const lastSavedAtRef = useRef(0);
   const appliedResumeRef = useRef<string | null>(null);
+  const activeScreenRef = useRef(screenId);
+  const errorCheckAbortRef = useRef<AbortController | null>(null);
+  activeScreenRef.current = screenId;
   const [playing, setPlaying] = useState(false);
   const [audioStatus, setAudioStatus] = useState<AudioStatus>(() =>
     voiceover?.audioFile ? 'loading' : 'missing'
@@ -220,6 +223,8 @@ export const AudioPlayerBar: React.FC<MasterAudioPlayerBarProps> = ({
     setDuration(0);
     appliedResumeRef.current = null;
     lastSavedAtRef.current = 0;
+    errorCheckAbortRef.current?.abort();
+    errorCheckAbortRef.current = null;
 
     if (!voiceover?.audioFile) {
       setAudioStatus('missing');
@@ -505,10 +510,30 @@ export const AudioPlayerBar: React.FC<MasterAudioPlayerBarProps> = ({
             }
           }}
           onError={() => {
-            setAudioStatus('error');
             setDuration(0);
             setPlaying(false);
             onPlayStateChange?.(false);
+
+            if (!voiceover?.audioFile) {
+              setAudioStatus('missing');
+              return;
+            }
+
+            errorCheckAbortRef.current?.abort();
+            const controller = new AbortController();
+            errorCheckAbortRef.current = controller;
+            const targetScreen = screenId;
+            const url = withBase(voiceover.audioFile);
+
+            fetch(url, { method: 'HEAD', cache: 'no-store', signal: controller.signal })
+              .then((res) => {
+                if (controller.signal.aborted || activeScreenRef.current !== targetScreen) return;
+                setAudioStatus((prev) => (prev === 'ready' ? prev : res.status === 404 ? 'missing' : 'error'));
+              })
+              .catch(() => {
+                if (controller.signal.aborted || activeScreenRef.current !== targetScreen) return;
+                setAudioStatus((prev) => (prev === 'ready' ? prev : 'error'));
+              });
           }}
           onCanPlay={(e) => {
             if (audioStatus !== 'ready' && Number.isFinite(e.currentTarget.duration) && e.currentTarget.duration > 0) {
