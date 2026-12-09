@@ -386,7 +386,7 @@ export const AstM9005StudyMatrix: React.FC<VisualProps> = ({ caption, step }) =>
             <table key={a} data-appraiser={a} className="w-full table-fixed border-collapse rounded-lg text-center text-xs">
               <caption className="pb-0.5 text-left text-sm font-bold text-slate-900">ผู้วัด {a}</caption>
               <thead>
-                <tr className="bg-slate-800 text-white">
+                <tr className="bg-slate-100 text-slate-900">
                   <th className="px-0.5 py-0.5 font-bold">ชิ้น</th>
                   {Array.from({ length: V5_TRIALS }, (_, t) => (
                     <th key={t} className="px-0.5 py-0.5 font-bold">
@@ -597,7 +597,7 @@ export const AstM9020DestructiveSplit: React.FC<VisualProps> = ({ caption, step 
             <div className="mt-1 space-y-0.5">
               {['A', 'B', 'C'].map((a) => (
                 <div key={a} className="flex flex-wrap items-center gap-1">
-                  <span className={`${chip} bg-slate-800 text-white`}>{a}</span>
+                  <span className={`${chip} bg-slate-100 text-slate-900`}>{a}</span>
                   {[1, 2, 3].map((t) => (
                     <span key={t} className={`${chip} bg-white text-sky-900`}>
                       P-01
@@ -616,7 +616,7 @@ export const AstM9020DestructiveSplit: React.FC<VisualProps> = ({ caption, step 
             <div className="mt-1 space-y-0.5">
               {['A', 'B', 'C'].map((a, ai) => (
                 <div key={a} className="flex flex-wrap items-center gap-1">
-                  <span className={`${chip} bg-slate-800 text-white`}>{a}</span>
+                  <span className={`${chip} bg-slate-100 text-slate-900`}>{a}</span>
                   {[1, 2, 3].map((t) => (
                     <span key={t} className={`${chip} bg-white text-amber-900`}>
                       S{ai * 3 + t}
@@ -713,7 +713,7 @@ export const AstM9009AccPrec: React.FC<VisualProps> = ({ caption, step }) => {
         <ol data-order="" className="space-y-0.5">
           {V12_STEPS.map((s, i) => (
             <li key={s} className="flex items-center gap-1.5 rounded border border-slate-300 bg-slate-50 px-2 py-0.5 text-xs sm:text-sm">
-              <span className="shrink-0 rounded bg-slate-800 px-1.5 font-bold text-white">{i + 1}</span>
+              <span className="shrink-0 rounded bg-slate-100 px-1.5 font-bold text-slate-900">{i + 1}</span>
               <span className="min-w-0 font-bold text-slate-900">{s}</span>
             </li>
           ))}
@@ -1100,7 +1100,7 @@ export const AstM9014Brief: React.FC<VisualProps> = ({ caption, step }) => {
         <table data-preview="" className="w-full table-fixed border-collapse text-center text-xs sm:text-sm">
           <caption className="pb-0.5 text-left text-xs font-bold text-slate-700 sm:text-sm">ตัวอย่างแถวใน CSV: {n.parts[0]} (mm)</caption>
           <thead>
-            <tr className="bg-slate-800 text-white">
+            <tr className="bg-slate-100 text-slate-900">
               <th className="py-0.5">ผู้วัด</th>
               <th>T1</th>
               <th>T2</th>

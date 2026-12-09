@@ -352,7 +352,7 @@ export const AssetViewer: React.FC<Props> = ({ assetIds, screenId }) => {
         {pair.map((item) => (
           <figure
             key={item.id}
-            className="overflow-hidden rounded-xl border border-slate-200 bg-slate-900 shadow-sm flex flex-col"
+            className="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm flex flex-col"
           >
             <img
               src={item.src}
@@ -360,7 +360,7 @@ export const AssetViewer: React.FC<Props> = ({ assetIds, screenId }) => {
               className="h-[220px] sm:h-[260px] lg:h-[290px] w-full object-cover"
               loading="lazy"
             />
-            <figcaption className="bg-slate-900 px-3 py-2 text-xs text-slate-200 text-center">
+            <figcaption className="bg-white px-3 py-2 text-xs text-slate-800 text-center">
               {item.caption}
             </figcaption>
           </figure>
@@ -412,9 +412,9 @@ export const AssetViewer: React.FC<Props> = ({ assetIds, screenId }) => {
           return (
             <figure
               key={id}
-              className="relative rounded-xl border border-slate-200 bg-slate-900 shadow-sm"
+              className="relative rounded-xl border border-slate-200 bg-white shadow-sm"
             >
-              <div className="relative flex justify-center bg-slate-950 rounded-t-xl overflow-visible">
+              <div className="relative flex justify-center bg-slate-50 rounded-t-xl overflow-visible">
                 <img
                   src={item.src}
                   alt={item.caption}
@@ -471,10 +471,10 @@ export const AssetViewer: React.FC<Props> = ({ assetIds, screenId }) => {
 
                     {currentHs && (
                       <div
-                        className={`absolute z-20 max-w-[85%] rounded-xl border border-amber-400 bg-slate-900/95 p-3 text-left text-xs text-white shadow-2xl backdrop-blur transition-all ${currentHs.calloutClass}`}
+                        className={`absolute z-20 max-w-[85%] rounded-xl border border-amber-400 bg-white/95 p-3 text-left text-xs text-slate-900 shadow-2xl backdrop-blur transition-all ${currentHs.calloutClass}`}
                       >
-                        <div className="flex items-center justify-between gap-2 border-b border-slate-700/80 pb-1.5">
-                          <span className="font-extrabold text-amber-300 text-xs sm:text-sm">
+                        <div className="flex items-center justify-between gap-2 border-b border-slate-300/80 pb-1.5">
+                          <span className="font-extrabold text-amber-700 text-xs sm:text-sm">
                             {currentHs.title}
                           </span>
                           <button
@@ -483,13 +483,13 @@ export const AssetViewer: React.FC<Props> = ({ assetIds, screenId }) => {
                               e.stopPropagation();
                               setActiveHotspot(null);
                             }}
-                            className="rounded p-0.5 text-slate-400 hover:text-white hover:bg-slate-800 transition"
+                            className="rounded p-0.5 text-slate-500 hover:text-white hover:bg-slate-100 transition"
                             title="ปิดคำอธิบาย"
                           >
                             <X className="h-3.5 w-3.5" />
                           </button>
                         </div>
-                        <div className="mt-1.5 text-xs leading-relaxed text-slate-200">
+                        <div className="mt-1.5 text-xs leading-relaxed text-slate-800">
                           {currentHs.desc}
                         </div>
                       </div>
@@ -497,10 +497,10 @@ export const AssetViewer: React.FC<Props> = ({ assetIds, screenId }) => {
                   </div>
                 )}
               </div>
-              <figcaption className="flex flex-wrap items-center justify-between gap-2 rounded-b-xl bg-slate-900 px-3 py-1.5 text-xs text-slate-200">
+              <figcaption className="flex flex-wrap items-center justify-between gap-2 rounded-b-xl bg-white px-3 py-1.5 text-xs text-slate-800">
                 <span>{item.caption}</span>
                 {isHotspotScreen && (
-                  <span className="text-[11px] font-semibold text-amber-300">
+                  <span className="text-[11px] font-semibold text-amber-700">
                     {currentHs ? `${currentHs.title}` : 'กดหรือชี้ที่จุด 1, 2, 3 บนภาพเพื่อดูคำอธิบาย'}
                   </span>
                 )}
@@ -548,7 +548,7 @@ export const AssetViewer: React.FC<Props> = ({ assetIds, screenId }) => {
             return (
               <figure key={id} className="space-y-1.5 w-full">
                 <Component />
-                <figcaption className="rounded-lg bg-slate-900 px-3 py-1.5 text-xs text-slate-200 text-center">
+                <figcaption className="rounded-lg bg-white px-3 py-1.5 text-xs text-slate-800 text-center">
                   {caption}
                 </figcaption>
               </figure>
@@ -562,7 +562,7 @@ export const AssetViewer: React.FC<Props> = ({ assetIds, screenId }) => {
               <div className="sm:flex-1 sm:min-h-0 flex flex-col [&>div]:flex-1 sm:[&>div]:min-h-0 [&>div]:flex [&>div]:flex-col [&>div]:justify-between [&>div]:!p-2.5 [&>div]:!space-y-1.5">
                 <Component />
               </div>
-              <figcaption className="rounded-lg bg-slate-900 px-3 py-1 text-[11px] text-slate-200 text-center shrink-0">
+              <figcaption className="rounded-lg bg-white px-3 py-1 text-[11px] text-slate-800 text-center shrink-0">
                 {caption}
               </figcaption>
             </figure>

@@ -119,7 +119,7 @@ export const CltSimulator: React.FC = () => {
                 onClick={() => setPopShape(s.id)}
                 className={`rounded-lg border px-2.5 py-1.5 text-xs font-bold transition cursor-pointer ${
                   popShape === s.id
-                    ? 'border-sky-700 bg-sky-700 text-white'
+                    ? 'border-sky-300 bg-sky-700 text-white'
                     : 'border-slate-300 bg-white text-slate-700 hover:bg-slate-100'
                 }`}
               >
@@ -139,7 +139,7 @@ export const CltSimulator: React.FC = () => {
                 onClick={() => handleSizeChange(n)}
                 className={`rounded-lg border px-3 py-1.5 text-xs font-bold transition cursor-pointer ${
                   sampleSize === n
-                    ? 'border-emerald-700 bg-emerald-700 text-white'
+                    ? 'border-emerald-300 bg-emerald-700 text-white'
                     : 'border-slate-300 bg-white text-slate-700 hover:bg-slate-100'
                 }`}
               >
@@ -151,13 +151,13 @@ export const CltSimulator: React.FC = () => {
       </div>
 
       {/* Histogram of 500 Sample Means */}
-      <div className="rounded-xl border border-slate-200 bg-slate-950 p-3 text-white">
-        <div className="flex flex-wrap items-center justify-between text-xs text-slate-300 mb-1">
+      <div className="rounded-xl border border-slate-200 bg-slate-50 p-3 text-slate-900">
+        <div className="flex flex-wrap items-center justify-between text-xs text-slate-700 mb-1">
           <span>
-            Sampling Distribution of X̄ (ประชากร: <strong className="text-amber-300">{popShape}</strong> → สุ่มกลุ่มละ{' '}
-            <strong className="text-emerald-300">n = {sampleSize}</strong> จำนวน 500 กลุ่ม)
+            Sampling Distribution of X̄ (ประชากร: <strong className="text-amber-700">{popShape}</strong> → สุ่มกลุ่มละ{' '}
+            <strong className="text-emerald-700">n = {sampleSize}</strong> จำนวน 500 กลุ่ม)
           </span>
-          <span className="font-mono text-sky-300">
+          <span className="font-mono text-sky-700">
             ความแคบลง: √{sampleSize} = {Math.sqrt(sampleSize).toFixed(2)}×
           </span>
         </div>

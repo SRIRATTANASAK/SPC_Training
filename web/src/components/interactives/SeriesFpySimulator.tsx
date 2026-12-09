@@ -201,7 +201,7 @@ export const SeriesFpySimulator: React.FC<SeriesFpyProps> = ({ fpyOnly = false }
               onClick={() => handleDraw(n, false)}
               className={`rounded-lg border px-3 py-1.5 text-xs font-bold transition cursor-pointer ${
                 !biasedMode && sampleSize === n
-                  ? 'border-sky-700 bg-sky-700 text-white shadow-xs'
+                  ? 'border-sky-300 bg-sky-700 text-white shadow-xs'
                   : 'border-slate-300 bg-white text-slate-800 hover:bg-slate-100'
               }`}
             >
@@ -213,7 +213,7 @@ export const SeriesFpySimulator: React.FC<SeriesFpyProps> = ({ fpyOnly = false }
             onClick={() => handleDraw(sampleSize, true)}
             className={`rounded-lg border px-3 py-1.5 text-xs font-bold transition cursor-pointer ${
               biasedMode
-                ? 'border-rose-700 bg-rose-700 text-white shadow-xs'
+                ? 'border-rose-300 bg-rose-700 text-white shadow-xs'
                 : 'border-rose-300 bg-rose-50 text-rose-900 hover:bg-rose-100'
             }`}
           >
@@ -249,10 +249,10 @@ export const SeriesFpySimulator: React.FC<SeriesFpyProps> = ({ fpyOnly = false }
         </div>
 
         {/* Visual Number Line comparing Population Mean vs Sample Mean */}
-        <div className="rounded-xl border border-slate-200 bg-slate-900 p-3 text-white">
-          <div className="text-[11px] text-slate-300 mb-1 flex justify-between">
+        <div className="rounded-xl border border-slate-200 bg-white p-3 text-slate-900">
+          <div className="text-[11px] text-slate-700 mb-1 flex justify-between">
             <span>แผนภาพเปรียบเทียบค่าเฉลี่ยตัวอย่าง (x̄) เทียบกับค่าเฉลี่ยประชากร (μ = 20.000 mm)</span>
-            <span className="font-mono text-amber-300">
+            <span className="font-mono text-amber-700">
               {biasedMode ? 'โหมดสุ่มผิดวิธี (Convenience Bias)' : `สุ่มแบบไร้ความลำเอียง (Random n=${sampleSize})`}
             </span>
           </div>

@@ -422,10 +422,10 @@ export const Workshop2DataPreview: React.FC<{ rows: CsvRow[] }> = ({ rows }) => 
 
   return (
     <div className="w-full overflow-hidden rounded-xl border border-slate-300 bg-white shadow-sm">
-      <div className="flex flex-wrap items-center justify-between gap-x-2 bg-slate-900 px-3 py-1 text-xs sm:text-sm font-bold text-white">
+      <div className="flex flex-wrap items-center justify-between gap-x-2 bg-white px-3 py-1 text-xs sm:text-sm font-bold text-slate-900">
         <span>ข้อมูลจริง {samples.length} แถว (ตัวอย่างการวัดชิ้นงาน)</span>
-        <span className="font-mono text-[11px] text-sky-300">
-          Spec: 50.00 ± 0.05 mm · <span className="text-rose-300">แถวสีแดง = เกิน USL</span>
+        <span className="font-mono text-[11px] text-sky-700">
+          Spec: 50.00 ± 0.05 mm · <span className="text-rose-700">แถวสีแดง = เกิน USL</span>
         </span>
       </div>
       <div className="grid grid-cols-2 divide-x-2 divide-slate-300">
@@ -456,7 +456,7 @@ export const Workshop2DataPreview: React.FC<{ rows: CsvRow[] }> = ({ rows }) => 
                   <td className="px-0.5 py-0 font-bold">{row.diam.toFixed(2)}</td>
                   <td className="px-0.5 py-0">{row.defectCount}</td>
                   <td className="px-0.5 py-0 font-sans">
-                    {row.defect === 'None' ? <span className="text-slate-400">ปกติ</span> : row.defect}
+                    {row.defect === 'None' ? <span className="text-slate-500">ปกติ</span> : row.defect}
                   </td>
                 </tr>
               ))}

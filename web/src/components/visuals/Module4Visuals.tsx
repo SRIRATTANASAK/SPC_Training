@@ -7,7 +7,7 @@ import { WorkshopAnimation, type WorkshopRow } from './WorkshopAnimation';
 export const AstM4001StableVsCapable: React.FC = () => (
   <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
     <div className="rounded-xl border border-amber-500/40 bg-amber-50/60 dark:bg-amber-950/20 p-4">
-      <div className="text-xs font-semibold uppercase tracking-wide text-amber-700 dark:text-amber-300 mb-2">
+      <div className="text-xs font-semibold uppercase tracking-wide text-amber-700 dark:text-amber-700 mb-2">
         Stable แต่ Not Capable
       </div>
       <svg viewBox="0 0 280 140" className="w-full h-36">
@@ -19,12 +19,12 @@ export const AstM4001StableVsCapable: React.FC = () => (
         <path d="M 30 70 Q 80 135 140 135 T 250 70" fill="none" stroke="#f59e0b" strokeWidth="2.5" />
         <text x="140" y="74" textAnchor="middle" fontSize="11" fontWeight="bold" fill="#b45309">VOP กว้างเกิน VOC</text>
       </svg>
-      <p className="text-xs text-slate-600 dark:text-slate-300 mt-1">
+      <p className="text-xs text-slate-600 dark:text-slate-700 mt-1">
         กระบวนการนิ่ง (In Control) แต่ความแปรปรวนกว้างเกินสเปก จึงยังมีของเสียหลุดออกนอก USL/LSL
       </p>
     </div>
     <div className="rounded-xl border border-emerald-500/40 bg-emerald-50/60 dark:bg-emerald-950/20 p-4">
-      <div className="text-xs font-semibold uppercase tracking-wide text-emerald-700 dark:text-emerald-300 mb-2">
+      <div className="text-xs font-semibold uppercase tracking-wide text-emerald-700 dark:text-emerald-700 mb-2">
         Stable และ Capable
       </div>
       <svg viewBox="0 0 280 140" className="w-full h-36">
@@ -36,7 +36,7 @@ export const AstM4001StableVsCapable: React.FC = () => (
         <path d="M 70 70 Q 105 108 140 108 T 210 70" fill="none" stroke="#10b981" strokeWidth="2.5" />
         <text x="140" y="74" textAnchor="middle" fontSize="11" fontWeight="bold" fill="#047857">VOP อยู่สบายใน VOC</text>
       </svg>
-      <p className="text-xs text-slate-600 dark:text-slate-300 mt-1">
+      <p className="text-xs text-slate-600 dark:text-slate-700 mt-1">
         กระบวนการนิ่งและแคบพอ ชิ้นงานทั้งหมดอยู่ภายในขอบเขตสเปกอย่างปลอดภัย
       </p>
     </div>
@@ -46,7 +46,7 @@ export const AstM4001StableVsCapable: React.FC = () => (
 /* 2. M4L1-S02: Voice of Process (VOP) */
 export const AstM4003VopCurve: React.FC = () => (
   <div className="rounded-xl border border-sky-500/30 bg-slate-50 dark:bg-slate-900/60 p-4">
-    <div className="text-sm font-semibold text-sky-700 dark:text-sky-300 mb-2">
+    <div className="text-sm font-semibold text-sky-700 dark:text-sky-700 mb-2">
       Voice of Process (VOP): เสียงจากกระบวนการจริง (±3σ = 6σ)
     </div>
     <svg viewBox="0 0 360 130" className="w-full h-36">
@@ -67,7 +67,7 @@ export const AstM4003VopCurve: React.FC = () => (
 /* 3. M4L1-S03: Voice of Customer (VOC) */
 export const AstM4004VocSpec: React.FC = () => (
   <div className="rounded-xl border border-rose-500/30 bg-slate-50 dark:bg-slate-900/60 p-4">
-    <div className="text-sm font-semibold text-rose-700 dark:text-rose-300 mb-2">
+    <div className="text-sm font-semibold text-rose-700 dark:text-rose-700 mb-2">
       Voice of Customer (VOC): ขอบเขตที่ลูกค้ายอมรับได้ (LSL – Target – USL)
     </div>
     <svg viewBox="0 0 360 110" className="w-full h-28">
@@ -87,20 +87,20 @@ export const AstM4004VocSpec: React.FC = () => (
 export const AstM4005QuadrantMatrix: React.FC = () => (
   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
     <div className="rounded-xl border border-emerald-500/40 bg-emerald-50/70 dark:bg-emerald-950/30 p-3">
-      <div className="font-bold text-emerald-700 dark:text-emerald-300 text-sm">1. Stable + Capable (เป้าหมาย)</div>
-      <p className="text-xs text-slate-600 dark:text-slate-300 mt-1">นิ่งและเข้าสเปก — คุมด้วย SPC ปกติ</p>
+      <div className="font-bold text-emerald-700 dark:text-emerald-700 text-sm">1. Stable + Capable (เป้าหมาย)</div>
+      <p className="text-xs text-slate-600 dark:text-slate-700 mt-1">นิ่งและเข้าสเปก — คุมด้วย SPC ปกติ</p>
     </div>
     <div className="rounded-xl border border-amber-500/40 bg-amber-50/70 dark:bg-amber-950/30 p-3">
-      <div className="font-bold text-amber-700 dark:text-amber-300 text-sm">2. Stable + Incapable</div>
-      <p className="text-xs text-slate-600 dark:text-slate-300 mt-1">นิ่งแต่สเปกแคบกว่า 6σ — ต้องลด Variation หรือปรับ Center</p>
+      <div className="font-bold text-amber-700 dark:text-amber-700 text-sm">2. Stable + Incapable</div>
+      <p className="text-xs text-slate-600 dark:text-slate-700 mt-1">นิ่งแต่สเปกแคบกว่า 6σ — ต้องลด Variation หรือปรับ Center</p>
     </div>
     <div className="rounded-xl border border-orange-500/40 bg-orange-50/70 dark:bg-orange-950/30 p-3">
-      <div className="font-bold text-orange-700 dark:text-orange-300 text-sm">3. Unstable + Capable</div>
-      <p className="text-xs text-slate-600 dark:text-slate-300 mt-1">ยังเข้าสเปกแต่แกว่งไม่นิ่ง — ต้องกำจัด Special Cause ก่อน</p>
+      <div className="font-bold text-orange-700 dark:text-orange-700 text-sm">3. Unstable + Capable</div>
+      <p className="text-xs text-slate-600 dark:text-slate-700 mt-1">ยังเข้าสเปกแต่แกว่งไม่นิ่ง — ต้องกำจัด Special Cause ก่อน</p>
     </div>
     <div className="rounded-xl border border-rose-500/40 bg-rose-50/70 dark:bg-rose-950/30 p-3">
-      <div className="font-bold text-rose-700 dark:text-rose-300 text-sm">4. Unstable + Incapable (วิกฤต)</div>
-      <p className="text-xs text-slate-600 dark:text-slate-300 mt-1">ทั้งไม่นิ่งและหลุดสเปก — หยุดและ Containment ทันที</p>
+      <div className="font-bold text-rose-700 dark:text-rose-700 text-sm">4. Unstable + Incapable (วิกฤต)</div>
+      <p className="text-xs text-slate-600 dark:text-slate-700 mt-1">ทั้งไม่นิ่งและหลุดสเปก — หยุดและ Containment ทันที</p>
     </div>
   </div>
 );
@@ -110,7 +110,7 @@ export const AstM4008CpGraphic: React.FC = () => {
   const uid = useId().replace(/[:]/g, '');
   return (
     <div className="rounded-xl border border-indigo-500/30 bg-slate-50 dark:bg-slate-900/60 p-4">
-      <div className="text-sm font-semibold text-indigo-700 dark:text-indigo-300 mb-2">
+      <div className="text-sm font-semibold text-indigo-700 dark:text-indigo-700 mb-2">
         Cp = (USL − LSL) / 6σ̂ — วัดเฉพาะ "ความกว้าง" (ไม่สนจุดกึ่งกลาง)
       </div>
       <svg
@@ -157,7 +157,7 @@ export const AstM4008CpGraphic: React.FC = () => {
         <text x="180" y="118" textAnchor="middle" fontSize="15" fill="#4f46e5">VOP = 6σ̂</text>
         <text x="180" y="145" textAnchor="middle" fontSize="15" fill="#4f46e5">(ความกว้างกระบวนการ · ตัวหาร)</text>
       </svg>
-      <ul className="mt-3 space-y-1.5 text-[13px] leading-snug text-slate-700 dark:text-slate-300">
+      <ul className="mt-3 space-y-1.5 text-[13px] leading-snug text-slate-700 dark:text-slate-700">
         <li>
           <span className="inline-block h-0.5 w-5 align-middle bg-[#ef4444] mr-1.5" aria-hidden="true" /> เส้นแดงตั้ง = ขอบสเปก LSL / USL (ขอบเขตที่ลูกค้ายอมรับ)
         </li>
@@ -170,7 +170,7 @@ export const AstM4008CpGraphic: React.FC = () => {
         <li>
           <span className="inline-block h-0.5 w-5 align-middle bg-[#4f46e5] mr-1.5" aria-hidden="true" /> เส้นม่วงนอน = VOP = 6σ̂ → ความกว้างกระบวนการ (ตัวหาร)
         </li>
-        <li className="pt-0.5 font-semibold text-indigo-700 dark:text-indigo-300">Cp = แดง ÷ ม่วง — ถ้าสเปกกว้างกว่ากระบวนการ Cp จะมากกว่า 1</li>
+        <li className="pt-0.5 font-semibold text-indigo-700 dark:text-indigo-700">Cp = แดง ÷ ม่วง — ถ้าสเปกกว้างกว่ากระบวนการ Cp จะมากกว่า 1</li>
       </ul>
     </div>
   );
@@ -190,14 +190,14 @@ export const AstM4009CpkInteractive: React.FC = () => {
   return (
     <div className="rounded-xl border border-sky-500/40 bg-slate-50 dark:bg-slate-900/70 p-4 space-y-3">
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <div className="text-sm font-bold text-sky-700 dark:text-sky-300">
+        <div className="text-sm font-bold text-sky-700 dark:text-sky-700">
           จำลองผลของการเลื่อนจุดกึ่งกลาง (Off-Center) ต่อค่า Cpk
         </div>
         <span className={`px-2.5 py-0.5 rounded-full text-xs font-bold ${cpk >= 1.67 ? 'bg-emerald-100 text-emerald-800' : cpk >= 1.0 ? 'bg-amber-100 text-amber-800' : 'bg-rose-100 text-rose-800'}`}>
           Cpk = {cpk.toFixed(2)}
         </span>
       </div>
-      <svg viewBox="0 0 360 120" className="w-full h-32 bg-white dark:bg-slate-950 rounded-lg border border-slate-200 dark:border-slate-800">
+      <svg viewBox="0 0 360 120" className="w-full h-32 bg-white dark:bg-slate-50 rounded-lg border border-slate-200 dark:border-slate-200">
         <line x1="40" y1="15" x2="40" y2="100" stroke="#ef4444" strokeWidth="2" />
         <text x="40" y="112" textAnchor="middle" fontSize="9" fill="#ef4444">LSL (9.70)</text>
         <line x1="320" y1="15" x2="320" y2="100" stroke="#ef4444" strokeWidth="2" />
@@ -209,7 +209,7 @@ export const AstM4009CpkInteractive: React.FC = () => {
         </g>
       </svg>
       <div className="flex items-center gap-3">
-        <label className="text-xs font-medium text-slate-700 dark:text-slate-300 whitespace-nowrap">
+        <label className="text-xs font-medium text-slate-700 dark:text-slate-700 whitespace-nowrap">
           ค่าเฉลี่ย X̄ = {mean.toFixed(2)}
         </label>
         <input
@@ -223,17 +223,17 @@ export const AstM4009CpkInteractive: React.FC = () => {
         />
       </div>
       <div className="grid grid-cols-3 gap-2 text-center text-xs">
-        <div className="p-2 rounded bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
+        <div className="p-2 rounded bg-white dark:bg-slate-100 border border-slate-200 dark:border-slate-300">
           <div className="text-slate-500">Cpl (ฝั่งซ้าย)</div>
-          <div className="font-bold text-slate-800 dark:text-slate-100">{cpl.toFixed(2)}</div>
+          <div className="font-bold text-slate-800 dark:text-slate-900">{cpl.toFixed(2)}</div>
         </div>
-        <div className="p-2 rounded bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
+        <div className="p-2 rounded bg-white dark:bg-slate-100 border border-slate-200 dark:border-slate-300">
           <div className="text-slate-500">Cpu (ฝั่งขวา)</div>
-          <div className="font-bold text-slate-800 dark:text-slate-100">{cpu.toFixed(2)}</div>
+          <div className="font-bold text-slate-800 dark:text-slate-900">{cpu.toFixed(2)}</div>
         </div>
-        <div className="p-2 rounded bg-sky-50 dark:bg-sky-950/50 border border-sky-300 dark:border-sky-700">
-          <div className="text-sky-600 dark:text-sky-300">Cpk = min(Cpl, Cpu)</div>
-          <div className="font-bold text-sky-700 dark:text-sky-200">{cpk.toFixed(2)}</div>
+        <div className="p-2 rounded bg-sky-50 dark:bg-sky-950/50 border border-sky-300 dark:border-sky-300">
+          <div className="text-sky-600 dark:text-sky-700">Cpk = min(Cpl, Cpu)</div>
+          <div className="font-bold text-sky-700 dark:text-sky-700">{cpk.toFixed(2)}</div>
         </div>
       </div>
     </div>
@@ -295,7 +295,7 @@ export const AstM4010SigmaWithinVsOverall: React.FC<{ notes?: [React.ReactNode, 
   return (
     <div className="space-y-3 rounded-xl border-2 border-amber-500/60 bg-amber-50/40 p-3 dark:bg-amber-950/20" data-asset-m4-010>
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <div className="text-sm font-bold text-amber-800 dark:text-amber-300">
+        <div className="text-sm font-bold text-amber-800 dark:text-amber-700">
           จุดที่ Engineer มักงง: σ̂_within (R̄/d2) vs s_overall (รวมทุกจุด)
         </div>
         <button
@@ -308,22 +308,22 @@ export const AstM4010SigmaWithinVsOverall: React.FC<{ notes?: [React.ReactNode, 
         </button>
       </div>
       <div className="grid grid-cols-1 gap-3 text-xs md:grid-cols-2 sm:text-sm">
-        <div className="min-w-0 rounded-lg border border-sky-300 bg-white p-3 dark:border-sky-800 dark:bg-slate-900">
-          <div className="mb-1 font-bold text-sky-700 dark:text-sky-300">1. σ̂_within = R̄ / d₂ (ใช้คำนวณ Cp, Cpk)</div>
+        <div className="min-w-0 rounded-lg border border-sky-300 bg-white p-3 dark:border-sky-300 dark:bg-white">
+          <div className="mb-1 font-bold text-sky-700 dark:text-sky-700">1. σ̂_within = R̄ / d₂ (ใช้คำนวณ Cp, Cpk)</div>
           <div className="mx-auto max-w-sm"><SigmaExample kind="within" shift={hasShift} /></div>
-          <p className="text-slate-600 dark:text-slate-300">
+          <p className="text-slate-600 dark:text-slate-700">
             วัดความแปรปรวน <strong>"ภายในแต่ละกลุ่มย่อย"</strong> เท่านั้น จึงสะท้อนศักยภาพที่ดีที่สุดของเครื่องจักร
           </p>
-          <div className="mt-2 font-mono font-bold text-sky-700 dark:text-sky-300">σ̂_within ≈ 0.050 (คงที่แม้กลุ่มย่อยจะเลื่อน)</div>
+          <div className="mt-2 font-mono font-bold text-sky-700 dark:text-sky-700">σ̂_within ≈ 0.050 (คงที่แม้กลุ่มย่อยจะเลื่อน)</div>
           {notes?.[0] && <div className="mt-2 rounded-md border border-sky-200 bg-sky-50 p-2 text-slate-700" data-note="within">{notes[0]}</div>}
         </div>
-        <div className="min-w-0 rounded-lg border border-rose-300 bg-white p-3 dark:border-rose-800 dark:bg-slate-900">
-          <div className="mb-1 font-bold text-rose-700 dark:text-rose-300">2. s_overall = SD ของข้อมูลดิบทั้งหมด (ใช้คำนวณ Pp, Ppk)</div>
+        <div className="min-w-0 rounded-lg border border-rose-300 bg-white p-3 dark:border-rose-300 dark:bg-white">
+          <div className="mb-1 font-bold text-rose-700 dark:text-rose-700">2. s_overall = SD ของข้อมูลดิบทั้งหมด (ใช้คำนวณ Pp, Ppk)</div>
           <div className="mx-auto max-w-sm"><SigmaExample kind="overall" shift={hasShift} /></div>
-          <p className="text-slate-600 dark:text-slate-300">
+          <p className="text-slate-600 dark:text-slate-700">
             รวมความแปรปรวน <strong>"ภายในกลุ่ม + ระหว่างกลุ่ม (Shift/Drift)"</strong> ที่ลูกค้าได้รับจริง
           </p>
-          <div className="mt-2 font-mono font-bold text-rose-700 dark:text-rose-300">
+          <div className="mt-2 font-mono font-bold text-rose-700 dark:text-rose-700">
             {hasShift ? 's_overall ≈ 0.095 (ใหญ่ขึ้นเพราะมี Shift!)' : 's_overall ≈ 0.052 (ใกล้เคียง σ̂_within)'}
           </div>
           {notes?.[1] && <div className="mt-2 rounded-md border border-rose-200 bg-rose-50 p-2 text-slate-700" data-note="overall">{notes[1]}</div>}
@@ -385,24 +385,24 @@ export const AstM4011PpPpkDiagnosis: React.FC = () => (
       ข้อกำหนดโรงงาน: Cpk หมายถึง Cpk(AIAG) [ใช้ σ̂_within] ส่วน Ppk หมายถึง Cpk(JEDEC) [ใช้ s_overall]
     </div>
     <div className="grid grid-cols-1 gap-3 text-xs sm:grid-cols-2 lg:grid-cols-3 sm:text-sm">
-      <div className="min-w-0 rounded-lg border-2 border-emerald-400 bg-white p-3 dark:bg-slate-800">
-        <div className="font-bold text-emerald-700 dark:text-emerald-300">กรณี Cpk ≈ Ppk</div>
+      <div className="min-w-0 rounded-lg border-2 border-emerald-400 bg-white p-3 dark:bg-slate-100">
+        <div className="font-bold text-emerald-700 dark:text-emerald-700">กรณี Cpk ≈ Ppk</div>
         <CaseSvg kind="same" />
-        <p className="mt-1 text-slate-600 dark:text-slate-300">
+        <p className="mt-1 text-slate-600 dark:text-slate-700">
           กระบวนการเสถียร ไม่มี Shift/Drift ระหว่างกลุ่มย่อย — ใช้ Cpk(AIAG) รายงานได้มั่นใจ
         </p>
       </div>
-      <div className="min-w-0 rounded-lg border-2 border-rose-400 bg-white p-3 dark:bg-slate-800">
-        <div className="font-bold text-rose-700 dark:text-rose-300">กรณี Cpk &gt;&gt; Ppk</div>
+      <div className="min-w-0 rounded-lg border-2 border-rose-400 bg-white p-3 dark:bg-slate-100">
+        <div className="font-bold text-rose-700 dark:text-rose-700">กรณี Cpk &gt;&gt; Ppk</div>
         <CaseSvg kind="drift" />
-        <p className="mt-1 text-slate-600 dark:text-slate-300">
+        <p className="mt-1 text-slate-600 dark:text-slate-700">
           เครื่องจักรดี (Cpk สูง) แต่มี Shift/Drift ระหว่างล็อตหรือกะ (Ppk ต่ำ) — ต้องแก้ Special Cause ก่อน!
         </p>
       </div>
-      <div className="min-w-0 rounded-lg border-2 border-amber-400 bg-white p-3 sm:col-span-2 lg:col-span-1 dark:bg-slate-800">
-        <div className="font-bold text-amber-700 dark:text-amber-300">กรณี Cp &gt;&gt; Cpk</div>
+      <div className="min-w-0 rounded-lg border-2 border-amber-400 bg-white p-3 sm:col-span-2 lg:col-span-1 dark:bg-slate-100">
+        <div className="font-bold text-amber-700 dark:text-amber-700">กรณี Cp &gt;&gt; Cpk</div>
         <CaseSvg kind="offcenter" />
-        <p className="mt-1 text-slate-600 dark:text-slate-300">
+        <p className="mt-1 text-slate-600 dark:text-slate-700">
           Cp 2.00 แต่ Cpk 0.67 — ความกว้างผ่าน แต่จุดกึ่งกลางเบี้ยว ต้องจัด Center กระบวนการก่อน
         </p>
       </div>
@@ -441,7 +441,7 @@ export const AstM4013WorkedAnimation: React.FC = () => {
   return (
     <div className="rounded-xl border border-emerald-500/40 bg-slate-50 dark:bg-slate-900/70 p-4 space-y-3">
       <div className="flex items-center justify-between">
-        <span className="text-sm font-bold text-emerald-700 dark:text-emerald-300">
+        <span className="text-sm font-bold text-emerald-700 dark:text-emerald-700">
           แอนิเมชันการคำนวณทีละขั้นตอน (n = 5, d₂ = 2.326)
         </span>
         <div className="flex gap-1">
@@ -450,16 +450,16 @@ export const AstM4013WorkedAnimation: React.FC = () => {
               key={i}
               type="button"
               onClick={() => setStep(i)}
-              className={`w-6 h-6 rounded-full text-xs font-bold ${step === i ? 'bg-emerald-600 text-white' : 'bg-slate-200 dark:bg-slate-700 text-slate-600 dark:text-slate-300'}`}
+              className={`w-6 h-6 rounded-full text-xs font-bold ${step === i ? 'bg-emerald-600 text-white' : 'bg-slate-200 dark:bg-slate-200 text-slate-600 dark:text-slate-700'}`}
             >
               {i + 1}
             </button>
           ))}
         </div>
       </div>
-      <div className="p-3 rounded-lg bg-white dark:bg-slate-800 border border-emerald-300 dark:border-emerald-700 transition-all">
-        <div className="font-bold text-sm text-emerald-700 dark:text-emerald-300">{steps[step].title}</div>
-        <div className="font-mono text-xs text-slate-700 dark:text-slate-200 mt-1">{steps[step].detail}</div>
+      <div className="p-3 rounded-lg bg-white dark:bg-slate-100 border border-emerald-300 dark:border-emerald-300 transition-all">
+        <div className="font-bold text-sm text-emerald-700 dark:text-emerald-700">{steps[step].title}</div>
+        <div className="font-mono text-xs text-slate-700 dark:text-slate-800 mt-1">{steps[step].detail}</div>
       </div>
     </div>
   );
@@ -469,20 +469,20 @@ export const AstM4013WorkedAnimation: React.FC = () => {
 export const AstM4016JedecKeyPoints: React.FC = () => (
   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
     <div className="p-3 rounded-xl border border-sky-400/50 bg-sky-50/60 dark:bg-sky-950/20">
-      <div className="font-bold text-sky-700 dark:text-sky-300">1. Cpk Target</div>
-      <p className="text-slate-600 dark:text-slate-300 mt-1">ผู้ผลิตกำหนด Target เองตามระดับความสำคัญ (โรงงานกำหนด ≥ 1.50)</p>
+      <div className="font-bold text-sky-700 dark:text-sky-700">1. Cpk Target</div>
+      <p className="text-slate-600 dark:text-slate-700 mt-1">ผู้ผลิตกำหนด Target เองตามระดับความสำคัญ (โรงงานกำหนด ≥ 1.50)</p>
     </div>
     <div className="p-3 rounded-xl border border-indigo-400/50 bg-indigo-50/60 dark:bg-indigo-950/20">
-      <div className="font-bold text-indigo-700 dark:text-indigo-300">2. Mean Chart</div>
-      <p className="text-slate-600 dark:text-slate-300 mt-1">คำนวณเส้นควบคุมจาก SD ของค่าเฉลี่ยกลุ่มย่อย</p>
+      <div className="font-bold text-indigo-700 dark:text-indigo-700">2. Mean Chart</div>
+      <p className="text-slate-600 dark:text-slate-700 mt-1">คำนวณเส้นควบคุมจาก SD ของค่าเฉลี่ยกลุ่มย่อย</p>
     </div>
     <div className="p-3 rounded-xl border border-amber-400/50 bg-amber-50/60 dark:bg-amber-950/20">
-      <div className="font-bold text-amber-700 dark:text-amber-300">3. นิยาม σ ของ Cp/Cpk</div>
-      <p className="text-slate-600 dark:text-slate-300 mt-1">ใช้ ST = SD ของข้อมูลดิบทั้งหมด (ในโรงงานนี้เรียกว่า Ppk)</p>
+      <div className="font-bold text-amber-700 dark:text-amber-700">3. นิยาม σ ของ Cp/Cpk</div>
+      <p className="text-slate-600 dark:text-slate-700 mt-1">ใช้ ST = SD ของข้อมูลดิบทั้งหมด (ในโรงงานนี้เรียกว่า Ppk)</p>
     </div>
     <div className="p-3 rounded-xl border border-rose-400/50 bg-rose-50/60 dark:bg-rose-950/20">
-      <div className="font-bold text-rose-700 dark:text-rose-300">4. OCAP เมื่อออกนอกควบคุม</div>
-      <p className="text-slate-600 dark:text-slate-300 mt-1">ต้องมี Out-of-Control Action Plan สืบสาเหตุและแก้ไขทันที</p>
+      <div className="font-bold text-rose-700 dark:text-rose-700">4. OCAP เมื่อออกนอกควบคุม</div>
+      <p className="text-slate-600 dark:text-slate-700 mt-1">ต้องมี Out-of-Control Action Plan สืบสาเหตุและแก้ไขทันที</p>
     </div>
   </div>
 );
@@ -505,7 +505,7 @@ const LossAxis: React.FC = () => (
 );
 export const AstM4005GoalpostTaguchi: React.FC = () => (
   <div className="space-y-3 rounded-xl border border-amber-500/40 bg-slate-50 p-3 dark:bg-slate-900/60" data-asset-m4-005>
-    <div className="text-sm font-bold text-amber-800 dark:text-amber-300">Goalpost vs Taguchi Loss Function</div>
+    <div className="text-sm font-bold text-amber-800 dark:text-amber-700">Goalpost vs Taguchi Loss Function</div>
     <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
       <section className="min-w-0 rounded-lg border border-amber-300 bg-white p-2.5" data-panel="goalpost">
         <h4 className="text-xs font-bold text-amber-800 sm:text-sm">แบบ Goalpost (ขั้นบันได 0/1)</h4>
@@ -580,7 +580,7 @@ export const AstM4006BilateralUnilateral: React.FC<{ notes?: React.ReactNode[] }
           <div className={`font-semibold ${c.cpDim ? 'text-slate-500' : 'text-emerald-700'}`}>{c.use}</div>
           <div
             className={`inline-flex w-fit items-center rounded-md border px-2 py-0.5 text-xs font-bold ${
-              c.cpDim ? 'border-slate-300 text-slate-400 line-through' : 'border-emerald-300 bg-emerald-50 text-emerald-800'
+              c.cpDim ? 'border-slate-300 text-slate-500 line-through' : 'border-emerald-300 bg-emerald-50 text-emerald-800'
             }`}
           >
             Cp {c.cpDim ? 'ใช้ไม่ได้ (ไม่มีขอบ 2 ด้าน)' : 'คำนวณได้'}
@@ -642,13 +642,13 @@ const VocVopSvg: React.FC<{ w: number }> = ({ w }) => {
 };
 
 export const AstM4007ThreeLimitsStack: React.FC = () => (
-  <div className="rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-900/60 p-3 space-y-2" data-asset-m4-007>
-    <div className="text-xs font-bold text-slate-800 dark:text-slate-100">Normal Distribution เส้นเดียว: VOC · VOP · ±6σ</div>
+  <div className="rounded-xl border border-slate-300 dark:border-slate-300 bg-slate-50 dark:bg-slate-900/60 p-3 space-y-2" data-asset-m4-007>
+    <div className="text-xs font-bold text-slate-800 dark:text-slate-900">Normal Distribution เส้นเดียว: VOC · VOP · ±6σ</div>
     <div className="mx-auto w-full max-w-xl">
       <div className="sm:hidden"><VocVopSvg w={260} /></div>
       <div className="hidden sm:block"><VocVopSvg w={360} /></div>
     </div>
-    <ul className="space-y-0.5 text-[12px] text-slate-700 dark:text-slate-200">
+    <ul className="space-y-0.5 text-[12px] text-slate-700 dark:text-slate-800">
       <li><b className="text-rose-600">VOC (เสียงลูกค้า)</b> = USL/LSL ใช้ตัดสินชิ้นงานรายชิ้น · ตำแหน่งในภาพเป็นตัวอย่าง</li>
       <li><b className="text-sky-700">VOP (เสียงกระบวนการ)</b> = μ ± 3σ ช่วงธรรมชาติของชิ้นงานเดี่ยว</li>
       <li><b className="text-violet-700">±6σ</b> = ถ้า USL/LSL อยู่ที่ ±6σ จะได้ Cp = (USL−LSL)/6σ = 2.00</li>
@@ -669,7 +669,7 @@ export const AstM4012PpmLadder: React.FC = () => {
   const [active, setActive] = useState(0);
   return (
     <div className="rounded-xl border border-indigo-500/40 bg-slate-50 dark:bg-slate-900/60 p-3 space-y-2">
-      <div className="text-xs font-bold text-indigo-700 dark:text-indigo-300">
+      <div className="text-xs font-bold text-indigo-700 dark:text-indigo-700">
         บันได Capability → PPM (กดดูทีละขั้น)
       </div>
       <div className="grid grid-cols-6 gap-1">
@@ -681,22 +681,22 @@ export const AstM4012PpmLadder: React.FC = () => {
             className={`rounded-md border px-1 py-1 text-[11px] font-bold transition ${
               active === i
                 ? 'border-indigo-500 bg-indigo-600 text-white'
-                : 'border-slate-200 bg-white text-slate-600 hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300'
+                : 'border-slate-200 bg-white text-slate-600 hover:bg-slate-100 dark:border-slate-300 dark:bg-slate-100 dark:text-slate-700'
             }`}
           >
             {s.cpk}
           </button>
         ))}
       </div>
-      <div className="rounded-lg border border-indigo-300 bg-white p-2.5 text-center dark:border-indigo-700 dark:bg-slate-950/60">
-        <div className="text-[11px] text-slate-500 dark:text-slate-400">
+      <div className="rounded-lg border border-indigo-300 bg-white p-2.5 text-center dark:border-indigo-300 dark:bg-slate-950/60">
+        <div className="text-[11px] text-slate-500 dark:text-slate-500">
           Cpk {steps[active].cpk} ({steps[active].width})
         </div>
-        <div className="text-lg font-extrabold text-indigo-700 dark:text-indigo-300">
+        <div className="text-lg font-extrabold text-indigo-700 dark:text-indigo-700">
           {steps[active].ppm} PPM
         </div>
       </div>
-      <div className="space-y-0.5 text-[11px] text-slate-600 dark:text-slate-300">
+      <div className="space-y-0.5 text-[11px] text-slate-600 dark:text-slate-700">
         <div>1.50 (6.8 PPM) = เกณฑ์ของโรงงาน เซมิคอนดักเตอร์/อิเล็กทรอนิกส์</div>
         <div>1.67 (0.57 PPM) = เกณฑ์ของโรงงาน ยานยนต์/งานทั่วไป</div>
       </div>
@@ -757,7 +757,7 @@ export const AstM4014PrerequisiteGates: React.FC = () => {
   return (
     <div className="space-y-3 rounded-xl border-2 border-emerald-500/50 bg-slate-50 p-3 sm:p-4 dark:bg-slate-900/60" data-asset-m4-014>
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <div className="text-sm font-bold text-emerald-700 dark:text-emerald-300 sm:text-base">3 ด่านก่อนอ้าง Capability</div>
+        <div className="text-sm font-bold text-emerald-700 dark:text-emerald-700 sm:text-base">3 ด่านก่อนอ้าง Capability</div>
         <button
           type="button"
           aria-label="ปลดล็อกด่านถัดไป หรือเริ่มปลดล็อกใหม่"
@@ -778,7 +778,7 @@ export const AstM4014PrerequisiteGates: React.FC = () => {
                 open ? `${g.tone} bg-white shadow-sm` : 'border-slate-300 bg-slate-100 opacity-70'
               }`}
             >
-              <div className={`text-sm font-extrabold sm:text-base ${open ? 'text-emerald-700 dark:text-emerald-300' : 'text-slate-600'}`}>
+              <div className={`text-sm font-extrabold sm:text-base ${open ? 'text-emerald-700 dark:text-emerald-700' : 'text-slate-600'}`}>
                 {open ? '✓ ' : '🔒 '}
                 {g.title}
               </div>
@@ -797,18 +797,18 @@ export const AstM4014PrerequisiteGates: React.FC = () => {
 
 /* 17. M4L4-S02: Factory Cpk Criteria (REVIEW-2026-12-06 batch 2 #26: notes under the cards moved to the narration) */
 export const AstM4015FactoryCriteria: React.FC = () => (
-  <div className="space-y-2 rounded-xl border border-slate-300 bg-slate-50 p-3 sm:p-4 dark:border-slate-700 dark:bg-slate-900/60" data-asset-m4-015>
-    <div className="text-sm font-bold text-slate-800 dark:text-slate-100 sm:text-base">เกณฑ์ของโรงงานตามอุตสาหกรรม</div>
+  <div className="space-y-2 rounded-xl border border-slate-300 bg-slate-50 p-3 sm:p-4 dark:border-slate-300 dark:bg-slate-900/60" data-asset-m4-015>
+    <div className="text-sm font-bold text-slate-800 dark:text-slate-900 sm:text-base">เกณฑ์ของโรงงานตามอุตสาหกรรม</div>
     <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-      <div className="rounded-xl border-2 border-sky-400 bg-white p-4 dark:border-sky-700 dark:bg-slate-800/70">
-        <div className="text-sm font-bold text-sky-700 dark:text-sky-300 sm:text-base">ยานยนต์ / งานทั่วไป · AIAG</div>
-        <div className="mt-2 font-mono text-xs text-slate-700 dark:text-slate-200 sm:text-sm">σ = R̄/d₂ (ภายในกลุ่ม)</div>
-        <div className="mt-3 text-4xl font-extrabold text-sky-700 dark:text-sky-300">Cpk ≥ 1.67</div>
+      <div className="rounded-xl border-2 border-sky-400 bg-white p-4 dark:border-sky-300 dark:bg-slate-800/70">
+        <div className="text-sm font-bold text-sky-700 dark:text-sky-700 sm:text-base">ยานยนต์ / งานทั่วไป · AIAG</div>
+        <div className="mt-2 font-mono text-xs text-slate-700 dark:text-slate-800 sm:text-sm">σ = R̄/d₂ (ภายในกลุ่ม)</div>
+        <div className="mt-3 text-4xl font-extrabold text-sky-700 dark:text-sky-700">Cpk ≥ 1.67</div>
       </div>
-      <div className="rounded-xl border-2 border-indigo-400 bg-white p-4 dark:border-indigo-700 dark:bg-slate-800/70">
-        <div className="text-sm font-bold text-indigo-700 dark:text-indigo-300 sm:text-base">เซมิคอนดักเตอร์ · JEDEC</div>
-        <div className="mt-2 font-mono text-xs text-slate-700 dark:text-slate-200 sm:text-sm">σ = SD ข้อมูลดิบทั้งชุด</div>
-        <div className="mt-3 text-4xl font-extrabold text-indigo-700 dark:text-indigo-300">Cpk ≥ 1.50</div>
+      <div className="rounded-xl border-2 border-indigo-400 bg-white p-4 dark:border-indigo-300 dark:bg-slate-800/70">
+        <div className="text-sm font-bold text-indigo-700 dark:text-indigo-700 sm:text-base">เซมิคอนดักเตอร์ · JEDEC</div>
+        <div className="mt-2 font-mono text-xs text-slate-700 dark:text-slate-800 sm:text-sm">σ = SD ข้อมูลดิบทั้งชุด</div>
+        <div className="mt-3 text-4xl font-extrabold text-indigo-700 dark:text-indigo-700">Cpk ≥ 1.50</div>
       </div>
     </div>
   </div>
@@ -816,17 +816,17 @@ export const AstM4015FactoryCriteria: React.FC = () => (
 
 /* 18. M4L4-S04: AIAG vs JEDEC σ Definitions (REVIEW-2026-12-06 batch 2 #28: pass/fail tiles under the cards moved to the narration) */
 export const AstM4017AiagVsJedec: React.FC = () => (
-  <div className="space-y-2 rounded-xl border border-slate-300 bg-slate-50 p-3 sm:p-4 dark:border-slate-700 dark:bg-slate-900/60" data-asset-m4-017>
+  <div className="space-y-2 rounded-xl border border-slate-300 bg-slate-50 p-3 sm:p-4 dark:border-slate-300 dark:bg-slate-900/60" data-asset-m4-017>
     <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-      <div className="rounded-xl border-2 border-sky-400 bg-white p-4 dark:border-sky-700 dark:bg-slate-800/70">
-        <div className="text-base font-bold text-sky-700 dark:text-sky-300">AIAG</div>
-        <div className="mt-2 font-mono text-xs text-slate-700 dark:text-slate-200 sm:text-sm">Cp/Cpk ใช้ σ̂_within = R̄/d₂</div>
-        <div className="mt-2 text-xs text-slate-600 dark:text-slate-300 sm:text-sm">วัดความแปรปรวนภายในกลุ่มย่อย</div>
+      <div className="rounded-xl border-2 border-sky-400 bg-white p-4 dark:border-sky-300 dark:bg-slate-800/70">
+        <div className="text-base font-bold text-sky-700 dark:text-sky-700">AIAG</div>
+        <div className="mt-2 font-mono text-xs text-slate-700 dark:text-slate-800 sm:text-sm">Cp/Cpk ใช้ σ̂_within = R̄/d₂</div>
+        <div className="mt-2 text-xs text-slate-600 dark:text-slate-700 sm:text-sm">วัดความแปรปรวนภายในกลุ่มย่อย</div>
       </div>
-      <div className="rounded-xl border-2 border-indigo-400 bg-white p-4 dark:border-indigo-700 dark:bg-slate-800/70">
-        <div className="text-base font-bold text-indigo-700 dark:text-indigo-300">JEDEC JESD557C</div>
-        <div className="mt-2 font-mono text-xs text-slate-700 dark:text-slate-200 sm:text-sm">Cp/Cpk ใช้ ST = SD ข้อมูลดิบ</div>
-        <div className="mt-2 text-xs text-slate-600 dark:text-slate-300 sm:text-sm">ใกล้ Pp/Ppk ของ AIAG — ต้องระบุนิยาม</div>
+      <div className="rounded-xl border-2 border-indigo-400 bg-white p-4 dark:border-indigo-300 dark:bg-slate-800/70">
+        <div className="text-base font-bold text-indigo-700 dark:text-indigo-700">JEDEC JESD557C</div>
+        <div className="mt-2 font-mono text-xs text-slate-700 dark:text-slate-800 sm:text-sm">Cp/Cpk ใช้ ST = SD ข้อมูลดิบ</div>
+        <div className="mt-2 text-xs text-slate-600 dark:text-slate-700 sm:text-sm">ใกล้ Pp/Ppk ของ AIAG — ต้องระบุนิยาม</div>
       </div>
     </div>
   </div>
@@ -873,7 +873,7 @@ const IDX_ROWS: IdxRow[] = [
   },
 ];
 export const AstM4019CapabilityIndices: React.FC = () => (
-  <div className="space-y-2 rounded-xl border border-slate-300 bg-slate-50 p-3 text-slate-900 dark:border-slate-700 dark:bg-slate-900/60 dark:text-slate-100" data-asset-m4-019>
+  <div className="space-y-2 rounded-xl border border-slate-300 bg-slate-50 p-3 text-slate-900 dark:border-slate-300 dark:bg-slate-900/60 dark:text-slate-900" data-asset-m4-019>
     <div className="text-xs font-bold sm:text-sm">นิยามดัชนีความสามารถ Cp / Cpk / Pp / Ppk</div>
     {/* phone: one card per index */}
     <div className="space-y-2 md:hidden">
@@ -891,7 +891,7 @@ export const AstM4019CapabilityIndices: React.FC = () => (
     <div className="hidden overflow-x-auto md:block">
       <table className="w-full border-collapse bg-white text-sm leading-7 text-slate-900" data-table="indices">
         <thead>
-          <tr className="bg-slate-800 text-white">
+          <tr className="bg-slate-100 text-slate-900">
             {['Index', 'Definition', 'สูตร (raw data)', 'Sigma ที่ใช้', 'สูตรเมื่อใช้ sample averages'].map((h) => (
               <th key={h} className="border border-slate-300 px-2 py-1 text-left">{h}</th>
             ))}
@@ -915,7 +915,7 @@ export const AstM4019CapabilityIndices: React.FC = () => (
       <div>Ppk% = min[(USL − P50)/(P99.865 − P50), (P50 − LSL)/(P50 − P0.135)]</div>
       <div>Pp% = (USL − LSL)/(P99.865 − P0.135)</div>
     </div>
-    <div className="text-[11px] text-slate-700 dark:text-slate-300 sm:text-xs">
+    <div className="text-[11px] text-slate-700 dark:text-slate-700 sm:text-xs">
       n = ขนาดตัวอย่าง · {withBars('X̄')} = ค่าเฉลี่ย · {withBars('X̿')} = grand average · {withBars('R̄')} = ค่าเฉลี่ยพิสัย · {withBars('s̄')} = ค่าเฉลี่ย SD · <Hat c="σ" /><sub>x</sub> = sigma ประมาณของกระบวนการ · <Hat c="σ" /><sub>x̄</sub> = sigma ประมาณของค่าเฉลี่ยตัวอย่าง
     </div>
   </div>

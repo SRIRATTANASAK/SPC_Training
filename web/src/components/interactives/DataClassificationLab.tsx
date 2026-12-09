@@ -42,17 +42,17 @@ export const DataClassificationLab: React.FC<Props> = ({ rows }) => {
       <div className="overflow-hidden rounded-xl border border-slate-300 bg-white shadow-sm">
         <table className="w-full text-left text-xs sm:text-sm border-collapse">
           <thead>
-            <tr className="border-b border-slate-300 bg-slate-900 text-white">
-              <th className="py-2 px-3 sm:px-4 font-extrabold w-[42%] border-r border-slate-700">
+            <tr className="border-b border-slate-300 bg-white text-slate-900">
+              <th className="py-2 px-3 sm:px-4 font-extrabold w-[42%] border-r border-slate-300">
                 กระบวนการ &amp; ข้อมูลหน้างาน
               </th>
-              <th className="py-2 px-3 sm:px-4 font-extrabold w-[24%] border-r border-slate-700 text-amber-200">
+              <th className="py-2 px-3 sm:px-4 font-extrabold w-[24%] border-r border-slate-300 text-amber-700">
                 ตัวอย่างค่าที่วัด/นับได้
               </th>
-              <th className="py-2 px-2.5 sm:px-3 font-extrabold w-[17%] border-r border-slate-700 text-sky-200 text-center">
+              <th className="py-2 px-2.5 sm:px-3 font-extrabold w-[17%] border-r border-slate-300 text-sky-700 text-center">
                 Variable vs Attribute
               </th>
-              <th className="py-2 px-2.5 sm:px-3 font-extrabold w-[17%] text-emerald-200 text-center">
+              <th className="py-2 px-2.5 sm:px-3 font-extrabold w-[17%] text-emerald-700 text-center">
                 Scale (NOIR)
               </th>
             </tr>
@@ -72,7 +72,7 @@ export const DataClassificationLab: React.FC<Props> = ({ rows }) => {
                       </span>
                       <div className="min-w-0">
                         <span className="font-bold text-slate-900">{r.Process_Area}</span>
-                        <span className="mx-1 text-slate-400 font-normal">:</span>
+                        <span className="mx-1 text-slate-500 font-normal">:</span>
                         <span className="text-slate-700">{r.Description}</span>
                       </div>
                     </div>
@@ -80,7 +80,7 @@ export const DataClassificationLab: React.FC<Props> = ({ rows }) => {
                       <div className="mt-1 ml-6 inline-flex flex-wrap items-center gap-1.5 rounded-md bg-slate-100 px-2 py-0.5 text-[11px] text-slate-800 border border-slate-300">
                         <span className="font-bold text-sky-900">เฉลย:</span>
                         <span className="font-semibold text-slate-900">{r.Category_Variable_or_Attribute}</span>
-                        <span className="text-slate-400">•</span>
+                        <span className="text-slate-500">•</span>
                         <span className="font-semibold text-slate-900">{r.Measurement_Scale}</span>
                         <span className="text-slate-600 font-normal">({r.Rationale})</span>
                       </div>
@@ -155,7 +155,7 @@ export const DataClassificationLab: React.FC<Props> = ({ rows }) => {
         <button
           type="button"
           onClick={handleSubmit}
-          className="rounded-lg bg-sky-700 px-5 py-2 text-xs sm:text-sm font-bold text-white shadow-sm hover:bg-sky-800 transition"
+          className="rounded-lg bg-sky-700 px-5 py-2 text-xs sm:text-sm font-bold text-white shadow-sm hover:bg-sky-700 transition"
         >
           ตรวจคำตอบ Workshop 1
         </button>

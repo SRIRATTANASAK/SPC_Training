@@ -428,7 +428,7 @@ export const FishboneDiagram: React.FC<Props> = ({ audioTime = 0, isPlaying = fa
                     ? 'bg-amber-500 text-white shadow-sm'
                     : isVis
                     ? 'bg-white border border-slate-300 text-slate-700 hover:bg-slate-100'
-                    : 'bg-slate-200/70 text-slate-400 border border-transparent'
+                    : 'bg-slate-200/70 text-slate-500 border border-transparent'
                 }`}
               >
                 {b.id}. {b.nameTh}

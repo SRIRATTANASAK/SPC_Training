@@ -85,7 +85,7 @@ export const SeekBar: React.FC<SeekBarProps> = ({
     return (
       <div
         data-seek-row="true"
-        className="flex min-h-[32px] w-full items-center justify-center gap-2 border-t border-slate-800 bg-slate-900/95 px-2 sm:px-4 py-1 text-slate-400"
+        className="flex min-h-[32px] w-full items-center justify-center gap-2 border-t border-slate-200 bg-white/95 px-2 sm:px-4 py-1 text-slate-500"
       >
         <input
           type="range"
@@ -94,15 +94,15 @@ export const SeekBar: React.FC<SeekBarProps> = ({
           value={0}
           disabled
           aria-label="แถบเลื่อนเวลาเสียงบรรยาย (โหลดเสียงไม่สำเร็จ)"
-          className="h-1.5 w-24 sm:w-40 accent-slate-600 bg-slate-800 rounded-lg opacity-40 cursor-not-allowed"
+          className="h-1.5 w-24 sm:w-40 accent-slate-600 bg-slate-100 rounded-lg opacity-40 cursor-not-allowed"
         />
-        <span className="text-[11px] font-medium text-rose-300">
+        <span className="text-[11px] font-medium text-rose-700">
           โหลดเสียงไม่สำเร็จ
         </span>
         <button
           type="button"
           onClick={onRetry}
-          className="flex min-h-[24px] items-center justify-center rounded border border-slate-700 bg-slate-800 px-2 text-[10px] font-bold text-slate-200 hover:bg-slate-700 transition"
+          className="flex min-h-[24px] items-center justify-center rounded border border-slate-300 bg-slate-100 px-2 text-[10px] font-bold text-slate-800 hover:bg-slate-200 transition"
         >
           ลองใหม่
         </button>
@@ -114,7 +114,7 @@ export const SeekBar: React.FC<SeekBarProps> = ({
     return (
       <div
         data-seek-row="true"
-        className="flex min-h-[32px] w-full items-center justify-center gap-2 border-t border-slate-800 bg-slate-900/95 px-2 sm:px-4 py-1 text-slate-400"
+        className="flex min-h-[32px] w-full items-center justify-center gap-2 border-t border-slate-200 bg-white/95 px-2 sm:px-4 py-1 text-slate-500"
       >
         <input
           type="range"
@@ -123,9 +123,9 @@ export const SeekBar: React.FC<SeekBarProps> = ({
           value={0}
           disabled
           aria-label="แถบเลื่อนเวลาเสียงบรรยาย (ไม่มีไฟล์เสียง)"
-          className="h-1.5 w-24 sm:w-40 accent-slate-600 bg-slate-800 rounded-lg opacity-40 cursor-not-allowed"
+          className="h-1.5 w-24 sm:w-40 accent-slate-600 bg-slate-100 rounded-lg opacity-40 cursor-not-allowed"
         />
-        <span className="text-[11px] font-medium text-slate-400">
+        <span className="text-[11px] font-medium text-slate-500">
           หน้านี้ยังไม่มีไฟล์เสียง
         </span>
       </div>
@@ -136,7 +136,7 @@ export const SeekBar: React.FC<SeekBarProps> = ({
     <div
       data-seek-row="true"
       onKeyDown={handleKeyDown}
-      className="flex min-h-[32px] w-full items-center gap-1.5 sm:gap-2 border-t border-slate-800 bg-slate-900/95 px-2 sm:px-4 py-1 text-slate-200"
+      className="flex min-h-[32px] w-full items-center gap-1.5 sm:gap-2 border-t border-slate-200 bg-white/95 px-2 sm:px-4 py-1 text-slate-800"
     >
       {/* -10s */}
       <button
@@ -145,7 +145,7 @@ export const SeekBar: React.FC<SeekBarProps> = ({
         onClick={() => onStep(-10)}
         title="ถอยหลัง 10 วินาที"
         aria-label="ถอยหลัง 10 วินาที"
-        className="flex min-h-[24px] min-w-[28px] shrink-0 items-center justify-center rounded border border-slate-700 bg-slate-800 px-1.5 text-[10px] font-bold text-slate-200 hover:bg-slate-700 disabled:opacity-40 transition"
+        className="flex min-h-[24px] min-w-[28px] shrink-0 items-center justify-center rounded border border-slate-300 bg-slate-100 px-1.5 text-[10px] font-bold text-slate-800 hover:bg-slate-200 disabled:opacity-40 transition"
       >
         -10s
       </button>
@@ -215,7 +215,7 @@ export const SeekBar: React.FC<SeekBarProps> = ({
         onClick={() => onStep(10)}
         title="เดินหน้า 10 วินาที"
         aria-label="เดินหน้า 10 วินาที"
-        className="flex min-h-[24px] min-w-[28px] shrink-0 items-center justify-center rounded border border-slate-700 bg-slate-800 px-1.5 text-[10px] font-bold text-slate-200 hover:bg-slate-700 disabled:opacity-40 transition"
+        className="flex min-h-[24px] min-w-[28px] shrink-0 items-center justify-center rounded border border-slate-300 bg-slate-100 px-1.5 text-[10px] font-bold text-slate-800 hover:bg-slate-200 disabled:opacity-40 transition"
       >
         +10s
       </button>
@@ -223,7 +223,7 @@ export const SeekBar: React.FC<SeekBarProps> = ({
       {/* Time display */}
       <span
         data-seek-time="true"
-        className="font-mono text-[11px] font-semibold text-slate-300 tabular-nums shrink-0 select-none"
+        className="font-mono text-[11px] font-semibold text-slate-700 tabular-nums shrink-0 select-none"
       >
         {formatTime(clampedTime)} / {formatTime(isReady ? duration : 0)}
       </span>
@@ -235,7 +235,7 @@ export const SeekBar: React.FC<SeekBarProps> = ({
         onClick={onRestart}
         title="เริ่มฟังใหม่ตั้งแต่ต้น (0:00)"
         aria-label="เริ่มใหม่"
-        className="flex min-h-[24px] min-w-[24px] shrink-0 items-center justify-center gap-1 rounded border border-slate-700 bg-slate-800 px-1.5 text-[10px] font-bold text-slate-300 hover:bg-slate-700 hover:text-white disabled:opacity-40 transition"
+        className="flex min-h-[24px] min-w-[24px] shrink-0 items-center justify-center gap-1 rounded border border-slate-300 bg-slate-100 px-1.5 text-[10px] font-bold text-slate-700 hover:bg-slate-200 hover:text-white disabled:opacity-40 transition"
       >
         <RotateCcw className="h-3 w-3" />
         <span className="hidden sm:inline">เริ่มใหม่</span>

@@ -444,7 +444,7 @@ const TreeBox: React.FC<{ tone: string; children: React.ReactNode }> = ({ tone, 
 export const AstM5021ChartSelection: React.FC<VisualProps> = ({ caption }) => (
   <SvgFigure caption={caption} teachingData={false} mode="stacked">
     <div role="group" aria-label="แผนผังเลือก Control Chart ตามชนิดข้อมูล ขนาดตัวอย่าง และการแจกแจง" data-tree="m5-021" className="space-y-2">
-      <div className="rounded-lg bg-slate-900 px-3 py-1.5 text-center text-sm font-bold text-white">ชนิดข้อมูล?</div>
+      <div className="rounded-lg bg-white px-3 py-1.5 text-center text-sm font-bold text-slate-900">ชนิดข้อมูล?</div>
       <div className="grid gap-3 md:grid-cols-2">
         <section className="space-y-2 rounded-lg border border-sky-300 bg-white p-2.5" data-branch="continuous">
           <h4 className="text-sm font-bold text-sky-800">Continuous (ข้อมูลต่อเนื่อง)</h4>

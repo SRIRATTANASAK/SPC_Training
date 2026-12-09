@@ -319,7 +319,7 @@ export const FactoryDashboardWorkshop: React.FC<Props> = ({ rows }) => {
         <button
           type="button"
           onClick={() => setSubmitted(true)}
-          className="rounded-lg bg-sky-700 px-4 py-2 text-sm font-bold text-white hover:bg-sky-800"
+          className="rounded-lg bg-sky-700 px-4 py-2 text-sm font-bold text-white hover:bg-sky-700"
         >
           ตรวจคำตอบ Workshop 2
         </button>

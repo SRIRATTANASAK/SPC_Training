@@ -1068,7 +1068,7 @@ const RmRow: React.FC<{ when: string; test: string; tone: 'p' | 'n' }> = ({ when
 export const AstM3019TestRoadmap: React.FC<VisualProps> = ({ caption }) => (
   <SvgFigure caption={caption} teachingData={false} mode="stacked">
     <div role="group" aria-label="แผนผังเลือกการทดสอบทางสถิติ: กิ่งเปรียบเทียบความแตกต่าง และกิ่งหาความสัมพันธ์" data-roadmap="m3-019" className="space-y-2">
-      <div className="rounded-lg bg-slate-900 px-3 py-1.5 text-center text-sm font-bold text-white">1. วัตถุประสงค์การวิเคราะห์</div>
+      <div className="rounded-lg bg-white px-3 py-1.5 text-center text-sm font-bold text-slate-900">1. วัตถุประสงค์การวิเคราะห์</div>
       <div className="grid gap-3 md:grid-cols-2">
         <section className="space-y-2 rounded-lg border border-sky-300 bg-white p-2.5" data-branch="compare">
           <h4 className="text-sm font-bold text-sky-800">เปรียบเทียบความแตกต่าง / ค่าเฉลี่ย</h4>

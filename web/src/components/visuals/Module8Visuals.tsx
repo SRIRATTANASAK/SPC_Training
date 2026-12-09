@@ -319,7 +319,7 @@ export const AstM8002OcapGates: React.FC<VisualProps> = ({ caption, step }) => (
           (step === undefined || step >= i + 1) && (
             <li key={g.name} data-gate={i + 1}>
               {i > 0 && (
-                <div className="text-center text-sm font-bold leading-none text-slate-400" aria-hidden="true">
+                <div className="text-center text-sm font-bold leading-none text-slate-500" aria-hidden="true">
                   ↓
                 </div>
               )}
@@ -908,7 +908,7 @@ export const AstM8011IsIsNotFta: React.FC<VisualProps> = ({ caption, step }) => 
     <SvgFigure caption={caption} teachingData={false} stepCount={3}>
       {show(1) && (
         <div data-isnot="" role="img" aria-label="ตาราง ใช่ และ ไม่ใช่ สี่มิติ อะไร ที่ไหน เมื่อไร และขอบเขต" className="overflow-hidden rounded-lg border border-slate-300">
-          <div className="grid grid-cols-[4.2rem_1fr_1fr] bg-slate-800 text-xs font-bold text-white sm:text-sm">
+          <div className="grid grid-cols-[4.2rem_1fr_1fr] bg-slate-100 text-xs font-bold text-slate-900 sm:text-sm">
             <div className="px-2 py-1">มิติ</div>
             <div className="px-2 py-1">IS (ใช่)</div>
             <div className="px-2 py-1">IS NOT (ไม่ใช่)</div>

@@ -73,6 +73,6 @@ export const SvgFigure: React.FC<Props> = ({ caption, teachingData = true, mode 
     )}
     <div className="min-w-0 space-y-2">{withBars(children)}</div>
     {notes && <div className="mt-2 space-y-1 text-xs leading-relaxed text-slate-700 sm:text-sm">{withBars(notes)}</div>}
-    <figcaption className="mt-2 rounded-lg bg-slate-900 px-3 py-1.5 text-center text-xs text-slate-100">{barString(caption)}</figcaption>
+    <figcaption className="mt-2 rounded-lg bg-white px-3 py-1.5 text-center text-xs text-slate-900">{barString(caption)}</figcaption>
   </figure>
 );

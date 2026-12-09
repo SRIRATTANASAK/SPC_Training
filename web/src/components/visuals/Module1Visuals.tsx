@@ -3,7 +3,7 @@ import React, { useState } from 'react';
 export const CopqIcebergSvg: React.FC = () => {
   const [showHidden, setShowHidden] = useState(true);
   return (
-    <div className="rounded-xl border border-slate-200 bg-gradient-to-b from-sky-50 via-sky-100 to-slate-900 p-4 text-slate-900">
+    <div className="rounded-xl border border-slate-200 bg-gradient-to-b from-sky-50 via-sky-100 to-white p-4 text-slate-900">
       <div className="mb-3 flex items-center justify-between">
         <span className="text-xs font-bold uppercase tracking-wider text-sky-900">
           COPQ Iceberg Model

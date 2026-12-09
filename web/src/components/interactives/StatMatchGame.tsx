@@ -70,7 +70,7 @@ export const StatMatchGame: React.FC = () => {
         <button
           type="button"
           onClick={handleCheck}
-          className="rounded-lg bg-sky-700 px-4 py-2 text-sm font-bold text-white hover:bg-sky-800"
+          className="rounded-lg bg-sky-700 px-4 py-2 text-sm font-bold text-white hover:bg-sky-700"
         >
           ตรวจคำตอบ Match Game
         </button>

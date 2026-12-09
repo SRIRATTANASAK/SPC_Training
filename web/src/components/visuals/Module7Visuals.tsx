@@ -911,7 +911,7 @@ export const V13_ITEMS = [
 export const AstM7013LpaChecklist: React.FC<VisualProps> = ({ caption, step }) => (
   <SvgFigure caption={caption} teachingData={false} stepCount={6}>
     <A11yTitle title="คลิปบอร์ด 6 ข้อตรวจ LPA สำหรับ SPC" />
-    <div className="rounded-xl border-4 border-amber-700 bg-amber-50 px-2 pb-2 pt-1">
+    <div className="rounded-xl border-4 border-amber-300 bg-amber-50 px-2 pb-2 pt-1">
       <div className="mx-auto mb-1 h-2 w-16 rounded-b bg-slate-500" aria-hidden="true" />
       <ol className="space-y-1">
         {V13_ITEMS.map(
@@ -1009,7 +1009,7 @@ export const AstM7015Dashboard: React.FC<VisualProps> = ({ caption, step }) => {
           <div data-mode="table" role="img" aria-label={label} className="hidden md:block">
             <table className="w-full table-fixed border-collapse text-left text-sm">
               <thead>
-                <tr className="bg-slate-800 text-white">
+                <tr className="bg-slate-100 text-slate-900">
                   {['Station + CTQ', 'Chart', 'n / ช่วงตรวจ', 'Containment', 'ธง'].map((h) => (
                     <th key={h} className="px-2 py-1.5">
                       {h}

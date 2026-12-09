@@ -209,7 +209,7 @@ export const ZScoreCalculator: React.FC<Props> = ({ compact = false }) => {
       </div>
 
       {/* Shaded Normal Bell Curve */}
-      <div className={`rounded-xl border border-slate-200 bg-slate-950 ${compact ? 'p-2' : 'p-3'} text-white`}>
+      <div className={`rounded-xl border border-slate-200 bg-slate-50 ${compact ? 'p-2' : 'p-3'} text-slate-900`}>
         <svg viewBox="0 0 520 175" className={`w-full ${compact ? 'max-h-[145px]' : 'max-w-2xl'} mx-auto`}>
           <line x1="30" y1={svgCurve.baseY} x2="490" y2={svgCurve.baseY} stroke="#475569" strokeWidth="1.5" />
           {/* Shaded Tails */}

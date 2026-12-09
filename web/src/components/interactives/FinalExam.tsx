@@ -254,7 +254,7 @@ export const FinalExam: React.FC<Props> = ({ questions, examId, moduleId, showQu
             <div key={q.id} className="rounded-lg border border-slate-200 bg-slate-50 p-3.5 space-y-2">
               <div className="flex items-center justify-between gap-2 text-xs font-semibold text-slate-500">
                 <span>ข้อที่ {qNum} จาก {examSet.length} ข้อ</span>
-                {showQuestionId && <span className="font-mono text-[11px] text-slate-400">{q.id}</span>}
+                {showQuestionId && <span className="font-mono text-[11px] text-slate-500">{q.id}</span>}
               </div>
               <div className="text-sm font-bold text-slate-900">
                 {qNum}. <InlineMarkdown text={q.question} />
@@ -333,7 +333,7 @@ export const FinalExam: React.FC<Props> = ({ questions, examId, moduleId, showQu
         <button
           type="button"
           onClick={handleSubmit}
-          className="rounded-lg bg-sky-700 px-4 py-2 text-xs sm:text-sm font-bold text-white hover:bg-sky-800 shadow"
+          className="rounded-lg bg-sky-700 px-4 py-2 text-xs sm:text-sm font-bold text-white hover:bg-sky-700 shadow"
         >
           ส่งข้อสอบ {resolvedExamId} ทั้ง 20 ข้อ
         </button>

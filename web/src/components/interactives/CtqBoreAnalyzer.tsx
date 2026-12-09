@@ -195,25 +195,25 @@ export const CtqBoreAnalyzer: React.FC<Props> = ({ rows }) => {
 
           <div className="max-h-52 overflow-y-auto overflow-x-auto rounded-lg border border-slate-300 bg-white">
             <table className="w-full border-collapse text-left text-xs">
-              <thead className="sticky top-0 bg-slate-900 text-white z-10">
+              <thead className="sticky top-0 bg-white text-slate-900 z-10">
                 <tr>
-                  <th className="px-2.5 py-1.5 border-r border-slate-700 font-bold">Part_ID</th>
-                  <th className="px-2.5 py-1.5 border-r border-slate-700 font-bold">Subgroup_ID</th>
+                  <th className="px-2.5 py-1.5 border-r border-slate-300 font-bold">Part_ID</th>
+                  <th className="px-2.5 py-1.5 border-r border-slate-300 font-bold">Subgroup_ID</th>
                   {showAllCols && (
                     <>
-                      <th className="px-2.5 py-1.5 border-r border-slate-700 font-bold">Sample_In_Subgroup</th>
-                      <th className="px-2.5 py-1.5 border-r border-slate-700 font-bold">Timestamp</th>
-                      <th className="px-2.5 py-1.5 border-r border-slate-700 font-bold">Shift</th>
-                      <th className="px-2.5 py-1.5 border-r border-slate-700 font-bold">Operator</th>
+                      <th className="px-2.5 py-1.5 border-r border-slate-300 font-bold">Sample_In_Subgroup</th>
+                      <th className="px-2.5 py-1.5 border-r border-slate-300 font-bold">Timestamp</th>
+                      <th className="px-2.5 py-1.5 border-r border-slate-300 font-bold">Shift</th>
+                      <th className="px-2.5 py-1.5 border-r border-slate-300 font-bold">Operator</th>
                     </>
                   )}
-                  <th className="px-2.5 py-1.5 border-r border-slate-700 font-bold text-sky-200">
+                  <th className="px-2.5 py-1.5 border-r border-slate-300 font-bold text-sky-700">
                     Bore_Diameter_mm
                   </th>
-                  <th className="px-2.5 py-1.5 border-r border-slate-700 font-bold text-amber-200">
+                  <th className="px-2.5 py-1.5 border-r border-slate-300 font-bold text-amber-700">
                     Surface_Defect_Count
                   </th>
-                  <th className="px-2.5 py-1.5 font-bold text-emerald-200">Visual_Pass_Fail</th>
+                  <th className="px-2.5 py-1.5 font-bold text-emerald-700">Visual_Pass_Fail</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-slate-200 font-mono text-[11px]">
@@ -228,7 +228,7 @@ export const CtqBoreAnalyzer: React.FC<Props> = ({ rows }) => {
                       className={`${
                         isSg09
                           ? excludeSg09
-                            ? 'bg-slate-100 text-slate-400 line-through'
+                            ? 'bg-slate-100 text-slate-500 line-through'
                             : 'bg-rose-50/70 text-rose-950 font-semibold'
                           : 'hover:bg-slate-50'
                       }`}
@@ -295,7 +295,7 @@ export const CtqBoreAnalyzer: React.FC<Props> = ({ rows }) => {
                   setKpiUnlocked(true);
                   setHelperStage('mean_sd');
                 }}
-                className="rounded-lg bg-sky-700 px-3 py-1.5 text-xs font-bold text-white hover:bg-sky-800 shadow-2xs transition cursor-pointer"
+                className="rounded-lg bg-sky-700 px-3 py-1.5 text-xs font-bold text-white hover:bg-sky-700 shadow-2xs transition cursor-pointer"
               >
                 1. ดึงค่าจากตารางเข้าเครื่องคิดเลข (คำนวณ Mean &amp; SD)
               </button>
@@ -339,7 +339,7 @@ export const CtqBoreAnalyzer: React.FC<Props> = ({ rows }) => {
                     onClick={() => setHelperStage(st.id)}
                     className={`rounded-md px-2.5 py-1 font-bold transition cursor-pointer ${
                       helperStage === st.id
-                        ? 'bg-sky-900 text-white'
+                        ? 'bg-sky-50 text-white'
                         : 'bg-white text-slate-700 border border-slate-300 hover:bg-slate-100'
                     }`}
                   >
@@ -446,10 +446,10 @@ export const CtqBoreAnalyzer: React.FC<Props> = ({ rows }) => {
         </div>
 
         {/* Subgroup Xbar Trend Plot */}
-        <div className="rounded-xl border border-slate-200 bg-slate-950 p-3 text-white">
-          <div className="flex justify-between text-[11px] text-slate-300 mb-1">
+        <div className="rounded-xl border border-slate-200 bg-slate-50 p-3 text-slate-900">
+          <div className="flex justify-between text-[11px] text-slate-700 mb-1">
             <span>กราฟค่าเฉลี่ยรายกลุ่มย่อย (Subgroup Mean X̄: SG-01 ถึง SG-10, กลุ่มละ n=5)</span>
-            <span className="font-mono text-rose-400">🚨 SG-09 (16:00) = 20.094 mm (Special Cause!)</span>
+            <span className="font-mono text-rose-600">🚨 SG-09 (16:00) = 20.094 mm (Special Cause!)</span>
           </div>
           <svg viewBox="0 0 540 155" className="w-full">
             {/* Target = 20.00 at y=110 (No USL line on Xbar chart per M2L4-S03 rule) */}
@@ -550,7 +550,7 @@ export const CtqBoreAnalyzer: React.FC<Props> = ({ rows }) => {
             <button
               type="button"
               onClick={handleSubmit}
-              className="rounded-lg bg-sky-700 px-4 py-2 text-xs sm:text-sm font-bold text-white hover:bg-sky-800 shadow-xs cursor-pointer"
+              className="rounded-lg bg-sky-700 px-4 py-2 text-xs sm:text-sm font-bold text-white hover:bg-sky-700 shadow-xs cursor-pointer"
             >
               ตรวจคำตอบ Workshop Module 2
             </button>

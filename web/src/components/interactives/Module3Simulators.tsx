@@ -190,7 +190,7 @@ export const CiCaptureExplorer: React.FC = () => {
           <legend className="px-1 text-xs font-bold text-slate-700">ระดับความเชื่อมั่น</legend>
           <div role="radiogroup" aria-label="เลือกระดับความเชื่อมั่น" className="flex gap-1.5">
             {[0.9, 0.95, 0.99].map((c) => (
-              <button key={c} type="button" role="radio" aria-checked={conf === c} aria-label={`ความเชื่อมั่น ${c * 100}%`} onClick={() => setConf(c)} className={`flex-1 rounded-md border px-2 py-1 text-sm font-bold ${conf === c ? 'border-sky-700 bg-sky-700 text-white' : 'border-slate-300 bg-slate-50 text-slate-800'}`}>
+              <button key={c} type="button" role="radio" aria-checked={conf === c} aria-label={`ความเชื่อมั่น ${c * 100}%`} onClick={() => setConf(c)} className={`flex-1 rounded-md border px-2 py-1 text-sm font-bold ${conf === c ? 'border-sky-300 bg-sky-700 text-white' : 'border-slate-300 bg-slate-50 text-slate-800'}`}>
                 {Math.round(c * 100)}%
               </button>
             ))}
@@ -206,7 +206,7 @@ export const CiCaptureExplorer: React.FC = () => {
         </label>
       </div>
       <div className="flex flex-wrap items-center gap-2 text-sm">
-        <button type="button" onClick={simulate} aria-label="จำลองการสุ่มซ้ำ 20 ชุด" className="rounded-lg bg-sky-700 px-3.5 py-1.5 font-bold text-white shadow-sm hover:bg-sky-800">
+        <button type="button" onClick={simulate} aria-label="จำลองการสุ่มซ้ำ 20 ชุด" className="rounded-lg bg-sky-700 px-3.5 py-1.5 font-bold text-white shadow-sm hover:bg-sky-700">
           Simulate 20 Repeated Samples
         </button>
         <span className="text-slate-700" data-tcrit={t}>
@@ -530,7 +530,7 @@ export const HypothesisTestLab: React.FC = () => {
         <SimPair render={(w) => <AbPlot w={w} st={st} />} />
         <p className="text-xs text-slate-600">กล่อง = Q1–Q3 · เส้นในกล่อง = มัธยฐาน · หนวด = ค่าต่ำสุด–สูงสุด · แถบดำ = 95% CI ของค่าเฉลี่ย</p>
       </div>
-      <button type="button" onClick={() => setCalc(true)} aria-label="คำนวณการทดสอบสมมติฐาน" className="rounded-lg bg-sky-700 px-3.5 py-1.5 text-sm font-bold text-white shadow-sm hover:bg-sky-800">
+      <button type="button" onClick={() => setCalc(true)} aria-label="คำนวณการทดสอบสมมติฐาน" className="rounded-lg bg-sky-700 px-3.5 py-1.5 text-sm font-bold text-white shadow-sm hover:bg-sky-700">
         คำนวณ
       </button>
       {calc && (

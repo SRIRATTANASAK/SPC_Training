@@ -16,7 +16,7 @@ const ALL_SCENARIOS: QuestionScenario[] = [
     chartType: 'Histogram',
     hint: 'แสดงเป็นแท่งความถี่ต่อเนื่องเพื่อดูลักษณะการกระจายตัว',
     chartSvg: (
-      <svg viewBox="0 0 160 80" className="w-full h-20 bg-slate-900 rounded-lg p-1.5">
+      <svg viewBox="0 0 160 80" className="w-full h-20 bg-white rounded-lg p-1.5">
         <line x1="20" y1="70" x2="140" y2="70" stroke="#64748b" strokeWidth="1" />
         <rect x="25" y="55" width="15" height="15" fill="#38bdf8" />
         <rect x="42" y="35" width="15" height="35" fill="#38bdf8" />
@@ -34,7 +34,7 @@ const ALL_SCENARIOS: QuestionScenario[] = [
     chartType: 'Pareto Chart',
     hint: 'แท่งเรียงจากมากไปน้อยพร้อมเส้นร้อยละสะสม Cumulative %',
     chartSvg: (
-      <svg viewBox="0 0 160 80" className="w-full h-20 bg-slate-900 rounded-lg p-1.5">
+      <svg viewBox="0 0 160 80" className="w-full h-20 bg-white rounded-lg p-1.5">
         <rect x="20" y="20" width="22" height="50" fill="#f43f5e" />
         <rect x="46" y="42" width="22" height="28" fill="#f43f5e" />
         <rect x="72" y="58" width="22" height="12" fill="#94a3b8" />
@@ -53,7 +53,7 @@ const ALL_SCENARIOS: QuestionScenario[] = [
     chartType: 'Scatter Plot',
     hint: 'พล็อตจุดคู่ตัวแปรต้น X กับตัวแปรผล Y เพื่อดูสหสัมพันธ์ (r)',
     chartSvg: (
-      <svg viewBox="0 0 160 80" className="w-full h-20 bg-slate-900 rounded-lg p-1.5">
+      <svg viewBox="0 0 160 80" className="w-full h-20 bg-white rounded-lg p-1.5">
         <line x1="15" y1="70" x2="145" y2="70" stroke="#64748b" strokeWidth="1" />
         <line x1="15" y1="10" x2="15" y2="70" stroke="#64748b" strokeWidth="1" />
         <line x1="20" y1="65" x2="140" y2="15" stroke="#34d399" strokeWidth="1.5" strokeDasharray="3 2" />
@@ -72,7 +72,7 @@ const ALL_SCENARIOS: QuestionScenario[] = [
     chartType: 'Box Plot',
     hint: 'ใช้กล่องสี่เหลี่ยมแสดง Q1, Median, Q3 พร้อมหนวดยื่นหา Min, Max และจุด Outlier',
     chartSvg: (
-      <svg viewBox="0 0 160 80" className="w-full h-20 bg-slate-900 rounded-lg p-1.5">
+      <svg viewBox="0 0 160 80" className="w-full h-20 bg-white rounded-lg p-1.5">
         {/* Box 1 */}
         <line x1="30" y1="30" x2="110" y2="30" stroke="#38bdf8" strokeWidth="1.5" />
         <rect x="50" y="20" width="35" height="20" fill="#0284c7" stroke="#38bdf8" rx="2" />
@@ -91,7 +91,7 @@ const ALL_SCENARIOS: QuestionScenario[] = [
     chartType: 'Run Chart',
     hint: 'พล็อตข้อมูลตามลำดับเวลาการผลิต (Time Order) เพื่อดูพฤติกรรมแนวโน้ม',
     chartSvg: (
-      <svg viewBox="0 0 160 80" className="w-full h-20 bg-slate-900 rounded-lg p-1.5">
+      <svg viewBox="0 0 160 80" className="w-full h-20 bg-white rounded-lg p-1.5">
         <line x1="15" y1="25" x2="145" y2="25" stroke="#f43f5e" strokeDasharray="3 2" />
         <line x1="15" y1="50" x2="145" y2="50" stroke="#38bdf8" strokeDasharray="2 2" />
         <polyline points="20,52 35,48 50,53 65,49 80,44 95,40 110,32 125,27 140,20" fill="none" stroke="#fbbf24" strokeWidth="2" />
@@ -184,12 +184,12 @@ export const ChartSelectionMatrix: React.FC = () => {
                         className={`rounded-lg px-2.5 py-1 text-xs font-bold transition border ${
                           submitted
                             ? right
-                              ? 'bg-emerald-600 text-white border-emerald-700 shadow-2xs'
+                              ? 'bg-emerald-600 text-white border-emerald-300 shadow-2xs'
                               : picked
-                              ? 'bg-rose-600 text-white border-rose-700'
+                              ? 'bg-rose-600 text-white border-rose-300'
                               : 'bg-white text-slate-500 border-slate-200'
                             : picked
-                            ? 'bg-sky-700 text-white border-sky-800 shadow-2xs'
+                            ? 'bg-sky-700 text-white border-sky-300 shadow-2xs'
                             : 'bg-white text-slate-700 border-slate-300 hover:bg-slate-100'
                         }`}
                       >
@@ -218,7 +218,7 @@ export const ChartSelectionMatrix: React.FC = () => {
         <button
           type="button"
           onClick={handleCheck}
-          className="rounded-lg bg-sky-700 px-5 py-2 text-xs sm:text-sm font-bold text-white hover:bg-sky-800 shadow-xs"
+          className="rounded-lg bg-sky-700 px-5 py-2 text-xs sm:text-sm font-bold text-white hover:bg-sky-700 shadow-xs"
         >
           ตรวจคำตอบ
         </button>

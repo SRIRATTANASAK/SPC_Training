@@ -22,7 +22,7 @@ export const MarkdownContent: React.FC<Props> = ({ markdown, className = '' }) =
             </div>
           ),
           thead: ({ children }) => (
-            <thead className="bg-slate-900 text-white font-bold">{children}</thead>
+            <thead className="bg-white text-slate-900 font-bold">{children}</thead>
           ),
           tbody: ({ children }) => (
             <tbody className="divide-y divide-slate-200 bg-white">{children}</tbody>
@@ -31,7 +31,7 @@ export const MarkdownContent: React.FC<Props> = ({ markdown, className = '' }) =
             <tr className="hover:bg-slate-50 transition-colors">{children}</tr>
           ),
           th: ({ children }) => (
-            <th className="px-3 sm:px-4 py-2.5 sm:py-3 font-bold text-slate-100 border-r border-slate-700 last:border-r-0 text-center first:text-left text-xs sm:text-sm">
+            <th className="px-3 sm:px-4 py-2.5 sm:py-3 font-bold text-slate-900 border-r border-slate-300 last:border-r-0 text-center first:text-left text-xs sm:text-sm">
               {children}
             </th>
           ),

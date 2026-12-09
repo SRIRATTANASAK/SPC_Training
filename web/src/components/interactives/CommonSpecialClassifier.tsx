@@ -208,7 +208,7 @@ export const CommonSpecialClassifier: React.FC = () => {
           <button
             type="button"
             onClick={handleCheck}
-            className="rounded-lg bg-sky-700 px-4 py-1.5 text-xs font-bold text-white hover:bg-sky-800 shadow-xs transition cursor-pointer"
+            className="rounded-lg bg-sky-700 px-4 py-1.5 text-xs font-bold text-white hover:bg-sky-700 shadow-xs transition cursor-pointer"
           >
             ตรวจคำตอบทั้ง 8 ข้อ
           </button>
@@ -268,7 +268,7 @@ export const CommonSpecialClassifier: React.FC = () => {
           </button>
         </div>
 
-        <div className="flex flex-col items-center rounded-xl border border-slate-200 bg-slate-950 p-3 text-white">
+        <div className="flex flex-col items-center rounded-xl border border-slate-200 bg-slate-50 p-3 text-slate-900">
           <svg viewBox="-120 -120 240 240" className="h-48 w-48">
             <circle cx="0" cy="0" r="105" fill="none" stroke="#334155" strokeWidth="1" strokeDasharray="3 3" />
             <circle cx="0" cy="0" r="75" fill="none" stroke="#475569" strokeWidth="1" />
@@ -296,21 +296,21 @@ export const CommonSpecialClassifier: React.FC = () => {
           </svg>
 
           <div className="mt-2 grid grid-cols-3 gap-2 w-full text-center text-xs">
-            <div className="rounded-lg bg-slate-900 p-2 border border-slate-800">
-              <div className="text-[10px] text-slate-400">Theoretical σ</div>
-              <div className="font-mono font-bold text-sky-300">
+            <div className="rounded-lg bg-white p-2 border border-slate-200">
+              <div className="text-[10px] text-slate-500">Theoretical σ</div>
+              <div className="font-mono font-bold text-sky-700">
                 {funnelData.theoreticalSd.toFixed(3)}
               </div>
             </div>
-            <div className="rounded-lg bg-slate-900 p-2 border border-slate-800">
-              <div className="text-[10px] text-slate-400">Simulated SD</div>
-              <div className="font-mono font-bold text-amber-300">
+            <div className="rounded-lg bg-white p-2 border border-slate-200">
+              <div className="text-[10px] text-slate-500">Simulated SD</div>
+              <div className="font-mono font-bold text-amber-700">
                 {funnelData.empiricalSd.toFixed(3)}
               </div>
             </div>
-            <div className="rounded-lg bg-slate-900 p-2 border border-slate-800">
-              <div className="text-[10px] text-slate-400">Variance Ratio</div>
-              <div className={`font-mono font-bold ${rule === 'Rule2' ? 'text-rose-400' : 'text-emerald-400'}`}>
+            <div className="rounded-lg bg-white p-2 border border-slate-200">
+              <div className="text-[10px] text-slate-500">Variance Ratio</div>
+              <div className={`font-mono font-bold ${rule === 'Rule2' ? 'text-rose-600' : 'text-emerald-600'}`}>
                 {rule === 'Rule2' ? '≈ 2.00× (แย่ลง!)' : '1.00× (ต่ำสุด)'}
               </div>
             </div>

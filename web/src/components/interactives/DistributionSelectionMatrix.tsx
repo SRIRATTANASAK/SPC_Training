@@ -159,7 +159,7 @@ export const DistributionSelectionMatrix: React.FC = () => {
         <button
           type="button"
           onClick={handleSubmit}
-          className="rounded-lg bg-sky-700 px-4 py-2 text-xs sm:text-sm font-bold text-white hover:bg-sky-800 shadow-xs cursor-pointer"
+          className="rounded-lg bg-sky-700 px-4 py-2 text-xs sm:text-sm font-bold text-white hover:bg-sky-700 shadow-xs cursor-pointer"
         >
           ตรวจคำตอบทั้ง 6 สถานการณ์
         </button>

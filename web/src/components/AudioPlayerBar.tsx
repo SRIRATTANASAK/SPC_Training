@@ -562,14 +562,14 @@ export const AudioPlayerBar: React.FC<MasterAudioPlayerBarProps> = ({
       </div>
 
       {/* Row 2: Master Audio Playback & Narration Toolbar */}
-      <div className="flex h-9 w-full items-center justify-center bg-slate-900 px-2 sm:px-4 text-slate-100 shadow-inner overflow-x-auto scrollbar-none">
+      <div className="flex h-9 w-full items-center justify-center bg-white px-2 sm:px-4 text-slate-900 shadow-inner overflow-x-auto scrollbar-none">
         <div className="flex items-center gap-1.5 sm:gap-2">
           {/* Play / Pause Toggle Button */}
           <button
             type="button"
             onClick={togglePlay}
             disabled={audioStatus !== 'ready'}
-            className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-white transition ${
+            className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-slate-900 transition ${
               autoplayBlocked
                 ? 'bg-amber-500 hover:bg-amber-400 ring-2 ring-amber-300 animate-pulse'
                 : 'bg-sky-600 hover:bg-sky-500'
@@ -591,7 +591,7 @@ export const AudioPlayerBar: React.FC<MasterAudioPlayerBarProps> = ({
             <button
               type="button"
               onClick={togglePlay}
-              className="flex items-center gap-1 rounded bg-amber-500/20 px-2 py-0.5 text-[10px] font-bold text-amber-300 border border-amber-500/40 animate-pulse shrink-0 cursor-pointer hover:bg-amber-500/30 transition"
+              className="flex items-center gap-1 rounded bg-amber-500/20 px-2 py-0.5 text-[10px] font-bold text-amber-700 border border-amber-500/40 animate-pulse shrink-0 cursor-pointer hover:bg-amber-500/30 transition"
               title="คลิกเพื่อเริ่มฟังเสียงบรรยาย"
             >
               <span>🔊 คลิกเพื่อเปิดเสียง</span>
@@ -599,19 +599,19 @@ export const AudioPlayerBar: React.FC<MasterAudioPlayerBarProps> = ({
           )}
 
           {/* Audio Track Badge */}
-          <div className="flex items-center gap-1.5 px-1 text-[11px] font-bold text-white shrink-0">
-            <span className="text-slate-400 font-normal">({voiceover?.duration})</span>
+          <div className="flex items-center gap-1.5 px-1 text-[11px] font-bold text-slate-900 shrink-0">
+            <span className="text-slate-500 font-normal">({voiceover?.duration})</span>
             {isQuizOrWorkshop && (
-              <span className="hidden md:inline rounded bg-amber-500/20 px-1.5 py-0.5 text-[10px] font-semibold text-amber-300">
+              <span className="hidden md:inline rounded bg-amber-500/20 px-1.5 py-0.5 text-[10px] font-semibold text-amber-700">
                 กิจกรรม (รอผู้เรียนกดถัดไป)
               </span>
             )}
           </div>
 
-          <span className="h-3.5 w-px bg-slate-700 mx-0.5" />
+          <span className="h-3.5 w-px bg-slate-200 mx-0.5" />
 
           {/* Master Volume Controls: Mute Toggle + Volume Option (Slider + % + Step +/-) */}
-          <div className="flex items-center gap-1 rounded border border-slate-700 bg-slate-800/95 px-1.5 py-0.5 shrink-0">
+          <div className="flex items-center gap-1 rounded border border-slate-300 bg-slate-100/95 px-1.5 py-0.5 shrink-0">
             {/* ปุ่ม Mute / Unmute */}
             <button
               type="button"
@@ -619,8 +619,8 @@ export const AudioPlayerBar: React.FC<MasterAudioPlayerBarProps> = ({
               title={effectiveVolume === 0 ? 'เปิดเสียง (Unmute)' : 'ปิดเสียง (Mute)'}
               className={`flex h-5 w-5 items-center justify-center rounded transition ${
                 effectiveVolume === 0
-                  ? 'bg-rose-950/80 text-rose-400 hover:bg-rose-900'
-                  : 'text-sky-300 hover:bg-slate-700'
+                  ? 'bg-rose-950/80 text-rose-600 hover:bg-rose-800'
+                  : 'text-sky-700 hover:bg-slate-200'
               }`}
               aria-label={effectiveVolume === 0 ? 'เปิดเสียง (Unmute)' : 'ปิดเสียง (Mute)'}
             >
@@ -639,7 +639,7 @@ export const AudioPlayerBar: React.FC<MasterAudioPlayerBarProps> = ({
               onClick={() => handleVolumeStep(-0.1)}
               title="ลดเสียง 10%"
               disabled={effectiveVolume <= 0}
-              className="hidden sm:flex h-4 w-4 items-center justify-center rounded text-slate-400 hover:bg-slate-700 hover:text-white disabled:opacity-30 transition"
+              className="hidden sm:flex h-4 w-4 items-center justify-center rounded text-slate-500 hover:bg-slate-200 hover:text-white disabled:opacity-30 transition"
               aria-label="ลดระดับเสียง"
             >
               <Minus className="h-2.5 w-2.5" />
@@ -655,11 +655,11 @@ export const AudioPlayerBar: React.FC<MasterAudioPlayerBarProps> = ({
               onChange={(e) => handleVolumeChange(parseFloat(e.target.value))}
               title={`ปรับระดับเสียง: ${effectiveVolume === 0 ? 'ปิดเสียง (Muted)' : `${Math.round(volume * 100)}%`}`}
               aria-label="แถบปรับระดับเสียง"
-              className="h-1.5 w-12 sm:w-16 accent-sky-400 bg-slate-700 rounded-lg cursor-pointer"
+              className="h-1.5 w-12 sm:w-16 accent-sky-400 bg-slate-200 rounded-lg cursor-pointer"
             />
 
             {/* ตัวเลขเปอร์เซ็นต์ระดับเสียง */}
-            <span className="font-mono text-[10px] font-bold text-slate-300 w-7 text-right select-none">
+            <span className="font-mono text-[10px] font-bold text-slate-700 w-7 text-right select-none">
               {effectiveVolume === 0 ? '0%' : `${Math.round(volume * 100)}%`}
             </span>
 
@@ -669,14 +669,14 @@ export const AudioPlayerBar: React.FC<MasterAudioPlayerBarProps> = ({
               onClick={() => handleVolumeStep(0.1)}
               title="เพิ่มเสียง 10%"
               disabled={effectiveVolume >= 1}
-              className="hidden sm:flex h-4 w-4 items-center justify-center rounded text-slate-400 hover:bg-slate-700 hover:text-white disabled:opacity-30 transition"
+              className="hidden sm:flex h-4 w-4 items-center justify-center rounded text-slate-500 hover:bg-slate-200 hover:text-white disabled:opacity-30 transition"
               aria-label="เพิ่มระดับเสียง"
             >
               <Plus className="h-2.5 w-2.5" />
             </button>
           </div>
 
-          <span className="h-3.5 w-px bg-slate-700 mx-0.5" />
+          <span className="h-3.5 w-px bg-slate-200 mx-0.5" />
 
           {/* Auto Play Toggle */}
           <button
@@ -685,8 +685,8 @@ export const AudioPlayerBar: React.FC<MasterAudioPlayerBarProps> = ({
             title="เล่นเสียงต่อเนื่อง / ไม่เปลี่ยนหน้าให้"
             className={`flex h-6 items-center gap-1 rounded border px-2 text-[11px] font-bold shrink-0 transition ${
               autoPlay
-                ? 'border-emerald-500 bg-emerald-950 text-emerald-200'
-                : 'border-slate-700 bg-slate-800 text-slate-400'
+                ? 'border-emerald-500 bg-emerald-50 text-emerald-700'
+                : 'border-slate-300 bg-slate-100 text-slate-500'
             }`}
           >
             <FastForward className="h-3 w-3" />
@@ -698,7 +698,7 @@ export const AudioPlayerBar: React.FC<MasterAudioPlayerBarProps> = ({
             type="button"
             onClick={handleSpeedToggle}
             title="ปรับความเร็วการเล่นเสียง (1x / 1.25x / 1.5x / 2x)"
-            className="flex h-6 items-center rounded border border-slate-700 bg-slate-800 px-2 text-[11px] font-bold text-slate-200 hover:bg-slate-700 shrink-0"
+            className="flex h-6 items-center rounded border border-slate-300 bg-slate-100 px-2 text-[11px] font-bold text-slate-800 hover:bg-slate-200 shrink-0"
           >
             {speed}x
           </button>
@@ -708,7 +708,7 @@ export const AudioPlayerBar: React.FC<MasterAudioPlayerBarProps> = ({
             type="button"
             onClick={handleLangToggle}
             title="สลับภาษาคำบรรยาย (TH / EN) — จำค่าทุกหน้า"
-            className="flex h-6 items-center rounded border border-slate-700 bg-slate-800 px-2 text-[11px] font-bold text-sky-300 hover:bg-slate-700 shrink-0"
+            className="flex h-6 items-center rounded border border-slate-300 bg-slate-100 px-2 text-[11px] font-bold text-sky-700 hover:bg-slate-200 shrink-0"
           >
             {captionLang.toUpperCase()}
           </button>
@@ -720,8 +720,8 @@ export const AudioPlayerBar: React.FC<MasterAudioPlayerBarProps> = ({
             title="เปิด/ปิด คำบรรยาย (CC) — จำค่าทุกหน้า"
             className={`flex h-6 items-center gap-1 rounded border px-2 text-[11px] font-bold shrink-0 transition ${
               showCaptions
-                ? 'border-sky-500 bg-sky-950 text-sky-200'
-                : 'border-slate-700 bg-slate-800 text-slate-400'
+                ? 'border-sky-500 bg-sky-50 text-sky-700'
+                : 'border-slate-300 bg-slate-100 text-slate-500'
             }`}
           >
             <Subtitles className="h-3 w-3" />
@@ -747,7 +747,7 @@ export const AudioPlayerBar: React.FC<MasterAudioPlayerBarProps> = ({
 
       {/* Row 3: Caption Strip Directly Below Top Bar */}
       {showCaptions && captionText && (
-        <div className="border-t border-slate-800 bg-slate-900/95 px-4 py-1.5 text-center text-xs sm:text-sm text-sky-100 leading-snug">
+        <div className="border-t border-slate-200 bg-white/95 px-4 py-1.5 text-center text-xs sm:text-sm text-sky-700 leading-snug">
           <InlineMarkdown text={captionText} />
         </div>
       )}

@@ -122,7 +122,7 @@ const WorkshopSolution: React.FC<{ screen: ScreenItem; md: string }> = ({ screen
               className={`rounded-xl border-2 p-3 ${last ? 'border-emerald-400 bg-emerald-50/60' : 'border-slate-200 bg-white'}`}
             >
               <div className="mb-1.5 flex items-center gap-2">
-                <span className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-xs font-extrabold text-white ${last ? 'bg-emerald-600' : 'bg-sky-700'}`}>{i + 1}</span>
+                <span className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-xs font-extrabold text-slate-900 ${last ? 'bg-emerald-600' : 'bg-sky-700'}`}>{i + 1}</span>
                 <h4 className="text-sm font-extrabold text-slate-900"><Md text={b.label} /></h4>
               </div>
               <div className="flex flex-wrap gap-1.5">
@@ -165,7 +165,7 @@ const BridgeSummary: React.FC<{ screen: ScreenItem; md: string }> = ({ screen, m
           <ol className="flex flex-col gap-2 md:flex-row md:items-stretch">
             {flow.map((f, i) => (
               <React.Fragment key={f}>
-                {i > 0 && <li aria-hidden="true" className="flex items-center justify-center text-lg font-bold text-slate-400"><span className="md:hidden">↓</span><span className="hidden md:inline">→</span></li>}
+                {i > 0 && <li aria-hidden="true" className="flex items-center justify-center text-lg font-bold text-slate-500"><span className="md:hidden">↓</span><span className="hidden md:inline">→</span></li>}
                 <li className={`flex-1 rounded-lg border-2 px-3 py-2 text-center text-xs font-bold sm:text-sm ${i === flow.length - 1 ? 'border-amber-400 bg-amber-50 text-amber-950' : 'border-sky-300 bg-white text-sky-950'}`}>
                   {f}
                 </li>
@@ -195,7 +195,7 @@ const VoiceDefinition: React.FC<{ screen: ScreenItem; md: string; tone: 'sky' | 
           return (
             <div key={r.label} data-row={i} className={`grid grid-cols-1 gap-1 px-3 py-2.5 sm:grid-cols-[11rem_1fr] sm:gap-3 sm:px-4 ${rule ? 'bg-amber-50' : ''}`}>
               <div>
-                <span className={`inline-block rounded-md px-2 py-0.5 text-xs font-extrabold text-white sm:text-sm ${rule ? 'bg-amber-600' : chip}`}>
+                <span className={`inline-block rounded-md px-2 py-0.5 text-xs font-extrabold text-slate-900 sm:text-sm ${rule ? 'bg-amber-600' : chip}`}>
                   <Md text={r.label} />
                 </span>
               </div>
@@ -233,11 +233,11 @@ const QuadrantMatrix: React.FC<{ md: string }> = ({ md }) => {
       <div className="grid grid-cols-[2.2rem_1fr_1fr] gap-2 sm:grid-cols-[3rem_1fr_1fr]">
         <div />
         {[head[1], head[2]].map((h) => (
-          <div key={h} className="rounded-lg bg-slate-900 px-2 py-1.5 text-center text-xs font-bold text-white sm:text-sm">{h}</div>
+          <div key={h} className="rounded-lg bg-white px-2 py-1.5 text-center text-xs font-bold text-slate-900 sm:text-sm">{h}</div>
         ))}
         {body.slice(0, 2).map((r, ri) => (
           <React.Fragment key={r[0]}>
-            <div className="flex items-center justify-center rounded-lg bg-slate-900 px-1 py-2 text-xs font-bold text-white sm:text-sm [writing-mode:vertical-rl] rotate-180">
+            <div className="flex items-center justify-center rounded-lg bg-white px-1 py-2 text-xs font-bold text-slate-900 sm:text-sm [writing-mode:vertical-rl] rotate-180">
               {r[0].replace(/\*\*/g, '')}
             </div>
             {[r[1], r[2]].map((cell, ci) => {

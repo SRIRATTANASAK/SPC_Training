@@ -150,7 +150,7 @@ export const DistributionExplorer: React.FC = () => {
             </div>
           </div>
 
-          <div className="lg:col-span-7 rounded-xl bg-slate-950 p-3 text-white">
+          <div className="lg:col-span-7 rounded-xl bg-slate-50 p-3 text-slate-900">
             <svg viewBox="0 0 520 180" className="w-full">
               <line x1="40" y1="155" x2="480" y2="155" stroke="#475569" strokeWidth="1.5" />
               <line x1="260" y1="20" x2="260" y2="155" stroke="#334155" strokeDasharray="3 3" />
@@ -219,7 +219,7 @@ export const DistributionExplorer: React.FC = () => {
             </div>
           </div>
 
-          <div className="lg:col-span-7 rounded-xl bg-slate-950 p-3 text-white">
+          <div className="lg:col-span-7 rounded-xl bg-slate-50 p-3 text-slate-900">
             <svg viewBox="0 0 520 180" className="w-full">
               <line x1="35" y1="150" x2="495" y2="150" stroke="#475569" strokeWidth="1.5" />
               {binomBars.map((b, i) => {
@@ -285,7 +285,7 @@ export const DistributionExplorer: React.FC = () => {
             </div>
           </div>
 
-          <div className="lg:col-span-7 rounded-xl bg-slate-950 p-3 text-white">
+          <div className="lg:col-span-7 rounded-xl bg-slate-50 p-3 text-slate-900">
             <svg viewBox="0 0 520 180" className="w-full">
               <line x1="35" y1="150" x2="495" y2="150" stroke="#475569" strokeWidth="1.5" />
               {poissonBars.map((b, i) => {

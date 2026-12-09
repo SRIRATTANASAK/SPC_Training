@@ -129,7 +129,7 @@ export const LimitBuilder: React.FC = () => {
             ['control', '(ข) Control Limits จริง'],
           ] as const
         ).map(([m, t]) => (
-          <button key={m} type="button" role="radio" aria-checked={mode === m} aria-label={`โหมด ${t}`} onClick={() => pick(m)} className={`rounded-md border px-3 py-1 text-sm font-bold ${mode === m ? 'border-sky-700 bg-sky-700 text-white' : 'border-slate-300 bg-white text-slate-800'}`}>
+          <button key={m} type="button" role="radio" aria-checked={mode === m} aria-label={`โหมด ${t}`} onClick={() => pick(m)} className={`rounded-md border px-3 py-1 text-sm font-bold ${mode === m ? 'border-sky-300 bg-sky-700 text-white' : 'border-slate-300 bg-white text-slate-800'}`}>
             {t}
           </button>
         ))}
@@ -326,7 +326,7 @@ export const PatternMatcher: React.FC = () => {
         ))}
       </div>
       <div className="flex flex-wrap items-center gap-2">
-        <button type="button" disabled={!all} onClick={check} aria-label="ตรวจคำตอบทั้ง 6 รูป" className="rounded-lg bg-sky-700 px-3.5 py-1.5 text-sm font-bold text-white hover:bg-sky-800 disabled:bg-slate-300">
+        <button type="button" disabled={!all} onClick={check} aria-label="ตรวจคำตอบทั้ง 6 รูป" className="rounded-lg bg-sky-700 px-3.5 py-1.5 text-sm font-bold text-white hover:bg-sky-700 disabled:bg-slate-300">
           ตรวจคำตอบ
         </button>
         {checked && (
@@ -508,7 +508,7 @@ export const RuleTriggerLab: React.FC = () => {
     <SimFrame name="M5L4-S06" title="WE / Nelson Rule Trigger Lab" badge="ข้อมูลจำลองเพื่อการสอน">
       <div role="radiogroup" aria-label="เลือก Process Profile" className="flex flex-wrap gap-1.5">
         {(Object.keys(PROFILES) as (keyof typeof PROFILES)[]).map((k) => (
-          <button key={k} type="button" role="radio" aria-checked={profile === k} aria-label={`โปรไฟล์ ${PROFILES[k].name}`} onClick={() => setProfile(k)} className={`rounded-md border px-2.5 py-1 text-xs font-bold sm:text-sm ${profile === k ? 'border-sky-700 bg-sky-700 text-white' : 'border-slate-300 bg-white text-slate-800'}`}>
+          <button key={k} type="button" role="radio" aria-checked={profile === k} aria-label={`โปรไฟล์ ${PROFILES[k].name}`} onClick={() => setProfile(k)} className={`rounded-md border px-2.5 py-1 text-xs font-bold sm:text-sm ${profile === k ? 'border-sky-300 bg-sky-700 text-white' : 'border-slate-300 bg-white text-slate-800'}`}>
             {PROFILES[k].name}
           </button>
         ))}
@@ -620,10 +620,10 @@ export const XbarRAnalyzer: React.FC = () => {
         workshop_m5_control_chart_subgroups.csv · {raw.length} ชิ้น · Spec {fx(SPEC.LSL, 3)}–{fx(SPEC.USL, 3)} mm · n = 5: A2 {N5.A2}, D3 {N5.D3}, D4 {N5.D4}
       </p>
       <div className="flex flex-wrap gap-2">
-        <button type="button" aria-pressed={separated} aria-label="แยกจุด Special Cause จากผลการตรวจกฎ" onClick={() => setSeparated(true)} className="rounded-lg bg-sky-700 px-3 py-1.5 text-sm font-bold text-white hover:bg-sky-800">
+        <button type="button" aria-pressed={separated} aria-label="แยกจุด Special Cause จากผลการตรวจกฎ" onClick={() => setSeparated(true)} className="rounded-lg bg-sky-700 px-3 py-1.5 text-sm font-bold text-white hover:bg-sky-700">
           แยกจุด Special Cause
         </button>
-        <button type="button" aria-pressed={showRev} disabled={!separated} aria-label="สลับแสดง Revised Limits" onClick={() => setShowRev((v) => !v)} className={`rounded-lg border px-3 py-1.5 text-sm font-bold disabled:opacity-50 ${showRev ? 'border-emerald-700 bg-emerald-700 text-white' : 'border-slate-300 bg-white text-slate-800'}`}>
+        <button type="button" aria-pressed={showRev} disabled={!separated} aria-label="สลับแสดง Revised Limits" onClick={() => setShowRev((v) => !v)} className={`rounded-lg border px-3 py-1.5 text-sm font-bold disabled:opacity-50 ${showRev ? 'border-emerald-300 bg-emerald-700 text-white' : 'border-slate-300 bg-white text-slate-800'}`}>
           Revised Limits: {showRev ? 'เปิด' : 'ปิด'}
         </button>
       </div>

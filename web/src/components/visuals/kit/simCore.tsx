@@ -222,7 +222,7 @@ export const ChoiceDrill: React.FC<{
                         setPicks((p) => ({ ...p, [it.id]: o }));
                         setChecked(false);
                       }}
-                      className={`rounded-md border px-2 py-1 text-xs font-bold sm:text-sm ${sel ? 'border-sky-700 bg-sky-700 text-white' : 'border-slate-300 bg-slate-50 text-slate-800 hover:bg-slate-100'}`}
+                      className={`rounded-md border px-2 py-1 text-xs font-bold sm:text-sm ${sel ? 'border-sky-300 bg-sky-700 text-white' : 'border-slate-300 bg-slate-50 text-slate-800 hover:bg-slate-100'}`}
                     >
                       {o}
                     </button>
@@ -239,7 +239,7 @@ export const ChoiceDrill: React.FC<{
         })}
       </ol>
       <div className="flex flex-wrap items-center gap-2">
-        <button type="button" disabled={!all} onClick={check} aria-label={`${checkLabel}ทั้ง ${items.length} ข้อ`} className="rounded-lg bg-sky-700 px-3.5 py-1.5 text-sm font-bold text-white shadow-sm hover:bg-sky-800 disabled:cursor-not-allowed disabled:bg-slate-300">
+        <button type="button" disabled={!all} onClick={check} aria-label={`${checkLabel}ทั้ง ${items.length} ข้อ`} className="rounded-lg bg-sky-700 px-3.5 py-1.5 text-sm font-bold text-white shadow-sm hover:bg-sky-700 disabled:cursor-not-allowed disabled:bg-slate-300">
           {checkLabel}
         </button>
         {!all && <span className="text-xs text-slate-600">ตอบให้ครบ {items.length} ข้อก่อน</span>}

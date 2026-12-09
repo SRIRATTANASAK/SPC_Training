@@ -623,7 +623,7 @@ export const AstM6006Constants: React.FC<VisualProps> = ({ caption, step }) => {
       <div className="grid grid-cols-1 items-start gap-3 lg:grid-cols-2">
       <table data-constants="" className="w-full table-fixed border-collapse text-center font-mono text-xs sm:text-sm">
         <thead>
-          <tr className="bg-slate-800 text-white">
+          <tr className="bg-slate-100 text-slate-900">
             <th className="px-1 py-1 text-left">n</th>
             {V4_NS.map((n) => (
               <th key={n} className="px-1 py-1">
@@ -1029,7 +1029,7 @@ const Chip: React.FC<{ children: React.ReactNode; tone?: string }> = ({ children
 );
 export const AstM6012DecisionTree: React.FC<VisualProps> = ({ caption, step }) => {
   const show = (k: number) => step === undefined || step >= k;
-  const q = 'rounded-lg bg-slate-800 px-3 py-1.5 text-sm font-bold text-white';
+  const q = 'rounded-lg bg-slate-100 px-3 py-1.5 text-sm font-bold text-slate-900';
   return (
     <SvgFigure caption={caption} mode="stacked" teachingData={false} stepCount={3}>
       <A11yTitle title="แผนผังตัดสินใจ 3 ขั้น ชนิดข้อมูล โครงสร้างหรือขนาด n และ n คงที่หรือไม่ จบที่ 7 กราฟ" />
@@ -1079,7 +1079,7 @@ export const AstM6012DecisionTree: React.FC<VisualProps> = ({ caption, step }) =
         <div data-endpoints="" className="flex flex-wrap items-center gap-1.5">
           <span className="text-sm font-bold text-slate-800">จบที่ 7 กราฟ:</span>
           {['I-MR', 'X̄-R', 'X̄-S', 'p', 'np', 'c', 'u'].map((c) => (
-            <span key={c} className="rounded-full bg-slate-800 px-2.5 py-0.5 text-xs font-bold text-white sm:text-sm">
+            <span key={c} className="rounded-full bg-slate-100 px-2.5 py-0.5 text-xs font-bold text-slate-900 sm:text-sm">
               {c}
             </span>
           ))}
@@ -1107,7 +1107,7 @@ export const AstM6013Matrix: React.FC<VisualProps> = ({ caption, step }) => {
       <div data-mode="table" role="img" aria-label={label} className="hidden md:block">
         <table className="w-full table-fixed border-collapse text-left text-sm">
           <thead>
-            <tr className="bg-slate-800 text-white">
+            <tr className="bg-slate-100 text-slate-900">
               {['Control Chart', 'ชนิดข้อมูล', 'สิ่งที่พล็อต', 'ขนาด n', 'สูตรเส้นควบคุมหลัก', 'ตัวอย่างหน้างาน'].map((h) => (
                 <th key={h} className="px-2 py-1.5">
                   {h}
@@ -1358,7 +1358,7 @@ export const AstM6017WorkshopB: React.FC<VisualProps> = ({ caption, step }) => {
         <div className="space-y-1">
           <table data-zero-bound="" className="w-full table-fixed border-collapse text-left text-xs sm:text-sm">
             <thead>
-              <tr className="bg-slate-800 text-white">
+              <tr className="bg-slate-100 text-slate-900">
                 <th className="px-2 py-1">Zero-Bound</th>
                 <th className="px-2 py-1">LCL_p ดิบ</th>
                 <th className="px-2 py-1">LCL_u ดิบ</th>

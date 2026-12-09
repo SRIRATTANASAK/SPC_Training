@@ -26,18 +26,18 @@ export const Iceberg: React.FC<{ levels: IcebergLevel[]; step?: number }> = ({ l
         <div
           key={l.tag}
           data-level={i + 1}
-          className={`flex items-stretch gap-2 ${under ? 'bg-sky-900 text-white' : 'bg-sky-50 text-slate-900'} ${i === 1 ? 'border-t-4 border-sky-400' : ''}`}
+          className={`flex items-stretch gap-2 ${under ? 'bg-sky-50 text-white' : 'bg-sky-50 text-slate-900'} ${i === 1 ? 'border-t-4 border-sky-400' : ''}`}
         >
           <svg viewBox="0 0 100 100" preserveAspectRatio="none" className="w-14 shrink-0 self-stretch sm:w-20" aria-hidden="true">
             <polygon points={`${50 - t / 2},0 ${50 + t / 2},0 ${50 + b / 2},100 ${50 - b / 2},100`} fill={under ? '#bae6fd' : '#ffffff'} stroke="#0369a1" strokeWidth="1.5" vectorEffect="non-scaling-stroke" />
           </svg>
           <div className="min-w-0 py-1.5 pr-2">
-            {i === 1 && <div className="text-xs font-bold text-sky-200">ใต้ระดับน้ำ (มองไม่เห็นจากหน้าเครื่อง)</div>}
+            {i === 1 && <div className="text-xs font-bold text-sky-700">ใต้ระดับน้ำ (มองไม่เห็นจากหน้าเครื่อง)</div>}
             <div className="text-sm font-bold">
               {l.tag} — {l.title}
             </div>
             <div className="text-xs leading-snug sm:text-sm">{l.text}</div>
-            {l.fix && <div className={`mt-0.5 text-xs font-bold sm:text-sm ${under ? 'text-amber-200' : 'text-rose-700'}`}>{l.fix}</div>}
+            {l.fix && <div className={`mt-0.5 text-xs font-bold sm:text-sm ${under ? 'text-amber-700' : 'text-rose-700'}`}>{l.fix}</div>}
           </div>
         </div>
       );

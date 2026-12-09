@@ -224,7 +224,7 @@ export const KnowledgeCheck: React.FC<Props> = ({
           <button
             type="button"
             onClick={handleSubmit}
-            className="rounded-lg bg-sky-700 px-5 py-2 text-xs sm:text-sm font-bold text-white shadow-sm hover:bg-sky-800 transition"
+            className="rounded-lg bg-sky-700 px-5 py-2 text-xs sm:text-sm font-bold text-white shadow-sm hover:bg-sky-700 transition"
           >
             ส่งคำตอบแบบทดสอบความเข้าใจ
           </button>

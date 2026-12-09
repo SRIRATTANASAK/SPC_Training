@@ -396,21 +396,21 @@ export const ScreenStage: React.FC<Props> = ({ screen, moduleData }) => {
     <div className="flex items-center gap-2.5 min-w-0">
       <a
         href={withBase('/')}
-        className="shrink-0 rounded-lg bg-slate-900 px-2.5 py-1 text-xs font-extrabold text-white hover:bg-slate-800 transition"
+        className="shrink-0 rounded-lg bg-white px-2.5 py-1 text-xs font-extrabold text-slate-900 hover:bg-slate-100 transition"
       >
         SPC Training
       </a>
       <div className="flex items-center gap-1.5 text-xs sm:text-sm min-w-0 truncate">
         <span className="font-bold text-sky-800 shrink-0">{screen.lessonId}</span>
-        <span className="text-slate-300 shrink-0">/</span>
+        <span className="text-slate-700 shrink-0">/</span>
         <span className="font-bold text-slate-800 shrink-0">{screen.screenId}</span>
-        <span className="text-slate-300 shrink-0">—</span>
+        <span className="text-slate-700 shrink-0">—</span>
         <span
           className="font-semibold text-slate-800 truncate"
           title={`${screen.lessonTitle}: ${plainTitle(screen.title)}`}
         >
           <span className="text-slate-800 font-bold">{screen.lessonTitle}</span>
-          <span className="mx-1.5 text-slate-400 font-normal">:</span>
+          <span className="mx-1.5 text-slate-500 font-normal">:</span>
           <span className="text-slate-600 font-medium">
             <InlineMarkdown text={screen.title} />
           </span>
@@ -552,14 +552,14 @@ export const ScreenStage: React.FC<Props> = ({ screen, moduleData }) => {
                   <div className="overflow-hidden rounded-xl border border-slate-300 shadow-sm bg-white">
                     <table className="w-full border-collapse text-left text-xs sm:text-sm">
                       <thead>
-                        <tr className="border-b border-slate-300 bg-slate-900 text-white">
-                          <th className="w-[24%] px-4 py-2.5 border-r border-slate-700 font-extrabold text-slate-100">
+                        <tr className="border-b border-slate-300 bg-white text-slate-900">
+                          <th className="w-[24%] px-4 py-2.5 border-r border-slate-300 font-extrabold text-slate-900">
                             มิติการตัดสินใจ
                           </th>
-                          <th className="w-[38%] px-4 py-2.5 border-r border-slate-700 font-extrabold text-amber-200">
+                          <th className="w-[38%] px-4 py-2.5 border-r border-slate-300 font-extrabold text-amber-700">
                             แบบเดิม (Gut Feeling / ประสบการณ์ล้วน)
                           </th>
-                          <th className="w-[38%] px-4 py-2.5 font-extrabold text-sky-200">
+                          <th className="w-[38%] px-4 py-2.5 font-extrabold text-sky-700">
                             แบบ Data-Driven Decision (ใช้สถิติ)
                           </th>
                         </tr>
@@ -626,14 +626,14 @@ export const ScreenStage: React.FC<Props> = ({ screen, moduleData }) => {
                   <div className="overflow-hidden rounded-xl border border-slate-300 shadow-sm bg-white">
                     <table className="w-full border-collapse text-left text-xs sm:text-sm">
                       <thead>
-                        <tr className="border-b border-slate-300 bg-slate-900 text-white">
-                          <th className="w-[26%] px-3.5 py-2 border-r border-slate-700 font-extrabold text-slate-100">
+                        <tr className="border-b border-slate-300 bg-white text-slate-900">
+                          <th className="w-[26%] px-3.5 py-2 border-r border-slate-300 font-extrabold text-slate-900">
                             อุตสาหกรรม (Industry)
                           </th>
-                          <th className="w-[34%] px-3.5 py-2 border-r border-slate-700 font-extrabold text-amber-200">
+                          <th className="w-[34%] px-3.5 py-2 border-r border-slate-300 font-extrabold text-amber-700">
                             ตัวแปรคุณภาพที่ควบคุม
                           </th>
-                          <th className="w-[40%] px-3.5 py-2 font-extrabold text-sky-200">
+                          <th className="w-[40%] px-3.5 py-2 font-extrabold text-sky-700">
                             ตัวอย่างการประยุกต์ใช้สถิติ
                           </th>
                         </tr>
@@ -754,17 +754,17 @@ export const ScreenStage: React.FC<Props> = ({ screen, moduleData }) => {
                   <div className="overflow-hidden rounded-xl border border-slate-300 shadow-sm bg-white">
                     <table className="w-full border-collapse text-left">
                       <thead>
-                        <tr className="border-b border-slate-300 bg-slate-900 text-white">
-                          <th className="w-[23%] px-4 py-3 border-r border-slate-700 text-sm sm:text-base font-extrabold text-slate-100">
+                        <tr className="border-b border-slate-300 bg-white text-slate-900">
+                          <th className="w-[23%] px-4 py-3 border-r border-slate-300 text-sm sm:text-base font-extrabold text-slate-900">
                             ประเภทความแปรปรวน
                           </th>
-                          <th className="w-[27%] px-4 py-3 border-r border-slate-700 text-sm sm:text-base font-extrabold text-amber-200">
+                          <th className="w-[27%] px-4 py-3 border-r border-slate-300 text-sm sm:text-base font-extrabold text-amber-700">
                             สาเหตุ (Causes)
                           </th>
-                          <th className="w-[25%] px-4 py-3 border-r border-slate-700 text-sm sm:text-base font-extrabold text-sky-200">
+                          <th className="w-[25%] px-4 py-3 border-r border-slate-300 text-sm sm:text-base font-extrabold text-sky-700">
                             พฤติกรรมของกระบวนการ
                           </th>
-                          <th className="w-[25%] px-4 py-3 text-sm sm:text-base font-extrabold text-emerald-200">
+                          <th className="w-[25%] px-4 py-3 text-sm sm:text-base font-extrabold text-emerald-700">
                             การจัดการที่ถูกต้อง
                           </th>
                         </tr>
@@ -842,7 +842,7 @@ export const ScreenStage: React.FC<Props> = ({ screen, moduleData }) => {
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4 w-full">
                   {/* Card 1: Variable Data */}
                   <div className="overflow-hidden rounded-xl border border-sky-200 bg-white shadow-sm flex flex-col">
-                    <div className="relative h-[175px] sm:h-[195px] lg:h-[210px] w-full bg-slate-950 overflow-hidden">
+                    <div className="relative h-[175px] sm:h-[195px] lg:h-[210px] w-full @@K0@@ overflow-hidden">
                       <img
                         src={withBase('/images/module-01/AST-M1-006.jpg')}
                         alt="Variable Data: การวัดค่าต่อเนื่องด้วย Micrometer, Torque Wrench และ Thermocouple"
@@ -865,7 +865,7 @@ export const ScreenStage: React.FC<Props> = ({ screen, moduleData }) => {
 
                   {/* Card 2: Attribute Data */}
                   <div className="overflow-hidden rounded-xl border border-amber-200 bg-white shadow-sm flex flex-col">
-                    <div className="relative h-[175px] sm:h-[195px] lg:h-[210px] w-full bg-slate-950 overflow-hidden">
+                    <div className="relative h-[175px] sm:h-[195px] lg:h-[210px] w-full @@K0@@ overflow-hidden">
                       <img
                         src={withBase('/images/module-01/AST-M1-007.jpg')}
                         alt="Attribute Data: การตรวจสอบ Pass/Fail และ Go/No-Go Plug Gauge"
@@ -892,14 +892,14 @@ export const ScreenStage: React.FC<Props> = ({ screen, moduleData }) => {
                   <div className="overflow-hidden rounded-xl border border-slate-300 shadow-sm bg-white">
                     <table className="w-full border-collapse text-left text-xs sm:text-sm">
                       <thead>
-                        <tr className="border-b border-slate-300 bg-slate-900 text-white">
-                          <th className="w-[22%] px-4 py-2.5 sm:py-3 border-r border-slate-700 font-extrabold text-slate-100">
+                        <tr className="border-b border-slate-300 bg-white text-slate-900">
+                          <th className="w-[22%] px-4 py-2.5 sm:py-3 border-r border-slate-300 font-extrabold text-slate-900">
                             หัวข้อเปรียบเทียบ
                           </th>
-                          <th className="w-[39%] px-4 py-2.5 sm:py-3 border-r border-slate-700 font-extrabold text-sky-200">
+                          <th className="w-[39%] px-4 py-2.5 sm:py-3 border-r border-slate-300 font-extrabold text-sky-700">
                             Variable Data (ข้อมูลเชิงปริมาณ)
                           </th>
-                          <th className="w-[39%] px-4 py-2.5 sm:py-3 font-extrabold text-amber-200">
+                          <th className="w-[39%] px-4 py-2.5 sm:py-3 font-extrabold text-amber-700">
                             Attribute Data (ข้อมูลเชิงคุณลักษณะ)
                           </th>
                         </tr>
@@ -1024,14 +1024,14 @@ export const ScreenStage: React.FC<Props> = ({ screen, moduleData }) => {
                   <div className="overflow-hidden rounded-xl border border-slate-300 shadow-sm bg-white">
                     <table className="w-full border-collapse text-left">
                       <thead>
-                        <tr className="border-b border-slate-300 bg-slate-900 text-white">
-                          <th className="w-[22%] px-4 sm:px-5 py-3 border-r border-slate-700 text-sm sm:text-base font-extrabold text-slate-100">
+                        <tr className="border-b border-slate-300 bg-white text-slate-900">
+                          <th className="w-[22%] px-4 sm:px-5 py-3 border-r border-slate-300 text-sm sm:text-base font-extrabold text-slate-900">
                             มิติเปรียบเทียบ
                           </th>
-                          <th className="w-[39%] px-4 sm:px-5 py-3 border-r border-slate-700 text-sm sm:text-base font-extrabold text-sky-200">
+                          <th className="w-[39%] px-4 sm:px-5 py-3 border-r border-slate-300 text-sm sm:text-base font-extrabold text-sky-700">
                             Continuous Data (ข้อมูลต่อเนื่อง)
                           </th>
-                          <th className="w-[39%] px-4 sm:px-5 py-3 text-sm sm:text-base font-extrabold text-amber-200">
+                          <th className="w-[39%] px-4 sm:px-5 py-3 text-sm sm:text-base font-extrabold text-amber-700">
                             Discrete / Attribute Data (ข้อมูลเชิงคุณลักษณะ/จำนวนนับ)
                           </th>
                         </tr>
@@ -1075,9 +1075,9 @@ export const ScreenStage: React.FC<Props> = ({ screen, moduleData }) => {
                             </div>
                             <div className="flex flex-wrap items-center gap-1.5 font-mono text-xs sm:text-sm">
                               <span className="rounded bg-white px-2 py-0.5 border border-slate-300 text-sky-900 font-bold">50.00 mm</span>
-                              <span className="text-slate-400">→</span>
+                              <span className="text-slate-500">→</span>
                               <span className="rounded bg-white px-2 py-0.5 border border-slate-300 text-sky-900 font-bold">50.01 mm</span>
-                              <span className="text-slate-400">→</span>
+                              <span className="text-slate-500">→</span>
                               <span className="rounded bg-white px-2 py-0.5 border border-slate-300 text-sky-900 font-bold">50.014 mm</span>
                             </div>
                             <div className="text-xs text-slate-500 mt-1.5">
@@ -1090,9 +1090,9 @@ export const ScreenStage: React.FC<Props> = ({ screen, moduleData }) => {
                             </div>
                             <div className="flex flex-wrap items-center gap-1.5 text-xs sm:text-sm">
                               <span className="rounded bg-white px-2 py-0.5 border border-slate-300 font-mono font-bold text-amber-900">0, 1, 2, 3 จุด</span>
-                              <span className="text-slate-400">|</span>
+                              <span className="text-slate-500">|</span>
                               <span className="rounded bg-white px-2 py-0.5 border border-slate-300 font-semibold text-slate-800">Pass / Fail</span>
-                              <span className="text-slate-400">|</span>
+                              <span className="text-slate-500">|</span>
                               <span className="rounded bg-white px-2 py-0.5 border border-slate-300 font-semibold text-slate-800">Day / Night</span>
                             </div>
                             <div className="text-xs text-slate-500 mt-1.5">
@@ -1198,20 +1198,20 @@ export const ScreenStage: React.FC<Props> = ({ screen, moduleData }) => {
                   <div className="overflow-hidden rounded-xl border border-slate-300 shadow-sm bg-white">
                     <table className="w-full border-collapse text-left text-sm sm:text-base">
                       <thead>
-                        <tr className="border-b border-slate-300 bg-slate-900 text-white text-xs sm:text-sm">
-                          <th className="w-[15%] px-4 py-2.5 sm:py-3 border-r border-slate-700 font-extrabold text-slate-100">
+                        <tr className="border-b border-slate-300 bg-white text-slate-900 text-xs sm:text-sm">
+                          <th className="w-[15%] px-4 py-2.5 sm:py-3 border-r border-slate-300 font-extrabold text-slate-900">
                             มาตรา (Scale)
                           </th>
-                          <th className="w-[21%] px-4 py-2.5 sm:py-3 border-r border-slate-700 font-extrabold text-sky-200">
+                          <th className="w-[21%] px-4 py-2.5 sm:py-3 border-r border-slate-300 font-extrabold text-sky-700">
                             ความหมาย &amp; นิยาม
                           </th>
-                          <th className="w-[23%] px-4 py-2.5 sm:py-3 border-r border-slate-700 font-extrabold text-amber-200">
+                          <th className="w-[23%] px-4 py-2.5 sm:py-3 border-r border-slate-300 font-extrabold text-amber-700">
                             ตัวอย่างในโรงงาน
                           </th>
-                          <th className="w-[20%] px-4 py-2.5 sm:py-3 border-r border-slate-700 font-extrabold text-emerald-200">
+                          <th className="w-[20%] px-4 py-2.5 sm:py-3 border-r border-slate-300 font-extrabold text-emerald-700">
                             สถิติที่คำนวณได้
                           </th>
-                          <th className="w-[21%] px-4 py-2.5 sm:py-3 font-extrabold text-rose-200">
+                          <th className="w-[21%] px-4 py-2.5 sm:py-3 font-extrabold text-rose-700">
                             ข้อควรระวังสำคัญ
                           </th>
                         </tr>
@@ -1360,17 +1360,17 @@ export const ScreenStage: React.FC<Props> = ({ screen, moduleData }) => {
                   <div className="overflow-hidden rounded-xl border border-slate-300 shadow-sm bg-white">
                     <table className="w-full border-collapse text-left">
                       <thead>
-                        <tr className="border-b border-slate-300 bg-slate-900 text-white">
-                          <th className="w-[28%] px-4 py-3 border-r border-slate-700 text-xs sm:text-sm font-extrabold text-slate-100">
+                        <tr className="border-b border-slate-300 bg-white text-slate-900">
+                          <th className="w-[28%] px-4 py-3 border-r border-slate-300 text-xs sm:text-sm font-extrabold text-slate-900">
                             รายการข้อมูลหน้างาน
                           </th>
-                          <th className="w-[20%] px-4 py-3 border-r border-slate-700 text-xs sm:text-sm font-extrabold text-rose-200">
+                          <th className="w-[20%] px-4 py-3 border-r border-slate-300 text-xs sm:text-sm font-extrabold text-rose-700">
                             มักเข้าใจผิดเป็น ⚠️
                           </th>
-                          <th className="w-[24%] px-4 py-3 border-r border-slate-700 text-xs sm:text-sm font-extrabold text-emerald-200">
+                          <th className="w-[24%] px-4 py-3 border-r border-slate-300 text-xs sm:text-sm font-extrabold text-emerald-700">
                             คำตอบที่ถูกต้อง ✓
                           </th>
-                          <th className="w-[28%] px-4 py-3 text-xs sm:text-sm font-extrabold text-sky-200">
+                          <th className="w-[28%] px-4 py-3 text-xs sm:text-sm font-extrabold text-sky-700">
                             เหตุผลทางสถิติวิศวกรรม
                           </th>
                         </tr>
@@ -1551,13 +1551,13 @@ export const ScreenStage: React.FC<Props> = ({ screen, moduleData }) => {
                         <div className="overflow-x-auto rounded-xl border border-slate-200 bg-white shadow-2xs">
                           <table className="w-full text-[11px] sm:text-xs text-left border-collapse">
                             <thead>
-                              <tr className="bg-slate-900 text-white font-bold">
-                                <th className="px-2.5 py-1.5 border-r border-slate-700">สถานการณ์</th>
-                                <th className="px-2 py-1.5 border-r border-slate-700">ข้อมูล (mm)</th>
-                                <th className="px-2 py-1.5 border-r border-slate-700 text-center">
+                              <tr className="bg-white text-slate-900 font-bold">
+                                <th className="px-2.5 py-1.5 border-r border-slate-300">สถานการณ์</th>
+                                <th className="px-2 py-1.5 border-r border-slate-300">ข้อมูล (mm)</th>
+                                <th className="px-2 py-1.5 border-r border-slate-300 text-center">
                                   Mean (<InlineMarkdown text="$\bar{X}$" />)
                                 </th>
-                                <th className="px-2 py-1.5 border-r border-slate-700 text-center">
+                                <th className="px-2 py-1.5 border-r border-slate-300 text-center">
                                   Median
                                 </th>
                                 <th className="px-2.5 py-1.5">การตีความหน้างาน</th>
@@ -1885,7 +1885,7 @@ export const ScreenStage: React.FC<Props> = ({ screen, moduleData }) => {
                 <button
                   type="button"
                   onClick={() => goToSlide(slideIdx + 1)}
-                  className="flex items-center gap-1.5 rounded-lg bg-sky-700 px-3.5 py-1.5 text-xs sm:text-sm font-bold text-white hover:bg-sky-800 shadow-sm transition"
+                  className="flex items-center gap-1.5 rounded-lg bg-sky-700 px-3.5 py-1.5 text-xs sm:text-sm font-bold text-white hover:bg-sky-700 shadow-sm transition"
                 >
                   <span>ดูส่วนถัดไป ({slideIdx + 2}/{slides.length})</span>
                   <ChevronRight className="h-3.5 w-3.5" />
@@ -1897,21 +1897,21 @@ export const ScreenStage: React.FC<Props> = ({ screen, moduleData }) => {
                   type="button"
                   disabled
                   title={`กรุณาเปิดดูหรือทำกิจกรรมให้ครบทุกส่วนก่อน (กำลังดูส่วนที่ ${slideIdx + 1} จาก ${slides.length})`}
-                  className="flex items-center gap-1 rounded-lg border border-slate-200 bg-slate-100 px-3.5 py-1.5 text-xs sm:text-sm font-bold text-slate-400 cursor-not-allowed select-none"
+                  className="flex items-center gap-1 rounded-lg border border-slate-200 bg-slate-100 px-3.5 py-1.5 text-xs sm:text-sm font-bold text-slate-500 cursor-not-allowed select-none"
                 >
                   <span>หน้าถัดไป →</span>
                 </button>
               ) : screen.nextScreenId ? (
                 <a
                   href={withBase(`/${moduleSlug}/${screen.nextScreenId}`)}
-                  className="rounded-lg bg-sky-700 px-3.5 py-1.5 text-xs sm:text-sm font-bold text-white hover:bg-sky-800 shadow-sm transition"
+                  className="rounded-lg bg-sky-700 px-3.5 py-1.5 text-xs sm:text-sm font-bold text-white hover:bg-sky-700 shadow-sm transition"
                 >
                   หน้าถัดไป →
                 </a>
               ) : (
                 <a
                   href={withBase('/')}
-                  className="rounded-lg bg-emerald-700 px-3.5 py-1.5 text-xs sm:text-sm font-bold text-white hover:bg-emerald-800 shadow-sm transition"
+                  className="rounded-lg bg-emerald-700 px-3.5 py-1.5 text-xs sm:text-sm font-bold text-white hover:bg-emerald-700 shadow-sm transition"
                 >
                   จบ Module {moduleNum} ✓
                 </a>
@@ -1922,7 +1922,7 @@ export const ScreenStage: React.FC<Props> = ({ screen, moduleData }) => {
 
       {/* Slide-over Drawers */}
       {drawer !== 'none' && (
-        <div className="fixed inset-0 z-50 flex justify-end bg-slate-950/50">
+        <div className="fixed inset-0 z-50 flex justify-end @@K0@@">
           <div className="h-full w-full max-w-xl overflow-y-auto bg-white p-6 shadow-2xl">
             <div className="mb-4 flex items-center justify-between border-b border-slate-200 pb-3">
               <h2 className="text-lg font-extrabold text-slate-900">

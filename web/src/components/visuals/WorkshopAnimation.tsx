@@ -203,7 +203,7 @@ export const WorkshopAnimation: React.FC<{ rows?: WorkshopRow[] }> = ({ rows = [
       <style>{`@media (prefers-reduced-motion: no-preference){.ws-fade{animation:wsFade .45s ease-out both}}@keyframes wsFade{from{opacity:0}to{opacity:1}}`}</style>
 
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <div className="text-sm font-bold text-teal-700 dark:text-teal-300">
+        <div className="text-sm font-bold text-teal-700 dark:text-teal-700">
           Workshop: คำนวณทีละขั้นจากข้อมูลจริง ({st.n} กลุ่มย่อย × 5 ชิ้น)
         </div>
         <div className="flex gap-2" role="group" aria-label="เลือกชุดข้อมูลที่ใช้คำนวณ">
@@ -345,7 +345,7 @@ export const WorkshopAnimation: React.FC<{ rows?: WorkshopRow[] }> = ({ rows = [
             key={k}
             data-result={k}
             data-shown={at <= step ? 'true' : 'false'}
-            className={`rounded-md border px-1 py-1 text-xs ${at <= step ? 'border-teal-400 bg-white font-bold text-slate-900' : 'border-slate-200 bg-slate-100 text-slate-400'}`}
+            className={`rounded-md border px-1 py-1 text-xs ${at <= step ? 'border-teal-400 bg-white font-bold text-slate-900' : 'border-slate-200 bg-slate-100 text-slate-500'}`}
           >
             <div>{k}</div>
             <div>{at <= step ? v : '—'}</div>

@@ -160,12 +160,12 @@ export const AstM2002CommonCauseWave: React.FC = () => {
   ];
 
   return (
-    <div className="rounded-xl border border-slate-200 bg-slate-950 p-3.5 text-white shadow-sm space-y-2.5">
-      <div className="flex items-center justify-between border-b border-slate-800 pb-2">
-        <span className="text-[11px] font-extrabold uppercase tracking-wider text-emerald-400">
+    <div className="rounded-xl border border-slate-200 bg-slate-50 p-3.5 text-slate-900 shadow-sm space-y-2.5">
+      <div className="flex items-center justify-between border-b border-slate-200 pb-2">
+        <span className="text-[11px] font-extrabold uppercase tracking-wider text-emerald-600">
           Common Cause Variation (System Noise)
         </span>
-        <span className="rounded-full bg-emerald-900/70 border border-emerald-500/40 px-2.5 py-0.5 text-[10px] font-bold text-emerald-200">
+        <span className="rounded-full bg-emerald-900/70 border border-emerald-500/40 px-2.5 py-0.5 text-[10px] font-bold text-emerald-700">
           Stable / In Statistical Control
         </span>
       </div>
@@ -216,9 +216,9 @@ export const AstM2002CommonCauseWave: React.FC = () => {
       {/* Micro-source badges (without 5M1E/4M1E label per Q5) */}
       <div className="grid grid-cols-2 gap-1 pt-0.5">
         {microSources.map((s, idx) => (
-          <div key={idx} className="rounded border border-slate-800 bg-slate-900/90 px-2 py-1 text-[10px] leading-tight">
-            <div className="font-bold text-sky-300">{s.title}</div>
-            <div className="text-[9.5px] text-slate-400">{s.desc}</div>
+          <div key={idx} className="rounded border border-slate-200 bg-white/90 px-2 py-1 text-[10px] leading-tight">
+            <div className="font-bold text-sky-700">{s.title}</div>
+            <div className="text-[9.5px] text-slate-500">{s.desc}</div>
           </div>
         ))}
       </div>
@@ -236,9 +236,9 @@ export const AstM2003SpecialVsTampering: React.FC = () => {
   const tamperPts = [42, 31, 55, 24, 63, 15, 70, 11, 72, 13]; // Panel 2: widening oscillation (SD ~ 1.41x)
 
   return (
-    <div className="rounded-xl border border-slate-200 bg-slate-950 p-3.5 text-white shadow-sm space-y-2.5">
-      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-2">
-        <span className="text-[11px] font-extrabold uppercase tracking-wider text-rose-400">
+    <div className="rounded-xl border border-slate-200 bg-slate-50 p-3.5 text-slate-900 shadow-sm space-y-2.5">
+      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 pb-2">
+        <span className="text-[11px] font-extrabold uppercase tracking-wider text-rose-600">
           Special Cause Signal vs Tampering Chaos
         </span>
         <div className="flex gap-1">
@@ -254,7 +254,7 @@ export const AstM2003SpecialVsTampering: React.FC = () => {
               type="button"
               onClick={() => setMode(b.id)}
               className={`rounded px-2 py-0.5 text-[10px] font-bold transition cursor-pointer ${
-                mode === b.id ? 'bg-rose-600 text-white' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'
+                mode === b.id ? 'bg-rose-600 text-white' : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
               }`}
             >
               {b.label}
@@ -265,11 +265,11 @@ export const AstM2003SpecialVsTampering: React.FC = () => {
 
       <div className={`grid grid-cols-1 ${mode === 'both' ? 'sm:grid-cols-2' : ''} gap-2.5 flex-1 min-h-0`}>
         {(mode === 'both' || mode === 'special') && (
-          <div className="rounded-lg border border-rose-500/40 bg-slate-900 p-2 flex flex-col justify-between space-y-1 min-h-0">
-            <div className="text-[10.5px] font-extrabold text-rose-300 shrink-0">
+          <div className="rounded-lg border border-rose-500/40 bg-white p-2 flex flex-col justify-between space-y-1 min-h-0">
+            <div className="text-[10.5px] font-extrabold text-rose-700 shrink-0">
               1. Special Cause Signal (มีดกลึงบิ่น / ตั้ง Offset ผิด)
             </div>
-            <svg viewBox="0 0 220 90" className="w-full flex-1 min-h-0 bg-slate-950 rounded border border-slate-800">
+            <svg viewBox="0 0 220 90" className="w-full flex-1 min-h-0 bg-slate-50 rounded border border-slate-200">
               <line x1="24" y1="20" x2="210" y2="20" stroke="#f43f5e" strokeWidth="1" strokeDasharray="3 2" />
               <text x="20" y="23" textAnchor="end" className="fill-rose-400 text-[7.5px] font-mono">UCL</text>
               <line x1="24" y1="42" x2="210" y2="42" stroke="#64748b" strokeWidth="1" />
@@ -306,11 +306,11 @@ export const AstM2003SpecialVsTampering: React.FC = () => {
         )}
 
         {(mode === 'both' || mode === 'tampering') && (
-          <div className="rounded-lg border border-amber-500/40 bg-slate-900 p-2 flex flex-col justify-between space-y-1 min-h-0">
-            <div className="text-[10.5px] font-extrabold text-amber-300 shrink-0">
+          <div className="rounded-lg border border-amber-500/40 bg-white p-2 flex flex-col justify-between space-y-1 min-h-0">
+            <div className="text-[10.5px] font-extrabold text-amber-700 shrink-0">
               2. Tampering Chaos (ปรับตั้งเครื่องชดเชยทุกชิ้น)
             </div>
-            <svg viewBox="0 0 220 90" className="w-full flex-1 min-h-0 bg-slate-950 rounded border border-slate-800">
+            <svg viewBox="0 0 220 90" className="w-full flex-1 min-h-0 bg-slate-50 rounded border border-slate-200">
               <line x1="24" y1="20" x2="210" y2="20" stroke="#f43f5e" strokeWidth="1" strokeDasharray="3 2" />
               <text x="20" y="23" textAnchor="end" className="fill-rose-400 text-[7.5px] font-mono">UCL</text>
               <line x1="24" y1="42" x2="210" y2="42" stroke="#64748b" strokeWidth="1" />
@@ -374,27 +374,27 @@ export const AstM2006InspectionRiskMatrix: React.FC = () => {
   };
 
   return (
-    <div className="rounded-xl border border-slate-200 bg-slate-950 p-3.5 text-white shadow-sm space-y-2.5">
-      <div className="flex items-center justify-between border-b border-slate-800 pb-2">
-        <span className="text-[11px] font-extrabold uppercase tracking-wider text-sky-400">
+    <div className="rounded-xl border border-slate-200 bg-slate-50 p-3.5 text-slate-900 shadow-sm space-y-2.5">
+      <div className="flex items-center justify-between border-b border-slate-200 pb-2">
+        <span className="text-[11px] font-extrabold uppercase tracking-wider text-sky-600">
           ตารางความเสี่ยงการตรวจสอบ 2×2 (Inspection Risk Matrix)
         </span>
-        <span className="text-[10px] text-slate-400">คลิกช่องเพื่อดูคำอธิบาย</span>
+        <span className="text-[10px] text-slate-500">คลิกช่องเพื่อดูคำอธิบาย</span>
       </div>
 
       <div className="grid grid-cols-3 gap-1.5 text-xs text-center">
-        <div className="rounded bg-slate-900 p-2 font-bold text-slate-400 flex items-center justify-center">
+        <div className="rounded bg-white p-2 font-bold text-slate-500 flex items-center justify-center">
           สภาพจริง \ ผลตรวจ
         </div>
-        <div className="rounded bg-slate-900 p-2 font-extrabold text-emerald-300 border border-slate-800">
+        <div className="rounded bg-white p-2 font-extrabold text-emerald-700 border border-slate-200">
           ตัดสินว่า &ldquo;ผ่าน (Pass)&rdquo;
         </div>
-        <div className="rounded bg-slate-900 p-2 font-extrabold text-rose-300 border border-slate-800">
+        <div className="rounded bg-white p-2 font-extrabold text-rose-700 border border-slate-200">
           ตัดสินว่า &ldquo;ตก (Fail)&rdquo;
         </div>
 
         {/* Row 1: True Good */}
-        <div className="rounded bg-slate-900 p-2 font-extrabold text-sky-300 border border-slate-800 flex items-center justify-center">
+        <div className="rounded bg-white p-2 font-extrabold text-sky-700 border border-slate-200 flex items-center justify-center">
           ของจริง &ldquo;ดี&rdquo; (True Good)
         </div>
         <button
@@ -403,11 +403,11 @@ export const AstM2006InspectionRiskMatrix: React.FC = () => {
           className={`rounded-lg p-2.5 border text-left transition cursor-pointer ${
             selected === 'ok1'
               ? 'border-emerald-400 bg-emerald-950/80 ring-1 ring-emerald-400'
-              : 'border-slate-800 bg-slate-900/70 hover:bg-slate-900'
+              : 'border-slate-200 bg-white/70 hover:bg-slate-50'
           }`}
         >
-          <div className="font-extrabold text-emerald-300">✓ Correct Pass</div>
-          <div className="text-[10px] text-slate-300 mt-0.5">ความเชื่อมั่น (1 − α)</div>
+          <div className="font-extrabold text-emerald-700">✓ Correct Pass</div>
+          <div className="text-[10px] text-slate-700 mt-0.5">ความเชื่อมั่น (1 − α)</div>
         </button>
         <button
           type="button"
@@ -418,12 +418,12 @@ export const AstM2006InspectionRiskMatrix: React.FC = () => {
               : 'border-amber-500/40 bg-amber-950/30 hover:bg-amber-950/50'
           }`}
         >
-          <div className="font-extrabold text-amber-300">⚠️ False Alarm (α)</div>
-          <div className="text-[10px] text-amber-100 mt-0.5">Type I: ทิ้งของดี / หยุดเครื่องฟรี</div>
+          <div className="font-extrabold text-amber-700">⚠️ False Alarm (α)</div>
+          <div className="text-[10px] text-amber-700 mt-0.5">Type I: ทิ้งของดี / หยุดเครื่องฟรี</div>
         </button>
 
         {/* Row 2: True Defect */}
-        <div className="rounded bg-slate-900 p-2 font-extrabold text-rose-300 border border-slate-800 flex items-center justify-center">
+        <div className="rounded bg-white p-2 font-extrabold text-rose-700 border border-slate-200 flex items-center justify-center">
           ของจริง &ldquo;เสีย&rdquo; (True Defect)
         </div>
         <button
@@ -435,8 +435,8 @@ export const AstM2006InspectionRiskMatrix: React.FC = () => {
               : 'border-rose-500/40 bg-rose-950/35 hover:bg-rose-950/60'
           }`}
         >
-          <div className="font-extrabold text-rose-300">🚨 Escape / Miss (β)</div>
-          <div className="text-[10px] text-rose-100 mt-0.5">Type II: ของเสียหลุดไปลูกค้า!</div>
+          <div className="font-extrabold text-rose-700">🚨 Escape / Miss (β)</div>
+          <div className="text-[10px] text-rose-700 mt-0.5">Type II: ของเสียหลุดไปลูกค้า!</div>
         </button>
         <button
           type="button"
@@ -444,17 +444,17 @@ export const AstM2006InspectionRiskMatrix: React.FC = () => {
           className={`rounded-lg p-2.5 border text-left transition cursor-pointer ${
             selected === 'ok2'
               ? 'border-emerald-400 bg-emerald-950/80 ring-1 ring-emerald-400'
-              : 'border-slate-800 bg-slate-900/70 hover:bg-slate-900'
+              : 'border-slate-200 bg-white/70 hover:bg-slate-50'
           }`}
         >
-          <div className="font-extrabold text-emerald-300">✓ Correct Catch</div>
-          <div className="text-[10px] text-slate-300 mt-0.5">อำนาจตรวจจับ (1 − β)</div>
+          <div className="font-extrabold text-emerald-700">✓ Correct Catch</div>
+          <div className="text-[10px] text-slate-700 mt-0.5">อำนาจตรวจจับ (1 − β)</div>
         </button>
       </div>
 
-      <div className="rounded-lg border border-slate-700 bg-slate-900 px-3 py-2 text-xs">
-        <div className="font-bold text-amber-300">{details[selected].title}</div>
-        <div className="text-slate-300 mt-0.5 leading-relaxed">{details[selected].desc}</div>
+      <div className="rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs">
+        <div className="font-bold text-amber-700">{details[selected].title}</div>
+        <div className="text-slate-700 mt-0.5 leading-relaxed">{details[selected].desc}</div>
       </div>
     </div>
   );
@@ -514,7 +514,7 @@ export const AstM2007WhySamplingCards: React.FC = () => {
       title: 'Destructive Testing (การทดสอบทำลายชิ้นงาน)',
       badge: 'ตรวจ 100% ไม่ได้เด็ดขาด',
       desc: 'เช่น ทดสอบดึงขาด (Tensile Pull Test), ผ่าเช็ครอยเชื่อมทะลุ, หรือกระแทกแตกหัก หากตรวจทุกชิ้นจะไม่มีสินค้าส่งลูกค้า',
-      color: 'border-rose-500/40 bg-rose-950/30 text-rose-300',
+      color: 'border-rose-500/40 bg-rose-950/30 text-rose-700',
     },
     {
       num: '02',
@@ -522,7 +522,7 @@ export const AstM2007WhySamplingCards: React.FC = () => {
       title: 'High Speed & Cost (ความเร็วและต้นทุนการวัด)',
       badge: '10,000 ชิ้น/ชม.',
       desc: 'สายการผลิตความเร็วสูงไม่สามารถใช้ CMM หรือ Micrometer วัดละเอียดทุกชิ้นได้ทันเวลาและคุ้มต้นทุน',
-      color: 'border-sky-500/40 bg-sky-950/30 text-sky-300',
+      color: 'border-sky-500/40 bg-sky-950/30 text-sky-700',
     },
     {
       num: '03',
@@ -530,15 +530,15 @@ export const AstM2007WhySamplingCards: React.FC = () => {
       title: '100% Inspection Fatigue (ความล้าจากการตรวจ 100%)',
       badge: 'จับได้เพียง ~80–85%*',
       desc: 'พนักงานตรวจด้วยสายตาซ้ำๆ เกิดความล้า ทำให้ของเสียยังหลุดรอด (*ค่าประมาณเพื่อการสอน ไม่ใช่ค่ามาตรฐานจากงานวิจัย)',
-      color: 'border-amber-500/40 bg-amber-950/30 text-amber-300',
+      color: 'border-amber-500/40 bg-amber-950/30 text-amber-700',
     },
   ];
 
   return (
-    <div className="rounded-xl border border-slate-200 bg-slate-950 p-4 text-white shadow-sm space-y-3">
+    <div className="rounded-xl border border-slate-200 bg-slate-50 p-4 text-slate-900 shadow-sm space-y-3">
       <div className="space-y-3">
-      <div className="border-b border-slate-800 pb-2">
-        <span className="text-[11px] font-extrabold uppercase tracking-wider text-sky-400">
+      <div className="border-b border-slate-200 pb-2">
+        <span className="text-[11px] font-extrabold uppercase tracking-wider text-sky-600">
           3 เหตุผลหลักที่วิศวกรต้องใช้การสุ่มตัวอย่าง (Why Sampling?)
         </span>
       </div>
@@ -547,15 +547,15 @@ export const AstM2007WhySamplingCards: React.FC = () => {
           <div key={c.num} className={`rounded-xl border p-4 flex flex-col justify-between gap-2.5 ${c.color}`}>
             <div className="space-y-2">
               <div className="flex items-center justify-between gap-2">
-                <span className="text-lg font-extrabold font-mono text-white/90">#{c.num}</span>
-                <span className="rounded-md bg-slate-900/90 px-2.5 py-1 text-[11px] font-bold border border-slate-700">
+                <span className="text-lg font-extrabold font-mono text-slate-900/90">#{c.num}</span>
+                <span className="rounded-md bg-white/90 px-2.5 py-1 text-[11px] font-bold border border-slate-300">
                   {c.badge}
                 </span>
               </div>
-              <h3 className="text-sm font-extrabold text-white leading-snug">{c.title}</h3>
+              <h3 className="text-sm font-extrabold text-slate-900 leading-snug">{c.title}</h3>
               <WhyIcon kind={c.kind} />
             </div>
-            <p className="text-xs text-slate-200 leading-relaxed">{c.desc}</p>
+            <p className="text-xs text-slate-800 leading-relaxed">{c.desc}</p>
           </div>
         ))}
       </div>
@@ -572,9 +572,9 @@ export const AstM2008PopulationVsSample: React.FC = () => {
   const [biased, setBiased] = useState(false);
 
   return (
-    <div className="rounded-xl border border-slate-200 bg-slate-950 p-3.5 text-white shadow-sm space-y-2.5">
-      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-2">
-        <span className="text-[11px] font-extrabold uppercase tracking-wider text-sky-400">
+    <div className="rounded-xl border border-slate-200 bg-slate-50 p-3.5 text-slate-900 shadow-sm space-y-2.5">
+      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 pb-2">
+        <span className="text-[11px] font-extrabold uppercase tracking-wider text-sky-600">
           Population (N, μ, σ, p) vs Sample (n, x̄, s, p̂)
         </span>
         <div className="flex gap-1">
@@ -582,7 +582,7 @@ export const AstM2008PopulationVsSample: React.FC = () => {
             type="button"
             onClick={() => setBiased(false)}
             className={`rounded px-2.5 py-1 text-[10px] font-bold transition cursor-pointer ${
-              !biased ? 'bg-emerald-600 text-white' : 'bg-slate-800 text-slate-300'
+              !biased ? 'bg-emerald-600 text-white' : 'bg-slate-100 text-slate-700'
             }`}
           >
             ✓ สุ่มแบบตัวแทนที่ดี (Random)
@@ -591,7 +591,7 @@ export const AstM2008PopulationVsSample: React.FC = () => {
             type="button"
             onClick={() => setBiased(true)}
             className={`rounded px-2.5 py-1 text-[10px] font-bold transition cursor-pointer ${
-              biased ? 'bg-rose-600 text-white' : 'bg-slate-800 text-slate-300'
+              biased ? 'bg-rose-600 text-white' : 'bg-slate-100 text-slate-700'
             }`}
           >
             ⚠️ สุ่มเฉพาะผิวบน (Biased)
@@ -690,30 +690,30 @@ export const AstM2008PopulationVsSample: React.FC = () => {
 // ---------------------------------------------------------------------------
 export const AstM2009DistributionRoadmap: React.FC = () => {
   return (
-    <div className="rounded-xl border border-slate-200 bg-slate-950 p-3.5 text-white shadow-sm space-y-2.5">
-      <div className="border-b border-slate-800 pb-2">
-        <span className="text-[11px] font-extrabold uppercase tracking-wider text-sky-400">
+    <div className="rounded-xl border border-slate-200 bg-slate-50 p-3.5 text-slate-900 shadow-sm space-y-2.5">
+      <div className="border-b border-slate-200 pb-2">
+        <span className="text-[11px] font-extrabold uppercase tracking-wider text-sky-600">
           แผนผังเลือกการแจกแจงความน่าจะเป็นสู่ Control Chart
         </span>
       </div>
 
       {/* Review A10(c): below 640px the 460-wide SVG shrinks text to ~6px, so show the same roadmap as readable HTML rows */}
       <div className="space-y-2 sm:hidden">
-        <div className="rounded-md border border-sky-400 bg-slate-800 px-3 py-2 text-center">
-          <div className="text-sm font-extrabold text-white">ข้อมูลคุณภาพ</div>
-          <div className="text-xs text-sky-300">(Shopfloor Data)</div>
+        <div className="rounded-md border border-sky-400 bg-slate-100 px-3 py-2 text-center">
+          <div className="text-sm font-extrabold text-slate-900">ข้อมูลคุณภาพ</div>
+          <div className="text-xs text-sky-700">(Shopfloor Data)</div>
         </div>
         {[
-          { title: '1. Normal Distribution', sub: 'วัดค่าต่อเนื่อง (mm, g, N·m)', chart: 'X̄-R, X̄-S, I-MR', box: 'border-sky-400 bg-sky-950', t: 'text-sky-200', c: 'text-sky-300' },
-          { title: '2. Binomial Distribution', sub: 'นับชิ้นเสีย Pass/Fail (Defective)', chart: 'p chart, np chart', box: 'border-amber-400 bg-amber-950', t: 'text-amber-200', c: 'text-amber-300' },
-          { title: '3. Poisson Distribution', sub: 'นับจุดตำหนิต่อหน่วย (Defects)', chart: 'c chart, u chart', box: 'border-emerald-400 bg-emerald-950', t: 'text-emerald-200', c: 'text-emerald-300' },
+          { title: '1. Normal Distribution', sub: 'วัดค่าต่อเนื่อง (mm, g, N·m)', chart: 'X̄-R, X̄-S, I-MR', box: 'border-sky-400 bg-sky-50', t: 'text-sky-700', c: 'text-sky-700' },
+          { title: '2. Binomial Distribution', sub: 'นับชิ้นเสีย Pass/Fail (Defective)', chart: 'p chart, np chart', box: 'border-amber-400 bg-amber-50', t: 'text-amber-700', c: 'text-amber-700' },
+          { title: '3. Poisson Distribution', sub: 'นับจุดตำหนิต่อหน่วย (Defects)', chart: 'c chart, u chart', box: 'border-emerald-400 bg-emerald-50', t: 'text-emerald-700', c: 'text-emerald-700' },
         ].map((n) => (
           <div key={n.title} className={`flex items-center justify-between gap-2 rounded-md border px-3 py-2 ${n.box}`}>
             <div>
               <div className={`text-sm font-extrabold ${n.t}`}>{n.title}</div>
-              <div className="text-xs text-white">{n.sub}</div>
+              <div className="text-xs text-slate-900">{n.sub}</div>
             </div>
-            <div className={`shrink-0 rounded border border-slate-600 bg-slate-900 px-2 py-1 text-sm font-extrabold ${n.c}`}>→ {n.chart}</div>
+            <div className={`shrink-0 rounded border border-slate-400 bg-white px-2 py-1 text-sm font-extrabold ${n.c}`}>→ {n.chart}</div>
           </div>
         ))}
       </div>
@@ -970,29 +970,29 @@ export const AstM2012NormalityQQComparison: React.FC = () => {
   ];
 
   return (
-    <div className="rounded-xl border border-slate-200 bg-slate-950 p-3.5 text-white shadow-sm space-y-2.5">
-      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-2">
-        <span className="text-[11px] font-extrabold uppercase tracking-wider text-sky-400">
+    <div className="rounded-xl border border-slate-200 bg-slate-50 p-3.5 text-slate-900 shadow-sm space-y-2.5">
+      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 pb-2">
+        <span className="text-[11px] font-extrabold uppercase tracking-wider text-sky-600">
           Normality Check: Q-Q Probability Plot &amp; Anderson-Darling p-value
         </span>
       </div>
 
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 flex-1 min-h-0">
         {/* Left: Normal Bore Diameter (p = 0.42) */}
-        <div className="rounded-xl border border-emerald-500/40 bg-slate-900 p-2.5 flex flex-col justify-between space-y-1.5 min-h-0">
+        <div className="rounded-xl border border-emerald-500/40 bg-white p-2.5 flex flex-col justify-between space-y-1.5 min-h-0">
           <div className="flex items-center justify-between gap-1 shrink-0">
-            <span className="text-xs font-extrabold text-emerald-300">
+            <span className="text-xs font-extrabold text-emerald-700">
               1. Bore Diameter (เกาะเส้นตรง)
             </span>
-            <span className="rounded bg-emerald-950 border border-emerald-400/50 px-1.5 py-0.5 font-mono text-[10px] font-bold text-emerald-300">
+            <span className="rounded bg-emerald-50 border border-emerald-400/50 px-1.5 py-0.5 font-mono text-[10px] font-bold text-emerald-700">
               p = 0.42 (≥ 0.05)
             </span>
           </div>
-          <div className="rounded bg-amber-500/15 border border-amber-400/40 px-2 py-0.5 text-[10px] font-bold text-amber-200 text-center shrink-0">
+          <div className="rounded bg-amber-500/15 border border-amber-400/40 px-2 py-0.5 text-[10px] font-bold text-amber-700 text-center shrink-0">
             ข้อมูลตัวอย่างสมมติเพื่อการสอน ไม่ใช่ผลจาก Workshop
           </div>
 
-          <svg viewBox="0 0 205 142" className="w-full flex-1 min-h-0 mx-auto bg-slate-950 rounded-lg border border-slate-800">
+          <svg viewBox="0 0 205 142" className="w-full flex-1 min-h-0 mx-auto bg-slate-50 rounded-lg border border-slate-200">
             <line x1="24" y1="14" x2="24" y2="118" stroke="#334155" strokeWidth="1" />
             <line x1="24" y1="118" x2="188" y2="118" stroke="#334155" strokeWidth="1" />
             <text x="16" y="68" textAnchor="middle" transform="rotate(-90 16 68)" className="fill-slate-400 text-[7.5px]">
@@ -1010,26 +1010,26 @@ export const AstM2012NormalityQQComparison: React.FC = () => {
             </text>
           </svg>
 
-          <div className="text-[11px] text-slate-200 leading-snug">
-            <strong className="text-emerald-300">ผลตรวจ (p = 0.42):</strong> ยังไม่พบหลักฐานว่าไม่ปกติ (ใช้สูตร Z / Cpk มาตรฐานได้เมื่อกระบวนการเสถียร)
+          <div className="text-[11px] text-slate-800 leading-snug">
+            <strong className="text-emerald-700">ผลตรวจ (p = 0.42):</strong> ยังไม่พบหลักฐานว่าไม่ปกติ (ใช้สูตร Z / Cpk มาตรฐานได้เมื่อกระบวนการเสถียร)
           </div>
         </div>
 
         {/* Right: Skewed Flatness (p < 0.005) */}
-        <div className="rounded-xl border border-rose-500/40 bg-slate-900 p-2.5 flex flex-col justify-between space-y-1.5 min-h-0">
+        <div className="rounded-xl border border-rose-500/40 bg-white p-2.5 flex flex-col justify-between space-y-1.5 min-h-0">
           <div className="flex items-center justify-between gap-1 shrink-0">
-            <span className="text-xs font-extrabold text-rose-300">
+            <span className="text-xs font-extrabold text-rose-700">
               2. Flatness (ความเรียบผิว — เบ้ขวา)
             </span>
-            <span className="rounded bg-rose-950 border border-rose-400/50 px-1.5 py-0.5 font-mono text-[10px] font-bold text-rose-300">
+            <span className="rounded bg-rose-50 border border-rose-400/50 px-1.5 py-0.5 font-mono text-[10px] font-bold text-rose-700">
               p &lt; 0.005 (&lt; 0.05)
             </span>
           </div>
-          <div className="rounded bg-amber-500/15 border border-amber-400/40 px-2 py-0.5 text-[10px] font-bold text-amber-200 text-center shrink-0">
+          <div className="rounded bg-amber-500/15 border border-amber-400/40 px-2 py-0.5 text-[10px] font-bold text-amber-700 text-center shrink-0">
             ข้อมูลตัวอย่างสมมติเพื่อการสอน ไม่ใช่ผลจาก Workshop
           </div>
 
-          <svg viewBox="0 0 205 142" className="w-full flex-1 min-h-0 mx-auto bg-slate-950 rounded-lg border border-slate-800">
+          <svg viewBox="0 0 205 142" className="w-full flex-1 min-h-0 mx-auto bg-slate-50 rounded-lg border border-slate-200">
             <line x1="24" y1="14" x2="24" y2="118" stroke="#334155" strokeWidth="1" />
             <line x1="24" y1="118" x2="188" y2="118" stroke="#334155" strokeWidth="1" />
             <text x="16" y="68" textAnchor="middle" transform="rotate(-90 16 68)" className="fill-slate-400 text-[7.5px]">
@@ -1053,8 +1053,8 @@ export const AstM2012NormalityQQComparison: React.FC = () => {
             </text>
           </svg>
 
-          <div className="text-[11px] text-slate-200 leading-snug">
-            <strong className="text-rose-300">ผลตรวจ Flatness (p &lt; 0.005):</strong> ข้อมูลไม่ปกติ ห้ามใช้ตาราง Z แบบ Normal ตรงๆ!
+          <div className="text-[11px] text-slate-800 leading-snug">
+            <strong className="text-rose-700">ผลตรวจ Flatness (p &lt; 0.005):</strong> ข้อมูลไม่ปกติ ห้ามใช้ตาราง Z แบบ Normal ตรงๆ!
           </div>
         </div>
       </div>
@@ -1077,12 +1077,12 @@ export const AstM2013BinomialPmfChart: React.FC = () => {
   ];
 
   return (
-    <div className="rounded-xl border border-slate-200 bg-slate-950 p-3.5 text-white shadow-sm space-y-2.5">
-      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-2">
-        <span className="text-[11px] font-extrabold uppercase tracking-wider text-amber-400">
+    <div className="rounded-xl border border-slate-200 bg-slate-50 p-3.5 text-slate-900 shadow-sm space-y-2.5">
+      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 pb-2">
+        <span className="text-[11px] font-extrabold uppercase tracking-wider text-amber-600">
           Binomial Distribution (n = 20 ชิ้น, p = 0.05)
         </span>
-        <span className="font-mono text-xs font-extrabold text-amber-300">
+        <span className="font-mono text-xs font-extrabold text-amber-700">
           P(X = 0) = (0.95)²⁰ = 35.85%
         </span>
       </div>
@@ -1123,9 +1123,9 @@ export const AstM2013BinomialPmfChart: React.FC = () => {
         })}
       </svg>
 
-      <div className="rounded-lg border border-amber-500/40 bg-amber-950/30 px-3 py-2 text-xs text-amber-200">
+      <div className="rounded-lg border border-amber-500/40 bg-amber-950/30 px-3 py-2 text-xs text-amber-700">
         <strong>ข้อคิดหน้างาน:</strong> แม้ล็อตมีของเสีย 5% แต่ถ้าสุ่มตรวจแค่ 20 ชิ้น มีโอกาสสูงถึง{' '}
-        <strong className="text-white font-mono">35.85%</strong> ที่จะไม่เจอของเสียเลย (X = 0)!
+        <strong className="text-slate-900 font-mono">35.85%</strong> ที่จะไม่เจอของเสียเลย (X = 0)!
       </div>
     </div>
   );
@@ -1144,20 +1144,20 @@ export const AstM2014PoissonDefectGrid: React.FC = () => {
   ];
 
   return (
-    <div className="rounded-xl border border-slate-200 bg-slate-950 p-3.5 text-white shadow-sm space-y-2.5">
-      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-2">
-        <span className="text-[11px] font-extrabold uppercase tracking-wider text-emerald-400">
+    <div className="rounded-xl border border-slate-200 bg-slate-50 p-3.5 text-slate-900 shadow-sm space-y-2.5">
+      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 pb-2">
+        <span className="text-[11px] font-extrabold uppercase tracking-wider text-emerald-600">
           Poisson Distribution (λ = 0.5 จุดตำหนิ/ชิ้น)
         </span>
-        <span className="font-mono text-xs font-extrabold text-emerald-300">
+        <span className="font-mono text-xs font-extrabold text-emerald-700">
           P(0) = 60.65% • P(X ≥ 2) = 9.02%
         </span>
       </div>
 
       <div className="grid grid-cols-1 sm:grid-cols-12 gap-3 items-center">
         {/* PCB Defect Unit Visual */}
-        <div className="sm:col-span-5 rounded-lg border border-slate-800 bg-slate-900 p-2.5 text-center">
-          <div className="text-[10px] font-bold text-slate-300 mb-1.5">
+        <div className="sm:col-span-5 rounded-lg border border-slate-200 bg-white p-2.5 text-center">
+          <div className="text-[10px] font-bold text-slate-700 mb-1.5">
             พื้นที่ตรวจสอบ 1 หน่วย (เช่น แผง PCB / ผิวชิ้นงาน)
           </div>
           <svg viewBox="0 0 160 120" className="w-full max-w-[160px] mx-auto">
@@ -1171,7 +1171,7 @@ export const AstM2014PoissonDefectGrid: React.FC = () => {
             <circle cx="122" cy="60" r="4.5" fill="#f43f5e" stroke="#fff" strokeWidth="1" />
             <circle cx="78" cy="92" r="4.5" fill="#fbbf24" stroke="#fff" strokeWidth="1" />
           </svg>
-          <div className="text-[10px] text-amber-300 font-semibold mt-1">
+          <div className="text-[10px] text-amber-700 font-semibold mt-1">
             นับจำนวนจุดตำหนิ (Defects per Unit)
           </div>
         </div>
@@ -1181,10 +1181,10 @@ export const AstM2014PoissonDefectGrid: React.FC = () => {
           {pmf.map((item) => (
             <div key={item.k} className="space-y-0.5 text-xs">
               <div className="flex justify-between font-mono">
-                <span className="text-slate-200 font-bold">X = {item.k}</span>
-                <span className="font-extrabold text-white">{item.pct.toFixed(2)}%</span>
+                <span className="text-slate-800 font-bold">X = {item.k}</span>
+                <span className="font-extrabold text-slate-900">{item.pct.toFixed(2)}%</span>
               </div>
-              <div className="h-3.5 w-full rounded-full bg-slate-800 overflow-hidden">
+              <div className="h-3.5 w-full rounded-full bg-slate-100 overflow-hidden">
                 <div
                   className="h-full rounded-full"
                   style={{ width: `${item.pct}%`, backgroundColor: item.color }}
@@ -1192,8 +1192,8 @@ export const AstM2014PoissonDefectGrid: React.FC = () => {
               </div>
             </div>
           ))}
-          <div className="rounded bg-slate-900 border border-slate-800 p-2 text-[11px] text-slate-300">
-            โอกาสไร้ตำหนิ <strong className="text-emerald-300 font-mono">P(0) = e⁻⁰·⁵ = 60.65%</strong> • โอกาสพบตั้งแต่ 2 จุดขึ้นไป <strong className="text-amber-300 font-mono">P(X ≥ 2) = 9.02%</strong>
+          <div className="rounded bg-white border border-slate-200 p-2 text-[11px] text-slate-700">
+            โอกาสไร้ตำหนิ <strong className="text-emerald-700 font-mono">P(0) = e⁻⁰·⁵ = 60.65%</strong> • โอกาสพบตั้งแต่ 2 จุดขึ้นไป <strong className="text-amber-700 font-mono">P(X ≥ 2) = 9.02%</strong>
           </div>
         </div>
       </div>
@@ -1213,9 +1213,9 @@ export const AstM2015SubgroupSamplingFlow: React.FC = () => {
   ];
 
   return (
-    <div className="rounded-xl border border-slate-200 bg-slate-950 p-3.5 text-white shadow-sm space-y-2.5">
-      <div className="border-b border-slate-800 pb-2">
-        <span className="text-[11px] font-extrabold uppercase tracking-wider text-sky-400">
+    <div className="rounded-xl border border-slate-200 bg-slate-50 p-3.5 text-slate-900 shadow-sm space-y-2.5">
+      <div className="border-b border-slate-200 pb-2">
+        <span className="text-[11px] font-extrabold uppercase tracking-wider text-sky-600">
           กระบวนการสร้าง Sampling Distribution of the Mean (X̄)
         </span>
       </div>
@@ -1225,15 +1225,15 @@ export const AstM2015SubgroupSamplingFlow: React.FC = () => {
           {subgroups.map((sg) => (
             <div
               key={sg.id}
-              className="rounded-lg border border-slate-800 bg-slate-900 px-3 py-2.5 flex items-center justify-between text-xs flex-1"
+              className="rounded-lg border border-slate-200 bg-white px-3 py-2.5 flex items-center justify-between text-xs flex-1"
             >
               <div>
-                <div className="font-bold text-sky-300">{sg.id}</div>
-                <div className="font-mono text-[10.5px] text-slate-400">{sg.vals}</div>
+                <div className="font-bold text-sky-700">{sg.id}</div>
+                <div className="font-mono text-[10.5px] text-slate-500">{sg.vals}</div>
               </div>
               <div className="text-right">
-                <span className="text-[10px] text-slate-400 block">หาค่าเฉลี่ย</span>
-                <span className="rounded bg-emerald-950 border border-emerald-500/40 px-2 py-0.5 font-mono font-extrabold text-emerald-300">
+                <span className="text-[10px] text-slate-500 block">หาค่าเฉลี่ย</span>
+                <span className="rounded bg-emerald-50 border border-emerald-500/40 px-2 py-0.5 font-mono font-extrabold text-emerald-700">
                   X̄ = {sg.xbar}
                 </span>
               </div>
@@ -1241,8 +1241,8 @@ export const AstM2015SubgroupSamplingFlow: React.FC = () => {
           ))}
         </div>
 
-        <div className="sm:col-span-6 rounded-lg border border-slate-800 bg-slate-900 p-2.5 text-center flex flex-col justify-between min-h-0">
-          <div className="text-xs font-bold text-emerald-300 mb-1 shrink-0">
+        <div className="sm:col-span-6 rounded-lg border border-slate-200 bg-white p-2.5 text-center flex flex-col justify-between min-h-0">
+          <div className="text-xs font-bold text-emerald-700 mb-1 shrink-0">
             พล็อตกราฟของค่าเฉลี่ย X̄
           </div>
           <svg viewBox="0 0 180 115" className="w-full flex-1 min-h-0 mx-auto">
@@ -1259,8 +1259,8 @@ export const AstM2015SubgroupSamplingFlow: React.FC = () => {
               strokeWidth="2.2"
             />
           </svg>
-          <div className="text-[10px] text-slate-300">
-            ฮิสโตแกรมของ <strong className="text-amber-300">X̄</strong> แคบและสมมาตรกว่าข้อมูลรายชิ้น
+          <div className="text-[10px] text-slate-700">
+            ฮิสโตแกรมของ <strong className="text-amber-700">X̄</strong> แคบและสมมาตรกว่าข้อมูลรายชิ้น
           </div>
         </div>
       </div>
@@ -1334,7 +1334,7 @@ export const AstM2016CltShapeMorph: React.FC = () => {
         subtitle: 'เช่น Flatness, Roughness, Cycle Time',
         borderClass: 'border-rose-500/40',
         barColor: '#fb7185',
-        textColor: 'text-rose-300',
+        textColor: 'text-rose-700',
       },
       {
         id: 'Uniform',
@@ -1342,7 +1342,7 @@ export const AstM2016CltShapeMorph: React.FC = () => {
         subtitle: 'โอกาสเกิดเท่ากันทุกค่าในช่วงสเปก',
         borderClass: 'border-amber-500/40',
         barColor: '#fbbf24',
-        textColor: 'text-amber-300',
+        textColor: 'text-amber-700',
       },
       {
         id: 'Bimodal',
@@ -1350,7 +1350,7 @@ export const AstM2016CltShapeMorph: React.FC = () => {
         subtitle: 'เช่น ผสมชิ้นงานจาก 2 เครื่องจักร/กะ',
         borderClass: 'border-sky-500/40',
         barColor: '#38bdf8',
-        textColor: 'text-sky-300',
+        textColor: 'text-sky-700',
       },
     ];
 
@@ -1402,14 +1402,14 @@ export const AstM2016CltShapeMorph: React.FC = () => {
   }, [nStep]);
 
   return (
-    <div className="rounded-xl border border-slate-200 bg-slate-950 p-3.5 text-white shadow-sm space-y-3">
-      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-2.5">
+    <div className="rounded-xl border border-slate-200 bg-slate-50 p-3.5 text-slate-900 shadow-sm space-y-3">
+      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 pb-2.5">
         <div>
-          <span className="text-[11px] font-extrabold uppercase tracking-wider text-sky-400">
+          <span className="text-[11px] font-extrabold uppercase tracking-wider text-sky-600">
             Central Limit Theorem (CLT): 3 ประชากรตั้งต้น → ลู่เข้าสู่ Normal (500 Subgroups, Seed คงที่)
           </span>
-          <div className="text-xs text-slate-300 mt-0.5">
-            คำนวณจากการสุ่มจริง 500 กลุ่มย่อย: เมื่อเพิ่มขนาดกลุ่มตัวอย่าง <strong className="text-emerald-300 font-mono">n = 1 → 5 → 15 → 30</strong> ทุกการแจกแจงของ X̄ จะบีบแคบลงและลู่เข้าสู่โค้งปกติ
+          <div className="text-xs text-slate-700 mt-0.5">
+            คำนวณจากการสุ่มจริง 500 กลุ่มย่อย: เมื่อเพิ่มขนาดกลุ่มตัวอย่าง <strong className="text-emerald-700 font-mono">n = 1 → 5 → 15 → 30</strong> ทุกการแจกแจงของ X̄ จะบีบแคบลงและลู่เข้าสู่โค้งปกติ
           </div>
         </div>
 
@@ -1432,7 +1432,7 @@ export const AstM2016CltShapeMorph: React.FC = () => {
               className={`rounded-lg px-2.5 py-1 text-xs font-bold transition cursor-pointer ${
                 nStep === n
                   ? 'bg-sky-600 text-white ring-1 ring-sky-300'
-                  : 'bg-slate-800 text-slate-300 hover:bg-slate-700'
+                  : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
               }`}
             >
               n = {n}
@@ -1446,19 +1446,19 @@ export const AstM2016CltShapeMorph: React.FC = () => {
         {cardsData.map((card) => (
           <div
             key={card.id}
-            className={`rounded-xl border ${card.borderClass} bg-slate-900 p-2.5 flex flex-col justify-between space-y-1.5 min-h-0`}
+            className={`rounded-xl border ${card.borderClass} bg-white p-2.5 flex flex-col justify-between space-y-1.5 min-h-0`}
           >
             <div className="flex items-start justify-between gap-1 shrink-0">
               <div>
                 <div className={`text-xs font-extrabold ${card.textColor}`}>{card.title}</div>
-                <div className="text-[10px] text-slate-400">{card.subtitle}</div>
+                <div className="text-[10px] text-slate-500">{card.subtitle}</div>
               </div>
-              <span className="rounded bg-slate-950 border border-slate-700 px-2 py-0.5 font-mono text-[10px] font-bold text-emerald-300 shrink-0">
+              <span className="rounded bg-slate-50 border border-slate-300 px-2 py-0.5 font-mono text-[10px] font-bold text-emerald-700 shrink-0">
                 n = {nStep}
               </span>
             </div>
 
-            <svg viewBox="0 0 232 132" className="w-full flex-1 min-h-0 bg-slate-950 rounded-lg border border-slate-800">
+            <svg viewBox="0 0 232 132" className="w-full flex-1 min-h-0 bg-slate-50 rounded-lg border border-slate-200">
               <line x1="12" y1="108" x2="220" y2="108" stroke="#475569" strokeWidth="1.2" />
               {/* Target mean 20.00 at x = 116.5 */}
               <line x1="116.5" y1="14" x2="116.5" y2="108" stroke="#10b981" strokeWidth="1.2" strokeDasharray="3 2" />
@@ -1509,11 +1509,11 @@ export const AstM2016CltShapeMorph: React.FC = () => {
               )}
             </svg>
 
-            <div className="flex items-center justify-between text-[10.5px] font-mono bg-slate-950/80 rounded px-2 py-1 border border-slate-800">
-              <span className="text-slate-300">
-                x̄ = <strong className="text-white">{card.avgMean.toFixed(4)}</strong>
+            <div className="flex items-center justify-between text-[10.5px] font-mono bg-slate-50/80 rounded px-2 py-1 border border-slate-200">
+              <span className="text-slate-700">
+                x̄ = <strong className="text-slate-900">{card.avgMean.toFixed(4)}</strong>
               </span>
-              <span className="text-emerald-300">
+              <span className="text-emerald-700">
                 SE = <strong>{card.actualSe.toFixed(4)}</strong>
               </span>
             </div>
@@ -1521,7 +1521,7 @@ export const AstM2016CltShapeMorph: React.FC = () => {
         ))}
       </div>
 
-      <div className="rounded-lg border border-emerald-500/40 bg-emerald-950/30 px-3 py-1.5 text-xs text-emerald-200 flex flex-wrap items-center justify-between gap-2">
+      <div className="rounded-lg border border-emerald-500/40 bg-emerald-950/30 px-3 py-1.5 text-xs text-emerald-700 flex flex-wrap items-center justify-between gap-2">
         <span>
           <strong>สรุป CLT (กำลังดู n = {nStep}):</strong>{' '}
           {nStep === 1
@@ -1530,7 +1530,7 @@ export const AstM2016CltShapeMorph: React.FC = () => {
               ? 'ที่ n = 5 (ขนาดกลุ่มย่อยมาตรฐานโรงงาน) ทั้ง 3 กราฟเริ่มสมมาตรเข้าใกล้โค้งปกติ (เส้นสีทอง)'
               : `ที่ n = ${nStep} การแจกแจงของค่าเฉลี่ย X̄ ลู่เข้าสู่ Normal Distribution และบีบแคบลงตาม σ/√${nStep}`}
         </span>
-        <span className="font-mono text-[11px] font-bold text-amber-300">
+        <span className="font-mono text-[11px] font-bold text-amber-700">
           ตัวหารความแคบ √{nStep} = {Math.sqrt(nStep).toFixed(2)}×
         </span>
       </div>
@@ -1577,9 +1577,9 @@ export const AstM2017IndividualVsXbarSpread: React.FC = () => {
   const xbarFillPolygon = `15.0,${baseY} ${xbarCurvePts} 435.0,${baseY}`;
 
   return (
-    <div className="rounded-xl border border-slate-200 bg-slate-950 p-3.5 text-white shadow-sm space-y-2.5">
-      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-2">
-        <span className="text-[11px] font-extrabold uppercase tracking-wider text-sky-400">
+    <div className="rounded-xl border border-slate-200 bg-slate-50 p-3.5 text-slate-900 shadow-sm space-y-2.5">
+      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 pb-2">
+        <span className="text-[11px] font-extrabold uppercase tracking-wider text-sky-600">
           โค้งชิ้นงานเดี่ยว (σ) vs โค้งค่าเฉลี่ยกลุ่มย่อย (σ_x̄ = σ/√n)
         </span>
         <div className="flex flex-wrap gap-1">
@@ -1602,7 +1602,7 @@ export const AstM2017IndividualVsXbarSpread: React.FC = () => {
                 setNVal(n);
               }}
               className={`rounded px-2 py-0.5 text-[10px] font-bold transition cursor-pointer ${
-                nVal === n ? 'bg-sky-600 text-white' : 'bg-slate-800 text-slate-300'
+                nVal === n ? 'bg-sky-600 text-white' : 'bg-slate-100 text-slate-700'
               }`}
             >
               n = {n} ({Math.sqrt(n).toFixed(2)}×)
@@ -1649,7 +1649,7 @@ export const AstM2017IndividualVsXbarSpread: React.FC = () => {
         <line x1="15" y1={baseY} x2="435" y2={baseY} stroke="#475569" strokeWidth="1.5" />
       </svg>
 
-      <div className="rounded-lg border border-rose-500/50 bg-rose-950/50 px-2.5 py-1.5 text-[11px] text-rose-200 font-semibold leading-snug">
+      <div className="rounded-lg border border-rose-500/50 bg-rose-950/50 px-2.5 py-1.5 text-[11px] text-rose-700 font-semibold leading-snug">
         🚨 <strong>คำเตือนสำคัญ:</strong> ห้ามนำเส้น USL / LSL ของชิ้นงานเดี่ยวมาตีบนกราฟ X̄ เด็ดขาด! เพราะแม้จุด X̄ อยู่ในสเปก แต่หางของชิ้นงานเดี่ยว (เส้นประสีเทา) อาจทะลุ USL/LSL ไปแล้ว
       </div>
     </div>
@@ -1678,26 +1678,26 @@ export const AstM2018SubgroupSensitivity: React.FC = () => {
   const xbarFillPolygon = `20.0,${baseY} ${xbarShiftedPts} 440.0,${baseY}`;
 
   return (
-    <div className="rounded-xl border border-slate-200 bg-slate-950 p-3.5 text-white shadow-sm space-y-2">
-      <div className="flex flex-wrap items-center justify-between gap-1 border-b border-slate-800 pb-1 shrink-0">
-        <span className="text-[11px] font-extrabold uppercase tracking-wider text-sky-400">
+    <div className="rounded-xl border border-slate-200 bg-slate-50 p-3.5 text-slate-900 shadow-sm space-y-2">
+      <div className="flex flex-wrap items-center justify-between gap-1 border-b border-slate-200 pb-1 shrink-0">
+        <span className="text-[11px] font-extrabold uppercase tracking-wider text-sky-600">
           3 เสาหลักทำไมโรงงานนิยม Subgroup n = 5 (2.24 SE vs 1.00 SE)
         </span>
       </div>
 
       {/* 3 Pillars of n = 5 (compact horizontal cards) */}
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-1 text-[9.5px] leading-tight shrink-0">
-        <div className="rounded border border-emerald-500/40 bg-slate-900 px-1.5 py-1">
-          <span className="font-extrabold text-emerald-300">1. CLT ทำงาน:</span>{' '}
-          <span className="text-slate-300">n = 4–5 เพียงพอให้ X̄ เข้าใกล้โค้งปกติ ใช้กฎ ±3σ_x̄ ได้</span>
+        <div className="rounded border border-emerald-500/40 bg-white px-1.5 py-1">
+          <span className="font-extrabold text-emerald-700">1. CLT ทำงาน:</span>{' '}
+          <span className="text-slate-700">n = 4–5 เพียงพอให้ X̄ เข้าใกล้โค้งปกติ ใช้กฎ ±3σ_x̄ ได้</span>
         </div>
-        <div className="rounded border border-amber-500/40 bg-slate-900 px-1.5 py-1">
-          <span className="font-extrabold text-amber-300">2. 2.24 vs 1.00 SE:</span>{' '}
-          <span className="text-slate-300">Mean เลื่อน 1σ รายชิ้น = 2.24 SE บนกราฟ X̄</span>
+        <div className="rounded border border-amber-500/40 bg-white px-1.5 py-1">
+          <span className="font-extrabold text-amber-700">2. 2.24 vs 1.00 SE:</span>{' '}
+          <span className="text-slate-700">Mean เลื่อน 1σ รายชิ้น = 2.24 SE บนกราฟ X̄</span>
         </div>
-        <div className="rounded border border-sky-500/40 bg-slate-900 px-1.5 py-1">
-          <span className="font-extrabold text-sky-300">3. ปฏิบัติง่าย:</span>{' '}
-          <span className="text-slate-300">หาร 5 คำนวณหน้างานง่าย และ n ≥ 4 เพียงพอให้ CLT ทำงาน</span>
+        <div className="rounded border border-sky-500/40 bg-white px-1.5 py-1">
+          <span className="font-extrabold text-sky-700">3. ปฏิบัติง่าย:</span>{' '}
+          <span className="text-slate-700">หาร 5 คำนวณหน้างานง่าย และ n ≥ 4 เพียงพอให้ CLT ทำงาน</span>
         </div>
       </div>
 
@@ -1744,10 +1744,10 @@ export const AstM2018SubgroupSensitivity: React.FC = () => {
         <line x1="20" y1={baseY} x2="440" y2={baseY} stroke="#475569" strokeWidth="1.5" />
       </svg>
 
-      <div className="rounded border border-sky-500/40 bg-slate-900 px-2 py-0.5 text-[10px] text-slate-200 leading-tight shrink-0">
-        <strong className="text-sky-300">หลักการทางสถิติ:</strong> ค่าเฉลี่ยเลื่อน 1σ (ชิ้นเดี่ยว) = ห่างเส้นกลาง{' '}
-        <strong className="font-mono text-white">1.00 SE</strong> บนกราฟรายชิ้น แต่{' '}
-        <strong className="font-mono text-amber-300">2.24 SE</strong> บนกราฟ X̄ (n=5) · SE = σ/√n
+      <div className="rounded border border-sky-500/40 bg-white px-2 py-0.5 text-[10px] text-slate-800 leading-tight shrink-0">
+        <strong className="text-sky-700">หลักการทางสถิติ:</strong> ค่าเฉลี่ยเลื่อน 1σ (ชิ้นเดี่ยว) = ห่างเส้นกลาง{' '}
+        <strong className="font-mono text-slate-900">1.00 SE</strong> บนกราฟรายชิ้น แต่{' '}
+        <strong className="font-mono text-amber-700">2.24 SE</strong> บนกราฟ X̄ (n=5) · SE = σ/√n
       </div>
     </div>
   );
@@ -1854,12 +1854,12 @@ export const AstM2019WorkshopSolutionDashboard: React.FC = () => {
         <div className="lg:col-span-7 overflow-x-auto rounded-xl border border-slate-300 bg-white shadow-2xs">
           <table className="w-full border-collapse text-left text-xs">
             <thead>
-              <tr className="bg-slate-900 text-white">
-                <th className="px-3 py-2 border-r border-slate-700 font-extrabold">ตัวชี้วัดทางสถิติ</th>
-                <th className="px-3 py-2 border-r border-slate-700 font-extrabold text-rose-200">
+              <tr className="bg-white text-slate-900">
+                <th className="px-3 py-2 border-r border-slate-300 font-extrabold">ตัวชี้วัดทางสถิติ</th>
+                <th className="px-3 py-2 border-r border-slate-300 font-extrabold text-rose-700">
                   รวมทั้งหมด (All n = 50)
                 </th>
-                <th className="px-3 py-2 font-extrabold text-emerald-200">
+                <th className="px-3 py-2 font-extrabold text-emerald-700">
                   ช่วงเสถียร (Baseline n = 45)
                 </th>
               </tr>
@@ -1971,9 +1971,9 @@ export const AstM2019WorkshopSolutionDashboard: React.FC = () => {
         </div>
 
         {/* Subgroup Mean Chart Highlighting SG-09 */}
-        <div className="lg:col-span-5 rounded-xl border border-slate-200 bg-slate-950 p-3 text-white space-y-2">
+        <div className="lg:col-span-5 rounded-xl border border-slate-200 bg-slate-50 p-3 text-slate-900 space-y-2">
           <div className="flex items-center justify-between text-[11px]">
-            <span className="font-bold text-sky-300">กราฟ Subgroup Mean (X̄: SG-01 ถึง SG-10)</span>
+            <span className="font-bold text-sky-700">กราฟ Subgroup Mean (X̄: SG-01 ถึง SG-10)</span>
             <span className="rounded bg-rose-600 px-2 py-0.5 font-mono text-[10px] font-extrabold text-white">
               🚨 SG-09 = 20.094 mm
             </span>
@@ -2041,9 +2041,9 @@ export const AstM2019WorkshopSolutionDashboard: React.FC = () => {
             })}
           </svg>
 
-          <div className="text-[11px] text-slate-300 leading-snug">
-            จุด <strong className="text-rose-400 font-mono">SG-09 (16:00 น.)</strong> พุ่งขึ้นไปที่{' '}
-            <strong className="text-white font-mono">20.094 mm</strong> ขณะที่กลุ่มอื่นเกาะอยู่ที่ 19.994–20.004 mm
+          <div className="text-[11px] text-slate-700 leading-snug">
+            จุด <strong className="text-rose-600 font-mono">SG-09 (16:00 น.)</strong> พุ่งขึ้นไปที่{' '}
+            <strong className="text-slate-900 font-mono">20.094 mm</strong> ขณะที่กลุ่มอื่นเกาะอยู่ที่ 19.994–20.004 mm
           </div>
         </div>
       </div>

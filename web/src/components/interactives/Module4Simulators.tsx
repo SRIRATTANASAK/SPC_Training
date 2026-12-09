@@ -303,7 +303,7 @@ export const CapabilityDiagnosticMatch: React.FC = () => {
   return (
     <div className="rounded-xl border border-amber-500/40 bg-slate-50 dark:bg-slate-900/70 p-4 space-y-3">
       <div className="flex items-center justify-between">
-        <h4 className="text-sm font-bold text-amber-700 dark:text-amber-300">
+        <h4 className="text-sm font-bold text-amber-700 dark:text-amber-700">
           วินิจฉัยอาการกระบวนการจาก Cp / Cpk / Pp / Ppk (ข้อ {idx + 1}/{DIAG_CASES.length})
         </h4>
         <button
@@ -317,7 +317,7 @@ export const CapabilityDiagnosticMatch: React.FC = () => {
           ข้อถัดไป
         </button>
       </div>
-      <div className="p-3 rounded-lg bg-white dark:bg-slate-800 border font-mono text-xs font-bold text-slate-800 dark:text-slate-100">
+      <div className="p-3 rounded-lg bg-white dark:bg-slate-100 border font-mono text-xs font-bold text-slate-800 dark:text-slate-900">
         {item.clue}
       </div>
       <div className="mx-auto w-full max-w-[520px]">
@@ -334,7 +334,7 @@ export const CapabilityDiagnosticMatch: React.FC = () => {
                 ? i === item.answer
                   ? 'bg-emerald-100 border-emerald-500 text-emerald-900'
                   : 'bg-rose-100 border-rose-500 text-rose-900'
-                : 'bg-white dark:bg-slate-800 border-slate-200 dark:border-slate-700'
+                : 'bg-white dark:bg-slate-100 border-slate-200 dark:border-slate-300'
             }`}
           >
             {opt}
@@ -342,7 +342,7 @@ export const CapabilityDiagnosticMatch: React.FC = () => {
         ))}
       </div>
       {selected !== null && (
-        <div className="text-xs p-2.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200">
+        <div className="text-xs p-2.5 rounded-lg bg-slate-100 dark:bg-slate-100 text-slate-700 dark:text-slate-800">
           {selected === item.answer ? 'ถูกต้องค่ะ! ' : 'ยังไม่ตรงค่ะ — '}
           {item.explain}
         </div>
@@ -409,32 +409,32 @@ export const ReleaseGateSimulator: React.FC = () => {
           หน้าถัดไป → M4L4-S06: Workshop คำนวณจากข้อมูลจริง
         </span>
       </div>
-      <h4 className="text-sm font-bold text-teal-700 dark:text-teal-300">Release Gate: ตัดสินใจปล่อยงานจริงตามเกณฑ์โรงงาน</h4>
-      <p className="text-xs leading-relaxed text-slate-700 dark:text-slate-200">
+      <h4 className="text-sm font-bold text-teal-700 dark:text-teal-700">Release Gate: ตัดสินใจปล่อยงานจริงตามเกณฑ์โรงงาน</h4>
+      <p className="text-xs leading-relaxed text-slate-700 dark:text-slate-800">
         สถานการณ์: คุณเป็นวิศวกรปล่อยงาน ล็อตรอ sign-off อยู่ ใช้ผล Process Study ที่ได้ตัดสินว่าจะ <strong>ผ่าน</strong> ปล่อยงาน, <strong>กัก</strong> ไว้ก่อน หรือ <strong>ปฏิเสธ</strong> ปรับค่าด้านล่างแล้วดูเหตุผลที่คำนวณได้
       </p>
       <div className="grid grid-cols-2 gap-2 text-xs sm:grid-cols-4">
         <label className="block">
           <span>อุตสาหกรรม</span>
-          <select aria-label="เลือกเกณฑ์อุตสาหกรรม" value={industry} onChange={(e) => setIndustry(e.target.value as 'AIAG' | 'JEDEC')} className="mt-1 w-full rounded border bg-white px-2 py-1.5 dark:bg-slate-800">
+          <select aria-label="เลือกเกณฑ์อุตสาหกรรม" value={industry} onChange={(e) => setIndustry(e.target.value as 'AIAG' | 'JEDEC')} className="mt-1 w-full rounded border bg-white px-2 py-1.5 dark:bg-slate-100">
             <option value="AIAG">AIAG (≥ 1.67)</option>
             <option value="JEDEC">JEDEC (≥ 1.50)</option>
           </select>
         </label>
         <label className="block">
           <span>Control Chart</span>
-          <select aria-label="สถานะ Control Chart" value={stable ? 'yes' : 'no'} onChange={(e) => setStable(e.target.value === 'yes')} className="mt-1 w-full rounded border bg-white px-2 py-1.5 dark:bg-slate-800">
+          <select aria-label="สถานะ Control Chart" value={stable ? 'yes' : 'no'} onChange={(e) => setStable(e.target.value === 'yes')} className="mt-1 w-full rounded border bg-white px-2 py-1.5 dark:bg-slate-100">
             <option value="yes">Stable (นิ่ง)</option>
             <option value="no">Unstable (หลุด)</option>
           </select>
         </label>
         <label className="block">
           <span>จำนวนกลุ่มย่อย</span>
-          <input aria-label="จำนวนกลุ่มย่อย" type="number" min="1" max="100" value={subgroups} onChange={(e) => setSubgroups(parseInt(e.target.value, 10) || 1)} className="mt-1 w-full rounded border bg-white px-2 py-1.5 dark:bg-slate-800" />
+          <input aria-label="จำนวนกลุ่มย่อย" type="number" min="1" max="100" value={subgroups} onChange={(e) => setSubgroups(parseInt(e.target.value, 10) || 1)} className="mt-1 w-full rounded border bg-white px-2 py-1.5 dark:bg-slate-100" />
         </label>
         <label className="block">
           <span>ค่า {idx}</span>
-          <input aria-label={`ค่า ${idx}`} type="number" step="0.01" value={cpk} onChange={(e) => setCpk(parseFloat(e.target.value) || 0)} className="mt-1 w-full rounded border bg-white px-2 py-1.5 dark:bg-slate-800" />
+          <input aria-label={`ค่า ${idx}`} type="number" step="0.01" value={cpk} onChange={(e) => setCpk(parseFloat(e.target.value) || 0)} className="mt-1 w-full rounded border bg-white px-2 py-1.5 dark:bg-slate-100" />
         </label>
       </div>
       <div className={`rounded-lg border-2 p-3 ${tone[1]}`} data-verdict={verdict} aria-live="polite">
