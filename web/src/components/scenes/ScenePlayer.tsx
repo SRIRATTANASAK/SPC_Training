@@ -91,7 +91,7 @@ export const ScenePlayer: React.FC<ScenePlayerProps> = ({ scenes, time, playing 
               }`}
             >
               {VisualComponent ? (
-                <VisualComponent playing={playing && isActive} />
+                <VisualComponent playing={playing && isActive} params={sc.visualParams} />
               ) : (
                 <div className="text-sm text-slate-400">Missing visual: {sc.visual}</div>
               )}

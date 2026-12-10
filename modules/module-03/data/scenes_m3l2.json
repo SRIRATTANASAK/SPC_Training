@@ -1,0 +1,186 @@
+{
+ "lesson": "M3-L2",
+ "version": "v1-2026-12-10",
+ "readingRateCharsPerSec": 11.19,
+ "note": "'at'/'duration' are estimates chars/11.19 until mp3 exists; replace with measured timings after audio. Source of truth for scene split of M3L2.",
+ "rules": {
+  "maxCaptionWords": 20,
+  "maxScenesPerScreen": 4,
+  "oneVisualPerScene": true,
+  "sync": "active scene = last scene with at <= audio currentTime; 200ms cross-fade; seek updates scene",
+  "preview": "AudioPlayerBar preview clock when audioFile missing/404",
+  "cc": "scene screens default CC off"
+ },
+ "screens": [
+  {
+   "screenId": "M3L2-S01",
+   "title": "Point Estimate vs Interval Estimate",
+   "titleTh": "ค่าประมาณจุดเดียว กับ ช่วงความเชื่อมั่น",
+   "scenes": [
+    {
+     "index": 1,
+     "id": "M3L2-S01-SC1",
+     "at": 0.0,
+     "duration": 9.0,
+     "visual": "big-number",
+     "visualParams": {
+      "value": "119.5 N",
+      "label": "ค่าเฉลี่ยจาก 1 ชุด"
+     },
+     "caption": "สุ่มชุดเดียว ได้ 119.5 นิวตัน = ค่าประมาณจุดเดียว",
+     "ttsCleanTh": "เวลาสุ่มวัดแรงดึงของเครื่อง เอ ได้ค่าเฉลี่ย หนึ่งร้อยสิบเก้าจุดห้านิวตัน นี่เป็นแค่ค่าประมาณจุดเดียว",
+     "displayScriptTh": "สุ่มชุดเดียว ได้ 119.5 นิวตัน = ค่าประมาณจุดเดียว\nOne sample gives a mean of 119.5 N, a single point estimate.",
+     "enReference": "One sample gives a mean of 119.5 N, a single point estimate."
+    },
+    {
+     "index": 2,
+     "id": "M3L2-S01-SC2",
+     "at": 9.0,
+     "duration": 9.3,
+     "visual": "dot-drift",
+     "visualParams": {
+      "points": [
+       116.8,
+       119.5,
+       121.2
+      ],
+      "band": [
+       116.0,
+       123.0
+      ]
+     },
+     "caption": "สุ่มใหม่ ค่าเฉลี่ยขยับ จุดเดียวจึงไม่พอ",
+     "ttsCleanTh": ", ถ้าสุ่มใหม่อีกชุด ค่าเฉลี่ยคงขยับนิดหน่อย เราจึงต้องสร้าง คอนฟิเดนซ์ อินเทอร์วัล หรือช่วงความเชื่อมั่น",
+     "displayScriptTh": "สุ่มใหม่ ค่าเฉลี่ยขยับ จุดเดียวจึงไม่พอ\nResample and the mean shifts, so one point is not enough.",
+     "enReference": "Resample and the mean shifts, so one point is not enough."
+    },
+    {
+     "index": 3,
+     "id": "M3L2-S01-SC3",
+     "at": 18.3,
+     "duration": 8.3,
+     "visual": "interval-band",
+     "visualParams": {
+      "center": 119.5,
+      "low": 118.9,
+      "high": 120.1
+     },
+     "caption": "ช่วงความเชื่อมั่น บอกช่วงที่สมเหตุสมผล",
+     "ttsCleanTh": "เพื่อบอกช่วงของค่าที่สมเหตุสมผลสำหรับค่าเฉลี่ยจริงของกระบวนการ ตามระดับความเชื่อมั่นที่เลือก",
+     "displayScriptTh": "ช่วงความเชื่อมั่น บอกช่วงที่สมเหตุสมผล\nA confidence interval gives the plausible range for the true mean.",
+     "enReference": "A confidence interval gives the plausible range for the true mean."
+    }
+   ]
+  },
+  {
+   "screenId": "M3L2-S02",
+   "title": "Confidence Level & Correct Interpretation",
+   "titleTh": "ระดับความเชื่อมั่น และวิธีตีความที่ถูก",
+   "scenes": [
+    {
+     "index": 1,
+     "id": "M3L2-S02-SC1",
+     "at": 0.0,
+     "duration": 4.9,
+     "visual": "big-number",
+     "visualParams": {
+      "value": "95%",
+      "label": "Confidence Level"
+     },
+     "caption": "โรงงานนิยมใช้ระดับความเชื่อมั่น 95%",
+     "ttsCleanTh": "ในโรงงานนิยมใช้ คอนฟิเดนซ์ เลเวล เก้าสิบห้าเปอร์เซ็นต์",
+     "displayScriptTh": "โรงงานนิยมใช้ระดับความเชื่อมั่น 95%\nPlants commonly use a 95% confidence level.",
+     "enReference": "Plants commonly use a 95% confidence level."
+    },
+    {
+     "index": 2,
+     "id": "M3L2-S02-SC2",
+     "at": 4.9,
+     "duration": 12.9,
+     "visual": "grid-cover",
+     "visualParams": {
+      "total": 100,
+      "cover": 95
+     },
+     "caption": "สุ่มซ้ำ 100 ครั้ง ประมาณ 95 ช่วงคลุมค่าจริง",
+     "ttsCleanTh": ", ความหมายที่ถูกต้องคือ ถ้าเราสุ่มตัวอย่างและคำนวณช่วงแบบนี้ซ้ำ หนึ่งร้อยครั้ง จะมีประมาณ เก้าสิบห้าช่วงที่คลุมค่าเฉลี่ยจริงของเครื่องจักรไว้ได้",
+     "displayScriptTh": "สุ่มซ้ำ 100 ครั้ง ประมาณ 95 ช่วงคลุมค่าจริง\nRepeat the sampling 100 times and about 95 intervals cover the true mean.",
+     "enReference": "Repeat the sampling 100 times and about 95 intervals cover the true mean."
+    },
+    {
+     "index": 3,
+     "id": "M3L2-S02-SC3",
+     "at": 17.8,
+     "duration": 7.6,
+     "visual": "curve-compare",
+     "visualParams": {
+      "a": "t",
+      "b": "z"
+     },
+     "caption": "ไม่รู้ซิกม่า จึงใช้ t-distribution",
+     "ttsCleanTh": ", และเพราะปกติเราไม่รู้ซิกม่าประชากร จึงใช้การแจกแจงแบบ ที ดิสทริบิวชั่น ในสูตรคำนวณ",
+     "displayScriptTh": "ไม่รู้ซิกม่า จึงใช้ t-distribution\nSigma is unknown, so the calculation uses the t distribution.",
+     "enReference": "Sigma is unknown, so the calculation uses the t distribution."
+    }
+   ]
+  },
+  {
+   "screenId": "M3L2-S03",
+   "title": "Margin of Error & Sample Size Planning",
+   "titleTh": "มาร์จิน ออฟ เออร์เรอร์ และการวางแผนขนาดตัวอย่าง",
+   "scenes": [
+    {
+     "index": 1,
+     "id": "M3L2-S03-SC1",
+     "at": 0.0,
+     "duration": 5.5,
+     "visual": "margin-arrow",
+     "visualParams": {
+      "center": 119.5,
+      "low": 118.9,
+      "high": 120.1
+     },
+     "caption": "ระยะจากค่าเฉลี่ยถึงขอบ = Margin of Error",
+     "ttsCleanTh": "ระยะจากค่าเฉลี่ยถึงขอบของช่วง เรียกว่า มาร์จิน ออฟ เออร์เรอร์",
+     "displayScriptTh": "ระยะจากค่าเฉลี่ยถึงขอบ = Margin of Error\nThe distance from the mean to the edge of the interval is the margin of error.",
+     "enReference": "The distance from the mean to the edge of the interval is the margin of error."
+    },
+    {
+     "index": 2,
+     "id": "M3L2-S03-SC2",
+     "at": 5.5,
+     "duration": 9.3,
+     "visual": "scale-bars",
+     "visualParams": {
+      "bars": [
+       {
+        "label": "n",
+        "w": 100
+       },
+       {
+        "label": "4n",
+        "w": 50
+       }
+      ]
+     },
+     "caption": "อยากแคบลงครึ่งเดียว ต้องเพิ่ม n เป็น 4 เท่า",
+     "ttsCleanTh": "ถ้าอยากให้ความกว้างของช่วงเหลือครึ่งเดียว ต้องใช้ตัวอย่างประมาณสี่เท่า เพราะสูตรหารด้วยรากที่สองของ เอ็น",
+     "displayScriptTh": "อยากแคบลงครึ่งเดียว ต้องเพิ่ม n เป็น 4 เท่า\nTo halve the width you need about four times the sample size, because the formula divides by the square root of n.",
+     "enReference": "To halve the width you need about four times the sample size, because the formula divides by the square root of n."
+    },
+    {
+     "index": 3,
+     "id": "M3L2-S03-SC3",
+     "at": 14.8,
+     "duration": 4.8,
+     "visual": "plan-calendar",
+     "visualParams": {},
+     "caption": "จึงต้องวางแผนขนาดตัวอย่างล่วงหน้า",
+     "ttsCleanTh": "นี่คือเหตุผลที่เราต้องคำนวณวางแผนขนาดตัวอย่างล่วงหน้า",
+     "displayScriptTh": "จึงต้องวางแผนขนาดตัวอย่างล่วงหน้า\nThat is why the sample size is planned before data collection.",
+     "enReference": "That is why the sample size is planned before data collection."
+    }
+   ]
+  }
+ ]
+}

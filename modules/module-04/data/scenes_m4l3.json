@@ -1,0 +1,424 @@
+{
+ "lesson": "M4",
+ "version": "v1-2026-12-10",
+ "readingRateCharsPerSec": 11.19,
+ "note": "'at'/'duration' are estimates chars/11.19 until mp3 exists.",
+ "rules": {
+  "maxCaptionWords": 20,
+  "maxScenesPerScreen": 4,
+  "oneVisualPerScene": true,
+  "sync": "active scene = last scene with at <= audio currentTime; 200ms cross-fade",
+  "preview": "preview clock when audioFile missing",
+  "cc": "scene screens default CC off"
+ },
+ "screens": [
+  {
+   "screenId": "M4L3-S01",
+   "title": "$C_p$ (Potential Capability)",
+   "titleTh": "Cp (ศักยภาพของกระบวนการ)",
+   "scenes": [
+    {
+     "index": 1,
+     "id": "M4L3-S01-SC1",
+     "at": 0.0,
+     "duration": 12.5,
+     "visual": "formula-card",
+     "visualParams": {
+      "formula": "Cp = (USL - LSL) / 6 sigma",
+      "note": "ศักยภาพสูงสุดเมื่อตั้งกลางเป๊ะ"
+     },
+     "caption": "Cp = ช่วงสเปก ÷ 6σ ของเครื่อง",
+     "ttsCleanTh": "ดัชนีตัวแรกคือ ซีพี, สูตรคือ ความกว้างของสเปกลูกค้า หารด้วย ความกว้าง 6 ซิกม่า ของเครื่องจักร บอกศักยภาพสูงสุดถ้าเครื่องตั้งอยู่ตรงกลางเป๊ะ",
+     "displayScriptTh": "Cp = ช่วงสเปก ÷ 6σ ของเครื่อง\nThe first index is Cp: the customer spec width divided by the machine six sigma width. It shows the best potential when the process is centred exactly.",
+     "enReference": "The first index is Cp: the customer spec width divided by the machine six sigma width. It shows the best potential when the process is centred exactly."
+    },
+    {
+     "index": 2,
+     "id": "M4L3-S01-SC2",
+     "at": 12.5,
+     "duration": 8.9,
+     "visual": "curve-with-spec",
+     "visualParams": {
+      "mean": 0.95,
+      "sd": 0.33,
+      "lsl": -1,
+      "usl": 1,
+      "target": 0
+     },
+     "caption": "Cp ไม่สนตำแหน่ง — เบี้ยวก็ยังหลอกได้",
+     "ttsCleanTh": ", แต่ระวัง ซีพี ไม่สนตำแหน่งเลย ต่อให้เครื่องตั้งค่าเบี้ยวไปชนขอบ ยูเอสแอล จนของเสีย 50 เปอร์เซ็นต์",
+     "displayScriptTh": "Cp ไม่สนตำแหน่ง — เบี้ยวก็ยังหลอกได้\nCareful: Cp ignores position entirely. Even if the process is offset against the USL and makes 50 percent scrap, Cp still shows a high, misleading number.",
+     "enReference": "Careful: Cp ignores position entirely. Even if the process is offset against the USL and makes 50 percent scrap, Cp still shows a high, misleading number."
+    },
+    {
+     "index": 3,
+     "id": "M4L3-S01-SC3",
+     "at": 21.4,
+     "duration": 3.5,
+     "visual": "pair-cards",
+     "visualParams": {
+      "items": [
+       {
+        "title": "Cp สูง",
+        "body": "ยังหลุดสเปกได้",
+        "tone": "rose"
+       },
+       {
+        "title": "ต้องดูตำแหน่งด้วย",
+        "body": "อ่าน Cpk ด้วย",
+        "tone": "sky"
+       }
+      ]
+     },
+     "caption": "Cp สูง = หลอกตาได้ ถ้าไม่ได้ดูตำแหน่ง",
+     "ttsCleanTh": "ค่า ซีพี ก็ยังโชว์ตัวเลขสูงหลอกตาเราได้",
+     "displayScriptTh": "Cp สูง = หลอกตาได้ ถ้าไม่ได้ดูตำแหน่ง\nA high Cp can still fool you when the process is not centred.",
+     "enReference": "A high Cp can still fool you when the process is not centred."
+    }
+   ]
+  },
+  {
+   "screenId": "M4L3-S02",
+   "title": "$C_{pk}$ (Actual Capability)",
+   "titleTh": "Cpk (ความสามารถจริง)",
+   "scenes": [
+    {
+     "index": 1,
+     "id": "M4L3-S02-SC1",
+     "at": 0.0,
+     "duration": 10.7,
+     "visual": "formula-card",
+     "visualParams": {
+      "formula": "Cpk = min(USL - xbar, xbar - LSL) / 3 sigma",
+      "note": "วัดจากค่าเฉลี่ยถึงขอบที่ใกล้กว่า"
+     },
+     "caption": "Cpk = ระยะถึงขอบใกล้สุด ÷ 3σ",
+     "ttsCleanTh": "เพื่อไม่ให้โดน ซีพี หลอก เราจึงต้องดู ซีพีเค, สูตรจะวัดระยะจากค่าเฉลี่ยไปยังขอบสเปกฝั่งที่ใกล้กว่า แล้วหารด้วย 3 ซิกม่า",
+     "displayScriptTh": "Cpk = ระยะถึงขอบใกล้สุด ÷ 3σ\nTo avoid being fooled by Cp we look at Cpk: measure the distance from the mean to the nearer spec limit and divide by three sigma.",
+     "enReference": "To avoid being fooled by Cp we look at Cpk: measure the distance from the mean to the nearer spec limit and divide by three sigma."
+    },
+    {
+     "index": 2,
+     "id": "M4L3-S02-SC2",
+     "at": 10.7,
+     "duration": 4.3,
+     "visual": "pair-cards",
+     "visualParams": {
+      "items": [
+       {
+        "title": "Cp",
+        "body": "ศักยภาพสูงสุด",
+        "tone": "sky"
+       },
+       {
+        "title": "Cpk",
+        "body": "ไม่เกิน Cp",
+        "tone": "amber"
+       }
+      ]
+     },
+     "caption": "Cpk ≤ Cp เสมอ",
+     "ttsCleanTh": ", ดังนั้น ซีพีเค จะน้อยกว่าหรือเท่ากับ ซีพี เสมอ",
+     "displayScriptTh": "Cpk ≤ Cp เสมอ\nSo Cpk is always less than or equal to Cp.",
+     "enReference": "So Cpk is always less than or equal to Cp."
+    },
+    {
+     "index": 3,
+     "id": "M4L3-S02-SC3",
+     "at": 15.0,
+     "duration": 5.4,
+     "visual": "curve-with-spec",
+     "visualParams": {
+      "mean": 1.2,
+      "sd": 0.35,
+      "lsl": -1,
+      "usl": 1,
+      "target": 0
+     },
+     "caption": "หลุดนอกสเปก → Cpk ติดลบ",
+     "ttsCleanTh": "และถ้าค่าเฉลี่ยหลุดออกนอกสเปก ค่า ซีพีเค จะติดลบให้เห็นทันที",
+     "displayScriptTh": "หลุดนอกสเปก → Cpk ติดลบ\nAnd if the mean leaves the spec, Cpk turns negative immediately.",
+     "enReference": "And if the mean leaves the spec, Cpk turns negative immediately."
+    }
+   ]
+  },
+  {
+   "screenId": "M4L3-S03",
+   "title": "$\\hat{\\sigma}_{\\text{within}}$ vs $s_{\\text{overall}}$ (หัวใจที่ Engineer มักงง!)",
+   "titleTh": "σ within กับ s overall",
+   "scenes": [
+    {
+     "index": 1,
+     "id": "M4L3-S03-SC1",
+     "at": 0.0,
+     "duration": 8.3,
+     "visual": "big-number",
+     "visualParams": {
+      "value": "2 sigma",
+      "label": "sigma within กับ s overall"
+     },
+     "caption": "σ within vs s overall จุดที่วิศวกรมักงง",
+     "ttsCleanTh": "ทีนี้มาดูจุดที่วิศวกรสับสนที่สุดในชีวิตการทำงาน ความต่างของ ซิกม่า วิทอิน กับ เอส โอเวอร์ออล",
+     "displayScriptTh": "σ within vs s overall จุดที่วิศวกรมักงง\nNow the point where engineers get most confused at work: the difference between sigma within and s overall.",
+     "enReference": "Now the point where engineers get most confused at work: the difference between sigma within and s overall."
+    },
+    {
+     "index": 2,
+     "id": "M4L3-S03-SC2",
+     "at": 8.3,
+     "duration": 10.7,
+     "visual": "formula-card",
+     "visualParams": {
+      "formula": "sigma within = Rbar / d2",
+      "note": "ดูความนิ่งในแต่ละซับกรุ๊ป"
+     },
+     "caption": "σ within = R-bar / d2 (นิ่งระยะสั้น)",
+     "ttsCleanTh": ", ซิกม่า วิทอิน คำนวณจากค่า เรนจ์ เฉลี่ยภายในแต่ละ ซับกรุ๊ป หรือ อาร์บาร์ หาร ดีทู สะท้อนความนิ่งระยะสั้นของเครื่องจักร",
+     "displayScriptTh": "σ within = R-bar / d2 (นิ่งระยะสั้น)\nSigma within is computed from the average range inside each subgroup, R bar over d2, which reflects short term steadiness.",
+     "enReference": "Sigma within is computed from the average range inside each subgroup, R bar over d2, which reflects short term steadiness."
+    },
+    {
+     "index": 3,
+     "id": "M4L3-S03-SC3",
+     "at": 19.0,
+     "duration": 9.9,
+     "visual": "stacked-bands",
+     "visualParams": {
+      "rows": [
+       {
+        "label": "sigma within (ระยะสั้น)",
+        "lo": -0.45,
+        "hi": 0.45,
+        "tone": "sky"
+       },
+       {
+        "label": "s overall (รวมการไหล)",
+        "lo": -0.75,
+        "hi": 0.75,
+        "tone": "amber"
+       }
+      ]
+     },
+     "caption": "s overall รวมการไหล/เปลี่ยนกะข้ามชั่วโมง",
+     "ttsCleanTh": ", ส่วน เอส โอเวอร์ออล คำนวณจากทุกชิ้นรวดเดียว จึงรวมความแปรปรวนที่เครื่องไหลหรือเปลี่ยนกะข้ามชั่วโมงเข้าไปด้วย",
+     "displayScriptTh": "s overall รวมการไหล/เปลี่ยนกะข้ามชั่วโมง\nS overall is computed from all parts at once, so it includes variation from drift or shift changes across hours.",
+     "enReference": "S overall is computed from all parts at once, so it includes variation from drift or shift changes across hours."
+    }
+   ]
+  },
+  {
+   "screenId": "M4L3-S04",
+   "title": "$P_p$ & $P_{pk}$ (Process Performance) และวิธีวินิจฉัยส่วนต่าง",
+   "titleTh": "Pp / Ppk และวิธีวินิจฉัยส่วนต่าง",
+   "scenes": [
+    {
+     "index": 1,
+     "id": "M4L3-S04-SC1",
+     "at": 0.0,
+     "duration": 7.1,
+     "visual": "formula-card",
+     "visualParams": {
+      "formula": "Pp = (USL - LSL) / 6s    Ppk = min(...) / 3s",
+      "note": "ดัชนีสมรรถนะระยะยาว"
+     },
+     "caption": "Pp / Ppk = ใช้ s overall แทน sigma",
+     "ttsCleanTh": "เมื่อนำ เอส โอเวอร์ออล มาใช้แทน ก็จะได้ พีพี และ พีพีเค หรือดัชนีสมรรถนะระยะยาว",
+     "displayScriptTh": "Pp / Ppk = ใช้ s overall แทน sigma\nWhen we use s overall instead we get Pp and Ppk, the long term performance indices.",
+     "enReference": "When we use s overall instead we get Pp and Ppk, the long term performance indices."
+    },
+    {
+     "index": 2,
+     "id": "M4L3-S04-SC2",
+     "at": 7.1,
+     "duration": 6.8,
+     "visual": "checklist-rows",
+     "visualParams": {
+      "items": [
+       {
+        "label": "Cpk กับ Ppk พอ ๆ กัน",
+        "state": "ok"
+       },
+       {
+        "label": "อ่านว่าเสถียรดี",
+        "state": "ok"
+       }
+      ]
+     },
+     "caption": "Cpk ≈ Ppk → เครื่องเสถียร",
+     "ttsCleanTh": ", วิธีอ่านคู่กันง่ายมาก ถ้า ซีพีเค กับ พีพีเค พอๆ กัน แปลว่าเครื่องเสถียรดี",
+     "displayScriptTh": "Cpk ≈ Ppk → เครื่องเสถียร\nReading them together is easy: if Cpk and Ppk are close, the machine is stable.",
+     "enReference": "Reading them together is easy: if Cpk and Ppk are close, the machine is stable."
+    },
+    {
+     "index": 3,
+     "id": "M4L3-S04-SC3",
+     "at": 13.9,
+     "duration": 13.8,
+     "visual": "checklist-rows",
+     "visualParams": {
+      "items": [
+       {
+        "label": "Cpk สูงลิ่ว",
+        "state": "warn"
+       },
+       {
+        "label": "Ppk ต่ำเตี้ย",
+        "state": "fail"
+       },
+       {
+        "label": "ต้องรีบจับ Special Cause",
+        "state": "warn"
+       }
+      ]
+     },
+     "caption": "Cpk สูง แต่ Ppk ต่ำ → มี Special Cause",
+     "ttsCleanTh": ", แต่ถ้า ซีพีเค สูงลิ่วแต่ พีพีเค ต่ำเตี้ย แปลว่าเครื่องจักรดีนะ แต่คุมไม่อยู่ เกิดการไหลหรือเปลี่ยนค่าระหว่างชั่วโมงหรือระหว่างกะ ต้องรีบจับ สเปเชียล คอส",
+     "displayScriptTh": "Cpk สูง แต่ Ppk ต่ำ → มี Special Cause\nBut if Cpk is high while Ppk is low, the machine is good at short term yet not under control, drifting or changing between hours or shifts, so catch the special cause quickly.",
+     "enReference": "But if Cpk is high while Ppk is low, the machine is good at short term yet not under control, drifting or changing between hours or shifts, so catch the special cause quickly."
+    }
+   ]
+  },
+  {
+   "screenId": "M4L3-S05",
+   "title": "Capability to PPM & Sigma Level Conversion",
+   "titleTh": "แปลง Cpk เป็น PPM และ Sigma Level",
+   "scenes": [
+    {
+     "index": 1,
+     "id": "M4L3-S05-SC1",
+     "at": 0.0,
+     "duration": 6.1,
+     "visual": "big-number",
+     "visualParams": {
+      "value": "PPM",
+      "label": "ของเสียต่อล้านชิ้น"
+     },
+     "caption": "Cpk แปลงเป็น PPM ได้ทันที",
+     "ttsCleanTh": "ตัวเลข ซีพีเค แปลงเป็นอัตราของเสียต่อล้านชิ้น หรือ พีพีเอ็ม ได้ทันที",
+     "displayScriptTh": "Cpk แปลงเป็น PPM ได้ทันที\nA Cpk number converts directly into defect rate per million, PPM.",
+     "enReference": "A Cpk number converts directly into defect rate per million, PPM."
+    },
+    {
+     "index": 2,
+     "id": "M4L3-S05-SC2",
+     "at": 6.1,
+     "duration": 6.8,
+     "visual": "checklist-rows",
+     "visualParams": {
+      "items": [
+       {
+        "label": "Cpk 1.00 → ประมาณ 2,700 ppm",
+        "state": "warn"
+       },
+       {
+        "label": "Cpk 1.33 → ประมาณ 63 ppm",
+        "state": "ok"
+       }
+      ]
+     },
+     "caption": "Cpk 1.00 ≈ 2,700 ppm · 1.33 ≈ 63 ppm",
+     "ttsCleanTh": ", ซีพีเค 1.00 เสียประมาณ 2,700 พีพีเอ็ม, ซีพีเค 1.33 เหลือเพียง 63 พีพีเอ็ม",
+     "displayScriptTh": "Cpk 1.00 ≈ 2,700 ppm · 1.33 ≈ 63 ppm\nCpk 1.00 is about 2,700 PPM and Cpk 1.33 drops to only 63 PPM.",
+     "enReference": "Cpk 1.00 is about 2,700 PPM and Cpk 1.33 drops to only 63 PPM."
+    },
+    {
+     "index": 3,
+     "id": "M4L3-S05-SC3",
+     "at": 12.9,
+     "duration": 8.6,
+     "visual": "big-number",
+     "visualParams": {
+      "value": "< 1 ppm",
+      "label": "ที่ Cpk 1.67 · ทุก 0.33 ลดของเสียราว 10 เท่า"
+     },
+     "caption": "Cpk 1.67 < 1 ppm · เพิ่ม 0.33 ลด 10 เท่า",
+     "ttsCleanTh": ", และ ซีพีเค 1.67 ลดลงเหลือไม่ถึง 1 พีพีเอ็ม ยิ่งเพิ่ม ซีพีเค แค่ 0.33 ของเสียลดลงเป็นสิบเท่าเลย",
+     "displayScriptTh": "Cpk 1.67 < 1 ppm · เพิ่ม 0.33 ลด 10 เท่า\nAt Cpk 1.67 it falls below one PPM, and every extra 0.33 cuts defects by roughly ten times.",
+     "enReference": "At Cpk 1.67 it falls below one PPM, and every extra 0.33 cuts defects by roughly ten times."
+    }
+   ]
+  },
+  {
+   "screenId": "M4L3-S06",
+   "title": "Worked Step-by-Step Calculation (`n = 5, d2 = 2.326`)",
+   "titleTh": "ตัวอย่างคำนวณ 4 ขั้นตอน",
+   "scenes": [
+    {
+     "index": 1,
+     "id": "M4L3-S06-SC1",
+     "at": 0.0,
+     "duration": 11.0,
+     "visual": "big-number",
+     "visualParams": {
+      "value": "10.00 ± 0.15",
+      "label": "mm · ซับกรุ๊ปละ 5 ชิ้น · d2 = 2.326"
+     },
+     "caption": "พิน 10.00 ± 0.15 mm · n = 5 · d2 = 2.326",
+     "ttsCleanTh": "ลองดูตัวอย่างคำนวณจริง 4 ขั้นตอน สำหรับความยาวพิน 10.00 บวกลบ 0.15 มิลลิเมตร กลุ่มละ 5 ชิ้น ใช้ค่าคงที่ ดีทู เท่ากับ 2.326",
+     "displayScriptTh": "พิน 10.00 ± 0.15 mm · n = 5 · d2 = 2.326\nLook at a real worked example in four steps: a pin of 10.00 plus or minus 0.15 mm, subgroups of five parts, with the constant d2 equal to 2.326.",
+     "enReference": "Look at a real worked example in four steps: a pin of 10.00 plus or minus 0.15 mm, subgroups of five parts, with the constant d2 equal to 2.326."
+    },
+    {
+     "index": 2,
+     "id": "M4L3-S06-SC2",
+     "at": 11.0,
+     "duration": 2.6,
+     "visual": "checklist-rows",
+     "visualParams": {
+      "items": [
+       {
+        "label": "Cp = 1.87",
+        "state": "ok"
+       },
+       {
+        "label": "Cpk = 1.64",
+        "state": "ok"
+       },
+       {
+        "label": "ดูเผิน ๆ เก่งมาก",
+        "state": "warn"
+       }
+      ]
+     },
+     "caption": "Cp 1.87 · Cpk 1.64 (ดูเผิน ๆ เก่งมาก)",
+     "ttsCleanTh": ", จะได้ ซีพี 1.87 ซีพีเค 1.64",
+     "displayScriptTh": "Cp 1.87 · Cpk 1.64 (ดูเผิน ๆ เก่งมาก)\nWe get Cp 1.87 and Cpk 1.64, which at first glance looks excellent.",
+     "enReference": "We get Cp 1.87 and Cpk 1.64, which at first glance looks excellent."
+    },
+    {
+     "index": 3,
+     "id": "M4L3-S06-SC3",
+     "at": 13.6,
+     "duration": 8.2,
+     "visual": "scale-bars",
+     "visualParams": {
+      "bars": [
+       {
+        "label": "Cp 1.87",
+        "value": "ศักยภาพ",
+        "w": 100,
+        "tone": "slate"
+       },
+       {
+        "label": "Cpk 1.64",
+        "value": "ระยะสั้น",
+        "w": 88,
+        "tone": "sky"
+       },
+       {
+        "label": "Ppk 1.15",
+        "value": "ระยะยาว",
+        "w": 62,
+        "tone": "amber"
+       }
+      ]
+     },
+     "caption": "แต่ Ppk เหลือ 1.15 → มีการไหลระยะยาว",
+     "ttsCleanTh": "ดูเผินๆ เหมือนเก่งมาก แต่พอหารด้วย เอส โอเวอร์ออล จะเห็นว่า พีพีเค เหลือเพียง 1.15 เท่านั้น",
+     "displayScriptTh": "แต่ Ppk เหลือ 1.15 → มีการไหลระยะยาว\nBut dividing by s overall shows Ppk of only 1.15, so there is long term drift to investigate.",
+     "enReference": "But dividing by s overall shows Ppk of only 1.15, so there is long term drift to investigate."
+    }
+   ]
+  }
+ ]
+}

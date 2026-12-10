@@ -13,6 +13,7 @@ export interface SceneItem {
   at: number;
   duration: number;
   visual: string;
+  visualParams?: Record<string, unknown>;
   caption: string;
   ttsCleanTh: string;
   displayScriptTh: string;

@@ -1,0 +1,404 @@
+{
+ "lesson": "M3-L3",
+ "version": "v1-2026-12-10",
+ "readingRateCharsPerSec": 11.19,
+ "note": "'at'/'duration' are estimates chars/11.19 until mp3 exists.",
+ "rules": {
+  "maxCaptionWords": 20,
+  "maxScenesPerScreen": 4,
+  "oneVisualPerScene": true,
+  "sync": "active scene = last scene with at <= audio currentTime; 200ms cross-fade",
+  "preview": "preview clock when audioFile missing",
+  "cc": "scene screens default CC off"
+ },
+ "screens": [
+  {
+   "screenId": "M3L3-S01",
+   "title": "Null ($H_0$) vs Alternative ($H_1$) Hypothesis",
+   "titleTh": "สมมติฐานหลัก กับ สมมติฐานทางเลือก",
+   "scenes": [
+    {
+     "index": 1,
+     "id": "M3L3-S01-SC1",
+     "at": 0.0,
+     "duration": 4.2,
+     "visual": "pair-cards",
+     "visualParams": {
+      "items": [
+       {
+        "title": "เปรียบเทียบกับศาล",
+        "body": "ต้องมีข้อกล่าวหาและหลักฐาน",
+        "tone": "slate"
+       }
+      ]
+     },
+     "caption": "การทดสอบสมมติฐาน = การพิจารณาคดี",
+     "ttsCleanTh": "การทดสอบสมมติฐานเปรียบเหมือนการพิจารณาคดีในศาล",
+     "displayScriptTh": "การทดสอบสมมติฐาน = การพิจารณาคดี\nHypothesis testing works like a court trial.",
+     "enReference": "Hypothesis testing works like a court trial."
+    },
+    {
+     "index": 2,
+     "id": "M3L3-S01-SC2",
+     "at": 4.2,
+     "duration": 8.7,
+     "visual": "pair-cards",
+     "visualParams": {
+      "items": [
+       {
+        "title": "H0 null hypothesis",
+        "body": "ไม่มีความต่าง",
+        "tone": "sky"
+       }
+      ]
+     },
+     "caption": "H0: ตั้งต้นว่าไม่ต่าง (A = B)",
+     "ttsCleanTh": ", เอชศูนย์ หรือ นัล ฮัยพอธีซิส คือสมมติฐานตั้งต้นว่า ไม่มีความต่าง เช่น เครื่อง เอ กับ บี เท่ากัน",
+     "displayScriptTh": "H0: ตั้งต้นว่าไม่ต่าง (A = B)\nThe null hypothesis assumes no difference, for example machine A equals machine B.",
+     "enReference": "The null hypothesis assumes no difference, for example machine A equals machine B."
+    },
+    {
+     "index": 3,
+     "id": "M3L3-S01-SC3",
+     "at": 12.9,
+     "duration": 3.6,
+     "visual": "pair-cards",
+     "visualParams": {
+      "items": [
+       {
+        "title": "H1 alternative hypothesis",
+        "body": "สิ่งที่สงสัยว่าต่าง",
+        "tone": "amber"
+       }
+      ]
+     },
+     "caption": "H1: สิ่งที่สงสัยว่าต่าง",
+     "ttsCleanTh": ", ส่วน เอชหนึ่งคือสิ่งที่เราสงสัยว่าต่าง",
+     "displayScriptTh": "H1: สิ่งที่สงสัยว่าต่าง\nThe alternative hypothesis is the difference we suspect.",
+     "enReference": "The alternative hypothesis is the difference we suspect."
+    },
+    {
+     "index": 4,
+     "id": "M3L3-S01-SC4",
+     "at": 16.5,
+     "duration": 7.0,
+     "visual": "pair-cards",
+     "visualParams": {
+      "items": [
+       {
+        "title": "H0",
+        "body": "ถือไว้ก่อน",
+        "tone": "sky"
+       },
+       {
+        "title": "หลักฐานแน่น",
+        "body": "จึงปฏิเสธ H0",
+        "tone": "rose"
+       }
+      ]
+     },
+     "caption": "ยึด H0 ไว้ก่อน จนหลักฐานแน่นพอ",
+     "ttsCleanTh": ", เราจะยึด เอชศูนย์ ไว้ก่อนจนกว่าหลักฐานตัวเลขจะแน่นพอจึงจะปฏิเสธ เอชศูนย์ ได้",
+     "displayScriptTh": "ยึด H0 ไว้ก่อน จนหลักฐานแน่นพอ\nWe hold H0 until the numbers are strong enough to reject it.",
+     "enReference": "We hold H0 until the numbers are strong enough to reject it."
+    }
+   ]
+  },
+  {
+   "screenId": "M3L3-S02",
+   "title": "Alpha Risk ($\\alpha$, Type I Error)",
+   "titleTh": "ความเสี่ยงอัลฟา (Type I Error)",
+   "scenes": [
+    {
+     "index": 1,
+     "id": "M3L3-S02-SC1",
+     "at": 0.0,
+     "duration": 3.4,
+     "visual": "pair-cards",
+     "visualParams": {
+      "items": [
+       {
+        "title": "alpha",
+        "body": "เตือนผิด",
+        "tone": "rose"
+       },
+       {
+        "title": "beta",
+        "body": "พลาดของจริง",
+        "tone": "amber"
+       }
+      ]
+     },
+     "caption": "ตัดสินใจย่อมมีความเสี่ยงสองด้าน",
+     "ttsCleanTh": "ในการตัดสินใจย่อมมีความเสี่ยง สองด้าน",
+     "displayScriptTh": "ตัดสินใจย่อมมีความเสี่ยงสองด้าน\nEvery decision carries risk on two sides.",
+     "enReference": "Every decision carries risk on two sides."
+    },
+    {
+     "index": 2,
+     "id": "M3L3-S02-SC2",
+     "at": 3.4,
+     "duration": 7.8,
+     "visual": "dist-areas",
+     "visualParams": {
+      "curve": {
+       "mean": 0,
+       "sd": 1
+      },
+      "shades": [
+       {
+        "from": 1.64,
+        "to": 4,
+        "tone": "rose",
+        "label": "alpha"
+       }
+      ],
+      "marks": [
+       {
+        "x": 1.64,
+        "label": "critical"
+       }
+      ]
+     },
+     "caption": "alpha = เตือนผิด (หยุดไลน์ฟรี ๆ)",
+     "ttsCleanTh": ", ด้านแรกคือ อัลฟ่า ริสก์ หรือ ไทป์ วัน เออร์เรอร์ คือการเตือนผิดพลาด หรือ ฟอลส์ อลาร์ม",
+     "displayScriptTh": "alpha = เตือนผิด (หยุดไลน์ฟรี ๆ)\nAlpha risk is a false alarm: rejecting H0 when the machines do not differ, stopping the line for nothing.",
+     "enReference": "Alpha risk is a false alarm: rejecting H0 when the machines do not differ, stopping the line for nothing."
+    },
+    {
+     "index": 3,
+     "id": "M3L3-S02-SC3",
+     "at": 11.2,
+     "duration": 14.6,
+     "visual": "big-number",
+     "visualParams": {
+      "value": "0.05",
+      "label": "เพดานความเสี่ยง alpha (ห้าเปอร์เซ็นต์)"
+     },
+     "caption": "ตั้งเพดาน alpha = 0.05",
+     "ttsCleanTh": ", ปฏิเสธ เอชศูนย์ ทั้งที่ความจริงเครื่องจักรไม่ต่างกันเลย เช่น สั่งหยุดไลน์ปรับเครื่องฟรีๆ ปกติเรากำหนดเพดานความเสี่ยงนี้ไว้ที่ ศูนย์จุดศูนย์ห้าหรือ ห้าเปอร์เซ็นต์",
+     "displayScriptTh": "ตั้งเพดาน alpha = 0.05\nWe usually cap this risk at 0.05, five percent.",
+     "enReference": "We usually cap this risk at 0.05, five percent."
+    }
+   ]
+  },
+  {
+   "screenId": "M3L3-S03",
+   "title": "Beta Risk ($\\beta$, Type II Error) & Statistical Power",
+   "titleTh": "ความเสี่ยงเบตา และ พาวเวอร์",
+   "scenes": [
+    {
+     "index": 1,
+     "id": "M3L3-S03-SC1",
+     "at": 0.0,
+     "duration": 9.0,
+     "visual": "dist-areas",
+     "visualParams": {
+      "curve": {
+       "mean": 1.5,
+       "sd": 1
+      },
+      "shades": [
+       {
+        "from": -4,
+        "to": 1.64,
+        "tone": "amber",
+        "label": "beta"
+       }
+      ],
+      "marks": [
+       {
+        "x": 1.64,
+        "label": "critical"
+       }
+      ]
+     },
+     "caption": "beta = พลาดจับของจริง (เครื่องเพี้ยนแล้ว)",
+     "ttsCleanTh": "ความเสี่ยงด้านที่สองคือ เบต้า ริสก์ หรือ ไทป์ ทู เออร์เรอร์, คือพลาดจับความผิดปกติไม่เจอ หรือ เอสเคป",
+     "displayScriptTh": "beta = พลาดจับของจริง (เครื่องเพี้ยนแล้ว)\nBeta risk is an escape: missing a real problem while the machine is already off target.",
+     "enReference": "Beta risk is an escape: missing a real problem while the machine is already off target."
+    },
+    {
+     "index": 2,
+     "id": "M3L3-S03-SC2",
+     "at": 9.0,
+     "duration": 7.2,
+     "visual": "big-number",
+     "visualParams": {
+      "value": "1 - beta",
+      "label": "Statistical Power"
+     },
+     "caption": "Power = 1 - beta = พลังจับของจริง",
+     "ttsCleanTh": "ทั้งที่เครื่องจักรเพี้ยนไปแล้ว, ส่วน หนึ่งลบ เบต้า เรียกว่า สแตทิสติคอล พาวเวอร์",
+     "displayScriptTh": "Power = 1 - beta = พลังจับของจริง\nOne minus beta is statistical power, the chance of catching a real difference.",
+     "enReference": "One minus beta is statistical power, the chance of catching a real difference."
+    },
+    {
+     "index": 3,
+     "id": "M3L3-S03-SC3",
+     "at": 16.2,
+     "duration": 11.0,
+     "visual": "scale-bars",
+     "visualParams": {
+      "bars": [
+       {
+        "label": "Power เป้าหมาย",
+        "w": 80
+       },
+       {
+        "label": "โอกาสพลาด",
+        "w": 20
+       }
+      ]
+     },
+     "caption": "ตั้งเป้า Power อย่างน้อย 80% ด้วย n ที่พอ",
+     "ttsCleanTh": "คือพลังในการจับความต่างที่เกิดขึ้นจริง ซึ่งนิยมตั้งเป้า พาวเวอร์ ไว้อย่างน้อยแปดสิบเปอร์เซ็นต์ ด้วยการเก็บขนาดตัวอย่างให้พอ",
+     "displayScriptTh": "ตั้งเป้า Power อย่างน้อย 80% ด้วย n ที่พอ\nPower is usually targeted at 80 percent or more by collecting enough samples.",
+     "enReference": "Power is usually targeted at 80 percent or more by collecting enough samples."
+    }
+   ]
+  },
+  {
+   "screenId": "M3L3-S04",
+   "title": "Understanding p-value",
+   "titleTh": "อ่านค่า p-value ให้เป็น",
+   "scenes": [
+    {
+     "index": 1,
+     "id": "M3L3-S04-SC1",
+     "at": 0.0,
+     "duration": 4.0,
+     "visual": "big-number",
+     "visualParams": {
+      "value": "p",
+      "label": "p-value จากโปรแกรมสถิติ"
+     },
+     "caption": "p-value = ตัวช่วยตัดสินจากโปรแกรม",
+     "ttsCleanTh": "ตัวช่วยตัดสินที่โปรแกรมสถิติรายงานคือ พีแวลู",
+     "displayScriptTh": "p-value = ตัวช่วยตัดสินจากโปรแกรม\nThe decision aid the software reports is the p-value.",
+     "enReference": "The decision aid the software reports is the p-value."
+    },
+    {
+     "index": 2,
+     "id": "M3L3-S04-SC2",
+     "at": 4.0,
+     "duration": 7.6,
+     "visual": "dist-areas",
+     "visualParams": {
+      "curve": {
+       "mean": 0,
+       "sd": 1
+      },
+      "shades": [
+       {
+        "from": 1.64,
+        "to": 4,
+        "tone": "rose",
+        "label": "p"
+       }
+      ],
+      "marks": [
+       {
+        "x": 1.64,
+        "label": "0.05"
+       }
+      ]
+     },
+     "caption": "p < 0.05 = ปฏิเสธ H0 (ต่างจริง)",
+     "ttsCleanTh": ", ท่องกฎง่ายๆ เลย ถ้าค่า พี ต่ำ เอชศูนย์ ต้องไป, ถ้า พีแวลู น้อยกว่า ศูนย์จุดศูนย์ห้า",
+     "displayScriptTh": "p < 0.05 = ปฏิเสธ H0 (ต่างจริง)\nIf p is below 0.05 we reject H0, meaning there is enough evidence of a difference.",
+     "enReference": "If p is below 0.05 we reject H0, meaning there is enough evidence of a difference."
+    },
+    {
+     "index": 3,
+     "id": "M3L3-S04-SC3",
+     "at": 11.6,
+     "duration": 11.7,
+     "visual": "pair-cards",
+     "visualParams": {
+      "items": [
+       {
+        "title": "p < 0.05",
+        "body": "ปฏิเสธ H0",
+        "tone": "rose"
+       },
+       {
+        "title": "p >= 0.05",
+        "body": "หลักฐานยังไม่พอ",
+        "tone": "slate"
+       }
+      ]
+     },
+     "caption": "p >= 0.05 = หลักฐานยังไม่พอ",
+     "ttsCleanTh": "ให้ปฏิเสธ เอชศูนย์ แปลว่ามีหลักฐานเพียงพอว่าต่าง แต่ถ้า พีแวลู มากกว่าหรือเท่ากับ ศูนย์จุดศูนย์ห้าแปลว่าหลักฐานยังไม่พอสรุปว่าต่าง",
+     "displayScriptTh": "p >= 0.05 = หลักฐานยังไม่พอ\nIf p is at or above 0.05 the evidence is not enough to conclude a difference.",
+     "enReference": "If p is at or above 0.05 the evidence is not enough to conclude a difference."
+    }
+   ]
+  },
+  {
+   "screenId": "M3L3-S05",
+   "title": "Statistical vs Practical Significance",
+   "titleTh": "นัยสำคัญทางสถิติ กับ นัยสำคัญทางการใช้งาน",
+   "scenes": [
+    {
+     "index": 1,
+     "id": "M3L3-S05-SC1",
+     "at": 0.0,
+     "duration": 5.9,
+     "visual": "big-number",
+     "visualParams": {
+      "value": "0.002 mm",
+      "label": "ความต่างที่อาจได้ p < 0.05 เมื่อ n ใหญ่มาก"
+     },
+     "caption": "n หมื่นชิ้น ความต่าง 0.002 mm ก็ได้ p ต่ำ",
+     "ttsCleanTh": "ข้อควรจำสำคัญสำหรับวิศวกร, ถ้าเราเก็บตัวอย่างเยอะมากเป็นหมื่นชิ้น",
+     "displayScriptTh": "n หมื่นชิ้น ความต่าง 0.002 mm ก็ได้ p ต่ำ\nWith ten thousand samples even a 0.002 mm difference can give a p below 0.05.",
+     "enReference": "With ten thousand samples even a 0.002 mm difference can give a p below 0.05."
+    },
+    {
+     "index": 2,
+     "id": "M3L3-S05-SC2",
+     "at": 5.9,
+     "duration": 13.1,
+     "visual": "interval-band",
+     "visualParams": {
+      "center": 0.002,
+      "low": -0.001,
+      "high": 0.005,
+      "spec": 0.05
+     },
+     "caption": "เอาช่วงความเชื่อมั่นของความต่างมาเทียบสเปก",
+     "ttsCleanTh": "ความต่างแค่ ศูนย์จุดศูนย์ศูนย์สองมิลลิเมตร ก็อาจได้ พีแวลู ต่ำกว่า ศูนย์จุดศูนย์ห้าได้, ดังนั้น ต้องเอาช่วงความเชื่อมั่นของความต่างมาเทียบกับ สเปก",
+     "displayScriptTh": "เอาช่วงความเชื่อมั่นของความต่างมาเทียบสเปก\nSo always compare the confidence interval of the difference with the specification.",
+     "enReference": "So always compare the confidence interval of the difference with the specification."
+    },
+    {
+     "index": 3,
+     "id": "M3L3-S05-SC3",
+     "at": 19.0,
+     "duration": 5.6,
+     "visual": "pair-cards",
+     "visualParams": {
+      "items": [
+       {
+        "title": "ต่างจริง",
+        "body": "แต่ยังอยู่ในสเปก",
+        "tone": "slate"
+       },
+       {
+        "title": "ตัดสินที่การใช้งาน",
+        "body": "ไม่ใช่ที่ p",
+        "tone": "sky"
+       }
+      ]
+     },
+     "caption": "คุ้มค่าที่จะแก้จริงหรือไม่",
+     "ttsCleanTh": "เสมอ ว่าความต่างนั้นคุ้มค่าที่จะลงมือแก้ไขในทางวิศวกรรมหรือไม่",
+     "displayScriptTh": "คุ้มค่าที่จะแก้จริงหรือไม่\nThe question is whether the difference is worth fixing in engineering terms.",
+     "enReference": "The question is whether the difference is worth fixing in engineering terms."
+    }
+   ]
+  }
+ ]
+}

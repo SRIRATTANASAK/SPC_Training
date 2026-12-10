@@ -8,6 +8,7 @@ import { SeekBar, type AudioStatus } from './SeekBar';
 import { getAudioCueRatios } from '../lib/audioCues';
 
 const AUDIO_POSITIONS_KEY = 'spc_audio_positions_v1';
+const LONG_READ_KEY = 'spc_long_read_open_v1';
 const SPEEDS: readonly (1 | 1.25 | 1.5 | 2)[] = [1, 1.25, 1.5, 2];
 
 function readAudioPositions(): Record<string, number> {
@@ -125,6 +126,38 @@ export const AudioPlayerBar: React.FC<MasterAudioPlayerBarProps> = ({
   const [autoplayBlocked, setAutoplayBlocked] = useState(false);
   const [speed, setSpeed] = useState<1 | 1.25 | 1.5 | 2>(1);
   const [captionLang, setCaptionLang] = useState<'th' | 'en'>('th');
+  const [longReadOpen, setLongReadOpen] = useState<boolean>(() => {
+    try {
+      return localStorage.getItem(LONG_READ_KEY) === 'true';
+    } catch {
+      return false;
+    }
+  });
+  const [longReadLang, setLongReadLang] = useState<'th' | 'en'>('th');
+
+  useEffect(() => {
+    if (!longReadOpen) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        setLongReadOpen(false);
+        try {
+          localStorage.setItem(LONG_READ_KEY, 'false');
+        } catch {}
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [longReadOpen]);
+
+  const handleLongReadToggle = () => {
+    setLongReadOpen((prev) => {
+      const next = !prev;
+      try {
+        localStorage.setItem(LONG_READ_KEY, String(next));
+      } catch {}
+      return next;
+    });
+  };
   const [showCaptions, setShowCaptions] = useState(defaultShowCaptions);
   const [autoPlay, setAutoPlay] = useState(true);
   const [volume, setVolume] = useState<number>(1);
@@ -816,6 +849,21 @@ export const AudioPlayerBar: React.FC<MasterAudioPlayerBarProps> = ({
             {captionLang.toUpperCase()}
           </button>
 
+          {/* Long Read Toggle (available on all screens including scene screens) */}
+          <button
+            type="button"
+            onClick={handleLongReadToggle}
+            title="เปิด/ปิด โหมดอ่านแบบยาว (Esc เพื่อปิด)"
+            aria-expanded={longReadOpen}
+            className={`flex h-6 items-center gap-1 rounded border px-2 text-[11px] font-bold shrink-0 transition ${
+              longReadOpen
+                ? 'border-indigo-500 bg-indigo-50 text-indigo-700'
+                : 'border-slate-300 bg-slate-100 text-slate-700 hover:bg-slate-200'
+            }`}
+          >
+            <span>อ่านแบบยาว</span>
+          </button>
+
           {/* Closed Captions (CC) Show/Hide Toggle (hidden on scene screens) */}
           {defaultShowCaptions && (
             <button
@@ -855,6 +903,43 @@ export const AudioPlayerBar: React.FC<MasterAudioPlayerBarProps> = ({
       {showCaptions && captionText && defaultShowCaptions && (
         <div className="border-t border-slate-200 bg-white/95 px-4 py-1.5 text-center text-xs sm:text-sm text-sky-700 leading-snug">
           <InlineMarkdown text={captionText} />
+        </div>
+      )}
+
+      {/* Long Read Panel (scrollable, non-blocking, Esc or button to close) */}
+      {longReadOpen && (
+        <div
+          role="dialog"
+          aria-label="อ่านแบบยาว"
+          className="fixed inset-x-0 bottom-4 z-50 mx-auto w-[min(92vw,720px)] rounded-xl border border-slate-300 bg-white shadow-2xl"
+        >
+          <div className="flex items-center justify-between border-b border-slate-200 px-4 py-2.5">
+            <span className="text-xs font-bold text-slate-800">อ่านแบบยาว</span>
+            <div className="flex items-center gap-2">
+              <button
+                type="button"
+                onClick={() => setLongReadLang((l) => (l === 'th' ? 'en' : 'th'))}
+                className="rounded border border-slate-300 bg-slate-100 px-2 py-0.5 text-[11px] font-bold text-sky-700 hover:bg-slate-200"
+              >
+                {longReadLang === 'th' ? 'TH → EN' : 'EN → TH'}
+              </button>
+              <button
+                type="button"
+                onClick={handleLongReadToggle}
+                className="rounded border border-slate-300 bg-slate-100 px-2 py-0.5 text-[11px] font-bold text-slate-700 hover:bg-slate-200"
+              >
+                ปิด (Esc)
+              </button>
+            </div>
+          </div>
+          <div
+            data-testid="long-read-body"
+            className="max-h-[45vh] overflow-y-auto px-4 py-3 text-sm leading-relaxed text-slate-800 whitespace-pre-wrap"
+          >
+            {longReadLang === 'th'
+              ? voiceover?.displayScriptTh || voiceover?.ttsCleanTh || ''
+              : voiceover?.enReference || ''}
+          </div>
         </div>
       )}
     </header>

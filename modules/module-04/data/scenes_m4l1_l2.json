@@ -1,0 +1,586 @@
+{
+ "lesson": "M4",
+ "version": "v1-2026-12-10",
+ "readingRateCharsPerSec": 11.19,
+ "note": "'at'/'duration' are estimates chars/11.19 until mp3 exists.",
+ "rules": {
+  "maxCaptionWords": 20,
+  "maxScenesPerScreen": 4,
+  "oneVisualPerScene": true,
+  "sync": "active scene = last scene with at <= audio currentTime; 200ms cross-fade",
+  "preview": "preview clock when audioFile missing",
+  "cc": "scene screens default CC off"
+ },
+ "screens": [
+  {
+   "screenId": "M4L1-S01",
+   "title": "Welcome & Capability Bridge (\"Stable ≠ Capable!\")",
+   "titleTh": "ยินดีต้อนรับ: เสถียร ไม่เท่ากับ เก่งพอ",
+   "scenes": [
+    {
+     "index": 1,
+     "id": "M4L1-S01-SC1",
+     "at": 0.0,
+     "duration": 9.1,
+     "visual": "big-number",
+     "visualParams": {
+      "value": "M4",
+      "label": "Variation & Capability"
+     },
+     "caption": "โมดูล 4: ความผันผวนและความสามารถ",
+     "ttsCleanTh": "ยินดีต้อนรับเข้าสู่ โมดูลที่ สี่ เรื่อง โพรเซส แวริเอชั่น แอนด์ คาพาบิลิตี้ จุดเชื่อมสำคัญก่อนเข้าสู่",
+     "displayScriptTh": "โมดูล 4: ความผันผวนและความสามารถ\nWelcome to module four: process variation and capability, the bridge into SPC.",
+     "enReference": "Welcome to module four: process variation and capability, the bridge into SPC."
+    },
+    {
+     "index": 2,
+     "id": "M4L1-S01-SC2",
+     "at": 9.1,
+     "duration": 7.6,
+     "visual": "pair-cards",
+     "visualParams": {
+      "items": [
+       {
+        "title": "เครื่องเดินนิ่ง",
+        "body": "ค่าคงที่ สม่ำเสมอ",
+        "tone": "sky"
+       },
+       {
+        "title": "แต่ยังหลุดสเปกได้",
+        "body": "ถ้าค่ากลางไม่ตรงเป้า",
+        "tone": "rose"
+       }
+      ]
+     },
+     "caption": "เข้าใจผิด: เครื่องนิ่ง = ผ่านสเปกหมด",
+     "ttsCleanTh": "เอสพีซี, หลายคนเข้าใจผิดว่าถ้าเครื่องจักรเดินนิ่งดีแล้ว ชิ้นงานต้องผ่านสเปกหมดแน่นอน",
+     "displayScriptTh": "เข้าใจผิด: เครื่องนิ่ง = ผ่านสเปกหมด\nMany people believe that a machine running steadily must produce every part inside spec.",
+     "enReference": "Many people believe that a machine running steadily must produce every part inside spec."
+    },
+    {
+     "index": 3,
+     "id": "M4L1-S01-SC3",
+     "at": 16.7,
+     "duration": 9.0,
+     "visual": "curve-with-spec",
+     "visualParams": {
+      "mean": 0.9,
+      "sd": 0.35,
+      "lsl": -1,
+      "usl": 1,
+      "target": 0
+     },
+     "caption": "เสถียร ไม่ได้แปลว่า เก่งพอ",
+     "ttsCleanTh": ", ความจริงคือ เสถียร ไม่ได้แปลว่า เก่งพอ, มาเรียนรู้วิธีวัดความสามารถกระบวนการเทียบกับสเปกลูกค้ากัน.",
+     "displayScriptTh": "เสถียร ไม่ได้แปลว่า เก่งพอ\nThe truth is that stable does not mean capable, so we learn to measure process capability against the customer specification.",
+     "enReference": "The truth is that stable does not mean capable, so we learn to measure process capability against the customer specification."
+    }
+   ]
+  },
+  {
+   "screenId": "M4L1-S02",
+   "title": "Voice of Process (VOP)",
+   "titleTh": "Voice of Process (VOP)",
+   "scenes": [
+    {
+     "index": 1,
+     "id": "M4L1-S02-SC1",
+     "at": 0.0,
+     "duration": 4.7,
+     "visual": "big-number",
+     "visualParams": {
+      "value": "VOP",
+      "label": "Voice of Process"
+     },
+     "caption": "VOP = เสียงของเครื่องจักร",
+     "ttsCleanTh": "สิ่งแรกที่ต้องรู้จักคือ วอยซ์ ออฟ โพรเซส หรือ วีโอพี",
+     "displayScriptTh": "VOP = เสียงของเครื่องจักร\nThe first thing to know is the Voice of Process, VOP.",
+     "enReference": "The first thing to know is the Voice of Process, VOP."
+    },
+    {
+     "index": 2,
+     "id": "M4L1-S02-SC2",
+     "at": 4.7,
+     "duration": 9.3,
+     "visual": "curve-with-spec",
+     "visualParams": {
+      "mean": 0,
+      "sd": 1
+     },
+     "caption": "ดูค่าเฉลี่ย + ความกว้างที่แกว่ง",
+     "ttsCleanTh": ", มันคือเสียงจริงของเครื่องจักรว่าผลิตชิ้นงานออกมาได้หน้าตาแบบไหน มีค่าเฉลี่ยตรงไหน และแกว่งกว้างแค่ไหน",
+     "displayScriptTh": "ดูค่าเฉลี่ย + ความกว้างที่แกว่ง\nIt is the real voice of the machine: where the average sits and how wide it swings.",
+     "enReference": "It is the real voice of the machine: where the average sits and how wide it swings."
+    },
+    {
+     "index": 3,
+     "id": "M4L1-S02-SC3",
+     "at": 14.0,
+     "duration": 10.3,
+     "visual": "dist-areas",
+     "visualParams": {
+      "curve": {
+       "mean": 0,
+       "sd": 1
+      },
+      "shades": [
+       {
+        "from": -3,
+        "to": 3,
+        "tone": "sky",
+        "label": "6 sigma = 99.73%"
+       }
+      ],
+      "marks": [
+       {
+        "x": -3,
+        "label": "-3s"
+       },
+       {
+        "x": 3,
+        "label": "+3s"
+       }
+      ]
+     },
+     "caption": "6 ซิกม่า ครอบคลุม 99.73% ของชิ้นงาน",
+     "ttsCleanTh": "โดยปกติใช้ช่วง หก ซิกม่า ซึ่งครอบคลุมชิ้นงาน เก้าเก้าจุดเจ็ดสาม เปอร์เซ็นต์ เป็นตัวแทนความสามารถจริงของเครื่องจักร.",
+     "displayScriptTh": "6 ซิกม่า ครอบคลุม 99.73% ของชิ้นงาน\nWe normally use the six sigma spread, which covers 99.73 percent of the parts, as the true capability of the machine.",
+     "enReference": "We normally use the six sigma spread, which covers 99.73 percent of the parts, as the true capability of the machine."
+    }
+   ]
+  },
+  {
+   "screenId": "M4L1-S03",
+   "title": "Voice of Customer (VOC)",
+   "titleTh": "Voice of Customer (VOC)",
+   "scenes": [
+    {
+     "index": 1,
+     "id": "M4L1-S03-SC1",
+     "at": 0.0,
+     "duration": 4.3,
+     "visual": "curve-with-spec",
+     "visualParams": {
+      "mean": 0,
+      "sd": 1,
+      "lsl": -1,
+      "usl": 1,
+      "target": 0
+     },
+     "caption": "VOC = ของลูกค้า: Target, USL, LSL",
+     "ttsCleanTh": "ฝั่งตรงข้ามคือ วอยซ์ ออฟ คัสโตเมอร์ หรือ วีโอซี",
+     "displayScriptTh": "VOC = ของลูกค้า: Target, USL, LSL\nOn the other side is the Voice of Customer, VOC: the customer and engineering requirement, which are the target, the USL and the LSL.",
+     "enReference": "On the other side is the Voice of Customer, VOC: the customer and engineering requirement, which are the target, the USL and the LSL."
+    },
+    {
+     "index": 2,
+     "id": "M4L1-S03-SC2",
+     "at": 4.3,
+     "duration": 7.8,
+     "visual": "pair-cards",
+     "visualParams": {
+      "items": [
+       {
+        "title": "VOP",
+        "body": "ของเครื่องจักร",
+        "tone": "sky"
+       },
+       {
+        "title": "VOC",
+        "body": "ของลูกค้า",
+        "tone": "amber"
+       }
+      ]
+     },
+     "caption": "VOP = เครื่องจักร · VOC = ลูกค้า",
+     "ttsCleanTh": ", นี่คือขอบเขตความต้องการของลูกค้าและแบบวิศวกรรม ได้แก่ ทาร์เก็ต ยูเอสแอล และ แอลเอสแอล",
+     "displayScriptTh": "VOP = เครื่องจักร · VOC = ลูกค้า\nAlways remember the VOP belongs to the machine and the VOC belongs to the customer.",
+     "enReference": "Always remember the VOP belongs to the machine and the VOC belongs to the customer."
+    },
+    {
+     "index": 3,
+     "id": "M4L1-S03-SC3",
+     "at": 12.1,
+     "duration": 12.2,
+     "visual": "checklist-rows",
+     "visualParams": {
+      "items": [
+       {
+        "label": "เส้นสเปกลูกค้า → ใช้ตัดสินชิ้นงาน",
+        "state": "ok"
+       },
+       {
+        "label": "เอาไปตั้งเป็น Control Limit → ผิด",
+        "state": "fail"
+       }
+      ]
+     },
+     "caption": "ห้ามเอาเส้นสเปกไปตั้งเป็น Control Limit",
+     "ttsCleanTh": ", จำไว้เสมอว่า วีโอพี เป็นของเครื่องจักร ส่วน วีโอซี เป็นของลูกค้า ห้ามเอาเส้นสเปกลูกค้าไปตั้งเป็น คอนโทรล ลิมิต บนกราฟ เอสพีซี เด็ดขาด.",
+     "displayScriptTh": "ห้ามเอาเส้นสเปกไปตั้งเป็น Control Limit\nNever put the customer specification lines on an SPC chart as control limits.",
+     "enReference": "Never put the customer specification lines on an SPC chart as control limits."
+    }
+   ]
+  },
+  {
+   "screenId": "M4L1-S04",
+   "title": "VOP vs VOC 4-Quadrant Matrix",
+   "titleTh": "VOP พบ VOC: 4 สถานะของโรงงาน",
+   "scenes": [
+    {
+     "index": 1,
+     "id": "M4L1-S04-SC1",
+     "at": 0.0,
+     "duration": 5.9,
+     "visual": "quadrant-matrix",
+     "visualParams": {
+      "xLabel": "ความเสถียร",
+      "yLabel": "ความสามารถ",
+      "cells": [
+       {
+        "x": 0,
+        "y": 1,
+        "label": "เก่ง แต่ไม่เสถียร",
+        "tone": "amber"
+       },
+       {
+        "x": 1,
+        "y": 1,
+        "label": "Ideal",
+        "tone": "sky"
+       },
+       {
+        "x": 0,
+        "y": 0,
+        "label": "แย่ทั้งคู่",
+        "tone": "slate"
+       },
+       {
+        "x": 1,
+        "y": 0,
+        "label": "เสถียร แต่อว้าง",
+        "tone": "rose"
+       }
+      ]
+     },
+     "caption": "4 สถานะ: เสถียร × เก่งพอ",
+     "ttsCleanTh": "เมื่อนำความเสถียรมาประกบกับความสามารถ เราจะได้ สี่ สถานะของโรงงาน",
+     "displayScriptTh": "4 สถานะ: เสถียร × เก่งพอ\nWhen we cross stability with capability we get four states of a plant.",
+     "enReference": "When we cross stability with capability we get four states of a plant."
+    },
+    {
+     "index": 2,
+     "id": "M4L1-S04-SC2",
+     "at": 5.9,
+     "duration": 5.1,
+     "visual": "quadrant-matrix",
+     "visualParams": {
+      "xLabel": "ความเสถียร",
+      "yLabel": "ความสามารถ",
+      "highlight": "Ideal",
+      "cells": [
+       {
+        "x": 0,
+        "y": 1,
+        "label": "เก่ง แต่ไม่เสถียร",
+        "tone": "amber"
+       },
+       {
+        "x": 1,
+        "y": 1,
+        "label": "Ideal",
+        "tone": "sky"
+       },
+       {
+        "x": 0,
+        "y": 0,
+        "label": "แย่ทั้งคู่",
+        "tone": "slate"
+       },
+       {
+        "x": 1,
+        "y": 0,
+        "label": "เสถียร แต่อว้าง",
+        "tone": "rose"
+       }
+      ]
+     },
+     "caption": "เป้าหมาย: Ideal = เสถียร + เก่งพอ",
+     "ttsCleanTh": ", ช่องที่เราอยากอยู่คือ เสถียรและเก่งพอ หรือ ไอเดียล สเตท",
+     "displayScriptTh": "เป้าหมาย: Ideal = เสถียร + เก่งพอ\nThe box we want is stable and capable, the ideal state.",
+     "enReference": "The box we want is stable and capable, the ideal state."
+    },
+    {
+     "index": 3,
+     "id": "M4L1-S04-SC3",
+     "at": 11.0,
+     "duration": 15.1,
+     "visual": "quadrant-matrix",
+     "visualParams": {
+      "xLabel": "ความเสถียร",
+      "yLabel": "ความสามารถ",
+      "highlight": "เสถียร แต่อว้าง",
+      "cells": [
+       {
+        "x": 0,
+        "y": 1,
+        "label": "เก่ง แต่ไม่เสถียร",
+        "tone": "amber"
+       },
+       {
+        "x": 1,
+        "y": 1,
+        "label": "Ideal",
+        "tone": "sky"
+       },
+       {
+        "x": 0,
+        "y": 0,
+        "label": "แย่ทั้งคู่",
+        "tone": "slate"
+       },
+       {
+        "x": 1,
+        "y": 0,
+        "label": "เสถียร แต่อว้าง",
+        "tone": "rose"
+       }
+      ]
+     },
+     "caption": "เสถียรแต่อว้าง → แก้ระบบ · ไม่เสถียร → แก้เสถียรก่อน",
+     "ttsCleanTh": ", ถ้าเสถียรแต่กว้างเกินสเปก จะผลิตของเสียอย่างสม่ำเสมอ ต้องแก้ที่ระบบ, แต่ถ้าไม่เสถียร ต่อให้วันนี้โชคดีไม่หลุดสเปก พรุ่งนี้ก็หลุดได้ทุกเมื่อ ต้องแก้ความเสถียรก่อนเสมอ.",
+     "displayScriptTh": "เสถียรแต่อว้าง → แก้ระบบ · ไม่เสถียร → แก้เสถียรก่อน\nIf it is stable but too wide it makes scrap consistently and the system needs fixing. If it is unstable, even a lucky day inside spec can fail tomorrow, so fix stability first.",
+     "enReference": "If it is stable but too wide it makes scrap consistently and the system needs fixing. If it is unstable, even a lucky day inside spec can fail tomorrow, so fix stability first."
+    }
+   ]
+  },
+  {
+   "screenId": "M4L2-S01",
+   "title": "USL, LSL & Target Anatomy",
+   "titleTh": "USL · LSL · Target",
+   "scenes": [
+    {
+     "index": 1,
+     "id": "M4L2-S01-SC1",
+     "at": 0.0,
+     "duration": 8.5,
+     "visual": "curve-with-spec",
+     "visualParams": {
+      "mean": 0,
+      "sd": 1,
+      "lsl": -1,
+      "usl": 1
+     },
+     "caption": "เดิม: ไม่หลุด USL/LSL ก็ถือว่าดี",
+     "ttsCleanTh": "ในอดีตเรามักคิดแบบ โกลโพสต์ ว่า ขอแค่ไม่หลุดเส้น ยูเอสแอล กับ แอลเอสแอล ก็ถือว่าดีเหมือนกันหมด",
+     "displayScriptTh": "เดิม: ไม่หลุด USL/LSL ก็ถือว่าดี\nIn the past we thought in goalpost terms: as long as the part stays inside USL and LSL it is equally good.",
+     "enReference": "In the past we thought in goalpost terms: as long as the part stays inside USL and LSL it is equally good."
+    },
+    {
+     "index": 2,
+     "id": "M4L2-S01-SC2",
+     "at": 8.5,
+     "duration": 11.8,
+     "visual": "scale-bars",
+     "visualParams": {
+      "bars": [
+       {
+        "label": "ใกล้ Target",
+        "value": "ขาดทุนน้อย",
+        "w": 12,
+        "tone": "sky"
+       },
+       {
+        "label": "กลางช่วง",
+        "value": "ขาดทุนกลาง",
+        "w": 48,
+        "tone": "amber"
+       },
+       {
+        "label": "ใกล้ขอบสเปก",
+        "value": "ขาดทุนมาก",
+        "w": 92,
+        "tone": "rose"
+       }
+      ]
+     },
+     "caption": "Taguchi: ยิ่งห่าง Target ยิ่งขาดทุน",
+     "ttsCleanTh": ", แต่ ทากุจิ ลอส ฟังก์ชั่น สอนเราว่า ยิ่งชิ้นงานขยับห่างจาก ทาร์เก็ต มากเท่าไร คุณภาพก็ยิ่งเสื่อมลงและเกิดความสูญเสียมากขึ้นเท่านั้น",
+     "displayScriptTh": "Taguchi: ยิ่งห่าง Target ยิ่งขาดทุน\nThe Taguchi loss function teaches that the further a part moves from the target, the more quality drops and the more loss is created.",
+     "enReference": "The Taguchi loss function teaches that the further a part moves from the target, the more quality drops and the more loss is created."
+    },
+    {
+     "index": 3,
+     "id": "M4L2-S01-SC3",
+     "at": 20.3,
+     "duration": 6.6,
+     "visual": "curve-with-spec",
+     "visualParams": {
+      "mean": 0,
+      "sd": 0.35,
+      "lsl": -1,
+      "usl": 1,
+      "target": 0
+     },
+     "caption": "เป้าใหม่: เกาะ Target + บีบการกระจาย",
+     "ttsCleanTh": "เป้าหมายวิศวกรรมยุคใหม่จึงต้อง เกาะ ทาร์เก็ต และบีบการกระจายให้แคบที่สุด.",
+     "displayScriptTh": "เป้าใหม่: เกาะ Target + บีบการกระจาย\nSo modern engineering aims to sit on the target and squeeze the spread as narrow as possible.",
+     "enReference": "So modern engineering aims to sit on the target and squeeze the spread as narrow as possible."
+    }
+   ]
+  },
+  {
+   "screenId": "M4L2-S02",
+   "title": "Bilateral (2-Sided) vs Unilateral (1-Sided) Specifications",
+   "titleTh": "สเปก 2 ด้าน กับ 1 ด้าน",
+   "scenes": [
+    {
+     "index": 1,
+     "id": "M4L2-S02-SC1",
+     "at": 0.0,
+     "duration": 6.9,
+     "visual": "curve-with-spec",
+     "visualParams": {
+      "mean": 0,
+      "sd": 1,
+      "lsl": -1,
+      "usl": 1
+     },
+     "caption": "2 ด้าน: LSL + USL (งานวัดขนาด)",
+     "ttsCleanTh": "สเปกไม่ได้มี สอง ด้านเสมอไป, งานวัดขนาดทั่วไปมักมีทั้ง แอลเอสแอล และ ยูเอสแอล",
+     "displayScriptTh": "2 ด้าน: LSL + USL (งานวัดขนาด)\nSpecifications are not always two sided: general dimensional work usually has both LSL and USL.",
+     "enReference": "Specifications are not always two sided: general dimensional work usually has both LSL and USL."
+    },
+    {
+     "index": 2,
+     "id": "M4L2-S02-SC2",
+     "at": 6.9,
+     "duration": 9.6,
+     "visual": "curve-with-spec",
+     "visualParams": {
+      "mean": 0,
+      "sd": 1,
+      "lsl": -1
+     },
+     "caption": "1 ด้านล่าง: LSL เท่านั้น (แรงดึงลวด)",
+     "ttsCleanTh": "แต่ในงานประกอบและอิเล็กทรอนิกส์อย่าง แรงดึงลวดทองคำ จะมีแค่ แอลเอสแอล ด้านล่างด้านเดียว ยิ่งดึงขาดยากยิ่งดี",
+     "displayScriptTh": "1 ด้านล่าง: LSL เท่านั้น (แรงดึงลวด)\nBut assembly and electronics work, such as gold wire pull strength, has only the lower LSL: the harder to break the better. Surface finish or leakage current has only the upper USL.",
+     "enReference": "But assembly and electronics work, such as gold wire pull strength, has only the lower LSL: the harder to break the better. Surface finish or leakage current has only the upper USL."
+    },
+    {
+     "index": 3,
+     "id": "M4L2-S02-SC3",
+     "at": 16.5,
+     "duration": 13.4,
+     "visual": "pair-cards",
+     "visualParams": {
+      "items": [
+       {
+        "title": "2 ด้าน",
+        "body": "Cp, Cpk",
+        "tone": "sky"
+       },
+       {
+        "title": "1 ด้าน",
+        "body": "Cpl หรือ Cpu เท่านั้น",
+        "tone": "amber"
+       }
+      ]
+     },
+     "caption": "ด้านเดียว → ไม่มี Cp ดู Cpl หรือ Cpu",
+     "ttsCleanTh": "ส่วนค่าความเรียบผิวหรือกระแสรั่วไหล จะมีแค่ ยูเอสแอล ด้านบนด้านเดียว, จำไว้ว่าสเปกด้านเดียว หาค่า ซีพี ไม่ได้ จะดูเฉพาะ ซีพีแอล หรือ ซีพียู เท่านั้น.",
+     "displayScriptTh": "ด้านเดียว → ไม่มี Cp ดู Cpl หรือ Cpu\nRemember that a one sided spec has no Cp, only Cpl or Cpu.",
+     "enReference": "Remember that a one sided spec has no Cp, only Cpl or Cpu."
+    }
+   ]
+  },
+  {
+   "screenId": "M4L2-S03",
+   "title": "Spec Limits vs Natural Spread vs Control Limits",
+   "titleTh": "สเปก · ธรรมชาติของเครื่อง · คอนโทรลลิมิต",
+   "scenes": [
+    {
+     "index": 1,
+     "id": "M4L2-S03-SC1",
+     "at": 0.0,
+     "duration": 7.4,
+     "visual": "stacked-bands",
+     "visualParams": {
+      "rows": [
+       {
+        "label": "Spec limits",
+        "lo": -1,
+        "hi": 1,
+        "tone": "rose"
+       }
+      ]
+     },
+     "caption": "สเปก ลิมิต: ตัดสินชิ้นงานรายชิ้น",
+     "ttsCleanTh": "แยกเส้นทั้ง สาม ชนิดให้ขาดในหัว, หนึ่ง สเปก ลิมิต ของลูกค้าใช้ตัดสินชิ้นงานรายชิ้น",
+     "displayScriptTh": "สเปก ลิมิต: ตัดสินชิ้นงานรายชิ้น\nSeparate the three kinds of lines clearly in your head. First, the customer specification limits judge each individual part.",
+     "enReference": "Separate the three kinds of lines clearly in your head. First, the customer specification limits judge each individual part."
+    },
+    {
+     "index": 2,
+     "id": "M4L2-S03-SC2",
+     "at": 7.4,
+     "duration": 4.3,
+     "visual": "stacked-bands",
+     "visualParams": {
+      "rows": [
+       {
+        "label": "Spec limits",
+        "lo": -1,
+        "hi": 1,
+        "tone": "rose"
+       },
+       {
+        "label": "Natural spread 6 sigma",
+        "lo": -0.6,
+        "hi": 0.6,
+        "tone": "sky"
+       }
+      ]
+     },
+     "caption": "Natural spread: 6σ ของเครื่อง",
+     "ttsCleanTh": "สอง แนเชอรัล สเปรด คือ หก ซิกม่า ของเครื่องจักร",
+     "displayScriptTh": "Natural spread: 6σ ของเครื่อง\nSecond, the natural spread is the six sigma of the machine.",
+     "enReference": "Second, the natural spread is the six sigma of the machine."
+    },
+    {
+     "index": 3,
+     "id": "M4L2-S03-SC3",
+     "at": 11.7,
+     "duration": 7.9,
+     "visual": "stacked-bands",
+     "visualParams": {
+      "rows": [
+       {
+        "label": "Spec limits",
+        "lo": -1,
+        "hi": 1,
+        "tone": "rose"
+       },
+       {
+        "label": "Natural spread 6 sigma",
+        "lo": -0.6,
+        "hi": 0.6,
+        "tone": "sky"
+       },
+       {
+        "label": "Control limits (subgroup mean)",
+        "lo": -0.25,
+        "hi": 0.25,
+        "tone": "amber"
+       }
+      ]
+     },
+     "caption": "Control limits: ตัดสินค่าเฉลี่ยซับกรุ๊ป",
+     "ttsCleanTh": "และ สาม คอนโทรล ลิมิต ที่เราจะเรียนในบทหน้าใช้ตัดสินค่าเฉลี่ย ซับกรุ๊ป บน คอนโทรล ชาร์ท.",
+     "displayScriptTh": "Control limits: ตัดสินค่าเฉลี่ยซับกรุ๊ป\nThird, the control limits, which we learn next, judge the subgroup mean on a control chart.",
+     "enReference": "Third, the control limits, which we learn next, judge the subgroup mean on a control chart."
+    }
+   ]
+  }
+ ]
+}

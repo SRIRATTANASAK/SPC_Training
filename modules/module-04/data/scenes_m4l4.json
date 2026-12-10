@@ -1,0 +1,448 @@
+{
+ "lesson": "M4",
+ "version": "v1-2026-12-10",
+ "readingRateCharsPerSec": 11.19,
+ "note": "'at'/'duration' are estimates chars/11.19 until mp3 exists.",
+ "rules": {
+  "maxCaptionWords": 20,
+  "maxScenesPerScreen": 4,
+  "oneVisualPerScene": true,
+  "sync": "active scene = last scene with at <= audio currentTime; 200ms cross-fade",
+  "preview": "preview clock when audioFile missing",
+  "cc": "scene screens default CC off"
+ },
+ "screens": [
+  {
+   "screenId": "M4L4-S01",
+   "title": "Prerequisite Gate Before Claiming Capability",
+   "titleTh": "3 ด่านก่อนอ้างว่ากระบวนการเก่ง",
+   "scenes": [
+    {
+     "index": 1,
+     "id": "M4L4-S01-SC1",
+     "at": 0.0,
+     "duration": 6.1,
+     "visual": "steps-list",
+     "visualParams": {
+      "steps": [
+       "MSA แม่นพอ",
+       "Control Chart นิ่ง",
+       "Normality ผ่าน"
+      ]
+     },
+     "caption": "ก่อนส่ง Cpk ให้ลูกค้า: ผ่าน 3 ด่าน",
+     "ttsCleanTh": "ก่อนจะส่ง รีพอร์ต ค่า ซีพีเค ให้ลูกค้า ต้องผ่าน 3 ด่านบังคับก่อนเสมอ",
+     "displayScriptTh": "ก่อนส่ง Cpk ให้ลูกค้า: ผ่าน 3 ด่าน\nBefore sending a Cpk report to a customer you must always pass three gates first: the measurement system MSA must be accurate, the control chart must be stable before anything else, and the normality test must pass.",
+     "enReference": "Before sending a Cpk report to a customer you must always pass three gates first: the measurement system MSA must be accurate, the control chart must be stable before anything else, and the normality test must pass."
+    },
+    {
+     "index": 2,
+     "id": "M4L4-S01-SC2",
+     "at": 6.1,
+     "duration": 16.8,
+     "visual": "checklist-rows",
+     "visualParams": {
+      "items": [
+       {
+        "label": "Control chart ไม่นิ่ง",
+        "state": "fail"
+       },
+       {
+        "label": "ยังรายงานว่า Capability",
+        "state": "warn"
+       }
+      ]
+     },
+     "caption": "ยังไม่นิ่ง → อย่ารายงานเป็น Capability",
+     "ttsCleanTh": ", หนึ่ง ระบบวัด เอ็มเอสเอ ต้องแม่น สอง คอนโทรล ชาร์ท ต้องเสถียรก่อน ถ้ายังไม่นิ่ง ยังไม่รายงานความสามารถ หากลูกค้าบังคับ ให้ติดป้ายว่าเป็น เพอร์ฟอร์แมนซ์ ของข้อมูลชุดนั้น ทำนายอนาคตไม่ได้",
+     "displayScriptTh": "ยังไม่นิ่ง → อย่ารายงานเป็น Capability\nIf the process is not stable yet we do not report capability. If the customer insists, label it as performance of that data set only: it cannot predict the future.",
+     "enReference": "If the process is not stable yet we do not report capability. If the customer insists, label it as performance of that data set only: it cannot predict the future."
+    },
+    {
+     "index": 3,
+     "id": "M4L4-S01-SC3",
+     "at": 22.9,
+     "duration": 3.3,
+     "visual": "pair-cards",
+     "visualParams": {
+      "items": [
+       {
+        "title": "Capability",
+        "body": "เครื่องนิ่งแล้ว",
+        "tone": "sky"
+       },
+       {
+        "title": "Performance",
+        "body": "ข้อมูลชุดนั้นเท่านั้น",
+        "tone": "amber"
+       }
+      ]
+     },
+     "caption": "ลูกค้าบังคับ → ติดป้าย Performance",
+     "ttsCleanTh": "และสาม การทดสอบ นอร์มอลิตี้ ต้องผ่าน",
+     "displayScriptTh": "ลูกค้าบังคับ → ติดป้าย Performance\nSo with an unstable process the number is performance, not capability.",
+     "enReference": "So with an unstable process the number is performance, not capability."
+    }
+   ]
+  },
+  {
+   "screenId": "M4L4-S02",
+   "title": "เกณฑ์ผ่าน Cpk ของโรงงานตามอุตสาหกรรม (AIAG / JEDEC)",
+   "titleTh": "เกณฑ์ผ่าน Cpk ตามอุตสาหกรรม",
+   "scenes": [
+    {
+     "index": 1,
+     "id": "M4L4-S02-SC1",
+     "at": 0.0,
+     "duration": 11.3,
+     "visual": "big-number",
+     "visualParams": {
+      "value": "≥ 1.67",
+      "label": "Cpk แบบ AIAG · sigma ภายในกลุ่ม"
+     },
+     "caption": "ยานยนต์/งานทั่วไป: Cpk (AIAG) ≥ 1.67",
+     "ttsCleanTh": "เกณฑ์ผ่านของโรงงานเลือกตามอุตสาหกรรม, ยานยนต์และงานทั่วไปใช้ ซีพีเค แบบ เอไอเอจี ซึ่งใช้ ซิกม่า ภายในกลุ่ม ต้องได้ 1.67 ขึ้นไป",
+     "displayScriptTh": "ยานยนต์/งานทั่วไป: Cpk (AIAG) ≥ 1.67\nThe plant pass criterion depends on the industry. Automotive and general work use Cpk in the AIAG sense, built on within subgroup sigma, and it must reach 1.67 or more.",
+     "enReference": "The plant pass criterion depends on the industry. Automotive and general work use Cpk in the AIAG sense, built on within subgroup sigma, and it must reach 1.67 or more."
+    },
+    {
+     "index": 2,
+     "id": "M4L4-S02-SC2",
+     "at": 11.3,
+     "duration": 10.0,
+     "visual": "big-number",
+     "visualParams": {
+      "value": "≥ 1.50",
+      "label": "Cpk แบบ JEDEC · SD ของข้อมูลทั้งชุด"
+     },
+     "caption": "เซมิคอนดักเตอร์/อิเล็กทรอนิกส์: Cpk (JEDEC) ≥ 1.50",
+     "ttsCleanTh": "ส่วน เซมิคอนดักเตอร์ และอิเล็กทรอนิกส์ ใช้ ซีพีเค แบบ เจเด็ค ซึ่งใช้ เอสดี ของข้อมูลทั้งชุด ต้องได้ 1.50 ขึ้นไป",
+     "displayScriptTh": "เซมิคอนดักเตอร์/อิเล็กทรอนิกส์: Cpk (JEDEC) ≥ 1.50\nSemiconductor and electronics work use Cpk in the JEDEC sense, built on the standard deviation of the whole data set, and it must reach 1.50 or more.",
+     "enReference": "Semiconductor and electronics work use Cpk in the JEDEC sense, built on the standard deviation of the whole data set, and it must reach 1.50 or more."
+    },
+    {
+     "index": 3,
+     "id": "M4L4-S02-SC3",
+     "at": 21.3,
+     "duration": 8.6,
+     "visual": "checklist-rows",
+     "visualParams": {
+      "items": [
+       {
+        "label": "ปัดทศนิยม 2 ตำแหน่งก่อนเทียบ",
+        "state": "ok"
+       },
+       {
+        "label": "ต่ำกว่าเกณฑ์ = ไม่ผ่าน",
+        "state": "fail"
+       },
+       {
+        "label": "ต้องกักและคัดกรองของ",
+        "state": "warn"
+       },
+       {
+        "label": "แล้วทำแผนแก้ไข",
+        "state": "todo"
+       }
+      ]
+     },
+     "caption": "ปัด 2 ตำแหน่งก่อนเทียบ · ต่ำกว่า = ไม่ผ่าน",
+     "ttsCleanTh": ", ปัดเป็นทศนิยมสองตำแหน่งก่อนเทียบ ถ้าต่ำกว่าเกณฑ์คือไม่ผ่าน ต้องกักและคัดกรองของ แล้วทำแผนแก้ไข",
+     "displayScriptTh": "ปัด 2 ตำแหน่งก่อนเทียบ · ต่ำกว่า = ไม่ผ่าน\nRound to two decimals before comparing. Anything below the threshold fails, which means contain and screen the parts, then write a corrective action plan.",
+     "enReference": "Round to two decimals before comparing. Anything below the threshold fails, which means contain and screen the parts, then write a corrective action plan."
+    }
+   ]
+  },
+  {
+   "screenId": "M4L4-S03",
+   "title": "JEDEC `JESD557C`: สิ่งที่มาตรฐานระบุ",
+   "titleTh": "JESD557C ระบุอะไร",
+   "scenes": [
+    {
+     "index": 1,
+     "id": "M4L4-S03-SC1",
+     "at": 0.0,
+     "duration": 9.3,
+     "visual": "big-number",
+     "visualParams": {
+      "value": "JESD557C",
+      "label": "ผู้ผลิตกำหนดเป้าตามความสำคัญของคุณลักษณะ"
+     },
+     "caption": "JESD557C: ผู้ผลิตตั้งเป้า Cpk เอง",
+     "ttsCleanTh": "ทีนี้มาดูมาตรฐาน เจเด็ค เจอีเอสดี 557 ซี, มาตรฐานให้ผู้ผลิตกำหนดเป้า ซีพีเค เองตามความสำคัญของคุณลักษณะ",
+     "displayScriptTh": "JESD557C: ผู้ผลิตตั้งเป้า Cpk เอง\nNow the JEDEC standard JESD557C: the manufacturer sets its own Cpk target according to how critical the characteristic is.",
+     "enReference": "Now the JEDEC standard JESD557C: the manufacturer sets its own Cpk target according to how critical the characteristic is."
+    },
+    {
+     "index": 2,
+     "id": "M4L4-S03-SC2",
+     "at": 9.3,
+     "duration": 7.6,
+     "visual": "formula-card",
+     "visualParams": {
+      "formula": "Cp = (USL - LSL) / 6s    s = SD ของข้อมูลดิบทั้งหมด",
+      "note": "ต้องระบุนิยามที่ใช้ทุกครั้งเมื่อรายงาน"
+     },
+     "caption": "Cp/Cpk ของ JEDEC ใช้ SD ของข้อมูลดิบทั้งหมด",
+     "ttsCleanTh": "ส่วน ซีพี และ ซีพีเค ใช้ เอสดี ของข้อมูลดิบทั้งหมด และต้องระบุนิยามที่ใช้เมื่อรายงาน",
+     "displayScriptTh": "Cp/Cpk ของ JEDEC ใช้ SD ของข้อมูลดิบทั้งหมด\nIts Cp and Cpk use the standard deviation of all raw data, and the definition used must be stated whenever you report.",
+     "enReference": "Its Cp and Cpk use the standard deviation of all raw data, and the definition used must be stated whenever you report."
+    },
+    {
+     "index": 3,
+     "id": "M4L4-S03-SC3",
+     "at": 16.9,
+     "duration": 9.6,
+     "visual": "checklist-rows",
+     "visualParams": {
+      "items": [
+       {
+        "label": "เส้นควบคุม = SD ของค่าเฉลี่ยกลุ่ม",
+        "state": "ok"
+       },
+       {
+        "label": "ออกนอกการควบคุม → มี OCAP",
+        "state": "ok"
+       },
+       {
+        "label": "และสืบหาสาเหตุ",
+        "state": "warn"
+       }
+      ]
+     },
+     "caption": "เส้นควบคุมใช้ SD ของค่าเฉลี่ยกลุ่ม + ต้องมี OCAP",
+     "ttsCleanTh": ", เส้นควบคุมของกราฟค่าเฉลี่ยใช้ เอสดี ของค่าเฉลี่ยกลุ่ม และเมื่อออกนอกการควบคุมต้องมี โอแค็ป และสืบหาสาเหตุ",
+     "displayScriptTh": "เส้นควบคุมใช้ SD ของค่าเฉลี่ยกลุ่ม + ต้องมี OCAP\nThe control limits of the mean chart use the standard deviation of the group means, and any out of control signal needs an OCAP and a root cause search.",
+     "enReference": "The control limits of the mean chart use the standard deviation of the group means, and any out of control signal needs an OCAP and a root cause search."
+    }
+   ]
+  },
+  {
+   "screenId": "M4L4-S04",
+   "title": "$C_{pk}$ ของ JEDEC เทียบ AIAG: ชื่อเหมือนกัน นิยาม σ ต่างกัน",
+   "titleTh": "Cpk ของ JEDEC เทียบ AIAG",
+   "scenes": [
+    {
+     "index": 1,
+     "id": "M4L4-S04-SC1",
+     "at": 0.0,
+     "duration": 10.9,
+     "visual": "pair-cards",
+     "visualParams": {
+      "items": [
+       {
+        "title": "AIAG",
+        "body": "sigma ภายในกลุ่ม",
+        "tone": "sky"
+       },
+       {
+        "title": "JEDEC",
+        "body": "SD ของข้อมูลดิบ",
+        "tone": "amber"
+       }
+      ]
+     },
+     "caption": "ชื่อดัชนีเหมือนกัน แต่นิยาม σ ต่างกัน",
+     "ttsCleanTh": "หลายคนสงสัยว่า ซีพีเค ของ เจเด็ค ต่างจาก ซีพีเค ของ เอไอเอจี อย่างไร, คำตอบคือ ชื่อดัชนีเหมือนกัน แต่นิยาม ซิกม่า ต่างกัน",
+     "displayScriptTh": "ชื่อดัชนีเหมือนกัน แต่นิยาม σ ต่างกัน\nMany people ask how JEDEC Cpk differs from AIAG Cpk. The answer: the index name is the same but the definition of sigma is different.",
+     "enReference": "Many people ask how JEDEC Cpk differs from AIAG Cpk. The answer: the index name is the same but the definition of sigma is different."
+    },
+    {
+     "index": 2,
+     "id": "M4L4-S04-SC2",
+     "at": 10.9,
+     "duration": 4.7,
+     "visual": "formula-card",
+     "visualParams": {
+      "formula": "sigma = Rbar / d2",
+      "note": "ความแปรปรวนระยะสั้นในซับกรุ๊ป"
+     },
+     "caption": "AIAG: sigma within จาก R-bar / d2",
+     "ttsCleanTh": "เอไอเอจี ใช้ ซิกม่า ภายในกลุ่มจาก อาร์บาร์ หาร ดีสอง",
+     "displayScriptTh": "AIAG: sigma within จาก R-bar / d2\nAIAG uses within subgroup sigma from R bar over d2.",
+     "enReference": "AIAG uses within subgroup sigma from R bar over d2."
+    },
+    {
+     "index": 3,
+     "id": "M4L4-S04-SC3",
+     "at": 15.6,
+     "duration": 7.5,
+     "visual": "formula-card",
+     "visualParams": {
+      "formula": "s = SD(ทุกชิ้นรวมกัน)",
+      "note": "ค่าที่ได้ใกล้กับ Ppk แบบ AIAG"
+     },
+     "caption": "JEDEC: SD ของข้อมูลดิบ ≈ Ppk ของ AIAG",
+     "ttsCleanTh": "ส่วน เจอีเอสดี 557 ซี ใช้ เอสดี ของข้อมูลดิบทั้งหมด ซึ่งใกล้กับ พีพีเค ของ เอไอเอจี",
+     "displayScriptTh": "JEDEC: SD ของข้อมูลดิบ ≈ Ppk ของ AIAG\nJESD557C uses the standard deviation of all raw data, which is close to AIAG Ppk.",
+     "enReference": "JESD557C uses the standard deviation of all raw data, which is close to AIAG Ppk."
+    },
+    {
+     "index": 4,
+     "id": "M4L4-S04-SC4",
+     "at": 23.1,
+     "duration": 21.3,
+     "visual": "checklist-rows",
+     "visualParams": {
+      "items": [
+       {
+        "label": "ระบุนิยาม sigma ทุกครั้งที่รายงาน",
+        "state": "warn"
+       },
+       {
+        "label": "ยานยนต์/ทั่วไป ผ่านที่ 1.67 (AIAG)",
+        "state": "ok"
+       },
+       {
+        "label": "-semiconductor ผ่านที่ 1.50 (JEDEC)",
+        "state": "ok"
+       }
+      ]
+     },
+     "caption": "ต้องระบุนิยามทุกครั้ง · เกณฑ์ 1.67 / 1.50",
+     "ttsCleanTh": ", จึงต้องระบุนิยามทุกครั้งที่รายงาน, ส่วนเกณฑ์ของโรงงาน ยานยนต์และงานทั่วไป ผ่านเมื่อได้ 1.67 ขึ้นไปแบบ เอไอเอจี และ เซมิคอนดักเตอร์ และอิเล็กทรอนิกส์ ผ่านเมื่อได้ 1.50 ขึ้นไปแบบ เจเด็ค ถ้าต่ำกว่านั้นคือไม่ผ่าน ต้องกักคัดกรองและทำแผนแก้ไข",
+     "displayScriptTh": "ต้องระบุนิยามทุกครั้ง · เกณฑ์ 1.67 / 1.50\nSo state the definition every time. The plant criteria stay: automotive and general pass at 1.67 or more in the AIAG sense, semiconductor and electronics pass at 1.50 or more in the JEDEC sense, and below that it fails, so contain, screen and write the fix plan.",
+     "enReference": "So state the definition every time. The plant criteria stay: automotive and general pass at 1.67 or more in the AIAG sense, semiconductor and electronics pass at 1.50 or more in the JEDEC sense, and below that it fails, so contain, screen and write the fix plan."
+    }
+   ]
+  },
+  {
+   "screenId": "M4L4-S06",
+   "title": "Workshop: คำนวณ $C_p / C_{pk} / P_p / P_{pk}$ จากข้อมูลจริง",
+   "titleTh": "Workshop: คำนวณจากข้อมูลจริง",
+   "scenes": [
+    {
+     "index": 1,
+     "id": "M4L4-S06-SC1",
+     "at": 0.0,
+     "duration": 9.3,
+     "visual": "big-number",
+     "visualParams": {
+      "value": "100 ชิ้น",
+      "label": "20 ซับกรุ๊ป · กลุ่มละ 5 ชิ้น"
+     },
+     "caption": "ข้อมูล: พิน 100 ชิ้น · 20 ซับกรุ๊ป × 5",
+     "ttsCleanTh": "ถึงเวลา เวิร์คช็อป ประจำ โมดูล 4, เรามีชุดข้อมูลความยาวพิน 100 ชิ้น แบ่งเป็น 20 ซับกรุ๊ป กลุ่มละ 5 ชิ้น",
+     "displayScriptTh": "ข้อมูล: พิน 100 ชิ้น · 20 ซับกรุ๊ป × 5\nTime for the module four workshop. We have a pin length data set of 100 parts split into 20 subgroups of five.",
+     "enReference": "Time for the module four workshop. We have a pin length data set of 100 parts split into 20 subgroups of five."
+    },
+    {
+     "index": 2,
+     "id": "M4L4-S06-SC2",
+     "at": 9.3,
+     "duration": 7.2,
+     "visual": "steps-list",
+     "visualParams": {
+      "steps": [
+       "คำนวณ Cp",
+       "คำนวณ Cpk",
+       "คำนวณ Pp และ Ppk",
+       "เทียบเกณฑ์ 1.67"
+      ]
+     },
+     "caption": "คำนวณ Cp Cpk Pp Ppk แล้วตัดสินที่ 1.67",
+     "ttsCleanTh": "ลองคำนวณค่า ซีพี ซีพีเค พีพี พีพีเค แล้วตัดสินด้วย ซีพีเค ตามเกณฑ์งานทั่วไป 1.67",
+     "displayScriptTh": "คำนวณ Cp Cpk Pp Ppk แล้วตัดสินที่ 1.67\nCompute Cp, Cpk, Pp and Ppk, then judge with the general work criterion of 1.67.",
+     "enReference": "Compute Cp, Cpk, Pp and Ppk, then judge with the general work criterion of 1.67."
+    },
+    {
+     "index": 3,
+     "id": "M4L4-S06-SC3",
+     "at": 16.5,
+     "duration": 3.2,
+     "visual": "big-number",
+     "visualParams": {
+      "value": "?",
+      "label": "หาสาเหตุที่แท้จริงในข้อมูล"
+     },
+     "caption": "โจทย์: หาสาเหตุที่แท้จริงในข้อมูลชุดนี้",
+     "ttsCleanTh": "และหาสาเหตุที่แท้จริงในข้อมูลชุดนี้",
+     "displayScriptTh": "โจทย์: หาสาเหตุที่แท้จริงในข้อมูลชุดนี้\nAnd find the real root cause hidden in this data set.",
+     "enReference": "And find the real root cause hidden in this data set."
+    }
+   ]
+  },
+  {
+   "screenId": "M4L4-S07",
+   "title": "Workshop Solution & Diagnosis",
+   "titleTh": "เฉลยและการวินิจฉัย",
+   "scenes": [
+    {
+     "index": 1,
+     "id": "M4L4-S07-SC1",
+     "at": 0.0,
+     "duration": 8.3,
+     "visual": "scale-bars",
+     "visualParams": {
+      "bars": [
+       {
+        "label": "Cp 1.87",
+        "value": "ศักยภาพ",
+        "w": 100,
+        "tone": "slate"
+       },
+       {
+        "label": "Cpk 1.64",
+        "value": "ไม่ผ่าน",
+        "w": 88,
+        "tone": "rose"
+       },
+       {
+        "label": "เกณฑ์ 1.67",
+        "value": "เกณฑ์ผ่าน",
+        "w": 89,
+        "tone": "sky"
+       }
+      ]
+     },
+     "caption": "Cp 1.87 · Cpk 1.64 < 1.67 → ไม่ผ่าน",
+     "ttsCleanTh": "มาดูเฉลยกัน, รวม 20 กลุ่มได้ ซีพี 1.87 ซีพีเค 1.64 โดย ซีพีเค นี้ไม่ถึงเกณฑ์ 1.67 จึงไม่ผ่าน",
+     "displayScriptTh": "Cp 1.87 · Cpk 1.64 < 1.67 → ไม่ผ่าน\nHere is the solution. All 20 groups give Cp 1.87 and Cpk 1.64, and since Cpk is below the 1.67 criterion it fails.",
+     "enReference": "Here is the solution. All 20 groups give Cp 1.87 and Cpk 1.64, and since Cpk is below the 1.67 criterion it fails."
+    },
+    {
+     "index": 2,
+     "id": "M4L4-S07-SC2",
+     "at": 8.3,
+     "duration": 11.9,
+     "visual": "checklist-rows",
+     "visualParams": {
+      "items": [
+       {
+        "label": "Ppk ร่วงเหลือ 1.15",
+        "state": "fail"
+       },
+       {
+        "label": "ชี้ว่ามีการไหลข้ามกลุ่ม",
+        "state": "warn"
+       },
+       {
+        "label": "กะดึก SG15-20 ไหลขึ้น 0.060 mm",
+        "state": "fail"
+       }
+      ]
+     },
+     "caption": "Ppk 1.15 ชี้การไหล · กะดึก SG15–20 +0.060 mm",
+     "ttsCleanTh": ", ส่วน พีพีเค ที่ร่วงลงมาที่ 1.15 ช่วยชี้ว่ามีการไหลข้ามกลุ่ม, ต้นเหตุเกิดจากกะดึกช่วง เอสจี 15 ถึง 20 ขนาดพินไหลขึ้น 0.060 มิลลิเมตร",
+     "displayScriptTh": "Ppk 1.15 ชี้การไหล · กะดึก SG15–20 +0.060 mm\nThe Ppk drop to 1.15 points to drift across groups: the night shift from subgroup 15 to 20 drifts up by 0.060 millimetres.",
+     "enReference": "The Ppk drop to 1.15 points to drift across groups: the night shift from subgroup 15 to 20 drifts up by 0.060 millimetres."
+    },
+    {
+     "index": 3,
+     "id": "M4L4-S07-SC3",
+     "at": 20.2,
+     "duration": 7.6,
+     "visual": "big-number",
+     "visualParams": {
+      "value": "1.83",
+      "label": "Cpk เฉพาะช่วงเสถียร · 14 กลุ่ม · ค่าเบื้องต้น"
+     },
+     "caption": "ช่วงเสถียร Cpk 1.83 (14 กลุ่ม, เบื้องต้น)",
+     "ttsCleanTh": "เมื่อดูเฉพาะช่วงเสถียร ซีพีเค เป็น 1.83 ซึ่งยังเป็นค่าเบื้องต้น เพราะมีเพียง 14 กลุ่ม",
+     "displayScriptTh": "ช่วงเสถียร Cpk 1.83 (14 กลุ่ม, เบื้องต้น)\nLooking only at the stable stretch, Cpk is 1.83, and that is still a preliminary figure because it covers only 14 groups.",
+     "enReference": "Looking only at the stable stretch, Cpk is 1.83, and that is still a preliminary figure because it covers only 14 groups."
+    }
+   ]
+  }
+ ]
+}

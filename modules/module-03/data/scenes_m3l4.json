@@ -1,0 +1,579 @@
+{
+ "lesson": "M3-L4",
+ "version": "v1-2026-12-10",
+ "readingRateCharsPerSec": 11.19,
+ "note": "'at'/'duration' are estimates chars/11.19 until mp3 exists.",
+ "rules": {
+  "maxCaptionWords": 20,
+  "maxScenesPerScreen": 4,
+  "oneVisualPerScene": true,
+  "sync": "active scene = last scene with at <= audio currentTime; 200ms cross-fade",
+  "preview": "preview clock when audioFile missing",
+  "cc": "scene screens default CC off"
+ },
+ "screens": [
+  {
+   "screenId": "M3L4-S01",
+   "title": "Practical Test Roadmap & Prerequisite Assumptions",
+   "titleTh": "เส้นทางเลือกการทดสอบ และข้อตกลงเบื้องต้น",
+   "scenes": [
+    {
+     "index": 1,
+     "id": "M3L4-S01-SC1",
+     "at": 0.0,
+     "duration": 5.9,
+     "visual": "checklist-rows",
+     "visualParams": {
+      "items": [
+       {
+        "label": "ข้อมูลเป็นอิสระต่อกัน",
+        "state": "todo"
+       },
+       {
+        "label": "ตรวจ normality",
+        "state": "todo"
+       },
+       {
+        "label": "ตรวจความแปรปรวนเท่ากัน",
+        "state": "todo"
+       }
+      ]
+     },
+     "caption": "ก่อนรัน t-test หรือ ANOVA เช็ก 3 ด่าน",
+     "ttsCleanTh": "ก่อนกดรัน ทีเทสต์ หรือ อะโนว่า ในโปรแกรม ให้เช็กสามด่านนี้ก่อนเสมอ",
+     "displayScriptTh": "ก่อนรัน t-test หรือ ANOVA เช็ก 3 ด่าน\nBefore running a t-test or ANOVA, always check three gates.",
+     "enReference": "Before running a t-test or ANOVA, always check three gates."
+    },
+    {
+     "index": 2,
+     "id": "M3L4-S01-SC2",
+     "at": 5.9,
+     "duration": 2.7,
+     "visual": "checklist-rows",
+     "visualParams": {
+      "items": [
+       {
+        "label": "ด่าน 1 อิสระต่อกัน",
+        "state": "ok"
+       },
+       {
+        "label": "ด่าน 2 normality",
+        "state": "todo"
+       },
+       {
+        "label": "ด่าน 3 ความแปรปรวน",
+        "state": "todo"
+       }
+      ]
+     },
+     "caption": "ด่าน 1: ข้อมูลต้องเป็นอิสระต่อกัน",
+     "ttsCleanTh": "หนึ่งข้อมูลต้องเป็นอิสระต่อกัน",
+     "displayScriptTh": "ด่าน 1: ข้อมูลต้องเป็นอิสระต่อกัน\nGate one: the data must be independent.",
+     "enReference": "Gate one: the data must be independent."
+    },
+    {
+     "index": 3,
+     "id": "M3L4-S01-SC3",
+     "at": 8.6,
+     "duration": 16.4,
+     "visual": "checklist-rows",
+     "visualParams": {
+      "items": [
+       {
+        "label": "เบี่ยงเบนเล็กน้อย / n ใหญ่",
+        "state": "warn"
+       },
+       {
+        "label": "เบ้มาก → non-parametric",
+        "state": "fail"
+       }
+      ]
+     },
+     "caption": "ด่าน 2: p < 0.05 แต่เบ้มาก → วิธี non-parametric",
+     "ttsCleanTh": "สองตรวจการแจกแจงปกติ ถ้า พีแวลู ต่ำกว่าศูนย์จุดศูนย์ห้าให้ดูขนาดตัวอย่างและความเบ้ก่อน ถ้าเบี่ยงเบนเล็กน้อยหรือตัวอย่างใหญ่ ยังใช้วิธีปกติได้ ถ้าเบ้มากให้เปลี่ยนไปใช้วิธีนอนพาราเมตริก",
+     "displayScriptTh": "ด่าน 2: p < 0.05 แต่เบ้มาก → วิธี non-parametric\nGate two: check normality. If p is under 0.05, look at sample size and skew first; small deviations or a large sample still allow the normal method, heavy skew needs a non-parametric method.",
+     "enReference": "Gate two: check normality. If p is under 0.05, look at sample size and skew first; small deviations or a large sample still allow the normal method, heavy skew needs a non-parametric method."
+    },
+    {
+     "index": 4,
+     "id": "M3L4-S01-SC4",
+     "at": 25.0,
+     "duration": 14.7,
+     "visual": "checklist-rows",
+     "visualParams": {
+      "items": [
+       {
+        "label": "2 กลุ่ม → Welch t-test",
+        "state": "ok"
+       },
+       {
+        "label": "3+ กลุ่ม → วิธี robust",
+        "state": "ok"
+       }
+      ]
+     },
+     "caption": "ด่าน 3: ความแปรปรวนไม่เท่า → Welch / robust",
+     "ttsCleanTh": "สามถ้าเทียบตั้งแต่สองกลุ่มขึ้นไป ให้ตรวจว่าความแปรปรวนเท่ากันหรือไม่ ถ้าไม่เท่า กรณีสองกลุ่มใช้ เวลช์ ทีเทสต์ กรณีหลายกลุ่มต้องใช้วิธีที่รองรับความแปรปรวนไม่เท่ากัน",
+     "displayScriptTh": "ด่าน 3: ความแปรปรวนไม่เท่า → Welch / robust\nGate three: when comparing two or more groups, check equal variance. If unequal, two groups use Welch, more groups need a method that allows unequal variance.",
+     "enReference": "Gate three: when comparing two or more groups, check equal variance. If unequal, two groups use Welch, more groups need a method that allows unequal variance."
+    }
+   ]
+  },
+  {
+   "screenId": "M3L4-S02",
+   "title": "1-Sample T-Test",
+   "titleTh": "1-Sample T-Test",
+   "scenes": [
+    {
+     "index": 1,
+     "id": "M3L4-S02-SC1",
+     "at": 0.0,
+     "duration": 6.4,
+     "visual": "mean-error-bars",
+     "visualParams": {
+      "groups": [
+       {
+        "label": "เครื่อง A",
+        "mean": 119.5,
+        "lo": 118.9,
+        "hi": 120.1
+       }
+      ],
+      "target": 120
+     },
+     "caption": "1-sample t-test: เทียบค่าเฉลี่ยกับเป้า",
+     "ttsCleanTh": "วัน แซมเปิล ทีเทสต์ ใช้เทียบค่าเฉลี่ยของ หนึ่งเครื่องจักรกับค่าเป้าหมาย",
+     "displayScriptTh": "1-sample t-test: เทียบค่าเฉลี่ยกับเป้า\nA one sample t-test compares one machine mean with a target.",
+     "enReference": "A one sample t-test compares one machine mean with a target."
+    },
+    {
+     "index": 2,
+     "id": "M3L4-S02-SC2",
+     "at": 6.4,
+     "duration": 10.8,
+     "visual": "big-number",
+     "visualParams": {
+      "value": "-0.5 N",
+      "label": "ผลต่างจากเป้า"
+     },
+     "caption": "A เฉลี่ย 119.5 N · เป้า 120 N",
+     "ttsCleanTh": ", ตัวอย่างเช่น เครื่อง เอ สุ่ม ยี่สิบชิ้นได้แรงดึงเฉลี่ย หนึ่งร้อยสิบเก้าจุดห้านิวตัน เทียบกับเป้า หนึ่งร้อยยี่สิบนิวตัน",
+     "displayScriptTh": "A เฉลี่ย 119.5 N · เป้า 120 N\nFor example machine A gives a mean of 119.5 N over twenty samples against a target of 120 N.",
+     "enReference": "For example machine A gives a mean of 119.5 N over twenty samples against a target of 120 N."
+    },
+    {
+     "index": 3,
+     "id": "M3L4-S02-SC3",
+     "at": 17.2,
+     "duration": 15.0,
+     "visual": "dist-areas",
+     "visualParams": {
+      "curve": {
+       "mean": 0,
+       "sd": 1
+      },
+      "shades": [
+       {
+        "from": -4,
+        "to": -1.415,
+        "tone": "slate",
+        "label": "p = 0.173"
+       }
+      ],
+      "marks": [
+       {
+        "x": -1.415,
+        "label": "t = -1.415"
+       }
+      ]
+     },
+     "caption": "t = -1.415 · p = 0.173 → ยังไม่ต่างจากเป้า",
+     "ttsCleanTh": "คำนวณค่า ที ได้ ลบ หนึ่งจุดสี่หนึ่งห้าและ พีแวลู เท่ากับ ศูนย์จุดหนึ่งเจ็ดสามซึ่งมากกว่า ศูนย์จุดศูนย์ห้าจึงยังไม่มีหลักฐานเพียงพอว่าค่าเฉลี่ยของเครื่อง เอ ต่างจากเป้า",
+     "displayScriptTh": "t = -1.415 · p = 0.173 → ยังไม่ต่างจากเป้า\nThe t value is minus 1.415 and p is 0.173, above 0.05, so there is not enough evidence that machine A differs from the target.",
+     "enReference": "The t value is minus 1.415 and p is 0.173, above 0.05, so there is not enough evidence that machine A differs from the target."
+    }
+   ]
+  },
+  {
+   "screenId": "M3L4-S03",
+   "title": "2-Sample T-Test (vs Paired T-Test)",
+   "titleTh": "2-Sample กับ Paired T-Test",
+   "scenes": [
+    {
+     "index": 1,
+     "id": "M3L4-S03-SC1",
+     "at": 0.0,
+     "duration": 11.4,
+     "visual": "mean-error-bars",
+     "visualParams": {
+      "groups": [
+       {
+        "label": "เครื่อง A",
+        "mean": 119.5,
+        "lo": 118.9,
+        "hi": 120.1
+       },
+       {
+        "label": "เครื่อง B",
+        "mean": 125.15,
+        "lo": 124.6,
+        "hi": 125.7
+       }
+      ]
+     },
+     "caption": "2-sample: เทียบ 2 กลุ่มอิสระ (A 20 vs B 20)",
+     "ttsCleanTh": "ทู แซมเปิล ทีเทสต์ ใช้เทียบ สองกลุ่มที่เป็นอิสระต่อกัน เช่น เทียบชิ้นงาน ยี่สิบชิ้นจากเครื่อง เอ กับอีก ยี่สิบชิ้นจากเครื่อง บี",
+     "displayScriptTh": "2-sample: เทียบ 2 กลุ่มอิสระ (A 20 vs B 20)\nA two sample t-test compares two independent groups, for example twenty parts from machine A against twenty from machine B.",
+     "enReference": "A two sample t-test compares two independent groups, for example twenty parts from machine A against twenty from machine B."
+    },
+    {
+     "index": 2,
+     "id": "M3L4-S03-SC2",
+     "at": 11.4,
+     "duration": 8.8,
+     "visual": "pair-cards",
+     "visualParams": {
+      "items": [
+       {
+        "title": "ก่อนอบ",
+        "body": "ชิ้นเดิม 1 ชุด",
+        "tone": "slate"
+       },
+       {
+        "title": "หลังอบ",
+        "body": "ชิ้นเดิมชุดเดิม",
+        "tone": "amber"
+       }
+      ]
+     },
+     "caption": "วัดชิ้นเดิมก่อน-หลัง → ต้องใช้ paired",
+     "ttsCleanTh": ", แต่ถ้าคุณเอาชิ้นงานชุดเดียวกันไปวัดก่อนและหลังอบความร้อน หรือเทียบเครื่องมือวัด สองตัวบนชิ้นเดิม",
+     "displayScriptTh": "วัดชิ้นเดิมก่อน-หลัง → ต้องใช้ paired\nBut if you measure the same parts before and after heat treatment, or compare two gauges on the same part, that is a paired design.",
+     "enReference": "But if you measure the same parts before and after heat treatment, or compare two gauges on the same part, that is a paired design."
+    },
+    {
+     "index": 3,
+     "id": "M3L4-S03-SC3",
+     "at": 20.2,
+     "duration": 6.2,
+     "visual": "pair-cards",
+     "visualParams": {
+      "items": [
+       {
+        "title": "paired t-test",
+        "body": "ตัดผลของความต่างระหว่างชิ้น",
+        "tone": "sky"
+       }
+      ]
+     },
+     "caption": "paired ตัดความต่างระหว่างชิ้นงานออก",
+     "ttsCleanTh": "แบบนี้ต้องใช้ แพร์ด ทีเทสต์ เพื่อตัดผลของความแตกต่างระหว่างชิ้นงานออก",
+     "displayScriptTh": "paired ตัดความต่างระหว่างชิ้นงานออก\nThat case needs the paired t-test so the part to part differences are removed.",
+     "enReference": "That case needs the paired t-test so the part to part differences are removed."
+    }
+   ]
+  },
+  {
+   "screenId": "M3L4-S04",
+   "title": "ANOVA Concept (Analysis of Variance)",
+   "titleTh": "แนวคิด ANOVA",
+   "scenes": [
+    {
+     "index": 1,
+     "id": "M3L4-S04-SC1",
+     "at": 0.0,
+     "duration": 5.1,
+     "visual": "scale-bars",
+     "visualParams": {
+      "bars": [
+       {
+        "label": "1 คู่",
+        "w": 5
+       },
+       {
+        "label": "3 เครื่อง (3 คู่)",
+        "w": 14
+       },
+       {
+        "label": "4 แม่พิมพ์ (6 คู่)",
+        "w": 27
+       }
+      ]
+     },
+     "caption": "เทียบ 3–4 กลุ่ม อย่าใช้ t-test ทีละคู่",
+     "ttsCleanTh": "แล้วถ้าต้องเทียบ สี่แม่พิมพ์ หรือ สามเครื่องจักรพร้อมกัน",
+     "displayScriptTh": "เทียบ 3–4 กลุ่ม อย่าใช้ t-test ทีละคู่\nIf you must compare four molds or three machines at once, do not run two sample t-tests pair by pair.",
+     "enReference": "If you must compare four molds or three machines at once, do not run two sample t-tests pair by pair."
+    },
+    {
+     "index": 2,
+     "id": "M3L4-S04-SC2",
+     "at": 5.1,
+     "duration": 15.4,
+     "visual": "dist-areas",
+     "visualParams": {
+      "curve": {
+       "mean": 0,
+       "sd": 1
+      },
+      "shades": [
+       {
+        "from": 1.64,
+        "to": 4,
+        "tone": "rose",
+        "label": "alpha รวม"
+       }
+      ],
+      "marks": [
+       {
+        "x": 1.64,
+        "label": "0.05"
+       }
+      ]
+     },
+     "caption": "3 เครื่อง → false alarm รวม ~14%",
+     "ttsCleanTh": ", อย่าเอา ทู แซมเปิล ทีเทสต์ มาเทียบทีละคู่ เพราะยิ่งเทียบคู่มาก ความเสี่ยง ฟอลส์ อลาร์ม รวมก็ยิ่งสูง เช่น เทียบสามเครื่องจะสูงขึ้นจากห้าเปอร์เซ็นต์เป็นราวสิบสี่เปอร์เซ็นต์",
+     "displayScriptTh": "3 เครื่อง → false alarm รวม ~14%\nThe more pairs you test the higher the combined false alarm risk: three machines raise it from five to about fourteen percent.",
+     "enReference": "The more pairs you test the higher the combined false alarm risk: three machines raise it from five to about fourteen percent."
+    },
+    {
+     "index": 3,
+     "id": "M3L4-S04-SC3",
+     "at": 20.5,
+     "duration": 5.8,
+     "visual": "scale-bars",
+     "visualParams": {
+      "bars": [
+       {
+        "label": "4 แม่พิมพ์ 6 คู่",
+        "w": 26
+       }
+      ]
+     },
+     "caption": "4 แม่พิมพ์ 6 คู่ → ~26%",
+     "ttsCleanTh": "และเทียบสี่แม่พิมพ์ต้องเทียบหกคู่ จะสูงถึงราวยี่สิบหกเปอร์เซ็นต์",
+     "displayScriptTh": "4 แม่พิมพ์ 6 คู่ → ~26%\nFour molds need six pairs, pushing the risk to about twenty six percent.",
+     "enReference": "Four molds need six pairs, pushing the risk to about twenty six percent."
+    },
+    {
+     "index": 4,
+     "id": "M3L4-S04-SC4",
+     "at": 26.3,
+     "duration": 13.5,
+     "visual": "big-number",
+     "visualParams": {
+      "value": "F",
+      "label": "ความแปรปรวนระหว่างกลุ่ม / ภายในกลุ่ม"
+     },
+     "caption": "ANOVA: F = ความแปรปรวนระหว่าง / ภายใน",
+     "ttsCleanTh": ", เราต้องใช้ อะโนว่า ที่เปรียบเทียบความแปรปรวนระหว่างกลุ่มหารด้วยภายในกลุ่มออกมาเป็นค่า เอฟ ถ้า พีแวลู ต่ำกว่า ศูนย์จุดศูนย์ห้าจึงตามไปดูว่าตัวไหนต่าง",
+     "displayScriptTh": "ANOVA: F = ความแปรปรวนระหว่าง / ภายใน\nSo we use ANOVA, which compares the variance between groups with the variance inside groups as an F value. If p is below 0.05 we then look at which group differs.",
+     "enReference": "So we use ANOVA, which compares the variance between groups with the variance inside groups as an F value. If p is below 0.05 we then look at which group differs."
+    }
+   ]
+  },
+  {
+   "screenId": "M3L4-S06",
+   "title": "Workshop: เปรียบเทียบ Machine A vs Machine B",
+   "titleTh": "Workshop: Machine A vs Machine B",
+   "scenes": [
+    {
+     "index": 1,
+     "id": "M3L4-S06-SC1",
+     "at": 0.0,
+     "duration": 9.9,
+     "visual": "pair-cards",
+     "visualParams": {
+      "items": [
+       {
+        "title": "เครื่อง A",
+        "body": "20 ชิ้น",
+        "tone": "sky"
+       },
+       {
+        "title": "เครื่อง B",
+        "body": "20 ชิ้น",
+        "tone": "amber"
+       }
+      ]
+     },
+     "caption": "ข้อมูล: A 20 ชิ้น · B 20 ชิ้น",
+     "ttsCleanTh": "ถึงเวลา เวิร์คช็อป ประจำ โมดูล สาม, เรามีข้อมูลแรงดึง สี่สิบชิ้นจากเครื่อง เอ และเครื่อง บี อย่างละ ยี่สิบชิ้น",
+     "displayScriptTh": "ข้อมูล: A 20 ชิ้น · B 20 ชิ้น\nWorkshop time: we have forty readings, twenty from machine A and twenty from machine B.",
+     "enReference": "Workshop time: we have forty readings, twenty from machine A and twenty from machine B."
+    },
+    {
+     "index": 2,
+     "id": "M3L4-S06-SC2",
+     "at": 9.9,
+     "duration": 6.8,
+     "visual": "checklist-rows",
+     "visualParams": {
+      "items": [
+       {
+        "label": "CI 95% ทั้ง 2 กลุ่ม",
+        "state": "ok"
+       },
+       {
+        "label": "ตรวจความแปรปรวนเท่ากัน",
+        "state": "ok"
+       },
+       {
+        "label": "รัน 2-sample t-test",
+        "state": "todo"
+       }
+      ]
+     },
+     "caption": "ดู CI 95% แล้วเช็กความแปรปรวนเท่ากัน",
+     "ttsCleanTh": "ลองตรวจดูค่า ช่วงความเชื่อมั่น เก้าสิบห้าเปอร์เซ็นต์, เช็กความแปรปรวนเท่ากัน",
+     "displayScriptTh": "ดู CI 95% แล้วเช็กความแปรปรวนเท่ากัน\nLook at the 95 percent confidence intervals, check equal variance, then run the two sample t-test.",
+     "enReference": "Look at the 95 percent confidence intervals, check equal variance, then run the two sample t-test."
+    },
+    {
+     "index": 3,
+     "id": "M3L4-S06-SC3",
+     "at": 16.7,
+     "duration": 5.5,
+     "visual": "steps-list",
+     "visualParams": {
+      "steps": [
+       "ตั้ง H0 / H1",
+       "อ่านค่า t และ p",
+       "ดู CI ของผลต่าง",
+       "สรุปเชิงวิศวกรรม"
+      ]
+     },
+     "caption": "ตอบคำถามวิเคราะห์ผล 4 ข้อ",
+     "ttsCleanTh": ", รัน ทู แซมเปิล ทีเทสต์ แล้วตอบคำถามวิเคราะห์ผลทั้ง สี่ข้อดู",
+     "displayScriptTh": "ตอบคำถามวิเคราะห์ผล 4 ข้อ\nThen answer the four analysis questions.",
+     "enReference": "Then answer the four analysis questions."
+    }
+   ]
+  },
+  {
+   "screenId": "M3L4-S07",
+   "title": "Workshop Step-by-Step Solution",
+   "titleTh": "เฉลย Workshop ทีละขั้น",
+   "scenes": [
+    {
+     "index": 1,
+     "id": "M3L4-S07-SC1",
+     "at": 0.0,
+     "duration": 15.3,
+     "visual": "mean-error-bars",
+     "visualParams": {
+      "groups": [
+       {
+        "label": "เครื่อง A",
+        "mean": 119.5,
+        "lo": 118.9,
+        "hi": 120.1
+       },
+       {
+        "label": "เครื่อง B",
+        "mean": 125.15,
+        "lo": 124.6,
+        "hi": 125.7
+       }
+      ]
+     },
+     "caption": "B 125.15 vs A 119.50 · ต่าง 5.65 N",
+     "ttsCleanTh": "ผลวิเคราะห์ออกมาชัดเจน, เครื่อง บี ให้แรงดึงเฉลี่ย หนึ่งร้อยยี่สิบห้าจุดหนึ่งห้านิวตัน สูงกว่าเครื่อง เอ ที่มี หนึ่งร้อยสิบเก้าจุดห้าศูนย์ นิวตัน อยู่ถึง ห้าจุดหกห้านิวตัน",
+     "displayScriptTh": "B 125.15 vs A 119.50 · ต่าง 5.65 N\nThe result is clear: machine B averages 125.15 N against 119.50 N for machine A, a difference of 5.65 N.",
+     "enReference": "The result is clear: machine B averages 125.15 N against 119.50 N for machine A, a difference of 5.65 N."
+    },
+    {
+     "index": 2,
+     "id": "M3L4-S07-SC2",
+     "at": 15.3,
+     "duration": 16.9,
+     "visual": "interval-band",
+     "visualParams": {
+      "center": 5.65,
+      "low": 4.73,
+      "high": 6.57,
+      "zero": true
+     },
+     "caption": "t = 12.38 · p < 0.0001 · CI 4.73 ถึง 6.57",
+     "ttsCleanTh": "ค่า ที สูงถึง สิบสองจุดสามแปดและ พีแวลู ต่ำกว่า ศูนย์จุดศูนย์ศูนย์ศูนย์หนึ่งแถมช่วงความเชื่อมั่น เก้าสิบห้าเปอร์เซ็นต์ ของผลต่างอยู่ที่ สี่จุดเจ็ดสามถึง หกจุดห้าเจ็ดนิวตัน ไม่คร่อมศูนย์เลย",
+     "displayScriptTh": "t = 12.38 · p < 0.0001 · CI 4.73 ถึง 6.57\nThe t value is 12.38 and p is below 0.0001, and the 95 percent confidence interval for the difference runs from 4.73 to 6.57 N, which does not cross zero.",
+     "enReference": "The t value is 12.38 and p is below 0.0001, and the 95 percent confidence interval for the difference runs from 4.73 to 6.57 N, which does not cross zero."
+    },
+    {
+     "index": 3,
+     "id": "M3L4-S07-SC3",
+     "at": 32.2,
+     "duration": 6.1,
+     "visual": "pair-cards",
+     "visualParams": {
+      "items": [
+       {
+        "title": "ต่างจริง",
+        "body": "CI ไม่คร่อมศูนย์",
+        "tone": "rose"
+       },
+       {
+        "title": "สรุป",
+        "body": "B แรงดึงเฉลี่ยสูงกว่า",
+        "tone": "sky"
+       }
+      ]
+     },
+     "caption": "สรุป: B สูงกว่าอย่างมีนัยสำคัญ",
+     "ttsCleanTh": "สรุปได้ว่า ชิ้นงานจากเครื่อง บี มีแรงดึงเฉลี่ยสูงกว่าอย่างมีนัยสำคัญ",
+     "displayScriptTh": "สรุป: B สูงกว่าอย่างมีนัยสำคัญ\nSo we conclude the parts from machine B have a significantly higher mean pull strength.",
+     "enReference": "So we conclude the parts from machine B have a significantly higher mean pull strength."
+    }
+   ]
+  },
+  {
+   "screenId": "M3L4-S08",
+   "title": "Practical Summary & Bridge to Module 4",
+   "titleTh": "สรุปใช้งานจริง และต่อไปโมดูล 4",
+   "scenes": [
+    {
+     "index": 1,
+     "id": "M3L4-S08-SC1",
+     "at": 0.0,
+     "duration": 6.3,
+     "visual": "checklist-rows",
+     "visualParams": {
+      "items": [
+       {
+        "label": "เลือกการทดสอบถูก",
+        "state": "ok"
+       },
+       {
+        "label": "อ่าน t และ p",
+        "state": "ok"
+       },
+       {
+        "label": "ประเมิน CI",
+        "state": "ok"
+       }
+      ]
+     },
+     "caption": "คุณเทียบเครื่องจักรและดู CI ได้แล้ว",
+     "ttsCleanTh": "ยอดเยี่ยม ตอนนี้คุณเทียบเครื่องจักรและประเมินช่วงความเชื่อมั่นเป็นแล้ว",
+     "displayScriptTh": "คุณเทียบเครื่องจักรและดู CI ได้แล้ว\nExcellent. You can now compare machines and assess confidence intervals.",
+     "enReference": "Excellent. You can now compare machines and assess confidence intervals."
+    },
+    {
+     "index": 2,
+     "id": "M3L4-S08-SC2",
+     "at": 6.3,
+     "duration": 10.6,
+     "visual": "big-number",
+     "visualParams": {
+      "value": "Cpk",
+      "label": "โมดูล 4: Process Capability"
+     },
+     "caption": "โมดูลหน้า: Process Capability เทียบสเปกลูกค้า",
+     "ttsCleanTh": ", ใน โมดูลหน้า เราจะไปดูกันว่ากระบวนการที่เรามีอยู่นั้น เก่งพอ เทียบกับ สเปก ลูกค้าหรือไม่ ในเรื่อง โพรเซส คาพาบิลิตี้",
+     "displayScriptTh": "โมดูลหน้า: Process Capability เทียบสเปกลูกค้า\nNext module we look at whether the process is good enough against the customer specification, in process capability.",
+     "enReference": "Next module we look at whether the process is good enough against the customer specification, in process capability."
+    }
+   ]
+  }
+ ]
+}

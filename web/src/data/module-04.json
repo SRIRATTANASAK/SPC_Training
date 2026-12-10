@@ -2,7 +2,7 @@
   "moduleId": "M4",
   "moduleTitle": "Process Variation and Capability",
   "moduleTitleTh": "จุดเชื่อมก่อนเข้า SPC",
-  "totalScreens": 25,
+  "totalScreens": 27,
   "lessons": [
     {
       "id": "M4-L1",
@@ -47,39 +47,101 @@
       "screens": [
         "M4L4-S01",
         "M4L4-S02",
+        "M4L4-S03",
         "M4L4-S04",
         "M4L4-S05",
         "M4L4-S06",
+        "M4L4-S07",
         "M4L4-S08"
       ]
     }
   ],
   "screens": [
     {
-      "index": 0,
+      "index": 1,
       "screenId": "M4L1-S01",
       "lessonId": "M4-L1",
       "lessonTitle": "Understanding Process Variation — VOP vs VOC",
       "title": "Welcome & Capability Bridge (\"Stable ≠ Capable!\")",
-      "markdown": "- **จุดเชื่อมก่อนเข้า SPC:** กระบวนการที่ \"นิ่ง/เสถียร (Stable)\" ไม่ได้แปลว่า \"ได้ตามสเปกลูกค้า (Capable)\" เสมอไป!\n- **วัตถุประสงค์การเรียนรู้ประจำ Module 4:**\n 1. แยกแยะ **Voice of Process (VOP)** ออกจาก **Voice of Customer (VOC)**\n 2. เข้าใจ **USL, LSL, Target** ทั้งแบบ 2 ด้าน (Bilateral) และ 1 ด้าน (Unilateral)\n 3. คำนวณและตีความ **$C_p, C_{pk}, P_p, P_{pk}$** พร้อมวินิจฉัยความต่างของ $\\hat{\\sigma}_{\\text{within}}$ กับ $s_{\\text{overall}}$\n 4. ใช้เกณฑ์ผ่านของโรงงานตามอุตสาหกรรม (ยานยนต์/งานทั่วไป: Cpk แบบ AIAG ≥ 1.67 · เซมิคอนดักเตอร์/อิเล็กทรอนิกส์: Cpk แบบ JEDEC ≥ 1.50) ในการตรวจรับและ Release กระบวนการ และเข้าใจนิยาม σ ของ **JEDEC `JESD557C`**",
+      "markdown": "- **จุดเชื่อมก่อนเข้า SPC:** กระบวนการที่ \"นิ่ง/เสถียร (Stable)\" ไม่ได้แปลว่า \"ได้ตามสเปกลูกค้า (Capable)\" เสมอไป!\n- **วัตถุประสงค์การเรียนรู้ประจำ Module 4:**\n  1. แยกแยะ **Voice of Process (VOP)** ออกจาก **Voice of Customer (VOC)**\n  2. เข้าใจ **USL, LSL, Target** ทั้งแบบ 2 ด้าน (Bilateral) และ 1 ด้าน (Unilateral)\n  3. คำนวณและตีความ **$C_p, C_{pk}, P_p, P_{pk}$** พร้อมวินิจฉัยความต่างของ $\\hat{\\sigma}_{\\text{within}}$ กับ $s_{\\text{overall}}$\n  4. ใช้เกณฑ์ผ่านของโรงงานตามอุตสาหกรรม (ยานยนต์/งานทั่วไป: Cpk แบบ AIAG ≥ 1.67 · เซมิคอนดักเตอร์/อิเล็กทรอนิกส์: Cpk แบบ JEDEC ≥ 1.50) ในการตรวจรับและ Release กระบวนการ และเข้าใจนิยาม σ ของ **JEDEC `JESD557C`**",
       "interactiveIds": [],
       "assetIds": [
-        "AST-M4-001"
+        "AST-M4-001",
+        "AST-M4-002"
       ],
       "voiceover": {
         "audioId": "AUD-M4L1-S01",
         "audioFile": "/audio/module-04/AUD-M4L1-S01.mp3",
         "duration": "25 sec",
         "displayScriptTh": "ยินดีต้อนรับเข้าสู่ Module ที่ 4 เรื่อง Process Variation and Capability จุดเชื่อมสำคัญก่อนเข้าสู่ SPC หลายคนเข้าใจผิดว่าถ้าเครื่องจักรเดินนิ่งดีแล้ว ชิ้นงานต้องผ่านสเปกหมดแน่นอน ความจริงคือ เสถียร ไม่ได้แปลว่า เก่งพอ! มาเรียนรู้วิธีวัดความสามารถกระบวนการเทียบกับสเปกลูกค้ากัน",
-        "ttsCleanTh": "ยินดีต้อนรับเข้าสู่ โมดูลที่ สี่ เรื่อง โพรเซส แวริเอชั่น แอนด์ คาพาบิลิตี้ จุดเชื่อมสำคัญก่อนเข้าสู่ เอสพีซี, หลายคนเข้าใจผิดว่าถ้าเครื่องจักรเดินนิ่งดีแล้ว ชิ้นงานต้องผ่านสเปกหมดแน่นอน, ความจริงคือ เสถียร ไม่ได้แปลว่า เก่งพอ, มาเรียนรู้วิธีวัดความสามารถกระบวนการเทียบกับสเปกลูกค้ากัน.",
-        "enReference": "Welcome to Module 4: Process Variation and Capability. Remember a vital truth: a stable process is not automatically capable of meeting customer specifications.",
-        "displayTh": "ยินดีต้อนรับเข้าสู่ โมดูลที่ สี่ เรื่อง โพรเซส แวริเอชั่น แอนด์ คาพาบิลิตี้ จุดเชื่อมสำคัญก่อนเข้าสู่ เอสพีซี, หลายคนเข้าใจผิดว่าถ้าเครื่องจักรเดินนิ่งดีแล้ว ชิ้นงานต้องผ่านสเปกหมดแน่นอน, ความจริงคือ เสถียร ไม่ได้แปลว่า เก่งพอ, มาเรียนรู้วิธีวัดความสามารถกระบวนการเทียบกับสเปกลูกค้ากัน"
+        "ttsCleanTh": "ยินดีต้อนรับเข้าสู่ โมดูลที่ 4 เรื่อง โพรเซส แวริเอชั่น แอนด์ คาพาบิลิตี้ จุดเชื่อมสำคัญก่อนเข้าสู่ เอสพีซี, หลายคนเข้าใจผิดว่าถ้าเครื่องจักรเดินนิ่งดีแล้ว ชิ้นงานต้องผ่านสเปกหมดแน่นอน, ความจริงคือ เสถียร ไม่ได้แปลว่า เก่งพอ, มาเรียนรู้วิธีวัดความสามารถกระบวนการเทียบกับสเปกลูกค้ากัน",
+        "enReference": "Welcome to Module 4: Process Variation and Capability. Remember a vital truth: a stable process is not automatically capable of meeting customer specifications."
       },
       "prevScreenId": null,
-      "nextScreenId": "M4L1-S02"
+      "nextScreenId": "M4L1-S02",
+      "scenes": [
+        {
+          "index": 1,
+          "id": "M4L1-S01-SC1",
+          "at": 0.0,
+          "duration": 9.1,
+          "visual": "big-number",
+          "visualParams": {
+            "value": "M4",
+            "label": "Variation & Capability"
+          },
+          "caption": "โมดูล 4: ความผันผวนและความสามารถ",
+          "ttsCleanTh": "ยินดีต้อนรับเข้าสู่ โมดูลที่ สี่ เรื่อง โพรเซส แวริเอชั่น แอนด์ คาพาบิลิตี้ จุดเชื่อมสำคัญก่อนเข้าสู่",
+          "displayScriptTh": "โมดูล 4: ความผันผวนและความสามารถ\nWelcome to module four: process variation and capability, the bridge into SPC.",
+          "enReference": "Welcome to module four: process variation and capability, the bridge into SPC."
+        },
+        {
+          "index": 2,
+          "id": "M4L1-S01-SC2",
+          "at": 9.1,
+          "duration": 7.6,
+          "visual": "pair-cards",
+          "visualParams": {
+            "items": [
+              {
+                "title": "เครื่องเดินนิ่ง",
+                "body": "ค่าคงที่ สม่ำเสมอ",
+                "tone": "sky"
+              },
+              {
+                "title": "แต่ยังหลุดสเปกได้",
+                "body": "ถ้าค่ากลางไม่ตรงเป้า",
+                "tone": "rose"
+              }
+            ]
+          },
+          "caption": "เข้าใจผิด: เครื่องนิ่ง = ผ่านสเปกหมด",
+          "ttsCleanTh": "เอสพีซี, หลายคนเข้าใจผิดว่าถ้าเครื่องจักรเดินนิ่งดีแล้ว ชิ้นงานต้องผ่านสเปกหมดแน่นอน",
+          "displayScriptTh": "เข้าใจผิด: เครื่องนิ่ง = ผ่านสเปกหมด\nMany people believe that a machine running steadily must produce every part inside spec.",
+          "enReference": "Many people believe that a machine running steadily must produce every part inside spec."
+        },
+        {
+          "index": 3,
+          "id": "M4L1-S01-SC3",
+          "at": 16.7,
+          "duration": 9.0,
+          "visual": "curve-with-spec",
+          "visualParams": {
+            "mean": 0.9,
+            "sd": 0.35,
+            "lsl": -1,
+            "usl": 1,
+            "target": 0
+          },
+          "caption": "เสถียร ไม่ได้แปลว่า เก่งพอ",
+          "ttsCleanTh": ", ความจริงคือ เสถียร ไม่ได้แปลว่า เก่งพอ, มาเรียนรู้วิธีวัดความสามารถกระบวนการเทียบกับสเปกลูกค้ากัน.",
+          "displayScriptTh": "เสถียร ไม่ได้แปลว่า เก่งพอ\nThe truth is that stable does not mean capable, so we learn to measure process capability against the customer specification.",
+          "enReference": "The truth is that stable does not mean capable, so we learn to measure process capability against the customer specification."
+        }
+      ]
     },
     {
-      "index": 1,
+      "index": 2,
       "screenId": "M4L1-S02",
       "lessonId": "M4-L1",
       "lessonTitle": "Understanding Process Variation — VOP vs VOC",
@@ -94,15 +156,81 @@
         "audioFile": "/audio/module-04/AUD-M4L1-S02.mp3",
         "duration": "30 sec",
         "displayScriptTh": "สิ่งแรกที่ต้องรู้จักคือ Voice of Process หรือ VOP มันคือเสียงจริงของเครื่องจักรว่าผลิตชิ้นงานออกมาได้หน้าตาแบบไหน มีค่าเฉลี่ยตรงไหน และแกว่งกว้างแค่ไหน โดยปกติใช้ช่วง 6 ซิกม่า ($\\pm 3\\sigma$) ซึ่งครอบคลุมชิ้นงาน 99.73% เป็นตัวแทนความสามารถจริงของเครื่องจักร",
-        "ttsCleanTh": "สิ่งแรกที่ต้องรู้จักคือ วอยซ์ ออฟ โพรเซส หรือ วีโอพี, มันคือเสียงจริงของเครื่องจักรว่าผลิตชิ้นงานออกมาได้หน้าตาแบบไหน มีค่าเฉลี่ยตรงไหน และแกว่งกว้างแค่ไหน โดยปกติใช้ช่วง หก ซิกม่า ซึ่งครอบคลุมชิ้นงาน เก้าเก้าจุดเจ็ดสาม เปอร์เซ็นต์ เป็นตัวแทนความสามารถจริงของเครื่องจักร.",
-        "enReference": "The Voice of Process represents actual manufacturing performance—defined by process centering and its natural six-sigma spread covering 99.73% of output.",
-        "displayTh": "สิ่งแรกที่ต้องรู้จักคือ วอยซ์ ออฟ โพรเซส หรือ วีโอพี, มันคือเสียงจริงของเครื่องจักรว่าผลิตชิ้นงานออกมาได้หน้าตาแบบไหน มีค่าเฉลี่ยตรงไหน และแกว่งกว้างแค่ไหน โดยปกติใช้ช่วง หก ซิกม่า ซึ่งครอบคลุมชิ้นงาน เก้าเก้าจุดเจ็ดสาม เปอร์เซ็นต์ เป็นตัวแทนความสามารถจริงของเครื่องจักร"
+        "ttsCleanTh": "สิ่งแรกที่ต้องรู้จักคือ วอยซ์ ออฟ โพรเซส หรือ วีโอพี, มันคือเสียงจริงของเครื่องจักรว่าผลิตชิ้นงานออกมาได้หน้าตาแบบไหน มีค่าเฉลี่ยตรงไหน และแกว่งกว้างแค่ไหน โดยปกติใช้ช่วง 6 ซิกม่า ซึ่งครอบคลุมชิ้นงาน 99.73 เปอร์เซ็นต์ เป็นตัวแทนความสามารถจริงของเครื่องจักร",
+        "enReference": "The Voice of Process represents actual manufacturing performance—defined by process centering and its natural six-sigma spread covering 99.73% of output."
       },
       "prevScreenId": "M4L1-S01",
-      "nextScreenId": "M4L1-S03"
+      "nextScreenId": "M4L1-S03",
+      "scenes": [
+        {
+          "index": 1,
+          "id": "M4L1-S02-SC1",
+          "at": 0.0,
+          "duration": 4.7,
+          "visual": "big-number",
+          "visualParams": {
+            "value": "VOP",
+            "label": "Voice of Process"
+          },
+          "caption": "VOP = เสียงของเครื่องจักร",
+          "ttsCleanTh": "สิ่งแรกที่ต้องรู้จักคือ วอยซ์ ออฟ โพรเซส หรือ วีโอพี",
+          "displayScriptTh": "VOP = เสียงของเครื่องจักร\nThe first thing to know is the Voice of Process, VOP.",
+          "enReference": "The first thing to know is the Voice of Process, VOP."
+        },
+        {
+          "index": 2,
+          "id": "M4L1-S02-SC2",
+          "at": 4.7,
+          "duration": 9.3,
+          "visual": "curve-with-spec",
+          "visualParams": {
+            "mean": 0,
+            "sd": 1
+          },
+          "caption": "ดูค่าเฉลี่ย + ความกว้างที่แกว่ง",
+          "ttsCleanTh": ", มันคือเสียงจริงของเครื่องจักรว่าผลิตชิ้นงานออกมาได้หน้าตาแบบไหน มีค่าเฉลี่ยตรงไหน และแกว่งกว้างแค่ไหน",
+          "displayScriptTh": "ดูค่าเฉลี่ย + ความกว้างที่แกว่ง\nIt is the real voice of the machine: where the average sits and how wide it swings.",
+          "enReference": "It is the real voice of the machine: where the average sits and how wide it swings."
+        },
+        {
+          "index": 3,
+          "id": "M4L1-S02-SC3",
+          "at": 14.0,
+          "duration": 10.3,
+          "visual": "dist-areas",
+          "visualParams": {
+            "curve": {
+              "mean": 0,
+              "sd": 1
+            },
+            "shades": [
+              {
+                "from": -3,
+                "to": 3,
+                "tone": "sky",
+                "label": "6 sigma = 99.73%"
+              }
+            ],
+            "marks": [
+              {
+                "x": -3,
+                "label": "-3s"
+              },
+              {
+                "x": 3,
+                "label": "+3s"
+              }
+            ]
+          },
+          "caption": "6 ซิกม่า ครอบคลุม 99.73% ของชิ้นงาน",
+          "ttsCleanTh": "โดยปกติใช้ช่วง หก ซิกม่า ซึ่งครอบคลุมชิ้นงาน เก้าเก้าจุดเจ็ดสาม เปอร์เซ็นต์ เป็นตัวแทนความสามารถจริงของเครื่องจักร.",
+          "displayScriptTh": "6 ซิกม่า ครอบคลุม 99.73% ของชิ้นงาน\nWe normally use the six sigma spread, which covers 99.73 percent of the parts, as the true capability of the machine.",
+          "enReference": "We normally use the six sigma spread, which covers 99.73 percent of the parts, as the true capability of the machine."
+        }
+      ]
     },
     {
-      "index": 2,
+      "index": 3,
       "screenId": "M4L1-S03",
       "lessonId": "M4-L1",
       "lessonTitle": "Understanding Process Variation — VOP vs VOC",
@@ -117,15 +245,82 @@
         "audioFile": "/audio/module-04/AUD-M4L1-S03.mp3",
         "duration": "30 sec",
         "displayScriptTh": "ฝั่งตรงข้ามคือ Voice of Customer หรือ VOC นี่คือขอบเขตความต้องการของลูกค้าและแบบวิศวกรรม ได้แก่ Target, USL และ LSL จำไว้เสมอว่า VOP เป็นของเครื่องจักร ส่วน VOC เป็นของลูกค้า ห้ามเอาเส้นสเปกลูกค้าไปตั้งเป็น Control Limit บนกราฟ SPC เด็ดขาด",
-        "ttsCleanTh": "ฝั่งตรงข้ามคือ วอยซ์ ออฟ คัสโตเมอร์ หรือ วีโอซี, นี่คือขอบเขตความต้องการของลูกค้าและแบบวิศวกรรม ได้แก่ ทาร์เก็ต ยูเอสแอล และ แอลเอสแอล, จำไว้เสมอว่า วีโอพี เป็นของเครื่องจักร ส่วน วีโอซี เป็นของลูกค้า ห้ามเอาเส้นสเปกลูกค้าไปตั้งเป็น คอนโทรล ลิมิต บนกราฟ เอสพีซี เด็ดขาด.",
-        "enReference": "The Voice of Customer defines engineering tolerances—Target, USL, and LSL. VOP and VOC are separate voices and must never be confused on control charts.",
-        "displayTh": "ฝั่งตรงข้ามคือ วอยซ์ ออฟ คัสโตเมอร์ หรือ วีโอซี, นี่คือขอบเขตความต้องการของลูกค้าและแบบวิศวกรรม ได้แก่ ทาร์เก็ต ยูเอสแอล และ แอลเอสแอล, จำไว้เสมอว่า วีโอพี เป็นของเครื่องจักร ส่วน วีโอซี เป็นของลูกค้า ห้ามเอาเส้นสเปกลูกค้าไปตั้งเป็น คอนโทรล ลิมิต บนกราฟ เอสพีซี เด็ดขาด"
+        "ttsCleanTh": "ฝั่งตรงข้ามคือ วอยซ์ ออฟ คัสโตเมอร์ หรือ วีโอซี, นี่คือขอบเขตความต้องการของลูกค้าและแบบวิศวกรรม ได้แก่ ทาร์เก็ต ยูเอสแอล และ แอลเอสแอล, จำไว้เสมอว่า วีโอพี เป็นของเครื่องจักร ส่วน วีโอซี เป็นของลูกค้า ห้ามเอาเส้นสเปกลูกค้าไปตั้งเป็น คอนโทรล ลิมิต บนกราฟ เอสพีซี เด็ดขาด",
+        "enReference": "The Voice of Customer defines engineering tolerances—Target, USL, and LSL. VOP and VOC are separate voices and must never be confused on control charts."
       },
       "prevScreenId": "M4L1-S02",
-      "nextScreenId": "M4L1-S04"
+      "nextScreenId": "M4L1-S04",
+      "scenes": [
+        {
+          "index": 1,
+          "id": "M4L1-S03-SC1",
+          "at": 0.0,
+          "duration": 4.3,
+          "visual": "curve-with-spec",
+          "visualParams": {
+            "mean": 0,
+            "sd": 1,
+            "lsl": -1,
+            "usl": 1,
+            "target": 0
+          },
+          "caption": "VOC = ของลูกค้า: Target, USL, LSL",
+          "ttsCleanTh": "ฝั่งตรงข้ามคือ วอยซ์ ออฟ คัสโตเมอร์ หรือ วีโอซี",
+          "displayScriptTh": "VOC = ของลูกค้า: Target, USL, LSL\nOn the other side is the Voice of Customer, VOC: the customer and engineering requirement, which are the target, the USL and the LSL.",
+          "enReference": "On the other side is the Voice of Customer, VOC: the customer and engineering requirement, which are the target, the USL and the LSL."
+        },
+        {
+          "index": 2,
+          "id": "M4L1-S03-SC2",
+          "at": 4.3,
+          "duration": 7.8,
+          "visual": "pair-cards",
+          "visualParams": {
+            "items": [
+              {
+                "title": "VOP",
+                "body": "ของเครื่องจักร",
+                "tone": "sky"
+              },
+              {
+                "title": "VOC",
+                "body": "ของลูกค้า",
+                "tone": "amber"
+              }
+            ]
+          },
+          "caption": "VOP = เครื่องจักร · VOC = ลูกค้า",
+          "ttsCleanTh": ", นี่คือขอบเขตความต้องการของลูกค้าและแบบวิศวกรรม ได้แก่ ทาร์เก็ต ยูเอสแอล และ แอลเอสแอล",
+          "displayScriptTh": "VOP = เครื่องจักร · VOC = ลูกค้า\nAlways remember the VOP belongs to the machine and the VOC belongs to the customer.",
+          "enReference": "Always remember the VOP belongs to the machine and the VOC belongs to the customer."
+        },
+        {
+          "index": 3,
+          "id": "M4L1-S03-SC3",
+          "at": 12.1,
+          "duration": 12.2,
+          "visual": "checklist-rows",
+          "visualParams": {
+            "items": [
+              {
+                "label": "เส้นสเปกลูกค้า → ใช้ตัดสินชิ้นงาน",
+                "state": "ok"
+              },
+              {
+                "label": "เอาไปตั้งเป็น Control Limit → ผิด",
+                "state": "fail"
+              }
+            ]
+          },
+          "caption": "ห้ามเอาเส้นสเปกไปตั้งเป็น Control Limit",
+          "ttsCleanTh": ", จำไว้เสมอว่า วีโอพี เป็นของเครื่องจักร ส่วน วีโอซี เป็นของลูกค้า ห้ามเอาเส้นสเปกลูกค้าไปตั้งเป็น คอนโทรล ลิมิต บนกราฟ เอสพีซี เด็ดขาด.",
+          "displayScriptTh": "ห้ามเอาเส้นสเปกไปตั้งเป็น Control Limit\nNever put the customer specification lines on an SPC chart as control limits.",
+          "enReference": "Never put the customer specification lines on an SPC chart as control limits."
+        }
+      ]
     },
     {
-      "index": 3,
+      "index": 4,
       "screenId": "M4L1-S04",
       "lessonId": "M4-L1",
       "lessonTitle": "Understanding Process Variation — VOP vs VOC",
@@ -140,20 +335,146 @@
         "audioFile": "/audio/module-04/AUD-M4L1-S04.mp3",
         "duration": "45 sec",
         "displayScriptTh": "เมื่อนำความเสถียรมาประกบกับความสามารถ เราจะได้ 4 สถานะของโรงงาน ช่องที่เราอยากอยู่คือ เสถียรและเก่งพอ (Ideal State) ถ้าเสถียรแต่กว้างเกินสเปก จะผลิตของเสียอย่างสม่ำเสมอ ต้องแก้ที่ระบบ แต่ถ้า ไม่เสถียร ต่อให้วันนี้โชคดีไม่หลุดสเปก พรุ่งนี้ก็หลุดได้ทุกเมื่อ ต้องแก้ความเสถียรก่อนเสมอ!",
-        "ttsCleanTh": "เมื่อนำความเสถียรมาประกบกับความสามารถ เราจะได้ สี่ สถานะของโรงงาน, ช่องที่เราอยากอยู่คือ เสถียรและเก่งพอ หรือ ไอเดียล สเตท, ถ้าเสถียรแต่กว้างเกินสเปก จะผลิตของเสียอย่างสม่ำเสมอ ต้องแก้ที่ระบบ, แต่ถ้าไม่เสถียร ต่อให้วันนี้โชคดีไม่หลุดสเปก พรุ่งนี้ก็หลุดได้ทุกเมื่อ ต้องแก้ความเสถียรก่อนเสมอ.",
-        "enReference": "Combining stability and capability yields four states. Only a stable, capable process is ideal; an unstable process must always be stabilized before claiming capability.",
-        "displayTh": "เมื่อนำความเสถียรมาประกบกับความสามารถ เราจะได้ สี่ สถานะของโรงงาน, ช่องที่เราอยากอยู่คือ เสถียรและเก่งพอ หรือ ไอเดียล สเตท, ถ้าเสถียรแต่กว้างเกินสเปก จะผลิตของเสียอย่างสม่ำเสมอ ต้องแก้ที่ระบบ, แต่ถ้าไม่เสถียร ต่อให้วันนี้โชคดีไม่หลุดสเปก พรุ่งนี้ก็หลุดได้ทุกเมื่อ ต้องแก้ความเสถียรก่อนเสมอ"
+        "ttsCleanTh": "เมื่อนำความเสถียรมาประกบกับความสามารถ เราจะได้ 4 สถานะของโรงงาน, ช่องที่เราอยากอยู่คือ เสถียรและเก่งพอ หรือ ไอเดียล สเตท, ถ้าเสถียรแต่กว้างเกินสเปก จะผลิตของเสียอย่างสม่ำเสมอ ต้องแก้ที่ระบบ, แต่ถ้าไม่เสถียร ต่อให้วันนี้โชคดีไม่หลุดสเปก พรุ่งนี้ก็หลุดได้ทุกเมื่อ ต้องแก้ความเสถียรก่อนเสมอ",
+        "enReference": "Combining stability and capability yields four states. Only a stable, capable process is ideal; an unstable process must always be stabilized before claiming capability."
       },
       "prevScreenId": "M4L1-S03",
-      "nextScreenId": "M4L1-S05"
+      "nextScreenId": "M4L1-S05",
+      "scenes": [
+        {
+          "index": 1,
+          "id": "M4L1-S04-SC1",
+          "at": 0.0,
+          "duration": 5.9,
+          "visual": "quadrant-matrix",
+          "visualParams": {
+            "xLabel": "ความเสถียร",
+            "yLabel": "ความสามารถ",
+            "cells": [
+              {
+                "x": 0,
+                "y": 1,
+                "label": "เก่ง แต่ไม่เสถียร",
+                "tone": "amber"
+              },
+              {
+                "x": 1,
+                "y": 1,
+                "label": "Ideal",
+                "tone": "sky"
+              },
+              {
+                "x": 0,
+                "y": 0,
+                "label": "แย่ทั้งคู่",
+                "tone": "slate"
+              },
+              {
+                "x": 1,
+                "y": 0,
+                "label": "เสถียร แต่อว้าง",
+                "tone": "rose"
+              }
+            ]
+          },
+          "caption": "4 สถานะ: เสถียร × เก่งพอ",
+          "ttsCleanTh": "เมื่อนำความเสถียรมาประกบกับความสามารถ เราจะได้ สี่ สถานะของโรงงาน",
+          "displayScriptTh": "4 สถานะ: เสถียร × เก่งพอ\nWhen we cross stability with capability we get four states of a plant.",
+          "enReference": "When we cross stability with capability we get four states of a plant."
+        },
+        {
+          "index": 2,
+          "id": "M4L1-S04-SC2",
+          "at": 5.9,
+          "duration": 5.1,
+          "visual": "quadrant-matrix",
+          "visualParams": {
+            "xLabel": "ความเสถียร",
+            "yLabel": "ความสามารถ",
+            "highlight": "Ideal",
+            "cells": [
+              {
+                "x": 0,
+                "y": 1,
+                "label": "เก่ง แต่ไม่เสถียร",
+                "tone": "amber"
+              },
+              {
+                "x": 1,
+                "y": 1,
+                "label": "Ideal",
+                "tone": "sky"
+              },
+              {
+                "x": 0,
+                "y": 0,
+                "label": "แย่ทั้งคู่",
+                "tone": "slate"
+              },
+              {
+                "x": 1,
+                "y": 0,
+                "label": "เสถียร แต่อว้าง",
+                "tone": "rose"
+              }
+            ]
+          },
+          "caption": "เป้าหมาย: Ideal = เสถียร + เก่งพอ",
+          "ttsCleanTh": ", ช่องที่เราอยากอยู่คือ เสถียรและเก่งพอ หรือ ไอเดียล สเตท",
+          "displayScriptTh": "เป้าหมาย: Ideal = เสถียร + เก่งพอ\nThe box we want is stable and capable, the ideal state.",
+          "enReference": "The box we want is stable and capable, the ideal state."
+        },
+        {
+          "index": 3,
+          "id": "M4L1-S04-SC3",
+          "at": 11.0,
+          "duration": 15.1,
+          "visual": "quadrant-matrix",
+          "visualParams": {
+            "xLabel": "ความเสถียร",
+            "yLabel": "ความสามารถ",
+            "highlight": "เสถียร แต่อว้าง",
+            "cells": [
+              {
+                "x": 0,
+                "y": 1,
+                "label": "เก่ง แต่ไม่เสถียร",
+                "tone": "amber"
+              },
+              {
+                "x": 1,
+                "y": 1,
+                "label": "Ideal",
+                "tone": "sky"
+              },
+              {
+                "x": 0,
+                "y": 0,
+                "label": "แย่ทั้งคู่",
+                "tone": "slate"
+              },
+              {
+                "x": 1,
+                "y": 0,
+                "label": "เสถียร แต่อว้าง",
+                "tone": "rose"
+              }
+            ]
+          },
+          "caption": "เสถียรแต่อว้าง → แก้ระบบ · ไม่เสถียร → แก้เสถียรก่อน",
+          "ttsCleanTh": ", ถ้าเสถียรแต่กว้างเกินสเปก จะผลิตของเสียอย่างสม่ำเสมอ ต้องแก้ที่ระบบ, แต่ถ้าไม่เสถียร ต่อให้วันนี้โชคดีไม่หลุดสเปก พรุ่งนี้ก็หลุดได้ทุกเมื่อ ต้องแก้ความเสถียรก่อนเสมอ.",
+          "displayScriptTh": "เสถียรแต่อว้าง → แก้ระบบ · ไม่เสถียร → แก้เสถียรก่อน\nIf it is stable but too wide it makes scrap consistently and the system needs fixing. If it is unstable, even a lucky day inside spec can fail tomorrow, so fix stability first.",
+          "enReference": "If it is stable but too wide it makes scrap consistently and the system needs fixing. If it is unstable, even a lucky day inside spec can fail tomorrow, so fix stability first."
+        }
+      ]
     },
     {
-      "index": 4,
+      "index": 5,
       "screenId": "M4L1-S05",
       "lessonId": "M4-L1",
       "lessonTitle": "Understanding Process Variation — VOP vs VOC",
       "title": "Lesson 1 Knowledge Check (`KC-M4-L1`)",
-      "markdown": "- ทบทวน 2 ข้อ (`M4-Q001`, `M4-Q006`)",
+      "markdown": "- ทบทวน 2 ข้อ (`M4-Q001`, `M4-Q006`) จาก [06_assessment_bank.md](06_assessment_bank.md)",
       "interactiveIds": [],
       "assetIds": [],
       "voiceover": {
@@ -161,15 +482,14 @@
         "audioFile": "/audio/module-04/AUD-M4L1-S05.mp3",
         "duration": "20 sec",
         "displayScriptTh": "เช็คความเข้าใจเรื่อง VOP กับ VOC และสถานะ 4 ช่องด้วยคำถาม 2 ข้อ",
-        "ttsCleanTh": "เช็คความเข้าใจเรื่อง วีโอพี กับ วีโอซี และสถานะ สี่ ช่องด้วยคำถาม สอง ข้อ.",
-        "enReference": "Complete these two check questions on Voice of Process versus Voice of Customer. ---",
-        "displayTh": "เช็คความเข้าใจเรื่อง วีโอพี กับ วีโอซี และสถานะ สี่ ช่องด้วยคำถาม สอง ข้อ"
+        "ttsCleanTh": "เช็คความเข้าใจเรื่อง วีโอพี กับ วีโอซี และสถานะ 4 ช่องด้วยคำถาม 2 ข้อ",
+        "enReference": "Complete these two check questions on Voice of Process versus Voice of Customer. ---"
       },
       "prevScreenId": "M4L1-S04",
       "nextScreenId": "M4L2-S01"
     },
     {
-      "index": 5,
+      "index": 6,
       "screenId": "M4L2-S01",
       "lessonId": "M4-L2",
       "lessonTitle": "Specification vs Process",
@@ -184,20 +504,89 @@
         "audioFile": "/audio/module-04/AUD-M4L2-S01.mp3",
         "duration": "35 sec",
         "displayScriptTh": "ในอดีตเรามักคิดแบบ Goalpost ว่า \"ขอแค่ไม่หลุดเส้น USL กับ LSL ก็ถือว่าดีเหมือนกันหมด\" แต่ Taguchi Loss Function สอนเราว่า ยิ่งชิ้นงานขยับห่างจาก Target มากเท่าไร คุณภาพก็ยิ่งเสื่อมลงและเกิดความสูญเสียมากขึ้นเท่านั้น เป้าหมายวิศวกรรมยุคใหม่จึงต้อง เกาะ Target และบีบการกระจายให้แคบที่สุด",
-        "ttsCleanTh": "ในอดีตเรามักคิดแบบ โกลโพสต์ ว่า ขอแค่ไม่หลุดเส้น ยูเอสแอล กับ แอลเอสแอล ก็ถือว่าดีเหมือนกันหมด, แต่ ทากุจิ ลอส ฟังก์ชั่น สอนเราว่า ยิ่งชิ้นงานขยับห่างจาก ทาร์เก็ต มากเท่าไร คุณภาพก็ยิ่งเสื่อมลงและเกิดความสูญเสียมากขึ้นเท่านั้น เป้าหมายวิศวกรรมยุคใหม่จึงต้อง เกาะ ทาร์เก็ต และบีบการกระจายให้แคบที่สุด.",
-        "enReference": "Unlike goalpost thinking, the Taguchi Loss Function shows quality loss grows quadratically as output drifts away from Target—driving on-target, minimum-variation manufacturing.",
-        "displayTh": "ในอดีตเรามักคิดแบบ โกลโพสต์ ว่า ขอแค่ไม่หลุดเส้น ยูเอสแอล กับ แอลเอสแอล ก็ถือว่าดีเหมือนกันหมด, แต่ ทากุจิ ลอส ฟังก์ชั่น สอนเราว่า ยิ่งชิ้นงานขยับห่างจาก ทาร์เก็ต มากเท่าไร คุณภาพก็ยิ่งเสื่อมลงและเกิดความสูญเสียมากขึ้นเท่านั้น เป้าหมายวิศวกรรมยุคใหม่จึงต้อง เกาะ ทาร์เก็ต และบีบการกระจายให้แคบที่สุด"
+        "ttsCleanTh": "ในอดีตเรามักคิดแบบ โกลโพสต์ ว่า ขอแค่ไม่หลุดเส้น ยูเอสแอล กับ แอลเอสแอล ก็ถือว่าดีเหมือนกันหมด, แต่ ทากุจิ ลอส ฟังก์ชั่น สอนเราว่า ยิ่งชิ้นงานขยับห่างจาก ทาร์เก็ต มากเท่าไร คุณภาพก็ยิ่งเสื่อมลงและเกิดความสูญเสียมากขึ้นเท่านั้น เป้าหมายวิศวกรรมยุคใหม่จึงต้อง เกาะ ทาร์เก็ต และบีบการกระจายให้แคบที่สุด",
+        "enReference": "Unlike goalpost thinking, the Taguchi Loss Function shows quality loss grows quadratically as output drifts away from Target—driving on-target, minimum-variation manufacturing."
       },
       "prevScreenId": "M4L1-S05",
-      "nextScreenId": "M4L2-S02"
+      "nextScreenId": "M4L2-S02",
+      "scenes": [
+        {
+          "index": 1,
+          "id": "M4L2-S01-SC1",
+          "at": 0.0,
+          "duration": 8.5,
+          "visual": "curve-with-spec",
+          "visualParams": {
+            "mean": 0,
+            "sd": 1,
+            "lsl": -1,
+            "usl": 1
+          },
+          "caption": "เดิม: ไม่หลุด USL/LSL ก็ถือว่าดี",
+          "ttsCleanTh": "ในอดีตเรามักคิดแบบ โกลโพสต์ ว่า ขอแค่ไม่หลุดเส้น ยูเอสแอล กับ แอลเอสแอล ก็ถือว่าดีเหมือนกันหมด",
+          "displayScriptTh": "เดิม: ไม่หลุด USL/LSL ก็ถือว่าดี\nIn the past we thought in goalpost terms: as long as the part stays inside USL and LSL it is equally good.",
+          "enReference": "In the past we thought in goalpost terms: as long as the part stays inside USL and LSL it is equally good."
+        },
+        {
+          "index": 2,
+          "id": "M4L2-S01-SC2",
+          "at": 8.5,
+          "duration": 11.8,
+          "visual": "scale-bars",
+          "visualParams": {
+            "bars": [
+              {
+                "label": "ใกล้ Target",
+                "value": "ขาดทุนน้อย",
+                "w": 12,
+                "tone": "sky"
+              },
+              {
+                "label": "กลางช่วง",
+                "value": "ขาดทุนกลาง",
+                "w": 48,
+                "tone": "amber"
+              },
+              {
+                "label": "ใกล้ขอบสเปก",
+                "value": "ขาดทุนมาก",
+                "w": 92,
+                "tone": "rose"
+              }
+            ]
+          },
+          "caption": "Taguchi: ยิ่งห่าง Target ยิ่งขาดทุน",
+          "ttsCleanTh": ", แต่ ทากุจิ ลอส ฟังก์ชั่น สอนเราว่า ยิ่งชิ้นงานขยับห่างจาก ทาร์เก็ต มากเท่าไร คุณภาพก็ยิ่งเสื่อมลงและเกิดความสูญเสียมากขึ้นเท่านั้น",
+          "displayScriptTh": "Taguchi: ยิ่งห่าง Target ยิ่งขาดทุน\nThe Taguchi loss function teaches that the further a part moves from the target, the more quality drops and the more loss is created.",
+          "enReference": "The Taguchi loss function teaches that the further a part moves from the target, the more quality drops and the more loss is created."
+        },
+        {
+          "index": 3,
+          "id": "M4L2-S01-SC3",
+          "at": 20.3,
+          "duration": 6.6,
+          "visual": "curve-with-spec",
+          "visualParams": {
+            "mean": 0,
+            "sd": 0.35,
+            "lsl": -1,
+            "usl": 1,
+            "target": 0
+          },
+          "caption": "เป้าใหม่: เกาะ Target + บีบการกระจาย",
+          "ttsCleanTh": "เป้าหมายวิศวกรรมยุคใหม่จึงต้อง เกาะ ทาร์เก็ต และบีบการกระจายให้แคบที่สุด.",
+          "displayScriptTh": "เป้าใหม่: เกาะ Target + บีบการกระจาย\nSo modern engineering aims to sit on the target and squeeze the spread as narrow as possible.",
+          "enReference": "So modern engineering aims to sit on the target and squeeze the spread as narrow as possible."
+        }
+      ]
     },
     {
-      "index": 6,
+      "index": 7,
       "screenId": "M4L2-S02",
       "lessonId": "M4-L2",
       "lessonTitle": "Specification vs Process",
       "title": "Bilateral (2-Sided) vs Unilateral (1-Sided) Specifications",
-      "markdown": "- **Two-Sided Spec (มีทั้ง LSL และ USL):**\n - **$C_p$** = ความกว้างสเปก ÷ $6\\sigma$ → บอกว่า \"แคบพอไหม\"\n - **$C_{pk}$** = ระยะถึงขอบที่ใกล้กว่า ÷ $3\\sigma$ → บอกว่า \"แคบพอไหม + อยู่กลางหรือไม่\"\n - **$C_{pk} \\le C_p$ เสมอ** (เท่ากันเมื่อ $\\mu$ อยู่กลางสเปกพอดี)\n- **One-Sided Spec — มีเฉพาะ LSL (ยิ่งมากยิ่งดี):**\n - **$C_{pl}$** = $(\\bar{x} - LSL) / 3\\sigma$ → วัดระยะห่างจาก**ขอบล่าง**\n - **$C_{pk} = C_{pl}$** เพราะมีขอบเดียว\n - ไม่มี **$C_p$** — ไม่มีขอบบนให้วัดความกว้างสเปก\n- **One-Sided Spec — มีเฉพาะ USL (ยิ่งน้อยยิ่งดี):**\n - **$C_{pu}$** = $(USL - \\bar{x}) / 3\\sigma$ → วัดระยะห่างจาก**ขอบบน**\n - **$C_{pk} = C_{pu}$** เพราะมีขอบเดียว\n - ไม่มี **$C_p$** — ไม่มีขอบล่างให้วัดความกว้างสเปก",
+      "markdown": "- **Two-Sided Spec (มีทั้ง LSL และ USL):** เช่น ความยาวพิน `10.00 ± 0.15 mm`, เส้นผ่านศูนย์กลางเพลา → คำนวณได้ทั้ง $C_p$ และ $C_{pk}$\n- **One-Sided Spec (มีขอบเดียว):**\n  - *มีเฉพาะ `LSL` (ยิ่งมากยิ่งดี):* แรงดึง Wire Bond Pull Force ($\\ge 5.0\\text{ gf}$), แรงเฉือน Die Shear → มีเฉพาะ **$C_{pl}$ (`Cpk = Cpl`)** ไม่มี $C_p$!\n  - *มีเฉพาะ `USL` (ยิ่งน้อยยิ่งดี):* ความเรียบผิว Flatness ($\\le 0.05\\text{ mm}$), ค่ากระแสรั่วไหล Leakage Current → มีเฉพาะ **$C_{pu}$ (`Cpk = Cpu`)** ไม่มี $C_p$!",
       "interactiveIds": [],
       "assetIds": [
         "AST-M4-006"
@@ -207,20 +596,79 @@
         "audioFile": "/audio/module-04/AUD-M4L2-S02.mp3",
         "duration": "40 sec",
         "displayScriptTh": "สเปกไม่ได้มี 2 ด้านเสมอไป งานวัดขนาดทั่วไปมักมีทั้ง LSL และ USL แต่ในงานประกอบและอิเล็กทรอนิกส์อย่าง แรงดึงลวดทองคำ (Wire Bond Pull) จะมีแค่ LSL ด้านล่างด้านเดียว ยิ่งดึงขาดยากยิ่งดี ส่วน ค่าความเรียบผิวหรือกระแสรั่วไหล จะมีแค่ USL ด้านบนด้านเดียว จำไว้ว่าสเปกด้านเดียว หาค่า Cp ไม่ได้ จะดูเฉพาะ Cpl หรือ Cpu เท่านั้น",
-        "ttsCleanTh": "สเปกไม่ได้มี สอง ด้านเสมอไป, งานวัดขนาดทั่วไปมักมีทั้ง แอลเอสแอล และ ยูเอสแอล แต่ในงานประกอบและอิเล็กทรอนิกส์อย่าง แรงดึงลวดทองคำ จะมีแค่ แอลเอสแอล ด้านล่างด้านเดียว ยิ่งดึงขาดยากยิ่งดี ส่วนค่าความเรียบผิวหรือกระแสรั่วไหล จะมีแค่ ยูเอสแอล ด้านบนด้านเดียว, จำไว้ว่าสเปกด้านเดียว หาค่า ซีพี ไม่ได้ จะดูเฉพาะ ซีพีแอล หรือ ซีพียู เท่านั้น.",
-        "enReference": "Specifications can be two-sided or one-sided. Unilateral limits like minimum pull force or maximum leakage have no Cp—only Cpl or Cpu applies.",
-        "displayTh": "สเปกไม่ได้มี สอง ด้านเสมอไป, งานวัดขนาดทั่วไปมักมีทั้ง แอลเอสแอล และ ยูเอสแอล แต่ในงานประกอบและอิเล็กทรอนิกส์อย่าง แรงดึงลวดทองคำ จะมีแค่ แอลเอสแอล ด้านล่างด้านเดียว ยิ่งดึงขาดยากยิ่งดี ส่วนค่าความเรียบผิวหรือกระแสรั่วไหล จะมีแค่ ยูเอสแอล ด้านบนด้านเดียว, จำไว้ว่าสเปกด้านเดียว หาค่า ซีพี ไม่ได้ จะดูเฉพาะ ซีพีแอล หรือ ซีพียู เท่านั้น"
+        "ttsCleanTh": "สเปกไม่ได้มี 2 ด้านเสมอไป, งานวัดขนาดทั่วไปมักมีทั้ง แอลเอสแอล และ ยูเอสแอล แต่ในงานประกอบและอิเล็กทรอนิกส์อย่าง แรงดึงลวดทองคำ จะมีแค่ แอลเอสแอล ด้านล่างด้านเดียว ยิ่งดึงขาดยากยิ่งดี ส่วนค่าความเรียบผิวหรือกระแสรั่วไหล จะมีแค่ ยูเอสแอล ด้านบนด้านเดียว, จำไว้ว่าสเปกด้านเดียว หาค่า ซีพี ไม่ได้ จะดูเฉพาะ ซีพีแอล หรือ ซีพียู เท่านั้น",
+        "enReference": "Specifications can be two-sided or one-sided. Unilateral limits like minimum pull force or maximum leakage have no Cp—only Cpl or Cpu applies."
       },
       "prevScreenId": "M4L2-S01",
-      "nextScreenId": "M4L2-S03"
+      "nextScreenId": "M4L2-S03",
+      "scenes": [
+        {
+          "index": 1,
+          "id": "M4L2-S02-SC1",
+          "at": 0.0,
+          "duration": 6.9,
+          "visual": "curve-with-spec",
+          "visualParams": {
+            "mean": 0,
+            "sd": 1,
+            "lsl": -1,
+            "usl": 1
+          },
+          "caption": "2 ด้าน: LSL + USL (งานวัดขนาด)",
+          "ttsCleanTh": "สเปกไม่ได้มี สอง ด้านเสมอไป, งานวัดขนาดทั่วไปมักมีทั้ง แอลเอสแอล และ ยูเอสแอล",
+          "displayScriptTh": "2 ด้าน: LSL + USL (งานวัดขนาด)\nSpecifications are not always two sided: general dimensional work usually has both LSL and USL.",
+          "enReference": "Specifications are not always two sided: general dimensional work usually has both LSL and USL."
+        },
+        {
+          "index": 2,
+          "id": "M4L2-S02-SC2",
+          "at": 6.9,
+          "duration": 9.6,
+          "visual": "curve-with-spec",
+          "visualParams": {
+            "mean": 0,
+            "sd": 1,
+            "lsl": -1
+          },
+          "caption": "1 ด้านล่าง: LSL เท่านั้น (แรงดึงลวด)",
+          "ttsCleanTh": "แต่ในงานประกอบและอิเล็กทรอนิกส์อย่าง แรงดึงลวดทองคำ จะมีแค่ แอลเอสแอล ด้านล่างด้านเดียว ยิ่งดึงขาดยากยิ่งดี",
+          "displayScriptTh": "1 ด้านล่าง: LSL เท่านั้น (แรงดึงลวด)\nBut assembly and electronics work, such as gold wire pull strength, has only the lower LSL: the harder to break the better. Surface finish or leakage current has only the upper USL.",
+          "enReference": "But assembly and electronics work, such as gold wire pull strength, has only the lower LSL: the harder to break the better. Surface finish or leakage current has only the upper USL."
+        },
+        {
+          "index": 3,
+          "id": "M4L2-S02-SC3",
+          "at": 16.5,
+          "duration": 13.4,
+          "visual": "pair-cards",
+          "visualParams": {
+            "items": [
+              {
+                "title": "2 ด้าน",
+                "body": "Cp, Cpk",
+                "tone": "sky"
+              },
+              {
+                "title": "1 ด้าน",
+                "body": "Cpl หรือ Cpu เท่านั้น",
+                "tone": "amber"
+              }
+            ]
+          },
+          "caption": "ด้านเดียว → ไม่มี Cp ดู Cpl หรือ Cpu",
+          "ttsCleanTh": "ส่วนค่าความเรียบผิวหรือกระแสรั่วไหล จะมีแค่ ยูเอสแอล ด้านบนด้านเดียว, จำไว้ว่าสเปกด้านเดียว หาค่า ซีพี ไม่ได้ จะดูเฉพาะ ซีพีแอล หรือ ซีพียู เท่านั้น.",
+          "displayScriptTh": "ด้านเดียว → ไม่มี Cp ดู Cpl หรือ Cpu\nRemember that a one sided spec has no Cp, only Cpl or Cpu.",
+          "enReference": "Remember that a one sided spec has no Cp, only Cpl or Cpu."
+        }
+      ]
     },
     {
-      "index": 7,
+      "index": 8,
       "screenId": "M4L2-S03",
       "lessonId": "M4-L2",
       "lessonTitle": "Specification vs Process",
       "title": "Spec Limits vs Natural Spread vs Control Limits",
-      "markdown": "- **Specification Limits (`USL/LSL`) = VOC (เสียงลูกค้า):** เส้นของลูกค้า ใช้ตัดสินชิ้นงานรายชิ้น (Pass / Fail)\n- **Natural Process Limits (`μ ± 3σ`) = VOP (เสียงกระบวนการ):** ช่วงธรรมชาติของชิ้นงานเดี่ยว\n- **เส้น `±6σ`:** ถ้า `USL/LSL` อยู่ที่ `±6σ` จะได้ `Cp = (USL−LSL)/6σ = 2.00`\n- **Control Limits (`UCL/LCL`):** เส้นสถิติของ **Subgroup Mean ($\\bar{X}$)** บน Control Chart ซึ่งแคบกว่าชิ้นงานเดี่ยว $\\sqrt{n}$ เท่า — **ไม่ใช่เส้นของชิ้นงานเดี่ยว** (เชื่อมต่อสู่ Module 5!)\n",
+      "markdown": "- **Specification Limits (`USL/LSL`):** เส้นของลูกค้า (VOC) ใช้ตัดสินชิ้นงานรายชิ้น (Pass / Fail)\n- **Natural Process Limits (`μ ± 3σ`):** เส้นของกระบวนการรายชิ้น (VOP)\n- **Control Limits (`UCL/LCL`):** เส้นสถิติของ **Subgroup Mean ($\\bar{X}$)** บน Control Chart ซึ่งแคบกว่าชิ้นงานเดี่ยว $\\sqrt{n}$ เท่า (เชื่อมต่อสู่ Module 5!)",
       "interactiveIds": [],
       "assetIds": [
         "AST-M4-007"
@@ -230,20 +678,102 @@
         "audioFile": "/audio/module-04/AUD-M4L2-S03.mp3",
         "duration": "35 sec",
         "displayScriptTh": "แยกเส้นทั้ง 3 ชนิดให้ขาดในหัว หนึ่ง Spec Limit ของลูกค้าใช้ตัดสินชิ้นงานรายชิ้น สอง Natural Spread คือ 6 ซิกม่าของเครื่องจักร และ สาม Control Limit ที่เราจะเรียนในบทหน้าใช้ตัดสินค่าเฉลี่ย Subgroup บน Control Chart",
-        "ttsCleanTh": "แยกเส้นทั้ง สาม ชนิดให้ขาดในหัว, หนึ่ง สเปก ลิมิต ของลูกค้าใช้ตัดสินชิ้นงานรายชิ้น สอง แนเชอรัล สเปรด คือ หก ซิกม่า ของเครื่องจักร และ สาม คอนโทรล ลิมิต ที่เราจะเรียนในบทหน้าใช้ตัดสินค่าเฉลี่ย ซับกรุ๊ป บน คอนโทรล ชาร์ท.",
-        "enReference": "Keep these three distinct: Specification limits judge individual parts, Natural spread measures process width, and Control limits monitor subgroup statistics.",
-        "displayTh": "แยกเส้นทั้ง สาม ชนิดให้ขาดในหัว, หนึ่ง สเปก ลิมิต ของลูกค้าใช้ตัดสินชิ้นงานรายชิ้น สอง แนเชอรัล สเปรด คือ หก ซิกม่า ของเครื่องจักร และ สาม คอนโทรล ลิมิต ที่เราจะเรียนในบทหน้าใช้ตัดสินค่าเฉลี่ย ซับกรุ๊ป บน คอนโทรล ชาร์ท"
+        "ttsCleanTh": "แยกเส้นทั้ง 3 ชนิดให้ขาดในหัว, หนึ่ง สเปก ลิมิต ของลูกค้าใช้ตัดสินชิ้นงานรายชิ้น สอง แนเชอรัล สเปรด คือ 6 ซิกม่า ของเครื่องจักร และ สาม คอนโทรล ลิมิต ที่เราจะเรียนในบทหน้าใช้ตัดสินค่าเฉลี่ย ซับกรุ๊ป บน คอนโทรล ชาร์ท",
+        "enReference": "Keep these three distinct: Specification limits judge individual parts, Natural spread measures process width, and Control limits monitor subgroup statistics."
       },
       "prevScreenId": "M4L2-S02",
-      "nextScreenId": "M4L2-S04"
+      "nextScreenId": "M4L2-S04",
+      "scenes": [
+        {
+          "index": 1,
+          "id": "M4L2-S03-SC1",
+          "at": 0.0,
+          "duration": 7.4,
+          "visual": "stacked-bands",
+          "visualParams": {
+            "rows": [
+              {
+                "label": "Spec limits",
+                "lo": -1,
+                "hi": 1,
+                "tone": "rose"
+              }
+            ]
+          },
+          "caption": "สเปก ลิมิต: ตัดสินชิ้นงานรายชิ้น",
+          "ttsCleanTh": "แยกเส้นทั้ง สาม ชนิดให้ขาดในหัว, หนึ่ง สเปก ลิมิต ของลูกค้าใช้ตัดสินชิ้นงานรายชิ้น",
+          "displayScriptTh": "สเปก ลิมิต: ตัดสินชิ้นงานรายชิ้น\nSeparate the three kinds of lines clearly in your head. First, the customer specification limits judge each individual part.",
+          "enReference": "Separate the three kinds of lines clearly in your head. First, the customer specification limits judge each individual part."
+        },
+        {
+          "index": 2,
+          "id": "M4L2-S03-SC2",
+          "at": 7.4,
+          "duration": 4.3,
+          "visual": "stacked-bands",
+          "visualParams": {
+            "rows": [
+              {
+                "label": "Spec limits",
+                "lo": -1,
+                "hi": 1,
+                "tone": "rose"
+              },
+              {
+                "label": "Natural spread 6 sigma",
+                "lo": -0.6,
+                "hi": 0.6,
+                "tone": "sky"
+              }
+            ]
+          },
+          "caption": "Natural spread: 6σ ของเครื่อง",
+          "ttsCleanTh": "สอง แนเชอรัล สเปรด คือ หก ซิกม่า ของเครื่องจักร",
+          "displayScriptTh": "Natural spread: 6σ ของเครื่อง\nSecond, the natural spread is the six sigma of the machine.",
+          "enReference": "Second, the natural spread is the six sigma of the machine."
+        },
+        {
+          "index": 3,
+          "id": "M4L2-S03-SC3",
+          "at": 11.7,
+          "duration": 7.9,
+          "visual": "stacked-bands",
+          "visualParams": {
+            "rows": [
+              {
+                "label": "Spec limits",
+                "lo": -1,
+                "hi": 1,
+                "tone": "rose"
+              },
+              {
+                "label": "Natural spread 6 sigma",
+                "lo": -0.6,
+                "hi": 0.6,
+                "tone": "sky"
+              },
+              {
+                "label": "Control limits (subgroup mean)",
+                "lo": -0.25,
+                "hi": 0.25,
+                "tone": "amber"
+              }
+            ]
+          },
+          "caption": "Control limits: ตัดสินค่าเฉลี่ยซับกรุ๊ป",
+          "ttsCleanTh": "และ สาม คอนโทรล ลิมิต ที่เราจะเรียนในบทหน้าใช้ตัดสินค่าเฉลี่ย ซับกรุ๊ป บน คอนโทรล ชาร์ท.",
+          "displayScriptTh": "Control limits: ตัดสินค่าเฉลี่ยซับกรุ๊ป\nThird, the control limits, which we learn next, judge the subgroup mean on a control chart.",
+          "enReference": "Third, the control limits, which we learn next, judge the subgroup mean on a control chart."
+        }
+      ]
     },
     {
-      "index": 8,
+      "index": 9,
       "screenId": "M4L2-S04",
       "lessonId": "M4-L2",
       "lessonTitle": "Specification vs Process",
       "title": "Interactive VOP-Inside-VOC Explorer",
-      "markdown": "- ปรับตำแหน่ง Mean ($\\mu$) และความกว้าง SD ($\\sigma$) ของเครื่องจักรภายในกรอบ `LSL = 9.70, Target = 10.00, USL = 10.30` เพื่อสังเกต `% Tolerance Used = (6σ / (USL - LSL)) × 100%` และพื้นที่หลุด Spec",
+      "markdown": "- ปรับตำแหน่ง Mean ($\\mu$) และความกว้าง SD ($\\sigma$) ของเครื่องจักรภายในกรอบ `LSL = 9.85, Target = 10.00, USL = 10.15` เพื่อสังเกต `% Tolerance Used = (6σ / (USL - LSL)) × 100%` และพื้นที่หลุด Spec",
       "interactiveIds": [
         "INT-M4-L2-01"
       ],
@@ -253,15 +783,14 @@
         "audioFile": "/audio/module-04/AUD-M4L2-S04.mp3",
         "duration": "30 sec",
         "displayScriptTh": "ลองเลื่อนปรับตำแหน่ง Mean และขนาด Sigma ในหน้าจอด้านล่าง แล้วดูว่าเส้นโค้งของเครื่องจักรกินพื้นที่ Tolerance ของลูกค้าไปกี่เปอร์เซ็นต์ เมื่อค่าเฉลี่ยอยู่ตรงกลาง งานยานยนต์และงานทั่วไปที่ต้องการ Cpk 1.67 ควรใช้ไม่เกิน 60% ส่วนงานเซมิคอนดักเตอร์ที่ต้องการ 1.50 ไม่เกินประมาณ 66.7%",
-        "ttsCleanTh": "ลองเลื่อนปรับตำแหน่ง มีน และขนาด ซิกม่า ในหน้าจอด้านล่าง แล้วดูว่าเส้นโค้งของเครื่องจักรกินพื้นที่ ทอเลอแรนซ์ ของลูกค้าไปกี่เปอร์เซ็นต์ เมื่อค่าเฉลี่ยอยู่ตรงกลาง งานยานยนต์และงานทั่วไปที่ต้องการ ซีพีเค หนึ่งจุดหกเจ็ด ควรใช้ไม่เกิน หกศูนย์ เปอร์เซ็นต์ ส่วนงาน เซมิคอนดักเตอร์ ที่ต้องการ หนึ่งจุดห้าศูนย์ ไม่เกินประมาณ หกหกจุดเจ็ด เปอร์เซ็นต์.",
-        "enReference": "Adjust process mean and sigma below to observe tolerance utilization—with a centered mean, automotive and general work targeting Cpk 1.67 should use no more than 60%, and semiconductor work targeting 1.50 no more than about 66.7%.",
-        "displayTh": "ลองเลื่อนปรับตำแหน่ง มีน และขนาด ซิกม่า ในหน้าจอด้านล่าง แล้วดูว่าเส้นโค้งของเครื่องจักรกินพื้นที่ ทอเลอแรนซ์ ของลูกค้าไปกี่เปอร์เซ็นต์ เมื่อค่าเฉลี่ยอยู่ตรงกลาง งานยานยนต์และงานทั่วไปที่ต้องการ ซีพีเค หนึ่งจุดหกเจ็ด ควรใช้ไม่เกิน หกศูนย์ เปอร์เซ็นต์ ส่วนงาน เซมิคอนดักเตอร์ ที่ต้องการ หนึ่งจุดห้าศูนย์ ไม่เกินประมาณ หกหกจุดเจ็ด เปอร์เซ็นต์"
+        "ttsCleanTh": "ลองเลื่อนปรับตำแหน่ง มีน และขนาด ซิกม่า ในหน้าจอด้านล่าง แล้วดูว่าเส้นโค้งของเครื่องจักรกินพื้นที่ ทอเลอแรนซ์ ของลูกค้าไปกี่เปอร์เซ็นต์ เมื่อค่าเฉลี่ยอยู่ตรงกลาง งานยานยนต์และงานทั่วไปที่ต้องการ ซีพีเค 1.67 ควรใช้ไม่เกิน 60 เปอร์เซ็นต์ ส่วนงาน เซมิคอนดักเตอร์ ที่ต้องการ 1.50 ไม่เกินประมาณ 66.7 เปอร์เซ็นต์",
+        "enReference": "Adjust process mean and sigma below to observe tolerance utilization—with a centered mean, automotive and general work targeting Cpk 1.67 should use no more than 60%, and semiconductor work targeting 1.50 no more than about 66.7%."
       },
       "prevScreenId": "M4L2-S03",
       "nextScreenId": "M4L2-S05"
     },
     {
-      "index": 9,
+      "index": 10,
       "screenId": "M4L2-S05",
       "lessonId": "M4-L2",
       "lessonTitle": "Specification vs Process",
@@ -274,15 +803,14 @@
         "audioFile": "/audio/module-04/AUD-M4L2-S05.mp3",
         "duration": "20 sec",
         "displayScriptTh": "ทบทวนความเข้าใจเรื่องสเปก 1 ด้าน 2 ด้าน และเส้นควบคุมทั้ง 3 ชนิด ด้วยคำถาม 2 ข้อ",
-        "ttsCleanTh": "ทบทวนความเข้าใจเรื่องสเปก หนึ่ง ด้าน สอง ด้าน และเส้นควบคุมทั้ง สาม ชนิด ด้วยคำถาม สอง ข้อ.",
-        "enReference": "Answer two quick questions on specification types and process limits. ---",
-        "displayTh": "ทบทวนความเข้าใจเรื่องสเปก หนึ่ง ด้าน สอง ด้าน และเส้นควบคุมทั้ง สาม ชนิด ด้วยคำถาม สอง ข้อ"
+        "ttsCleanTh": "ทบทวนความเข้าใจเรื่องสเปก 1 ด้าน 2 ด้าน และเส้นควบคุมทั้ง 3 ชนิด ด้วยคำถาม 2 ข้อ",
+        "enReference": "Answer two quick questions on specification types and process limits. ---"
       },
       "prevScreenId": "M4L2-S04",
       "nextScreenId": "M4L3-S01"
     },
     {
-      "index": 10,
+      "index": 11,
       "screenId": "M4L3-S01",
       "lessonId": "M4-L3",
       "lessonTitle": "Process Capability Indices — Cp, Cpk, Pp, Ppk",
@@ -297,39 +825,156 @@
         "audioFile": "/audio/module-04/AUD-M4L3-S01.mp3",
         "duration": "40 sec",
         "displayScriptTh": "ดัชนีตัวแรกคือ Cp สูตรคือ ความกว้างของสเปกลูกค้า หารด้วย ความกว้าง 6 ซิกม่าของเครื่องจักร บอกศักยภาพสูงสุดถ้าเครื่องตั้งอยู่ตรงกลางเป๊ะ แต่ระวัง! Cp ไม่สนตำแหน่งเลย ต่อให้เครื่องตั้งค่าเบี้ยวไปชนขอบ USL จนของเสีย 50% ค่า Cp ก็ยังโชว์ตัวเลขสูงหลอกตาเราได้!",
-        "ttsCleanTh": "ดัชนีตัวแรกคือ ซีพี, สูตรคือ ความกว้างของสเปกลูกค้า หารด้วย ความกว้าง หก ซิกม่า ของเครื่องจักร บอกศักยภาพสูงสุดถ้าเครื่องตั้งอยู่ตรงกลางเป๊ะ, แต่ระวัง ซีพี ไม่สนตำแหน่งเลย ต่อให้เครื่องตั้งค่าเบี้ยวไปชนขอบ ยูเอสแอล จนของเสีย ห้าศูนย์ เปอร์เซ็นต์ ค่า ซีพี ก็ยังโชว์ตัวเลขสูงหลอกตาเราได้.",
-        "enReference": "Cp divides specification width by six-sigma process spread, measuring potential capability—but it ignores centering and can look high even when 50% of parts fail.",
-        "displayTh": "ดัชนีตัวแรกคือ ซีพี, สูตรคือ ความกว้างของสเปกลูกค้า หารด้วย ความกว้าง หก ซิกม่า ของเครื่องจักร บอกศักยภาพสูงสุดถ้าเครื่องตั้งอยู่ตรงกลางเป๊ะ, แต่ระวัง ซีพี ไม่สนตำแหน่งเลย ต่อให้เครื่องตั้งค่าเบี้ยวไปชนขอบ ยูเอสแอล จนของเสีย ห้าศูนย์ เปอร์เซ็นต์ ค่า ซีพี ก็ยังโชว์ตัวเลขสูงหลอกตาเราได้"
+        "ttsCleanTh": "ดัชนีตัวแรกคือ ซีพี, สูตรคือ ความกว้างของสเปกลูกค้า หารด้วย ความกว้าง 6 ซิกม่า ของเครื่องจักร บอกศักยภาพสูงสุดถ้าเครื่องตั้งอยู่ตรงกลางเป๊ะ, แต่ระวัง ซีพี ไม่สนตำแหน่งเลย ต่อให้เครื่องตั้งค่าเบี้ยวไปชนขอบ ยูเอสแอล จนของเสีย 50 เปอร์เซ็นต์ ค่า ซีพี ก็ยังโชว์ตัวเลขสูงหลอกตาเราได้",
+        "enReference": "Cp divides specification width by six-sigma process spread, measuring potential capability—but it ignores centering and can look high even when 50% of parts fail."
       },
       "prevScreenId": "M4L2-S05",
-      "nextScreenId": "M4L3-S02"
+      "nextScreenId": "M4L3-S02",
+      "scenes": [
+        {
+          "index": 1,
+          "id": "M4L3-S01-SC1",
+          "at": 0.0,
+          "duration": 12.5,
+          "visual": "formula-card",
+          "visualParams": {
+            "formula": "Cp = (USL - LSL) / 6 sigma",
+            "note": "ศักยภาพสูงสุดเมื่อตั้งกลางเป๊ะ"
+          },
+          "caption": "Cp = ช่วงสเปก ÷ 6σ ของเครื่อง",
+          "ttsCleanTh": "ดัชนีตัวแรกคือ ซีพี, สูตรคือ ความกว้างของสเปกลูกค้า หารด้วย ความกว้าง 6 ซิกม่า ของเครื่องจักร บอกศักยภาพสูงสุดถ้าเครื่องตั้งอยู่ตรงกลางเป๊ะ",
+          "displayScriptTh": "Cp = ช่วงสเปก ÷ 6σ ของเครื่อง\nThe first index is Cp: the customer spec width divided by the machine six sigma width. It shows the best potential when the process is centred exactly.",
+          "enReference": "The first index is Cp: the customer spec width divided by the machine six sigma width. It shows the best potential when the process is centred exactly."
+        },
+        {
+          "index": 2,
+          "id": "M4L3-S01-SC2",
+          "at": 12.5,
+          "duration": 8.9,
+          "visual": "curve-with-spec",
+          "visualParams": {
+            "mean": 0.95,
+            "sd": 0.33,
+            "lsl": -1,
+            "usl": 1,
+            "target": 0
+          },
+          "caption": "Cp ไม่สนตำแหน่ง — เบี้ยวก็ยังหลอกได้",
+          "ttsCleanTh": ", แต่ระวัง ซีพี ไม่สนตำแหน่งเลย ต่อให้เครื่องตั้งค่าเบี้ยวไปชนขอบ ยูเอสแอล จนของเสีย 50 เปอร์เซ็นต์",
+          "displayScriptTh": "Cp ไม่สนตำแหน่ง — เบี้ยวก็ยังหลอกได้\nCareful: Cp ignores position entirely. Even if the process is offset against the USL and makes 50 percent scrap, Cp still shows a high, misleading number.",
+          "enReference": "Careful: Cp ignores position entirely. Even if the process is offset against the USL and makes 50 percent scrap, Cp still shows a high, misleading number."
+        },
+        {
+          "index": 3,
+          "id": "M4L3-S01-SC3",
+          "at": 21.4,
+          "duration": 3.5,
+          "visual": "pair-cards",
+          "visualParams": {
+            "items": [
+              {
+                "title": "Cp สูง",
+                "body": "ยังหลุดสเปกได้",
+                "tone": "rose"
+              },
+              {
+                "title": "ต้องดูตำแหน่งด้วย",
+                "body": "อ่าน Cpk ด้วย",
+                "tone": "sky"
+              }
+            ]
+          },
+          "caption": "Cp สูง = หลอกตาได้ ถ้าไม่ได้ดูตำแหน่ง",
+          "ttsCleanTh": "ค่า ซีพี ก็ยังโชว์ตัวเลขสูงหลอกตาเราได้",
+          "displayScriptTh": "Cp สูง = หลอกตาได้ ถ้าไม่ได้ดูตำแหน่ง\nA high Cp can still fool you when the process is not centred.",
+          "enReference": "A high Cp can still fool you when the process is not centred."
+        }
+      ]
     },
     {
-      "index": 11,
+      "index": 12,
       "screenId": "M4L3-S02",
       "lessonId": "M4-L3",
       "lessonTitle": "Process Capability Indices — Cp, Cpk, Pp, Ppk",
       "title": "$C_{pk}$ (Actual Capability)",
-      "markdown": "### $C_{pk}$ (Actual Capability)\n\n> ศึกษาความหมาย สูตรคำนวณ และการเปรียบเทียบจุดกึ่งกลางกระบวนการจากภาพและแอนิเมชันด้านล่าง",
+      "markdown": "$$C_{pu} = \\frac{\\text{USL} - \\bar{\\bar{x}}}{3\\hat{\\sigma}_{\\text{within}}}, \\quad C_{pl} = \\frac{\\bar{\\bar{x}} - \\text{LSL}}{3\\hat{\\sigma}_{\\text{within}}}, \\quad C_{pk} = \\min(C_{pu}, C_{pl})$$\n\n- **ความหมาย:** วัดความสามารถที่ **แท้จริง** โดยคิดระยะห่างจาก Mean ไปยังขอบ Spec ฝั่งที่ **ใกล้ที่สุด**\n- **กฎทอง:**\n  - $C_{pk} \\le C_p$ เสมอ ($C_{pk} = C_p$ เฉพาะเมื่อ Mean อยู่ตรงกลาง `(USL+LSL)/2` เป๊ะ)\n  - ถ้า Mean เลยออกนอก Spec → $C_{pk}$ จะ **ติดลบ**!\n  - Spec ด้านเดียว ใช้ $C_{pk} = C_{pu}$ หรือ $C_{pl}$ ตามด้านที่มีขอบ",
       "interactiveIds": [],
       "assetIds": [
-        "AST-M4-009",
-        "AST-M4-019"
+        "AST-M4-009"
       ],
       "voiceover": {
         "audioId": "AUD-M4L3-S02",
         "audioFile": "/audio/module-04/AUD-M4L3-S02.mp3",
         "duration": "40 sec",
         "displayScriptTh": "เพื่อไม่ให้โดน Cp หลอก เราจึงต้องดู Cpk สูตรจะวัดระยะจากค่าเฉลี่ยไปยังขอบสเปก ฝั่งที่ใกล้กว่า แล้วหารด้วย 3 ซิกม่า ดังนั้น Cpk จะน้อยกว่าหรือเท่ากับ Cp เสมอ และถ้าค่าเฉลี่ยหลุดออกนอกสเปก ค่า Cpk จะติดลบให้เห็นทันที",
-        "ttsCleanTh": "เพื่อไม่ให้โดน ซีพี หลอก เราจึงต้องดู ซีพีเค, สูตรจะวัดระยะจากค่าเฉลี่ยไปยังขอบสเปกฝั่งที่ใกล้กว่า แล้วหารด้วย สาม ซิกม่า, ดังนั้น ซีพีเค จะน้อยกว่าหรือเท่ากับ ซีพี เสมอ และถ้าค่าเฉลี่ยหลุดออกนอกสเปก ค่า ซีพีเค จะติดลบให้เห็นทันที.",
-        "enReference": "Cpk evaluates the nearer specification limit divided by three sigma. Therefore Cpk is always less than or equal to Cp, turning negative if the mean exits specification.",
-        "displayTh": "เพื่อไม่ให้โดน ซีพี หลอก เราจึงต้องดู ซีพีเค, สูตรจะวัดระยะจากค่าเฉลี่ยไปยังขอบสเปกฝั่งที่ใกล้กว่า แล้วหารด้วย สาม ซิกม่า, ดังนั้น ซีพีเค จะน้อยกว่าหรือเท่ากับ ซีพี เสมอ และถ้าค่าเฉลี่ยหลุดออกนอกสเปก ค่า ซีพีเค จะติดลบให้เห็นทันที"
+        "ttsCleanTh": "เพื่อไม่ให้โดน ซีพี หลอก เราจึงต้องดู ซีพีเค, สูตรจะวัดระยะจากค่าเฉลี่ยไปยังขอบสเปกฝั่งที่ใกล้กว่า แล้วหารด้วย 3 ซิกม่า, ดังนั้น ซีพีเค จะน้อยกว่าหรือเท่ากับ ซีพี เสมอ และถ้าค่าเฉลี่ยหลุดออกนอกสเปก ค่า ซีพีเค จะติดลบให้เห็นทันที",
+        "enReference": "Cpk evaluates the nearer specification limit divided by three sigma. Therefore Cpk is always less than or equal to Cp, turning negative if the mean exits specification."
       },
       "prevScreenId": "M4L3-S01",
-      "nextScreenId": "M4L3-S03"
+      "nextScreenId": "M4L3-S03",
+      "scenes": [
+        {
+          "index": 1,
+          "id": "M4L3-S02-SC1",
+          "at": 0.0,
+          "duration": 10.7,
+          "visual": "formula-card",
+          "visualParams": {
+            "formula": "Cpk = min(USL - xbar, xbar - LSL) / 3 sigma",
+            "note": "วัดจากค่าเฉลี่ยถึงขอบที่ใกล้กว่า"
+          },
+          "caption": "Cpk = ระยะถึงขอบใกล้สุด ÷ 3σ",
+          "ttsCleanTh": "เพื่อไม่ให้โดน ซีพี หลอก เราจึงต้องดู ซีพีเค, สูตรจะวัดระยะจากค่าเฉลี่ยไปยังขอบสเปกฝั่งที่ใกล้กว่า แล้วหารด้วย 3 ซิกม่า",
+          "displayScriptTh": "Cpk = ระยะถึงขอบใกล้สุด ÷ 3σ\nTo avoid being fooled by Cp we look at Cpk: measure the distance from the mean to the nearer spec limit and divide by three sigma.",
+          "enReference": "To avoid being fooled by Cp we look at Cpk: measure the distance from the mean to the nearer spec limit and divide by three sigma."
+        },
+        {
+          "index": 2,
+          "id": "M4L3-S02-SC2",
+          "at": 10.7,
+          "duration": 4.3,
+          "visual": "pair-cards",
+          "visualParams": {
+            "items": [
+              {
+                "title": "Cp",
+                "body": "ศักยภาพสูงสุด",
+                "tone": "sky"
+              },
+              {
+                "title": "Cpk",
+                "body": "ไม่เกิน Cp",
+                "tone": "amber"
+              }
+            ]
+          },
+          "caption": "Cpk ≤ Cp เสมอ",
+          "ttsCleanTh": ", ดังนั้น ซีพีเค จะน้อยกว่าหรือเท่ากับ ซีพี เสมอ",
+          "displayScriptTh": "Cpk ≤ Cp เสมอ\nSo Cpk is always less than or equal to Cp.",
+          "enReference": "So Cpk is always less than or equal to Cp."
+        },
+        {
+          "index": 3,
+          "id": "M4L3-S02-SC3",
+          "at": 15.0,
+          "duration": 5.4,
+          "visual": "curve-with-spec",
+          "visualParams": {
+            "mean": 1.2,
+            "sd": 0.35,
+            "lsl": -1,
+            "usl": 1,
+            "target": 0
+          },
+          "caption": "หลุดนอกสเปก → Cpk ติดลบ",
+          "ttsCleanTh": "และถ้าค่าเฉลี่ยหลุดออกนอกสเปก ค่า ซีพีเค จะติดลบให้เห็นทันที",
+          "displayScriptTh": "หลุดนอกสเปก → Cpk ติดลบ\nAnd if the mean leaves the spec, Cpk turns negative immediately.",
+          "enReference": "And if the mean leaves the spec, Cpk turns negative immediately."
+        }
+      ]
     },
     {
-      "index": 12,
+      "index": 13,
       "screenId": "M4L3-S03",
       "lessonId": "M4-L3",
       "lessonTitle": "Process Capability Indices — Cp, Cpk, Pp, Ppk",
@@ -344,20 +989,78 @@
         "audioFile": "/audio/module-04/AUD-M4L3-S03.mp3",
         "duration": "45 sec",
         "displayScriptTh": "ทีนี้มาดูจุดที่วิศวกรสับสนที่สุดในชีวิตการทำงาน: ความต่างของ $\\sigma_{\\text{within}}$ กับ $s_{\\text{overall}}$ Sigma Within คำนวณจากค่า Range เฉลี่ยภายในแต่ละ Subgroup (`Rbar หาร d2`) สะท้อนความนิ่งระยะสั้นของเครื่องจักร ส่วน Sigma Overall คำนวณจากทุกชิ้นรวดเดียว จึงรวมความแปรปรวนที่เครื่องไหลหรือเปลี่ยนกะข้ามชั่วโมงเข้าไปด้วย",
-        "ttsCleanTh": "ทีนี้มาดูจุดที่วิศวกรสับสนที่สุดในชีวิตการทำงาน ความต่างของ ซิกม่า วิทอิน กับ เอส โอเวอร์ออล, ซิกม่า วิทอิน คำนวณจากค่า เรนจ์ เฉลี่ยภายในแต่ละ ซับกรุ๊ป หรือ อาร์บาร์ หาร ดีทู สะท้อนความนิ่งระยะสั้นของเครื่องจักร, ส่วน เอส โอเวอร์ออล คำนวณจากทุกชิ้นรวดเดียว จึงรวมความแปรปรวนที่เครื่องไหลหรือเปลี่ยนกะข้ามชั่วโมงเข้าไปด้วย.",
-        "enReference": "Within-subgroup sigma estimates short-term machine capability from R-bar over d2, while overall standard deviation includes shifts and drifts across subgroups.",
-        "displayTh": "ทีนี้มาดูจุดที่วิศวกรสับสนที่สุดในชีวิตการทำงาน ความต่างของ ซิกม่า วิทอิน กับ เอส โอเวอร์ออล, ซิกม่า วิทอิน คำนวณจากค่า เรนจ์ เฉลี่ยภายในแต่ละ ซับกรุ๊ป หรือ อาร์บาร์ หาร ดีทู สะท้อนความนิ่งระยะสั้นของเครื่องจักร, ส่วน เอส โอเวอร์ออล คำนวณจากทุกชิ้นรวดเดียว จึงรวมความแปรปรวนที่เครื่องไหลหรือเปลี่ยนกะข้ามชั่วโมงเข้าไปด้วย"
+        "ttsCleanTh": "ทีนี้มาดูจุดที่วิศวกรสับสนที่สุดในชีวิตการทำงาน ความต่างของ ซิกม่า วิทอิน กับ เอส โอเวอร์ออล, ซิกม่า วิทอิน คำนวณจากค่า เรนจ์ เฉลี่ยภายในแต่ละ ซับกรุ๊ป หรือ อาร์บาร์ หาร ดีทู สะท้อนความนิ่งระยะสั้นของเครื่องจักร, ส่วน เอส โอเวอร์ออล คำนวณจากทุกชิ้นรวดเดียว จึงรวมความแปรปรวนที่เครื่องไหลหรือเปลี่ยนกะข้ามชั่วโมงเข้าไปด้วย",
+        "enReference": "Within-subgroup sigma estimates short-term machine capability from R-bar over d2, while overall standard deviation includes shifts and drifts across subgroups."
       },
       "prevScreenId": "M4L3-S02",
-      "nextScreenId": "M4L3-S04"
+      "nextScreenId": "M4L3-S04",
+      "scenes": [
+        {
+          "index": 1,
+          "id": "M4L3-S03-SC1",
+          "at": 0.0,
+          "duration": 8.3,
+          "visual": "big-number",
+          "visualParams": {
+            "value": "2 sigma",
+            "label": "sigma within กับ s overall"
+          },
+          "caption": "σ within vs s overall จุดที่วิศวกรมักงง",
+          "ttsCleanTh": "ทีนี้มาดูจุดที่วิศวกรสับสนที่สุดในชีวิตการทำงาน ความต่างของ ซิกม่า วิทอิน กับ เอส โอเวอร์ออล",
+          "displayScriptTh": "σ within vs s overall จุดที่วิศวกรมักงง\nNow the point where engineers get most confused at work: the difference between sigma within and s overall.",
+          "enReference": "Now the point where engineers get most confused at work: the difference between sigma within and s overall."
+        },
+        {
+          "index": 2,
+          "id": "M4L3-S03-SC2",
+          "at": 8.3,
+          "duration": 10.7,
+          "visual": "formula-card",
+          "visualParams": {
+            "formula": "sigma within = Rbar / d2",
+            "note": "ดูความนิ่งในแต่ละซับกรุ๊ป"
+          },
+          "caption": "σ within = R-bar / d2 (นิ่งระยะสั้น)",
+          "ttsCleanTh": ", ซิกม่า วิทอิน คำนวณจากค่า เรนจ์ เฉลี่ยภายในแต่ละ ซับกรุ๊ป หรือ อาร์บาร์ หาร ดีทู สะท้อนความนิ่งระยะสั้นของเครื่องจักร",
+          "displayScriptTh": "σ within = R-bar / d2 (นิ่งระยะสั้น)\nSigma within is computed from the average range inside each subgroup, R bar over d2, which reflects short term steadiness.",
+          "enReference": "Sigma within is computed from the average range inside each subgroup, R bar over d2, which reflects short term steadiness."
+        },
+        {
+          "index": 3,
+          "id": "M4L3-S03-SC3",
+          "at": 19.0,
+          "duration": 9.9,
+          "visual": "stacked-bands",
+          "visualParams": {
+            "rows": [
+              {
+                "label": "sigma within (ระยะสั้น)",
+                "lo": -0.45,
+                "hi": 0.45,
+                "tone": "sky"
+              },
+              {
+                "label": "s overall (รวมการไหล)",
+                "lo": -0.75,
+                "hi": 0.75,
+                "tone": "amber"
+              }
+            ]
+          },
+          "caption": "s overall รวมการไหล/เปลี่ยนกะข้ามชั่วโมง",
+          "ttsCleanTh": ", ส่วน เอส โอเวอร์ออล คำนวณจากทุกชิ้นรวดเดียว จึงรวมความแปรปรวนที่เครื่องไหลหรือเปลี่ยนกะข้ามชั่วโมงเข้าไปด้วย",
+          "displayScriptTh": "s overall รวมการไหล/เปลี่ยนกะข้ามชั่วโมง\nS overall is computed from all parts at once, so it includes variation from drift or shift changes across hours.",
+          "enReference": "S overall is computed from all parts at once, so it includes variation from drift or shift changes across hours."
+        }
+      ]
     },
     {
-      "index": 13,
+      "index": 14,
       "screenId": "M4L3-S04",
       "lessonId": "M4-L3",
       "lessonTitle": "Process Capability Indices — Cp, Cpk, Pp, Ppk",
       "title": "$P_p$ & $P_{pk}$ (Process Performance) และวิธีวินิจฉัยส่วนต่าง",
-      "markdown": "### $P_p$ & $P_{pk}$ (Process Performance) และวิธีวินิจฉัยส่วนต่าง\n\n> **ข้อกำหนดของโรงงาน:** ในโรงงานนี้ **`Cpk` หมายถึง $C_{pk}$ (AIAG)** ส่วน **`Ppk` หมายถึง $C_{pk}$ (JEDEC)**\n\n> ศึกษาความแตกต่างระหว่าง $C_{pk}$ กับ $P_{pk}$ และวิธีวินิจฉัยส่วนต่างจากภาพและแอนิเมชันด้านล่าง",
+      "markdown": "$$P_p = \\frac{\\text{USL} - \\text{LSL}}{6 s_{\\text{overall}}}, \\qquad P_{pk} = \\min\\left(\\frac{\\text{USL} - \\bar{\\bar{x}}}{3 s_{\\text{overall}}}, \\frac{\\bar{\\bar{x}} - \\text{LSL}}{3 s_{\\text{overall}}}\\right)$$\n\n| เปรียบเทียบ $C_{pk}$ vs $P_{pk}$ | ความหมายเชิงวิศวกรรม | แนวทางแก้ไข |\n|---|---|---|\n| **$C_{pk} \\approx P_{pk}$** (ต่างกัน $< 10\\%$) | กระบวนการ **เสถียร (Stable)** ไม่มี Shift/Drift ระหว่าง Subgroup | หากค่าต่ำให้ลด Common Cause หรือตั้ง Center ใหม่ |\n| **$C_{pk} \\gg P_{pk}$** (เช่น `1.64` vs `1.15`) | กระบวนการ **ไม่เสถียร!** เครื่องดีภายในชั่วโมง แต่ **ไหล/กระโดดข้ามชั่วโมงหรือข้ามกะ** | จับ Special Cause ระหว่าง Subgroup ให้เจอ (เช่น คุมอุณหภูมิ/Tool Wear)! |\n| **$C_p \\gg C_{pk}$** | ความกว้างเครื่องแคบดีแล้ว แต่ **ตั้ง Center เบี้ยว** ไม่ตรง Target | ปรับ Centering (Offset) เข้าหา Target |",
       "interactiveIds": [],
       "assetIds": [
         "AST-M4-011"
@@ -367,20 +1070,86 @@
         "audioFile": "/audio/module-04/AUD-M4L3-S04.mp3",
         "duration": "45 sec",
         "displayScriptTh": "เมื่อนำ Sigma Overall มาใช้แทน ก็จะได้ Pp และ Ppk หรือดัชนีสมรรถนะระยะยาว วิธีอ่านคู่กันง่ายมาก: ถ้า Cpk กับ Ppk พอๆ กัน แปลว่าเครื่องเสถียรดี แต่ถ้า Cpk สูงลิ่วแต่ Ppk ต่ำเตี้ย แปลว่าเครื่องจักรดีนะ แต่คุมไม่อยู่ — เกิดการไหลหรือเปลี่ยนค่าระหว่างชั่วโมงหรือระหว่างกะ ต้องรีบจับ Special Cause !",
-        "ttsCleanTh": "เมื่อนำ เอส โอเวอร์ออล มาใช้แทน ก็จะได้ พีพี และ พีพีเค หรือดัชนีสมรรถนะระยะยาว, วิธีอ่านคู่กันง่ายมาก ถ้า ซีพีเค กับ พีพีเค พอๆ กัน แปลว่าเครื่องเสถียรดี, แต่ถ้า ซีพีเค สูงลิ่วแต่ พีพีเค ต่ำเตี้ย แปลว่าเครื่องจักรดีนะ แต่คุมไม่อยู่ เกิดการไหลหรือเปลี่ยนค่าระหว่างชั่วโมงหรือระหว่างกะ ต้องรีบจับ สเปเชียล คอส.",
-        "enReference": "Pp and Ppk use overall variation. When Cpk and Ppk match, the process is stable; when Cpk far exceeds Ppk, between-subgroup shifts or drifts are degrading real performance.",
-        "displayTh": "เมื่อนำ เอส โอเวอร์ออล มาใช้แทน ก็จะได้ พีพี และ พีพีเค หรือดัชนีสมรรถนะระยะยาว, วิธีอ่านคู่กันง่ายมาก ถ้า ซีพีเค กับ พีพีเค พอๆ กัน แปลว่าเครื่องเสถียรดี, แต่ถ้า ซีพีเค สูงลิ่วแต่ พีพีเค ต่ำเตี้ย แปลว่าเครื่องจักรดีนะ แต่คุมไม่อยู่ เกิดการไหลหรือเปลี่ยนค่าระหว่างชั่วโมงหรือระหว่างกะ ต้องรีบจับ สเปเชียล คอส"
+        "ttsCleanTh": "เมื่อนำ เอส โอเวอร์ออล มาใช้แทน ก็จะได้ พีพี และ พีพีเค หรือดัชนีสมรรถนะระยะยาว, วิธีอ่านคู่กันง่ายมาก ถ้า ซีพีเค กับ พีพีเค พอๆ กัน แปลว่าเครื่องเสถียรดี, แต่ถ้า ซีพีเค สูงลิ่วแต่ พีพีเค ต่ำเตี้ย แปลว่าเครื่องจักรดีนะ แต่คุมไม่อยู่ เกิดการไหลหรือเปลี่ยนค่าระหว่างชั่วโมงหรือระหว่างกะ ต้องรีบจับ สเปเชียล คอส",
+        "enReference": "Pp and Ppk use overall variation. When Cpk and Ppk match, the process is stable; when Cpk far exceeds Ppk, between-subgroup shifts or drifts are degrading real performance."
       },
       "prevScreenId": "M4L3-S03",
-      "nextScreenId": "M4L3-S05"
+      "nextScreenId": "M4L3-S05",
+      "scenes": [
+        {
+          "index": 1,
+          "id": "M4L3-S04-SC1",
+          "at": 0.0,
+          "duration": 7.1,
+          "visual": "formula-card",
+          "visualParams": {
+            "formula": "Pp = (USL - LSL) / 6s    Ppk = min(...) / 3s",
+            "note": "ดัชนีสมรรถนะระยะยาว"
+          },
+          "caption": "Pp / Ppk = ใช้ s overall แทน sigma",
+          "ttsCleanTh": "เมื่อนำ เอส โอเวอร์ออล มาใช้แทน ก็จะได้ พีพี และ พีพีเค หรือดัชนีสมรรถนะระยะยาว",
+          "displayScriptTh": "Pp / Ppk = ใช้ s overall แทน sigma\nWhen we use s overall instead we get Pp and Ppk, the long term performance indices.",
+          "enReference": "When we use s overall instead we get Pp and Ppk, the long term performance indices."
+        },
+        {
+          "index": 2,
+          "id": "M4L3-S04-SC2",
+          "at": 7.1,
+          "duration": 6.8,
+          "visual": "checklist-rows",
+          "visualParams": {
+            "items": [
+              {
+                "label": "Cpk กับ Ppk พอ ๆ กัน",
+                "state": "ok"
+              },
+              {
+                "label": "อ่านว่าเสถียรดี",
+                "state": "ok"
+              }
+            ]
+          },
+          "caption": "Cpk ≈ Ppk → เครื่องเสถียร",
+          "ttsCleanTh": ", วิธีอ่านคู่กันง่ายมาก ถ้า ซีพีเค กับ พีพีเค พอๆ กัน แปลว่าเครื่องเสถียรดี",
+          "displayScriptTh": "Cpk ≈ Ppk → เครื่องเสถียร\nReading them together is easy: if Cpk and Ppk are close, the machine is stable.",
+          "enReference": "Reading them together is easy: if Cpk and Ppk are close, the machine is stable."
+        },
+        {
+          "index": 3,
+          "id": "M4L3-S04-SC3",
+          "at": 13.9,
+          "duration": 13.8,
+          "visual": "checklist-rows",
+          "visualParams": {
+            "items": [
+              {
+                "label": "Cpk สูงลิ่ว",
+                "state": "warn"
+              },
+              {
+                "label": "Ppk ต่ำเตี้ย",
+                "state": "fail"
+              },
+              {
+                "label": "ต้องรีบจับ Special Cause",
+                "state": "warn"
+              }
+            ]
+          },
+          "caption": "Cpk สูง แต่ Ppk ต่ำ → มี Special Cause",
+          "ttsCleanTh": ", แต่ถ้า ซีพีเค สูงลิ่วแต่ พีพีเค ต่ำเตี้ย แปลว่าเครื่องจักรดีนะ แต่คุมไม่อยู่ เกิดการไหลหรือเปลี่ยนค่าระหว่างชั่วโมงหรือระหว่างกะ ต้องรีบจับ สเปเชียล คอส",
+          "displayScriptTh": "Cpk สูง แต่ Ppk ต่ำ → มี Special Cause\nBut if Cpk is high while Ppk is low, the machine is good at short term yet not under control, drifting or changing between hours or shifts, so catch the special cause quickly.",
+          "enReference": "But if Cpk is high while Ppk is low, the machine is good at short term yet not under control, drifting or changing between hours or shifts, so catch the special cause quickly."
+        }
+      ]
     },
     {
-      "index": 14,
+      "index": 15,
       "screenId": "M4L3-S05",
       "lessonId": "M4-L3",
       "lessonTitle": "Process Capability Indices — Cp, Cpk, Pp, Ppk",
       "title": "Capability to PPM & Sigma Level Conversion",
-      "markdown": "| Capability ($C_{pk}$ Centered) | ความกว้างเทียบ Spec | % ชิ้นงานใน Spec | คาดการณ์ของเสีย (PPM — Parts Per Million) |\n|---|---|---|---|\n| `0.67` | `±2σ` | `95.45%` | `45,500 PPM` |\n| `1.00` | `±3σ` | `99.73%` | `2,700 PPM` |\n| `1.33` *(อ้างอิงทั่วไป ไม่ใช่เกณฑ์โรงงาน)* | `±4σ` | `99.9937%` | `63 PPM` |\n| **`1.50`** | **`±4.5σ`** | **`99.9993%`** | **`6.8 PPM`** *(เกณฑ์โรงงาน: เซมิคอนดักเตอร์/อิเล็กทรอนิกส์)* |\n| **`1.67`** | **`±5σ`** | **`99.99994%`** | **`0.57 PPM`** *(เกณฑ์โรงงาน: ยานยนต์/งานทั่วไป)* |\n| `2.00` | `±6σ` | `99.9999998%` | `0.002 PPM` *(หรือ `3.4 PPM` เมื่อรวม Shift `1.5σ`)* |",
+      "markdown": "| Capability ($C_{pk}$ Centered) | ความกว้างเทียบ Spec | % ชิ้นงานใน Spec | คาดการณ์ของเสีย (PPM — Parts Per Million) |\n|---|---|---|---|\n| `0.67` | `±2σ` | `95.45%` | `45,500 PPM` |\n| `1.00` | `±3σ` | `99.73%` | `2,700 PPM` |\n| **`1.33`** | **`±4σ`** | **`99.9937%`** | **`63 PPM`** |\n| **`1.50`** | **`±4.5σ`** | **`99.9993%`** | **`6.8 PPM`** *(เกณฑ์โรงงาน: เซมิคอนดักเตอร์/อิเล็กทรอนิกส์)* |\n| **`1.67`** | **`±5σ`** | **`99.99994%`** | **`0.57 PPM`** *(เกณฑ์โรงงาน: ยานยนต์/งานทั่วไป)* |\n| `2.00` | `±6σ` | `99.9999998%` | `0.002 PPM` *(หรือ `3.4 PPM` เมื่อรวม Shift `1.5σ`)* |",
       "interactiveIds": [],
       "assetIds": [
         "AST-M4-012"
@@ -390,20 +1159,74 @@
         "audioFile": "/audio/module-04/AUD-M4L3-S05.mp3",
         "duration": "35 sec",
         "displayScriptTh": "ตัวเลข Cpk แปลงเป็นอัตราของเสียต่อล้านชิ้น หรือ PPM ได้ทันที `Cpk 1.00` เสีย ~2,700 PPM, `Cpk 1.33` เหลือเพียง 63 PPM, และ `Cpk 1.67` ลดลงเหลือไม่ถึง 1 PPM ยิ่งเพิ่ม Cpk แค่ 0.33 ของเสียลดลงเป็นสิบเท่าเลย!",
-        "ttsCleanTh": "ตัวเลข ซีพีเค แปลงเป็นอัตราของเสียต่อล้านชิ้น หรือ พีพีเอ็ม ได้ทันที, ซีพีเค หนึ่งจุดศูนย์ศูนย์ เสียประมาณ สองเจ็ดศูนย์ศูนย์ พีพีเอ็ม, ซีพีเค หนึ่งจุดสามสาม เหลือเพียง หกสาม พีพีเอ็ม, และ ซีพีเค หนึ่งจุดหกเจ็ด ลดลงเหลือไม่ถึง หนึ่ง พีพีเอ็ม ยิ่งเพิ่ม ซีพีเค แค่ ศูนย์จุดสามสาม ของเสียลดลงเป็นสิบเท่าเลย.",
-        "enReference": "Capability maps directly to defect rates: Cpk 1.00 yields roughly 2,700 PPM, 1.33 drops to 63 PPM, and 1.67 falls below 1 PPM.",
-        "displayTh": "ตัวเลข ซีพีเค แปลงเป็นอัตราของเสียต่อล้านชิ้น หรือ พีพีเอ็ม ได้ทันที, ซีพีเค หนึ่งจุดศูนย์ศูนย์ เสียประมาณ สองเจ็ดศูนย์ศูนย์ พีพีเอ็ม, ซีพีเค หนึ่งจุดสามสาม เหลือเพียง หกสาม พีพีเอ็ม, และ ซีพีเค หนึ่งจุดหกเจ็ด ลดลงเหลือไม่ถึง หนึ่ง พีพีเอ็ม ยิ่งเพิ่ม ซีพีเค แค่ ศูนย์จุดสามสาม ของเสียลดลงเป็นสิบเท่าเลย"
+        "ttsCleanTh": "ตัวเลข ซีพีเค แปลงเป็นอัตราของเสียต่อล้านชิ้น หรือ พีพีเอ็ม ได้ทันที, ซีพีเค 1.00 เสียประมาณ 2,700 พีพีเอ็ม, ซีพีเค 1.33 เหลือเพียง 63 พีพีเอ็ม, และ ซีพีเค 1.67 ลดลงเหลือไม่ถึง 1 พีพีเอ็ม ยิ่งเพิ่ม ซีพีเค แค่ 0.33 ของเสียลดลงเป็นสิบเท่าเลย",
+        "enReference": "Capability maps directly to defect rates: Cpk 1.00 yields roughly 2,700 PPM, 1.33 drops to 63 PPM, and 1.67 falls below 1 PPM."
       },
       "prevScreenId": "M4L3-S04",
-      "nextScreenId": "M4L3-S06"
+      "nextScreenId": "M4L3-S06",
+      "scenes": [
+        {
+          "index": 1,
+          "id": "M4L3-S05-SC1",
+          "at": 0.0,
+          "duration": 6.1,
+          "visual": "big-number",
+          "visualParams": {
+            "value": "PPM",
+            "label": "ของเสียต่อล้านชิ้น"
+          },
+          "caption": "Cpk แปลงเป็น PPM ได้ทันที",
+          "ttsCleanTh": "ตัวเลข ซีพีเค แปลงเป็นอัตราของเสียต่อล้านชิ้น หรือ พีพีเอ็ม ได้ทันที",
+          "displayScriptTh": "Cpk แปลงเป็น PPM ได้ทันที\nA Cpk number converts directly into defect rate per million, PPM.",
+          "enReference": "A Cpk number converts directly into defect rate per million, PPM."
+        },
+        {
+          "index": 2,
+          "id": "M4L3-S05-SC2",
+          "at": 6.1,
+          "duration": 6.8,
+          "visual": "checklist-rows",
+          "visualParams": {
+            "items": [
+              {
+                "label": "Cpk 1.00 → ประมาณ 2,700 ppm",
+                "state": "warn"
+              },
+              {
+                "label": "Cpk 1.33 → ประมาณ 63 ppm",
+                "state": "ok"
+              }
+            ]
+          },
+          "caption": "Cpk 1.00 ≈ 2,700 ppm · 1.33 ≈ 63 ppm",
+          "ttsCleanTh": ", ซีพีเค 1.00 เสียประมาณ 2,700 พีพีเอ็ม, ซีพีเค 1.33 เหลือเพียง 63 พีพีเอ็ม",
+          "displayScriptTh": "Cpk 1.00 ≈ 2,700 ppm · 1.33 ≈ 63 ppm\nCpk 1.00 is about 2,700 PPM and Cpk 1.33 drops to only 63 PPM.",
+          "enReference": "Cpk 1.00 is about 2,700 PPM and Cpk 1.33 drops to only 63 PPM."
+        },
+        {
+          "index": 3,
+          "id": "M4L3-S05-SC3",
+          "at": 12.9,
+          "duration": 8.6,
+          "visual": "big-number",
+          "visualParams": {
+            "value": "< 1 ppm",
+            "label": "ที่ Cpk 1.67 · ทุก 0.33 ลดของเสียราว 10 เท่า"
+          },
+          "caption": "Cpk 1.67 < 1 ppm · เพิ่ม 0.33 ลด 10 เท่า",
+          "ttsCleanTh": ", และ ซีพีเค 1.67 ลดลงเหลือไม่ถึง 1 พีพีเอ็ม ยิ่งเพิ่ม ซีพีเค แค่ 0.33 ของเสียลดลงเป็นสิบเท่าเลย",
+          "displayScriptTh": "Cpk 1.67 < 1 ppm · เพิ่ม 0.33 ลด 10 เท่า\nAt Cpk 1.67 it falls below one PPM, and every extra 0.33 cuts defects by roughly ten times.",
+          "enReference": "At Cpk 1.67 it falls below one PPM, and every extra 0.33 cuts defects by roughly ten times."
+        }
+      ]
     },
     {
-      "index": 15,
+      "index": 16,
       "screenId": "M4L3-S06",
       "lessonId": "M4-L3",
       "lessonTitle": "Process Capability Indices — Cp, Cpk, Pp, Ppk",
       "title": "Worked Step-by-Step Calculation (`n = 5, d2 = 2.326`)",
-      "markdown": "- **โจทย์ตัวอย่าง (จากชุดข้อมูล Workshop):** Spec ความยาวพิน `10.00 ± 0.15 mm` (`LSL = 9.85, USL = 10.15`), เก็บ `20 Subgroups × 5 ชิ้น`:\n - $\\bar{\\bar{x}} = 10.0182\\text{ mm}$, $\\bar{R} = 0.0623\\text{ mm}$, $s_{\\text{overall}} = 0.0383\\text{ mm}$\n 1. $\\hat{\\sigma}_{\\text{within}} = 0.0623 / 2.326 = 0.0268\\text{ mm}$\n 2. $C_p = (10.15 - 9.85) / (6 \\times 0.0268) = \\mathbf{1.87}$\n 3. $C_{pu} = (10.15 - 10.0182) / (3 \\times 0.0268) = \\mathbf{1.64}$, $C_{pl} = (10.0182 - 9.85) / (3 \\times 0.0268) = 2.09 \\implies C_{pk} = \\mathbf{1.64}$\n 4. $P_p = 0.30 / (6 \\times 0.0383) = \\mathbf{1.31}$, $P_{pk} = (10.15 - 10.0182) / (3 \\times 0.0383) = \\mathbf{1.15}$\n- **ข้อควรระวังของชุดข้อมูลนี้:** เป็นเพียง **20 กลุ่มย่อย (< 25)** จึงเป็นค่าเบื้องต้น (Preliminary) และมี **6 กลุ่มที่หลุดเส้นควบคุม** ⇒ ยังไม่ผ่าน Gate 2 ค่า `Cpk 1.64` จึงยังไม่ใช่ความสามารถที่รายงานได้",
+      "markdown": "- **โจทย์ตัวอย่าง (จากชุดข้อมูล Workshop):** Spec ความยาวพิน `10.00 ± 0.15 mm` (`LSL = 9.85, USL = 10.15`), เก็บ `20 Subgroups × 5 ชิ้น`:\n  - $\\bar{\\bar{x}} = 10.0182\\text{ mm}$, $\\bar{R} = 0.0623\\text{ mm}$, $s_{\\text{overall}} = 0.0383\\text{ mm}$\n  1. $\\hat{\\sigma}_{\\text{within}} = 0.0623 / 2.326 = 0.0268\\text{ mm}$\n  2. $C_p = (10.15 - 9.85) / (6 \\times 0.0268) = \\mathbf{1.87}$\n  3. $C_{pu} = (10.15 - 10.0182) / (3 \\times 0.0268) = \\mathbf{1.64}$, $C_{pl} = (10.0182 - 9.85) / (3 \\times 0.0268) = 2.09 \\implies C_{pk} = \\mathbf{1.64}$\n  4. $P_p = 0.30 / (6 \\times 0.0383) = \\mathbf{1.31}$, $P_{pk} = (10.15 - 10.0182) / (3 \\times 0.0383) = \\mathbf{1.15}$",
       "interactiveIds": [],
       "assetIds": [
         "AST-M4-013"
@@ -413,20 +1236,96 @@
         "audioFile": "/audio/module-04/AUD-M4L3-S06.mp3",
         "duration": "45 sec",
         "displayScriptTh": "ลองดูตัวอย่างคำนวณจริง 4 ขั้นตอน สำหรับความยาวพิน `10.00 ± 0.15 mm` กลุ่มละ 5 ชิ้น ใช้ค่าคงที่ `d2 = 2.326` จะได้ `Cp = 1.87, Cpk = 1.64` ดูเผินๆ เหมือนเก่งมาก แต่พอหารด้วย `s_overall` จะเห็นว่า `Ppk` เหลือเพียง `1.15` เท่านั้น",
-        "ttsCleanTh": "ลองดูตัวอย่างคำนวณจริง สี่ ขั้นตอน สำหรับความยาวพิน หนึ่งศูนย์จุดศูนย์ศูนย์ บวกลบ ศูนย์จุดหนึ่งห้า มิลลิเมตร กลุ่มละ ห้า ชิ้น ใช้ค่าคงที่ ดีทู เท่ากับ สองจุดสามสองหก, จะได้ ซีพี หนึ่งจุดแปดเจ็ด ซีพีเค หนึ่งจุดหกสี่ ดูเผินๆ เหมือนเก่งมาก แต่พอหารด้วย เอส โอเวอร์ออล จะเห็นว่า พีพีเค เหลือเพียง หนึ่งจุดหนึ่งห้า เท่านั้น.",
-        "enReference": "Walk through the four-step calculation using d2 = 2.326 for subgroups of five, revealing how overall drift reduces Cpk 1.64 down to Ppk 1.15.",
-        "displayTh": "ลองดูตัวอย่างคำนวณจริง สี่ ขั้นตอน สำหรับความยาวพิน หนึ่งศูนย์จุดศูนย์ศูนย์ บวกลบ ศูนย์จุดหนึ่งห้า มิลลิเมตร กลุ่มละ ห้า ชิ้น ใช้ค่าคงที่ ดีทู เท่ากับ สองจุดสามสองหก, จะได้ ซีพี หนึ่งจุดแปดเจ็ด ซีพีเค หนึ่งจุดหกสี่ ดูเผินๆ เหมือนเก่งมาก แต่พอหารด้วย เอส โอเวอร์ออล จะเห็นว่า พีพีเค เหลือเพียง หนึ่งจุดหนึ่งห้า เท่านั้น"
+        "ttsCleanTh": "ลองดูตัวอย่างคำนวณจริง 4 ขั้นตอน สำหรับความยาวพิน 10.00 บวกลบ 0.15 มิลลิเมตร กลุ่มละ 5 ชิ้น ใช้ค่าคงที่ ดีทู เท่ากับ 2.326, จะได้ ซีพี 1.87 ซีพีเค 1.64 ดูเผินๆ เหมือนเก่งมาก แต่พอหารด้วย เอส โอเวอร์ออล จะเห็นว่า พีพีเค เหลือเพียง 1.15 เท่านั้น",
+        "enReference": "Walk through the four-step calculation using d2 = 2.326 for subgroups of five, revealing how overall drift reduces Cpk 1.64 down to Ppk 1.15."
       },
       "prevScreenId": "M4L3-S05",
-      "nextScreenId": "M4L3-S07"
+      "nextScreenId": "M4L3-S07",
+      "scenes": [
+        {
+          "index": 1,
+          "id": "M4L3-S06-SC1",
+          "at": 0.0,
+          "duration": 11.0,
+          "visual": "big-number",
+          "visualParams": {
+            "value": "10.00 ± 0.15",
+            "label": "mm · ซับกรุ๊ปละ 5 ชิ้น · d2 = 2.326"
+          },
+          "caption": "พิน 10.00 ± 0.15 mm · n = 5 · d2 = 2.326",
+          "ttsCleanTh": "ลองดูตัวอย่างคำนวณจริง 4 ขั้นตอน สำหรับความยาวพิน 10.00 บวกลบ 0.15 มิลลิเมตร กลุ่มละ 5 ชิ้น ใช้ค่าคงที่ ดีทู เท่ากับ 2.326",
+          "displayScriptTh": "พิน 10.00 ± 0.15 mm · n = 5 · d2 = 2.326\nLook at a real worked example in four steps: a pin of 10.00 plus or minus 0.15 mm, subgroups of five parts, with the constant d2 equal to 2.326.",
+          "enReference": "Look at a real worked example in four steps: a pin of 10.00 plus or minus 0.15 mm, subgroups of five parts, with the constant d2 equal to 2.326."
+        },
+        {
+          "index": 2,
+          "id": "M4L3-S06-SC2",
+          "at": 11.0,
+          "duration": 2.6,
+          "visual": "checklist-rows",
+          "visualParams": {
+            "items": [
+              {
+                "label": "Cp = 1.87",
+                "state": "ok"
+              },
+              {
+                "label": "Cpk = 1.64",
+                "state": "ok"
+              },
+              {
+                "label": "ดูเผิน ๆ เก่งมาก",
+                "state": "warn"
+              }
+            ]
+          },
+          "caption": "Cp 1.87 · Cpk 1.64 (ดูเผิน ๆ เก่งมาก)",
+          "ttsCleanTh": ", จะได้ ซีพี 1.87 ซีพีเค 1.64",
+          "displayScriptTh": "Cp 1.87 · Cpk 1.64 (ดูเผิน ๆ เก่งมาก)\nWe get Cp 1.87 and Cpk 1.64, which at first glance looks excellent.",
+          "enReference": "We get Cp 1.87 and Cpk 1.64, which at first glance looks excellent."
+        },
+        {
+          "index": 3,
+          "id": "M4L3-S06-SC3",
+          "at": 13.6,
+          "duration": 8.2,
+          "visual": "scale-bars",
+          "visualParams": {
+            "bars": [
+              {
+                "label": "Cp 1.87",
+                "value": "ศักยภาพ",
+                "w": 100,
+                "tone": "slate"
+              },
+              {
+                "label": "Cpk 1.64",
+                "value": "ระยะสั้น",
+                "w": 88,
+                "tone": "sky"
+              },
+              {
+                "label": "Ppk 1.15",
+                "value": "ระยะยาว",
+                "w": 62,
+                "tone": "amber"
+              }
+            ]
+          },
+          "caption": "แต่ Ppk เหลือ 1.15 → มีการไหลระยะยาว",
+          "ttsCleanTh": "ดูเผินๆ เหมือนเก่งมาก แต่พอหารด้วย เอส โอเวอร์ออล จะเห็นว่า พีพีเค เหลือเพียง 1.15 เท่านั้น",
+          "displayScriptTh": "แต่ Ppk เหลือ 1.15 → มีการไหลระยะยาว\nBut dividing by s overall shows Ppk of only 1.15, so there is long term drift to investigate.",
+          "enReference": "But dividing by s overall shows Ppk of only 1.15, so there is long term drift to investigate."
+        }
+      ]
     },
     {
-      "index": 16,
+      "index": 17,
       "screenId": "M4L3-S07",
       "lessonId": "M4-L3",
       "lessonTitle": "Process Capability Indices — Cp, Cpk, Pp, Ppk",
       "title": "Interactive Cp vs Cpk Live Playground",
-      "markdown": "- เลื่อน Slider ปรับ `Mean` และ `SD` ในกรอบ `LSL = 9.70 .. USL = 10.30` ดู `Cp, Cpk, Cpu, Cpl, PPM, Yield %` อัปเดตแบบ Real-time",
+      "markdown": "- เลื่อน Slider ปรับ `Mean` และ `SD` ในกรอบ `LSL = 9.85 .. USL = 10.15` ดู `Cp, Cpk, Cpu, Cpl, PPM, Yield %` อัปเดตแบบ Real-time",
       "interactiveIds": [
         "INT-M4-L3-01"
       ],
@@ -436,15 +1335,14 @@
         "audioFile": "/audio/module-04/AUD-M4L3-S07.mp3",
         "duration": "35 sec",
         "displayScriptTh": "มาลองเล่น Cp vs Cpk Playground ลองเลื่อน Mean ออกจากเป้าหมายแล้วสังเกตดูว่า Cp ไม่ขยับเลย แต่ Cpk ร่วงลงพร้อมค่า PPM ที่พุ่งสูงขึ้นทันที จากนั้นลองลด Sigma เพื่อให้ถึงเกณฑ์งานยานยนต์และงานทั่วไปที่ 1.67 ดู",
-        "ttsCleanTh": "มาลองเล่น ซีพี กับ ซีพีเค เพลย์กราวด์ ลองเลื่อน มีน ออกจากเป้าหมายแล้วสังเกตดูว่า ซีพี ไม่ขยับเลย แต่ ซีพีเค ร่วงลงพร้อมค่า พีพีเอ็ม ที่พุ่งสูงขึ้นทันที จากนั้นลองลด ซิกม่า เพื่อให้ถึงเกณฑ์งานยานยนต์และงานทั่วไปที่ หนึ่งจุดหกเจ็ด ดู.",
-        "enReference": "Move the mean and sigma sliders in the playground to see why Cp stays blind to centering while Cpk and PPM respond immediately.",
-        "displayTh": "มาลองเล่น ซีพี กับ ซีพีเค เพลย์กราวด์ ลองเลื่อน มีน ออกจากเป้าหมายแล้วสังเกตดูว่า ซีพี ไม่ขยับเลย แต่ ซีพีเค ร่วงลงพร้อมค่า พีพีเอ็ม ที่พุ่งสูงขึ้นทันที จากนั้นลองลด ซิกม่า เพื่อให้ถึงเกณฑ์งานยานยนต์และงานทั่วไปที่ หนึ่งจุดหกเจ็ด ดู"
+        "ttsCleanTh": "มาลองเล่น ซีพี กับ ซีพีเค เพลย์กราวด์ ลองเลื่อน มีน ออกจากเป้าหมายแล้วสังเกตดูว่า ซีพี ไม่ขยับเลย แต่ ซีพีเค ร่วงลงพร้อมค่า พีพีเอ็ม ที่พุ่งสูงขึ้นทันที จากนั้นลองลด ซิกม่า เพื่อให้ถึงเกณฑ์งานยานยนต์และงานทั่วไปที่ 1.67 ดู",
+        "enReference": "Move the mean and sigma sliders in the playground to see why Cp stays blind to centering while Cpk and PPM respond immediately."
       },
       "prevScreenId": "M4L3-S06",
       "nextScreenId": "M4L3-S08"
     },
     {
-      "index": 17,
+      "index": 18,
       "screenId": "M4L3-S08",
       "lessonId": "M4-L3",
       "lessonTitle": "Process Capability Indices — Cp, Cpk, Pp, Ppk",
@@ -459,15 +1357,14 @@
         "audioFile": "/audio/module-04/AUD-M4L3-S08.mp3",
         "duration": "25 sec",
         "displayScriptTh": "ลองจับคู่รายงานค่า `Cp, Cpk, Pp, Ppk` ทั้ง 4 สถานการณ์ด้านล่างว่าแต่ละเครื่องควรปรับแก้ตรงจุดไหน",
-        "ttsCleanTh": "ลองจับคู่รายงานค่า ซีพี ซีพีเค พีพี พีพีเค ทั้ง สี่ สถานการณ์ด้านล่างว่าแต่ละเครื่องควรปรับแก้ตรงจุดไหน.",
-        "enReference": "Diagnose these four capability profiles by matching their Cp, Cpk, Pp, and Ppk patterns to the right engineering action.",
-        "displayTh": "ลองจับคู่รายงานค่า ซีพี ซีพีเค พีพี พีพีเค ทั้ง สี่ สถานการณ์ด้านล่างว่าแต่ละเครื่องควรปรับแก้ตรงจุดไหน"
+        "ttsCleanTh": "ลองจับคู่รายงานค่า ซีพี ซีพีเค พีพี พีพีเค ทั้ง 4 สถานการณ์ด้านล่างว่าแต่ละเครื่องควรปรับแก้ตรงจุดไหน",
+        "enReference": "Diagnose these four capability profiles by matching their Cp, Cpk, Pp, and Ppk patterns to the right engineering action."
       },
       "prevScreenId": "M4L3-S07",
       "nextScreenId": "M4L3-S09"
     },
     {
-      "index": 18,
+      "index": 19,
       "screenId": "M4L3-S09",
       "lessonId": "M4-L3",
       "lessonTitle": "Process Capability Indices — Cp, Cpk, Pp, Ppk",
@@ -480,20 +1377,19 @@
         "audioFile": "/audio/module-04/AUD-M4L3-S09.mp3",
         "duration": "20 sec",
         "displayScriptTh": "ทบทวนความเข้าใจสูตรและการวินิจฉัย Cp, Cpk, Pp, Ppk ด้วยคำถาม 3 ข้อ",
-        "ttsCleanTh": "ทบทวนความเข้าใจสูตรและการวินิจฉัย ซีพี ซีพีเค พีพี พีพีเค ด้วยคำถาม สาม ข้อ.",
-        "enReference": "Answer three check questions on capability indices before reviewing AIAG/VDA requirements and JEDEC JESD557C. ---",
-        "displayTh": "ทบทวนความเข้าใจสูตรและการวินิจฉัย ซีพี ซีพีเค พีพี พีพีเค ด้วยคำถาม สาม ข้อ"
+        "ttsCleanTh": "ทบทวนความเข้าใจสูตรและการวินิจฉัย ซีพี ซีพีเค พีพี พีพีเค ด้วยคำถาม 3 ข้อ",
+        "enReference": "Answer three check questions on capability indices before reviewing AIAG/VDA requirements and JEDEC JESD557C. ---"
       },
       "prevScreenId": "M4L3-S08",
       "nextScreenId": "M4L4-S01"
     },
     {
-      "index": 19,
+      "index": 20,
       "screenId": "M4L4-S01",
       "lessonId": "M4-L4",
       "lessonTitle": "AIAG/VDA & JEDEC JESD557C + Capability Workshop",
       "title": "Prerequisite Gate Before Claiming Capability",
-      "markdown": "- **กฎเหล็ก 3 ด่านก่อนรายงาน $C_p/C_{pk}$:**\n 1. **MSA Ready:** ระบบวัดผ่าน Gage R&R (`%GRR < 10%` หรือตามเกณฑ์ AIAG) — มิฉะนั้น Measurement Error จะกด $C_{pk}$ ต่ำปลอม!\n 2. **Statistical Stability:** ตรวจ Control Chart ก่อน! ถ้ายัง **Unstable** ยังไม่รายงานความสามารถ ($C_p/C_{pk}$) และรีบกำจัด Special Cause — ถ้าลูกค้าบังคับ ให้ติดป้ายว่าเป็น performance ของข้อมูลชุดนั้น ทำนายอนาคตไม่ได้\n 3. **Normality Check:** ถ้าข้อมูลเบ้ (`p-value < 0.05`) ห้ามใช้สูตร $\\bar{x} \\pm 3\\sigma$ ตรงๆ (ต้องใช้ Box-Cox/Johnson Transformation หรือ Percentile Non-normal Capability)",
+      "markdown": "- **กฎเหล็ก 3 ด่านก่อนรายงาน $C_p/C_{pk}$:**\n  1. **MSA Ready:** ระบบวัดผ่าน Gage R&R (`%GRR < 10%` หรือตามเกณฑ์ AIAG) — มิฉะนั้น Measurement Error จะกด $C_{pk}$ ต่ำปลอม!\n  2. **Statistical Stability:** ตรวจ Control Chart ก่อน! ถ้ายัง **Unstable** ยังไม่รายงานความสามารถ ($C_p/C_{pk}$) และรีบกำจัด Special Cause — ถ้าลูกค้าบังคับ ให้ติดป้ายว่าเป็น performance ของข้อมูลชุดนั้น ทำนายอนาคตไม่ได้ (AIAG p.132, p.127; ISQC p.363)\n  3. **Normality Check:** ถ้าข้อมูลเบ้ (`p-value < 0.05`) ห้ามใช้สูตร $\\bar{x} \\pm 3\\sigma$ ตรงๆ (ต้องใช้ Box-Cox/Johnson Transformation หรือ Percentile Non-normal Capability)",
       "interactiveIds": [],
       "assetIds": [
         "AST-M4-014"
@@ -502,21 +1398,88 @@
         "audioId": "AUD-M4L4-S01",
         "audioFile": "/audio/module-04/AUD-M4L4-S01.mp3",
         "duration": "35 sec",
-        "displayScriptTh": "ก่อนจะส่ง Report ค่า Cpk ให้ลูกค้า ต้องผ่าน 3 ด่านบังคับก่อนเสมอ หนึ่ง ระบบวัด (MSA) ต้องแม่น คือผ่าน Gage R&R โดย %GRR ต้องน้อยกว่า 10% หรือตามเกณฑ์ AIAG มิฉะนั้น Measurement Error จะกดค่า Cpk ให้ต่ำปลอม สอง Control Chart ต้องเสถียรก่อน ถ้ายังไม่นิ่ง ยังไม่รายงานความสามารถ และรีบกำจัด Special Cause หากลูกค้าบังคับ ให้ติดป้ายว่าเป็น performance ของข้อมูลชุดนั้น ทำนายอนาคตไม่ได้ และสาม Normality Test ต้องผ่าน ถ้าข้อมูลเบ้ (p-value < 0.05) ห้ามใช้สูตร x̄ ± 3σ ตรงๆ ต้องใช้ Box-Cox หรือ Johnson Transformation หรือ Percentile Non-normal Capability",
-        "ttsCleanTh": "ก่อนจะส่ง รีพอร์ต ค่า ซีพีเค ให้ลูกค้า ต้องผ่าน สาม ด่านบังคับก่อนเสมอ, หนึ่ง ระบบวัด เอ็มเอสเอ ต้องแม่น คือผ่าน เกจ อาร์แอนด์อาร์ โดย เปอร์เซ็นต์ จีอาร์อาร์ ต้องน้อยกว่า สิบเปอร์เซ็นต์ หรือตามเกณฑ์ เอไอเอจี มิฉะนั้น ความคลาดเคลื่อนจากการวัด จะกดค่า ซีพีเค ให้ต่ำปลอม, สอง คอนโทรล ชาร์ท ต้องเสถียรก่อน ถ้ายังไม่นิ่ง ยังไม่รายงานความสามารถ และรีบกำจัด สเปเชียล คอส หากลูกค้าบังคับ ให้ติดป้ายว่าเป็น เพอร์ฟอร์แมนซ์ ของข้อมูลชุดนั้น ทำนายอนาคตไม่ได้, และสาม การทดสอบ นอร์มอลิตี้ ต้องผ่าน ถ้าข้อมูลเบ้ พีแวลู ต่ำกว่า ศูนย์จุดศูนย์ห้า ห้ามใช้สูตร เอ็กซ์บาร์ บวกลบ สามซิกม่า ตรงๆ ต้องใช้ บ็อกซ์ค็อกซ์ หรือ จอห์นสัน ทรานส์ฟอร์เมชัน หรือ เพอร์เซนไทล์ นอนนอร์มอล แคปะบิลิตี้.",
-        "enReference": "Never report capability before verified MSA, statistical stability, and checked normality. The measurement system must pass Gage R&R (%GRR under 10%, or the AIAG criterion), otherwise measurement error falsely lowers Cpk. If the chart is unstable, do not report capability and remove the special causes; if a customer insists on an unstable data set, label it as performance of that data only; it cannot predict the future. If the data are skewed (p-value below 0.05), do not use x-bar plus or minus 3 sigma directly: use a Box-Cox or Johnson transformation, or percentile-based non-normal capability.",
-        "displayTh": "ก่อนจะส่ง รีพอร์ต ค่า ซีพีเค ให้ลูกค้า ต้องผ่าน สาม ด่านบังคับก่อนเสมอ, หนึ่ง ระบบวัด เอ็มเอสเอ ต้องแม่น คือผ่าน เกจ อาร์แอนด์อาร์ โดย เปอร์เซ็นต์ จีอาร์อาร์ ต้องน้อยกว่า สิบเปอร์เซ็นต์ หรือตามเกณฑ์ เอไอเอจี มิฉะนั้น ความคลาดเคลื่อนจากการวัด จะกดค่า ซีพีเค ให้ต่ำปลอม, สอง คอนโทรล ชาร์ท ต้องเสถียรก่อน ถ้ายังไม่นิ่ง ยังไม่รายงานความสามารถ และรีบกำจัด สเปเชียล คอส หากลูกค้าบังคับ ให้ติดป้ายว่าเป็น เพอร์ฟอร์แมนซ์ ของข้อมูลชุดนั้น ทำนายอนาคตไม่ได้, และสาม การทดสอบ นอร์มอลิตี้ ต้องผ่าน ถ้าข้อมูลเบ้ พีแวลู ต่ำกว่า ศูนย์จุดศูนย์ห้า ห้ามใช้สูตร เอ็กซ์บาร์ บวกลบ สามซิกม่า ตรงๆ ต้องใช้ บ็อกซ์ค็อกซ์ หรือ จอห์นสัน ทรานส์ฟอร์เมชัน หรือ เพอร์เซนไทล์ นอนนอร์มอล แคปะบิลิตี้"
+        "displayScriptTh": "ก่อนจะส่ง Report ค่า Cpk ให้ลูกค้า ต้องผ่าน 3 ด่านบังคับก่อนเสมอ หนึ่ง ระบบวัด (MSA) ต้องแม่น สอง Control Chart ต้องเสถียรก่อน ถ้ายังไม่นิ่ง ยังไม่รายงานความสามารถ หากลูกค้าบังคับ ให้ติดป้ายว่าเป็น performance ของข้อมูลชุดนั้น ทำนายอนาคตไม่ได้ และสาม Normality Test ต้องผ่าน",
+        "ttsCleanTh": "ก่อนจะส่ง รีพอร์ต ค่า ซีพีเค ให้ลูกค้า ต้องผ่าน 3 ด่านบังคับก่อนเสมอ, หนึ่ง ระบบวัด เอ็มเอสเอ ต้องแม่น สอง คอนโทรล ชาร์ท ต้องเสถียรก่อน ถ้ายังไม่นิ่ง ยังไม่รายงานความสามารถ หากลูกค้าบังคับ ให้ติดป้ายว่าเป็น เพอร์ฟอร์แมนซ์ ของข้อมูลชุดนั้น ทำนายอนาคตไม่ได้ และสาม การทดสอบ นอร์มอลิตี้ ต้องผ่าน",
+        "enReference": "Never report capability before verified MSA, statistical stability, and checked normality. If a customer insists on an unstable data set, label it as performance of that data only; it cannot predict the future."
       },
       "prevScreenId": "M4L3-S09",
-      "nextScreenId": "M4L4-S02"
+      "nextScreenId": "M4L4-S02",
+      "scenes": [
+        {
+          "index": 1,
+          "id": "M4L4-S01-SC1",
+          "at": 0.0,
+          "duration": 6.1,
+          "visual": "steps-list",
+          "visualParams": {
+            "steps": [
+              "MSA แม่นพอ",
+              "Control Chart นิ่ง",
+              "Normality ผ่าน"
+            ]
+          },
+          "caption": "ก่อนส่ง Cpk ให้ลูกค้า: ผ่าน 3 ด่าน",
+          "ttsCleanTh": "ก่อนจะส่ง รีพอร์ต ค่า ซีพีเค ให้ลูกค้า ต้องผ่าน 3 ด่านบังคับก่อนเสมอ",
+          "displayScriptTh": "ก่อนส่ง Cpk ให้ลูกค้า: ผ่าน 3 ด่าน\nBefore sending a Cpk report to a customer you must always pass three gates first: the measurement system MSA must be accurate, the control chart must be stable before anything else, and the normality test must pass.",
+          "enReference": "Before sending a Cpk report to a customer you must always pass three gates first: the measurement system MSA must be accurate, the control chart must be stable before anything else, and the normality test must pass."
+        },
+        {
+          "index": 2,
+          "id": "M4L4-S01-SC2",
+          "at": 6.1,
+          "duration": 16.8,
+          "visual": "checklist-rows",
+          "visualParams": {
+            "items": [
+              {
+                "label": "Control chart ไม่นิ่ง",
+                "state": "fail"
+              },
+              {
+                "label": "ยังรายงานว่า Capability",
+                "state": "warn"
+              }
+            ]
+          },
+          "caption": "ยังไม่นิ่ง → อย่ารายงานเป็น Capability",
+          "ttsCleanTh": ", หนึ่ง ระบบวัด เอ็มเอสเอ ต้องแม่น สอง คอนโทรล ชาร์ท ต้องเสถียรก่อน ถ้ายังไม่นิ่ง ยังไม่รายงานความสามารถ หากลูกค้าบังคับ ให้ติดป้ายว่าเป็น เพอร์ฟอร์แมนซ์ ของข้อมูลชุดนั้น ทำนายอนาคตไม่ได้",
+          "displayScriptTh": "ยังไม่นิ่ง → อย่ารายงานเป็น Capability\nIf the process is not stable yet we do not report capability. If the customer insists, label it as performance of that data set only: it cannot predict the future.",
+          "enReference": "If the process is not stable yet we do not report capability. If the customer insists, label it as performance of that data set only: it cannot predict the future."
+        },
+        {
+          "index": 3,
+          "id": "M4L4-S01-SC3",
+          "at": 22.9,
+          "duration": 3.3,
+          "visual": "pair-cards",
+          "visualParams": {
+            "items": [
+              {
+                "title": "Capability",
+                "body": "เครื่องนิ่งแล้ว",
+                "tone": "sky"
+              },
+              {
+                "title": "Performance",
+                "body": "ข้อมูลชุดนั้นเท่านั้น",
+                "tone": "amber"
+              }
+            ]
+          },
+          "caption": "ลูกค้าบังคับ → ติดป้าย Performance",
+          "ttsCleanTh": "และสาม การทดสอบ นอร์มอลิตี้ ต้องผ่าน",
+          "displayScriptTh": "ลูกค้าบังคับ → ติดป้าย Performance\nSo with an unstable process the number is performance, not capability.",
+          "enReference": "So with an unstable process the number is performance, not capability."
+        }
+      ]
     },
     {
-      "index": 20,
+      "index": 21,
       "screenId": "M4L4-S02",
       "lessonId": "M4-L4",
       "lessonTitle": "AIAG/VDA & JEDEC JESD557C + Capability Workshop",
       "title": "เกณฑ์ผ่าน Cpk ของโรงงานตามอุตสาหกรรม (AIAG / JEDEC)",
-      "markdown": "| อุตสาหกรรม · มาตรฐาน | σ ที่ใช้คำนวณ Cpk | เกณฑ์ผ่านของโรงงาน | การดำเนินการเมื่อไม่ผ่าน |\n|---|---|---|---|\n| **ยานยนต์ / งานทั่วไป · AIAG** | σ ภายในกลุ่ม $\\bar{R}/d_2$ | **$C_{pk} \\ge 1.67$** ผ่าน · `< 1.67` ไม่ผ่าน | Containment + แผนแก้ไข (Corrective Action Plan) |\n| **เซมิคอนดักเตอร์ / อิเล็กทรอนิกส์ · JEDEC** | SD ของข้อมูลดิบทั้งชุด (`JESD557C`) | **$C_{pk}$ (JEDEC) หรือ $P_{pk}$ ตามชื่อที่โรงงานนี้ใช้ $\\ge 1.50$** ผ่าน · `< 1.50` ไม่ผ่าน | Containment + แผนแก้ไข (Corrective Action Plan) |\n\n- **เลือกเกณฑ์ตามอุตสาหกรรม:** ยานยนต์และงานทั่วไปใช้ Cpk แบบ AIAG (σ ภายในกลุ่ม R̄/d2) ≥ 1.67 ส่วนเซมิคอนดักเตอร์และอิเล็กทรอนิกส์ใช้ Cpk แบบ JEDEC (SD ของข้อมูลดิบทั้งชุด) ≥ 1.50 โดยใช้มาตรฐานเดียวตามอุตสาหกรรมของงาน ปัด Cpk เป็นทศนิยม 2 ตำแหน่งก่อนเทียบ ถ้าต่ำกว่าเกณฑ์คือไม่ผ่าน ต้องทำ Containment และแผนแก้ไข · ตัวเลข `1.67` และ `1.50` เป็น **เกณฑ์ของโรงงาน** ไม่ใช่ข้อความจาก AIAG SPC หรือ `JESD557C`\n- ก่อนใช้ $C_{pk}$ ตัดสิน ควรมีข้อมูลตั้งแต่ 25 กลุ่มย่อยขึ้นไป รวมประมาณ 100 ค่าขึ้นไป และ Control Chart ต้องเสถียรก่อน\n\n#### ทำไมต้อง 25 กลุ่มย่อย? น้อยกว่าหรือมากกว่า 25 คำนวณได้ไหม?\n- **ตัวเลข 25 กลุ่มย่อย (≈ 100 ค่า) มาจากไหน:** เป็นเกณฑ์มาตรฐานทางสถิติ (Rule of Thumb) เพื่อให้ค่าประมาณ $\\bar{R}/d_2$ และค่าเฉลี่ย $\\bar{\\bar{X}}$ มีความเสถียรและแคบพอที่จะใช้เป็นตัวแทนของกระบวนการระยะยาว\n- **ถ้าน้อยกว่า 25 กลุ่มย่อย คำนวณได้ไหม:** **คำนวณได้** แต่ต้องติดป้ายกำกับว่าเป็น **ค่าเบื้องต้น (Preliminary Capability)** เท่านั้น ห้ามใช้ตัดสินอนุมัติกระบวนการถาวร เพราะความผันแปรระยะยาวยังอาจไม่ปรากฏครบ\n- **ถ้ามากกว่า 25 กลุ่มย่อย ทำได้ไหม:** **ทำได้และดีมาก** ยิ่งมีข้อมูลมาก ค่าประมาณความสามารถกระบวนการยิ่งแม่นยำและน่าเชื่อถือมากขึ้น",
+      "markdown": "| อุตสาหกรรม · มาตรฐาน | σ ที่ใช้คำนวณ Cpk | เกณฑ์ผ่านของโรงงาน | การดำเนินการเมื่อไม่ผ่าน |\n|---|---|---|---|\n| **ยานยนต์ / งานทั่วไป · AIAG** | σ ภายในกลุ่ม $\\bar{R}/d_2$ | **$C_{pk} \\ge 1.67$** ผ่าน · `< 1.67` ไม่ผ่าน | Containment + แผนแก้ไข (Corrective Action Plan) |\n| **เซมิคอนดักเตอร์ / อิเล็กทรอนิกส์ · JEDEC** | SD ของข้อมูลดิบทั้งชุด (`JESD557C` p.8) | **$C_{pk} \\ge 1.50$** ผ่าน · `< 1.50` ไม่ผ่าน | Containment + แผนแก้ไข (Corrective Action Plan) |\n\n- **เลือกเกณฑ์ตามอุตสาหกรรม:** ยานยนต์และงานทั่วไปใช้ Cpk แบบ AIAG (σ ภายในกลุ่ม R̄/d2) ≥ 1.67 ส่วนเซมิคอนดักเตอร์และอิเล็กทรอนิกส์ใช้ Cpk แบบ JEDEC (SD ของข้อมูลดิบทั้งชุด) ≥ 1.50 โดยใช้มาตรฐานเดียวตามอุตสาหกรรมของงาน ปัด Cpk เป็นทศนิยม 2 ตำแหน่งก่อนเทียบ ถ้าต่ำกว่าเกณฑ์คือไม่ผ่าน ต้องทำ Containment และแผนแก้ไข · ตัวเลข `1.67` และ `1.50` เป็น **เกณฑ์ของโรงงาน** ไม่ใช่ข้อความจาก AIAG SPC หรือ `JESD557C`\n- ก่อนใช้ $C_{pk}$ ตัดสิน ควรมีข้อมูลตั้งแต่ 25 กลุ่มย่อยขึ้นไป รวมประมาณ 100 ค่าขึ้นไป (AIAG p.57) และ Control Chart ต้องเสถียรก่อน (AIAG p.132)",
       "interactiveIds": [],
       "assetIds": [
         "AST-M4-015"
@@ -525,21 +1488,164 @@
         "audioId": "AUD-M4L4-S02",
         "audioFile": "/audio/module-04/AUD-M4L4-S02.mp3",
         "duration": "40 sec",
-        "displayScriptTh": "เกณฑ์ผ่านของโรงงานเลือกตามอุตสาหกรรม ยานยนต์และงานทั่วไป ใช้ Cpk แบบ AIAG ซึ่งใช้ σ ภายในกลุ่ม ต้องได้ `1.67` ขึ้นไป ส่วน เซมิคอนดักเตอร์และอิเล็กทรอนิกส์ ใช้ Cpk แบบ JEDEC ซึ่งใช้ SD ของข้อมูลทั้งชุด ต้องได้ `1.50` ขึ้นไป ปัดเป็นทศนิยมสองตำแหน่งก่อนเทียบ ถ้าต่ำกว่าเกณฑ์คือไม่ผ่าน ต้องกักและคัดกรองของ แล้วทำแผนแก้ไข ก่อนใช้ Cpk ตัดสิน ควรมีข้อมูลตั้งแต่ 25 กลุ่มย่อยขึ้นไป รวมประมาณ 100 ค่า และ Control Chart ต้องเสถียรก่อน ตัวเลข 25 กลุ่มย่อยเป็นเกณฑ์ทางสถิติแบบ Rule of Thumb เพื่อให้ค่าประมาณ R̄/d2 และค่าเฉลี่ย X̿ เสถียรพอเป็นตัวแทนของกระบวนการระยะยาว ถ้ามีน้อยกว่า 25 กลุ่มย่อย คำนวณได้ แต่ต้องติดป้ายว่าเป็นค่าเบื้องต้น Preliminary Capability ห้ามใช้ตัดสินอนุมัติกระบวนการถาวร เพราะความผันแปรระยะยาวอาจยังไม่ปรากฏครบ ถ้ามากกว่า 25 กลุ่มย่อย ทำได้และดีมาก ยิ่งมีข้อมูลมาก ค่าประมาณยิ่งแม่นยำและน่าเชื่อถือ ส่วนตัวเลข 1.67 และ 1.50 เป็นเกณฑ์ของโรงงาน ไม่ใช่ข้อความจาก AIAG SPC หรือ JESD557C ในโรงงานนี้ Cpk หมายถึง Cpk แบบ AIAG และ Ppk หมายถึง Cpk แบบ JEDEC",
-        "ttsCleanTh": "เกณฑ์ผ่านของโรงงานเลือกตามอุตสาหกรรม, ยานยนต์และงานทั่วไปใช้ ซีพีเค แบบ เอไอเอจี ซึ่งใช้ ซิกม่า ภายในกลุ่ม ต้องได้ หนึ่งจุดหกเจ็ด ขึ้นไป ส่วน เซมิคอนดักเตอร์ และอิเล็กทรอนิกส์ ใช้ ซีพีเค แบบ เจเด็ค ซึ่งใช้ เอสดี ของข้อมูลทั้งชุด ต้องได้ หนึ่งจุดห้าศูนย์ ขึ้นไป, ปัดเป็นทศนิยมสองตำแหน่งก่อนเทียบ ถ้าต่ำกว่าเกณฑ์คือไม่ผ่าน ต้องกักและคัดกรองของ แล้วทำแผนแก้ไข, ก่อนใช้ ซีพีเค ตัดสิน ควรมีข้อมูลตั้งแต่ ยี่สิบห้า กลุ่มย่อยขึ้นไป รวมประมาณ หนึ่งร้อยค่า และ คอนโทรล ชาร์ท ต้องเสถียรก่อน, ตัวเลข ยี่สิบห้า กลุ่มย่อย เป็นเกณฑ์ทางสถิติแบบ รูล ออฟ ธัมบ์ เพื่อให้ค่าประมาณ อาร์บาร์ หาร ดีสอง และค่าเฉลี่ยรวม เสถียรพอเป็นตัวแทนของกระบวนการระยะยาว, ถ้ามีน้อยกว่า ยี่สิบห้า กลุ่มย่อย คำนวณได้ แต่ต้องติดป้ายว่าเป็น ค่าเบื้องต้น ห้ามใช้ตัดสินอนุมัติกระบวนการถาวร เพราะความผันแปรระยะยาวอาจยังไม่ปรากฏครบ, ถ้ามากกว่า ยี่สิบห้า กลุ่มย่อย ทำได้และดีมาก ยิ่งมีข้อมูลมาก ค่าประมาณยิ่งแม่นยำและน่าเชื่อถือ, ส่วนตัวเลข หนึ่งจุดหกเจ็ด และ หนึ่งจุดห้าศูนย์ เป็นเกณฑ์ของโรงงาน ไม่ใช่ข้อความจาก เอไอเอจี เอสพีซี หรือ เจอีเอสดี ห้าห้าเจ็ด ซี, ในโรงงานนี้ คำว่า ซีพีเค หมายถึง ซีพีเค แบบ เอไอเอจี และ พีพีเค หมายถึง ซีพีเค แบบ เจเด็ค.",
-        "enReference": "Automotive and general work uses AIAG-style Cpk (within-subgroup sigma) of at least 1.67; semiconductor and electronics work uses JEDEC-style Cpk (standard deviation of all raw data) of at least 1.50. Round Cpk to two decimals before comparing; below the limit fails and requires containment and a corrective action plan. Before judging with Cpk, have at least 25 subgroups (about 100 values) and a stable control chart. The 25-subgroup figure is a statistical rule of thumb so that R-bar over d2 and the grand average are stable enough to represent the long-term process. With fewer than 25 subgroups you can calculate, but label it Preliminary Capability and do not use it to approve the process permanently, because long-term variation may not yet show. With more than 25 it is fine and better: more data gives more accurate, more reliable estimates. The limits 1.67 and 1.50 are factory criteria, not text from AIAG SPC or JESD557C. In this factory, Cpk means AIAG-style Cpk and Ppk means JEDEC-style Cpk.",
-        "displayTh": "เกณฑ์ผ่านของโรงงานเลือกตามอุตสาหกรรม, ยานยนต์และงานทั่วไปใช้ ซีพีเค แบบ เอไอเอจี ซึ่งใช้ ซิกม่า ภายในกลุ่ม ต้องได้ หนึ่งจุดหกเจ็ด ขึ้นไป ส่วน เซมิคอนดักเตอร์ และอิเล็กทรอนิกส์ ใช้ ซีพีเค แบบ เจเด็ค ซึ่งใช้ เอสดี ของข้อมูลทั้งชุด ต้องได้ หนึ่งจุดห้าศูนย์ ขึ้นไป, ปัดเป็นทศนิยมสองตำแหน่งก่อนเทียบ ถ้าต่ำกว่าเกณฑ์คือไม่ผ่าน ต้องกักและคัดกรองของ แล้วทำแผนแก้ไข, ก่อนใช้ ซีพีเค ตัดสิน ควรมีข้อมูลตั้งแต่ ยี่สิบห้า กลุ่มย่อยขึ้นไป รวมประมาณ หนึ่งร้อยค่า และ คอนโทรล ชาร์ท ต้องเสถียรก่อน, ตัวเลข ยี่สิบห้า กลุ่มย่อย เป็นเกณฑ์ทางสถิติแบบ รูล ออฟ ธัมบ์ เพื่อให้ค่าประมาณ อาร์บาร์ หาร ดีสอง และค่าเฉลี่ยรวม เสถียรพอเป็นตัวแทนของกระบวนการระยะยาว, ถ้ามีน้อยกว่า ยี่สิบห้า กลุ่มย่อย คำนวณได้ แต่ต้องติดป้ายว่าเป็น ค่าเบื้องต้น ห้ามใช้ตัดสินอนุมัติกระบวนการถาวร เพราะความผันแปรระยะยาวอาจยังไม่ปรากฏครบ, ถ้ามากกว่า ยี่สิบห้า กลุ่มย่อย ทำได้และดีมาก ยิ่งมีข้อมูลมาก ค่าประมาณยิ่งแม่นยำและน่าเชื่อถือ, ส่วนตัวเลข หนึ่งจุดหกเจ็ด และ หนึ่งจุดห้าศูนย์ เป็นเกณฑ์ของโรงงาน ไม่ใช่ข้อความจาก เอไอเอจี เอสพีซี หรือ เจอีเอสดี ห้าห้าเจ็ด ซี, ในโรงงานนี้ คำว่า ซีพีเค หมายถึง ซีพีเค แบบ เอไอเอจี และ พีพีเค หมายถึง ซีพีเค แบบ เจเด็ค"
+        "displayScriptTh": "เกณฑ์ผ่านของโรงงานเลือกตามอุตสาหกรรม ยานยนต์และงานทั่วไป ใช้ Cpk แบบ AIAG ซึ่งใช้ σ ภายในกลุ่ม ต้องได้ `1.67` ขึ้นไป ส่วน เซมิคอนดักเตอร์และอิเล็กทรอนิกส์ ใช้ Cpk แบบ JEDEC ซึ่งใช้ SD ของข้อมูลทั้งชุด ต้องได้ `1.50` ขึ้นไป ปัดเป็นทศนิยมสองตำแหน่งก่อนเทียบ ถ้าต่ำกว่าเกณฑ์คือไม่ผ่าน ต้องกักและคัดกรองของ แล้วทำแผนแก้ไข",
+        "ttsCleanTh": "เกณฑ์ผ่านของโรงงานเลือกตามอุตสาหกรรม, ยานยนต์และงานทั่วไปใช้ ซีพีเค แบบ เอไอเอจี ซึ่งใช้ ซิกม่า ภายในกลุ่ม ต้องได้ 1.67 ขึ้นไป ส่วน เซมิคอนดักเตอร์ และอิเล็กทรอนิกส์ ใช้ ซีพีเค แบบ เจเด็ค ซึ่งใช้ เอสดี ของข้อมูลทั้งชุด ต้องได้ 1.50 ขึ้นไป, ปัดเป็นทศนิยมสองตำแหน่งก่อนเทียบ ถ้าต่ำกว่าเกณฑ์คือไม่ผ่าน ต้องกักและคัดกรองของ แล้วทำแผนแก้ไข",
+        "enReference": "Automotive and general work uses AIAG-style Cpk (within-subgroup sigma) of at least 1.67; semiconductor and electronics work uses JEDEC-style Cpk (standard deviation of all raw data) of at least 1.50. Round Cpk to two decimals before comparing; below the limit fails and requires containment and a corrective action plan."
       },
       "prevScreenId": "M4L4-S01",
-      "nextScreenId": "M4L4-S04"
+      "nextScreenId": "M4L4-S03",
+      "scenes": [
+        {
+          "index": 1,
+          "id": "M4L4-S02-SC1",
+          "at": 0.0,
+          "duration": 11.3,
+          "visual": "big-number",
+          "visualParams": {
+            "value": "≥ 1.67",
+            "label": "Cpk แบบ AIAG · sigma ภายในกลุ่ม"
+          },
+          "caption": "ยานยนต์/งานทั่วไป: Cpk (AIAG) ≥ 1.67",
+          "ttsCleanTh": "เกณฑ์ผ่านของโรงงานเลือกตามอุตสาหกรรม, ยานยนต์และงานทั่วไปใช้ ซีพีเค แบบ เอไอเอจี ซึ่งใช้ ซิกม่า ภายในกลุ่ม ต้องได้ 1.67 ขึ้นไป",
+          "displayScriptTh": "ยานยนต์/งานทั่วไป: Cpk (AIAG) ≥ 1.67\nThe plant pass criterion depends on the industry. Automotive and general work use Cpk in the AIAG sense, built on within subgroup sigma, and it must reach 1.67 or more.",
+          "enReference": "The plant pass criterion depends on the industry. Automotive and general work use Cpk in the AIAG sense, built on within subgroup sigma, and it must reach 1.67 or more."
+        },
+        {
+          "index": 2,
+          "id": "M4L4-S02-SC2",
+          "at": 11.3,
+          "duration": 10.0,
+          "visual": "big-number",
+          "visualParams": {
+            "value": "≥ 1.50",
+            "label": "Cpk แบบ JEDEC · SD ของข้อมูลทั้งชุด"
+          },
+          "caption": "เซมิคอนดักเตอร์/อิเล็กทรอนิกส์: Cpk (JEDEC) ≥ 1.50",
+          "ttsCleanTh": "ส่วน เซมิคอนดักเตอร์ และอิเล็กทรอนิกส์ ใช้ ซีพีเค แบบ เจเด็ค ซึ่งใช้ เอสดี ของข้อมูลทั้งชุด ต้องได้ 1.50 ขึ้นไป",
+          "displayScriptTh": "เซมิคอนดักเตอร์/อิเล็กทรอนิกส์: Cpk (JEDEC) ≥ 1.50\nSemiconductor and electronics work use Cpk in the JEDEC sense, built on the standard deviation of the whole data set, and it must reach 1.50 or more.",
+          "enReference": "Semiconductor and electronics work use Cpk in the JEDEC sense, built on the standard deviation of the whole data set, and it must reach 1.50 or more."
+        },
+        {
+          "index": 3,
+          "id": "M4L4-S02-SC3",
+          "at": 21.3,
+          "duration": 8.6,
+          "visual": "checklist-rows",
+          "visualParams": {
+            "items": [
+              {
+                "label": "ปัดทศนิยม 2 ตำแหน่งก่อนเทียบ",
+                "state": "ok"
+              },
+              {
+                "label": "ต่ำกว่าเกณฑ์ = ไม่ผ่าน",
+                "state": "fail"
+              },
+              {
+                "label": "ต้องกักและคัดกรองของ",
+                "state": "warn"
+              },
+              {
+                "label": "แล้วทำแผนแก้ไข",
+                "state": "todo"
+              }
+            ]
+          },
+          "caption": "ปัด 2 ตำแหน่งก่อนเทียบ · ต่ำกว่า = ไม่ผ่าน",
+          "ttsCleanTh": ", ปัดเป็นทศนิยมสองตำแหน่งก่อนเทียบ ถ้าต่ำกว่าเกณฑ์คือไม่ผ่าน ต้องกักและคัดกรองของ แล้วทำแผนแก้ไข",
+          "displayScriptTh": "ปัด 2 ตำแหน่งก่อนเทียบ · ต่ำกว่า = ไม่ผ่าน\nRound to two decimals before comparing. Anything below the threshold fails, which means contain and screen the parts, then write a corrective action plan.",
+          "enReference": "Round to two decimals before comparing. Anything below the threshold fails, which means contain and screen the parts, then write a corrective action plan."
+        }
+      ]
     },
     {
-      "index": 21,
+      "index": 22,
+      "screenId": "M4L4-S03",
+      "lessonId": "M4-L4",
+      "lessonTitle": "AIAG/VDA & JEDEC JESD557C + Capability Workshop",
+      "title": "JEDEC `JESD557C`: สิ่งที่มาตรฐานระบุ",
+      "markdown": "- **JEDEC `JESD557C` (*Statistical Process Control Systems*):** ประเด็นที่ใช้ในหลักสูตรนี้\n- **p.8 — นิยาม σ ของ $C_p/C_{pk}$:** ใช้ `ST` = SD ของข้อมูลดิบทั้งหมด (ใกล้ $P_p/P_{pk}$ ของ AIAG) ไม่ใช่ $\\bar{R}/d_2$ และต้องระบุนิยามที่ใช้เมื่อรายงาน\n- **p.6 — $C_{pk}$ target:** ผู้ผลิตกำหนดเองตามระดับความสำคัญของคุณลักษณะ · โรงงานกำหนด `≥ 1.50` สำหรับงานเซมิคอนดักเตอร์/อิเล็กทรอนิกส์ (ตัวเลขของโรงงาน ไม่ได้ระบุในมาตรฐาน)\n- **p.7 — เส้นควบคุมของ mean chart:** ใช้ SD ของค่าเฉลี่ยกลุ่ม (p.14 ให้วิธีทางเลือก)\n- **p.9 — เมื่อออกนอกการควบคุม:** ต้องมี **OCAP (Out-of-Control Action Plan)** สืบหาสาเหตุ และแก้ไขตามความเหมาะสม\n- **ข้อมูลไม่ปกติ (p.8):** มาตรฐานระบุแนวทาง log-normal และ quantile — ตรวจ Normality ก่อนคำนวณเสมอ\n- **สเปกด้านเดียว:** เช่น Wire Bond Pull (`LSL only → Cpl`), Leakage Current (`USL only → Cpu`)",
+      "interactiveIds": [],
+      "assetIds": [
+        "AST-M4-016"
+      ],
+      "voiceover": {
+        "audioId": "AUD-M4L4-S03",
+        "audioFile": "/audio/module-04/AUD-M4L4-S03.mp3",
+        "duration": "50 sec",
+        "displayScriptTh": "ทีนี้มาดูมาตรฐาน JEDEC `JESD557C` มาตรฐานให้ ผู้ผลิตกำหนด Cpk target เอง ตามความสำคัญของคุณลักษณะ ส่วน Cp และ Cpk ใช้ SD ของข้อมูลดิบทั้งหมด และต้องระบุนิยามที่ใช้เมื่อรายงาน เส้นควบคุมของกราฟค่าเฉลี่ยใช้ SD ของค่าเฉลี่ยกลุ่ม และเมื่อออกนอกการควบคุมต้องมี OCAP และสืบหาสาเหตุ",
+        "ttsCleanTh": "ทีนี้มาดูมาตรฐาน เจเด็ค เจอีเอสดี 557 ซี, มาตรฐานให้ผู้ผลิตกำหนดเป้า ซีพีเค เองตามความสำคัญของคุณลักษณะ ส่วน ซีพี และ ซีพีเค ใช้ เอสดี ของข้อมูลดิบทั้งหมด และต้องระบุนิยามที่ใช้เมื่อรายงาน, เส้นควบคุมของกราฟค่าเฉลี่ยใช้ เอสดี ของค่าเฉลี่ยกลุ่ม และเมื่อออกนอกการควบคุมต้องมี โอแค็ป และสืบหาสาเหตุ",
+        "enReference": "JEDEC JESD557C lets the manufacturer set Cpk targets by criticality, defines Cp and Cpk with the standard deviation of all raw data (state the definition when reporting), bases mean-chart limits on the standard deviation of subgroup means, and requires an OCAP and cause investigation."
+      },
+      "prevScreenId": "M4L4-S02",
+      "nextScreenId": "M4L4-S04",
+      "scenes": [
+        {
+          "index": 1,
+          "id": "M4L4-S03-SC1",
+          "at": 0.0,
+          "duration": 9.3,
+          "visual": "big-number",
+          "visualParams": {
+            "value": "JESD557C",
+            "label": "ผู้ผลิตกำหนดเป้าตามความสำคัญของคุณลักษณะ"
+          },
+          "caption": "JESD557C: ผู้ผลิตตั้งเป้า Cpk เอง",
+          "ttsCleanTh": "ทีนี้มาดูมาตรฐาน เจเด็ค เจอีเอสดี 557 ซี, มาตรฐานให้ผู้ผลิตกำหนดเป้า ซีพีเค เองตามความสำคัญของคุณลักษณะ",
+          "displayScriptTh": "JESD557C: ผู้ผลิตตั้งเป้า Cpk เอง\nNow the JEDEC standard JESD557C: the manufacturer sets its own Cpk target according to how critical the characteristic is.",
+          "enReference": "Now the JEDEC standard JESD557C: the manufacturer sets its own Cpk target according to how critical the characteristic is."
+        },
+        {
+          "index": 2,
+          "id": "M4L4-S03-SC2",
+          "at": 9.3,
+          "duration": 7.6,
+          "visual": "formula-card",
+          "visualParams": {
+            "formula": "Cp = (USL - LSL) / 6s    s = SD ของข้อมูลดิบทั้งหมด",
+            "note": "ต้องระบุนิยามที่ใช้ทุกครั้งเมื่อรายงาน"
+          },
+          "caption": "Cp/Cpk ของ JEDEC ใช้ SD ของข้อมูลดิบทั้งหมด",
+          "ttsCleanTh": "ส่วน ซีพี และ ซีพีเค ใช้ เอสดี ของข้อมูลดิบทั้งหมด และต้องระบุนิยามที่ใช้เมื่อรายงาน",
+          "displayScriptTh": "Cp/Cpk ของ JEDEC ใช้ SD ของข้อมูลดิบทั้งหมด\nIts Cp and Cpk use the standard deviation of all raw data, and the definition used must be stated whenever you report.",
+          "enReference": "Its Cp and Cpk use the standard deviation of all raw data, and the definition used must be stated whenever you report."
+        },
+        {
+          "index": 3,
+          "id": "M4L4-S03-SC3",
+          "at": 16.9,
+          "duration": 9.6,
+          "visual": "checklist-rows",
+          "visualParams": {
+            "items": [
+              {
+                "label": "เส้นควบคุม = SD ของค่าเฉลี่ยกลุ่ม",
+                "state": "ok"
+              },
+              {
+                "label": "ออกนอกการควบคุม → มี OCAP",
+                "state": "ok"
+              },
+              {
+                "label": "และสืบหาสาเหตุ",
+                "state": "warn"
+              }
+            ]
+          },
+          "caption": "เส้นควบคุมใช้ SD ของค่าเฉลี่ยกลุ่ม + ต้องมี OCAP",
+          "ttsCleanTh": ", เส้นควบคุมของกราฟค่าเฉลี่ยใช้ เอสดี ของค่าเฉลี่ยกลุ่ม และเมื่อออกนอกการควบคุมต้องมี โอแค็ป และสืบหาสาเหตุ",
+          "displayScriptTh": "เส้นควบคุมใช้ SD ของค่าเฉลี่ยกลุ่ม + ต้องมี OCAP\nThe control limits of the mean chart use the standard deviation of the group means, and any out of control signal needs an OCAP and a root cause search.",
+          "enReference": "The control limits of the mean chart use the standard deviation of the group means, and any out of control signal needs an OCAP and a root cause search."
+        }
+      ]
+    },
+    {
+      "index": 23,
       "screenId": "M4L4-S04",
       "lessonId": "M4-L4",
       "lessonTitle": "AIAG/VDA & JEDEC JESD557C + Capability Workshop",
       "title": "$C_{pk}$ ของ JEDEC เทียบ AIAG: ชื่อเหมือนกัน นิยาม σ ต่างกัน",
-      "markdown": "- **คำถามยอดฮิตของวิศวกร: \"$C_{pk}$ ของ JEDEC ต่างจาก $C_{pk}$ ของ AIAG อย่างไร?\"**\n - **ชื่อดัชนีเหมือนกัน แต่นิยาม σ ต่างกัน:** AIAG ใช้ $\\hat{\\sigma}_{\\text{within}} = \\bar{R}/d_2$ กับ $C_p/C_{pk}$ ส่วน **JESD557C** ใช้ `ST` = SD ของข้อมูลดิบทั้งหมด (ใกล้ $P_p/P_{pk}$ ของ AIAG)\n - **เวลารายงาน:** ต้องระบุนิยาม σ ที่ใช้ เพราะข้อมูลชุดเดียวกันอาจได้ค่า $C_{pk}$ ต่างกันตามนิยาม\n\n| มิติเปรียบเทียบ | AIAG (Automotive) | JEDEC `JESD557C` |\n|---|---|---|\n| **σ ของ $C_p / C_{pk}$** | $\\hat{\\sigma}_{\\text{within}} = \\bar{R}/d_2$ | `ST` = SD ของข้อมูลดิบทั้งหมด |\n| **เกณฑ์ผ่าน $C_{pk}$ ของโรงงาน** | ยานยนต์/งานทั่วไป `≥ 1.67` | เซมิคอนดักเตอร์/อิเล็กทรอนิกส์ `≥ 1.50` (มาตรฐานให้ผู้ผลิตกำหนด target เอง ) |\n| **เส้นควบคุม mean chart** | จาก $\\bar{R}$ หรือ $\\bar{S}$ ภายในกลุ่ม | SD ของค่าเฉลี่ยกลุ่ม |\n| **ข้อมูลไม่ปกติ** | ตรวจ Normality / Transform ก่อนคำนวณ | log-normal และ quantile |\n| **เมื่อออกนอกการควบคุม / ไม่ผ่านเกณฑ์** | Containment + แผนแก้ไข | OCAP + สืบสาเหตุ + แก้ไขตามความเหมาะสม |\n\n- **ผลตัดสินมีสองสถานะ:** ผ่าน (เขียว) เมื่อ Cpk ที่ปัด 2 ตำแหน่งแล้วถึงเกณฑ์ของอุตสาหกรรมนั้น (`≥ 1.67` หรือ `≥ 1.50`) · ไม่ผ่าน (แดง) เมื่อต่ำกว่า → Containment + แผนแก้ไข\n\n> **ข้อกำหนดของโรงงาน:** ในโรงงานนี้ **`Cpk` หมายถึง $C_{pk}$ (AIAG)** ส่วน **`Ppk` หมายถึง $C_{pk}$ (JEDEC)** เพื่อไม่ให้สับสนเวลารายงานผล",
+      "markdown": "- **คำถามยอดฮิตของวิศวกร: \"$C_{pk}$ ของ JEDEC ต่างจาก $C_{pk}$ ของ AIAG อย่างไร?\"**\n  - **ชื่อดัชนีเหมือนกัน แต่นิยาม σ ต่างกัน:** AIAG ใช้ $\\hat{\\sigma}_{\\text{within}} = \\bar{R}/d_2$ กับ $C_p/C_{pk}$ ส่วน **JESD557C p.8** ใช้ `ST` = SD ของข้อมูลดิบทั้งหมด (ใกล้ $P_p/P_{pk}$ ของ AIAG)\n  - **เวลารายงาน:** ต้องระบุนิยาม σ ที่ใช้ (p.8) เพราะข้อมูลชุดเดียวกันอาจได้ค่า $C_{pk}$ ต่างกันตามนิยาม\n\n| มิติเปรียบเทียบ | AIAG (Automotive) | JEDEC `JESD557C` |\n|---|---|---|\n| **σ ของ $C_p / C_{pk}$** | $\\hat{\\sigma}_{\\text{within}} = \\bar{R}/d_2$ | `ST` = SD ของข้อมูลดิบทั้งหมด (p.8) |\n| **เกณฑ์ผ่าน $C_{pk}$ ของโรงงาน** | ยานยนต์/งานทั่วไป `≥ 1.67` | เซมิคอนดักเตอร์/อิเล็กทรอนิกส์ `≥ 1.50` (มาตรฐานให้ผู้ผลิตกำหนด target เอง p.6) |\n| **เส้นควบคุม mean chart** | จาก $\\bar{R}$ หรือ $\\bar{S}$ ภายในกลุ่ม | SD ของค่าเฉลี่ยกลุ่ม (p.7; p.14 วิธีทางเลือก) |\n| **ข้อมูลไม่ปกติ** | ตรวจ Normality / Transform ก่อนคำนวณ | log-normal และ quantile (p.8) |\n| **เมื่อออกนอกการควบคุม / ไม่ผ่านเกณฑ์** | Containment + แผนแก้ไข | OCAP + สืบสาเหตุ + แก้ไขตามความเหมาะสม (p.9) |\n\n- **ผลตัดสินมีสองสถานะ:** ผ่าน (เขียว) เมื่อ Cpk ที่ปัด 2 ตำแหน่งแล้วถึงเกณฑ์ของอุตสาหกรรมนั้น (`≥ 1.67` หรือ `≥ 1.50`) · ไม่ผ่าน (แดง) เมื่อต่ำกว่า → Containment + แผนแก้ไข",
       "interactiveIds": [],
       "assetIds": [
         "AST-M4-017"
@@ -548,16 +1654,99 @@
         "audioId": "AUD-M4L4-S04",
         "audioFile": "/audio/module-04/AUD-M4L4-S04.mp3",
         "duration": "45 sec",
-        "displayScriptTh": "หลายคนสงสัยว่า Cpk ของ JEDEC ต่างจาก Cpk ของ AIAG อย่างไร? คำตอบคือ ชื่อดัชนีเหมือนกัน แต่นิยาม σ ต่างกัน AIAG ใช้ σ ภายในกลุ่มจาก R̄/d2 ส่วน JESD557C ใช้ SD ของข้อมูลดิบทั้งหมด ซึ่งใกล้กับ Ppk ของ AIAG จึงต้องระบุนิยามทุกครั้งที่รายงาน ส่วนเกณฑ์ของโรงงาน: ยานยนต์และงานทั่วไป ผ่านเมื่อ `≥ 1.67` แบบ AIAG และ เซมิคอนดักเตอร์และอิเล็กทรอนิกส์ ผ่านเมื่อ `≥ 1.50` แบบ JEDEC ถ้าต่ำกว่านั้นคือไม่ผ่าน ต้องกักคัดกรองและทำแผนแก้ไข เส้นควบคุมของแผนภูมิค่าเฉลี่ย AIAG คำนวณจาก R̄ หรือ S̄ ภายในกลุ่ม ส่วน JEDEC ใช้ SD ของค่าเฉลี่ยกลุ่ม ถ้าข้อมูลไม่ปกติ AIAG ให้ตรวจ Normality หรือ Transform ก่อนคำนวณ ส่วน JEDEC ใช้ log-normal และ quantile เมื่อออกนอกการควบคุมหรือไม่ผ่านเกณฑ์ AIAG ต้อง Containment พร้อมแผนแก้ไข ส่วน JEDEC ต้องมี OCAP สืบสาเหตุ และแก้ไขตามความเหมาะสม ซึ่งมาตรฐาน JEDEC ให้ผู้ผลิตกำหนด target เอง ในโรงงานนี้ Cpk หมายถึง Cpk แบบ AIAG ส่วน Ppk หมายถึง Cpk แบบ JEDEC เพื่อไม่ให้สับสนเวลารายงานผล",
-        "ttsCleanTh": "หลายคนสงสัยว่า ซีพีเค ของ เจเด็ค ต่างจาก ซีพีเค ของ เอไอเอจี อย่างไร, คำตอบคือ ชื่อดัชนีเหมือนกัน แต่นิยาม ซิกม่า ต่างกัน เอไอเอจี ใช้ ซิกม่า ภายในกลุ่มจาก อาร์บาร์ หาร ดีสอง ส่วน เจอีเอสดี ห้าห้าเจ็ด ซี ใช้ เอสดี ของข้อมูลดิบทั้งหมด ซึ่งใกล้กับ พีพีเค ของ เอไอเอจี, จึงต้องระบุนิยามทุกครั้งที่รายงาน, ส่วนเกณฑ์ของโรงงาน ยานยนต์และงานทั่วไป ผ่านเมื่อได้ หนึ่งจุดหกเจ็ด ขึ้นไปแบบ เอไอเอจี และ เซมิคอนดักเตอร์ และอิเล็กทรอนิกส์ ผ่านเมื่อได้ หนึ่งจุดห้าศูนย์ ขึ้นไปแบบ เจเด็ค ถ้าต่ำกว่านั้นคือไม่ผ่าน ต้องกักคัดกรองและทำแผนแก้ไข, เส้นควบคุมของแผนภูมิค่าเฉลี่ย เอไอเอจี คำนวณจาก อาร์บาร์ หรือ เอสบาร์ ภายในกลุ่ม ส่วน เจเด็ค ใช้ เอสดี ของค่าเฉลี่ยกลุ่ม, ถ้าข้อมูลไม่ปกติ เอไอเอจี ให้ตรวจ นอร์มอลิตี้ หรือแปลงข้อมูลก่อนคำนวณ ส่วน เจเด็ค ใช้ ล็อกนอร์มอล และ ควอนไทล์, เมื่อออกนอกการควบคุมหรือไม่ผ่านเกณฑ์ เอไอเอจี ต้อง กักคัดกรอง พร้อมแผนแก้ไข ส่วน เจเด็ค ต้องมี โอแคป สืบสาเหตุ และแก้ไขตามความเหมาะสม ซึ่งมาตรฐาน เจเด็ค ให้ผู้ผลิตกำหนด เป้าหมาย เอง, ในโรงงานนี้ ซีพีเค หมายถึง ซีพีเค แบบ เอไอเอจี ส่วน พีพีเค หมายถึง ซีพีเค แบบ เจเด็ค เพื่อไม่ให้สับสนเวลารายงานผล.",
-        "enReference": "JEDEC and AIAG use the same index names but different sigma definitions: AIAG uses within-subgroup sigma from R-bar over d2, JESD557C uses the standard deviation of all raw data. State the definition when reporting; factory limits follow the industry: at least 1.67 (AIAG method) for automotive and general work, at least 1.50 (JEDEC method) for semiconductor and electronics; anything lower fails and needs containment and corrective action. The mean-chart control limits follow AIAG from R-bar or S-bar within subgroups, while JEDEC uses the standard deviation of the subgroup means. For non-normal data AIAG checks normality or transforms before calculating, while JEDEC uses log-normal and quantile methods. When out of control or failing the limit, AIAG requires containment and a corrective plan, while JEDEC requires an OCAP, root-cause investigation and correction as appropriate; the JEDEC standard lets the manufacturer set its own target. In this factory, Cpk means AIAG-style Cpk and Ppk means JEDEC-style Cpk, to avoid confusion when reporting.",
-        "displayTh": "หลายคนสงสัยว่า ซีพีเค ของ เจเด็ค ต่างจาก ซีพีเค ของ เอไอเอจี อย่างไร, คำตอบคือ ชื่อดัชนีเหมือนกัน แต่นิยาม ซิกม่า ต่างกัน เอไอเอจี ใช้ ซิกม่า ภายในกลุ่มจาก อาร์บาร์ หาร ดีสอง ส่วน เจอีเอสดี ห้าห้าเจ็ด ซี ใช้ เอสดี ของข้อมูลดิบทั้งหมด ซึ่งใกล้กับ พีพีเค ของ เอไอเอจี, จึงต้องระบุนิยามทุกครั้งที่รายงาน, ส่วนเกณฑ์ของโรงงาน ยานยนต์และงานทั่วไป ผ่านเมื่อได้ หนึ่งจุดหกเจ็ด ขึ้นไปแบบ เอไอเอจี และ เซมิคอนดักเตอร์ และอิเล็กทรอนิกส์ ผ่านเมื่อได้ หนึ่งจุดห้าศูนย์ ขึ้นไปแบบ เจเด็ค ถ้าต่ำกว่านั้นคือไม่ผ่าน ต้องกักคัดกรองและทำแผนแก้ไข, เส้นควบคุมของแผนภูมิค่าเฉลี่ย เอไอเอจี คำนวณจาก อาร์บาร์ หรือ เอสบาร์ ภายในกลุ่ม ส่วน เจเด็ค ใช้ เอสดี ของค่าเฉลี่ยกลุ่ม, ถ้าข้อมูลไม่ปกติ เอไอเอจี ให้ตรวจ นอร์มอลิตี้ หรือแปลงข้อมูลก่อนคำนวณ ส่วน เจเด็ค ใช้ ล็อกนอร์มอล และ ควอนไทล์, เมื่อออกนอกการควบคุมหรือไม่ผ่านเกณฑ์ เอไอเอจี ต้อง กักคัดกรอง พร้อมแผนแก้ไข ส่วน เจเด็ค ต้องมี โอแคป สืบสาเหตุ และแก้ไขตามความเหมาะสม ซึ่งมาตรฐาน เจเด็ค ให้ผู้ผลิตกำหนด เป้าหมาย เอง, ในโรงงานนี้ ซีพีเค หมายถึง ซีพีเค แบบ เอไอเอจี ส่วน พีพีเค หมายถึง ซีพีเค แบบ เจเด็ค เพื่อไม่ให้สับสนเวลารายงานผล"
+        "displayScriptTh": "หลายคนสงสัยว่า Cpk ของ JEDEC ต่างจาก Cpk ของ AIAG อย่างไร? คำตอบคือ ชื่อดัชนีเหมือนกัน แต่นิยาม σ ต่างกัน AIAG ใช้ σ ภายในกลุ่มจาก R̄/d2 ส่วน JESD557C ใช้ SD ของข้อมูลดิบทั้งหมด ซึ่งใกล้กับ Ppk ของ AIAG จึงต้องระบุนิยามทุกครั้งที่รายงาน ส่วนเกณฑ์ของโรงงาน: ยานยนต์และงานทั่วไป ผ่านเมื่อ `≥ 1.67` แบบ AIAG และ เซมิคอนดักเตอร์และอิเล็กทรอนิกส์ ผ่านเมื่อ `≥ 1.50` แบบ JEDEC ถ้าต่ำกว่านั้นคือไม่ผ่าน ต้องกักคัดกรองและทำแผนแก้ไข",
+        "ttsCleanTh": "หลายคนสงสัยว่า ซีพีเค ของ เจเด็ค ต่างจาก ซีพีเค ของ เอไอเอจี อย่างไร, คำตอบคือ ชื่อดัชนีเหมือนกัน แต่นิยาม ซิกม่า ต่างกัน เอไอเอจี ใช้ ซิกม่า ภายในกลุ่มจาก อาร์บาร์ หาร ดีสอง ส่วน เจอีเอสดี 557 ซี ใช้ เอสดี ของข้อมูลดิบทั้งหมด ซึ่งใกล้กับ พีพีเค ของ เอไอเอจี, จึงต้องระบุนิยามทุกครั้งที่รายงาน, ส่วนเกณฑ์ของโรงงาน ยานยนต์และงานทั่วไป ผ่านเมื่อได้ 1.67 ขึ้นไปแบบ เอไอเอจี และ เซมิคอนดักเตอร์ และอิเล็กทรอนิกส์ ผ่านเมื่อได้ 1.50 ขึ้นไปแบบ เจเด็ค ถ้าต่ำกว่านั้นคือไม่ผ่าน ต้องกักคัดกรองและทำแผนแก้ไข",
+        "enReference": "JEDEC and AIAG use the same index names but different sigma definitions: AIAG uses within-subgroup sigma from R-bar over d2, JESD557C uses the standard deviation of all raw data. State the definition when reporting; factory limits follow the industry: at least 1.67 (AIAG method) for automotive and general work, at least 1.50 (JEDEC method) for semiconductor and electronics; anything lower fails and needs containment and corrective action."
       },
-      "prevScreenId": "M4L4-S02",
-      "nextScreenId": "M4L4-S05"
+      "prevScreenId": "M4L4-S03",
+      "nextScreenId": "M4L4-S05",
+      "scenes": [
+        {
+          "index": 1,
+          "id": "M4L4-S04-SC1",
+          "at": 0.0,
+          "duration": 10.9,
+          "visual": "pair-cards",
+          "visualParams": {
+            "items": [
+              {
+                "title": "AIAG",
+                "body": "sigma ภายในกลุ่ม",
+                "tone": "sky"
+              },
+              {
+                "title": "JEDEC",
+                "body": "SD ของข้อมูลดิบ",
+                "tone": "amber"
+              }
+            ]
+          },
+          "caption": "ชื่อดัชนีเหมือนกัน แต่นิยาม σ ต่างกัน",
+          "ttsCleanTh": "หลายคนสงสัยว่า ซีพีเค ของ เจเด็ค ต่างจาก ซีพีเค ของ เอไอเอจี อย่างไร, คำตอบคือ ชื่อดัชนีเหมือนกัน แต่นิยาม ซิกม่า ต่างกัน",
+          "displayScriptTh": "ชื่อดัชนีเหมือนกัน แต่นิยาม σ ต่างกัน\nMany people ask how JEDEC Cpk differs from AIAG Cpk. The answer: the index name is the same but the definition of sigma is different.",
+          "enReference": "Many people ask how JEDEC Cpk differs from AIAG Cpk. The answer: the index name is the same but the definition of sigma is different."
+        },
+        {
+          "index": 2,
+          "id": "M4L4-S04-SC2",
+          "at": 10.9,
+          "duration": 4.7,
+          "visual": "formula-card",
+          "visualParams": {
+            "formula": "sigma = Rbar / d2",
+            "note": "ความแปรปรวนระยะสั้นในซับกรุ๊ป"
+          },
+          "caption": "AIAG: sigma within จาก R-bar / d2",
+          "ttsCleanTh": "เอไอเอจี ใช้ ซิกม่า ภายในกลุ่มจาก อาร์บาร์ หาร ดีสอง",
+          "displayScriptTh": "AIAG: sigma within จาก R-bar / d2\nAIAG uses within subgroup sigma from R bar over d2.",
+          "enReference": "AIAG uses within subgroup sigma from R bar over d2."
+        },
+        {
+          "index": 3,
+          "id": "M4L4-S04-SC3",
+          "at": 15.6,
+          "duration": 7.5,
+          "visual": "formula-card",
+          "visualParams": {
+            "formula": "s = SD(ทุกชิ้นรวมกัน)",
+            "note": "ค่าที่ได้ใกล้กับ Ppk แบบ AIAG"
+          },
+          "caption": "JEDEC: SD ของข้อมูลดิบ ≈ Ppk ของ AIAG",
+          "ttsCleanTh": "ส่วน เจอีเอสดี 557 ซี ใช้ เอสดี ของข้อมูลดิบทั้งหมด ซึ่งใกล้กับ พีพีเค ของ เอไอเอจี",
+          "displayScriptTh": "JEDEC: SD ของข้อมูลดิบ ≈ Ppk ของ AIAG\nJESD557C uses the standard deviation of all raw data, which is close to AIAG Ppk.",
+          "enReference": "JESD557C uses the standard deviation of all raw data, which is close to AIAG Ppk."
+        },
+        {
+          "index": 4,
+          "id": "M4L4-S04-SC4",
+          "at": 23.1,
+          "duration": 21.3,
+          "visual": "checklist-rows",
+          "visualParams": {
+            "items": [
+              {
+                "label": "ระบุนิยาม sigma ทุกครั้งที่รายงาน",
+                "state": "warn"
+              },
+              {
+                "label": "ยานยนต์/ทั่วไป ผ่านที่ 1.67 (AIAG)",
+                "state": "ok"
+              },
+              {
+                "label": "-semiconductor ผ่านที่ 1.50 (JEDEC)",
+                "state": "ok"
+              }
+            ]
+          },
+          "caption": "ต้องระบุนิยามทุกครั้ง · เกณฑ์ 1.67 / 1.50",
+          "ttsCleanTh": ", จึงต้องระบุนิยามทุกครั้งที่รายงาน, ส่วนเกณฑ์ของโรงงาน ยานยนต์และงานทั่วไป ผ่านเมื่อได้ 1.67 ขึ้นไปแบบ เอไอเอจี และ เซมิคอนดักเตอร์ และอิเล็กทรอนิกส์ ผ่านเมื่อได้ 1.50 ขึ้นไปแบบ เจเด็ค ถ้าต่ำกว่านั้นคือไม่ผ่าน ต้องกักคัดกรองและทำแผนแก้ไข",
+          "displayScriptTh": "ต้องระบุนิยามทุกครั้ง · เกณฑ์ 1.67 / 1.50\nSo state the definition every time. The plant criteria stay: automotive and general pass at 1.67 or more in the AIAG sense, semiconductor and electronics pass at 1.50 or more in the JEDEC sense, and below that it fails, so contain, screen and write the fix plan.",
+          "enReference": "So state the definition every time. The plant criteria stay: automotive and general pass at 1.67 or more in the AIAG sense, semiconductor and electronics pass at 1.50 or more in the JEDEC sense, and below that it fails, so contain, screen and write the fix plan."
+        }
+      ]
     },
     {
-      "index": 22,
+      "index": 24,
       "screenId": "M4L4-S05",
       "lessonId": "M4-L4",
       "lessonTitle": "AIAG/VDA & JEDEC JESD557C + Capability Workshop",
@@ -572,42 +1761,191 @@
         "audioFile": "/audio/module-04/AUD-M4L4-S05.mp3",
         "duration": "25 sec",
         "displayScriptTh": "ลองสวมบทบาท Engineer ตรวจอนุมัติกระบวนการ 5 เคสจริงด้านล่าง ดูว่าจะกด Approve หรือ Hold",
-        "ttsCleanTh": "ลองสวมบทบาท เอนจิเนียร์ ตรวจอนุมัติกระบวนการ ห้า เคสจริงด้านล่าง ดูว่าจะกดอนุมัติ หรือสั่งหยุด.",
-        "enReference": "Act as the release engineer and evaluate five capability study reports against the factory acceptance criteria.",
-        "displayTh": "ลองสวมบทบาท เอนจิเนียร์ ตรวจอนุมัติกระบวนการ ห้า เคสจริงด้านล่าง ดูว่าจะกดอนุมัติ หรือสั่งหยุด"
+        "ttsCleanTh": "ลองสวมบทบาท เอนจิเนียร์ ตรวจอนุมัติกระบวนการ 5 เคสจริงด้านล่าง ดูว่าจะกดอนุมัติ หรือสั่งหยุด",
+        "enReference": "Act as the release engineer and evaluate five capability study reports against the factory acceptance criteria."
       },
       "prevScreenId": "M4L4-S04",
       "nextScreenId": "M4L4-S06"
     },
     {
-      "index": 23,
+      "index": 25,
       "screenId": "M4L4-S06",
       "lessonId": "M4-L4",
       "lessonTitle": "AIAG/VDA & JEDEC JESD557C + Capability Workshop",
-      "title": "Workshop & Solution: คำนวณ $C_p / C_{pk} / P_p / P_{pk}$ จากข้อมูลจริง",
-      "markdown": "### Workshop & Solution: คำนวณ $C_p / C_{pk} / P_p / P_{pk}$ จากข้อมูลจริง\n\nข้อมูลความยาวพิน IC จำนวน **20 กลุ่มย่อย** (`SG-01..20`, $n = 5$, Spec `10.00 ± 0.15` → `LSL = 9.85`, `USL = 10.15`)\n\n- **ข้อมูลดิบ:** `X̄̄ = 10.0182 mm`, `R̄ = 0.0623 mm`, `s_overall = 0.0383 mm`, `σ̂ = R̄/d2 = 0.0268 mm` → `Cp = 1.87`, `Cpk = 1.64`, `Pp = 1.31`, `Ppk = 1.15`\n- **พบจุดหลุดเส้นควบคุม 6 กลุ่ม (SG-07, SG-15, SG-16, SG-18, SG-19, SG-20)** ⇒ ยังไม่ผ่าน Gate 2 (เสถียรภาพ) จึง **ยังสรุปความสามารถไม่ได้**\n- หลังตัดทั้ง 6 กลุ่ม (เหลือ 14 กลุ่ม): `Cp = 1.94`, `Cpk = 1.89`, `Pp = 2.06`, `Ppk = 2.01` — **เป็นค่าเบื้องต้น (Preliminary) เพราะน้อยกว่า 25 กลุ่ม**\n- กดดูแอนิเมชันทีละขั้นตอนด้านล่างเพื่อเปรียบเทียบผลคำนวณ **ก่อนและหลังตัดกลุ่มที่หลุดเส้นควบคุม**",
+      "title": "Workshop: คำนวณ $C_p / C_{pk} / P_p / P_{pk}$ จากข้อมูลจริง",
+      "markdown": "- **ไฟล์ข้อมูล:** [data/workshop_m4_capability_subgroups.csv](data/workshop_m4_capability_subgroups.csv) (`100` ชิ้น, `20 Subgroups × 5 ชิ้น`, Spec `10.00 ± 0.15 mm`)\n- **ภารกิจ:** คำนวณ $\\bar{\\bar{x}}, \\bar{R}, \\hat{\\sigma}_{\\text{within}}, s_{\\text{overall}}, C_p, C_{pk}, P_p, P_{pk}$ และตัดสินตามเกณฑ์โรงงานของงานทั่วไป (งาน Stamping: Cpk แบบ AIAG `≥ 1.67`) พร้อมเปรียบเทียบช่วง Day/Early (`SG-01..14`) vs ช่วง Night Drift (`SG-15..20`)",
       "interactiveIds": [
         "INT-M4-L4-02"
       ],
+      "assetIds": [],
+      "voiceover": {
+        "audioId": "AUD-M4L4-S06",
+        "audioFile": "/audio/module-04/AUD-M4L4-S06.mp3",
+        "duration": "45 sec",
+        "displayScriptTh": "ถึงเวลา Workshop ประจำ Module 4 เรามีชุดข้อมูลความยาว Pin 100 ชิ้น แบ่งเป็น 20 Subgroups กลุ่มละ 5 ชิ้น ลองคำนวณค่า `Cp, Cpk, Pp, Ppk` แล้วตัดสินด้วย Cpk ตามเกณฑ์งานทั่วไป 1.67 และหาสาเหตุที่แท้จริงในข้อมูลชุดนี้",
+        "ttsCleanTh": "ถึงเวลา เวิร์คช็อป ประจำ โมดูล 4, เรามีชุดข้อมูลความยาวพิน 100 ชิ้น แบ่งเป็น 20 ซับกรุ๊ป กลุ่มละ 5 ชิ้น ลองคำนวณค่า ซีพี ซีพีเค พีพี พีพีเค แล้วตัดสินด้วย ซีพีเค ตามเกณฑ์งานทั่วไป 1.67 และหาสาเหตุที่แท้จริงในข้อมูลชุดนี้",
+        "enReference": "Analyze the 100-part pin length dataset across 20 subgroups, calculate Cp, Cpk, Pp, and Ppk, and make the process release decision."
+      },
+      "prevScreenId": "M4L4-S05",
+      "nextScreenId": "M4L4-S07",
+      "scenes": [
+        {
+          "index": 1,
+          "id": "M4L4-S06-SC1",
+          "at": 0.0,
+          "duration": 9.3,
+          "visual": "big-number",
+          "visualParams": {
+            "value": "100 ชิ้น",
+            "label": "20 ซับกรุ๊ป · กลุ่มละ 5 ชิ้น"
+          },
+          "caption": "ข้อมูล: พิน 100 ชิ้น · 20 ซับกรุ๊ป × 5",
+          "ttsCleanTh": "ถึงเวลา เวิร์คช็อป ประจำ โมดูล 4, เรามีชุดข้อมูลความยาวพิน 100 ชิ้น แบ่งเป็น 20 ซับกรุ๊ป กลุ่มละ 5 ชิ้น",
+          "displayScriptTh": "ข้อมูล: พิน 100 ชิ้น · 20 ซับกรุ๊ป × 5\nTime for the module four workshop. We have a pin length data set of 100 parts split into 20 subgroups of five.",
+          "enReference": "Time for the module four workshop. We have a pin length data set of 100 parts split into 20 subgroups of five."
+        },
+        {
+          "index": 2,
+          "id": "M4L4-S06-SC2",
+          "at": 9.3,
+          "duration": 7.2,
+          "visual": "steps-list",
+          "visualParams": {
+            "steps": [
+              "คำนวณ Cp",
+              "คำนวณ Cpk",
+              "คำนวณ Pp และ Ppk",
+              "เทียบเกณฑ์ 1.67"
+            ]
+          },
+          "caption": "คำนวณ Cp Cpk Pp Ppk แล้วตัดสินที่ 1.67",
+          "ttsCleanTh": "ลองคำนวณค่า ซีพี ซีพีเค พีพี พีพีเค แล้วตัดสินด้วย ซีพีเค ตามเกณฑ์งานทั่วไป 1.67",
+          "displayScriptTh": "คำนวณ Cp Cpk Pp Ppk แล้วตัดสินที่ 1.67\nCompute Cp, Cpk, Pp and Ppk, then judge with the general work criterion of 1.67.",
+          "enReference": "Compute Cp, Cpk, Pp and Ppk, then judge with the general work criterion of 1.67."
+        },
+        {
+          "index": 3,
+          "id": "M4L4-S06-SC3",
+          "at": 16.5,
+          "duration": 3.2,
+          "visual": "big-number",
+          "visualParams": {
+            "value": "?",
+            "label": "หาสาเหตุที่แท้จริงในข้อมูล"
+          },
+          "caption": "โจทย์: หาสาเหตุที่แท้จริงในข้อมูลชุดนี้",
+          "ttsCleanTh": "และหาสาเหตุที่แท้จริงในข้อมูลชุดนี้",
+          "displayScriptTh": "โจทย์: หาสาเหตุที่แท้จริงในข้อมูลชุดนี้\nAnd find the real root cause hidden in this data set.",
+          "enReference": "And find the real root cause hidden in this data set."
+        }
+      ]
+    },
+    {
+      "index": 26,
+      "screenId": "M4L4-S07",
+      "lessonId": "M4-L4",
+      "lessonTitle": "AIAG/VDA & JEDEC JESD557C + Capability Workshop",
+      "title": "Workshop Solution & Diagnosis",
+      "markdown": "- **รวม 20 Subgroups:** `Cp = 1.87`, `Cpk = 1.64` vs `Pp = 1.31`, **`Ppk = 1.15`** (ใช้วินิจฉัย Drift ไม่ใช่เกณฑ์ผ่าน) · ตัดสินด้วย Cpk: `1.64 < 1.67` **ไม่ผ่าน** *(ข้อมูลยังไม่เสถียร — เป็น performance ของข้อมูลชุดนี้ ทำนายอนาคตไม่ได้)*\n- **วินิจฉัย:** เครื่องจักรมีความสามารถภายในกลุ่มดีมาก (`Cp = 1.87`) แต่ช่วง `SG-15..20` ค่าเฉลี่ยไหลขึ้น `+0.060 mm` ทำให้ `s_overall` พุ่งจาก `0.0268` เป็น `0.0383` จน `Ppk` ร่วงลงมาที่ `1.15`!\n- **เมื่อแก้ Drift (ดูเฉพาะช่วงเสถียร `SG-01..14`):** `Cp = 1.83`, `Cpk = 1.83`, `Ppk = 1.93` → Cpk `1.83 ≥ 1.67` แต่เป็น **ค่าเบื้องต้น** ยังไม่ใช้ตัดสินผ่าน ดูเฉลยละเอียดใน [07_workshop_guide.md](07_workshop_guide.md)\n- **$\\bar{X}$ Chart (เส้นจาก 20 กลุ่ม: `LCL 9.9822` – `UCL 10.0542`):** `SG-07` (`9.9696`) หลุด LCL และ `SG-15, 16, 18, 19, 20` หลุด UCL\n- **เส้นจาก 14 กลุ่ม (`SG-01..14`):** `SG-07` อยู่ในเส้น แต่ 14 กลุ่มน้อยกว่า 25 กลุ่ม (AIAG p.57) → `Cpk 1.83` / `Ppk 1.93` เป็น **ค่าเบื้องต้น**",
+      "interactiveIds": [],
       "assetIds": [
         "AST-M4-018"
       ],
       "voiceover": {
-        "audioId": "AUD-M4L4-S06",
-        "displayTh": "มาดูเวิร์กชอปจริงกันครับ ข้อมูลความยาวพิน 20 กลุ่มย่อย กลุ่มละ 5 ชิ้น สเปก 10.00 บวกminus 0.15 จะได้ Cp 1.87 แต่ Cpk เพียง 1.64 และเมื่อใช้ค่าเบี่ยงเบนมาตรฐานรวม Ppk เหลือ 1.15 ที่สำคัญคือมี 6 กลุ่มที่หลุดเส้นควบคุม จึงยังสรุปความสามารถไม่ได้ ต้องหาสาเหตุและตัดกลุ่มเหล่านั้นออกก่อน",
-        "ttsCleanTh": "มาดูเวิร์กชอปจริงกันครับ ข้อมูลความยาวพิน ยี่สิบกลุ่มย่อย กลุ่มละห้าชิ้น สเปก สิบจุดศูนย์ศูนย์ บวกminus ศูนย์จุดหนึ่งห้า จะได้ ซีพี หนึ่งจุดแปดเจ็ด แต่ ซีพีเค เพียงหนึ่งจุดหกสี่ และเมื่อใช้ค่าเบี่ยงเบนมาตรฐานรวม พีพีเค เหลือหนึ่งจุดหนึ่งห้า ที่สำคัญคือมีหกกลุ่มที่หลุดเส้นควบคุม จึงยังสรุปความสามารถไม่ได้ ต้องหาสาเหตุและตัดกลุ่มเหล่านั้นออกก่อน",
-        "enRef": "Workshop & Solution: Calculating Cp, Cpk, Pp, Ppk step-by-step from real IC lead length data."
+        "audioId": "AUD-M4L4-S07",
+        "audioFile": "/audio/module-04/AUD-M4L4-S07.mp3",
+        "duration": "40 sec",
+        "displayScriptTh": "มาดูเฉลยกัน รวม 20 กลุ่มได้ `Cp 1.87, Cpk 1.64` โดย Cpk นี้ ไม่ถึงเกณฑ์ `1.67` จึงไม่ผ่าน! ส่วน `Ppk` ที่ร่วงลงมาที่ `1.15` ช่วยชี้ว่ามีการไหลข้ามกลุ่ม ต้นเหตุเกิดจากกะดึกช่วง `SG-15` ถึง `20` ขนาดพินไหลขึ้น `+0.060 มิลลิเมตร` เมื่อดูเฉพาะช่วงเสถียร Cpk เป็น `1.83` ซึ่งยังเป็น ค่าเบื้องต้น เพราะมีเพียง 14 กลุ่ม",
+        "ttsCleanTh": "มาดูเฉลยกัน, รวม 20 กลุ่มได้ ซีพี 1.87 ซีพีเค 1.64 โดย ซีพีเค นี้ไม่ถึงเกณฑ์ 1.67 จึงไม่ผ่าน, ส่วน พีพีเค ที่ร่วงลงมาที่ 1.15 ช่วยชี้ว่ามีการไหลข้ามกลุ่ม, ต้นเหตุเกิดจากกะดึกช่วง เอสจี 15 ถึง 20 ขนาดพินไหลขึ้น 0.060 มิลลิเมตร เมื่อดูเฉพาะช่วงเสถียร ซีพีเค เป็น 1.83 ซึ่งยังเป็นค่าเบื้องต้น เพราะมีเพียง 14 กลุ่ม",
+        "enReference": "The overall study gives Cpk 1.64, below the 1.67 limit, so it fails; the lower Ppk of 1.15 points to a +0.060 mm shift in subgroups 15–20. Using only the stable subgroups, Cpk is 1.83, a preliminary value from 14 subgroups."
       },
-      "prevScreenId": "M4L4-S05",
-      "nextScreenId": "M4L4-S08"
+      "prevScreenId": "M4L4-S06",
+      "nextScreenId": "M4L4-S08",
+      "scenes": [
+        {
+          "index": 1,
+          "id": "M4L4-S07-SC1",
+          "at": 0.0,
+          "duration": 8.3,
+          "visual": "scale-bars",
+          "visualParams": {
+            "bars": [
+              {
+                "label": "Cp 1.87",
+                "value": "ศักยภาพ",
+                "w": 100,
+                "tone": "slate"
+              },
+              {
+                "label": "Cpk 1.64",
+                "value": "ไม่ผ่าน",
+                "w": 88,
+                "tone": "rose"
+              },
+              {
+                "label": "เกณฑ์ 1.67",
+                "value": "เกณฑ์ผ่าน",
+                "w": 89,
+                "tone": "sky"
+              }
+            ]
+          },
+          "caption": "Cp 1.87 · Cpk 1.64 < 1.67 → ไม่ผ่าน",
+          "ttsCleanTh": "มาดูเฉลยกัน, รวม 20 กลุ่มได้ ซีพี 1.87 ซีพีเค 1.64 โดย ซีพีเค นี้ไม่ถึงเกณฑ์ 1.67 จึงไม่ผ่าน",
+          "displayScriptTh": "Cp 1.87 · Cpk 1.64 < 1.67 → ไม่ผ่าน\nHere is the solution. All 20 groups give Cp 1.87 and Cpk 1.64, and since Cpk is below the 1.67 criterion it fails.",
+          "enReference": "Here is the solution. All 20 groups give Cp 1.87 and Cpk 1.64, and since Cpk is below the 1.67 criterion it fails."
+        },
+        {
+          "index": 2,
+          "id": "M4L4-S07-SC2",
+          "at": 8.3,
+          "duration": 11.9,
+          "visual": "checklist-rows",
+          "visualParams": {
+            "items": [
+              {
+                "label": "Ppk ร่วงเหลือ 1.15",
+                "state": "fail"
+              },
+              {
+                "label": "ชี้ว่ามีการไหลข้ามกลุ่ม",
+                "state": "warn"
+              },
+              {
+                "label": "กะดึก SG15-20 ไหลขึ้น 0.060 mm",
+                "state": "fail"
+              }
+            ]
+          },
+          "caption": "Ppk 1.15 ชี้การไหล · กะดึก SG15–20 +0.060 mm",
+          "ttsCleanTh": ", ส่วน พีพีเค ที่ร่วงลงมาที่ 1.15 ช่วยชี้ว่ามีการไหลข้ามกลุ่ม, ต้นเหตุเกิดจากกะดึกช่วง เอสจี 15 ถึง 20 ขนาดพินไหลขึ้น 0.060 มิลลิเมตร",
+          "displayScriptTh": "Ppk 1.15 ชี้การไหล · กะดึก SG15–20 +0.060 mm\nThe Ppk drop to 1.15 points to drift across groups: the night shift from subgroup 15 to 20 drifts up by 0.060 millimetres.",
+          "enReference": "The Ppk drop to 1.15 points to drift across groups: the night shift from subgroup 15 to 20 drifts up by 0.060 millimetres."
+        },
+        {
+          "index": 3,
+          "id": "M4L4-S07-SC3",
+          "at": 20.2,
+          "duration": 7.6,
+          "visual": "big-number",
+          "visualParams": {
+            "value": "1.83",
+            "label": "Cpk เฉพาะช่วงเสถียร · 14 กลุ่ม · ค่าเบื้องต้น"
+          },
+          "caption": "ช่วงเสถียร Cpk 1.83 (14 กลุ่ม, เบื้องต้น)",
+          "ttsCleanTh": "เมื่อดูเฉพาะช่วงเสถียร ซีพีเค เป็น 1.83 ซึ่งยังเป็นค่าเบื้องต้น เพราะมีเพียง 14 กลุ่ม",
+          "displayScriptTh": "ช่วงเสถียร Cpk 1.83 (14 กลุ่ม, เบื้องต้น)\nLooking only at the stable stretch, Cpk is 1.83, and that is still a preliminary figure because it covers only 14 groups.",
+          "enReference": "Looking only at the stable stretch, Cpk is 1.83, and that is still a preliminary figure because it covers only 14 groups."
+        }
+      ]
     },
     {
-      "index": 24,
+      "index": 27,
       "screenId": "M4L4-S08",
       "lessonId": "M4-L4",
       "lessonTitle": "AIAG/VDA & JEDEC JESD557C + Capability Workshop",
       "title": "Module 4 Final Assessment (`EXAM-M4`)",
-      "markdown": "- สอบประมวลผลสุ่ม **20 ข้อ** (`M4-Q001`–`M4-Q060`) | เกณฑ์ผ่าน **80% (`16/20`)**",
+      "markdown": "- สอบประมวลผลสุ่ม **20 ข้อ** จากคลัง [06_assessment_bank.md](06_assessment_bank.md) (`M4-Q001`–`M4-Q060`) | เกณฑ์ผ่าน **80% (`16/20`)**",
       "interactiveIds": [],
       "assetIds": [],
       "voiceover": {
@@ -615,11 +1953,10 @@
         "audioFile": "/audio/module-04/AUD-M4L4-S08.mp3",
         "duration": "25 sec",
         "displayScriptTh": "ยินดีด้วย ตอนนี้คุณเชื่อม VOP, VOC, Cp, Cpk, Pp, Ppk และมาตรฐาน AIAG/JEDEC ได้ครบถ้วนแล้ว ทำแบบทดสอบ 20 ข้อให้ผ่าน 80% แล้วไปเข้าสู่หัวใจหลักใน Module 5 เรื่อง SPC Concept กัน!",
-        "ttsCleanTh": "ยินดีด้วย ตอนนี้คุณเชื่อม วีโอพี วีโอซี ซีพี ซีพีเค พีพี พีพีเค และมาตรฐาน เอไอเอจี กับ เจเด็ค ได้ครบถ้วนแล้ว, ทำแบบทดสอบ สองศูนย์ ข้อให้ผ่าน แปดศูนย์ เปอร์เซ็นต์ แล้วไปเข้าสู่หัวใจหลักใน โมดูล ห้า เรื่อง เอสพีซี คอนเซปต์ กัน.",
-        "enReference": "Congratulations! Complete the 20-question final exam with 80% or higher to advance into Module 5: SPC Concept and Methodology. ---",
-        "displayTh": "ยินดีด้วย ตอนนี้คุณเชื่อม วีโอพี วีโอซี ซีพี ซีพีเค พีพี พีพีเค และมาตรฐาน เอไอเอจี กับ เจเด็ค ได้ครบถ้วนแล้ว, ทำแบบทดสอบ สองศูนย์ ข้อให้ผ่าน แปดศูนย์ เปอร์เซ็นต์ แล้วไปเข้าสู่หัวใจหลักใน โมดูล ห้า เรื่อง เอสพีซี คอนเซปต์ กัน"
+        "ttsCleanTh": "ยินดีด้วย ตอนนี้คุณเชื่อม วีโอพี วีโอซี ซีพี ซีพีเค พีพี พีพีเค และมาตรฐาน เอไอเอจี กับ เจเด็ค ได้ครบถ้วนแล้ว, ทำแบบทดสอบ 20 ข้อให้ผ่าน 80 เปอร์เซ็นต์ แล้วไปเข้าสู่หัวใจหลักใน โมดูล 5 เรื่อง เอสพีซี คอนเซปต์ กัน",
+        "enReference": "Congratulations! Complete the 20-question final exam with 80% or higher to advance into Module 5: SPC Concept and Methodology. ---"
       },
-      "prevScreenId": "M4L4-S06",
+      "prevScreenId": "M4L4-S07",
       "nextScreenId": null
     }
   ],
@@ -1406,7 +2743,7 @@
         "D": "AIAG ใช้เฉพาะอุตสาหกรรมอาหาร"
       },
       "correct": "B",
-      "explanation": "`JESD557C`: `Cp/Cpk` ใช้ `ST` = SD ของข้อมูลดิบทั้งหมด (ใกล้ `Pp/Ppk` ของ AIAG) และให้ระบุนิยามที่ใช้"
+      "explanation": "`JESD557C` p.8: `Cp/Cpk` ใช้ `ST` = SD ของข้อมูลดิบทั้งหมด (ใกล้ `Pp/Ppk` ของ AIAG) และให้ระบุนิยามที่ใช้"
     },
     {
       "id": "M4-Q050",
@@ -1422,7 +2759,7 @@
         "D": "ให้เลิกใช้ Control Chart"
       },
       "correct": "B",
-      "explanation": "`JESD557C` กำหนดให้ผู้ผลิตตั้ง `Cpk` target เอง และต้องมี OCAP พร้อมสืบสาเหตุ"
+      "explanation": "`JESD557C` p.6 ให้ผู้ผลิตกำหนด `Cpk` target เอง และ p.9 กำหนดให้มี OCAP และสืบสาเหตุ"
     },
     {
       "id": "M4-Q051",
@@ -1534,7 +2871,7 @@
         "D": "สเปกลูกค้าแคบเกินไป"
       },
       "correct": "B",
-      "explanation": "จำนวนกลุ่มย่อยน้อยกว่า 25 (ชุดนี้เหลือ 14 กลุ่ม) จึงรายงานเป็นค่าเบื้องต้น (ตามกฎที่ใช้ในหลักสูตร)"
+      "explanation": "AIAG p.57: จำนวนกลุ่มควรไม่น้อยกว่า 25 ค่าจาก 14 กลุ่มจึงเป็นค่าเบื้องต้น"
     },
     {
       "id": "M4-Q058",
@@ -2289,5 +3626,5 @@
       }
     ]
   },
-  "resourcesMarkdown": "# Module 4 Quick Reference: Formula Cheat Sheet & Glossary\n\nเอกสารสรุปสำหรับปุ่ม **`Resources`** ประจำ Module 4 (Process Variation, Capability Indices, AIAG/VDA & JEDEC JESD557C) (เกณฑ์ผ่าน Cpk: เกณฑ์ของโรงงาน)\n\n---\n\n## 1. ความแตกต่างหลัก: VOP vs VOC & 3 เส้นควบคุม\n\n| แนวคิด | ใครเป็นผู้กำหนด | สูตร / ความหมาย | ใช้ตัดสินอะไร |\n|---|---|---|---|\n| **VOC (Specification Limits)** | ลูกค้า / แบบ Drawing | `LSL, Target, USL` (Tolerance = `USL − LSL`) | **ชิ้นงานรายชิ้น** (Pass / Fail) |\n| **VOP (Natural Spread)** | เครื่องจักร / 5M1E | $\\mu \\pm 3\\sigma = 6\\sigma$ (`99.73%`) | สมรรถนะจริงของเครื่อง |\n| **Control Limits (`UCL/LCL`)** | สถิติจาก Subgroup บน SPC Chart | $\\bar{\\bar{x}} \\pm A_2\\bar{R}$ (แคบกว่า `6σ` ชิ้นเดี่ยว) | **ความเสถียรของค่าเฉลี่ย $\\bar{X}$** |\n\n> **กฎทอง:** ห้ามนำ `USL/LSL` ของลูกค้ามาตั้งเป็น Control Limits บน Control Chart เด็ดขาด!\n\n---\n\n## 2. สรุปสูตร $C_p, C_{pk}, P_p, P_{pk}$ (และ Spec 1 ด้าน vs 2 ด้าน)\n\n| ดัชนี | สูตร (Two-Sided Spec) | ตัวหาร $\\sigma$ | วัดอะไร | Spec 1 ด้าน |\n|---|---|---|---|---|\n| **$C_p$** | $\\dfrac{\\text{USL} - \\text{LSL}}{6\\hat{\\sigma}_{\\text{within}}}$ | $\\hat{\\sigma}_{\\text{within}} = \\dfrac{\\bar{R}}{d_2}$ | **ศักยภาพสูงสุด** (ไม่สน Center!) | **ไม่มีค่า $C_p$** (`N/A`) |\n| **$C_{pk}$** | $\\min\\left(\\dfrac{\\text{USL} - \\bar{\\bar{x}}}{3\\hat{\\sigma}_{\\text{within}}},\\; \\dfrac{\\bar{\\bar{x}} - \\text{LSL}}{3\\hat{\\sigma}_{\\text{within}}}\\right)$ | $\\hat{\\sigma}_{\\text{within}} = \\dfrac{\\bar{R}}{d_2}$ | **ความสามารถจริงระยะสั้น** (ต้อง $\\le C_p$ เสมอ) | ใช้ $C_{pl}$ (มีแค่ LSL) หรือ $C_{pu}$ (มีแค่ USL) |\n| **$P_p$** | $\\dfrac{\\text{USL} - \\text{LSL}}{6 s_{\\text{overall}}}$ | $s_{\\text{overall}} = \\sqrt{\\dfrac{\\sum (x_i - \\bar{\\bar{x}})^2}{N - 1}}$ | **สมรรถนะระยะยาว** (รวม Shift/Drift ทั้งหมด) | **ไม่มีค่า $P_p$** (`N/A`) |\n| **$P_{pk}$** | $\\min\\left(\\dfrac{\\text{USL} - \\bar{\\bar{x}}}{3 s_{\\text{overall}}},\\; \\dfrac{\\bar{\\bar{x}} - \\text{LSL}}{3 s_{\\text{overall}}}\\right)$ | $s_{\\text{overall}}$ | **สมรรถนะจริงระยะยาว** (ใช้ SD รวมทุกชิ้น) | ใช้ $P_{pl}$ หรือ $P_{pu}$ |\n\n**ค่าคงที่ $d_2$ ที่ใช้บ่อย:** `n=2: 1.128` | `n=3: 1.693` | `n=4: 2.059` | **`n=5: 2.326`**\n\n---\n\n## 3. ตารางวินิจฉัย $C_{pk}$ เทียบ $P_{pk}$ และตาราง PPM\n\n| รูปแบบผลลัพธ์ | ความหมายทางวิศวกรรม | วิธีแก้ไข |\n|---|---|---|\n| **$C_{pk} \\approx P_{pk}$ และ $C_{pk}$ ถึงเกณฑ์โรงงาน** (ยานยนต์/ทั่วไป $\\ge 1.67$ · เซมิคอนดักเตอร์/อิเล็กทรอนิกส์ $\\ge 1.50$) | กระบวนการ **เก่งพอ** (ความเสถียรยืนยันด้วย Control Chart) | รักษาเสถียรภาพด้วย SPC |\n| **$C_{pk} \\gg P_{pk}$** | เครื่องดีในชั่วโมง แต่ **ไหล/กระโดดข้ามเวลา (Unstable!)** | จับ Special Cause ระหว่าง Subgroup ก่อน |\n| **$C_p \\gg C_{pk}$** | การกระจายแคบดีแล้ว แต่ **Center เบี้ยวจาก Target** | ปรับ Offset เข้าหา Target |\n| **$C_p \\approx C_{pk} < 1.00$** | อยู่ตรงกลางและเสถียรแล้ว แต่เครื่องกว้างเกินสเปก | ลด Variation ที่ 5M1E (ห้ามแค่ปรับ Offset) |\n\n- **Capability ↔ PPM (Centered):** `1.00 ≈ 2,700 PPM` | `1.33 ≈ 63 PPM` | **`1.50 ≈ 6.8 PPM`** | **`1.67 ≈ 0.57 PPM`** | `2.00 ≈ 0.002 PPM (3.4 PPM w/ 1.5σ shift)`\n\n---\n\n## 4. เกณฑ์ผ่าน Cpk ของโรงงาน (ตามอุตสาหกรรม) และ 3 Gates\n\n**3 ด่านบังคับก่อนรายงาน $C_{pk}$:** `1) MSA ผ่าน (%GRR < 10%)` → `2) Control Chart เสถียร` → `3) Normality ผ่าน (p ≥ 0.05)`\n\n| อุตสาหกรรม · มาตรฐาน | σ ที่ใช้ | ผ่าน (เขียว) | ไม่ผ่าน (แดง) |\n|---|---|---|---|\n| **ยานยนต์ / งานทั่วไป · AIAG** | $\\bar{R}/d_2$ (ภายในกลุ่ม) | **$C_{pk} \\ge 1.67$** | **`< 1.67`** → Containment + แผนแก้ไข |\n| **เซมิคอนดักเตอร์ / อิเล็กทรอนิกส์ · JEDEC** | SD ของข้อมูลดิบทั้งชุด (`JESD557C`) | **$C_{pk} \\ge 1.50$** | **`< 1.50`** → Containment + แผนแก้ไข |\n\n> **$C_{pk}$ ของ JEDEC เทียบ AIAG:** ชื่อดัชนีเหมือนกันแต่นิยาม σ ต่างกัน — **JESD557C:** `Cp/Cpk` ใช้ `ST` = SD ของข้อมูลดิบทั้งหมด (ใกล้ `Pp/Ppk` ของ AIAG) ต้องระบุนิยามเวลารายงาน\n> ผู้ผลิตกำหนด `Cpk` target เองตามความสำคัญ · mean chart ใช้ SD ของค่าเฉลี่ยกลุ่ม · ต้องมี OCAP และสืบสาเหตุ\n> **เลือกเกณฑ์ตามอุตสาหกรรม:** ยานยนต์และงานทั่วไปใช้ Cpk แบบ AIAG (σ ภายในกลุ่ม R̄/d2) ≥ 1.67 ส่วนเซมิคอนดักเตอร์และอิเล็กทรอนิกส์ใช้ Cpk แบบ JEDEC (SD ของข้อมูลดิบทั้งชุด) ≥ 1.50 โดยใช้มาตรฐานเดียวตามอุตสาหกรรมของงาน ปัด Cpk เป็นทศนิยม 2 ตำแหน่งก่อนเทียบ ถ้าต่ำกว่าเกณฑ์คือไม่ผ่าน ต้องทำ Containment และแผนแก้ไข · ตัวเลขเป็นเกณฑ์ของโรงงาน ไม่ใช่ข้อความจาก AIAG SPC หรือ `JESD557C`\n\n---\n\n## 5. อภิธานศัพท์ (Bilingual Glossary)\n\n| Term (EN) | คำศัพท์ / ความหมาย (TH) |\n|---|---|\n| **Voice of Process (VOP)** | สมรรถนะธรรมชาติที่กระบวนการผลิตทำได้จริง ($\\mu \\pm 3\\sigma = 6\\sigma$) |\n| **Voice of Customer (VOC)** | ขอบเขตสเปกที่ลูกค้าและแบบวิศวกรรมกำหนด (`USL, LSL, Target`) |\n| **Taguchi Loss Function** | แนวคิดที่ว่าความสูญเสียทางคุณภาพเพิ่มขึ้นแบบกำลังสองเมื่อค่าเบี่ยงออกจาก Target แม้ยังไม่ตก Spec |\n| **Unilateral Specification** | สเปกด้านเดียว (มีเฉพาะ LSL เช่น Pull Force หรือเฉพาะ USL เช่น Leakage) — ไม่สามารถคำนวณ $C_p$ ได้ |\n| **Within-Subgroup Sigma ($\\hat{\\sigma}_{\\text{within}}$)** | ความแปรปรวนระยะสั้นภายใน Subgroup ($\\bar{R}/d_2$ หรือ $\\bar{s}/c_4$) |\n| **Overall SD ($s_{\\text{overall}}$)** | ส่วนเบี่ยงเบนมาตรฐานรวมทุกชิ้นงาน ซึ่งรวมความแปรปรวนจาก Shift/Drift ข้ามเวลาไว้ด้วย |\n| **Potential Capability ($C_p$)** | ศักยภาพความกว้างของกระบวนการเทียบ Spec โดยยังไม่คิดตำแหน่ง Center |\n| **Actual Capability ($C_{pk}$)** | ความสามารถจริงระยะสั้นที่คิดทั้งความกว้างและระยะใกล้ขอบ Spec ฝั่งที่แย่ที่สุด |\n| **Process Performance ($P_p, P_{pk}$)** | สมรรถนะรวมระยะยาวของกระบวนการที่ใช้ $s_{\\text{overall}}$ เป็นตัวหาร |\n| **PPM / DPPM** | จำนวนชิ้นงานบกพร่องที่คาดว่าจะเกิดขึ้นต่อหนึ่งล้านชิ้น (Parts / Defects Per Million) |\n| **PPAP Initial Process Study** | การศึกษาสมรรถนะเบื้องต้นก่อนอนุมัติผลิตจริงในอุตสาหกรรมยานยนต์ · หลักสูตรนี้ตัดสินด้วย $C_{pk}$ ตามเกณฑ์โรงงานของอุตสาหกรรมนั้น |\n| **Factory Cpk Criteria (เกณฑ์ผ่านของโรงงาน)** | ยานยนต์/งานทั่วไป: Cpk แบบ AIAG $\\ge 1.67$ · เซมิคอนดักเตอร์/อิเล็กทรอนิกส์: Cpk แบบ JEDEC $\\ge 1.50$ · ปัด 2 ตำแหน่งก่อนเทียบ |\n| **JEDEC `JESD557C` / `AEC-Q`** | มาตรฐานระบบ SPC (`JESD557C`) และคุณสมบัติชิ้นส่วนอิเล็กทรอนิกส์เกรดยานยนต์ (`AEC-Q`) |\n| **OCAP / PAT / SBL / SYL** | แผนจัดการเมื่อหลุดควบคุมอัตโนมัติ (OCAP) และการคัดกรองทางสถิติในสายผลิตเซมิคอนดักเตอร์ (PAT, Bin/Yield Limits) |\n"
+  "resourcesMarkdown": "# Module 4 Quick Reference: Formula Cheat Sheet & Glossary\n\nเอกสารสรุปสำหรับปุ่ม **`Resources`** ประจำ Module 4 (Process Variation, Capability Indices, AIAG/VDA & JEDEC JESD557C) (เกณฑ์ผ่าน Cpk: เกณฑ์ของโรงงาน)\n\n---\n\n## 1. ความแตกต่างหลัก: VOP vs VOC & 3 เส้นควบคุม\n\n| แนวคิด | ใครเป็นผู้กำหนด | สูตร / ความหมาย | ใช้ตัดสินอะไร |\n|---|---|---|---|\n| **VOC (Specification Limits)** | ลูกค้า / แบบ Drawing | `LSL, Target, USL` (Tolerance = `USL − LSL`) | **ชิ้นงานรายชิ้น** (Pass / Fail) |\n| **VOP (Natural Spread)** | เครื่องจักร / 5M1E | $\\mu \\pm 3\\sigma = 6\\sigma$ (`99.73%`) | สมรรถนะจริงของเครื่อง |\n| **Control Limits (`UCL/LCL`)** | สถิติจาก Subgroup บน SPC Chart | $\\bar{\\bar{x}} \\pm A_2\\bar{R}$ (แคบกว่า `6σ` ชิ้นเดี่ยว) | **ความเสถียรของค่าเฉลี่ย $\\bar{X}$** |\n\n> **กฎทอง:** ห้ามนำ `USL/LSL` ของลูกค้ามาตั้งเป็น Control Limits บน Control Chart เด็ดขาด!\n\n---\n\n## 2. สรุปสูตร $C_p, C_{pk}, P_p, P_{pk}$ (และ Spec 1 ด้าน vs 2 ด้าน)\n\n| ดัชนี | สูตร (Two-Sided Spec) | ตัวหาร $\\sigma$ | วัดอะไร | Spec 1 ด้าน |\n|---|---|---|---|---|\n| **$C_p$** | $\\dfrac{\\text{USL} - \\text{LSL}}{6\\hat{\\sigma}_{\\text{within}}}$ | $\\hat{\\sigma}_{\\text{within}} = \\dfrac{\\bar{R}}{d_2}$ | **ศักยภาพสูงสุด** (ไม่สน Center!) | **ไม่มีค่า $C_p$** (`N/A`) |\n| **$C_{pk}$** | $\\min\\left(\\dfrac{\\text{USL} - \\bar{\\bar{x}}}{3\\hat{\\sigma}_{\\text{within}}},\\; \\dfrac{\\bar{\\bar{x}} - \\text{LSL}}{3\\hat{\\sigma}_{\\text{within}}}\\right)$ | $\\hat{\\sigma}_{\\text{within}} = \\dfrac{\\bar{R}}{d_2}$ | **ความสามารถจริงระยะสั้น** (ต้อง $\\le C_p$ เสมอ) | ใช้ $C_{pl}$ (มีแค่ LSL) หรือ $C_{pu}$ (มีแค่ USL) |\n| **$P_p$** | $\\dfrac{\\text{USL} - \\text{LSL}}{6 s_{\\text{overall}}}$ | $s_{\\text{overall}} = \\sqrt{\\dfrac{\\sum (x_i - \\bar{\\bar{x}})^2}{N - 1}}$ | **สมรรถนะระยะยาว** (รวม Shift/Drift ทั้งหมด) | **ไม่มีค่า $P_p$** (`N/A`) |\n| **$P_{pk}$** | $\\min\\left(\\dfrac{\\text{USL} - \\bar{\\bar{x}}}{3 s_{\\text{overall}}},\\; \\dfrac{\\bar{\\bar{x}} - \\text{LSL}}{3 s_{\\text{overall}}}\\right)$ | $s_{\\text{overall}}$ | **สมรรถนะจริงระยะยาว** (ใช้ SD รวมทุกชิ้น) | ใช้ $P_{pl}$ หรือ $P_{pu}$ |\n\n**ค่าคงที่ $d_2$ ที่ใช้บ่อย:** `n=2: 1.128` | `n=3: 1.693` | `n=4: 2.059` | **`n=5: 2.326`**\n\n---\n\n## 3. ตารางวินิจฉัย $C_{pk}$ เทียบ $P_{pk}$ และตาราง PPM\n\n| รูปแบบผลลัพธ์ | ความหมายทางวิศวกรรม | วิธีแก้ไข |\n|---|---|---|\n| **$C_{pk} \\approx P_{pk}$ และ $C_{pk}$ ถึงเกณฑ์โรงงาน** (ยานยนต์/ทั่วไป $\\ge 1.67$ · เซมิคอนดักเตอร์/อิเล็กทรอนิกส์ $\\ge 1.50$) | กระบวนการ **เก่งพอ** (ความเสถียรยืนยันด้วย Control Chart) | รักษาเสถียรภาพด้วย SPC |\n| **$C_{pk} \\gg P_{pk}$** | เครื่องดีในชั่วโมง แต่ **ไหล/กระโดดข้ามเวลา (Unstable!)** | จับ Special Cause ระหว่าง Subgroup ก่อน |\n| **$C_p \\gg C_{pk}$** | การกระจายแคบดีแล้ว แต่ **Center เบี้ยวจาก Target** | ปรับ Offset เข้าหา Target |\n| **$C_p \\approx C_{pk} < 1.00$** | อยู่ตรงกลางและเสถียรแล้ว แต่เครื่องกว้างเกินสเปก | ลด Variation ที่ 5M1E (ห้ามแค่ปรับ Offset) |\n\n- **Capability ↔ PPM (Centered):** `1.00 ≈ 2,700 PPM` | `1.33 ≈ 63 PPM` | **`1.50 ≈ 6.8 PPM`** | **`1.67 ≈ 0.57 PPM`** | `2.00 ≈ 0.002 PPM (3.4 PPM w/ 1.5σ shift)`\n\n---\n\n## 4. เกณฑ์ผ่าน Cpk ของโรงงาน (ตามอุตสาหกรรม) และ 3 Gates\n\n**3 ด่านบังคับก่อนรายงาน $C_{pk}$:** `1) MSA ผ่าน (%GRR < 10%)` → `2) Control Chart เสถียร` → `3) Normality ผ่าน (p ≥ 0.05)`\n\n| อุตสาหกรรม · มาตรฐาน | σ ที่ใช้ | ผ่าน (เขียว) | ไม่ผ่าน (แดง) |\n|---|---|---|---|\n| **ยานยนต์ / งานทั่วไป · AIAG** | $\\bar{R}/d_2$ (ภายในกลุ่ม) | **$C_{pk} \\ge 1.67$** | **`< 1.67`** → Containment + แผนแก้ไข |\n| **เซมิคอนดักเตอร์ / อิเล็กทรอนิกส์ · JEDEC** | SD ของข้อมูลดิบทั้งชุด (`JESD557C` p.8) | **$C_{pk} \\ge 1.50$** | **`< 1.50`** → Containment + แผนแก้ไข |\n\n> **$C_{pk}$ ของ JEDEC เทียบ AIAG:** ชื่อดัชนีเหมือนกันแต่นิยาม σ ต่างกัน — **JESD557C p.8:** `Cp/Cpk` ใช้ `ST` = SD ของข้อมูลดิบทั้งหมด (ใกล้ `Pp/Ppk` ของ AIAG) ต้องระบุนิยามเวลารายงาน\n> p.6 ผู้ผลิตกำหนด `Cpk` target เองตามความสำคัญ · p.7 mean chart ใช้ SD ของค่าเฉลี่ยกลุ่ม (p.14 วิธีทางเลือก) · p.9 ต้องมี OCAP และสืบสาเหตุ\n> **เลือกเกณฑ์ตามอุตสาหกรรม:** ยานยนต์และงานทั่วไปใช้ Cpk แบบ AIAG (σ ภายในกลุ่ม R̄/d2) ≥ 1.67 ส่วนเซมิคอนดักเตอร์และอิเล็กทรอนิกส์ใช้ Cpk แบบ JEDEC (SD ของข้อมูลดิบทั้งชุด) ≥ 1.50 โดยใช้มาตรฐานเดียวตามอุตสาหกรรมของงาน ปัด Cpk เป็นทศนิยม 2 ตำแหน่งก่อนเทียบ ถ้าต่ำกว่าเกณฑ์คือไม่ผ่าน ต้องทำ Containment และแผนแก้ไข · ตัวเลขเป็นเกณฑ์ของโรงงาน ไม่ใช่ข้อความจาก AIAG SPC หรือ `JESD557C`\n\n---\n\n## 5. อภิธานศัพท์ (Bilingual Glossary)\n\n| Term (EN) | คำศัพท์ / ความหมาย (TH) |\n|---|---|\n| **Voice of Process (VOP)** | สมรรถนะธรรมชาติที่กระบวนการผลิตทำได้จริง ($\\mu \\pm 3\\sigma = 6\\sigma$) |\n| **Voice of Customer (VOC)** | ขอบเขตสเปกที่ลูกค้าและแบบวิศวกรรมกำหนด (`USL, LSL, Target`) |\n| **Taguchi Loss Function** | แนวคิดที่ว่าความสูญเสียทางคุณภาพเพิ่มขึ้นแบบกำลังสองเมื่อค่าเบี่ยงออกจาก Target แม้ยังไม่ตก Spec |\n| **Unilateral Specification** | สเปกด้านเดียว (มีเฉพาะ LSL เช่น Pull Force หรือเฉพาะ USL เช่น Leakage) — ไม่สามารถคำนวณ $C_p$ ได้ |\n| **Within-Subgroup Sigma ($\\hat{\\sigma}_{\\text{within}}$)** | ความแปรปรวนระยะสั้นภายใน Subgroup ($\\bar{R}/d_2$ หรือ $\\bar{s}/c_4$) |\n| **Overall SD ($s_{\\text{overall}}$)** | ส่วนเบี่ยงเบนมาตรฐานรวมทุกชิ้นงาน ซึ่งรวมความแปรปรวนจาก Shift/Drift ข้ามเวลาไว้ด้วย |\n| **Potential Capability ($C_p$)** | ศักยภาพความกว้างของกระบวนการเทียบ Spec โดยยังไม่คิดตำแหน่ง Center |\n| **Actual Capability ($C_{pk}$)** | ความสามารถจริงระยะสั้นที่คิดทั้งความกว้างและระยะใกล้ขอบ Spec ฝั่งที่แย่ที่สุด |\n| **Process Performance ($P_p, P_{pk}$)** | สมรรถนะรวมระยะยาวของกระบวนการที่ใช้ $s_{\\text{overall}}$ เป็นตัวหาร |\n| **PPM / DPPM** | จำนวนชิ้นงานบกพร่องที่คาดว่าจะเกิดขึ้นต่อหนึ่งล้านชิ้น (Parts / Defects Per Million) |\n| **PPAP Initial Process Study** | การศึกษาสมรรถนะเบื้องต้นก่อนอนุมัติผลิตจริงในอุตสาหกรรมยานยนต์ · หลักสูตรนี้ตัดสินด้วย $C_{pk}$ ตามเกณฑ์โรงงานของอุตสาหกรรมนั้น |\n| **Factory Cpk Criteria (เกณฑ์ผ่านของโรงงาน)** | ยานยนต์/งานทั่วไป: Cpk แบบ AIAG $\\ge 1.67$ · เซมิคอนดักเตอร์/อิเล็กทรอนิกส์: Cpk แบบ JEDEC $\\ge 1.50$ · ปัด 2 ตำแหน่งก่อนเทียบ |\n| **JEDEC `JESD557C` / `AEC-Q`** | มาตรฐานระบบ SPC (`JESD557C`) และคุณสมบัติชิ้นส่วนอิเล็กทรอนิกส์เกรดยานยนต์ (`AEC-Q`) |\n| **OCAP / PAT / SBL / SYL** | แผนจัดการเมื่อหลุดควบคุมอัตโนมัติ (OCAP) และการคัดกรองทางสถิติในสายผลิตเซมิคอนดักเตอร์ (PAT, Bin/Yield Limits) |\n"
 }

@@ -4,6 +4,7 @@ import { SamplingDiagram } from '../visuals/kit/SamplingDiagram';
 
 export interface SceneVisualProps {
   playing: boolean;
+  params?: Record<string, unknown>;
 }
 
 export const ConveyorMagnifier: React.FC<SceneVisualProps> = ({ playing }) => (
