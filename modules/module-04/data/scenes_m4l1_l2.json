@@ -28,7 +28,7 @@
       "label": "Variation & Capability"
      },
      "caption": "โมดูล 4: ความผันผวนและความสามารถ",
-     "ttsCleanTh": "ยินดีต้อนรับเข้าสู่ โมดูลที่ สี่ เรื่อง โพรเซส แวริเอชั่น แอนด์ คาพาบิลิตี้ จุดเชื่อมสำคัญก่อนเข้าสู่",
+     "ttsCleanTh": "ยินดีต้อนรับเข้าสู่ โมดูลที่ 4 เรื่อง โพรเซส แวริเอชั่น แอนด์ คาพาบิลิตี้ จุดเชื่อมสำคัญก่อนเข้าสู่",
      "displayScriptTh": "โมดูล 4: ความผันผวนและความสามารถ\nWelcome to module four: process variation and capability, the bridge into SPC.",
      "enReference": "Welcome to module four: process variation and capability, the bridge into SPC."
     },
@@ -71,7 +71,7 @@
       "target": 0
      },
      "caption": "เสถียร ไม่ได้แปลว่า เก่งพอ",
-     "ttsCleanTh": ", ความจริงคือ เสถียร ไม่ได้แปลว่า เก่งพอ, มาเรียนรู้วิธีวัดความสามารถกระบวนการเทียบกับสเปกลูกค้ากัน.",
+     "ttsCleanTh": "ความจริงคือ เสถียร ไม่ได้แปลว่า เก่งพอ, มาเรียนรู้วิธีวัดความสามารถกระบวนการเทียบกับสเปกลูกค้ากัน",
      "displayScriptTh": "เสถียร ไม่ได้แปลว่า เก่งพอ\nThe truth is that stable does not mean capable, so we learn to measure process capability against the customer specification.",
      "enReference": "The truth is that stable does not mean capable, so we learn to measure process capability against the customer specification."
     }
@@ -108,7 +108,7 @@
       "sd": 1
      },
      "caption": "ดูค่าเฉลี่ย + ความกว้างที่แกว่ง",
-     "ttsCleanTh": ", มันคือเสียงจริงของเครื่องจักรว่าผลิตชิ้นงานออกมาได้หน้าตาแบบไหน มีค่าเฉลี่ยตรงไหน และแกว่งกว้างแค่ไหน",
+     "ttsCleanTh": "มันคือเสียงจริงของเครื่องจักรว่าผลิตชิ้นงานออกมาได้หน้าตาแบบไหน มีค่าเฉลี่ยตรงไหน และแกว่งกว้างแค่ไหน",
      "displayScriptTh": "ดูค่าเฉลี่ย + ความกว้างที่แกว่ง\nIt is the real voice of the machine: where the average sits and how wide it swings.",
      "enReference": "It is the real voice of the machine: where the average sits and how wide it swings."
     },
@@ -143,7 +143,7 @@
       ]
      },
      "caption": "6 ซิกม่า ครอบคลุม 99.73% ของชิ้นงาน",
-     "ttsCleanTh": "โดยปกติใช้ช่วง หก ซิกม่า ซึ่งครอบคลุมชิ้นงาน เก้าเก้าจุดเจ็ดสาม เปอร์เซ็นต์ เป็นตัวแทนความสามารถจริงของเครื่องจักร.",
+     "ttsCleanTh": "โดยปกติใช้ช่วง 6 ซิกม่า ซึ่งครอบคลุมชิ้นงาน 99.73 เปอร์เซ็นต์ เป็นตัวแทนความสามารถจริงของเครื่องจักร",
      "displayScriptTh": "6 ซิกม่า ครอบคลุม 99.73% ของชิ้นงาน\nWe normally use the six sigma spread, which covers 99.73 percent of the parts, as the true capability of the machine.",
      "enReference": "We normally use the six sigma spread, which covers 99.73 percent of the parts, as the true capability of the machine."
     }
@@ -193,7 +193,7 @@
       ]
      },
      "caption": "VOP = เครื่องจักร · VOC = ลูกค้า",
-     "ttsCleanTh": ", นี่คือขอบเขตความต้องการของลูกค้าและแบบวิศวกรรม ได้แก่ ทาร์เก็ต ยูเอสแอล และ แอลเอสแอล",
+     "ttsCleanTh": "นี่คือขอบเขตความต้องการของลูกค้าและแบบวิศวกรรม ได้แก่ ทาร์เก็ต ยูเอสแอล และ แอลเอสแอล",
      "displayScriptTh": "VOP = เครื่องจักร · VOC = ลูกค้า\nAlways remember the VOP belongs to the machine and the VOC belongs to the customer.",
      "enReference": "Always remember the VOP belongs to the machine and the VOC belongs to the customer."
     },
@@ -216,7 +216,7 @@
       ]
      },
      "caption": "ห้ามเอาเส้นสเปกไปตั้งเป็น Control Limit",
-     "ttsCleanTh": ", จำไว้เสมอว่า วีโอพี เป็นของเครื่องจักร ส่วน วีโอซี เป็นของลูกค้า ห้ามเอาเส้นสเปกลูกค้าไปตั้งเป็น คอนโทรล ลิมิต บนกราฟ เอสพีซี เด็ดขาด.",
+     "ttsCleanTh": "จำไว้เสมอว่า วีโอพี เป็นของเครื่องจักร ส่วน วีโอซี เป็นของลูกค้า ห้ามเอาเส้นสเปกลูกค้าไปตั้งเป็น คอนโทรล ลิมิต บนกราฟ เอสพีซี เด็ดขาด",
      "displayScriptTh": "ห้ามเอาเส้นสเปกไปตั้งเป็น Control Limit\nNever put the customer specification lines on an SPC chart as control limits.",
      "enReference": "Never put the customer specification lines on an SPC chart as control limits."
     }
@@ -264,7 +264,7 @@
       ]
      },
      "caption": "4 สถานะ: เสถียร × เก่งพอ",
-     "ttsCleanTh": "เมื่อนำความเสถียรมาประกบกับความสามารถ เราจะได้ สี่ สถานะของโรงงาน",
+     "ttsCleanTh": "เมื่อนำความเสถียรมาประกบกับความสามารถ เราจะได้ 4 สถานะของโรงงาน",
      "displayScriptTh": "4 สถานะ: เสถียร × เก่งพอ\nWhen we cross stability with capability we get four states of a plant.",
      "enReference": "When we cross stability with capability we get four states of a plant."
     },
@@ -306,7 +306,7 @@
       ]
      },
      "caption": "เป้าหมาย: Ideal = เสถียร + เก่งพอ",
-     "ttsCleanTh": ", ช่องที่เราอยากอยู่คือ เสถียรและเก่งพอ หรือ ไอเดียล สเตท",
+     "ttsCleanTh": "ช่องที่เราอยากอยู่คือ เสถียรและเก่งพอ หรือ ไอเดียล สเตท",
      "displayScriptTh": "เป้าหมาย: Ideal = เสถียร + เก่งพอ\nThe box we want is stable and capable, the ideal state.",
      "enReference": "The box we want is stable and capable, the ideal state."
     },
@@ -348,7 +348,7 @@
       ]
      },
      "caption": "เสถียรแต่อว้าง → แก้ระบบ · ไม่เสถียร → แก้เสถียรก่อน",
-     "ttsCleanTh": ", ถ้าเสถียรแต่กว้างเกินสเปก จะผลิตของเสียอย่างสม่ำเสมอ ต้องแก้ที่ระบบ, แต่ถ้าไม่เสถียร ต่อให้วันนี้โชคดีไม่หลุดสเปก พรุ่งนี้ก็หลุดได้ทุกเมื่อ ต้องแก้ความเสถียรก่อนเสมอ.",
+     "ttsCleanTh": "ถ้าเสถียรแต่กว้างเกินสเปก จะผลิตของเสียอย่างสม่ำเสมอ ต้องแก้ที่ระบบ, แต่ถ้าไม่เสถียร ต่อให้วันนี้โชคดีไม่หลุดสเปก พรุ่งนี้ก็หลุดได้ทุกเมื่อ ต้องแก้ความเสถียรก่อนเสมอ",
      "displayScriptTh": "เสถียรแต่อว้าง → แก้ระบบ · ไม่เสถียร → แก้เสถียรก่อน\nIf it is stable but too wide it makes scrap consistently and the system needs fixing. If it is unstable, even a lucky day inside spec can fail tomorrow, so fix stability first.",
      "enReference": "If it is stable but too wide it makes scrap consistently and the system needs fixing. If it is unstable, even a lucky day inside spec can fail tomorrow, so fix stability first."
     }
@@ -405,7 +405,7 @@
       ]
      },
      "caption": "Taguchi: ยิ่งห่าง Target ยิ่งขาดทุน",
-     "ttsCleanTh": ", แต่ ทากุจิ ลอส ฟังก์ชั่น สอนเราว่า ยิ่งชิ้นงานขยับห่างจาก ทาร์เก็ต มากเท่าไร คุณภาพก็ยิ่งเสื่อมลงและเกิดความสูญเสียมากขึ้นเท่านั้น",
+     "ttsCleanTh": "แต่ ทากุจิ ลอส ฟังก์ชั่น สอนเราว่า ยิ่งชิ้นงานขยับห่างจาก ทาร์เก็ต มากเท่าไร คุณภาพก็ยิ่งเสื่อมลงและเกิดความสูญเสียมากขึ้นเท่านั้น",
      "displayScriptTh": "Taguchi: ยิ่งห่าง Target ยิ่งขาดทุน\nThe Taguchi loss function teaches that the further a part moves from the target, the more quality drops and the more loss is created.",
      "enReference": "The Taguchi loss function teaches that the further a part moves from the target, the more quality drops and the more loss is created."
     },
@@ -423,7 +423,7 @@
       "target": 0
      },
      "caption": "เป้าใหม่: เกาะ Target + บีบการกระจาย",
-     "ttsCleanTh": "เป้าหมายวิศวกรรมยุคใหม่จึงต้อง เกาะ ทาร์เก็ต และบีบการกระจายให้แคบที่สุด.",
+     "ttsCleanTh": "เป้าหมายวิศวกรรมยุคใหม่จึงต้อง เกาะ ทาร์เก็ต และบีบการกระจายให้แคบที่สุด",
      "displayScriptTh": "เป้าใหม่: เกาะ Target + บีบการกระจาย\nSo modern engineering aims to sit on the target and squeeze the spread as narrow as possible.",
      "enReference": "So modern engineering aims to sit on the target and squeeze the spread as narrow as possible."
     }
@@ -447,7 +447,7 @@
       "usl": 1
      },
      "caption": "2 ด้าน: LSL + USL (งานวัดขนาด)",
-     "ttsCleanTh": "สเปกไม่ได้มี สอง ด้านเสมอไป, งานวัดขนาดทั่วไปมักมีทั้ง แอลเอสแอล และ ยูเอสแอล",
+     "ttsCleanTh": "สเปกไม่ได้มี 2 ด้านเสมอไป, งานวัดขนาดทั่วไปมักมีทั้ง แอลเอสแอล และ ยูเอสแอล",
      "displayScriptTh": "2 ด้าน: LSL + USL (งานวัดขนาด)\nSpecifications are not always two sided: general dimensional work usually has both LSL and USL.",
      "enReference": "Specifications are not always two sided: general dimensional work usually has both LSL and USL."
     },
@@ -488,7 +488,7 @@
       ]
      },
      "caption": "ด้านเดียว → ไม่มี Cp ดู Cpl หรือ Cpu",
-     "ttsCleanTh": "ส่วนค่าความเรียบผิวหรือกระแสรั่วไหล จะมีแค่ ยูเอสแอล ด้านบนด้านเดียว, จำไว้ว่าสเปกด้านเดียว หาค่า ซีพี ไม่ได้ จะดูเฉพาะ ซีพีแอล หรือ ซีพียู เท่านั้น.",
+     "ttsCleanTh": "ส่วนค่าความเรียบผิวหรือกระแสรั่วไหล จะมีแค่ ยูเอสแอล ด้านบนด้านเดียว, จำไว้ว่าสเปกด้านเดียว หาค่า ซีพี ไม่ได้ จะดูเฉพาะ ซีพีแอล หรือ ซีพียู เท่านั้น",
      "displayScriptTh": "ด้านเดียว → ไม่มี Cp ดู Cpl หรือ Cpu\nRemember that a one sided spec has no Cp, only Cpl or Cpu.",
      "enReference": "Remember that a one sided spec has no Cp, only Cpl or Cpu."
     }
@@ -516,7 +516,7 @@
       ]
      },
      "caption": "สเปก ลิมิต: ตัดสินชิ้นงานรายชิ้น",
-     "ttsCleanTh": "แยกเส้นทั้ง สาม ชนิดให้ขาดในหัว, หนึ่ง สเปก ลิมิต ของลูกค้าใช้ตัดสินชิ้นงานรายชิ้น",
+     "ttsCleanTh": "แยกเส้นทั้ง 3 ชนิดให้ขาดในหัว, หนึ่ง สเปก ลิมิต ของลูกค้าใช้ตัดสินชิ้นงานรายชิ้น",
      "displayScriptTh": "สเปก ลิมิต: ตัดสินชิ้นงานรายชิ้น\nSeparate the three kinds of lines clearly in your head. First, the customer specification limits judge each individual part.",
      "enReference": "Separate the three kinds of lines clearly in your head. First, the customer specification limits judge each individual part."
     },
@@ -543,7 +543,7 @@
       ]
      },
      "caption": "Natural spread: 6σ ของเครื่อง",
-     "ttsCleanTh": "สอง แนเชอรัล สเปรด คือ หก ซิกม่า ของเครื่องจักร",
+     "ttsCleanTh": "สอง แนเชอรัล สเปรด คือ 6 ซิกม่า ของเครื่องจักร",
      "displayScriptTh": "Natural spread: 6σ ของเครื่อง\nSecond, the natural spread is the six sigma of the machine.",
      "enReference": "Second, the natural spread is the six sigma of the machine."
     },
@@ -576,7 +576,7 @@
       ]
      },
      "caption": "Control limits: ตัดสินค่าเฉลี่ยซับกรุ๊ป",
-     "ttsCleanTh": "และ สาม คอนโทรล ลิมิต ที่เราจะเรียนในบทหน้าใช้ตัดสินค่าเฉลี่ย ซับกรุ๊ป บน คอนโทรล ชาร์ท.",
+     "ttsCleanTh": "และ สาม คอนโทรล ลิมิต ที่เราจะเรียนในบทหน้าใช้ตัดสินค่าเฉลี่ย ซับกรุ๊ป บน คอนโทรล ชาร์ท",
      "displayScriptTh": "Control limits: ตัดสินค่าเฉลี่ยซับกรุ๊ป\nThird, the control limits, which we learn next, judge the subgroup mean on a control chart.",
      "enReference": "Third, the control limits, which we learn next, judge the subgroup mean on a control chart."
     }

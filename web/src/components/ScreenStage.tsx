@@ -284,6 +284,7 @@ export const ScreenStage: React.FC<Props> = ({ screen, moduleData }) => {
   const [audioTime, setAudioTime] = useState(0);
   const [audioDuration, setAudioDuration] = useState(0);
   const [audioPlaying, setAudioPlaying] = useState(false);
+  const [sceneCaptions, setSceneCaptions] = useState(true);
 
   const hasVisibleAsset = useMemo(
     () => (screen.assetIds ?? []).some((id) => VISIBLE_ASSET_IDS.has(id)),
@@ -507,6 +508,7 @@ export const ScreenStage: React.FC<Props> = ({ screen, moduleData }) => {
             : undefined
         }
         defaultShowCaptions={!screen.scenes?.length}
+        onCaptionsChange={setSceneCaptions}
         onTimeUpdate={(time, duration) => {
           setAudioTime(time);
           setAudioDuration(duration);
@@ -563,7 +565,7 @@ export const ScreenStage: React.FC<Props> = ({ screen, moduleData }) => {
             }`}
           >
             {screen.scenes?.length && currentSlide.kind === 'visual-content' ? (
-              <ScenePlayer scenes={screen.scenes} time={audioTime} playing={audioPlaying} />
+              <ScenePlayer scenes={screen.scenes} time={audioTime} playing={audioPlaying} showCaptions={sceneCaptions} />
             ) : screen.screenId === 'M1L1-S01' ? (
               <div className="flex h-full flex-col items-center justify-center gap-4 w-full max-w-6xl mx-auto">
                 <AssetViewer assetIds={screen.assetIds} screenId={screen.screenId} />
