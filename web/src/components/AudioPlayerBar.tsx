@@ -854,9 +854,9 @@ export const AudioPlayerBar: React.FC<MasterAudioPlayerBarProps> = ({
         onRetry={handleRetry}
       />
 
-      {/* Row 3: Caption Strip Directly Below Top Bar (hidden on scene screens) */}
-      {showCaptions && captionText && defaultShowCaptions && (
-        <div className="border-t border-slate-200 bg-white/95 px-4 py-1.5 text-center text-xs sm:text-sm text-sky-700 leading-snug">
+      {/* Row 3: Caption Strip Directly Below Top Bar */}
+      {showCaptions && captionText && (
+        <div data-testid="cc-strip" className="border-t border-slate-200 bg-white/95 px-4 py-1.5 text-center text-xs sm:text-sm text-sky-700 leading-snug">
           <InlineMarkdown text={captionText} />
         </div>
       )}

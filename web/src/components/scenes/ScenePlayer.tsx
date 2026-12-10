@@ -101,14 +101,6 @@ export const ScenePlayer: React.FC<ScenePlayerProps> = ({ scenes, time, playing,
         })}
       </div>
 
-      {/* Active scene caption (<= 20 words, max 1 line) */}
-      {showCaptions && (
-        <div className="w-full text-center px-4 py-2 rounded-xl bg-slate-50 border border-slate-200/80">
-          <p className="text-base font-semibold text-slate-800 leading-snug truncate" data-testid="scene-caption">
-            {activeScene.caption}
-          </p>
-        </div>
-      )}
     </div>
   );
 };
