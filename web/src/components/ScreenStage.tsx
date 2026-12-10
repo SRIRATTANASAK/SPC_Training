@@ -18,6 +18,9 @@ import {
 import { OutlierMeanMedianLab } from './interactives/OutlierMeanMedianLab';
 import { ZScoreCalculator } from './interactives/ZScoreCalculator';
 import { AudioPlayerBar } from './AudioPlayerBar';
+
+const STAGE_W = 1280;
+const STAGE_H = 720;
 import { withBase } from '../lib/base';
 import { plainTitle } from '../lib/title';
 import {
@@ -470,8 +473,28 @@ export const ScreenStage: React.FC<Props> = ({ screen, moduleData }) => {
     return (screen.markdown ?? '').replace(/^\*\*หัวข้อ:\*\*.*\n?/m, '').trim();
   }, [screen.markdown, screen.screenId]);
 
+  // Fixed 16:9 training stage: identical layout on every window size, scaled to fit.
+  const [stageScale, setStageScale] = useState(1);
+  useEffect(() => {
+    const fit = () =>
+      setStageScale(Math.min(window.innerWidth / STAGE_W, window.innerHeight / STAGE_H));
+    fit();
+    window.addEventListener('resize', fit);
+    return () => window.removeEventListener('resize', fit);
+  }, []);
+
   return (
-    <div className="flex h-screen w-screen flex-col overflow-hidden bg-slate-100 text-slate-900">
+    <div className="fixed inset-0 flex items-center justify-center overflow-hidden bg-slate-300">
+      <div
+        className="flex flex-col overflow-hidden bg-slate-100 text-slate-900 shadow-2xl"
+        style={{
+          flexShrink: 0,
+          width: STAGE_W,
+          height: STAGE_H,
+          transform: `scale(${stageScale})`,
+          transformOrigin: 'center center',
+        }}
+      >
       {/* Unified Top Header with Audio, Auto ON, Speed, TH/EN, CC */}
       <AudioPlayerBar
         voiceover={screen.voiceover}
@@ -2096,6 +2119,7 @@ export const ScreenStage: React.FC<Props> = ({ screen, moduleData }) => {
           </div>
         </div>
       )}
-    </div>
+      </div>
+</div>
   );
 };
