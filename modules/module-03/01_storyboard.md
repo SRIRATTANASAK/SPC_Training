@@ -1,7 +1,7 @@
 # Module 3 Production Storyboard (Developer & Web/LMS Ready)
 
 **Module:** Module 3 — Confidence and Hypothesis Testing  
-**Total Lessons:** 4 Lessons | **Total Screens:** 26 Screens (`M3L1-S01` .. `M3L4-S09`)  
+**Total Lessons:** 4 Lessons | **Total Screens:** 27 Screens (`M3L1-S01` .. `M3L4-S09`)  
 **Estimated Duration:** ~30–35 minutes (including simulators & Machine A vs B workshop)  
 **Delivery Target:** Web Interactive Training (MDX/React + Thai Audio Sync) & SCORM 2004 Compatible  
 
@@ -10,64 +10,52 @@
 # LESSON M3-L1: Sampling Strategy (`3.1`)
 
 ## Screen M3L1-S01 — Welcome & Why Sampling Strategy Matters
-- **Learning Objective:** ตระหนักว่าการวางแผนสุ่มตัวอย่างผิดวิธีทำให้ข้อมูลสถิติเอนเอียงแม้จะคำนวณเก่งแค่ไหน
-- **Duration:** 25s
-- **Layout:** Hero Split (Left Animated Sampling Line 60% | Right Objectives 40%)
+- **Learning Objective:** ตระหนักว่าการสุ่มผิดวิธีทำให้ข้อมูลหลอกเราทั้งไลน์ และเห็นภาพรวม 3 เรื่องของโมดูล 3
+- **Duration:** 20.35s
+- **Layout:** ScenePlayer (2 scenes: `conveyor-magnifier`, `three-icons`)
 - **Asset ID:** `AST-M3-001`
-- **On Screen Text:** `GARBAGE IN = GARBAGE OUT` — "กลยุทธ์การสุ่มที่ดีคือรากฐานของ Confidence Interval, Hypothesis Test และ SPC"
+- **On Screen Text:** `การสุ่มผิดวิธี ทำให้ข้อมูลหลอกเราทั้งไลน์`
 - **Voice Over Script Ref:** `AUD-M3L1-S01`
-- **Motion Specification:** Conveyor parts route into sampling trays; 4 objectives slide in.
-- **Trigger Logic:** Narration complete unlocks Next.
-- **Accessibility Notes:** TH/EN captions + keyboard navigation.
-- **Developer Notes:** Preload `AST-M3-002`.
 
-## Screen M3L1-S02 — Simple Random & Systematic Sampling
-- **Learning Objective:** แยกความแตกต่างและข้อควรระวังระหว่าง Simple Random กับ Systematic Sampling
-- **Duration:** 35s
-- **Layout:** 2-Column Interactive Illustration
+## Screen M3L1-S02 — Three Steps of Data Collection for SPC
+- **Learning Objective:** เข้าใจลำดับ 3 ขั้นของข้อมูล SPC: Rational Subgroup → เทคนิคการสุ่ม → ขนาดกลุ่มและความถี่
+- **Duration:** 31.46s
+- **Layout:** ScenePlayer (3 scenes: `pipeline-step1`, `pipeline-step2`, `pipeline-step3`)
 - **Asset ID:** `AST-M3-002`
-- **On Screen Text:** `Random Sampling` (โอกาสเท่ากันทุกชิ้น) vs `Systematic Sampling` (ทุกชิ้นที่ `k` — ระวังรอบ Cycle ตรงกัน!)
+- **On Screen Text:** `ขั้น 1 กำหนด Rational Subgroup → ขั้น 2 เลือกเทคนิค → ขั้น 3 ขนาดกลุ่มและความถี่`
 - **Voice Over Script Ref:** `AUD-M3L1-S02`
-- **Motion Specification:** Random lottery highlight vs periodic every-5th-part pulse showing cycle resonance warning.
-- **Trigger Logic:** Toggle "Periodic Machine Cycle" warning demo.
-- **Accessibility Notes:** Clear pattern alt text.
-- **Developer Notes:** Highlight IQC vs line check use cases.
 
-## Screen M3L1-S03 — Stratified Sampling
-- **Learning Objective:** ออกแบบ Stratified Sampling เมื่อโรงงานมีหลายเครื่องจักร หลาย Cavity หรือหลายกะ
-- **Duration:** 35s
-- **Layout:** Left 4-Cavity Stratified Grid + Right Mixing Trap Alert
+## Screen M3L1-S03 — Rational Subgroup (heart of SPC)
+- **Learning Objective:** เข้าใจหลัก Rational Subgroup (ลด Within-group, จับ Between-group)
+- **Duration:** 35.04s
+- **Layout:** ScenePlayer (3 scenes: `conveyor-window-n5`, `within-vs-mixed`, `timeline-drift`)
 - **Asset ID:** `AST-M3-003`
-- **On Screen Text:** `Stratified Sampling` — "แบ่งกลุ่มย่อย (Cavity / Shift / Machine) ก่อนสุ่มตามสัดส่วน เพื่อไม่ให้ปัญหาของ 1 กลุ่มถูกกลบ"
+- **On Screen Text:** `n = 4–5 ชิ้นติดกัน · ภายในกลุ่มนิ่ง · ระหว่างกลุ่มกว้าง`
 - **Voice Over Script Ref:** `AUD-M3L1-S03`
-- **Motion Specification:** Parts separate into 4 color-coded strata before proportional sampling.
-- **Trigger Logic:** Narration complete unlocks Next.
-- **Accessibility Notes:** Distinct stratum labels + color-safe palette.
-- **Developer Notes:** Reinforce tagging metadata (`Machine`, `Shift`).
 
-## Screen M3L1-S04 — Rational Subgroup & Sampling Strategy Matcher
-- **Learning Objective:** เข้าใจหลัก Rational Subgroup (ลด Within-group, จับ Between-group) และเลือกวิธีสุ่มให้ตรงสถานการณ์
-- **Duration:** 55s
-- **Layout:** Top Consecutive vs Hourly Mix Visual (`AST-M3-004`) | Bottom Strategy Matcher (`INT-M3-L1-01`)
+## Screen M3L1-S04 — Sampling Techniques: five usable methods
+- **Learning Objective:** แยกแยะ 5 เทคนิคที่ใช้กับ SPC ได้ และ 4 วิธี Non-probability ที่ใช้ไม่ได้ พร้อมฝึกจับคู่
+- **Duration:** 39.09s
+- **Layout:** ScenePlayer (4 scenes: `cards-5`, `srs-systematic`, `stratified-cluster`, `nonprob-crossed`) + Strategy Matcher (`INT-M3-L1-01`)
 - **Asset ID:** `AST-M3-004` | **Interactive ID:** `INT-M3-L1-01`
-- **On Screen Text:** `Rational Subgroup` — "เก็บชิ้นงานติดกันในเวลาสั้นๆ (เฉพาะ Common Cause ในกลุ่ม) เพื่อจับ Special Cause ระหว่างกลุ่ม!"
+- **On Screen Text:** `5 เทคนิคที่ใช้กับ SPC ได้ (Simple Random, Systematic, Stratified, Cluster, Multi-stage)`
 - **Voice Over Script Ref:** `AUD-M3L1-S04`
-- **Motion Specification:** Conveyor highlights 5 consecutive parts forming a tight subgroup window.
-- **Trigger Logic:** Score `>= 4/5` on strategy matcher (`+10 pts`).
-- **Accessibility Notes:** Dropdown selector alternative.
-- **Developer Notes:** Direct foundation for Module 6 Xbar-R subgroups.
 
-## Screen M3L1-S05 — Lesson 1 Knowledge Check (`KC-M3-L1`)
-- **Learning Objective:** ทดสอบความเข้าใจ Sampling Strategy (`M3-Q001`, `M3-Q006`)
-- **Duration:** 30s
-- **Layout:** Centered 2-Question Card
-- **Asset ID:** N/A
-- **On Screen Text:** "แบบทดสอบท้ายบทที่ 1 (2 ข้อ)"
+## Screen M3L1-S05 — Subgroup Size, Number and Frequency
+- **Learning Objective:** เข้าใจผลของขนาดกลุ่ม `n` ต่อขีดจำกัดควบคุม โดยทั่วไป 25 กลุ่มขึ้นไป และความถี่ตามความเร็วกระบวนการ
+- **Duration:** 32.81s
+- **Layout:** ScenePlayer (3 scenes: `n-slider-limits`, `subgroup-grid-25`, `frequency-clock`)
+- **Asset ID:** `AST-M3-005`
+- **On Screen Text:** `n เพิ่ม → ขีดจำกัดแคบลง · โดยทั่วไป 25 กลุ่มขึ้นไป · ความถี่ตามความเร็วกระบวนการ`
 - **Voice Over Script Ref:** `AUD-M3L1-S05`
-- **Motion Specification:** Card flip feedback.
-- **Trigger Logic:** Answer both to unlock Lesson 2.
-- **Accessibility Notes:** Keyboard radio controls.
-- **Developer Notes:** Update module progress to 20%.
+
+## Screen M3L1-S06 — Lesson 1 Knowledge Check (`KC-M3-L1`)
+- **Learning Objective:** ทดสอบความเข้าใจ Sampling Strategy (`M3-Q001`, `M3-Q006`, `M3-Q061`, `M3-Q062`)
+- **Duration:** 20s
+- **Layout:** Centered 4-Question Card
+- **Asset ID:** N/A
+- **On Screen Text:** "แบบทดสอบท้ายบทที่ 1 (4 ข้อ)"
+- **Voice Over Script Ref:** `AUD-M3L1-S06`
 
 ---
 
@@ -229,7 +217,7 @@
 - **Learning Objective:** ตรวจสอบ Normality (`p >= 0.05`) และ Equal Variance ก่อนเลือกรัน T-Test หรือ ANOVA
 - **Duration:** 35s
 - **Layout:** Decision Flowchart (`AST-M3-013`)
-- **Asset ID:** `AST-M3-013`
+- **Asset ID:** `AST-M3-013`, `AST-M3-019`
 - **On Screen Text:** "เช็ค 3 ด่านก่อนรัน Test: Independence → Normality (p ≥ 0.05) → Equal Variance (Welch vs Pooled)"
 - **Voice Over Script Ref:** `AUD-M3L4-S01`
 - **Motion Specification:** Flowchart nodes illuminate sequentially (`1 Group → 1-Sample T`, `2 Groups → 2-Sample / Paired T`, `3+ Groups → ANOVA`).

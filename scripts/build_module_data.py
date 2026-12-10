@@ -308,26 +308,37 @@ def build_module(mod_num: int) -> None:
     questions = parse_questions((mod_dir / "06_assessment_bank.md").read_text(encoding="utf-8"))
     cheatsheet_md = (mod_dir / "08_cheatsheet_and_glossary.md").read_text(encoding="utf-8")
 
+    scenes_by_screen: dict[str, list[dict]] = {}
+    data_dir = mod_dir / "data"
+    if data_dir.exists():
+        for scenes_file in sorted(data_dir.glob("scenes_*.json")):
+            scenes_payload = json.loads(scenes_file.read_text(encoding="utf-8"))
+            for sc_screen in scenes_payload.get("screens", []):
+                sc_list = sc_screen.get("scenes") or []
+                if sc_list:
+                    scenes_by_screen[sc_screen["screenId"]] = sc_list
+
     screens = []
     for idx, sb in enumerate(storyboard):
         sid = sb["screenId"]
         lc = content_map.get(sid, {"title": sb["storyboardTitle"], "markdown": ""})
         vo = voice_map.get(sid, {})
-        screens.append(
-            {
-                "index": idx + 1,
-                "screenId": sid,
-                "lessonId": sb["lessonId"],
-                "lessonTitle": sb["lessonTitle"],
-                "title": lc["title"],
-                "markdown": lc["markdown"],
-                "interactiveIds": sb["interactiveIds"],
-                "assetIds": sb["assetIds"],
-                "voiceover": vo,
-                "prevScreenId": storyboard[idx - 1]["screenId"] if idx > 0 else None,
-                "nextScreenId": storyboard[idx + 1]["screenId"] if idx + 1 < len(storyboard) else None,
-            }
-        )
+        screen_obj: dict = {
+            "index": idx + 1,
+            "screenId": sid,
+            "lessonId": sb["lessonId"],
+            "lessonTitle": sb["lessonTitle"],
+            "title": lc["title"],
+            "markdown": lc["markdown"],
+            "interactiveIds": sb["interactiveIds"],
+            "assetIds": sb["assetIds"],
+            "voiceover": vo,
+            "prevScreenId": storyboard[idx - 1]["screenId"] if idx > 0 else None,
+            "nextScreenId": storyboard[idx + 1]["screenId"] if idx + 1 < len(storyboard) else None,
+        }
+        if sid in scenes_by_screen:
+            screen_obj["scenes"] = scenes_by_screen[sid]
+        screens.append(screen_obj)
 
     workshops: dict[str, list[dict[str, str]]] = {}
     for ws_key, csv_filename in cfg["workshops"].items():
@@ -358,16 +369,28 @@ def build_module(mod_num: int) -> None:
 
 
 def main() -> None:
+    available = sorted(MODULE_CONFIGS.keys())
     parser = argparse.ArgumentParser(description="Build structured JSON data for SPC_Training modules.")
+    parser.add_argument(
+        "modules",
+        nargs="*",
+        type=int,
+        help=f"Module number(s) to build. Available: {available}",
+    )
     parser.add_argument(
         "--module",
         type=int,
-        choices=sorted(MODULE_CONFIGS.keys()),
-        help="Module number to build (default: build all configured modules).",
+        nargs="+",
+        choices=available,
+        help="Module number(s) to build.",
     )
     args = parser.parse_args()
 
-    targets = [args.module] if args.module else sorted(MODULE_CONFIGS.keys())
+    targets = sorted(set((args.modules or []) + (args.module or [])))
+    if not targets:
+        parser.print_help()
+        return
+
     for mod_num in targets:
         build_module(mod_num)
 

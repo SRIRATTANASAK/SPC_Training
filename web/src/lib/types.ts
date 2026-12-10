@@ -7,6 +7,18 @@ export interface VoiceoverTrack {
   enReference: string;
 }
 
+export interface SceneItem {
+  index: number;
+  id: string;
+  at: number;
+  duration: number;
+  visual: string;
+  caption: string;
+  ttsCleanTh: string;
+  displayScriptTh: string;
+  enReference: string;
+}
+
 export interface ScreenItem {
   index: number;
   screenId: string;
@@ -17,6 +29,7 @@ export interface ScreenItem {
   interactiveIds: string[];
   assetIds: string[];
   voiceover: VoiceoverTrack;
+  scenes?: SceneItem[];
   prevScreenId: string | null;
   nextScreenId: string | null;
 }

@@ -7,6 +7,7 @@ export interface SeekBarProps {
   currentTime: number;
   duration: number;
   status: AudioStatus;
+  isPreview?: boolean;
   cueRatios: number[];
   onSeekStart: () => void;
   onSeekInput: (time: number) => void;
@@ -37,6 +38,7 @@ export const SeekBar: React.FC<SeekBarProps> = ({
   currentTime,
   duration,
   status,
+  isPreview = false,
   cueRatios,
   onSeekStart,
   onSeekInput,
@@ -48,7 +50,7 @@ export const SeekBar: React.FC<SeekBarProps> = ({
 }) => {
   const rangeRef = useRef<HTMLInputElement | null>(null);
   const pointerActiveRef = useRef(false);
-  const isReady = status === 'ready' && Number.isFinite(duration) && duration > 0;
+  const isReady = (status === 'ready' || isPreview) && Number.isFinite(duration) && duration > 0;
   const clampedTime = isReady ? Math.max(0, Math.min(duration, currentTime)) : 0;
 
   const handleKeyDown = (e: React.KeyboardEvent<HTMLDivElement>) => {
@@ -81,7 +83,7 @@ export const SeekBar: React.FC<SeekBarProps> = ({
     }
   };
 
-  if (status === 'error') {
+  if (!isPreview && status === 'error') {
     return (
       <div
         data-seek-row="true"
@@ -110,7 +112,7 @@ export const SeekBar: React.FC<SeekBarProps> = ({
     );
   }
 
-  if (status === 'missing') {
+  if (!isPreview && status === 'missing') {
     return (
       <div
         data-seek-row="true"

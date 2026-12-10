@@ -65,6 +65,10 @@ export interface MasterAudioPlayerBarProps {
   screenId: string;
   /** ระบุว่าเป็นหน้ากิจกรรม/แบบทดสอบ/Workshop หรือไม่ (แสดงป้ายกิจกรรม) */
   isQuizOrWorkshop?: boolean;
+  /** ความยาวสำหรับโหมดพรีวิวเมื่อยังไม่มีไฟล์เสียง (วินาที) */
+  previewDuration?: number;
+  /** ค่าเริ่มต้นของการแสดงคำบรรยาย (CC) */
+  defaultShowCaptions?: boolean;
   /** Callback รายงานเวลาปัจจุบันและความยาวเสียง (วินาที) สำหรับ sync แอนิเมชัน */
   onTimeUpdate?: (currentTime: number, duration: number) => void;
   /** Callback แจ้งสถานะการเล่นว่ากำลังเล่นอยู่หรือไม่ */
@@ -92,6 +96,8 @@ export const AudioPlayerBar: React.FC<MasterAudioPlayerBarProps> = ({
   voiceover,
   screenId,
   isQuizOrWorkshop = false,
+  previewDuration,
+  defaultShowCaptions = true,
   onTimeUpdate,
   onPlayStateChange,
   leftSlot,
@@ -119,7 +125,7 @@ export const AudioPlayerBar: React.FC<MasterAudioPlayerBarProps> = ({
   const [autoplayBlocked, setAutoplayBlocked] = useState(false);
   const [speed, setSpeed] = useState<1 | 1.25 | 1.5 | 2>(1);
   const [captionLang, setCaptionLang] = useState<'th' | 'en'>('th');
-  const [showCaptions, setShowCaptions] = useState(true);
+  const [showCaptions, setShowCaptions] = useState(defaultShowCaptions);
   const [autoPlay, setAutoPlay] = useState(true);
   const [volume, setVolume] = useState<number>(1);
   const [muted, setMuted] = useState<boolean>(false);
@@ -129,7 +135,7 @@ export const AudioPlayerBar: React.FC<MasterAudioPlayerBarProps> = ({
   useEffect(() => {
     const saved = progressStore.load();
     setCaptionLang(saved.captionLang ?? 'th');
-    setShowCaptions(saved.showCaptions ?? true);
+    setShowCaptions(defaultShowCaptions ? (saved.showCaptions ?? true) : false);
     setAutoPlay(saved.autoPlay ?? true);
     setSpeed(saved.audioSpeed ?? 1);
     const savedVolume = typeof saved.audioVolume === 'number' ? saved.audioVolume : 1;
@@ -283,7 +289,51 @@ export const AudioPlayerBar: React.FC<MasterAudioPlayerBarProps> = ({
     };
   }, [autoplayBlocked, autoPlay, speed, volume, muted]);
 
+  const isPreviewMode = Boolean(previewDuration && previewDuration > 0 && (audioStatus === 'missing' || audioStatus === 'error'));
+  const onTimeUpdateRef = useRef(onTimeUpdate);
+  const onPlayStateChangeRef = useRef(onPlayStateChange);
+  onTimeUpdateRef.current = onTimeUpdate;
+  onPlayStateChangeRef.current = onPlayStateChange;
+  const previewBaseTimeRef = useRef(0);
+  const previewStartTsRef = useRef(0);
+
+  // Virtual preview clock when audio is missing/404 (never starts by autoplay)
+  useEffect(() => {
+    if (!isPreviewMode || !previewDuration) return;
+    setDuration(previewDuration);
+    if (!playing) return;
+    previewBaseTimeRef.current = currentTime;
+    previewStartTsRef.current = performance.now();
+    let rafId = 0;
+    const tick = (now: number) => {
+      const elapsed = ((now - previewStartTsRef.current) / 1000) * speed;
+      const next = Math.min(previewDuration, +(previewBaseTimeRef.current + elapsed).toFixed(2));
+      setCurrentTime(next);
+      onTimeUpdateRef.current?.(next, previewDuration);
+      if (next >= previewDuration) {
+        setPlaying(false);
+        onPlayStateChangeRef.current?.(false);
+        return;
+      }
+      rafId = window.requestAnimationFrame(tick);
+    };
+    rafId = window.requestAnimationFrame(tick);
+    return () => window.cancelAnimationFrame(rafId);
+  }, [isPreviewMode, previewDuration, playing, speed]);
+
   const togglePlay = () => {
+    if (isPreviewMode && previewDuration) {
+      if (!playing && currentTime >= previewDuration - 0.05) {
+        previewBaseTimeRef.current = 0;
+        previewStartTsRef.current = performance.now();
+        setCurrentTime(0);
+        onTimeUpdateRef.current?.(0, previewDuration);
+      }
+      const next = !playing;
+      setPlaying(next);
+      onPlayStateChangeRef.current?.(next);
+      return;
+    }
     if (audioStatus !== 'ready' || !audioRef.current) return;
     if (playing) {
       pausePlayback();
@@ -294,6 +344,15 @@ export const AudioPlayerBar: React.FC<MasterAudioPlayerBarProps> = ({
 
   const handleSeekStart = () => {
     if (dragRef.current.active) return;
+    if (isPreviewMode) {
+      dragRef.current.active = true;
+      dragRef.current.wasPlaying = playing;
+      if (playing) {
+        setPlaying(false);
+        onPlayStateChangeRef.current?.(false);
+      }
+      return;
+    }
     const el = audioRef.current;
     if (!el || audioStatus !== 'ready') return;
     dragRef.current.active = true;
@@ -305,6 +364,14 @@ export const AudioPlayerBar: React.FC<MasterAudioPlayerBarProps> = ({
   };
 
   const handleSeekInput = (val: number) => {
+    if (isPreviewMode && previewDuration) {
+      const target = Math.max(0, Math.min(previewDuration, val));
+      previewBaseTimeRef.current = target;
+      previewStartTsRef.current = performance.now();
+      setCurrentTime(target);
+      onTimeUpdateRef.current?.(target, previewDuration);
+      return;
+    }
     const el = audioRef.current;
     if (!el || audioStatus !== 'ready') return;
     if (!dragRef.current.active) {
@@ -326,6 +393,22 @@ export const AudioPlayerBar: React.FC<MasterAudioPlayerBarProps> = ({
   };
 
   const handleSeekEnd = (val: number) => {
+    if (isPreviewMode && previewDuration) {
+      const target = Math.max(0, Math.min(previewDuration, val));
+      const wasPlaying = dragRef.current.wasPlaying;
+      dragRef.current.active = false;
+      dragRef.current.wasPlaying = false;
+      setDragValue(null);
+      previewBaseTimeRef.current = target;
+      previewStartTsRef.current = performance.now();
+      setCurrentTime(target);
+      onTimeUpdateRef.current?.(target, previewDuration);
+      if (wasPlaying && target < previewDuration - 0.25) {
+        setPlaying(true);
+        onPlayStateChangeRef.current?.(true);
+      }
+      return;
+    }
     const el = audioRef.current;
     if (!el || audioStatus !== 'ready') return;
     const dur = Number.isFinite(el.duration) ? el.duration : duration;
@@ -357,6 +440,14 @@ export const AudioPlayerBar: React.FC<MasterAudioPlayerBarProps> = ({
   };
 
   const handleSeekStep = (deltaSeconds: number) => {
+    if (isPreviewMode && previewDuration) {
+      const target = Math.max(0, Math.min(previewDuration, currentTime + deltaSeconds));
+      previewBaseTimeRef.current = target;
+      previewStartTsRef.current = performance.now();
+      setCurrentTime(target);
+      onTimeUpdateRef.current?.(target, previewDuration);
+      return;
+    }
     const el = audioRef.current;
     if (!el || audioStatus !== 'ready') return;
     const dur = Number.isFinite(el.duration) ? el.duration : duration;
@@ -368,6 +459,13 @@ export const AudioPlayerBar: React.FC<MasterAudioPlayerBarProps> = ({
   };
 
   const handleRestart = () => {
+    if (isPreviewMode && previewDuration) {
+      previewBaseTimeRef.current = 0;
+      previewStartTsRef.current = performance.now();
+      setCurrentTime(0);
+      onTimeUpdateRef.current?.(0, previewDuration);
+      return;
+    }
     const el = audioRef.current;
     clearSavedPosition(screenId);
     if (!el) return;
@@ -568,7 +666,7 @@ export const AudioPlayerBar: React.FC<MasterAudioPlayerBarProps> = ({
           <button
             type="button"
             onClick={togglePlay}
-            disabled={audioStatus !== 'ready'}
+            disabled={audioStatus !== 'ready' && !isPreviewMode}
             className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-slate-900 transition ${
               autoplayBlocked
                 ? 'bg-amber-500 hover:bg-amber-400 ring-2 ring-amber-300 animate-pulse'
@@ -585,6 +683,11 @@ export const AudioPlayerBar: React.FC<MasterAudioPlayerBarProps> = ({
           >
             {playing ? <Pause className="h-3 w-3" /> : <Play className="h-3 w-3 ml-0.5" />}
           </button>
+          {isPreviewMode && (
+            <span className="px-1.5 py-0.5 rounded bg-amber-100 text-amber-800 text-[10px] font-bold shrink-0">
+              พรีวิว
+            </span>
+          )}
 
           {/* Autoplay Blocked Hint Badge */}
           {autoplayBlocked && (
@@ -713,8 +816,9 @@ export const AudioPlayerBar: React.FC<MasterAudioPlayerBarProps> = ({
             {captionLang.toUpperCase()}
           </button>
 
-          {/* Closed Captions (CC) Show/Hide Toggle */}
-          <button
+          {/* Closed Captions (CC) Show/Hide Toggle (hidden on scene screens) */}
+          {defaultShowCaptions && (
+            <button
             type="button"
             onClick={handleCaptionsToggle}
             title="เปิด/ปิด คำบรรยาย (CC) — จำค่าทุกหน้า"
@@ -727,14 +831,16 @@ export const AudioPlayerBar: React.FC<MasterAudioPlayerBarProps> = ({
             <Subtitles className="h-3 w-3" />
             <span>CC {showCaptions ? 'ON' : 'OFF'}</span>
           </button>
+          )}
         </div>
       </div>
 
       {/* Seek Bar Row (above caption strip) */}
       <SeekBar
         currentTime={displayTime}
-        duration={duration}
+        duration={isPreviewMode && previewDuration ? previewDuration : duration}
         status={audioStatus}
+        isPreview={isPreviewMode}
         cueRatios={cueRatios}
         onSeekStart={handleSeekStart}
         onSeekInput={handleSeekInput}
@@ -745,8 +851,8 @@ export const AudioPlayerBar: React.FC<MasterAudioPlayerBarProps> = ({
         onRetry={handleRetry}
       />
 
-      {/* Row 3: Caption Strip Directly Below Top Bar */}
-      {showCaptions && captionText && (
+      {/* Row 3: Caption Strip Directly Below Top Bar (hidden on scene screens) */}
+      {showCaptions && captionText && defaultShowCaptions && (
         <div className="border-t border-slate-200 bg-white/95 px-4 py-1.5 text-center text-xs sm:text-sm text-sky-700 leading-snug">
           <InlineMarkdown text={captionText} />
         </div>

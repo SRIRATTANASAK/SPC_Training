@@ -1,0 +1,35 @@
+import React from 'react';
+import {
+  ConveyorMagnifier,
+  ThreeIcons,
+  PipelineScene,
+  ConveyorWindowN5,
+  WithinVsMixed,
+  TimelineDrift,
+  Cards5,
+  SrsSystematic,
+  StratifiedCluster,
+  NonprobCrossed,
+  NSliderLimits,
+  SubgroupGrid25,
+  FrequencyClock,
+  type SceneVisualProps,
+} from './M3L1Visuals';
+
+export const SCENE_VISUAL_REGISTRY: Record<string, React.FC<SceneVisualProps>> = {
+  'conveyor-magnifier': ConveyorMagnifier,
+  'three-icons': ThreeIcons,
+  'pipeline-step1': (props) => <PipelineScene {...props} step={1} />,
+  'pipeline-step2': (props) => <PipelineScene {...props} step={2} />,
+  'pipeline-step3': (props) => <PipelineScene {...props} step={3} />,
+  'conveyor-window-n5': ConveyorWindowN5,
+  'within-vs-mixed': WithinVsMixed,
+  'timeline-drift': TimelineDrift,
+  'cards-5': Cards5,
+  'srs-systematic': SrsSystematic,
+  'stratified-cluster': StratifiedCluster,
+  'nonprob-crossed': NonprobCrossed,
+  'n-slider-limits': NSliderLimits,
+  'subgroup-grid-25': SubgroupGrid25,
+  'frequency-clock': FrequencyClock,
+};

@@ -28,7 +28,7 @@ import { LimitBuilder, PatternMatcher, RuleSelector, RuleTriggerLab, XbarRAnalyz
 
 // M3–M10 เฟส 1: หน้า Knowledge Check (หน้าจอ → บท) และหน้าสอบปลายโมดูล (spec_m3_10_web §3.5)
 export const KC_SCREEN_LESSONS: Record<string, string> = {
-  'M3L1-S05': 'M3-L1',
+  'M3L1-S06': 'M3-L1',
   'M3L2-S05': 'M3-L2',
   'M3L3-S07': 'M3-L3',
   'M5L1-S05': 'M5-L1',

@@ -2,7 +2,7 @@
   "moduleId": "M3",
   "moduleTitle": "Confidence and Hypothesis Testing",
   "moduleTitleTh": "ช่วงความเชื่อมั่นและการทดสอบสมมติฐาน",
-  "totalScreens": 26,
+  "totalScreens": 27,
   "lessons": [
     {
       "id": "M3-L1",
@@ -12,7 +12,8 @@
         "M3L1-S02",
         "M3L1-S03",
         "M3L1-S04",
-        "M3L1-S05"
+        "M3L1-S05",
+        "M3L1-S06"
       ]
     },
     {
@@ -62,30 +63,53 @@
       "lessonId": "M3-L1",
       "lessonTitle": "Sampling Strategy",
       "title": "Welcome & Why Sampling Strategy Matters",
-      "markdown": "- **จาก Module 2 สู่ Module 3:** เรารู้แล้วว่าการสุ่มตัวอย่างช่วยประหยัดเวลาและค่าใช้จ่าย แต่ถ้า **สุ่มผิดวิธี** ข้อมูลที่ได้จะหลอกเราทั้งไลน์!\n- **วัตถุประสงค์การเรียนรู้ประจำ Module 3:**\n  1. เลือกใช้ **Random**, **Stratified** และ **Rational Subgroup** ให้ตรงวัตถุประสงค์\n  2. คำนวณและตีความ **Confidence Interval (CI)** และ **Margin of Error (ME)**\n  3. ตั้งสมมติฐาน **$H_0 / H_1$** และบริหารความเสี่ยง **$\\alpha$ Risk**, **$\\beta$ Risk**, **Power**, และ **p-value**\n  4. ใช้ **1-Sample T-Test**, **2-Sample T-Test**, และเข้าใจ **ANOVA** พร้อมตรวจ Assumption ก่อนตัดสินใจ",
+      "markdown": "- **การสุ่มผิดวิธี ทำให้ข้อมูลหลอกเราทั้งไลน์:** จาก Module 2 เรารู้ว่าการสุ่มช่วยประหยัดเวลาและค่าใช้จ่าย แต่ถ้าเก็บข้อมูลผิดวิธี ข้อมูลที่ได้จะหลอกเราทั้งไลน์\n- **เรียน 4 เรื่อง:** เก็บข้อมูล → ช่วงความเชื่อมั่น → ทดสอบสมมติฐาน → ลงมือทดสอบ",
       "interactiveIds": [],
       "assetIds": [
-        "AST-M3-001",
-        "AST-M3-002"
+        "AST-M3-001"
       ],
       "voiceover": {
         "audioId": "AUD-M3L1-S01",
         "audioFile": "/audio/module-03/AUD-M3L1-S01.mp3",
-        "duration": "25 sec",
-        "displayScriptTh": "ยินดีต้อนรับสู่ Module ที่ 3 เรื่องช่วงความเชื่อมั่นและการทดสอบสมมติฐาน ในงานวิศวกรรม ข้อมูลทุกตัวมาจากกลุ่มตัวอย่าง ถ้าวางแผนสุ่มผิดตั้งแต่ต้น ตัวเลขที่คำนวณได้ก็จะหลอกเราทั้งไลน์ มาเรียนรู้วิธีสุ่มที่ถูกต้องและวิธีตัดสินใจด้วยสถิติอย่างมั่นใจกัน",
-        "ttsCleanTh": "ยินดีต้อนรับสู่ โมดูลที่ 3 เรื่องช่วงความเชื่อมั่นและการทดสอบสมมติฐาน, ในงานวิศวกรรม ข้อมูลทุกตัวมาจากกลุ่มตัวอย่าง ถ้าวางแผนสุ่มผิดตั้งแต่ต้น ตัวเลขที่คำนวณได้ก็จะหลอกเราทั้งไลน์ มาเรียนรู้วิธีสุ่มที่ถูกต้องและวิธีตัดสินใจด้วยสถิติอย่างมั่นใจกัน",
-        "enReference": "Welcome to Module 3: Confidence and Hypothesis Testing. Good statistical decisions begin with a sound sampling strategy."
+        "duration": "23 sec",
+        "displayScriptTh": "จากโมดูลที่แล้ว เรารู้ว่าการสุ่มช่วยประหยัดเวลาและค่าใช้จ่าย แต่ถ้าเก็บข้อมูลผิดวิธี ข้อมูลที่ได้จะหลอกเราทั้งไลน์ ในโมดูลนี้ เราเรียนสี่เรื่องต่อกัน เริ่มจากการออกแบบการเก็บข้อมูล การหาช่วงความเชื่อมั่น การทดสอบสมมติฐาน และปิดท้ายด้วยการลงมือทดสอบจริง",
+        "ttsCleanTh": "จากโมดูลที่แล้ว เรารู้ว่าการสุ่มช่วยประหยัดเวลาและค่าใช้จ่าย แต่ถ้าเก็บข้อมูลผิดวิธี ข้อมูลที่ได้จะหลอกเราทั้งไลน์ ในโมดูลนี้ เราเรียนสี่เรื่องต่อกัน เริ่มจากการออกแบบการเก็บข้อมูล การหาช่วงความเชื่อมั่น การทดสอบสมมติฐาน และปิดท้ายด้วยการลงมือทดสอบจริง",
+        "enReference": "From Module 2 we know sampling saves time and cost — but the wrong collection method gives data that lies to the whole line. This module covers four topics in order: study design, then confidence intervals, then hypothesis testing."
       },
       "prevScreenId": null,
-      "nextScreenId": "M3L1-S02"
+      "nextScreenId": "M3L1-S02",
+      "scenes": [
+        {
+          "index": 1,
+          "id": "M3L1-S01-SC1",
+          "at": 0.0,
+          "duration": 10.22,
+          "visual": "conveyor-magnifier",
+          "caption": "การสุ่มผิดวิธี ทำให้ข้อมูลหลอกเราทั้งไลน์",
+          "ttsCleanTh": "จากโมดูลที่แล้ว เรารู้ว่าการสุ่มช่วยประหยัดเวลาและค่าใช้จ่าย แต่ถ้าเก็บข้อมูลผิดวิธี ข้อมูลที่ได้จะหลอกเราทั้งไลน์",
+          "displayScriptTh": "การสุ่มผิดวิธี ทำให้ข้อมูลหลอกเราทั้งไลน์\nFrom Module 2 we know sampling saves time and cost — but the wrong collection method gives data that lies to the whole line.",
+          "enReference": "From Module 2 we know sampling saves time and cost — but the wrong collection method gives data that lies to the whole line."
+        },
+        {
+          "index": 2,
+          "id": "M3L1-S01-SC2",
+          "at": 10.22,
+          "duration": 12.54,
+          "visual": "three-icons",
+          "caption": "เรียน 4 เรื่อง: เก็บข้อมูล → ช่วงความเชื่อมั่น → ทดสอบสมมติฐาน → ลงมือทดสอบ",
+          "ttsCleanTh": "ในโมดูลนี้ เราเรียนสี่เรื่องต่อกัน เริ่มจากการออกแบบการเก็บข้อมูล การหาช่วงความเชื่อมั่น การทดสอบสมมติฐาน และปิดท้ายด้วยการลงมือทดสอบจริง",
+          "displayScriptTh": "เรียน 4 เรื่อง: เก็บข้อมูล → ช่วงความเชื่อมั่น → ทดสอบสมมติฐาน → ลงมือทดสอบ\nThis module covers four topics: data collection, confidence intervals, hypothesis testing, and applied testing.",
+          "enReference": "This module covers four topics in order: data collection design, confidence intervals, hypothesis testing, and applied testing."
+        }
+      ]
     },
     {
       "index": 2,
       "screenId": "M3L1-S02",
       "lessonId": "M3-L1",
       "lessonTitle": "Sampling Strategy",
-      "title": "Simple Random & Systematic Sampling",
-      "markdown": "- **Simple Random Sampling (สุ่มอย่างง่าย):** ทุกชิ้นงานในล็อตมีโอกาสถูกเลือกเท่ากัน (เช่น สุ่มจับฉลาก/สุ่มด้วยตารางเลขสุ่มจากทุกชั้นของพาเลท) — *เหมาะสำหรับตรวจรับวัตถุดิบ (IQC) เพื่อหาภาพรวมของทั้ง Lot*\n- **Systematic Sampling (สุ่มแบบมีระบบ):** เก็บตัวอย่างทุกๆ ช่วงคงที่ เช่น ทุกชิ้นที่ `k = 50` หรือทุกๆ `30 นาที` — *ใช้งานง่ายหน้าไลน์ แต่ต้องระวังหากเครื่องจักรมีรอบการแกว่ง (Cycle) ตรงกับรอบสุ่มพอดี!*\n\n**สรุป: การสุ่ม 2 ตระกูล** *(ดูผังในภาพ — ★ คือ 2 วิธีที่อธิบายข้างบน)*\n\n| ตระกูล | วิธี | ใช้สรุปผล SPC |\n|---|---|---|\n| **Probability (5 วิธี)** | Simple Random · Systematic · Stratified · Cluster · Multi-stage | ได้ — ทุกหน่วยมีโอกาสถูกเลือกที่ระบุได้ |\n| **Non-probability (4 วิธี)** | Convenience · Purposive · Quota · Snowball | ไม่ได้ — ผลเอนเอียง |\n\n> **หลักการสุ่มตัวอย่างทั่วไป (เสริม) · ระดับความมั่นใจต่ำ:** กลุ่ม Non-probability เป็นหลักการสุ่มทั่วไปที่ใส่ไว้เพื่อให้รู้จักชื่อและรู้ว่า *ทำไมจึงไม่ใช้* ในงาน SPC\n",
+      "title": "Three Steps of Data Collection for SPC",
+      "markdown": "- **ขั้น 1:** กำหนด Rational Subgroup ก่อน (เลือกหน่วยที่จะนำมาไว้ในกลุ่มเดียวกัน)\n- **ขั้น 2:** เลือกเทคนิคการสุ่ม (Simple Random, Systematic, Stratified, Cluster)\n- **ขั้น 3:** กำหนดขนาดกลุ่มและความถี่ (เช่น 5 ชิ้นทุก 1 ชั่วโมง)",
       "interactiveIds": [],
       "assetIds": [
         "AST-M3-002"
@@ -93,21 +117,56 @@
       "voiceover": {
         "audioId": "AUD-M3L1-S02",
         "audioFile": "/audio/module-03/AUD-M3L1-S02.mp3",
-        "duration": "35 sec",
-        "displayScriptTh": "วิธีพื้นฐานมีสองแบบ หนึ่งคือ Random Sampling ให้ทุกชิ้นในล็อตมีโอกาสถูกหยิบเท่ากัน เหมาะกับงานตรวจรับวัตถุดิบขาเข้า สองคือ Systematic Sampling เช่น หยิบทุกๆ 50 ชิ้นหรือทุก 30 นาที ทำตามง่ายมาก แต่ต้องระวัง ถ้าเครื่องจักรมีรอบการแกว่งที่ตรงกับจังหวะสุ่มพอดี เราอาจพลาดไม่เห็นปัญหาได้",
-        "ttsCleanTh": "วิธีพื้นฐานมีสองแบบ, หนึ่งคือ แรนดอม แซมปลิ้ง ให้ทุกชิ้นในล็อตมีโอกาสถูกหยิบเท่ากัน เหมาะกับงานตรวจรับวัตถุดิบขาเข้า, สองคือ ซิสเต็มเมติก แซมปลิ้ง เช่น หยิบทุกๆ 50 ชิ้นหรือทุก 30 นาที ทำตามง่ายมาก แต่ต้องระวัง ถ้าเครื่องจักรมีรอบการแกว่งที่ตรงกับจังหวะสุ่มพอดี เราอาจพลาดไม่เห็นปัญหาได้",
-        "enReference": "Simple random sampling gives every unit an equal chance, ideal for incoming lot checks. Systematic sampling picks every k-th unit, though engineers must watch for periodic machine cycles matching the interval."
+        "duration": "32 sec",
+        "displayScriptTh": "การเก็บข้อมูลที่ถูกต้องสำหรับ เอสพีซี มีสามขั้น ขั้นแรก กำหนดแรชั่นนัล ซับกรุ๊ป คือเลือกก่อนว่าจะเอาหน่วยไหนมาไว้ในกลุ่มเดียวกัน ขั้นที่สอง กำหนดวิธีหยิบชิ้นงาน เช่น หยิบชิ้นที่ผลิตติดกัน ณ รอบเวลาที่กำหนดไว้เป็นระบบ ขั้นที่สาม กำหนดขนาดกลุ่มและความถี่ในการเก็บ เช่น กลุ่มละห้าชิ้น ทุกหนึ่งชั่วโมง ลำดับนี้สำคัญ เพราะถ้ากลุ่มผิด เทคนิคดีแค่ไหนก็ไม่ช่วย",
+        "ttsCleanTh": "การเก็บข้อมูลที่ถูกต้องสำหรับ เอสพีซี มีสามขั้น ขั้นแรก กำหนดแรชั่นนัล ซับกรุ๊ป คือเลือกก่อนว่าจะเอาหน่วยไหนมาไว้ในกลุ่มเดียวกัน ขั้นที่สอง กำหนดวิธีหยิบชิ้นงาน เช่น หยิบชิ้นที่ผลิตติดกัน ณ รอบเวลาที่กำหนดไว้เป็นระบบ ขั้นที่สาม กำหนดขนาดกลุ่มและความถี่ในการเก็บ เช่น กลุ่มละห้าชิ้น ทุกหนึ่งชั่วโมง ลำดับนี้สำคัญ เพราะถ้ากลุ่มผิด เทคนิคดีแค่ไหนก็ไม่ช่วย",
+        "enReference": "Collecting data for SPC has three steps. Step 1: define the rational subgroup — decide which units belong in one group. Step 2: choose the sampling technique that produces such groups. Step 3: set subgroup size and sampling frequency."
       },
       "prevScreenId": "M3L1-S01",
-      "nextScreenId": "M3L1-S03"
+      "nextScreenId": "M3L1-S03",
+      "scenes": [
+        {
+          "index": 1,
+          "id": "M3L1-S02-SC1",
+          "at": 0.0,
+          "duration": 11.2,
+          "visual": "pipeline-step1",
+          "caption": "ขั้น 1 กำหนด Rational Subgroup ก่อน",
+          "ttsCleanTh": "การเก็บข้อมูลที่ถูกต้องสำหรับ เอสพีซี มีสามขั้น ขั้นแรก กำหนดแรชั่นนัล ซับกรุ๊ป คือเลือกก่อนว่าจะเอาหน่วยไหนมาไว้ในกลุ่มเดียวกัน",
+          "displayScriptTh": "ขั้น 1 กำหนด Rational Subgroup ก่อน\nCollecting data for SPC has three steps. Step 1: define the rational subgroup — decide which units belong in one group.",
+          "enReference": "Collecting data for SPC has three steps. Step 1: define the rational subgroup — decide which units belong in one group."
+        },
+        {
+          "index": 2,
+          "id": "M3L1-S02-SC2",
+          "at": 11.2,
+          "duration": 8.07,
+          "visual": "pipeline-step2",
+          "caption": "ขั้น 2 เลือกเทคนิคการสุ่ม",
+          "ttsCleanTh": "ขั้นที่สอง กำหนดวิธีหยิบชิ้นงาน เช่น หยิบชิ้นที่ผลิตติดกัน ณ รอบเวลาที่กำหนดไว้เป็นระบบ",
+          "displayScriptTh": "ขั้น 2 เลือกเทคนิคการสุ่ม\nStep 2: choose the sampling technique that produces such groups — simple random, systematic, or stratified.",
+          "enReference": "Step 2: choose the sampling technique that produces such groups — simple random, systematic, or stratified."
+        },
+        {
+          "index": 3,
+          "id": "M3L1-S02-SC3",
+          "at": 19.27,
+          "duration": 11.74,
+          "visual": "pipeline-step3",
+          "caption": "ขั้น 3 กำหนดขนาดกลุ่มและความถี่",
+          "ttsCleanTh": "ขั้นที่สาม กำหนดขนาดกลุ่มและความถี่ในการเก็บ เช่น กลุ่มละห้าชิ้น ทุกหนึ่งชั่วโมง ลำดับนี้สำคัญ เพราะถ้ากลุ่มผิด เทคนิคดีแค่ไหนก็ไม่ช่วย",
+          "displayScriptTh": "ขั้น 3 กำหนดขนาดกลุ่มและความถี่\nStep 3: set subgroup size and sampling frequency — for example five parts every hour. The order matters: a wrong subgroup cannot be rescued by a good technique.",
+          "enReference": "Step 3: set subgroup size and sampling frequency — for example five parts every hour. The order matters: a wrong subgroup cannot be rescued by a good technique."
+        }
+      ]
     },
     {
       "index": 3,
       "screenId": "M3L1-S03",
       "lessonId": "M3-L1",
       "lessonTitle": "Sampling Strategy",
-      "title": "Stratified Sampling (การสุ่มแบบแบ่งชั้น)",
-      "markdown": "- **หลักการ:** เมื่อประชากรประกอบด้วย **กลุ่มย่อยที่อาจแตกต่างกัน** เช่น 4 Cavities, 3 เครื่องจักร, กะเช้า-กะดึก, หรือวัตถุดิบ 2 Supplier\n- **วิธีทำ:** แบ่งกลุ่มย่อย (Strata) ก่อน แล้วสุ่มเก็บข้อมูลให้ครบทุกกลุ่ม โดยจำนวนตัวอย่างในแต่ละกลุ่มเป็นสัดส่วนกับขนาดของกลุ่มในประชากร (**Proportional Allocation**) พร้อมติดป้ายกำกับ (`Cavity ID`, `Shift`) ไว้ด้วยเสมอ เพื่อไม่ให้ปัญหากลุ่มหนึ่งถูกกลบหายไปในค่าเฉลี่ยรวม\n- **Cluster Sampling (สุ่มเป็นกลุ่ม):** แบ่งประชากรเป็นกลุ่มตามธรรมชาติ แล้วสุ่มเลือก **ทั้งกลุ่ม** มาตรวจทุกชิ้น — เช่น สุ่มพาเลท 2 จาก 6 พาเลท แล้ววัดทุกชิ้นในพาเลทนั้น\n- **Multi-stage Sampling (สุ่มหลายขั้น):** เลือกกลุ่มก่อน แล้วสุ่มบางชิ้นภายในกลุ่มที่ได้ — เช่น สุ่มพาเลท 3 จาก 6 แล้วหยิบ 2 ชิ้นจากแต่ละพาเลท\n\n> ⚠️ **คำเตือน: Non-probability 4 วิธี (Convenience, Purposive, Quota, Snowball) ใช้สรุปผลเป็นสถิติ SPC ไม่ได้** — เลือกตามความสะดวกหรือดุลยพินิจ ทำให้ผลเอนเอียง (biased) และสรุปผิด *(หลักการสุ่มตัวอย่างทั่วไป (เสริม) · ระดับความมั่นใจต่ำ)* · ที่มา: AIAG, *Statistical Process Control (SPC)* 2nd ed., p.172 — haphazard/convenience sampling ทำให้ผล biased\n",
+      "title": "Rational Subgroup (heart of SPC)",
+      "markdown": "- **นิยามของ Shewhart:** หยิบชิ้นงานที่ผลิตต่อเนื่องติดกันในเวลาสั้นๆ (`n = 4–5` ชิ้นเป็นค่าทั่วไป ไม่ใช่ข้อบังคับ)\n- **ภายในกลุ่มต้องนิ่ง:** มีแต่ Common Cause (ห้ามเอาของ 2 เครื่องหรือคนละกะมารวมกัน)\n- **ระหว่างกลุ่มต้องกว้าง:** จับ Special Cause (Tool Wear, เปลี่ยน Lot, อุณหภูมิไหล) ได้ชัดเจน",
       "interactiveIds": [],
       "assetIds": [
         "AST-M3-003"
@@ -115,21 +174,56 @@
       "voiceover": {
         "audioId": "AUD-M3L1-S03",
         "audioFile": "/audio/module-03/AUD-M3L1-S03.mp3",
-        "duration": "35 sec",
-        "displayScriptTh": "ถ้าในสายการผลิตมีหลายกลุ่มย่อย เช่น แม่พิมพ์ 4 Cavities, กะเช้า-กะดึก, หรือวัตถุดิบ 2 เจ้า การสุ่มแบบ Stratified Sampling คือการแบ่งแยกกลุ่มย่อยก่อนแล้วสุ่มเก็บให้ครบทุกกลุ่มตามสัดส่วน พร้อมติดป้ายกำกับไว้เสมอ เพื่อไม่ให้ปัญหาของแม่พิมพ์ตัวใดตัวหนึ่งถูกค่าเฉลี่ยรวมกลบหายไป",
-        "ttsCleanTh": "ถ้าในสายการผลิตมีหลายกลุ่มย่อย เช่น แม่พิมพ์ 4 คาวิตี้ กะเช้า กะดึก หรือวัตถุดิบ 2 เจ้า, การสุ่มแบบ สแตรติฟายด์ แซมปลิ้ง คือการแบ่งแยกกลุ่มย่อยก่อนแล้วสุ่มเก็บให้ครบทุกกลุ่มตามสัดส่วน พร้อมติดป้ายกำกับไว้เสมอ เพื่อไม่ให้ปัญหาของแม่พิมพ์ตัวใดตัวหนึ่งถูกค่าเฉลี่ยรวมกลบหายไป",
-        "enReference": "Stratified sampling divides mixed streams—like cavities, shifts, or suppliers—into strata before sampling proportionally so localized problems are never masked."
+        "duration": "38 sec",
+        "displayScriptTh": "แรชั่นนัล ซับกรุ๊ป คือการหยิบชิ้นงานที่ผลิตต่อเนื่องติดกันในเวลาสั้นๆ โดยทั่วไปใช้สี่ถึงห้าชิ้น เป็นค่าที่นิยมของแผนภูมิ เอ็กซ์บาร์อาร์ ไม่ใช่ข้อบังคับ หัวใจมีสองข้อ ข้อแรก ทำให้ความแปรปรวนภายในกลุ่มน้อยที่สุด คือมีแต่สาเหตุธรรมดา ห้ามเอาของสองเครื่องหรือคนละกะมารวมกัน ข้อสอง ทำให้โอกาสจับสาเหตุพิเศษระหว่างกลุ่มมีมากที่สุด การสึกของดอกกัด การเปลี่ยนล็อต หรืออุณหภูมิที่ค่อย ๆ เปลี่ยน จะมีโอกาสแสดงให้เห็นระหว่างกลุ่มมากขึ้น",
+        "ttsCleanTh": "แรชั่นนัล ซับกรุ๊ป คือการหยิบชิ้นงานที่ผลิตต่อเนื่องติดกันในเวลาสั้นๆ โดยทั่วไปใช้สี่ถึงห้าชิ้น เป็นค่าที่นิยมของแผนภูมิ เอ็กซ์บาร์อาร์ ไม่ใช่ข้อบังคับ หัวใจมีสองข้อ ข้อแรก ทำให้ความแปรปรวนภายในกลุ่มน้อยที่สุด คือมีแต่สาเหตุธรรมดา ห้ามเอาของสองเครื่องหรือคนละกะมารวมกัน ข้อสอง ทำให้โอกาสจับสาเหตุพิเศษระหว่างกลุ่มมีมากที่สุด การสึกของดอกกัด การเปลี่ยนล็อต หรืออุณหภูมิที่ค่อย ๆ เปลี่ยน จะมีโอกาสแสดงให้เห็นระหว่างกลุ่มมากขึ้น",
+        "enReference": "A rational subgroup takes parts produced consecutively in a short window. Minimise within-subgroup variation and maximise the chance to catch special cause between subgroups."
       },
       "prevScreenId": "M3L1-S02",
-      "nextScreenId": "M3L1-S04"
+      "nextScreenId": "M3L1-S04",
+      "scenes": [
+        {
+          "index": 1,
+          "id": "M3L1-S03-SC1",
+          "at": 0.0,
+          "duration": 13.26,
+          "visual": "conveyor-window-n5",
+          "caption": "n = 4–5 ชิ้นติดกัน (ค่าทั่วไป ไม่ใช่ข้อบังคับ)",
+          "ttsCleanTh": "แรชั่นนัล ซับกรุ๊ป คือการหยิบชิ้นงานที่ผลิตต่อเนื่องติดกันในเวลาสั้นๆ โดยทั่วไปใช้สี่ถึงห้าชิ้น เป็นค่าที่นิยมของแผนภูมิ เอ็กซ์บาร์อาร์ ไม่ใช่ข้อบังคับ",
+          "displayScriptTh": "n = 4–5 ชิ้นติดกัน (ค่าทั่วไป ไม่ใช่ข้อบังคับ)\nA rational subgroup takes parts produced consecutively in a short window. Four to five parts is the usual choice for X-bar R charts, not a rule.",
+          "enReference": "A rational subgroup takes parts produced consecutively in a short window. Four to five parts is the usual choice for X-bar R charts, not a rule."
+        },
+        {
+          "index": 2,
+          "id": "M3L1-S03-SC2",
+          "at": 13.26,
+          "duration": 10.4,
+          "visual": "within-vs-mixed",
+          "caption": "ภายในกลุ่มต้องนิ่ง: มีแต่ Common Cause",
+          "ttsCleanTh": "หัวใจมีสองข้อ ข้อแรก ทำให้ความแปรปรวนภายในกลุ่มน้อยที่สุด คือมีแต่สาเหตุธรรมดา ห้ามเอาของสองเครื่องหรือคนละกะมารวมกัน",
+          "displayScriptTh": "ภายในกลุ่มต้องนิ่ง: มีแต่ Common Cause\nTwo principles. First, minimise within-subgroup variation: only common cause inside. Never mix two machines or two shifts in one subgroup.",
+          "enReference": "Two principles. First, minimise within-subgroup variation: only common cause inside. Never mix two machines or two shifts in one subgroup."
+        },
+        {
+          "index": 3,
+          "id": "M3L1-S03-SC3",
+          "at": 23.66,
+          "duration": 11.38,
+          "visual": "timeline-drift",
+          "caption": "ระหว่างกลุ่มต้องกว้าง: จับ Special Cause",
+          "ttsCleanTh": "ข้อสอง ทำให้โอกาสจับสาเหตุพิเศษระหว่างกลุ่มมีมากที่สุด การสึกของดอกกัด การเปลี่ยนล็อต หรืออุณหภูมิที่ค่อย ๆ เปลี่ยน จะมีโอกาสแสดงให้เห็นระหว่างกลุ่มมากขึ้น",
+          "displayScriptTh": "ระหว่างกลุ่มต้องกว้าง: จับ Special Cause\nSecond, maximise the chance to catch special cause between subgroups — tool wear, lot change or temperature drift shows up immediately.",
+          "enReference": "Second, maximise the chance to catch special cause between subgroups — tool wear, lot change or temperature drift shows up immediately."
+        }
+      ]
     },
     {
       "index": 4,
       "screenId": "M3L1-S04",
       "lessonId": "M3-L1",
       "lessonTitle": "Sampling Strategy",
-      "title": "Rational Subgroup (กลยุทธ์หัวใจของ SPC)",
-      "markdown": "- **นิยามของ Shewhart:** การจัดกลุ่มตัวอย่าง (`n = 4–5` ชิ้น เป็นค่าทั่วไปของแผนภูมิ X̄–R **ไม่ใช่ข้อบังคับ**) ที่ถูกผลิตขึ้น **ต่อเนื่องกันในสภาวะเดียวกันและช่วงเวลาสั้นๆ** — ขนาดกลุ่มขึ้นกับความเร็วของกระบวนการและขนาดความต่างที่ต้องการจับ\n- **หลักคิด 2 ข้อของ Rational Subgroup:**\n  1. **Minimize Within-Subgroup Variation:** ชิ้นงานภายในกลุ่มเดียวกันต้องมีเฉพาะ **Common Cause** (ห้ามเอาของ 2 เครื่องหรือคนละกะมารวมเป็น 1 Subgroup!)\n  2. **Maximize Between-Subgroup Opportunity:** เพื่อให้ช่วงเวลาระหว่างกลุ่มจับ **Special Cause** (เช่น Tool Wear, เปลี่ยน Lot, อุณหภูมิไหล) ได้คมที่สุด!\n\n| วิธีสุ่ม | เป้าหมายหลัก | ตัวอย่างหน้างาน |\n|---|---|---|\n| **Random** | ประเมินคุณภาพเฉลี่ยทั้งล็อต (Lot Acceptance) | สุ่มตรวจรับสินค้า 30 ชิ้นจากพาเลท IQC |\n| **Stratified** | เทียบความต่างระหว่างกลุ่มย่อย & ไม่ตกหล่นกลุ่มเล็ก | สุ่มเก็บแม่พิมพ์ Cavity 1, 2, 3, 4 อย่างละเท่าๆ กัน |\n| **Rational Subgroup** | ตรวจจับการเปลี่ยนแปลงของกระบวนการตามเวลา (SPC) | หยิบ 5 ชิ้นที่กลึงติดกันทุกๆ 1 ชั่วโมง |\n| **Cluster / Multi-stage** | ประเมินภาพรวมเป็นชุด (ทั้งพาเลทหรือทั้งกลุ่ม) เมื่อสุ่มรายชิ้นไม่สะดวก | สุ่มพาเลท 2 จาก 6 แล้ววัดทุกชิ้นในพาเลท (Cluster) |\n| **Non-probability** (Convenience, Purposive, Quota, Snowball) | **ใช้กับ SPC ไม่ได้** (ผลเอนเอียง) | ให้พนักงานหยิบชิ้นที่วางใกล้มือ |\n",
+      "title": "Sampling Techniques: five usable methods",
+      "markdown": "- **5 เทคนิคที่ใช้กับ SPC ได้:** Simple Random, Systematic, Stratified, Cluster, Multi-stage\n- **Simple Random · Systematic:** สุ่มเท่ากันทุกชิ้น vs สุ่มทุกช่วงคงที่ (ระวังรอบเครื่องจักรตรงกับรอบเก็บ)\n- **Stratified · Cluster / Multi-stage:** เก็บครบทุกกลุ่มย่อย (Cavity/กะ) vs เก็บเป็นชุด (เช่น 2 จาก 6 พาเลท)\n- **Non-probability 4 วิธี:** ไม่ควรใช้กับ SPC เพราะผลอาจเอนเอียง",
       "interactiveIds": [
         "INT-M3-L1-01"
       ],
@@ -139,36 +233,139 @@
       "voiceover": {
         "audioId": "AUD-M3L1-S04",
         "audioFile": "/audio/module-03/AUD-M3L1-S04.mp3",
-        "duration": "45 sec",
-        "displayScriptTh": "และกลยุทธ์ที่สำคัญที่สุดใน SPC คือ Rational Subgroup คือการหยิบชิ้นงานที่ผลิตต่อเนื่องติดกันในเวลาสั้นๆ มักใช้ 4 ถึง 5 ชิ้น เป็นค่าทั่วไป ไม่ใช่ข้อบังคับ เพื่อเป็นตัวแทนสภาพเครื่องจักร ณ เวลานั้น วิธีนี้ทำให้ความแปรปรวน *ภายในกลุ่ม* น้อยที่สุด และทำให้มองเห็นความผิดปกติ *ระหว่างกลุ่ม* เมื่อเวลาผ่านไปได้คมชัดที่สุด ลองจับคู่วิธีสุ่มด้านล่างดู",
-        "ttsCleanTh": "และกลยุทธ์ที่สำคัญที่สุดใน เอสพีซี คือ แรชั่นนัล ซับกรุ๊ป, คือการหยิบชิ้นงานที่ผลิตต่อเนื่องติดกันในเวลาสั้นๆ 4 ถึง 5 ชิ้น เพื่อเป็นตัวแทนสภาพเครื่องจักร ณ เวลานั้น, วิธีนี้ทำให้ความแปรปรวนภายในกลุ่มน้อยที่สุด และทำให้มองเห็นความผิดปกติระหว่างกลุ่มเมื่อเวลาผ่านไปได้คมชัดที่สุด ลองจับคู่วิธีสุ่มด้านล่างดู",
-        "enReference": "A rational subgroup groups consecutive parts produced under identical conditions over a short window—minimizing within-subgroup variation to sharply detect between-subgroup special causes."
+        "duration": "54 sec",
+        "displayScriptTh": "เทคนิคการสุ่มที่ใช้ได้กับงาน เอสพีซี มีห้าแบบ สุ่มอย่างง่าย ทุกชิ้นมีโอกาสถูกเลือกเท่ากัน เหมาะกับการตรวจรับวัตถุดิบ ส่วนสุ่มเป็นระบบ เก็บทุกช่วงคงที่ เช่นทุกห้าสิบชิ้น แต่ต้องระวังรอบของเครื่องจักรตรงกับรอบเก็บ แบ่งชั้น เก็บให้ครบทุกกลุ่มย่อย เช่นทุกคาวิตี้หรือทุกกะ ไม่ให้กลุ่มเล็กหายไป ส่วนคลัสเตอร์ เก็บเป็นชุด เช่นสุ่มสองพาเลทจากหกพาเลท แล้ววัดทุกชิ้นในพาเลท ส่วนแบบหลายขั้นตอน สุ่มพาเลทก่อน แล้วค่อยสุ่มชิ้นงานในพาเลทอีกที ส่วนการเลือกแบบไม่อาศัยความน่าจะเป็น มีสี่วิธี คือ เลือกตามสะดวก เลือกตามดุลพินิจ เลือกตามโควตา และให้ผู้ถูกสัมภาษณ์แนะนำต่อกัน ไม่ควรใช้สรุปผลทางสถิติ เพราะผลอาจเอนเอียง",
+        "ttsCleanTh": "เทคนิคการสุ่มที่ใช้ได้กับงาน เอสพีซี มีห้าแบบ สุ่มอย่างง่าย ทุกชิ้นมีโอกาสถูกเลือกเท่ากัน เหมาะกับการตรวจรับวัตถุดิบ ส่วนสุ่มเป็นระบบ เก็บทุกช่วงคงที่ เช่นทุกห้าสิบชิ้น แต่ต้องระวังรอบของเครื่องจักรตรงกับรอบเก็บ แบ่งชั้น เก็บให้ครบทุกกลุ่มย่อย เช่นทุกคาวิตี้หรือทุกกะ ไม่ให้กลุ่มเล็กหายไป ส่วนคลัสเตอร์ เก็บเป็นชุด เช่นสุ่มสองพาเลทจากหกพาเลท แล้ววัดทุกชิ้นในพาเลท ส่วนแบบหลายขั้นตอน สุ่มพาเลทก่อน แล้วค่อยสุ่มชิ้นงานในพาเลทอีกที ส่วนการเลือกแบบไม่อาศัยความน่าจะเป็น มีสี่วิธี คือ เลือกตามสะดวก เลือกตามดุลพินิจ เลือกตามโควตา และให้ผู้ถูกสัมภาษณ์แนะนำต่อกัน ไม่ควรใช้สรุปผลทางสถิติ เพราะผลอาจเอนเอียง",
+        "enReference": "Five sampling techniques are usable for SPC work: simple random, systematic, stratified, cluster, and multi-stage. The other four non-probability methods cannot be used for SPC because the result is biased."
       },
       "prevScreenId": "M3L1-S03",
-      "nextScreenId": "M3L1-S05"
+      "nextScreenId": "M3L1-S05",
+      "scenes": [
+        {
+          "index": 1,
+          "id": "M3L1-S04-SC1",
+          "at": 0.0,
+          "duration": 4.14,
+          "visual": "cards-5",
+          "caption": "5 เทคนิคที่ใช้กับ SPC ได้",
+          "ttsCleanTh": "เทคนิคการสุ่มที่ใช้ได้กับงาน เอสพีซี มีห้าแบบ",
+          "displayScriptTh": "5 เทคนิคที่ใช้กับ SPC ได้\nFive sampling techniques are usable for SPC work.",
+          "enReference": "Five sampling techniques are usable for SPC work."
+        },
+        {
+          "index": 2,
+          "id": "M3L1-S04-SC2",
+          "at": 4.14,
+          "duration": 14.51,
+          "visual": "srs-systematic",
+          "caption": "Simple Random · Systematic",
+          "ttsCleanTh": "สุ่มอย่างง่าย ทุกชิ้นมีโอกาสถูกเลือกเท่ากัน เหมาะกับการตรวจรับวัตถุดิบ ส่วนสุ่มเป็นระบบ เก็บทุกช่วงคงที่ เช่นทุกห้าสิบชิ้น แต่ต้องระวังรอบของเครื่องจักรตรงกับรอบเก็บ",
+          "displayScriptTh": "Simple Random · Systematic\nSimple random gives every unit the same chance — good for incoming inspection. Systematic takes every fixed interval, for example every 50th piece, but watch for a machine cycle that matches the sampling interval.",
+          "enReference": "Simple random gives every unit the same chance — good for incoming inspection. Systematic takes every fixed interval, for example every 50th piece, but watch for a machine cycle that matches the sampling interval."
+        },
+        {
+          "index": 3,
+          "id": "M3L1-S04-SC3",
+          "at": 18.65,
+          "duration": 19.6,
+          "visual": "stratified-cluster",
+          "caption": "Stratified · Cluster / Multi-stage",
+          "ttsCleanTh": "แบ่งชั้น เก็บให้ครบทุกกลุ่มย่อย เช่นทุกคาวิตี้หรือทุกกะ ไม่ให้กลุ่มเล็กหายไป ส่วนคลัสเตอร์ เก็บเป็นชุด เช่นสุ่มสองพาเลทจากหกพาเลท แล้ววัดทุกชิ้นในพาเลท ส่วนแบบหลายขั้นตอน สุ่มพาเลทก่อน แล้วค่อยสุ่มชิ้นงานในพาเลทอีกที",
+          "displayScriptTh": "Stratified · Cluster / Multi-stage\nStratified sampling covers every subgroup, such as each cavity or each shift, so a small group cannot disappear. Cluster sampling takes whole groups, for example two of six pallets and every part on them.",
+          "enReference": "Stratified sampling covers every subgroup, such as each cavity or each shift, so a small group cannot disappear. Cluster sampling takes whole groups, for example two of six pallets and every part on them."
+        },
+        {
+          "index": 4,
+          "id": "M3L1-S04-SC4",
+          "at": 38.25,
+          "duration": 15.49,
+          "visual": "nonprob-crossed",
+          "caption": "Non-probability 4 วิธี: ไม่ควรใช้กับ SPC เพราะผลอาจเอนเอียง",
+          "ttsCleanTh": "ส่วนการเลือกแบบไม่อาศัยความน่าจะเป็น มีสี่วิธี คือ เลือกตามสะดวก เลือกตามดุลพินิจ เลือกตามโควตา และให้ผู้ถูกสัมภาษณ์แนะนำต่อกัน ไม่ควรใช้สรุปผลทางสถิติ เพราะผลอาจเอนเอียง",
+          "displayScriptTh": "Non-probability 4 วิธี: ใช้กับ SPC ไม่ได้\nThe other four methods pick units by convenience or judgement; they cannot be used for SPC because the result is biased.",
+          "enReference": "The other four methods pick units by convenience or judgement; they cannot be used for SPC because the result is biased."
+        }
+      ]
     },
     {
       "index": 5,
       "screenId": "M3L1-S05",
       "lessonId": "M3-L1",
       "lessonTitle": "Sampling Strategy",
-      "title": "Lesson 1 Knowledge Check (`KC-M3-L1`)",
-      "markdown": "- ทบทวน 4 ข้อ (`M3-Q001`, `M3-Q006`, `M3-Q061`, `M3-Q062`)",
+      "title": "Subgroup Size, Number and Frequency",
+      "markdown": "- **ขนาดกลุ่ม `n` เพิ่ม → ขีดจำกัดแคบลง:** จับการเปลี่ยนแปลงเล็กๆ ได้ไวขึ้น แลกกับค่าใช้จ่ายในการวัด\n- **โดยทั่วไป 25 กลุ่มขึ้นไป (รวมราว 100 ค่าขึ้นไป):** เพื่อให้สาเหตุสำคัญมีโอกาสปรากฏครบ\n- **ความถี่ตามความเร็วที่กระบวนการเปลี่ยน:** เปลี่ยนเร็วเก็บถี่ขึ้น (การคำนวณ `n` ตามสูตรดูที่บทช่วงความเชื่อมั่น `M3L2-S03`)",
       "interactiveIds": [],
-      "assetIds": [],
+      "assetIds": [
+        "AST-M3-005"
+      ],
       "voiceover": {
         "audioId": "AUD-M3L1-S05",
         "audioFile": "/audio/module-03/AUD-M3L1-S05.mp3",
-        "duration": "20 sec",
-        "displayScriptTh": "มาเช็คความเข้าใจเรื่องกลยุทธ์การสุ่มตัวอย่าง 4 ข้อ ก่อนไปเรื่อง Confidence Interval",
-        "ttsCleanTh": "มาเช็คความเข้าใจเรื่องกลยุทธ์การสุ่มตัวอย่าง 4 ข้อ ก่อนไปเรื่อง ช่วงความเชื่อมั่น",
-        "enReference": "Answer these four check questions on sampling strategy before moving to Lesson 2. ---"
+        "duration": "34 sec",
+        "displayScriptTh": "ขนาดกลุ่ม ยิ่งใหญ่ ขีดจำกัดควบคุมยิ่งแคบ ทำให้จับการเปลี่ยนแปลงเล็กๆ ได้ไวขึ้น แลกกับค่าใช้จ่ายในการวัดที่สูงขึ้น จำนวนกลุ่ม โดยทั่วไปควรมียี่สิบห้ากลุ่มขึ้นไป รวมแล้วราวหนึ่งร้อยค่าขึ้นไป เพื่อให้สาเหตุสำคัญมีโอกาสปรากฏครบ ส่วนความถี่ในการเก็บ ขึ้นกับว่ากระบวนการเปลี่ยนเร็วแค่ไหน ถ้าเปลี่ยนเร็วก็ต้องเก็บถี่ขึ้น ถ้าต้องการคำนวณขนาดตัวอย่างตามสูตร ไปดูได้ในบทช่วงความเชื่อมั่น",
+        "ttsCleanTh": "ขนาดกลุ่ม ยิ่งใหญ่ ขีดจำกัดควบคุมยิ่งแคบ ทำให้จับการเปลี่ยนแปลงเล็กๆ ได้ไวขึ้น แลกกับค่าใช้จ่ายในการวัดที่สูงขึ้น จำนวนกลุ่ม โดยทั่วไปควรมียี่สิบห้ากลุ่มขึ้นไป รวมแล้วราวหนึ่งร้อยค่าขึ้นไป เพื่อให้สาเหตุสำคัญมีโอกาสปรากฏครบ ส่วนความถี่ในการเก็บ ขึ้นกับว่ากระบวนการเปลี่ยนเร็วแค่ไหน ถ้าเปลี่ยนเร็วก็ต้องเก็บถี่ขึ้น ถ้าต้องการคำนวณขนาดตัวอย่างตามสูตร ไปดูได้ในบทช่วงความเชื่อมั่น",
+        "enReference": "A larger subgroup tightens the control limits. Collect at least 25 subgroups, about 100 readings or more. Sampling frequency depends on how fast the process changes."
       },
       "prevScreenId": "M3L1-S04",
-      "nextScreenId": "M3L2-S01"
+      "nextScreenId": "M3L1-S06",
+      "scenes": [
+        {
+          "index": 1,
+          "id": "M3L1-S05-SC1",
+          "at": 0.0,
+          "duration": 9.95,
+          "visual": "n-slider-limits",
+          "caption": "ขนาดกลุ่ม n เพิ่ม → ขีดจำกัดแคบลง",
+          "ttsCleanTh": "ขนาดกลุ่ม ยิ่งใหญ่ ขีดจำกัดควบคุมยิ่งแคบ ทำให้จับการเปลี่ยนแปลงเล็กๆ ได้ไวขึ้น แลกกับค่าใช้จ่ายในการวัดที่สูงขึ้น",
+          "displayScriptTh": "ขนาดกลุ่ม n เพิ่ม → ขีดจำกัดแคบลง\nA larger subgroup tightens the control limits, so smaller shifts are caught sooner, at a higher inspection cost.",
+          "enReference": "A larger subgroup tightens the control limits, so smaller shifts are caught sooner, at a higher inspection cost."
+        },
+        {
+          "index": 2,
+          "id": "M3L1-S05-SC2",
+          "at": 9.95,
+          "duration": 10.04,
+          "visual": "subgroup-grid-25",
+          "caption": "โดยทั่วไป 25 กลุ่มขึ้นไป (รวมราว 100 ค่าขึ้นไป)",
+          "ttsCleanTh": "จำนวนกลุ่ม โดยทั่วไปควรมียี่สิบห้ากลุ่มขึ้นไป รวมแล้วราวหนึ่งร้อยค่าขึ้นไป เพื่อให้สาเหตุสำคัญมีโอกาสปรากฏครบ",
+          "displayScriptTh": "โดยทั่วไป 25 กลุ่มขึ้นไป (รวมราว 100 ค่าขึ้นไป)\nCollect generally 25 or more subgroups, about 100 or more individual readings, so the major sources of variation have a chance to appear.",
+          "enReference": "Collect at least 25 subgroups, about 100 readings or more, so the major sources of variation have a chance to appear."
+        },
+        {
+          "index": 3,
+          "id": "M3L1-S05-SC3",
+          "at": 19.99,
+          "duration": 13.62,
+          "visual": "frequency-clock",
+          "caption": "ความถี่ตามความเร็วที่กระบวนการเปลี่ยน",
+          "ttsCleanTh": "ส่วนความถี่ในการเก็บ ขึ้นกับว่ากระบวนการเปลี่ยนเร็วแค่ไหน ถ้าเปลี่ยนเร็วก็ต้องเก็บถี่ขึ้น ถ้าต้องการคำนวณขนาดตัวอย่างตามสูตร ไปดูได้ในบทช่วงความเชื่อมั่น",
+          "displayScriptTh": "ความถี่ตามความเร็วที่กระบวนการเปลี่ยน\nSampling frequency depends on how fast the process changes; faster change needs more frequent sampling. For a sample size calculated from precision, see the confidence interval lesson.",
+          "enReference": "Sampling frequency depends on how fast the process changes; faster change needs more frequent sampling. For a sample size calculated from precision, see the confidence interval lesson."
+        }
+      ]
     },
     {
       "index": 6,
+      "screenId": "M3L1-S06",
+      "lessonId": "M3-L1",
+      "lessonTitle": "Sampling Strategy",
+      "title": "Lesson 1 Knowledge Check (`KC-M3-L1`)",
+      "markdown": "- ทบทวน 4 ข้อ (`M3-Q001`, `M3-Q006`, `M3-Q061`, `M3-Q062`) จาก [06_assessment_bank.md](06_assessment_bank.md)",
+      "interactiveIds": [],
+      "assetIds": [],
+      "voiceover": {
+        "audioId": "AUD-M3L1-S06",
+        "audioFile": "/audio/module-03/AUD-M3L1-S06.mp3",
+        "duration": "7 sec",
+        "displayScriptTh": "ลองตอบสี่ข้อนี้เพื่อเช็กความเข้าใจเรื่องการสุ่มและลำดับการเก็บข้อมูล",
+        "ttsCleanTh": "ลองตอบสี่ข้อนี้เพื่อเช็กความเข้าใจเรื่องการสุ่มและลำดับการเก็บข้อมูล",
+        "enReference": "Answer these four check questions on sampling strategy and data collection order before moving to Lesson 2. ---"
+      },
+      "prevScreenId": "M3L1-S05",
+      "nextScreenId": "M3L2-S01"
+    },
+    {
+      "index": 7,
       "screenId": "M3L2-S01",
       "lessonId": "M3-L2",
       "lessonTitle": "Confidence Interval",
@@ -181,16 +378,16 @@
       "voiceover": {
         "audioId": "AUD-M3L2-S01",
         "audioFile": "/audio/module-03/AUD-M3L2-S01.mp3",
-        "duration": "30 sec",
-        "displayScriptTh": "เวลาสุ่มวัดแรงดึงของเครื่อง A ได้ค่าเฉลี่ย 119.5 นิวตัน นี่เป็นแค่ค่าประมาณจุดเดียว ถ้าสุ่มใหม่อีกชุด ค่าเฉลี่ยคงขยับนิดหน่อย เราจึงต้องสร้าง Confidence Interval หรือช่วงความเชื่อมั่น เพื่อบอกว่าค่าเฉลี่ยที่แท้จริงของเครื่องจักรน่าจะอยู่ในช่วงเท่าไรถึงเท่าไร",
-        "ttsCleanTh": "เวลาสุ่มวัดแรงดึงของเครื่อง เอ ได้ค่าเฉลี่ย 119.5 นิวตัน นี่เป็นแค่ค่าประมาณจุดเดียว, ถ้าสุ่มใหม่อีกชุด ค่าเฉลี่ยคงขยับนิดหน่อย เราจึงต้องสร้าง คอนฟิเดนซ์ อินเทอร์วัล หรือช่วงความเชื่อมั่น เพื่อบอกว่าค่าเฉลี่ยที่แท้จริงของเครื่องจักรน่าจะอยู่ในช่วงเท่าไรถึงเท่าไร",
+        "duration": "27 sec",
+        "displayScriptTh": "เวลาสุ่มวัดแรงดึงของเครื่อง A ได้ค่าเฉลี่ย 119.5 นิวตัน นี่เป็นแค่ค่าประมาณจุดเดียว ถ้าสุ่มใหม่อีกชุด ค่าเฉลี่ยคงขยับนิดหน่อย เราจึงต้องสร้าง Confidence Interval หรือช่วงความเชื่อมั่น เพื่อบอกช่วงของค่าที่สมเหตุสมผลสำหรับค่าเฉลี่ยจริงของกระบวนการ ตามระดับความเชื่อมั่นที่เลือก",
+        "ttsCleanTh": "เวลาสุ่มวัดแรงดึงของเครื่อง เอ ได้ค่าเฉลี่ย หนึ่งร้อยสิบเก้าจุดห้านิวตัน นี่เป็นแค่ค่าประมาณจุดเดียว, ถ้าสุ่มใหม่อีกชุด ค่าเฉลี่ยคงขยับนิดหน่อย เราจึงต้องสร้าง คอนฟิเดนซ์ อินเทอร์วัล หรือช่วงความเชื่อมั่น เพื่อบอกช่วงของค่าที่สมเหตุสมผลสำหรับค่าเฉลี่ยจริงของกระบวนการ ตามระดับความเชื่อมั่นที่เลือก",
         "enReference": "A sample mean is only a single point estimate. A confidence interval provides a plausible range indicating how precisely we have estimated the true population mean."
       },
-      "prevScreenId": "M3L1-S05",
+      "prevScreenId": "M3L1-S06",
       "nextScreenId": "M3L2-S02"
     },
     {
-      "index": 7,
+      "index": 8,
       "screenId": "M3L2-S02",
       "lessonId": "M3-L2",
       "lessonTitle": "Confidence Interval",
@@ -203,16 +400,16 @@
       "voiceover": {
         "audioId": "AUD-M3L2-S02",
         "audioFile": "/audio/module-03/AUD-M3L2-S02.mp3",
-        "duration": "40 sec",
+        "duration": "26 sec",
         "displayScriptTh": "ในโรงงานนิยมใช้ Confidence Level 95% ความหมายที่ถูกต้องคือ ถ้าเราสุ่มตัวอย่างและคำนวณช่วงแบบนี้ซ้ำ 100 ครั้ง จะมีประมาณ 95 ช่วงที่คลุมค่าเฉลี่ยของกระบวนการไว้ได้ และเพราะปกติเราไม่รู้ซิกม่าประชากร จึงใช้การแจกแจงแบบ t-distribution ในสูตรคำนวณ",
-        "ttsCleanTh": "ในโรงงานนิยมใช้ คอนฟิเดนซ์ เลเวล 95 เปอร์เซ็นต์, ความหมายที่ถูกต้องคือ ถ้าเราสุ่มตัวอย่างและคำนวณช่วงแบบนี้ซ้ำ 100 ครั้ง จะมีประมาณ 95 ช่วงที่คลุมค่าเฉลี่ยจริงของเครื่องจักรไว้ได้, และเพราะปกติเราไม่รู้ซิกม่าประชากร จึงใช้การแจกแจงแบบ ที ดิสทริบิวชั่น ในสูตรคำนวณ",
+        "ttsCleanTh": "ในโรงงานนิยมใช้ คอนฟิเดนซ์ เลเวล เก้าสิบห้าเปอร์เซ็นต์, ความหมายที่ถูกต้องคือ ถ้าเราสุ่มตัวอย่างและคำนวณช่วงแบบนี้ซ้ำ หนึ่งร้อยครั้ง จะมีประมาณ เก้าสิบห้าช่วงที่คลุมค่าเฉลี่ยจริงของเครื่องจักรไว้ได้, และเพราะปกติเราไม่รู้ซิกม่าประชากร จึงใช้การแจกแจงแบบ ที ดิสทริบิวชั่น ในสูตรคำนวณ",
         "enReference": "At 95% confidence, roughly 95 out of 100 repeated sample intervals will capture the true population mean. Because population sigma is usually unknown, we use the t-distribution."
       },
       "prevScreenId": "M3L2-S01",
       "nextScreenId": "M3L2-S03"
     },
     {
-      "index": 8,
+      "index": 9,
       "screenId": "M3L2-S03",
       "lessonId": "M3-L2",
       "lessonTitle": "Confidence Interval",
@@ -225,16 +422,16 @@
       "voiceover": {
         "audioId": "AUD-M3L2-S03",
         "audioFile": "/audio/module-03/AUD-M3L2-S03.mp3",
-        "duration": "40 sec",
-        "displayScriptTh": "ความกว้างครึ่งหนึ่งของช่วงเรียกว่า Margin of Error ถ้าอยากให้ช่วงความเชื่อมั่นแคบลงครึ่งหนึ่งเพื่อความแม่นยำขึ้น ต้องเพิ่มขนาดตัวอย่าง $n$ ถึง 4 เท่า เพราะสูตรหารด้วยรากที่สองของ $n$ นี่คือเหตุผลที่เราต้องคำนวณวางแผน Sample Size ล่วงหน้า",
-        "ttsCleanTh": "ความกว้างครึ่งหนึ่งของช่วงเรียกว่า มาร์จิน ออฟ เออร์เรอร์, ถ้าอยากให้ช่วงความเชื่อมั่นแคบลงครึ่งหนึ่งเพื่อความแม่นยำขึ้น ต้องเพิ่มขนาดตัวอย่าง เอ็น ถึง 4 เท่า เพราะสูตรหารด้วยรากที่สองของ เอ็น นี่คือเหตุผลที่เราต้องคำนวณวางแผนขนาดตัวอย่างล่วงหน้า",
+        "duration": "20 sec",
+        "displayScriptTh": "ระยะจากค่าเฉลี่ยถึงขอบของช่วง เรียกว่า มาร์จิน ออฟ เออร์เรอร์",
+        "ttsCleanTh": "ระยะจากค่าเฉลี่ยถึงขอบของช่วง เรียกว่า มาร์จิน ออฟ เออร์เรอร์ ถ้าอยากให้ความกว้างของช่วงเหลือครึ่งเดียว ต้องใช้ตัวอย่างประมาณสี่เท่า เพราะสูตรหารด้วยรากที่สองของ เอ็น นี่คือเหตุผลที่เราต้องคำนวณวางแผนขนาดตัวอย่างล่วงหน้า",
         "enReference": "Margin of error scales inversely with the square root of sample size—meaning cutting error in half requires four times as many samples."
       },
       "prevScreenId": "M3L2-S02",
       "nextScreenId": "M3L2-S04"
     },
     {
-      "index": 9,
+      "index": 10,
       "screenId": "M3L2-S04",
       "lessonId": "M3-L2",
       "lessonTitle": "Confidence Interval",
@@ -247,16 +444,16 @@
       "voiceover": {
         "audioId": "AUD-M3L2-S04",
         "audioFile": "/audio/module-03/AUD-M3L2-S04.mp3",
-        "duration": "30 sec",
+        "duration": "13 sec",
         "displayScriptTh": "ลองปรับระดับความเชื่อมั่นและขนาดตัวอย่างด้านล่าง จากนั้นกดปุ่ม Simulate 20 Samples เพื่อดูว่าช่วงไหนคลุมค่าจริงสีเขียว และช่วงไหนพลาดเป้าสีแดง",
-        "ttsCleanTh": "ลองปรับระดับความเชื่อมั่นและขนาดตัวอย่างด้านล่าง จากนั้นกดปุ่มจำลองการสุ่ม 20 ครั้ง เพื่อดูว่าช่วงไหนคลุมค่าจริงสีเขียว และช่วงไหนพลาดเป้าสีแดง",
+        "ttsCleanTh": "ลองปรับระดับความเชื่อมั่นและขนาดตัวอย่างด้านล่าง จากนั้นกดปุ่มจำลองการสุ่มยี่สิบชุด ช่วงสีเขียวคือช่วงที่คลุมค่าจริง ช่วงสีแดงคือช่วงที่พลาด",
         "enReference": "Adjust the confidence level and sample size below, then simulate 20 repeated samples to observe capture rates visually."
       },
       "prevScreenId": "M3L2-S03",
       "nextScreenId": "M3L2-S05"
     },
     {
-      "index": 10,
+      "index": 11,
       "screenId": "M3L2-S05",
       "lessonId": "M3-L2",
       "lessonTitle": "Confidence Interval",
@@ -267,16 +464,16 @@
       "voiceover": {
         "audioId": "AUD-M3L2-S05",
         "audioFile": "/audio/module-03/AUD-M3L2-S05.mp3",
-        "duration": "20 sec",
-        "displayScriptTh": "เช็คความเข้าใจเรื่อง Confidence Interval และ Margin of Error ด้วยคำถาม 2 ข้อ",
-        "ttsCleanTh": "เช็คความเข้าใจเรื่อง ช่วงความเชื่อมั่น และ มาร์จิน ออฟ เออร์เรอร์ ด้วยคำถาม 2 ข้อ",
+        "duration": "8 sec",
+        "displayScriptTh": "เช็กความเข้าใจเรื่อง Confidence Interval และ Margin of Error ด้วยคำถาม 2 ข้อ",
+        "ttsCleanTh": "เช็กความเข้าใจเรื่อง ช่วงความเชื่อมั่น และ มาร์จิน ออฟ เออร์เรอร์ ด้วยคำถาม สองข้อ",
         "enReference": "Complete these two check questions on confidence intervals and margin of error. ---"
       },
       "prevScreenId": "M3L2-S04",
       "nextScreenId": "M3L3-S01"
     },
     {
-      "index": 11,
+      "index": 12,
       "screenId": "M3L3-S01",
       "lessonId": "M3-L3",
       "lessonTitle": "Hypothesis Testing",
@@ -289,16 +486,16 @@
       "voiceover": {
         "audioId": "AUD-M3L3-S01",
         "audioFile": "/audio/module-03/AUD-M3L3-S01.mp3",
-        "duration": "35 sec",
+        "duration": "24 sec",
         "displayScriptTh": "การทดสอบสมมติฐานเปรียบเหมือนการพิจารณาคดีในศาล $H_0$ หรือ Null Hypothesis คือสมมติฐานตั้งต้นว่า \"ไม่มีความต่าง\" เช่น เครื่อง A กับ B เท่ากัน ส่วน $H_1$ คือสิ่งที่เราสงสัยว่าต่าง เราจะยึด $H_0$ ไว้ก่อนจนกว่าหลักฐานตัวเลขจะแน่นพอจึงจะปฏิเสธ $H_0$ ได้",
-        "ttsCleanTh": "การทดสอบสมมติฐานเปรียบเหมือนการพิจารณาคดีในศาล, เอชศูนย์ หรือ นัล ฮัยพอธีซิส คือสมมติฐานตั้งต้นว่า ไม่มีความต่าง เช่น เครื่อง เอ กับ บี เท่ากัน, ส่วน เอชหนึ่ง คือสิ่งที่เราสงสัยว่าต่าง, เราจะยึด เอชศูนย์ ไว้ก่อนจนกว่าหลักฐานตัวเลขจะแน่นพอจึงจะปฏิเสธ เอชศูนย์ ได้",
+        "ttsCleanTh": "การทดสอบสมมติฐานเปรียบเหมือนการพิจารณาคดีในศาล, เอชศูนย์ หรือ นัล ฮัยพอธีซิส คือสมมติฐานตั้งต้นว่า ไม่มีความต่าง เช่น เครื่อง เอ กับ บี เท่ากัน, ส่วน เอชหนึ่งคือสิ่งที่เราสงสัยว่าต่าง, เราจะยึด เอชศูนย์ ไว้ก่อนจนกว่าหลักฐานตัวเลขจะแน่นพอจึงจะปฏิเสธ เอชศูนย์ ได้",
         "enReference": "Hypothesis testing works like a courtroom trial: the null hypothesis assumes no difference until sample evidence strongly contradicts it in favor of the alternative."
       },
       "prevScreenId": "M3L2-S05",
       "nextScreenId": "M3L3-S02"
     },
     {
-      "index": 12,
+      "index": 13,
       "screenId": "M3L3-S02",
       "lessonId": "M3-L3",
       "lessonTitle": "Hypothesis Testing",
@@ -311,16 +508,16 @@
       "voiceover": {
         "audioId": "AUD-M3L3-S02",
         "audioFile": "/audio/module-03/AUD-M3L3-S02.mp3",
-        "duration": "35 sec",
+        "duration": "26 sec",
         "displayScriptTh": "ในการตัดสินใจย่อมมีความเสี่ยง 2 ด้าน ด้านแรกคือ Alpha Risk หรือ Type I Error คือการ เตือนผิดพลาด (False Alarm) — ปฏิเสธ $H_0$ ทั้งที่ความจริงเครื่องจักรไม่ต่างกันเลย เช่น สั่งหยุดไลน์ปรับเครื่องฟรีๆ ปกติเรากำหนดเพดานความเสี่ยงนี้ไว้ที่ 0.05 หรือ 5%",
-        "ttsCleanTh": "ในการตัดสินใจย่อมมีความเสี่ยง 2 ด้าน, ด้านแรกคือ อัลฟ่า ริสก์ หรือ ไทป์ วัน เออร์เรอร์ คือการเตือนผิดพลาด หรือ ฟอลส์ อลาร์ม, ปฏิเสธ เอชศูนย์ ทั้งที่ความจริงเครื่องจักรไม่ต่างกันเลย เช่น สั่งหยุดไลน์ปรับเครื่องฟรีๆ ปกติเรากำหนดเพดานความเสี่ยงนี้ไว้ที่ 0.05 หรือ 5 เปอร์เซ็นต์",
+        "ttsCleanTh": "ในการตัดสินใจย่อมมีความเสี่ยง สองด้าน, ด้านแรกคือ อัลฟ่า ริสก์ หรือ ไทป์ วัน เออร์เรอร์ คือการเตือนผิดพลาด หรือ ฟอลส์ อลาร์ม, ปฏิเสธ เอชศูนย์ ทั้งที่ความจริงเครื่องจักรไม่ต่างกันเลย เช่น สั่งหยุดไลน์ปรับเครื่องฟรีๆ ปกติเรากำหนดเพดานความเสี่ยงนี้ไว้ที่ ศูนย์จุดศูนย์ห้าหรือ ห้าเปอร์เซ็นต์",
         "enReference": "Alpha risk, or Type I error, is a false alarm—rejecting the null hypothesis when no real difference exists, typically capped at 5%."
       },
       "prevScreenId": "M3L3-S01",
       "nextScreenId": "M3L3-S03"
     },
     {
-      "index": 13,
+      "index": 14,
       "screenId": "M3L3-S03",
       "lessonId": "M3-L3",
       "lessonTitle": "Hypothesis Testing",
@@ -333,16 +530,16 @@
       "voiceover": {
         "audioId": "AUD-M3L3-S03",
         "audioFile": "/audio/module-03/AUD-M3L3-S03.mp3",
-        "duration": "40 sec",
-        "displayScriptTh": "ความเสี่ยงด้านที่สองคือ Beta Risk หรือ Type II Error คือ พลาดจับความผิดปกติไม่เจอ (Escape) ทั้งที่เครื่องจักรเพี้ยนไปแล้ว! ส่วน 1 ลบ Beta เรียกว่า Statistical Power คือพลังในการจับความต่างที่เกิดขึ้นจริง ซึ่งในโรงงานควรตั้งเป้า Power อย่างน้อย 80% ด้วยการเก็บ Sample Size ให้พอ",
-        "ttsCleanTh": "ความเสี่ยงด้านที่สองคือ เบต้า ริสก์ หรือ ไทป์ ทู เออร์เรอร์, คือพลาดจับความผิดปกติไม่เจอ หรือ เอสเคป ทั้งที่เครื่องจักรเพี้ยนไปแล้ว, ส่วน 1 ลบ เบต้า เรียกว่า สแตทิสติคอล พาวเวอร์ คือพลังในการจับความต่างที่เกิดขึ้นจริง ซึ่งในโรงงานควรตั้งเป้า พาวเวอร์ อย่างน้อย 80 เปอร์เซ็นต์ ด้วยการเก็บขนาดตัวอย่างให้พอ",
+        "duration": "28 sec",
+        "displayScriptTh": "ความเสี่ยงด้านที่สองคือ Beta Risk หรือ Type II Error คือ พลาดจับความผิดปกติไม่เจอ (Escape) ทั้งที่เครื่องจักรเพี้ยนไปแล้ว! ส่วน 1 ลบ Beta เรียกว่า Statistical Power คือพลังในการจับความต่างที่เกิดขึ้นจริง ซึ่งนิยมตั้งเป้า Power ไว้อย่างน้อย 80% ด้วยการเก็บ Sample Size ให้พอ",
+        "ttsCleanTh": "ความเสี่ยงด้านที่สองคือ เบต้า ริสก์ หรือ ไทป์ ทู เออร์เรอร์, คือพลาดจับความผิดปกติไม่เจอ หรือ เอสเคป ทั้งที่เครื่องจักรเพี้ยนไปแล้ว, ส่วน หนึ่งลบ เบต้า เรียกว่า สแตทิสติคอล พาวเวอร์ คือพลังในการจับความต่างที่เกิดขึ้นจริง ซึ่งนิยมตั้งเป้า พาวเวอร์ ไว้อย่างน้อยแปดสิบเปอร์เซ็นต์ ด้วยการเก็บขนาดตัวอย่างให้พอ",
         "enReference": "Beta risk, or Type II error, is missing a real difference. One minus beta is statistical power—the probability of detecting a true shift, targeted at 80% or higher."
       },
       "prevScreenId": "M3L3-S02",
       "nextScreenId": "M3L3-S04"
     },
     {
-      "index": 14,
+      "index": 15,
       "screenId": "M3L3-S04",
       "lessonId": "M3-L3",
       "lessonTitle": "Hypothesis Testing",
@@ -355,16 +552,16 @@
       "voiceover": {
         "audioId": "AUD-M3L3-S04",
         "audioFile": "/audio/module-03/AUD-M3L3-S04.mp3",
-        "duration": "35 sec",
-        "displayScriptTh": "ตัวตัดสินในโปรแกรมสถิติทุกตัวคือ p-value ท่องกฎง่ายๆ เลย: \"If the p is low, the Null must go!\" ถ้า p-value น้อยกว่า 0.05 เราปฏิเสธ $H_0$ สรุปว่าต่างจริง แต่ถ้า p-value มากกว่าหรือเท่ากับ 0.05 แปลว่าหลักฐานยังไม่พอสรุปว่าต่าง",
-        "ttsCleanTh": "ตัวตัดสินในโปรแกรมสถิติทุกตัวคือ พีแวลู, ท่องกฎง่ายๆ เลย ถ้าค่า พี ต่ำ เอชศูนย์ ต้องไป, ถ้า พีแวลู น้อยกว่า 0.05 เราปฏิเสธ เอชศูนย์ สรุปว่าต่างจริง แต่ถ้า พีแวลู มากกว่าหรือเท่ากับ 0.05 แปลว่าหลักฐานยังไม่พอสรุปว่าต่าง",
+        "duration": "24 sec",
+        "displayScriptTh": "ตัวช่วยตัดสินที่โปรแกรมสถิติรายงานคือ p-value ท่องกฎง่ายๆ เลย: \"If the p is low, the Null must go!\" ถ้า p-value น้อยกว่า 0.05 ให้ปฏิเสธ $H_0$ แปลว่ามีหลักฐานเพียงพอว่าต่าง แต่ถ้า p-value มากกว่าหรือเท่ากับ 0.05 แปลว่าหลักฐานยังไม่พอสรุปว่าต่าง",
+        "ttsCleanTh": "ตัวช่วยตัดสินที่โปรแกรมสถิติรายงานคือ พีแวลู, ท่องกฎง่ายๆ เลย ถ้าค่า พี ต่ำ เอชศูนย์ ต้องไป, ถ้า พีแวลู น้อยกว่า ศูนย์จุดศูนย์ห้าให้ปฏิเสธ เอชศูนย์ แปลว่ามีหลักฐานเพียงพอว่าต่าง แต่ถ้า พีแวลู มากกว่าหรือเท่ากับ ศูนย์จุดศูนย์ห้าแปลว่าหลักฐานยังไม่พอสรุปว่าต่าง",
         "enReference": "Remember the rule: if the p is low, the null must go. A p-value below 0.05 rejects the null hypothesis; 0.05 or above means insufficient evidence to reject it."
       },
       "prevScreenId": "M3L3-S03",
       "nextScreenId": "M3L3-S05"
     },
     {
-      "index": 15,
+      "index": 16,
       "screenId": "M3L3-S05",
       "lessonId": "M3-L3",
       "lessonTitle": "Hypothesis Testing",
@@ -377,21 +574,21 @@
       "voiceover": {
         "audioId": "AUD-M3L3-S05",
         "audioFile": "/audio/module-03/AUD-M3L3-S05.mp3",
-        "duration": "35 sec",
-        "displayScriptTh": "ข้อควรจำสำคัญของวิศวกรระดับ Senior ถ้าเราเก็บตัวอย่างเยอะมากเป็นหมื่นชิ้น ความต่างแค่ 0.002 มิลลิเมตร ก็อาจได้ p-value ต่ำกว่า 0.05 ได้ ดังนั้น ต้องเอา Confidence Interval ของความต่างมาเทียบกับ Spec เสมอ ว่าความต่างนั้นคุ้มค่าที่จะลงมือแก้ไขในทางวิศวกรรมหรือไม่",
-        "ttsCleanTh": "ข้อควรจำสำคัญของวิศวกรระดับ ซีเนียร์, ถ้าเราเก็บตัวอย่างเยอะมากเป็นหมื่นชิ้น ความต่างแค่ 0.002 มิลลิเมตร ก็อาจได้ พีแวลู ต่ำกว่า 0.05 ได้, ดังนั้น ต้องเอาช่วงความเชื่อมั่นของความต่างมาเทียบกับ สเปก เสมอ ว่าความต่างนั้นคุ้มค่าที่จะลงมือแก้ไขในทางวิศวกรรมหรือไม่",
+        "duration": "25 sec",
+        "displayScriptTh": "ข้อควรจำสำคัญสำหรับวิศวกร ถ้าเราเก็บตัวอย่างเยอะมากเป็นหมื่นชิ้น ความต่างแค่ 0.002 มิลลิเมตร ก็อาจได้ p-value ต่ำกว่า 0.05 ได้ ดังนั้น ต้องเอา Confidence Interval ของความต่างมาเทียบกับ Spec เสมอ ว่าความต่างนั้นคุ้มค่าที่จะลงมือแก้ไขในทางวิศวกรรมหรือไม่",
+        "ttsCleanTh": "ข้อควรจำสำคัญสำหรับวิศวกร, ถ้าเราเก็บตัวอย่างเยอะมากเป็นหมื่นชิ้น ความต่างแค่ ศูนย์จุดศูนย์ศูนย์สองมิลลิเมตร ก็อาจได้ พีแวลู ต่ำกว่า ศูนย์จุดศูนย์ห้าได้, ดังนั้น ต้องเอาช่วงความเชื่อมั่นของความต่างมาเทียบกับ สเปก เสมอ ว่าความต่างนั้นคุ้มค่าที่จะลงมือแก้ไขในทางวิศวกรรมหรือไม่",
         "enReference": "With huge sample sizes, tiny differences can yield p below 0.05. Always compare the confidence interval of the difference against engineering tolerances for practical significance."
       },
       "prevScreenId": "M3L3-S04",
       "nextScreenId": "M3L3-S06"
     },
     {
-      "index": 16,
+      "index": 17,
       "screenId": "M3L3-S06",
       "lessonId": "M3-L3",
       "lessonTitle": "Hypothesis Testing",
       "title": "Interactive Alpha–Beta–Power Visualizer",
-      "markdown": "- **จุดสำคัญ:** α กับ β แลกกัน — ลด α อย่างเดียวจะทำให้ β สูงขึ้น ทางที่ลดได้ทั้งคู่คือเพิ่มขนาดตัวอย่าง (n) หรือจับความต่างที่ใหญ่ขึ้น (Δ)",
+      "markdown": "- **จุดสำคัญ:** α กับ β แลกกัน — ลด α อย่างเดียวจะทำให้ β สูงขึ้น เมื่อคง α ไว้ การเพิ่มขนาดตัวอย่าง (n) จะลด β และความต่างจริง (Δ) ที่ใหญ่ขึ้นก็จับได้ง่ายขึ้น โดย α ไม่เปลี่ยน",
       "interactiveIds": [
         "INT-M3-L3-01"
       ],
@@ -399,7 +596,7 @@
       "voiceover": {
         "audioId": "AUD-M3L3-S06",
         "audioFile": "/audio/module-03/AUD-M3L3-S06.mp3",
-        "duration": "30 sec",
+        "duration": "19 sec",
         "displayScriptTh": "ลองขยับ Slider ค่า Alpha และขนาดตัวอย่าง n ในตัวจำลองด้านล่าง สังเกตดูว่าถ้าบีบ Alpha ลงอย่างเดียว Beta จะพุ่งขึ้น แต่ถ้าเพิ่ม Sample Size เบต้าจะลดลงและ Power จะเพิ่มขึ้น ส่วนอัลฟ่ายังคงตามที่ตั้งไว้",
         "ttsCleanTh": "ลองขยับสไลเดอร์ค่า อัลฟ่า และขนาดตัวอย่าง เอ็น ในตัวจำลองด้านล่าง สังเกตดูว่าถ้าบีบ อัลฟ่า ลงอย่างเดียว เบต้า จะพุ่งขึ้น แต่ถ้าเพิ่มขนาดตัวอย่าง เบต้าจะลดลงและพาวเวอร์จะเพิ่มขึ้น ส่วนอัลฟ่ายังคงตามที่ตั้งไว้",
         "enReference": "Adjust alpha and sample size below to see the trade-off between Type I and Type II errors and how increasing n boosts power."
@@ -408,7 +605,7 @@
       "nextScreenId": "M3L3-S07"
     },
     {
-      "index": 17,
+      "index": 18,
       "screenId": "M3L3-S07",
       "lessonId": "M3-L3",
       "lessonTitle": "Hypothesis Testing",
@@ -419,16 +616,16 @@
       "voiceover": {
         "audioId": "AUD-M3L3-S07",
         "audioFile": "/audio/module-03/AUD-M3L3-S07.mp3",
-        "duration": "20 sec",
-        "displayScriptTh": "ทดสอบความเข้าใจเรื่องสมมติฐาน, Alpha, Beta, Power และ p-value 3 ข้อ",
-        "ttsCleanTh": "ทดสอบความเข้าใจเรื่องสมมติฐาน อัลฟ่า เบต้า พาวเวอร์ และ พีแวลู 3 ข้อ",
+        "duration": "6 sec",
+        "displayScriptTh": "ทดสอบความเข้าใจเรื่องสมมติฐาน, Alpha, Beta และ Power 3 ข้อ",
+        "ttsCleanTh": "ทดสอบความเข้าใจเรื่องสมมติฐาน อัลฟ่า เบต้า และ พาวเวอร์ สามข้อ",
         "enReference": "Answer these three check questions on hypothesis testing, errors, power, and p-values. ---"
       },
       "prevScreenId": "M3L3-S06",
       "nextScreenId": "M3L4-S01"
     },
     {
-      "index": 18,
+      "index": 19,
       "screenId": "M3L4-S01",
       "lessonId": "M3-L4",
       "lessonTitle": "Practical Tests & Machine A vs B Workshop",
@@ -442,16 +639,16 @@
       "voiceover": {
         "audioId": "AUD-M3L4-S01",
         "audioFile": "/audio/module-03/AUD-M3L4-S01.mp3",
-        "duration": "35 sec",
-        "displayScriptTh": "ก่อนจะกดรัน T-Test หรือ ANOVA ในโปรแกรม ให้เช็ค 3 ด่านนี้ก่อนเสมอ หนึ่ง ข้อมูลเป็นอิสระ สอง ตรวจ Normality ให้ p-value มากกว่าหรือเท่ากับ 0.05 และสาม ถ้าเทียบหลายกลุ่ม ให้เช็ค Equal Variance ด้วย ถ้าความแปรปรวนไม่เท่ากันให้เลือกใช้ Welch's T-Test",
-        "ttsCleanTh": "ก่อนจะกดรัน ทีเทสต์ หรือ อะโนว่า ในโปรแกรม ให้เช็ค 3 ด่านนี้ก่อนเสมอ, หนึ่ง ข้อมูลเป็นอิสระ สอง ตรวจ นอร์มอลิตี้ ให้ พีแวลู มากกว่าหรือเท่ากับ 0.05 และสาม ถ้าเทียบหลายกลุ่ม ให้เช็คความแปรปรวนเท่ากันด้วย ถ้าความแปรปรวนไม่เท่ากันให้เลือกใช้ เวลช์ ทีเทสต์",
+        "duration": "40 sec",
+        "displayScriptTh": "ก่อนจะกดรัน T-Test หรือ ANOVA ในโปรแกรม ให้เช็ก 3 ด่านนี้ก่อนเสมอ หนึ่ง ข้อมูลเป็นอิสระ สอง ตรวจ Normality ให้ p-value มากกว่าหรือเท่ากับ 0.05 และสาม ถ้าเทียบหลายกลุ่ม ให้เช็ก Equal Variance ด้วย ถ้าความแปรปรวนไม่เท่ากันให้เลือกใช้ Welch's T-Test",
+        "ttsCleanTh": "ก่อนกดรัน ทีเทสต์ หรือ อะโนว่า ในโปรแกรม ให้เช็กสามด่านนี้ก่อนเสมอ หนึ่งข้อมูลต้องเป็นอิสระต่อกัน สองตรวจการแจกแจงปกติ ถ้า พีแวลู ต่ำกว่าศูนย์จุดศูนย์ห้าให้ดูขนาดตัวอย่างและความเบ้ก่อน ถ้าเบี่ยงเบนเล็กน้อยหรือตัวอย่างใหญ่ ยังใช้วิธีปกติได้ ถ้าเบ้มากให้เปลี่ยนไปใช้วิธีนอนพาราเมตริก สามถ้าเทียบตั้งแต่สองกลุ่มขึ้นไป ให้ตรวจว่าความแปรปรวนเท่ากันหรือไม่ ถ้าไม่เท่า กรณีสองกลุ่มใช้ เวลช์ ทีเทสต์ กรณีหลายกลุ่มต้องใช้วิธีที่รองรับความแปรปรวนไม่เท่ากัน",
         "enReference": "Before running T-tests or ANOVA, verify independence, check normality, and test equal variances—switching to Welch's test when variances differ."
       },
       "prevScreenId": "M3L3-S07",
       "nextScreenId": "M3L4-S02"
     },
     {
-      "index": 19,
+      "index": 20,
       "screenId": "M3L4-S02",
       "lessonId": "M3-L4",
       "lessonTitle": "Practical Tests & Machine A vs B Workshop",
@@ -464,16 +661,16 @@
       "voiceover": {
         "audioId": "AUD-M3L4-S02",
         "audioFile": "/audio/module-03/AUD-M3L4-S02.mp3",
-        "duration": "40 sec",
+        "duration": "33 sec",
         "displayScriptTh": "1-Sample T-Test ใช้เทียบค่าเฉลี่ยของ 1 เครื่องจักรกับค่าเป้าหมาย ตัวอย่างเช่น เครื่อง A สุ่ม 20 ชิ้นได้แรงดึงเฉลี่ย 119.5 นิวตัน เทียบกับเป้า 120.0 นิวตัน คำนวณค่า t ได้ -1.415 และ p-value เท่ากับ 0.173 ซึ่งมากกว่า 0.05 จึงสรุปได้ว่าเครื่อง A ยังไม่ต่างจากเป้าอย่างมีนัยสำคัญ",
-        "ttsCleanTh": "วัน แซมเปิล ทีเทสต์ ใช้เทียบค่าเฉลี่ยของ 1 เครื่องจักรกับค่าเป้าหมาย, ตัวอย่างเช่น เครื่อง เอ สุ่ม 20 ชิ้นได้แรงดึงเฉลี่ย 119.5 นิวตัน เทียบกับเป้า 120.0 นิวตัน คำนวณค่า ที ได้ ลบ 1.415 และ พีแวลู เท่ากับ 0.173 ซึ่งมากกว่า 0.05 จึงสรุปได้ว่าเครื่อง เอ ยังไม่ต่างจากเป้าอย่างมีนัยสำคัญ",
+        "ttsCleanTh": "วัน แซมเปิล ทีเทสต์ ใช้เทียบค่าเฉลี่ยของ หนึ่งเครื่องจักรกับค่าเป้าหมาย, ตัวอย่างเช่น เครื่อง เอ สุ่ม ยี่สิบชิ้นได้แรงดึงเฉลี่ย หนึ่งร้อยสิบเก้าจุดห้านิวตัน เทียบกับเป้า หนึ่งร้อยยี่สิบนิวตัน คำนวณค่า ที ได้ ลบ หนึ่งจุดสี่หนึ่งห้าและ พีแวลู เท่ากับ ศูนย์จุดหนึ่งเจ็ดสามซึ่งมากกว่า ศูนย์จุดศูนย์ห้าจึงยังไม่มีหลักฐานเพียงพอว่าค่าเฉลี่ยของเครื่อง เอ ต่างจากเป้า",
         "enReference": "A 1-sample t-test compares a single process mean against a target. For Machine A, p equals 0.173, so we do not reject the 120 N target."
       },
       "prevScreenId": "M3L4-S01",
       "nextScreenId": "M3L4-S03"
     },
     {
-      "index": 20,
+      "index": 21,
       "screenId": "M3L4-S03",
       "lessonId": "M3-L4",
       "lessonTitle": "Practical Tests & Machine A vs B Workshop",
@@ -486,16 +683,16 @@
       "voiceover": {
         "audioId": "AUD-M3L4-S03",
         "audioFile": "/audio/module-03/AUD-M3L4-S03.mp3",
-        "duration": "45 sec",
-        "displayScriptTh": "2-Sample T-Test ใช้เทียบ 2 กลุ่มที่เป็นอิสระต่อกัน เช่น เทียบชิ้นงาน 20 ชิ้นจากเครื่อง A กับอีก 20 ชิ้นจากเครื่อง B แต่ถ้าคุณเอา ชิ้นงานชุดเดียวกัน ไปวัดก่อนและหลังอบความร้อน หรือเทียบเครื่องมือวัด 2 ตัวบนชิ้นเดิม แบบนี้ต้องใช้ Paired T-Test เพื่อลดความแปรปรวนระหว่างชิ้นงาน",
-        "ttsCleanTh": "ทู แซมเปิล ทีเทสต์ ใช้เทียบ 2 กลุ่มที่เป็นอิสระต่อกัน เช่น เทียบชิ้นงาน 20 ชิ้นจากเครื่อง เอ กับอีก 20 ชิ้นจากเครื่อง บี, แต่ถ้าคุณเอาชิ้นงานชุดเดียวกันไปวัดก่อนและหลังอบความร้อน หรือเทียบเครื่องมือวัด 2 ตัวบนชิ้นเดิม แบบนี้ต้องใช้ แพร์ด ทีเทสต์ เพื่อลดความแปรปรวนระหว่างชิ้นงาน",
+        "duration": "27 sec",
+        "displayScriptTh": "2-Sample T-Test ใช้เทียบ 2 กลุ่มที่เป็นอิสระต่อกัน เช่น เทียบชิ้นงาน 20 ชิ้นจากเครื่อง A กับอีก 20 ชิ้นจากเครื่อง B แต่ถ้าคุณเอา ชิ้นงานชุดเดียวกัน ไปวัดก่อนและหลังอบความร้อน หรือเทียบเครื่องมือวัด 2 ตัวบนชิ้นเดิม แบบนี้ต้องใช้ Paired T-Test เพื่อตัดผลของความแตกต่างระหว่างชิ้นงานออก",
+        "ttsCleanTh": "ทู แซมเปิล ทีเทสต์ ใช้เทียบ สองกลุ่มที่เป็นอิสระต่อกัน เช่น เทียบชิ้นงาน ยี่สิบชิ้นจากเครื่อง เอ กับอีก ยี่สิบชิ้นจากเครื่อง บี, แต่ถ้าคุณเอาชิ้นงานชุดเดียวกันไปวัดก่อนและหลังอบความร้อน หรือเทียบเครื่องมือวัด สองตัวบนชิ้นเดิม แบบนี้ต้องใช้ แพร์ด ทีเทสต์ เพื่อตัดผลของความแตกต่างระหว่างชิ้นงานออก",
         "enReference": "Use a 2-sample t-test for independent groups like Machine A versus Machine B, and a paired t-test when measuring the exact same parts twice such as before-and-after testing."
       },
       "prevScreenId": "M3L4-S02",
       "nextScreenId": "M3L4-S04"
     },
     {
-      "index": 21,
+      "index": 22,
       "screenId": "M3L4-S04",
       "lessonId": "M3-L4",
       "lessonTitle": "Practical Tests & Machine A vs B Workshop",
@@ -508,16 +705,16 @@
       "voiceover": {
         "audioId": "AUD-M3L4-S04",
         "audioFile": "/audio/module-03/AUD-M3L4-S04.mp3",
-        "duration": "45 sec",
+        "duration": "40 sec",
         "displayScriptTh": "แล้วถ้าต้องเทียบ 4 แม่พิมพ์ หรือ 3 เครื่องจักรพร้อมกัน? อย่าเอา 2-Sample T-Test มาเทียบทีละคู่ เพราะความเสี่ยง False Alarm รวมจะพุ่งจาก 5% เป็น 26.5% ทันที! เราต้องใช้ ANOVA ที่เปรียบเทียบความแปรปรวน *ระหว่างกลุ่ม* หารด้วย *ภายในกลุ่ม* ออกมาเป็นค่า F ถ้า p-value ต่ำกว่า 0.05 จึงตามไปดูว่าตัวไหนต่าง",
-        "ttsCleanTh": "แล้วถ้าต้องเทียบ 4 แม่พิมพ์ หรือ 3 เครื่องจักรพร้อมกัน, อย่าเอา ทู แซมเปิล ทีเทสต์ มาเทียบทีละคู่ เพราะความเสี่ยง ฟอลส์ อลาร์ม รวมจะพุ่งจาก 5 เปอร์เซ็นต์ เป็น 26.5 เปอร์เซ็นต์ ทันที, เราต้องใช้ อะโนว่า ที่เปรียบเทียบความแปรปรวนระหว่างกลุ่มหารด้วยภายในกลุ่มออกมาเป็นค่า เอฟ ถ้า พีแวลู ต่ำกว่า 0.05 จึงตามไปดูว่าตัวไหนต่าง",
+        "ttsCleanTh": "แล้วถ้าต้องเทียบ สี่แม่พิมพ์ หรือ สามเครื่องจักรพร้อมกัน, อย่าเอา ทู แซมเปิล ทีเทสต์ มาเทียบทีละคู่ เพราะยิ่งเทียบคู่มาก ความเสี่ยง ฟอลส์ อลาร์ม รวมก็ยิ่งสูง เช่น เทียบสามเครื่องจะสูงขึ้นจากห้าเปอร์เซ็นต์เป็นราวสิบสี่เปอร์เซ็นต์ และเทียบสี่แม่พิมพ์ต้องเทียบหกคู่ จะสูงถึงราวยี่สิบหกเปอร์เซ็นต์, เราต้องใช้ อะโนว่า ที่เปรียบเทียบความแปรปรวนระหว่างกลุ่มหารด้วยภายในกลุ่มออกมาเป็นค่า เอฟ ถ้า พีแวลู ต่ำกว่า ศูนย์จุดศูนย์ห้าจึงตามไปดูว่าตัวไหนต่าง",
         "enReference": "When comparing three or more groups, avoid multiple t-tests which inflate alpha error. One-way ANOVA tests all means simultaneously using the F-ratio of between-group to within-group variance."
       },
       "prevScreenId": "M3L4-S03",
       "nextScreenId": "M3L4-S05"
     },
     {
-      "index": 22,
+      "index": 23,
       "screenId": "M3L4-S05",
       "lessonId": "M3-L4",
       "lessonTitle": "Practical Tests & Machine A vs B Workshop",
@@ -530,16 +727,16 @@
       "voiceover": {
         "audioId": "AUD-M3L4-S05",
         "audioFile": "/audio/module-03/AUD-M3L4-S05.mp3",
-        "duration": "25 sec",
-        "displayScriptTh": "มาลองฝึกเลือกชนิดการทดสอบทางสถิติให้ตรงกับสถานการณ์โรงงาน 6 ข้อด้านล่าง",
-        "ttsCleanTh": "มาลองฝึกเลือกชนิดการทดสอบทางสถิติให้ตรงกับสถานการณ์โรงงาน 6 ข้อด้านล่าง",
+        "duration": "7 sec",
+        "displayScriptTh": "มาลองฝึกเลือกชนิดการทดสอบทางสถิติให้ตรงกับสถานการณ์โรงงาน หกข้อด้านล่าง",
+        "ttsCleanTh": "มาลองฝึกเลือกชนิดการทดสอบทางสถิติให้ตรงกับสถานการณ์โรงงาน หกข้อด้านล่าง",
         "enReference": "Practice selecting the right hypothesis test across six manufacturing scenarios below."
       },
       "prevScreenId": "M3L4-S04",
       "nextScreenId": "M3L4-S06"
     },
     {
-      "index": 23,
+      "index": 24,
       "screenId": "M3L4-S06",
       "lessonId": "M3-L4",
       "lessonTitle": "Practical Tests & Machine A vs B Workshop",
@@ -552,16 +749,16 @@
       "voiceover": {
         "audioId": "AUD-M3L4-S06",
         "audioFile": "/audio/module-03/AUD-M3L4-S06.mp3",
-        "duration": "45 sec",
-        "displayScriptTh": "ถึงเวลา Workshop ประจำ Module 3 เรามีข้อมูลแรงดึง 40 ชิ้นจากเครื่อง A และเครื่อง B อย่างละ 20 ชิ้น ลองตรวจดูค่า 95% CI, เช็ค Equal Variance, รัน 2-Sample T-Test แล้วตอบคำถามวิเคราะห์ผลทั้ง 4 ข้อดู",
-        "ttsCleanTh": "ถึงเวลา เวิร์คช็อป ประจำ โมดูล 3, เรามีข้อมูลแรงดึง 40 ชิ้นจากเครื่อง เอ และเครื่อง บี อย่างละ 20 ชิ้น ลองตรวจดูค่า ช่วงความเชื่อมั่น 95 เปอร์เซ็นต์, เช็คความแปรปรวนเท่ากัน, รัน ทู แซมเปิล ทีเทสต์ แล้วตอบคำถามวิเคราะห์ผลทั้ง 4 ข้อดู",
+        "duration": "23 sec",
+        "displayScriptTh": "ถึงเวลา Workshop ประจำ Module 3 เรามีข้อมูลแรงดึง 40 ชิ้นจากเครื่อง A และเครื่อง B อย่างละ 20 ชิ้น ลองตรวจดูค่า 95% CI, เช็ก Equal Variance, รัน 2-Sample T-Test แล้วตอบคำถามวิเคราะห์ผลทั้ง 4 ข้อดู",
+        "ttsCleanTh": "ถึงเวลา เวิร์คช็อป ประจำ โมดูล สาม, เรามีข้อมูลแรงดึง สี่สิบชิ้นจากเครื่อง เอ และเครื่อง บี อย่างละ ยี่สิบชิ้น ลองตรวจดูค่า ช่วงความเชื่อมั่น เก้าสิบห้าเปอร์เซ็นต์, เช็กความแปรปรวนเท่ากัน, รัน ทู แซมเปิล ทีเทสต์ แล้วตอบคำถามวิเคราะห์ผลทั้ง สี่ข้อดู",
         "enReference": "In this workshop, analyze the 40-part pull force dataset comparing Machine A and Machine B across confidence intervals, variance equality, and a 2-sample t-test."
       },
       "prevScreenId": "M3L4-S05",
       "nextScreenId": "M3L4-S07"
     },
     {
-      "index": 24,
+      "index": 25,
       "screenId": "M3L4-S07",
       "lessonId": "M3-L4",
       "lessonTitle": "Practical Tests & Machine A vs B Workshop",
@@ -574,16 +771,16 @@
       "voiceover": {
         "audioId": "AUD-M3L4-S07",
         "audioFile": "/audio/module-03/AUD-M3L4-S07.mp3",
-        "duration": "40 sec",
-        "displayScriptTh": "ผลวิเคราะห์ออกมาชัดเจน เครื่อง B ให้แรงดึงเฉลี่ย 125.15 นิวตัน สูงกว่าเครื่อง A ที่มี 119.50 นิวตัน อยู่ถึง 5.65 นิวตัน ค่า t สูงถึง 12.38 และ p-value ต่ำกว่า 0.0001 แถมช่วงความเชื่อมั่น 95% ของผลต่างอยู่ที่ 4.73 ถึง 6.57 นิวตัน ไม่คร่อมศูนย์เลย สรุปได้เต็มปากว่า เครื่อง B แข็งแรงกว่าอย่างมีนัยสำคัญ!",
-        "ttsCleanTh": "ผลวิเคราะห์ออกมาชัดเจน, เครื่อง บี ให้แรงดึงเฉลี่ย 125.15 นิวตัน สูงกว่าเครื่อง เอ ที่มี 119.50 นิวตัน อยู่ถึง 5.65 นิวตัน ค่า ที สูงถึง 12.38 และ พีแวลู ต่ำกว่า 0.0001 แถมช่วงความเชื่อมั่น 95 เปอร์เซ็นต์ ของผลต่างอยู่ที่ 4.73 ถึง 6.57 นิวตัน ไม่คร่อมศูนย์เลย สรุปได้เต็มปากว่า เครื่อง บี แข็งแรงกว่าอย่างมีนัยสำคัญ",
+        "duration": "39 sec",
+        "displayScriptTh": "ผลวิเคราะห์ออกมาชัดเจน เครื่อง B ให้แรงดึงเฉลี่ย 125.15 นิวตัน สูงกว่าเครื่อง A ที่มี 119.50 นิวตัน อยู่ถึง 5.65 นิวตัน ค่า t สูงถึง 12.38 และ p-value ต่ำกว่า 0.0001 แถมช่วงความเชื่อมั่น 95% ของผลต่างอยู่ที่ 4.73 ถึง 6.57 นิวตัน ไม่คร่อมศูนย์เลย สรุปได้ว่า ชิ้นงานจากเครื่อง B มีแรงดึงเฉลี่ยสูงกว่าอย่างมีนัยสำคัญ",
+        "ttsCleanTh": "ผลวิเคราะห์ออกมาชัดเจน, เครื่อง บี ให้แรงดึงเฉลี่ย หนึ่งร้อยยี่สิบห้าจุดหนึ่งห้านิวตัน สูงกว่าเครื่อง เอ ที่มี หนึ่งร้อยสิบเก้าจุดห้าศูนย์ นิวตัน อยู่ถึง ห้าจุดหกห้านิวตัน ค่า ที สูงถึง สิบสองจุดสามแปดและ พีแวลู ต่ำกว่า ศูนย์จุดศูนย์ศูนย์ศูนย์หนึ่งแถมช่วงความเชื่อมั่น เก้าสิบห้าเปอร์เซ็นต์ ของผลต่างอยู่ที่ สี่จุดเจ็ดสามถึง หกจุดห้าเจ็ดนิวตัน ไม่คร่อมศูนย์เลย สรุปได้ว่า ชิ้นงานจากเครื่อง บี มีแรงดึงเฉลี่ยสูงกว่าอย่างมีนัยสำคัญ",
         "enReference": "Machine B averages 125.15 N versus Machine A at 119.50 N—a 5.65 N gain with t = 12.38 and p below 0.0001, confirming a clear statistical and practical improvement."
       },
       "prevScreenId": "M3L4-S06",
       "nextScreenId": "M3L4-S08"
     },
     {
-      "index": 25,
+      "index": 26,
       "screenId": "M3L4-S08",
       "lessonId": "M3-L4",
       "lessonTitle": "Practical Tests & Machine A vs B Workshop",
@@ -596,7 +793,7 @@
       "voiceover": {
         "audioId": "AUD-M3L4-S08",
         "audioFile": "/audio/module-03/AUD-M3L4-S08.mp3",
-        "duration": "25 sec",
+        "duration": "17 sec",
         "displayScriptTh": "ยอดเยี่ยม ตอนนี้คุณเทียบเครื่องจักรและประเมินช่วงความเชื่อมั่นเป็นแล้ว ใน Module หน้าเราจะไปดูกันว่ากระบวนการที่เรามีอยู่นั้น \"เก่งพอ\" เทียบกับ Spec ลูกค้าหรือไม่ ในเรื่อง Process Capability",
         "ttsCleanTh": "ยอดเยี่ยม ตอนนี้คุณเทียบเครื่องจักรและประเมินช่วงความเชื่อมั่นเป็นแล้ว, ใน โมดูลหน้า เราจะไปดูกันว่ากระบวนการที่เรามีอยู่นั้น เก่งพอ เทียบกับ สเปก ลูกค้าหรือไม่ ในเรื่อง โพรเซส คาพาบิลิตี้",
         "enReference": "Great job! Next in Module 4, we connect process variation to customer specification limits through Process Capability indices."
@@ -605,7 +802,7 @@
       "nextScreenId": "M3L4-S09"
     },
     {
-      "index": 26,
+      "index": 27,
       "screenId": "M3L4-S09",
       "lessonId": "M3-L4",
       "lessonTitle": "Practical Tests & Machine A vs B Workshop",
@@ -616,9 +813,9 @@
       "voiceover": {
         "audioId": "AUD-M3L4-S09",
         "audioFile": "/audio/module-03/AUD-M3L4-S09.mp3",
-        "duration": "20 sec",
-        "displayScriptTh": "พร้อมแล้วเริ่มทำแบบทดสอบปลายบท 20 ข้อ เกณฑ์ผ่าน 80% เพื่อปลดล็อก Module 4 ได้เลย!",
-        "ttsCleanTh": "พร้อมแล้วเริ่มทำแบบทดสอบปลายบท 20 ข้อ เกณฑ์ผ่าน 80 เปอร์เซ็นต์ เพื่อปลดล็อก โมดูล 4 ได้เลย",
+        "duration": "7 sec",
+        "displayScriptTh": "พร้อมแล้วเริ่มทำแบบทดสอบปลายโมดูลยี่สิบข้อ เกณฑ์ผ่าน 80%",
+        "ttsCleanTh": "พร้อมแล้วเริ่มทำแบบทดสอบปลายโมดูลยี่สิบข้อ เกณฑ์ผ่าน แปดสิบเปอร์เซ็นต์ ได้เลย",
         "enReference": "Complete the 20-question final assessment with an 80% passing score to unlock Module 4."
       },
       "prevScreenId": "M3L4-S08",
@@ -1144,7 +1341,7 @@
       "bloom": "Analyze",
       "difficulty": "Medium",
       "type": "MC",
-      "question": "วิธีใดที่ช่วยให้วิศวกร **ลดทั้ง $\\alpha$ และ $\\beta$ (เพิ่ม Power)** ได้พร้อมกันโดยไม่ต้องแลกความเสี่ยงกัน",
+      "question": "วิธีใดช่วยลด $\\beta$ (เพิ่ม Power) โดยยังคง $\\alpha$ ไว้เท่าเดิม",
       "choices": {
         "A": "ลด Sample Size $n$ เหลือ 3 ชิ้น",
         "B": "**เพิ่ม Sample Size ($n$) หรือลด Measurement Error ของเครื่องมือวัด**",
@@ -1152,7 +1349,7 @@
         "D": "ปรับ $\\alpha = 0.50$"
       },
       "correct": "B",
-      "explanation": "การเพิ่มข้อมูล ($n$) หรือปรับปรุง SNR/MSA ลดความไม่แน่นอนลง ทำให้แยกความต่างได้คมชัดขึ้นทั้ง 2 ด้าน"
+      "explanation": "การเพิ่มขนาดตัวอย่าง ($n$) หรือลดความคลาดเคลื่อนจากการวัด ทำให้ $\\beta$ ลดลง แต่ $\\alpha$ ยังเป็นค่าที่เรากำหนดเอง"
     },
     {
       "id": "M3-Q034",
@@ -1516,7 +1713,7 @@
       "choices": {
         "A": "**Mann-Whitney U Test (Non-parametric)**",
         "B": "1-Sample Z-Test",
-        "C": "p chart",
+        "C": "P Chart",
         "D": "เพิ่ม Sample Size ลดลงเหลือ 3"
       },
       "correct": "A",

@@ -22,6 +22,7 @@ import { AudioPlayerBar } from './AudioPlayerBar';
 const STAGE_W = 1280;
 const STAGE_H = 720;
 import { withBase } from '../lib/base';
+import { ScenePlayer } from './scenes/ScenePlayer';
 import { plainTitle } from '../lib/title';
 import {
   ModeVisualCard,
@@ -500,6 +501,12 @@ export const ScreenStage: React.FC<Props> = ({ screen, moduleData }) => {
         voiceover={screen.voiceover}
         screenId={screen.screenId}
         isQuizOrWorkshop={isActivityScreen}
+        previewDuration={
+          screen.scenes?.length
+            ? screen.scenes.reduce((max, s) => Math.max(max, s.at + s.duration), 0)
+            : undefined
+        }
+        defaultShowCaptions={!screen.scenes?.length}
         onTimeUpdate={(time, duration) => {
           setAudioTime(time);
           setAudioDuration(duration);
@@ -555,7 +562,9 @@ export const ScreenStage: React.FC<Props> = ({ screen, moduleData }) => {
               fadeIn ? 'opacity-100' : 'opacity-0'
             }`}
           >
-            {screen.screenId === 'M1L1-S01' ? (
+            {screen.scenes?.length && currentSlide.kind === 'visual-content' ? (
+              <ScenePlayer scenes={screen.scenes} time={audioTime} playing={audioPlaying} />
+            ) : screen.screenId === 'M1L1-S01' ? (
               <div className="flex h-full flex-col items-center justify-center gap-4 w-full max-w-6xl mx-auto">
                 <AssetViewer assetIds={screen.assetIds} screenId={screen.screenId} />
                 <div className="w-full max-w-5xl xl:max-w-6xl rounded-2xl border border-slate-200 bg-slate-50/90 px-6 py-4 text-center text-sm sm:text-base leading-relaxed text-slate-800 shadow-sm transition-all">

@@ -1,0 +1,240 @@
+{
+  "lesson": "M3-L1",
+  "version": "v2-2026-12-10",
+  "readingRateCharsPerSec": 11.19,
+  "note": "`at`/`duration` are estimates (chars/11.19+0.3) until mp3 exists; after audio, replace with measured word timings (faster-whisper). This JSON is the source of truth, not 01_narration_scenes_th.md.",
+  "rules": {
+    "maxCaptionWords": 20,
+    "maxScenesPerScreen": 4,
+    "oneVisualPerScene": true,
+    "sync": "active scene = last scene with at <= audio currentTime; 200ms cross-fade; seek updates scene",
+    "preview": "AudioPlayerBar previewDuration clock when audioFile missing/404; start only on click; ignore autoplay",
+    "cc": "on scene screens CC defaults off or shows only the active scene line"
+  },
+  "screens": [
+    {
+      "screenId": "M3L1-S01",
+      "title": "Welcome & Why Sampling Strategy Matters",
+      "titleTh": "ทำไมต้องเก็บข้อมูลให้ถูก",
+      "scenes": [
+        {
+          "index": 1,
+          "id": "M3L1-S01-SC1",
+          "at": 0.0,
+          "duration": 10.22,
+          "visual": "conveyor-magnifier",
+          "caption": "การสุ่มผิดวิธี ทำให้ข้อมูลหลอกเราทั้งไลน์",
+          "ttsCleanTh": "จากโมดูลที่แล้ว เรารู้ว่าการสุ่มช่วยประหยัดเวลาและค่าใช้จ่าย แต่ถ้าเก็บข้อมูลผิดวิธี ข้อมูลที่ได้จะหลอกเราทั้งไลน์",
+          "displayScriptTh": "การสุ่มผิดวิธี ทำให้ข้อมูลหลอกเราทั้งไลน์\nFrom Module 2 we know sampling saves time and cost — but the wrong collection method gives data that lies to the whole line.",
+          "enReference": "From Module 2 we know sampling saves time and cost — but the wrong collection method gives data that lies to the whole line."
+        },
+        {
+          "index": 2,
+          "id": "M3L1-S01-SC2",
+          "at": 10.22,
+          "duration": 12.54,
+          "visual": "three-icons",
+          "caption": "เรียน 4 เรื่อง: เก็บข้อมูล → ช่วงความเชื่อมั่น → ทดสอบสมมติฐาน → ลงมือทดสอบ",
+          "ttsCleanTh": "ในโมดูลนี้ เราเรียนสี่เรื่องต่อกัน เริ่มจากการออกแบบการเก็บข้อมูล การหาช่วงความเชื่อมั่น การทดสอบสมมติฐาน และปิดท้ายด้วยการลงมือทดสอบจริง",
+          "displayScriptTh": "เรียน 4 เรื่อง: เก็บข้อมูล → ช่วงความเชื่อมั่น → ทดสอบสมมติฐาน → ลงมือทดสอบ\nThis module covers four topics: data collection, confidence intervals, hypothesis testing, and applied testing.",
+          "enReference": "This module covers four topics in order: data collection design, confidence intervals, hypothesis testing, and applied testing."
+        }
+      ],
+      "screenDuration": 20.35,
+      "totalDurationSec": 22.76
+    },
+    {
+      "screenId": "M3L1-S02",
+      "title": "Three Steps of Data Collection for SPC",
+      "titleTh": "เก็บข้อมูลให้ถูกสำหรับ SPC: 3 ขั้น",
+      "scenes": [
+        {
+          "index": 1,
+          "id": "M3L1-S02-SC1",
+          "at": 0.0,
+          "duration": 11.2,
+          "visual": "pipeline-step1",
+          "caption": "ขั้น 1 กำหนด Rational Subgroup ก่อน",
+          "ttsCleanTh": "การเก็บข้อมูลที่ถูกต้องสำหรับ เอสพีซี มีสามขั้น ขั้นแรก กำหนดแรชั่นนัล ซับกรุ๊ป คือเลือกก่อนว่าจะเอาหน่วยไหนมาไว้ในกลุ่มเดียวกัน",
+          "displayScriptTh": "ขั้น 1 กำหนด Rational Subgroup ก่อน\nCollecting data for SPC has three steps. Step 1: define the rational subgroup — decide which units belong in one group.",
+          "enReference": "Collecting data for SPC has three steps. Step 1: define the rational subgroup — decide which units belong in one group."
+        },
+        {
+          "index": 2,
+          "id": "M3L1-S02-SC2",
+          "at": 11.2,
+          "duration": 8.07,
+          "visual": "pipeline-step2",
+          "caption": "ขั้น 2 เลือกเทคนิคการสุ่ม",
+          "ttsCleanTh": "ขั้นที่สอง กำหนดวิธีหยิบชิ้นงาน เช่น หยิบชิ้นที่ผลิตติดกัน ณ รอบเวลาที่กำหนดไว้เป็นระบบ",
+          "displayScriptTh": "ขั้น 2 เลือกเทคนิคการสุ่ม\nStep 2: choose the sampling technique that produces such groups — simple random, systematic, or stratified.",
+          "enReference": "Step 2: choose the sampling technique that produces such groups — simple random, systematic, or stratified."
+        },
+        {
+          "index": 3,
+          "id": "M3L1-S02-SC3",
+          "at": 19.27,
+          "duration": 11.74,
+          "visual": "pipeline-step3",
+          "caption": "ขั้น 3 กำหนดขนาดกลุ่มและความถี่",
+          "ttsCleanTh": "ขั้นที่สาม กำหนดขนาดกลุ่มและความถี่ในการเก็บ เช่น กลุ่มละห้าชิ้น ทุกหนึ่งชั่วโมง ลำดับนี้สำคัญ เพราะถ้ากลุ่มผิด เทคนิคดีแค่ไหนก็ไม่ช่วย",
+          "displayScriptTh": "ขั้น 3 กำหนดขนาดกลุ่มและความถี่\nStep 3: set subgroup size and sampling frequency — for example five parts every hour. The order matters: a wrong subgroup cannot be rescued by a good technique.",
+          "enReference": "Step 3: set subgroup size and sampling frequency — for example five parts every hour. The order matters: a wrong subgroup cannot be rescued by a good technique."
+        }
+      ],
+      "screenDuration": 31.46,
+      "totalDurationSec": 31.01
+    },
+    {
+      "screenId": "M3L1-S03",
+      "title": "Rational Subgroup (heart of SPC)",
+      "titleTh": "Rational Subgroup (กลยุทธ์หัวใจของ SPC)",
+      "scenes": [
+        {
+          "index": 1,
+          "id": "M3L1-S03-SC1",
+          "at": 0.0,
+          "duration": 13.26,
+          "visual": "conveyor-window-n5",
+          "caption": "n = 4–5 ชิ้นติดกัน (ค่าทั่วไป ไม่ใช่ข้อบังคับ)",
+          "ttsCleanTh": "แรชั่นนัล ซับกรุ๊ป คือการหยิบชิ้นงานที่ผลิตต่อเนื่องติดกันในเวลาสั้นๆ โดยทั่วไปใช้สี่ถึงห้าชิ้น เป็นค่าที่นิยมของแผนภูมิ เอ็กซ์บาร์อาร์ ไม่ใช่ข้อบังคับ",
+          "displayScriptTh": "n = 4–5 ชิ้นติดกัน (ค่าทั่วไป ไม่ใช่ข้อบังคับ)\nA rational subgroup takes parts produced consecutively in a short window. Four to five parts is the usual choice for X-bar R charts, not a rule.",
+          "enReference": "A rational subgroup takes parts produced consecutively in a short window. Four to five parts is the usual choice for X-bar R charts, not a rule."
+        },
+        {
+          "index": 2,
+          "id": "M3L1-S03-SC2",
+          "at": 13.26,
+          "duration": 10.4,
+          "visual": "within-vs-mixed",
+          "caption": "ภายในกลุ่มต้องนิ่ง: มีแต่ Common Cause",
+          "ttsCleanTh": "หัวใจมีสองข้อ ข้อแรก ทำให้ความแปรปรวนภายในกลุ่มน้อยที่สุด คือมีแต่สาเหตุธรรมดา ห้ามเอาของสองเครื่องหรือคนละกะมารวมกัน",
+          "displayScriptTh": "ภายในกลุ่มต้องนิ่ง: มีแต่ Common Cause\nTwo principles. First, minimise within-subgroup variation: only common cause inside. Never mix two machines or two shifts in one subgroup.",
+          "enReference": "Two principles. First, minimise within-subgroup variation: only common cause inside. Never mix two machines or two shifts in one subgroup."
+        },
+        {
+          "index": 3,
+          "id": "M3L1-S03-SC3",
+          "at": 23.66,
+          "duration": 11.38,
+          "visual": "timeline-drift",
+          "caption": "ระหว่างกลุ่มต้องกว้าง: จับ Special Cause",
+          "ttsCleanTh": "ข้อสอง ทำให้โอกาสจับสาเหตุพิเศษระหว่างกลุ่มมีมากที่สุด การสึกของดอกกัด การเปลี่ยนล็อต หรืออุณหภูมิที่ค่อย ๆ เปลี่ยน จะมีโอกาสแสดงให้เห็นระหว่างกลุ่มมากขึ้น",
+          "displayScriptTh": "ระหว่างกลุ่มต้องกว้าง: จับ Special Cause\nSecond, maximise the chance to catch special cause between subgroups — tool wear, lot change or temperature drift shows up immediately.",
+          "enReference": "Second, maximise the chance to catch special cause between subgroups — tool wear, lot change or temperature drift shows up immediately."
+        }
+      ],
+      "screenDuration": 35.04,
+      "totalDurationSec": 35.04
+    },
+    {
+      "screenId": "M3L1-S04",
+      "title": "Sampling Techniques: five usable methods",
+      "titleTh": "Sampling Techniques: 5 แบบที่ใช้ได้",
+      "scenes": [
+        {
+          "index": 1,
+          "id": "M3L1-S04-SC1",
+          "at": 0.0,
+          "duration": 4.14,
+          "visual": "cards-5",
+          "caption": "5 เทคนิคที่ใช้กับ SPC ได้",
+          "ttsCleanTh": "เทคนิคการสุ่มที่ใช้ได้กับงาน เอสพีซี มีห้าแบบ",
+          "displayScriptTh": "5 เทคนิคที่ใช้กับ SPC ได้\nFive sampling techniques are usable for SPC work.",
+          "enReference": "Five sampling techniques are usable for SPC work."
+        },
+        {
+          "index": 2,
+          "id": "M3L1-S04-SC2",
+          "at": 4.14,
+          "duration": 14.51,
+          "visual": "srs-systematic",
+          "caption": "Simple Random · Systematic",
+          "ttsCleanTh": "สุ่มอย่างง่าย ทุกชิ้นมีโอกาสถูกเลือกเท่ากัน เหมาะกับการตรวจรับวัตถุดิบ ส่วนสุ่มเป็นระบบ เก็บทุกช่วงคงที่ เช่นทุกห้าสิบชิ้น แต่ต้องระวังรอบของเครื่องจักรตรงกับรอบเก็บ",
+          "displayScriptTh": "Simple Random · Systematic\nSimple random gives every unit the same chance — good for incoming inspection. Systematic takes every fixed interval, for example every 50th piece, but watch for a machine cycle that matches the sampling interval.",
+          "enReference": "Simple random gives every unit the same chance — good for incoming inspection. Systematic takes every fixed interval, for example every 50th piece, but watch for a machine cycle that matches the sampling interval."
+        },
+        {
+          "index": 3,
+          "id": "M3L1-S04-SC3",
+          "at": 18.65,
+          "duration": 19.6,
+          "visual": "stratified-cluster",
+          "caption": "Stratified · Cluster / Multi-stage",
+          "ttsCleanTh": "แบ่งชั้น เก็บให้ครบทุกกลุ่มย่อย เช่นทุกคาวิตี้หรือทุกกะ ไม่ให้กลุ่มเล็กหายไป ส่วนคลัสเตอร์ เก็บเป็นชุด เช่นสุ่มสองพาเลทจากหกพาเลท แล้ววัดทุกชิ้นในพาเลท ส่วนแบบหลายขั้นตอน สุ่มพาเลทก่อน แล้วค่อยสุ่มชิ้นงานในพาเลทอีกที",
+          "displayScriptTh": "Stratified · Cluster / Multi-stage\nStratified sampling covers every subgroup, such as each cavity or each shift, so a small group cannot disappear. Cluster sampling takes whole groups, for example two of six pallets and every part on them.",
+          "enReference": "Stratified sampling covers every subgroup, such as each cavity or each shift, so a small group cannot disappear. Cluster sampling takes whole groups, for example two of six pallets and every part on them."
+        },
+        {
+          "index": 4,
+          "id": "M3L1-S04-SC4",
+          "at": 38.25,
+          "duration": 15.49,
+          "visual": "nonprob-crossed",
+          "caption": "Non-probability 4 วิธี: ไม่ควรใช้กับ SPC เพราะผลอาจเอนเอียง",
+          "ttsCleanTh": "ส่วนการเลือกแบบไม่อาศัยความน่าจะเป็น มีสี่วิธี คือ เลือกตามสะดวก เลือกตามดุลพินิจ เลือกตามโควตา และให้ผู้ถูกสัมภาษณ์แนะนำต่อกัน ไม่ควรใช้สรุปผลทางสถิติ เพราะผลอาจเอนเอียง",
+          "displayScriptTh": "Non-probability 4 วิธี: ใช้กับ SPC ไม่ได้\nThe other four methods pick units by convenience or judgement; they cannot be used for SPC because the result is biased.",
+          "enReference": "The other four methods pick units by convenience or judgement; they cannot be used for SPC because the result is biased."
+        }
+      ],
+      "screenDuration": 39.09,
+      "totalDurationSec": 53.74
+    },
+    {
+      "screenId": "M3L1-S05",
+      "title": "Subgroup Size, Number and Frequency",
+      "titleTh": "Sampling Size & Frequency",
+      "scenes": [
+        {
+          "index": 1,
+          "id": "M3L1-S05-SC1",
+          "at": 0.0,
+          "duration": 9.95,
+          "visual": "n-slider-limits",
+          "caption": "ขนาดกลุ่ม n เพิ่ม → ขีดจำกัดแคบลง",
+          "ttsCleanTh": "ขนาดกลุ่ม ยิ่งใหญ่ ขีดจำกัดควบคุมยิ่งแคบ ทำให้จับการเปลี่ยนแปลงเล็กๆ ได้ไวขึ้น แลกกับค่าใช้จ่ายในการวัดที่สูงขึ้น",
+          "displayScriptTh": "ขนาดกลุ่ม n เพิ่ม → ขีดจำกัดแคบลง\nA larger subgroup tightens the control limits, so smaller shifts are caught sooner, at a higher inspection cost.",
+          "enReference": "A larger subgroup tightens the control limits, so smaller shifts are caught sooner, at a higher inspection cost."
+        },
+        {
+          "index": 2,
+          "id": "M3L1-S05-SC2",
+          "at": 9.95,
+          "duration": 10.04,
+          "visual": "subgroup-grid-25",
+          "caption": "โดยทั่วไป 25 กลุ่มขึ้นไป (รวมราว 100 ค่าขึ้นไป)",
+          "ttsCleanTh": "จำนวนกลุ่ม โดยทั่วไปควรมียี่สิบห้ากลุ่มขึ้นไป รวมแล้วราวหนึ่งร้อยค่าขึ้นไป เพื่อให้สาเหตุสำคัญมีโอกาสปรากฏครบ",
+          "displayScriptTh": "โดยทั่วไป 25 กลุ่มขึ้นไป (รวมราว 100 ค่าขึ้นไป)\nCollect generally 25 or more subgroups, about 100 or more individual readings, so the major sources of variation have a chance to appear.",
+          "enReference": "Collect at least 25 subgroups, about 100 readings or more, so the major sources of variation have a chance to appear."
+        },
+        {
+          "index": 3,
+          "id": "M3L1-S05-SC3",
+          "at": 19.99,
+          "duration": 13.62,
+          "visual": "frequency-clock",
+          "caption": "ความถี่ตามความเร็วที่กระบวนการเปลี่ยน",
+          "ttsCleanTh": "ส่วนความถี่ในการเก็บ ขึ้นกับว่ากระบวนการเปลี่ยนเร็วแค่ไหน ถ้าเปลี่ยนเร็วก็ต้องเก็บถี่ขึ้น ถ้าต้องการคำนวณขนาดตัวอย่างตามสูตร ไปดูได้ในบทช่วงความเชื่อมั่น",
+          "displayScriptTh": "ความถี่ตามความเร็วที่กระบวนการเปลี่ยน\nSampling frequency depends on how fast the process changes; faster change needs more frequent sampling. For a sample size calculated from precision, see the confidence interval lesson.",
+          "enReference": "Sampling frequency depends on how fast the process changes; faster change needs more frequent sampling. For a sample size calculated from precision, see the confidence interval lesson."
+        }
+      ],
+      "screenDuration": 32.81,
+      "totalDurationSec": 33.61
+    },
+    {
+      "screenId": "M3L1-S06",
+      "title": "Lesson 1 Knowledge Check (KC-M3-L1)",
+      "titleTh": "ทบทวนบทที่ 1",
+      "scenes": [],
+      "screenDuration": 0.0,
+      "screenLevelNarration": {
+        "caption": "ทบทวน 4 ข้อ",
+        "ttsCleanTh": "ลองตอบสี่ข้อนี้เพื่อเช็กความเข้าใจเรื่องการสุ่มและลำดับการเก็บข้อมูล",
+        "note": "S06 renders with the existing KnowledgeCheck (4 questions: M3-Q001, M3-Q006, M3-Q061, M3-Q062). No scenes."
+      },
+      "totalDurationSec": 0.0
+    }
+  ],
+  "lessonTotalDuration": 158.75
+}
