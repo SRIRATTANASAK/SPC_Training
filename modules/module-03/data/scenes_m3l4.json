@@ -296,7 +296,7 @@
        },
        {
         "label": "4 แม่พิมพ์ (6 คู่)",
-        "w": 27
+        "w": 26.5
        }
       ]
      },
@@ -346,14 +346,14 @@
       "bars": [
        {
         "label": "4 แม่พิมพ์ 6 คู่",
-        "w": 26
+        "w": 26.5
        }
       ]
      },
-     "caption": "4 แม่พิมพ์ 6 คู่ → ~26%",
-     "ttsCleanTh": "และเทียบสี่แม่พิมพ์ต้องเทียบหกคู่ จะสูงถึงราวยี่สิบหกเปอร์เซ็นต์",
-     "displayScriptTh": "4 แม่พิมพ์ 6 คู่ → ~26%\nFour molds need six pairs, pushing the risk to about twenty six percent.",
-     "enReference": "Four molds need six pairs, pushing the risk to about twenty six percent."
+     "caption": "4 แม่พิมพ์ 6 คู่ → ~26.5%",
+     "ttsCleanTh": "และเทียบสี่แม่พิมพ์ต้องเทียบหกคู่ จะสูงถึงราวยี่สิบหกจุดห้าเปอร์เซ็นต์",
+     "displayScriptTh": "4 แม่พิมพ์ 6 คู่ → ~26.5%\nFour molds need six pairs, pushing the risk to about twenty six and a half percent.",
+     "enReference": "Four molds need six pairs, pushing the risk to about twenty six and a half percent."
     },
     {
      "index": 4,
