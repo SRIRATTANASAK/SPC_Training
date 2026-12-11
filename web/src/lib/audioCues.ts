@@ -3,6 +3,8 @@
  * Used by SeekBar to render cue ticks and by visual components for audioTime sync.
  */
 
+import { stepCueRatios } from './audioCueTimes';
+
 /** Cue times in seconds (from word-timing / component code) */
 export const AUDIO_CUES_SECONDS: Record<string, readonly number[]> = {
   // FishboneDiagram.tsx BONES[].triggerSec
@@ -21,13 +23,30 @@ export const AUDIO_CUES_RATIOS: Record<string, readonly number[]> = {
  * Returns normalized cue positions (0..1) for a given screenId and audio duration.
  */
 export function getAudioCueRatios(screenId: string, duration: number): number[] {
+  const out: number[] = [];
   const ratioCues = AUDIO_CUES_RATIOS[screenId];
   if (ratioCues) {
-    return ratioCues.filter((r) => r > 0 && r < 1);
+    for (const r of ratioCues) {
+      if (r > 0 && r < 1) out.push(r);
+    }
   }
   const secCues = AUDIO_CUES_SECONDS[screenId];
   if (secCues && Number.isFinite(duration) && duration > 0) {
-    return secCues.map((t) => t / duration).filter((r) => r > 0 && r < 1);
+    for (const t of secCues) {
+      const r = t / duration;
+      if (r > 0 && r < 1) out.push(r);
+    }
   }
-  return [];
+  for (const r of stepCueRatios(screenId, duration)) {
+    if (r > 0 && r < 1) out.push(r);
+  }
+  if (out.length <= 1) return out;
+  out.sort((a, b) => a - b);
+  const deduped: number[] = [out[0]];
+  for (let i = 1; i < out.length; i++) {
+    if (out[i] - deduped[deduped.length - 1] > 1e-6) {
+      deduped.push(out[i]);
+    }
+  }
+  return deduped;
 }

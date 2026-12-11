@@ -73,6 +73,7 @@ import { withBase } from '../../lib/base';
 interface Props {
   assetIds: string[];
   screenId: string;
+  step?: number;
 }
 
 const MODULE2_VISUAL_MAP: Record<string, { Component: React.FC; caption: string }> = {
@@ -365,7 +366,7 @@ const M1L1_S02_HOTSPOTS = [
   },
 ];
 
-export const AssetViewer: React.FC<Props> = ({ assetIds, screenId }) => {
+export const AssetViewer: React.FC<Props> = ({ assetIds, screenId, step }) => {
   const [activeHotspot, setActiveHotspot] = useState<number | null>(null);
 
   if (!assetIds || assetIds.length === 0) return null;
@@ -542,30 +543,30 @@ export const AssetViewer: React.FC<Props> = ({ assetIds, screenId }) => {
 
         if (MODULE3_VISUAL_MAP[id]) {
           const { Component, caption } = MODULE3_VISUAL_MAP[id];
-          return <Component key={id} caption={caption} />;
+          return <Component key={id} caption={caption} step={step} />;
         }
 
         if (MODULE7_VISUAL_MAP[id]) {
           const { Component, caption } = MODULE7_VISUAL_MAP[id];
-          return <Component key={id} caption={caption} />;
+          return <Component key={id} caption={caption} step={step} />;
         }
 
         if (MODULE8_VISUAL_MAP[id]) {
           const { Component, caption } = MODULE8_VISUAL_MAP[id];
-          return <Component key={id} caption={caption} />;
+          return <Component key={id} caption={caption} step={step} />;
         }
         if (MODULE9_VISUAL_MAP[id]) {
           const { Component, caption } = MODULE9_VISUAL_MAP[id];
-          return <Component key={id} caption={caption} />;
+          return <Component key={id} caption={caption} step={step} />;
         }
         if (MODULE10_VISUAL_MAP[id]) {
           const { Component, caption } = MODULE10_VISUAL_MAP[id];
-          return <Component key={id} caption={caption} />;
+          return <Component key={id} caption={caption} step={step} />;
         }
 
         if (MODULE5_VISUAL_MAP[id] || MODULE6_VISUAL_MAP[id]) {
           const { Component, caption } = MODULE5_VISUAL_MAP[id] ?? MODULE6_VISUAL_MAP[id];
-          return <Component key={id} caption={caption} />;
+          return <Component key={id} caption={caption} step={step} />;
         }
 
         if (MODULE2_VISUAL_MAP[id] || MODULE4_VISUAL_MAP[id]) {

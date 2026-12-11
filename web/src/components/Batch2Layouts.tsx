@@ -76,12 +76,16 @@ export const splitTop = (s: string, sep: string): string[] => {
   parts.push(cur);
   return parts.map((p) => p.trim()).filter(Boolean);
 };
+const StepContext = React.createContext<number | undefined>(undefined);
 const Md: React.FC<{ text: string; className?: string }> = ({ text, className }) => <InlineMarkdown text={text} className={className} />;
-const Asset: React.FC<{ screen: ScreenItem; ids?: string[]; className?: string }> = ({ screen, ids, className = '' }) => (
-  <div className={`min-w-0 ${className}`}>
-    <AssetViewer assetIds={ids ?? screen.assetIds} screenId={screen.screenId} />
-  </div>
-);
+const Asset: React.FC<{ screen: ScreenItem; ids?: string[]; className?: string }> = ({ screen, ids, className = '' }) => {
+  const step = React.useContext(StepContext);
+  return (
+    <div className={`min-w-0 ${className}`}>
+      <AssetViewer assetIds={ids ?? screen.assetIds} screenId={screen.screenId} step={step} />
+    </div>
+  );
+};
 const displayBlock = (md: string) => {
   const m = md.match(/\$\$[\s\S]*?\$\$/);
   return m ? m[0] : '';
@@ -436,41 +440,44 @@ const AssetOnly: React.FC<{ screen: ScreenItem }> = ({ screen }) => (
   </div>
 );
 
-export const Batch2Layout: React.FC<{ screen: ScreenItem; markdown: string }> = ({ screen, markdown }) => {
-  switch (screen.screenId) {
-    case 'M3L4-S07':
-      return <WorkshopSolution screen={screen} md={markdown} />;
-    case 'M3L4-S08':
-      return <BridgeSummary screen={screen} md={markdown} />;
-    case 'M4L1-S02':
-      return <VoiceDefinition screen={screen} md={markdown} tone="sky" />;
-    case 'M4L1-S03':
-      return <VoiceDefinition screen={screen} md={markdown} tone="rose" />;
-    case 'M4L1-S04':
-      return <QuadrantMatrix md={markdown} />;
-    case 'M4L2-S01':
-      return <SpecAnatomy screen={screen} md={markdown} />;
-    case 'M4L2-S02':
-      return <SpecSides md={markdown} />;
-    case 'M4L2-S04':
-      return <LabPage md={markdown}><VopInsideVocExplorer /></LabPage>;
-    case 'M4L3-S01':
-      return <CpPage screen={screen} md={markdown} />;
-    case 'M4L3-S02':
-      return <CpkPage screen={screen} md={markdown} />;
-    case 'M4L3-S03':
-      return <SigmaPage md={markdown} />;
-    case 'M4L3-S04':
-      return <PpPage screen={screen} md={markdown} />;
-    case 'M4L3-S06':
-      return <WorkedPage screen={screen} md={markdown} />;
-    case 'M4L3-S07':
-      return <LabPage md={markdown}><CpVsCpkPlayground /></LabPage>;
-    case 'M4L4-S01':
-    case 'M4L4-S02':
-    case 'M4L4-S04':
-      return <AssetOnly screen={screen} />;
-    default:
-      return null;
-  }
+export const Batch2Layout: React.FC<{ screen: ScreenItem; markdown: string; step?: number }> = ({ screen, markdown, step }) => {
+  const render = () => {
+    switch (screen.screenId) {
+      case 'M3L4-S07':
+        return <WorkshopSolution screen={screen} md={markdown} />;
+      case 'M3L4-S08':
+        return <BridgeSummary screen={screen} md={markdown} />;
+      case 'M4L1-S02':
+        return <VoiceDefinition screen={screen} md={markdown} tone="sky" />;
+      case 'M4L1-S03':
+        return <VoiceDefinition screen={screen} md={markdown} tone="rose" />;
+      case 'M4L1-S04':
+        return <QuadrantMatrix md={markdown} />;
+      case 'M4L2-S01':
+        return <SpecAnatomy screen={screen} md={markdown} />;
+      case 'M4L2-S02':
+        return <SpecSides md={markdown} />;
+      case 'M4L2-S04':
+        return <LabPage md={markdown}><VopInsideVocExplorer /></LabPage>;
+      case 'M4L3-S01':
+        return <CpPage screen={screen} md={markdown} />;
+      case 'M4L3-S02':
+        return <CpkPage screen={screen} md={markdown} />;
+      case 'M4L3-S03':
+        return <SigmaPage md={markdown} />;
+      case 'M4L3-S04':
+        return <PpPage screen={screen} md={markdown} />;
+      case 'M4L3-S06':
+        return <WorkedPage screen={screen} md={markdown} />;
+      case 'M4L3-S07':
+        return <LabPage md={markdown}><CpVsCpkPlayground /></LabPage>;
+      case 'M4L4-S01':
+      case 'M4L4-S02':
+      case 'M4L4-S04':
+        return <AssetOnly screen={screen} />;
+      default:
+        return null;
+    }
+  };
+  return <StepContext.Provider value={step}>{render()}</StepContext.Provider>;
 };

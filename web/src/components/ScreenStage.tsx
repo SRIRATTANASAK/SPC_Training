@@ -22,6 +22,7 @@ import { AudioPlayerBar } from './AudioPlayerBar';
 const STAGE_W = 1280;
 const STAGE_H = 720;
 import { withBase } from '../lib/base';
+import { stepAt } from '../lib/audioCueTimes';
 import { ScenePlayer } from './scenes/ScenePlayer';
 import { plainTitle } from '../lib/title';
 import {
@@ -298,6 +299,7 @@ export const ScreenStage: React.FC<Props> = ({ screen, moduleData }) => {
   const [audioDuration, setAudioDuration] = useState(0);
   const [audioPlaying, setAudioPlaying] = useState(false);
   const [sceneCaptions, setSceneCaptions] = useState(true);
+  const activeStep = stepAt(screen.screenId, audioTime);
 
   const hasVisibleAsset = useMemo(
     () => (screen.assetIds ?? []).some((id) => VISIBLE_ASSET_IDS.has(id)),
@@ -581,7 +583,7 @@ export const ScreenStage: React.FC<Props> = ({ screen, moduleData }) => {
               <ScenePlayer scenes={screen.scenes} time={audioTime} playing={audioPlaying} showCaptions={sceneCaptions} />
             ) : screen.screenId === 'M1L1-S01' ? (
               <div className="flex h-full flex-col items-center justify-center gap-4 w-full max-w-6xl mx-auto">
-                <AssetViewer assetIds={screen.assetIds} screenId={screen.screenId} />
+                <AssetViewer assetIds={screen.assetIds} screenId={screen.screenId} step={activeStep} />
                 <div className="w-full max-w-5xl xl:max-w-6xl rounded-2xl border border-slate-200 bg-slate-50/90 px-6 py-4 text-center text-sm sm:text-base leading-relaxed text-slate-800 shadow-sm transition-all">
                   พื้นฐานสถิติสำหรับงานวิศวกรรมการผลิต ในโรงงานอุตสาหกรรม ไม่ว่าเครื่องจักรจะใหม่แค่ไหน
                   หรือช่างจะเก่งเพียงใด ไม่มีกระบวนการผลิตไหนที่ทำชิ้นงานออกมาได้เท่ากันเป๊ะร้อยเปอร์เซ็นต์ทุกชิ้น
@@ -592,7 +594,7 @@ export const ScreenStage: React.FC<Props> = ({ screen, moduleData }) => {
             ) : screen.screenId === 'M1L1-S02' ? (
               <div className="flex h-full flex-col items-center justify-start gap-3 w-full max-w-5xl xl:max-w-6xl mx-auto pt-0 sm:pt-1">
                 <div className="w-full max-w-3xl lg:max-w-4xl">
-                  <AssetViewer assetIds={screen.assetIds} screenId={screen.screenId} />
+                  <AssetViewer assetIds={screen.assetIds} screenId={screen.screenId} step={activeStep} />
                 </div>
                 {/* 3x3 Comparison Table: Dimension vs Gut Feeling vs Data-Driven */}
                 <div className="w-full max-w-3xl lg:max-w-4xl">
@@ -656,7 +658,7 @@ export const ScreenStage: React.FC<Props> = ({ screen, moduleData }) => {
                 return (
                   <div className="mx-auto flex w-full max-w-xl flex-col justify-start gap-3">
                     <div className="w-full min-w-0">
-                      <AssetViewer assetIds={screen.assetIds} screenId={screen.screenId} />
+                      <AssetViewer assetIds={screen.assetIds} screenId={screen.screenId} step={activeStep} />
                     </div>
                     {req && (
                       <div data-exam-requirement="" className="w-full rounded-lg border-2 border-amber-400 bg-amber-50 px-3 py-2 text-center text-sm font-bold text-amber-950">
@@ -1522,7 +1524,7 @@ export const ScreenStage: React.FC<Props> = ({ screen, moduleData }) => {
               </div>
             ) : currentSlide.kind === 'visual-content' ? (
               BATCH2_LAYOUT_SCREENS.has(screen.screenId) ? (
-                <Batch2Layout screen={screen} markdown={cleanMarkdown} />
+                <Batch2Layout screen={screen} markdown={cleanMarkdown} step={activeStep} />
               ) : screen.screenId === 'M1L3-S01' ? (
                 <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 items-start w-full">
                   <div className="flex flex-col justify-start">
@@ -1671,7 +1673,7 @@ export const ScreenStage: React.FC<Props> = ({ screen, moduleData }) => {
                     </div>
                   )}
                   <div className="flex min-h-0 w-full flex-1 flex-col">
-                    <AssetViewer assetIds={screen.assetIds} screenId={screen.screenId} />
+                    <AssetViewer assetIds={screen.assetIds} screenId={screen.screenId} step={activeStep} />
                   </div>
                 </div>
               ) : screen.screenId === 'M1L4-S01' ? (
@@ -1772,13 +1774,13 @@ export const ScreenStage: React.FC<Props> = ({ screen, moduleData }) => {
                     </div>
                   )}
                   <div className="flex min-h-0 w-full flex-1 flex-col">
-                    <AssetViewer assetIds={screen.assetIds} screenId={screen.screenId} />
+                    <AssetViewer assetIds={screen.assetIds} screenId={screen.screenId} step={activeStep} />
                   </div>
                 </div>
               ) : screen.screenId === 'M2L2-S04' ? (
                 <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch w-full">
                   <div className="lg:col-span-6 flex flex-col [&>div]:h-full [&_figure]:h-full [&_figure]:flex [&_figure]:flex-col [&_figure]:justify-between [&_figure>div]:flex-1">
-                    <AssetViewer assetIds={screen.assetIds} screenId={screen.screenId} />
+                    <AssetViewer assetIds={screen.assetIds} screenId={screen.screenId} step={activeStep} />
                   </div>
                   <div className="lg:col-span-6 flex flex-col justify-between rounded-xl border border-slate-200 bg-slate-50/60 p-3 [&_div.my-2\.5]:!my-1 [&_th]:!px-2.5 [&_th]:!py-1.5 [&_th]:!text-xs [&_td]:!px-2.5 [&_td]:!py-1 [&_td]:!text-xs [&_td]:!leading-snug [&_p]:!mb-0.5 [&_ul]:!my-0.5 [&_li]:!text-xs [&_li]:!leading-snug">
                     {cleanMarkdown && <MarkdownContent markdown={cleanMarkdown} />}
@@ -1827,7 +1829,7 @@ export const ScreenStage: React.FC<Props> = ({ screen, moduleData }) => {
               ) : screen.screenId === 'M2L4-S07' ? (
                 <div className="flex flex-col gap-4 w-full">
                   <div className="w-full">
-                    <AssetViewer assetIds={screen.assetIds} screenId={screen.screenId} />
+                    <AssetViewer assetIds={screen.assetIds} screenId={screen.screenId} step={activeStep} />
                   </div>
                   {cleanMarkdown && (
                     <div className="w-full">
@@ -1838,7 +1840,7 @@ export const ScreenStage: React.FC<Props> = ({ screen, moduleData }) => {
               ) : STACKED_VISUAL_SCREENS.has(screen.screenId) && hasVisibleAsset ? (
                 <div className="flex w-full flex-col justify-start gap-4">
                   <div className="w-full min-w-0">
-                    <AssetViewer assetIds={screen.assetIds} screenId={screen.screenId} />
+                    <AssetViewer assetIds={screen.assetIds} screenId={screen.screenId} step={activeStep} />
                   </div>
                   {cleanMarkdown && (
                     <div className="w-full min-w-0">
@@ -1856,7 +1858,7 @@ export const ScreenStage: React.FC<Props> = ({ screen, moduleData }) => {
                 >
                   {hasVisibleAsset && (
                     <div className={cleanMarkdown ? 'lg:col-span-5' : 'w-full h-full min-h-0 flex flex-col'}>
-                      <AssetViewer assetIds={screen.assetIds} screenId={screen.screenId} />
+                      <AssetViewer assetIds={screen.assetIds} screenId={screen.screenId} step={activeStep} />
                     </div>
                   )}
                   {cleanMarkdown && (
