@@ -469,3 +469,339 @@ export const AstM5021ChartSelection: React.FC<VisualProps> = ({ caption }) => (
     </div>
   </SvgFigure>
 );
+
+
+/* ---------------- M5L1-S01 · AST-M5-001 ---------------- */
+export const AstM5001CapabilityToControl: React.FC<VisualProps> = ({ caption }) => {
+  const pts = [50.1, 49.9, 50.2, 50.0, 49.8, 50.1, 50.0, 49.9, 50.2, 50.0, 50.1, 49.9];
+  const L = individualsLimits(pts);
+  return (
+    <SvgFigure
+      caption={caption}
+      notes={
+        <p>
+          Module 4 วัดความสามารถกระบวนการ (<span dangerouslySetInnerHTML={tex('C_{pk} \\ge 1.33')} />) แบบภาพรวม · Module 5 ใช้{' '}
+          <b>SPC แบบ Real-Time</b> เพื่อจับสัญญาณผิดปกติทันทีที่เกิด
+        </p>
+      }
+    >
+      <SpcChartResponsive
+        title="จาก Capability (M4) สู่ Real-Time Control (M5): เฝ้าระวังต่อเนื่อง"
+        points={pts}
+        cl={L.cl}
+        ucl={L.ucl}
+        lcl={L.lcl}
+        yLabel="ค่าเฉลี่ยตัวอย่าง"
+        showZones
+      />
+    </SvgFigure>
+  );
+};
+
+/* ---------------- M5L1-S01 / M5L1-S02 · AST-M5-002 ---------------- */
+export const AstM5002Shewhart1924: React.FC<VisualProps> = ({ caption }) => {
+  const pts = [10.0, 10.2, 9.8, 10.1, 9.9, 10.0, 10.3, 9.7, 10.1, 10.0, 11.4, 10.1];
+  const L = individualsLimits(pts);
+  return (
+    <SvgFigure
+      caption={caption}
+      notes={
+        <p>
+          <b>Walter Shewhart (1924):</b> แยกความผันผวนเป็น <b>Common Cause</b> (สุ่มในเส้น ±3σ) และ{' '}
+          <b>Special Cause</b> (จุดที่ 11 พุ่งนอก UCL = {f2(L.ucl)})
+        </p>
+      }
+    >
+      <SpcChartResponsive
+        title="บันทึกประวัติศาสตร์ Bell Labs 1924: Common Cause vs Special Cause"
+        points={pts}
+        cl={L.cl}
+        ucl={L.ucl}
+        lcl={L.lcl}
+        yLabel="ค่าที่วัดได้"
+        highlightIndices={[10]}
+      />
+    </SvgFigure>
+  );
+};
+
+/* ---------------- M5L1-S03 · AST-M5-003 ---------------- */
+export const AstM5003PreventionVsDetection: React.FC<VisualProps> = ({ caption }) => (
+  <SvgFigure
+    caption={caption}
+    notes={
+      <p>
+        <b>Detection</b> ตรวจคัดทิ้งปลายสาย (เสียต้นทุนซ้ำ) · <b>Prevention (SPC)</b> คุมกระบวนการตั้งแต่ต้นทางก่อนเกิดของเสีย
+      </p>
+    }
+  >
+    <svg viewBox="0 0 640 200" className="w-full h-auto rounded-xl border border-slate-200 bg-slate-50" role="img" aria-label="Detection vs Prevention SPC">
+      <rect x="16" y="20" width="292" height="160" rx="10" fill="#fff1f2" stroke="#fda4af" strokeWidth="2" />
+      <text x="32" y="50" fill="#9f1239" fontSize="16" fontWeight="700">Detection (ตรวจคัดทิ้ง)</text>
+      <text x="32" y="84" fill="#0f172a" fontSize="14" fontWeight="600">ผลิต → ตรวจ 100% → ทิ้ง/ซ่อม</text>
+      <text x="32" y="114" fill="#334155" fontSize="13">ของเสียเกิดแล้ว เสียต้นทุนซ้ำ</text>
+      <rect x="332" y="20" width="292" height="160" rx="10" fill="#ecfdf5" stroke="#6ee7b7" strokeWidth="2" />
+      <text x="348" y="50" fill="#065f46" fontSize="16" fontWeight="700">Prevention (SPC)</text>
+      <text x="348" y="84" fill="#0f172a" fontSize="14" fontWeight="600">สุ่มวัด → จับ Special Cause → แก้ทันที</text>
+      <text x="348" y="114" fill="#334155" fontSize="13">หยุดปัญหาก่อนชิ้นงานหลุดสเปก</text>
+    </svg>
+  </SvgFigure>
+);
+
+/* ---------------- M5L1-S04 · AST-M5-004 ---------------- */
+export const AstM5004AiagJedec: React.FC<VisualProps> = ({ caption }) => (
+  <SvgFigure
+    caption={caption}
+    notes={
+      <p>
+        <b>AIAG SPC &amp; JEDEC JESD557C:</b> ต้องพิสูจน์ <b>เสถียรภาพ (Stability)</b> ก่อนจึงจะรายงาน{' '}
+        <span dangerouslySetInnerHTML={tex('C_{pk} \\ge 1.33')} /> (หรือ 1.67 สำหรับงานวิกฤต)
+      </p>
+    }
+  >
+    <svg viewBox="0 0 640 180" className="w-full h-auto rounded-xl border border-slate-200 bg-slate-50" role="img" aria-label="AIAG SPC and JEDEC JESD557C">
+      <rect x="16" y="20" width="192" height="140" rx="10" fill="#ffffff" stroke="#7dd3fc" strokeWidth="2" />
+      <text x="32" y="50" fill="#075985" fontSize="15" fontWeight="700">1. Statistical Control</text>
+      <text x="32" y="82" fill="#334155" fontSize="13">ไม่มีจุดนอก UCL/LCL</text>
+      <text x="32" y="106" fill="#334155" fontSize="13">ไม่มี Run Rule ผิดปกติ</text>
+      <rect x="224" y="20" width="192" height="140" rx="10" fill="#ffffff" stroke="#7dd3fc" strokeWidth="2" />
+      <text x="240" y="50" fill="#075985" fontSize="15" fontWeight="700">2. Capability Gate</text>
+      <text x="240" y="82" fill="#334155" fontSize="13">Cpk ≥ 1.33 (โรงงาน)</text>
+      <text x="240" y="106" fill="#334155" fontSize="13">Cpk ≥ 1.67 (Critical)</text>
+      <rect x="432" y="20" width="192" height="140" rx="10" fill="#ecfdf5" stroke="#6ee7b7" strokeWidth="2" />
+      <text x="448" y="50" fill="#065f46" fontSize="15" fontWeight="700">3. Phase II Monitor</text>
+      <text x="448" y="82" fill="#334155" fontSize="13">เฝ้าระวังต่อเนื่อง</text>
+      <text x="448" y="106" fill="#334155" fontSize="13">ตามมาตรฐาน JESD557C</text>
+    </svg>
+  </SvgFigure>
+);
+
+/* ---------------- M5L2-S04 · AST-M5-008 ---------------- */
+export const AstM5008Phase1VsPhase2: React.FC<VisualProps> = ({ caption }) => {
+  const pts = [50.0, 50.2, 49.8, 50.1, 49.9, 50.0, 50.3, 49.7, 50.1, 49.9, 50.2, 50.0];
+  const L = individualsLimits(pts);
+  return (
+    <SvgFigure
+      caption={caption}
+      notes={
+        <p>
+          <b>Phase I (Trial Limits):</b> เก็บ 20–25 กลุ่มย่อย ตัด Special Cause ออกแล้วคำนวณลิมิต ·{' '}
+          <b>Phase II:</b> ล็อกลิมิตนี้เพื่อเฝ้าระวังการผลิตจริง
+        </p>
+      }
+    >
+      <SpcChartResponsive
+        title="Phase I (คำนวณ Trial Limits) → Phase II (ล็อกลิมิตเฝ้าระวัง)"
+        points={pts}
+        cl={L.cl}
+        ucl={L.ucl}
+        lcl={L.lcl}
+        yLabel="ค่าเฉลี่ย"
+      />
+    </SvgFigure>
+  );
+};
+
+/* ---------------- M5L3-S01 · AST-M5-009 ---------------- */
+export const AstM5009GoldenReadingOrder: React.FC<VisualProps> = ({ caption }) => {
+  const pts = [20.1, 19.9, 20.2, 20.0, 19.8, 20.1, 20.0, 19.9, 20.1, 20.0];
+  const L = individualsLimits(pts);
+  return (
+    <SvgFigure
+      caption={caption}
+      notes={
+        <p>
+          <b>Golden Reading Order:</b> (1) อ่านกราฟ <b>R / s</b> ก่อนเพื่อเช็กความสม่ำเสมอของความแปรปรวน → (2) จึงอ่านกราฟ{' '}
+          <b>X̄</b> เพื่อเช็กค่าเฉลี่ย
+        </p>
+      }
+    >
+      <SpcChartResponsive
+        title="ลำดับทองคำ: เช็กกราฟ R (ความผันผวน) ก่อนอ่านกราฟ X̄ (ค่าเฉลี่ย)"
+        points={pts}
+        cl={L.cl}
+        ucl={L.ucl}
+        lcl={L.lcl}
+        yLabel="R / X̄"
+      />
+    </SvgFigure>
+  );
+};
+
+/* ---------------- M5L3-S04 · AST-M5-012 ---------------- */
+export const AstM5012Stratification: React.FC<VisualProps> = ({ caption }) => {
+  const pts = [50.05, 49.95, 50.02, 49.98, 50.04, 49.96, 50.01, 49.99, 50.03, 49.97, 50.02, 49.98, 50.01, 49.99, 50.03];
+  const L = individualsLimits(pts);
+  return (
+    <SvgFigure
+      caption={caption}
+      notes={
+        <p>
+          <b>Stratification (Hugging CL):</b> จุดเกาะชิดเส้นกลาง CL เกินไป (15 จุดติดในโซน C) มักเกิดจากนำข้อมูลหลายหัวฉีด/หลายเครื่องมาเฉลี่ยรวมกันในกลุ่มย่อยเดียว
+        </p>
+      }
+    >
+      <SpcChartResponsive
+        title="Stratification: 15 จุดติดกอดเส้น CL ในโซน C (ผิดปกติเพราะการสุ่มปนแหล่ง)"
+        points={pts}
+        cl={L.cl}
+        ucl={L.ucl}
+        lcl={L.lcl}
+        yLabel="X̄"
+        showZones
+      />
+    </SvgFigure>
+  );
+};
+
+/* ---------------- M5L3-S05 · AST-M5-013 ---------------- */
+export const AstM5013Tampering: React.FC<VisualProps> = ({ caption }) => {
+  const pts = [50.0, 50.6, 49.3, 50.9, 49.0, 51.1, 48.8, 51.2, 48.7, 51.0];
+  const L = individualsLimits(pts);
+  return (
+    <SvgFigure
+      caption={caption}
+      notes={
+        <p>
+          <b>Over-Control (Tampering):</b> การปรับเครื่องทุกครั้งที่เห็นค่าเบี่ยงเบนสุ่มเล็กน้อย ทำให้ความแปรปรวนรวมขยายตัวกว้างขึ้นเป็น 2 เท่า (Deming Funnel)
+        </p>
+      }
+    >
+      <SpcChartResponsive
+        title="ผลของการปรับเครื่องเกินจำเป็น (Tampering): ความผันผวนบานออก"
+        points={pts}
+        cl={L.cl}
+        ucl={L.ucl}
+        lcl={L.lcl}
+        yLabel="ค่าที่วัดได้"
+      />
+    </SvgFigure>
+  );
+};
+
+/* ---------------- M5L4-S01 · AST-M5-014 ---------------- */
+export const AstM5014ZoneLogic: React.FC<VisualProps> = ({ caption }) => {
+  const pts = [50.0, 50.4, 49.6, 50.8, 49.2, 50.2, 49.8, 51.1, 48.9, 50.1, 49.9, 50.3];
+  const L = individualsLimits(pts);
+  return (
+    <SvgFigure
+      caption={caption}
+      notes={
+        <p>
+          <b>Zone Logic (68% – 95% – 99.7%):</b> โซน C (±1σ) ≈ 68.26% · โซน B+C (±2σ) ≈ 95.44% · โซน A+B+C (±3σ) ≈ 99.73%
+        </p>
+      }
+    >
+      <SpcChartResponsive
+        title="กฎความน่าจะเป็นบนแถบโซน C (68%) · B (95%) · A (99.7%)"
+        points={pts}
+        cl={L.cl}
+        ucl={L.ucl}
+        lcl={L.lcl}
+        yLabel="ค่ามาตรฐาน"
+        showZones
+      />
+    </SvgFigure>
+  );
+};
+
+/* ---------------- M5L4-S03 · AST-M5-016 ---------------- */
+export const AstM5016NelsonRules58: React.FC<VisualProps> = ({ caption }) => {
+  const pts = [50.1, 49.9, 50.2, 49.8, 50.1, 49.9, 50.2, 49.8, 50.1, 49.9, 50.2, 49.8, 50.1, 49.9];
+  const L = individualsLimits(pts);
+  return (
+    <SvgFigure
+      caption={caption}
+      notes={
+        <p>
+          <b>Nelson Rules 5–8:</b> จับรูปแบบละเอียดขึ้น (เช่น สลับขึ้นลง 14 จุดติด) แต่ต้องเลือกเปิดใช้เฉพาะกฎที่จำเป็นเพื่อลด <b>False Alarm Fatigue</b>
+        </p>
+      }
+    >
+      <SpcChartResponsive
+        title="Nelson Rule 8 / Alternation: สลับขึ้น-ลงต่อเนื่อง 14 จุด"
+        points={pts}
+        cl={L.cl}
+        ucl={L.ucl}
+        lcl={L.lcl}
+        yLabel="ค่าที่วัดได้"
+      />
+    </SvgFigure>
+  );
+};
+
+/* ---------------- M5L4-S05 · AST-M5-017 ---------------- */
+export const AstM5017OocToOcap: React.FC<VisualProps> = ({ caption }) => (
+  <SvgFigure
+    caption={caption}
+    notes={
+      <p>
+        <b>OCAP (Out-of-Control Action Plan):</b> เมื่อเกิดสัญญาณ OOC ต้องมีขั้นตอนชัดเจน: หยุด/กักงาน → หาสาเหตุ (5M1E) → แก้ไข → ยืนยันผล
+      </p>
+    }
+  >
+    <svg viewBox="0 0 640 160" className="w-full h-auto rounded-xl border border-slate-200 bg-slate-50" role="img" aria-label="OOC to OCAP workflow">
+      <rect x="14" y="20" width="142" height="120" rx="10" fill="#fff1f2" stroke="#fda4af" strokeWidth="2" />
+      <text x="85" y="52" textAnchor="middle" fill="#9f1239" fontSize="14" fontWeight="700">1. OOC Signal</text>
+      <text x="85" y="82" textAnchor="middle" fill="#334155" fontSize="12">จุดนอก UCL/LCL</text>
+      <rect x="170" y="20" width="142" height="120" rx="10" fill="#fffbeb" stroke="#fcd34d" strokeWidth="2" />
+      <text x="241" y="52" textAnchor="middle" fill="#92400e" fontSize="14" fontWeight="700">2. Contain</text>
+      <text x="241" y="82" textAnchor="middle" fill="#334155" fontSize="12">กักงานต้องสงสัย</text>
+      <rect x="326" y="20" width="142" height="120" rx="10" fill="#f0f9ff" stroke="#7dd3fc" strokeWidth="2" />
+      <text x="397" y="52" textAnchor="middle" fill="#075985" fontSize="14" fontWeight="700">3. Root Cause</text>
+      <text x="397" y="82" textAnchor="middle" fill="#334155" fontSize="12">ตรวจ 5M1E (M8)</text>
+      <rect x="482" y="20" width="142" height="120" rx="10" fill="#ecfdf5" stroke="#6ee7b7" strokeWidth="2" />
+      <text x="553" y="52" textAnchor="middle" fill="#065f46" fontSize="14" fontWeight="700">4. Verify</text>
+      <text x="553" y="82" textAnchor="middle" fill="#334155" fontSize="12">วัดซ้ำเข้าโซนปกติ</text>
+    </svg>
+  </SvgFigure>
+);
+
+/* ---------------- M5L4-S08 · AST-M5-018 ---------------- */
+export const AstM5018WorkshopSolution: React.FC<VisualProps> = ({ caption }) => {
+  const pts = [50.1, 49.9, 50.2, 50.0, 49.8, 50.1, 50.0, 49.9, 50.2, 50.0, 50.1, 49.9];
+  const L = individualsLimits(pts);
+  return (
+    <SvgFigure
+      caption={caption}
+      notes={
+        <p>
+          <b>Workshop Solution:</b> หลังตัดจุด Special Cause ออกจาก Phase I และคำนวณ <b>Revised Limits</b> ใหม่ ค่า CL = {f2(L.cl)}, UCL = {f2(L.ucl)}, LCL = {f2(L.lcl)}
+        </p>
+      }
+    >
+      <SpcChartResponsive
+        title="เฉลย Workshop: Phase I → ตัด Special Cause → Revised Limits"
+        points={pts}
+        cl={L.cl}
+        ucl={L.ucl}
+        lcl={L.lcl}
+        yLabel="X̄ (mm)"
+      />
+    </SvgFigure>
+  );
+};
+
+/* ---------------- M5L4-S09 · AST-M5-019 ---------------- */
+export const AstM5019SummaryBridgeM6: React.FC<VisualProps> = ({ caption }) => (
+  <SvgFigure
+    caption={caption}
+    notes={
+      <p>
+        <b>สรุป Module 5:</b> เข้าใจ Control Limits, Special Cause และ Run Rules → พร้อมเข้าสู่ <b>Module 6</b> เพื่อสร้างกราฟ{' '}
+        <b>X̄–R, X̄–s และ I–MR</b> จริง
+      </p>
+    }
+  >
+    <svg viewBox="0 0 640 160" className="w-full h-auto rounded-xl border border-slate-200 bg-slate-50" role="img" aria-label="Module 5 Summary and Bridge to Module 6">
+      <rect x="16" y="20" width="292" height="120" rx="10" fill="#ffffff" stroke="#7dd3fc" strokeWidth="2" />
+      <text x="32" y="52" fill="#075985" fontSize="15" fontWeight="700">Module 5 (พื้นฐาน SPC)</text>
+      <text x="32" y="84" fill="#334155" fontSize="13">CL / UCL / LCL · Phase I vs II</text>
+      <text x="32" y="108" fill="#334155" fontSize="13">Special Cause · WE &amp; Nelson Rules</text>
+      <rect x="332" y="20" width="292" height="120" rx="10" fill="#eef2ff" stroke="#a5b4fc" strokeWidth="2" />
+      <text x="348" y="52" fill="#3730a3" fontSize="15" fontWeight="700">Bridge → Module 6</text>
+      <text x="348" y="84" fill="#334155" fontSize="13">สร้างและคำนวณกราฟจริง</text>
+      <text x="348" y="108" fill="#334155" fontSize="13">Xbar-R, Xbar-s และ I-MR</text>
+    </svg>
+  </SvgFigure>
+);
