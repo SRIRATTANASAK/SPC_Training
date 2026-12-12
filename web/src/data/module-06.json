@@ -443,7 +443,7 @@
       "voiceover": {
         "audioId": "AUD-M6L3-S03",
         "audioFile": "/audio/module-06/AUD-M6L3-S03.mp3",
-        "duration": "45 sec",
+        "duration": "32 sec",
         "displayScriptTh": "ระวัง 5 ความผิดพลาดยอดฮิตในโรงงานจริง ทั้งแอบจับข้อมูล `n=1` มายัดเป็น Subgroup `5` ชิ้น, ใช้ `R` Chart กับ `n=20`, ใช้ `np` หรือ `c` ทั้งที่ยอดตรวจรายวันไม่เท่ากัน, นับจุดตำหนิหลายจุดต่อชิ้นแต่ใส่ลง `np` หรือ `p` Chart จนค่าอาจเกิน `100%` ทั้งที่ต้องใช้ `c` หรือ `u` Chart, และข้อเสียดายที่สุดคือ มีเวอร์เนียร์วัดตัวเลขได้ละเอียด แต่กลับบันทึกแค่ Pass/Fail ลง `p` Chart จนเสียความไวในการเตือนภัย!",
         "ttsCleanTh": "ระวัง 5 ความผิดพลาดยอดฮิตในโรงงานจริง, ทั้งแอบจับข้อมูล เอ็น เท่ากับ 1 มายัดเป็น ซับกรุ๊ป 5 ชิ้น ใช้ อาร์ ชาร์ท กับ เอ็น เท่ากับ 20 ใช้ เอ็นพี หรือ ซี ทั้งที่ยอดตรวจรายวันไม่เท่ากัน นับจุดตำหนิหลายจุดต่อชิ้น แต่จับไปใส่ เอ็นพี ชาร์ท หรือ พี ชาร์ท จนค่าอาจเกินหนึ่งร้อยเปอร์เซ็นต์ ทั้งที่ต้องใช้ ซี ชาร์ท หรือ ยู ชาร์ท และข้อเสียดายที่สุดคือ มีเวอร์เนียร์วัดตัวเลขได้ละเอียด แต่กลับบันทึกแค่ พาส เฟล ลง พี ชาร์ท จนเสียความไวในการเตือนภัย",
         "enReference": "Avoid five classic factory traps: grouping single-reading data, using R charts when n exceeds 10, applying np or c charts on varying sample sizes, counting multiple defects per unit on np or p charts instead of c or u charts, which can push the total past 100 percent, and discarding continuous measurements into binary pass-fail counts."
