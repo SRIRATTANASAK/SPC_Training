@@ -184,7 +184,7 @@
         "duration": "20 sec",
         "displayScriptTh": "ทดสอบความเข้าใจเรื่อง OCAP และการจัดการเบื้องต้น จำนวน 2 ข้อ",
         "ttsCleanTh": "ทดสอบความเข้าใจเรื่อง โอแค็ป และการจัดการเบื้องต้น จำนวน 2 ข้อ",
-        "enReference": "Answer two quick check questions on the five-gate OCAP workflow and containment rules. ---"
+        "enReference": "Answer two quick check questions on the five-gate OCAP workflow and containment rules."
       },
       "prevScreenId": "M8L1-S05",
       "nextScreenId": "M8L2-S01"
@@ -336,7 +336,7 @@
         "duration": "20 sec",
         "displayScriptTh": "เช็คความเข้าใจเรื่องการใช้ 7 QC Tools ร่วมกับ SPC จำนวน 2 ข้อ",
         "ttsCleanTh": "เช็คความเข้าใจเรื่องการใช้ เซเว่น คิวซี ทูลส์ ร่วมกับ เอสพีซี จำนวน 2 ข้อ",
-        "enReference": "Complete two knowledge check questions on combining the 7 QC tools with SPC. ---"
+        "enReference": "Complete two knowledge check questions on combining the 7 QC tools with SPC."
       },
       "prevScreenId": "M8L2-S06",
       "nextScreenId": "M8L3-S01"
@@ -466,7 +466,7 @@
         "duration": "20 sec",
         "displayScriptTh": "ทดสอบความเข้าใจเรื่อง Root Cause Analysis และ Poka-Yoke จำนวน 2 ข้อ",
         "ttsCleanTh": "ทดสอบความเข้าใจเรื่อง รูท คอส อะนาไลซิส และ โปกะโยเกะ จำนวน 2 ข้อ",
-        "enReference": "Answer two review questions on 3-legged 5 Why, fault trees, and Poka-Yoke hierarchy. ---"
+        "enReference": "Answer two review questions on 3-legged 5 Why, fault trees, and Poka-Yoke hierarchy."
       },
       "prevScreenId": "M8L3-S05",
       "nextScreenId": "M8L4-S01"
@@ -662,7 +662,7 @@
         "duration": "20 sec",
         "displayScriptTh": "พร้อมแล้วเริ่มทำแบบทดสอบปลาย Module 8 จำนวน 20 ข้อ เกณฑ์ผ่าน 80 เปอร์เซ็นต์ สู้ๆ !",
         "ttsCleanTh": "พร้อมแล้วเริ่มทำแบบทดสอบปลาย โมดูล 8 จำนวน 20 ข้อ เกณฑ์ผ่าน 80 เปอร์เซ็นต์ สู้ๆ",
-        "enReference": "Begin the 20-question Module 8 Final Assessment. Score at least 80 percent to advance to Module 9. ---"
+        "enReference": "Begin the 20-question Module 8 Final Assessment. Score at least 80 percent to advance to Module 9."
       },
       "prevScreenId": "M8L4-S08",
       "nextScreenId": null

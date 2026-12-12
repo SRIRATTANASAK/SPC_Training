@@ -228,7 +228,7 @@
         "duration": "20 sec",
         "displayScriptTh": "ทบทวนความรู้เรื่อง `I-MR`, $\\bar{X}$-$R$ และ $\\bar{X}$-$S$ Chart ด้วยคำถาม 2 ข้อ",
         "ttsCleanTh": "ทบทวนความรู้เรื่อง ไอ เอ็มอาร์ เอ็กซ์บาร์ อาร์ และ เอ็กซ์บาร์ เอส ชาร์ท ด้วยคำถาม 2 ข้อ",
-        "enReference": "Complete two quick review questions on selecting variable control charts. ---"
+        "enReference": "Complete two quick review questions on selecting variable control charts."
       },
       "prevScreenId": "M6L1-S07",
       "nextScreenId": "M6L2-S01"
@@ -380,7 +380,7 @@
         "duration": "20 sec",
         "displayScriptTh": "เช็คความเข้าใจเรื่อง Defective vs Defect และกราฟ `p, np, c, u` จำนวน 2 ข้อ",
         "ttsCleanTh": "เช็คความเข้าใจเรื่อง ดีเฟกทีฟ กับ ดีเฟกต์ และกราฟ พี เอ็นพี ซี ยู จำนวน 2 ข้อ",
-        "enReference": "Answer two check questions on defective versus defect classification and attribute control charts. ---"
+        "enReference": "Answer two check questions on defective versus defect classification and attribute control charts."
       },
       "prevScreenId": "M6L2-S06",
       "nextScreenId": "M6L3-S01"
@@ -444,9 +444,9 @@
         "audioId": "AUD-M6L3-S03",
         "audioFile": "/audio/module-06/AUD-M6L3-S03.mp3",
         "duration": "45 sec",
-        "displayScriptTh": "ระวัง 5 ความผิดพลาดยอดฮิตในโรงงานจริง ทั้งแอบจับข้อมูล `n=1` มายัดเป็น Subgroup `5` ชิ้น, ใช้ `R` Chart กับ `n=20`, ใช้ `np` หรือ `c` ทั้งที่ยอดตรวจรายวันไม่เท่ากัน, และข้อเสียดายที่สุดคือ มีเวอร์เนียร์วัดตัวเลขได้ละเอียด แต่กลับบันทึกแค่ Pass/Fail ลง `p` Chart จนเสียความไวในการเตือนภัย!",
-        "ttsCleanTh": "ระวัง 5 ความผิดพลาดยอดฮิตในโรงงานจริง, ทั้งแอบจับข้อมูล เอ็น เท่ากับ 1 มายัดเป็น ซับกรุ๊ป 5 ชิ้น ใช้ อาร์ ชาร์ท กับ เอ็น เท่ากับ 20 ใช้ เอ็นพี หรือ ซี ทั้งที่ยอดตรวจรายวันไม่เท่ากัน และข้อเสียดายที่สุดคือ มีเวอร์เนียร์วัดตัวเลขได้ละเอียด แต่กลับบันทึกแค่ พาส เฟล ลง พี ชาร์ท จนเสียความไวในการเตือนภัย",
-        "enReference": "Avoid five classic factory traps: grouping single-reading data, using R charts when n exceeds 10, applying np or c charts on varying sample sizes, and discarding continuous measurements into binary pass-fail counts."
+        "displayScriptTh": "ระวัง 5 ความผิดพลาดยอดฮิตในโรงงานจริง ทั้งแอบจับข้อมูล `n=1` มายัดเป็น Subgroup `5` ชิ้น, ใช้ `R` Chart กับ `n=20`, ใช้ `np` หรือ `c` ทั้งที่ยอดตรวจรายวันไม่เท่ากัน, นับจุดตำหนิหลายจุดต่อชิ้นแต่ใส่ลง `np` หรือ `p` Chart จนค่าอาจเกิน `100%` ทั้งที่ต้องใช้ `c` หรือ `u` Chart, และข้อเสียดายที่สุดคือ มีเวอร์เนียร์วัดตัวเลขได้ละเอียด แต่กลับบันทึกแค่ Pass/Fail ลง `p` Chart จนเสียความไวในการเตือนภัย!",
+        "ttsCleanTh": "ระวัง 5 ความผิดพลาดยอดฮิตในโรงงานจริง, ทั้งแอบจับข้อมูล เอ็น เท่ากับ 1 มายัดเป็น ซับกรุ๊ป 5 ชิ้น ใช้ อาร์ ชาร์ท กับ เอ็น เท่ากับ 20 ใช้ เอ็นพี หรือ ซี ทั้งที่ยอดตรวจรายวันไม่เท่ากัน นับจุดตำหนิหลายจุดต่อชิ้น แต่จับไปใส่ เอ็นพี ชาร์ท หรือ พี ชาร์ท จนค่าอาจเกินหนึ่งร้อยเปอร์เซ็นต์ ทั้งที่ต้องใช้ ซี ชาร์ท หรือ ยู ชาร์ท และข้อเสียดายที่สุดคือ มีเวอร์เนียร์วัดตัวเลขได้ละเอียด แต่กลับบันทึกแค่ พาส เฟล ลง พี ชาร์ท จนเสียความไวในการเตือนภัย",
+        "enReference": "Avoid five classic factory traps: grouping single-reading data, using R charts when n exceeds 10, applying np or c charts on varying sample sizes, counting multiple defects per unit on np or p charts instead of c or u charts, which can push the total past 100 percent, and discarding continuous measurements into binary pass-fail counts."
       },
       "prevScreenId": "M6L3-S02",
       "nextScreenId": "M6L3-S04"
@@ -488,7 +488,7 @@
         "duration": "20 sec",
         "displayScriptTh": "ทดสอบการตัดสินใจเลือก Control Chart จากสถานการณ์จริง 2 ข้อ",
         "ttsCleanTh": "ทดสอบการตัดสินใจเลือก คอนโทรล ชาร์ท จากสถานการณ์จริง 2 ข้อ",
-        "enReference": "Answer two check questions applying the control chart selection matrix and avoiding common traps. ---"
+        "enReference": "Answer two check questions applying the control chart selection matrix and avoiding common traps."
       },
       "prevScreenId": "M6L3-S04",
       "nextScreenId": "M6L4-S01"
@@ -662,7 +662,7 @@
         "duration": "20 sec",
         "displayScriptTh": "ทำแบบทดสอบประมวลผล Module 6 จำนวน 20 ข้อให้ผ่าน 80 เปอร์เซ็นต์ เพื่อปลดล็อก Module 7 ได้เลย!",
         "ttsCleanTh": "ทำแบบทดสอบประมวลผล โมดูล 6 จำนวน 20 ข้อให้ผ่าน 80 เปอร์เซ็นต์ เพื่อปลดล็อก โมดูล 7 ได้เลย",
-        "enReference": "Complete the 20-question Module 6 assessment with 80% or higher to advance to Module 7. ---"
+        "enReference": "Complete the 20-question Module 6 assessment with 80% or higher to advance to Module 7."
       },
       "prevScreenId": "M6L4-S07",
       "nextScreenId": null

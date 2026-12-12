@@ -244,7 +244,7 @@ def parse_voiceover(text: str, module_slug: str) -> dict[str, dict[str, str]]:
 
         def extract_field(label: str) -> str:
             fm = re.search(
-                rf"\*\*{re.escape(label)}:\*\*\s*\n(.*?)(?=\n-\s+\*\*|\n###|\n##|\Z)",
+                rf"\*\*{re.escape(label)}:\*\*\s*\n(.*?)(?=\n-\s+\*\*|\n---[ \t]*(?:\n|\Z)|\n###|\n##|\Z)",
                 block,
                 re.S,
             )

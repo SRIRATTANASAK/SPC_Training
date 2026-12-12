@@ -48,8 +48,6 @@
 - **EN Reference:**  
   Answer two review questions on why MSA precedes SPC and the 10-to-1 resolution rule.
 
----
-
 ## LESSON M9-L2: Gage R&R (`Repeatability`, `Reproducibility`, `%GRR`, `ndc`)
 
 ### AUD-M9L2-S01 (40 sec) — Repeatability (`EV`) vs Reproducibility (`AV`)
@@ -132,8 +130,6 @@
 - **EN Reference:**  
   Complete two review questions on Gage R&R methods, destructive studies, and special appraiser cases.
 
----
-
 ## LESSON M9-L3: `Bias`, `Linearity` & `Stability`
 
 ### AUD-M9L3-S01 (35 sec) — Accuracy vs Precision
@@ -183,8 +179,6 @@
   เช็คความเข้าใจเรื่อง ไบแอส ลิเนียริตี้ และ สเตบิลิตี้ จำนวน 2 ข้อ
 - **EN Reference:**  
   Answer two quick check questions on Bias, Linearity, and Stability.
-
----
 
 ## LESSON M9-L4: Gage R&R Report Workshop & Bridge to Module 10
 
@@ -259,8 +253,6 @@
   พร้อมแล้วเริ่มทำแบบทดสอบปลาย โมดูล 9 จำนวน 20 ข้อ เกณฑ์ผ่าน 80 เปอร์เซ็นต์ สู้ๆ
 - **EN Reference:**  
   Begin the 20-question Module 9 Final Assessment. Score at least 80 percent to unlock Module 10.
-
----
 
 ## Pronunciation Guide (คู่มือออกเสียงคำศัพท์เทคนิค Module 9 สำหรับ Thai TTS / นักพากย์)
 

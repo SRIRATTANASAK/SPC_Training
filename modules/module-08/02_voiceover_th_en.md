@@ -56,8 +56,6 @@
 - **EN Reference:**  
   Answer two quick check questions on the five-gate OCAP workflow and containment rules.
 
----
-
 ## LESSON M8-L2: SPC + 7 QC Tools
 
 ### AUD-M8L2-S01 (35 sec) — Control Chart Tells When, 7 QC Tools Tell Why
@@ -116,8 +114,6 @@
 - **EN Reference:**  
   Complete two knowledge check questions on combining the 7 QC tools with SPC.
 
----
-
 ## LESSON M8-L3: Deep Root Cause Analysis (`5 Why`, `Is/Is-Not`, `FTA` & `Poka-Yoke`)
 
 ### AUD-M8L3-S01 (40 sec) — Direct vs Root vs Systemic Cause
@@ -167,8 +163,6 @@
   ทดสอบความเข้าใจเรื่อง รูท คอส อะนาไลซิส และ โปกะโยเกะ จำนวน 2 ข้อ
 - **EN Reference:**  
   Answer two review questions on 3-legged 5 Why, fault trees, and Poka-Yoke hierarchy.
-
----
 
 ## LESSON M8-L4: `PDCA / Kaizen / DMAIC / 8D` & Production Workshop
 
@@ -243,8 +237,6 @@
   พร้อมแล้วเริ่มทำแบบทดสอบปลาย โมดูล 8 จำนวน 20 ข้อ เกณฑ์ผ่าน 80 เปอร์เซ็นต์ สู้ๆ
 - **EN Reference:**  
   Begin the 20-question Module 8 Final Assessment. Score at least 80 percent to advance to Module 9.
-
----
 
 ## Pronunciation Guide (คู่มือออกเสียงคำศัพท์เทคนิค Module 8 สำหรับ Thai TTS / นักพากย์)
 

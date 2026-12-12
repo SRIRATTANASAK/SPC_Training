@@ -37,7 +37,7 @@
 - **TTS Clean Script (TH):**  
   ทำไมผู้บริหารถึงให้ความสำคัญกับสถิติ, คำตอบอยู่ที่ ซีโอพีคิว หรือ คอสต์ ออฟ พัวร์ ควอลิตี้ ต้นทุนความสูญเสียจากคุณภาพต่ำ, ของเสียที่เราเห็นชัดๆ คือ งานทิ้ง สแครป หรืองานซ่อม รีเวิร์ค, แต่มันยังมีต้นทุนที่ซ่อนอยู่ใต้น้ำ เช่น ค่าแรงคัดแยก ซอร์ตติ้ง เครื่องจักรเสียโอกาสผลิต ค่าเคลมลูกค้า และความน่าเชื่อถือที่เสียไป, ลองดูแบบจำลองในหน้าถัดไปของโรงงานหนึ่ง เพื่อดูว่าโรงงานจะอยู่ในสภาวะแบบไหน เมื่อมีการสูญเสียเกิดขึ้น
 - **EN Reference:**  
-  Cost of Poor Quality includes visible scrap and rework, plus hidden costs like sorting labor, lost capacity, warranty claims, and customer dissatisfaction. Let's look at the model of a factory on the next page to see how the factory's operating condition changes when losses occur
+  Cost of Poor Quality includes visible scrap and rework, plus hidden costs like sorting labor, lost capacity, warranty claims, and customer dissatisfaction. Let's look at the model of a factory on the next page to see how the factory's operating condition changes when losses occur.
 
 ### AUD-M1L1-S04 (37 sec) — Factory Examples & 5M1E Variation Sources
 - **Display Script (TH):**  
@@ -53,7 +53,7 @@
 - **TTS Clean Script (TH):**  
   และนี่คือหัวใจของ สแตทิสติคอล ทิงกิ้ง หรือการคิดเชิงสถิติ, สถิติช่วยให้เราแปลงข้อมูลดิบเป็นข้อมูลที่มีความหมาย, และทำให้วิศวกรแยกแยะและสามารถเข้าใจในกระบวนการได้ว่าความแปรปรวนแบบไหนคือความแปรปรวนปะกะติของเครื่องจักร และแบบไหนคือความผิดปะกะติที่ต้องรีบหยุดเช็ค เพื่อไม่ให้ปรับเครื่องมั่วจนกระบวนการยิ่งแกว่ง
 - **EN Reference:**  
-  Statistical Thinking helps us transform raw data into meaningful information. It enables engineers to understand process behavior and distinguish between normal process variation, which is inherent in the process, and abnormal variation that signals a problem requiring immediate investigation. This helps prevent unnecessary machine adjustments that can actually increase variation and make the process less stable
+  Statistical Thinking helps us transform raw data into meaningful information. It enables engineers to understand process behavior and distinguish between normal process variation, which is inherent in the process, and abnormal variation that signals a problem requiring immediate investigation. This helps prevent unnecessary machine adjustments that can actually increase variation and make the process less stable.
 
 ### AUD-M1L1-S06 (12 sec) — Lesson 1 Knowledge Check
 - **Display Script (TH):**  
@@ -62,8 +62,6 @@
   ก่อนจะไปบทต่อไป มาลองเช็คความเข้าใจสั้นๆ 2 ข้อเกี่ยวกับ สแตทิสติคอล ทิงกิ้ง และ ซีโอพีคิว กัน เลือกคำตอบที่คิดว่าใช่ที่สุดแล้วกดส่งคำตอบได้เลย
 - **EN Reference:**  
   Let us check your understanding of Statistical Thinking and COPQ with two quick questions before moving to Lesson 2.
-
----
 
 ## LESSON M1-L2: Types of Data & Measurement Scales
 
@@ -118,8 +116,6 @@
   สรุปสั้นๆ ก่อนเลือกใช้กราฟหรือ คอนโทรล ชาร์ท ในบทหลังๆ, ให้ถามตัวเองเสมอว่า ข้อมูลนี้วัดค่าได้แบบ แวริเอเบิล หรือนับเอาแบบ แอททริบิวต์, ลองตอบคำถามทบทวน 2 ข้อเพื่อไปต่อ
 - **EN Reference:**  
   Before choosing any statistical tool or control chart, always identify whether your data are variable or attribute. Complete the two check questions to unlock Lesson 3.
-
----
 
 ## LESSON M1-L3: Descriptive Statistics
 
@@ -178,8 +174,6 @@
   ทดสอบความเข้าใจสถิติเชิงพรรณนา 3 ข้อ เรื่องค่ากลางและการกระจายของข้อมูล, อ่านโจทย์ให้ดีว่าถามนิยาม การคำนวณ หรือการเปรียบเทียบและแปลความ
 - **EN Reference:**  
   This 3-question descriptive statistics check covers measures of center and spread — read each question carefully: definition, calculation, or comparison and interpretation.
-
----
 
 ## LESSON M1-L4: Data Visualization & Final Assessment
 

@@ -48,8 +48,6 @@
 - **EN Reference:**  
   Answer two quick review questions on Shewhart's SPC philosophy and prevention.
 
----
-
 ## LESSON M5-L2: Control Chart Principle
 
 ### AUD-M5L2-S01 (35 sec) — Anatomy of a Control Chart
@@ -99,8 +97,6 @@
   ทบทวนความเข้าใจเรื่อง คอนโทรล ลิมิต สเปก ลิมิต และ เฟส 1 ถึง 2 ด้วยคำถาม 2 ข้อ
 - **EN Reference:**  
   Answer two quick check questions on control chart limits and Phase 1 versus Phase 2.
-
----
 
 ## LESSON M5-L3: Stability Assessment
 
@@ -160,8 +156,6 @@
 - **EN Reference:**  
   Answer two check questions on stability assessment and chart signatures.
 
----
-
 ## LESSON M5-L4: Western Electric Rules, Nelson Rules & Workshop
 
 ### AUD-M5L4-S01 (35 sec) — Zone Logic Behind Run Rules
@@ -186,7 +180,7 @@
 - **TTS Clean Script (TH):**  
   นอกจากนี้ยังมี เนลสัน รูลส์ ที่จับ เทรนด์ 6 จุดเรียง ฟันปลา 14 จุดสลับขึ้นลง เกาะกลาง 15 จุด และ หนีตรงกลาง 8 จุด, แต่ระวัง ถ้าใช้ รูล 1 อย่างเดียวจะเกิด ฟอลส์ อะลาร์ม แค่ทุก 370 จุด ถ้าเปิดชุด เวสเทิร์น อิเล็กทริก 4 กฎ ซึ่งใช้ 8 จุด ฟอลส์ อะลาร์ม จะถี่ขึ้นเป็นประมาณทุก 91 จุด และยิ่งเปิดกฎมากกว่านี้ยิ่งถี่ จนช่างหน้างานชินชาต่อสัญญาณเตือน
 - **EN Reference:**  
-  Nelson rules add trends, alternating waves, and hugging patterns. The four Western Electric rules (with the eight-point rule) already cut the average run length to false alarm from 370 to about 91 points; enabling more rules makes false alarms even more frequent.
+  Nelson rules add trends, alternating waves, hugging patterns, and mixtures. The four Western Electric rules (with the eight-point rule) already cut the average run length to false alarm from 370 to about 91 points; enabling more rules makes false alarms even more frequent.
 
 ### AUD-M5L4-S04 (55 sec) — Smart SPC Rule Selection: Mandatory Rules, Zero-Bounds & Engineering Judgement
 - **Display Script (TH):**  
@@ -243,8 +237,6 @@
   ทำแบบทดสอบประมวลผล โมดูล 5 จำนวน 20 ข้อให้ผ่าน 80 เปอร์เซ็นต์ เพื่อก้าวสู่ โมดูล 6 ได้เลย
 - **EN Reference:**  
   Complete the 20-question Module 5 exam with 80% or higher to advance to Module 6.
-
----
 
 ## Pronunciation Guide (คำอ่านทับศัพท์เพิ่มเติมสำหรับ Module 5)
 | คำศัพท์ | คำอ่านที่แนะนำ |

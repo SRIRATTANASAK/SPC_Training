@@ -14,7 +14,7 @@
 - **TTS Clean Script (TH):**  
   จากโมดูลที่แล้ว เรารู้ว่าการสุ่มช่วยประหยัดเวลาและค่าใช้จ่าย แต่ถ้าเก็บข้อมูลผิดวิธี ข้อมูลที่ได้จะหลอกเราทั้งไลน์ ในโมดูลนี้ เราเรียนสี่เรื่องต่อกัน เริ่มจากการออกแบบการเก็บข้อมูล การหาช่วงความเชื่อมั่น การทดสอบสมมติฐาน และปิดท้ายด้วยการลงมือทดสอบจริง
 - **EN Reference:**  
-  From Module 2 we know sampling saves time and cost — but the wrong collection method gives data that lies to the whole line. This module covers four topics in order: study design, then confidence intervals, then hypothesis testing.
+  From Module 2 we know sampling saves time and cost — but the wrong collection method gives data that lies to the whole line. This module covers four topics in order: study design, then confidence intervals, then hypothesis testing, and finally hands-on testing.
 
 ### AUD-M3L1-S02 (32 sec) — Three Steps of Data Collection for SPC
 - **Display Script (TH):**  
@@ -55,8 +55,6 @@
   ลองตอบสี่ข้อนี้เพื่อเช็กความเข้าใจเรื่องการสุ่มและลำดับการเก็บข้อมูล
 - **EN Reference:**  
   Answer these four check questions on sampling strategy and data collection order before moving to Lesson 2.
-
----
 
 ## LESSON M3-L2: Confidence Interval
 
@@ -99,8 +97,6 @@
   เช็กความเข้าใจเรื่อง ช่วงความเชื่อมั่น และ มาร์จิน ออฟ เออร์เรอร์ ด้วยคำถาม สองข้อ
 - **EN Reference:**  
   Complete these two check questions on confidence intervals and margin of error.
-
----
 
 ## LESSON M3-L3: Hypothesis Testing
 
@@ -159,8 +155,6 @@
   ทดสอบความเข้าใจเรื่องสมมติฐาน อัลฟ่า เบต้า และ พาวเวอร์ สามข้อ
 - **EN Reference:**  
   Answer these three check questions on hypothesis testing, errors, power, and p-values.
-
----
 
 ## LESSON M3-L4: Practical Tests & Machine A vs B Workshop
 

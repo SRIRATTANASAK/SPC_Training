@@ -38,7 +38,7 @@
 - **TTS Clean Script (TH):**  
   เมื่อนำความเสถียรมาประกบกับความสามารถ เราจะได้ 4 สถานะของโรงงาน, ช่องที่เราอยากอยู่คือ เสถียรและเก่งพอ หรือ ไอเดียล สเตท, ถ้าเสถียรแต่กว้างเกินสเปก จะผลิตของเสียอย่างสม่ำเสมอ ต้องแก้ที่ระบบ, แต่ถ้าไม่เสถียร ต่อให้วันนี้โชคดีไม่หลุดสเปก พรุ่งนี้ก็หลุดได้ทุกเมื่อ ต้องแก้ความเสถียรก่อนเสมอ
 - **EN Reference:**  
-  Combining stability and capability yields four states. Only a stable, capable process is ideal; an unstable process must always be stabilized before claiming capability.
+  Combining stability and capability yields four states: stable and capable, stable and incapable, unstable and capable, and unstable and incapable. Only a stable and capable process is ideal; a stable yet incapable process produces predictable scrap and needs system improvement, while any unstable process must always be stabilized before claiming capability.
 
 ### AUD-M4L1-S05 (20 sec) — Lesson 1 Knowledge Check
 - **Display Script (TH):**  
@@ -47,8 +47,6 @@
   เช็คความเข้าใจเรื่อง วีโอพี กับ วีโอซี และสถานะ 4 ช่องด้วยคำถาม 2 ข้อ
 - **EN Reference:**  
   Complete these two check questions on Voice of Process versus Voice of Customer.
-
----
 
 ## LESSON M4-L2: Specification vs Process
 
@@ -91,8 +89,6 @@
   ทบทวนความเข้าใจเรื่องสเปก 1 ด้าน 2 ด้าน และเส้นควบคุมทั้ง 3 ชนิด ด้วยคำถาม 2 ข้อ
 - **EN Reference:**  
   Answer two quick questions on specification types and process limits.
-
----
 
 ## LESSON M4-L3: Process Capability Indices (Cp, Cpk, Pp, Ppk)
 
@@ -168,8 +164,6 @@
 - **EN Reference:**  
   Answer three check questions on capability indices before reviewing AIAG/VDA requirements and JEDEC JESD557C.
 
----
-
 ## LESSON M4-L4: AIAG/VDA & JEDEC JESD557C + Workshop (เกณฑ์ผ่าน Cpk: เกณฑ์ของโรงงาน)
 
 ### AUD-M4L4-S01 (35 sec) — 3 Prerequisite Gates
@@ -235,8 +229,6 @@
   ยินดีด้วย ตอนนี้คุณเชื่อม วีโอพี วีโอซี ซีพี ซีพีเค พีพี พีพีเค และมาตรฐาน เอไอเอจี กับ เจเด็ค ได้ครบถ้วนแล้ว, ทำแบบทดสอบ 20 ข้อให้ผ่าน 80 เปอร์เซ็นต์ แล้วไปเข้าสู่หัวใจหลักใน โมดูล 5 เรื่อง เอสพีซี คอนเซปต์ กัน
 - **EN Reference:**  
   Congratulations! Complete the 20-question final exam with 80% or higher to advance into Module 5: SPC Concept and Methodology.
-
----
 
 ## Pronunciation Guide (คำอ่านทับศัพท์เพิ่มเติมสำหรับ Module 4)
 | คำศัพท์ | คำอ่านที่แนะนำ |

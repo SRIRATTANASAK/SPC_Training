@@ -56,8 +56,6 @@
 - **EN Reference:**  
   Answer two quick check questions on the SPC roadmap, CTQ selection, and rational subgrouping.
 
----
-
 ## LESSON M7-L2: SPC Across 4 Core Manufacturing Processes
 
 ### AUD-M7L2-S01 (40 sec) — Machining Processes
@@ -108,8 +106,6 @@
 - **EN Reference:**  
   Answer two check questions covering machining, assembly, injection molding, and stamping SPC setups.
 
----
-
 ## LESSON M7-L3: Process Monitoring, Reaction Plan & Escalation
 
 ### AUD-M7L3-S01 (35 sec) — No Wallpaper SPC
@@ -151,8 +147,6 @@
   เช็คความเข้าใจเรื่อง รีแอคชั่น แพลน และระบบ เอสคาเลชั่น 3 ระดับ จำนวน 2 ข้อ
 - **EN Reference:**  
   Answer two review questions on real-time plotting, actionable reaction plans, and escalation tiers.
-
----
 
 ## LESSON M7-L4: Layered Process Audit (LPA) & Control Plan Workshop
 
@@ -227,8 +221,6 @@
   ทำแบบทดสอบประมวลผล โมดูล 7 จำนวน 20 ข้อให้ผ่าน 80 เปอร์เซ็นต์ เพื่อก้าวสู่ โมดูล 8 ได้เลย
 - **EN Reference:**  
   Pass the 20-question Module 7 exam with 80% or better to unlock Module 8.
-
----
 
 ## Pronunciation Guide (คำอ่านทับศัพท์เพิ่มเติมสำหรับ Module 7)
 | คำศัพท์ | คำอ่านที่แนะนำ |

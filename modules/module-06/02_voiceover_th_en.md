@@ -72,8 +72,6 @@
 - **EN Reference:**  
   Complete two quick review questions on selecting variable control charts.
 
----
-
 ## LESSON M6-L2: Attribute Control Charts
 
 ### AUD-M6L2-S01 (35 sec) — Attribute Chart Role
@@ -132,8 +130,6 @@
 - **EN Reference:**  
   Answer two check questions on defective versus defect classification and attribute control charts.
 
----
-
 ## LESSON M6-L3: Control Chart Selection Matrix
 
 ### AUD-M6L3-S01 (40 sec) — Master 3-Step Decision Tree
@@ -154,11 +150,11 @@
 
 ### AUD-M6L3-S03 (45 sec) — Top 5 Chart Selection Mistakes
 - **Display Script (TH):**  
-  ระวัง 5 ความผิดพลาดยอดฮิตในโรงงานจริง [PAUSE-1] [ANIM: top5_mistakes] ทั้งแอบจับข้อมูล `n=1` มายัดเป็น Subgroup `5` ชิ้น, ใช้ `R` Chart กับ `n=20`, ใช้ `np` หรือ `c` ทั้งที่ยอดตรวจรายวันไม่เท่ากัน, และข้อเสียดายที่สุดคือ **มีเวอร์เนียร์วัดตัวเลขได้ละเอียด แต่กลับบันทึกแค่ Pass/Fail ลง `p` Chart จนเสียความไวในการเตือนภัย!**
+  ระวัง 5 ความผิดพลาดยอดฮิตในโรงงานจริง [PAUSE-1] [ANIM: top5_mistakes] ทั้งแอบจับข้อมูล `n=1` มายัดเป็น Subgroup `5` ชิ้น, ใช้ `R` Chart กับ `n=20`, ใช้ `np` หรือ `c` ทั้งที่ยอดตรวจรายวันไม่เท่ากัน, นับจุดตำหนิหลายจุดต่อชิ้นแต่ใส่ลง `np` หรือ `p` Chart จนค่าอาจเกิน `100%` ทั้งที่ต้องใช้ `c` หรือ `u` Chart, และข้อเสียดายที่สุดคือ **มีเวอร์เนียร์วัดตัวเลขได้ละเอียด แต่กลับบันทึกแค่ Pass/Fail ลง `p` Chart จนเสียความไวในการเตือนภัย!**
 - **TTS Clean Script (TH):**  
-  ระวัง 5 ความผิดพลาดยอดฮิตในโรงงานจริง, ทั้งแอบจับข้อมูล เอ็น เท่ากับ 1 มายัดเป็น ซับกรุ๊ป 5 ชิ้น ใช้ อาร์ ชาร์ท กับ เอ็น เท่ากับ 20 ใช้ เอ็นพี หรือ ซี ทั้งที่ยอดตรวจรายวันไม่เท่ากัน และข้อเสียดายที่สุดคือ มีเวอร์เนียร์วัดตัวเลขได้ละเอียด แต่กลับบันทึกแค่ พาส เฟล ลง พี ชาร์ท จนเสียความไวในการเตือนภัย
+  ระวัง 5 ความผิดพลาดยอดฮิตในโรงงานจริง, ทั้งแอบจับข้อมูล เอ็น เท่ากับ 1 มายัดเป็น ซับกรุ๊ป 5 ชิ้น ใช้ อาร์ ชาร์ท กับ เอ็น เท่ากับ 20 ใช้ เอ็นพี หรือ ซี ทั้งที่ยอดตรวจรายวันไม่เท่ากัน นับจุดตำหนิหลายจุดต่อชิ้น แต่จับไปใส่ เอ็นพี ชาร์ท หรือ พี ชาร์ท จนค่าอาจเกินหนึ่งร้อยเปอร์เซ็นต์ ทั้งที่ต้องใช้ ซี ชาร์ท หรือ ยู ชาร์ท และข้อเสียดายที่สุดคือ มีเวอร์เนียร์วัดตัวเลขได้ละเอียด แต่กลับบันทึกแค่ พาส เฟล ลง พี ชาร์ท จนเสียความไวในการเตือนภัย
 - **EN Reference:**  
-  Avoid five classic factory traps: grouping single-reading data, using R charts when n exceeds 10, applying np or c charts on varying sample sizes, and discarding continuous measurements into binary pass-fail counts.
+  Avoid five classic factory traps: grouping single-reading data, using R charts when n exceeds 10, applying np or c charts on varying sample sizes, counting multiple defects per unit on np or p charts instead of c or u charts, which can push the total past 100 percent, and discarding continuous measurements into binary pass-fail counts.
 
 ### AUD-M6L3-S04 (30 sec) — Interactive Chart Selection Wizard
 - **Display Script (TH):**  
@@ -175,8 +171,6 @@
   ทดสอบการตัดสินใจเลือก คอนโทรล ชาร์ท จากสถานการณ์จริง 2 ข้อ
 - **EN Reference:**  
   Answer two check questions applying the control chart selection matrix and avoiding common traps.
-
----
 
 ## LESSON M6-L4: Workshop — 10 Real Factory Scenarios & Calculation
 
@@ -243,8 +237,6 @@
   ทำแบบทดสอบประมวลผล โมดูล 6 จำนวน 20 ข้อให้ผ่าน 80 เปอร์เซ็นต์ เพื่อปลดล็อก โมดูล 7 ได้เลย
 - **EN Reference:**  
   Complete the 20-question Module 6 assessment with 80% or higher to advance to Module 7.
-
----
 
 ## Pronunciation Guide (คำอ่านทับศัพท์เพิ่มเติมสำหรับ Module 6)
 | คำศัพท์ | คำอ่านที่แนะนำ |

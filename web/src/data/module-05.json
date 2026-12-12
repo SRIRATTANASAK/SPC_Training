@@ -162,7 +162,7 @@
         "duration": "20 sec",
         "displayScriptTh": "เช็คความเข้าใจเรื่องแนวคิด Walter Shewhart และการป้องกันด้วย SPC จำนวน 2 ข้อ",
         "ttsCleanTh": "เช็คความเข้าใจเรื่องแนวคิด วอลเตอร์ ชูฮาร์ท และการป้องกันด้วย เอสพีซี จำนวน 2 ข้อ",
-        "enReference": "Answer two quick review questions on Shewhart's SPC philosophy and prevention. ---"
+        "enReference": "Answer two quick review questions on Shewhart's SPC philosophy and prevention."
       },
       "prevScreenId": "M5L1-S04",
       "nextScreenId": "M5L2-S01"
@@ -293,7 +293,7 @@
         "duration": "20 sec",
         "displayScriptTh": "ทบทวนความเข้าใจเรื่อง Control Limit, Spec Limit และ Phase 1–2 ด้วยคำถาม 2 ข้อ",
         "ttsCleanTh": "ทบทวนความเข้าใจเรื่อง คอนโทรล ลิมิต สเปก ลิมิต และ เฟส 1 ถึง 2 ด้วยคำถาม 2 ข้อ",
-        "enReference": "Answer two quick check questions on control chart limits and Phase 1 versus Phase 2. ---"
+        "enReference": "Answer two quick check questions on control chart limits and Phase 1 versus Phase 2."
       },
       "prevScreenId": "M5L2-S05",
       "nextScreenId": "M5L3-S01"
@@ -445,7 +445,7 @@
         "duration": "20 sec",
         "displayScriptTh": "ทบทวนความเข้าใจเรื่องการอ่าน R Chart และรูปทรง Special Cause ด้วยคำถาม 2 ข้อ",
         "ttsCleanTh": "ทบทวนความเข้าใจเรื่องการอ่าน อาร์ ชาร์ท และรูปทรง สเปเชียล คอส ด้วยคำถาม 2 ข้อ",
-        "enReference": "Answer two check questions on stability assessment and chart signatures. ---"
+        "enReference": "Answer two check questions on stability assessment and chart signatures."
       },
       "prevScreenId": "M5L3-S06",
       "nextScreenId": "M5L4-S01"
@@ -511,7 +511,7 @@
         "duration": "50 sec",
         "displayScriptTh": "นอกจากนี้ยังมี Nelson Rules ที่จับ Trend 6 จุดเรียง, ฟันปลา 14 จุดสลับขึ้นลง, เกาะกลาง 15 จุด, และ หนีตรงกลาง 8 จุด แต่ระวัง! ถ้าใช้ Rule 1 อย่างเดียวจะเกิด False Alarm แค่ทุก 370 จุด ถ้าเปิดชุด Western Electric 4 กฎ (ชุดที่ใช้ 8 จุด) False Alarm จะถี่ขึ้นเป็นประมาณทุก 91 จุด และยิ่งเปิดกฎมากกว่านี้ยิ่งถี่ จนช่างหน้างานชินชาต่อสัญญาณเตือน!",
         "ttsCleanTh": "นอกจากนี้ยังมี เนลสัน รูลส์ ที่จับ เทรนด์ 6 จุดเรียง ฟันปลา 14 จุดสลับขึ้นลง เกาะกลาง 15 จุด และ หนีตรงกลาง 8 จุด, แต่ระวัง ถ้าใช้ รูล 1 อย่างเดียวจะเกิด ฟอลส์ อะลาร์ม แค่ทุก 370 จุด ถ้าเปิดชุด เวสเทิร์น อิเล็กทริก 4 กฎ ซึ่งใช้ 8 จุด ฟอลส์ อะลาร์ม จะถี่ขึ้นเป็นประมาณทุก 91 จุด และยิ่งเปิดกฎมากกว่านี้ยิ่งถี่ จนช่างหน้างานชินชาต่อสัญญาณเตือน",
-        "enReference": "Nelson rules add trends, alternating waves, and hugging patterns. The four Western Electric rules (with the eight-point rule) already cut the average run length to false alarm from 370 to about 91 points; enabling more rules makes false alarms even more frequent."
+        "enReference": "Nelson rules add trends, alternating waves, hugging patterns, and mixtures. The four Western Electric rules (with the eight-point rule) already cut the average run length to false alarm from 370 to about 91 points; enabling more rules makes false alarms even more frequent."
       },
       "prevScreenId": "M5L4-S02",
       "nextScreenId": "M5L4-S04"
@@ -665,7 +665,7 @@
         "duration": "20 sec",
         "displayScriptTh": "ทำแบบทดสอบประมวลผล Module 5 จำนวน 20 ข้อให้ผ่าน 80 เปอร์เซ็นต์ เพื่อก้าวสู่ Module 6 ได้เลย!",
         "ttsCleanTh": "ทำแบบทดสอบประมวลผล โมดูล 5 จำนวน 20 ข้อให้ผ่าน 80 เปอร์เซ็นต์ เพื่อก้าวสู่ โมดูล 6 ได้เลย",
-        "enReference": "Complete the 20-question Module 5 exam with 80% or higher to advance to Module 6. ---"
+        "enReference": "Complete the 20-question Module 5 exam with 80% or higher to advance to Module 6."
       },
       "prevScreenId": "M5L4-S09",
       "nextScreenId": null

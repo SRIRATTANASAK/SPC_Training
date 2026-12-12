@@ -56,8 +56,6 @@
 - **EN Reference:**  
   Complete two review questions on Case 1 Machining SPC.
 
----
-
 ## LESSON M10-L2: Case 2 — Assembly Process (`I-MR` Torque)
 
 ### AUD-M10L2-S01 (30 sec) — Case 2 Brief: Automated Bolt Torque
@@ -100,8 +98,6 @@
 - **EN Reference:**  
   Answer two review questions on Case 2 Assembly Torque SPC.
 
----
-
 ## LESSON M10-L3: Case 3 — Defect Monitoring (`p` & `u` Chart)
 
 ### AUD-M10L3-S01 (30 sec) — Case 3 Brief: `p` vs `u` Chart
@@ -143,8 +139,6 @@
   เช็คความเข้าใจ เคส 3 งาน ดีเฟกต์ มอนิเตอริ่ง จำนวน 2 ข้อ
 - **EN Reference:**  
   Complete two review questions on Case 3 Attribute Defect Monitoring.
-
----
 
 ## LESSON M10-L4: Case 4 — PPAP Release & Graduation
 
@@ -211,8 +205,6 @@
   พร้อมแล้วเริ่มทำแบบทดสอบปลาย โมดูล 10 จำนวน 20 ข้อ เกณฑ์ผ่าน 80 เปอร์เซ็นต์ เพื่อรับใบประกาศจบหลักสูตร
 - **EN Reference:**  
   Begin the 20-question Module 10 Final Assessment. Score at least 80 percent to earn your course completion certificate!
-
----
 
 ## Pronunciation Guide (คู่มือออกเสียงคำศัพท์เทคนิค Module 10)
 
