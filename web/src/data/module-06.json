@@ -421,7 +421,7 @@
       "voiceover": {
         "audioId": "AUD-M6L3-S02",
         "audioFile": "/audio/module-06/AUD-M6L3-S02.mp3",
-        "duration": "9 sec",
+        "duration": "15 sec",
         "displayScriptTh": "Master Selection Matrix แถวบน Variable 3 กราฟ คือ I-MR, X̄-R และ X̄-S แถวล่าง Attribute 4 กราฟ คือ p, np, c และ u เซฟไว้เทียบหน้าเครื่องได้เลย",
         "ttsCleanTh": "มาสเตอร์ เมทริกซ์ แถวบน แวริเอเบิล สามกราฟ คือ ไอ เอ็มอาร์ เอ็กซ์บาร์ อาร์ และ เอ็กซ์บาร์ เอส แถวล่าง แอตทริบิวต์ สี่กราฟ คือ พี เอ็นพี ซี และ ยู เซฟไว้เทียบหน้าเครื่องได้เลย",
         "enReference": "This master matrix lists three variable charts, I-MR, X-bar R and X-bar S, then four attribute charts, p, np, c and u. Save it for quick reference at the machine."

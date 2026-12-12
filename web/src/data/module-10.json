@@ -544,7 +544,7 @@
       "voiceover": {
         "audioId": "AUD-M10L4-S07",
         "audioFile": "/audio/module-10/AUD-M10L4-S07.mp3",
-        "duration": "6 sec",
+        "duration": "7 sec",
         "displayScriptTh": "ทบทวน 4 Cases: X̄-R, I-MR, p กับ u และ Cpk ก่อนสอบจริง",
         "ttsCleanTh": "ทบทวนสี่เคส เอ็กซ์บาร์ อาร์, ไอ เอ็มอาร์, พี กับ ยู และ ซีพีเค ก่อนสอบจริง",
         "enReference": "Before the final exam, review four cases: X-bar R, I-MR, p and u, and Cpk."

@@ -71,7 +71,7 @@
       "voiceover": {
         "audioId": "AUD-M7L1-S01",
         "audioFile": "/audio/module-07/AUD-M7L1-S01.mp3",
-        "duration": "15 sec",
+        "duration": "20 sec",
         "displayScriptTh": "ยินดีต้อนรับสู่ Module 7 ! สายผลิตมี 4 กระบวนการ Machining, Assembly, Injection Molding และ Stamping หน้าไลน์มี SPC คอยวัด พล็อต และตอบสนอง ครอบด้วย LPA คือการตรวจซ้ำหลายชั้น ระบบจะได้ไม่เสื่อม เพราะหลายครั้งที่ระบบพังไม่ใช่สูตรผิด แต่วางระบบไม่ดี",
         "ttsCleanTh": "ยินดีต้อนรับสู่ โมดูล 7 สายผลิตมีสี่กระบวนการ กลึงกัด ประกอบ ฉีดพลาสติก และปั๊มขึ้นรูป หน้าไลน์มี เอสพีซี คอยวัด พล็อต และตอบสนอง ครอบด้วย แอลพีเอ คือการตรวจซ้ำหลายชั้น ระบบจะได้ไม่เสื่อม เพราะหลายครั้งที่ระบบพังไม่ใช่สูตรผิด แต่วางระบบไม่ดี",
         "enReference": "Welcome to Module 7: four processes, machining, assembly, injection molding and stamping, with SPC at the line to measure, plot and react. Layered process audits keep it from decaying, because SPC often fails through poor deployment rather than wrong math."
