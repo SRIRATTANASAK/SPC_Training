@@ -72,7 +72,7 @@
       "voiceover": {
         "audioId": "AUD-M4L1-S01",
         "audioFile": "/audio/module-04/AUD-M4L1-S01.mp3",
-        "duration": "25 sec",
+        "duration": "22 sec",
         "displayScriptTh": "ยินดีต้อนรับเข้าสู่ Module ที่ 4 เรื่อง Process Variation and Capability จุดเชื่อมสำคัญก่อนเข้าสู่ SPC หลายคนเข้าใจผิดว่าถ้าเครื่องจักรเดินนิ่งดีแล้ว ชิ้นงานต้องผ่านสเปกหมดแน่นอน ความจริงคือ เสถียร ไม่ได้แปลว่า เก่งพอ! มาเรียนรู้วิธีวัดความสามารถกระบวนการเทียบกับสเปกลูกค้ากัน",
         "ttsCleanTh": "ยินดีต้อนรับเข้าสู่ โมดูลที่ 4 เรื่อง โพรเซส แวริเอชั่น แอนด์ คาพาบิลิตี้ จุดเชื่อมสำคัญก่อนเข้าสู่ เอสพีซี, หลายคนเข้าใจผิดว่าถ้าเครื่องจักรเดินนิ่งดีแล้ว ชิ้นงานต้องผ่านสเปกหมดแน่นอน, ความจริงคือ เสถียร ไม่ได้แปลว่า เก่งพอ, มาเรียนรู้วิธีวัดความสามารถกระบวนการเทียบกับสเปกลูกค้ากัน",
         "enReference": "Welcome to Module 4: Process Variation and Capability. Remember a vital truth: a stable process is not automatically capable of meeting customer specifications."
@@ -154,7 +154,7 @@
       "voiceover": {
         "audioId": "AUD-M4L1-S02",
         "audioFile": "/audio/module-04/AUD-M4L1-S02.mp3",
-        "duration": "30 sec",
+        "duration": "22 sec",
         "displayScriptTh": "สิ่งแรกที่ต้องรู้จักคือ Voice of Process หรือ VOP มันคือเสียงจริงของเครื่องจักรว่าผลิตชิ้นงานออกมาได้หน้าตาแบบไหน มีค่าเฉลี่ยตรงไหน และแกว่งกว้างแค่ไหน โดยปกติใช้ช่วง 6 ซิกม่า ($\\pm 3\\sigma$) ซึ่งครอบคลุมชิ้นงาน 99.73% เป็นตัวแทนความสามารถจริงของเครื่องจักร",
         "ttsCleanTh": "สิ่งแรกที่ต้องรู้จักคือ วอยซ์ ออฟ โพรเซส หรือ วีโอพี, มันคือเสียงจริงของเครื่องจักรว่าผลิตชิ้นงานออกมาได้หน้าตาแบบไหน มีค่าเฉลี่ยตรงไหน และแกว่งกว้างแค่ไหน โดยปกติใช้ช่วง 6 ซิกม่า ซึ่งครอบคลุมชิ้นงาน 99.73 เปอร์เซ็นต์ เป็นตัวแทนความสามารถจริงของเครื่องจักร",
         "enReference": "The Voice of Process represents actual manufacturing performance—defined by process centering and its natural six-sigma spread covering 99.73% of output."
@@ -243,7 +243,7 @@
       "voiceover": {
         "audioId": "AUD-M4L1-S03",
         "audioFile": "/audio/module-04/AUD-M4L1-S03.mp3",
-        "duration": "30 sec",
+        "duration": "21 sec",
         "displayScriptTh": "ฝั่งตรงข้ามคือ Voice of Customer หรือ VOC นี่คือขอบเขตความต้องการของลูกค้าและแบบวิศวกรรม ได้แก่ Target, USL และ LSL จำไว้เสมอว่า VOP เป็นของเครื่องจักร ส่วน VOC เป็นของลูกค้า ห้ามเอาเส้นสเปกลูกค้าไปตั้งเป็น Control Limit บนกราฟ SPC เด็ดขาด",
         "ttsCleanTh": "ฝั่งตรงข้ามคือ วอยซ์ ออฟ คัสโตเมอร์ หรือ วีโอซี, นี่คือขอบเขตความต้องการของลูกค้าและแบบวิศวกรรม ได้แก่ ทาร์เก็ต ยูเอสแอล และ แอลเอสแอล, จำไว้เสมอว่า วีโอพี เป็นของเครื่องจักร ส่วน วีโอซี เป็นของลูกค้า ห้ามเอาเส้นสเปกลูกค้าไปตั้งเป็น คอนโทรล ลิมิต บนกราฟ เอสพีซี เด็ดขาด",
         "enReference": "The Voice of Customer defines engineering tolerances—Target, USL, and LSL. VOP and VOC are separate voices and must never be confused on control charts."
@@ -333,7 +333,7 @@
       "voiceover": {
         "audioId": "AUD-M4L1-S04",
         "audioFile": "/audio/module-04/AUD-M4L1-S04.mp3",
-        "duration": "45 sec",
+        "duration": "23 sec",
         "displayScriptTh": "เมื่อนำความเสถียรมาประกบกับความสามารถ เราจะได้ 4 สถานะของโรงงาน ช่องที่เราอยากอยู่คือ เสถียรและเก่งพอ (Ideal State) ถ้าเสถียรแต่กว้างเกินสเปก จะผลิตของเสียอย่างสม่ำเสมอ ต้องแก้ที่ระบบ แต่ถ้า ไม่เสถียร ต่อให้วันนี้โชคดีไม่หลุดสเปก พรุ่งนี้ก็หลุดได้ทุกเมื่อ ต้องแก้ความเสถียรก่อนเสมอ!",
         "ttsCleanTh": "เมื่อนำความเสถียรมาประกบกับความสามารถ เราจะได้ 4 สถานะของโรงงาน, ช่องที่เราอยากอยู่คือ เสถียรและเก่งพอ หรือ ไอเดียล สเตท, ถ้าเสถียรแต่กว้างเกินสเปก จะผลิตของเสียอย่างสม่ำเสมอ ต้องแก้ที่ระบบ, แต่ถ้าไม่เสถียร ต่อให้วันนี้โชคดีไม่หลุดสเปก พรุ่งนี้ก็หลุดได้ทุกเมื่อ ต้องแก้ความเสถียรก่อนเสมอ",
         "enReference": "Combining stability and capability yields four states: stable and capable, stable and incapable, unstable and capable, and unstable and incapable. Only a stable and capable process is ideal; a stable yet incapable process produces predictable scrap and needs system improvement, while any unstable process must always be stabilized before claiming capability."
@@ -480,7 +480,7 @@
       "voiceover": {
         "audioId": "AUD-M4L1-S05",
         "audioFile": "/audio/module-04/AUD-M4L1-S05.mp3",
-        "duration": "20 sec",
+        "duration": "7 sec",
         "displayScriptTh": "เช็คความเข้าใจเรื่อง VOP กับ VOC และสถานะ 4 ช่องด้วยคำถาม 2 ข้อ",
         "ttsCleanTh": "เช็คความเข้าใจเรื่อง วีโอพี กับ วีโอซี และสถานะ 4 ช่องด้วยคำถาม 2 ข้อ",
         "enReference": "Complete these two check questions on Voice of Process versus Voice of Customer."
@@ -502,7 +502,7 @@
       "voiceover": {
         "audioId": "AUD-M4L2-S01",
         "audioFile": "/audio/module-04/AUD-M4L2-S01.mp3",
-        "duration": "35 sec",
+        "duration": "23 sec",
         "displayScriptTh": "ในอดีตเรามักคิดแบบ Goalpost ว่า \"ขอแค่ไม่หลุดเส้น USL กับ LSL ก็ถือว่าดีเหมือนกันหมด\" แต่ Taguchi Loss Function สอนเราว่า ยิ่งชิ้นงานขยับห่างจาก Target มากเท่าไร คุณภาพก็ยิ่งเสื่อมลงและเกิดความสูญเสียมากขึ้นเท่านั้น เป้าหมายวิศวกรรมยุคใหม่จึงต้อง เกาะ Target และบีบการกระจายให้แคบที่สุด",
         "ttsCleanTh": "ในอดีตเรามักคิดแบบ โกลโพสต์ ว่า ขอแค่ไม่หลุดเส้น ยูเอสแอล กับ แอลเอสแอล ก็ถือว่าดีเหมือนกันหมด, แต่ ทากุจิ ลอส ฟังก์ชั่น สอนเราว่า ยิ่งชิ้นงานขยับห่างจาก ทาร์เก็ต มากเท่าไร คุณภาพก็ยิ่งเสื่อมลงและเกิดความสูญเสียมากขึ้นเท่านั้น เป้าหมายวิศวกรรมยุคใหม่จึงต้อง เกาะ ทาร์เก็ต และบีบการกระจายให้แคบที่สุด",
         "enReference": "Unlike goalpost thinking, the Taguchi Loss Function shows quality loss grows quadratically as output drifts away from Target—driving on-target, minimum-variation manufacturing."
@@ -594,7 +594,7 @@
       "voiceover": {
         "audioId": "AUD-M4L2-S02",
         "audioFile": "/audio/module-04/AUD-M4L2-S02.mp3",
-        "duration": "40 sec",
+        "duration": "28 sec",
         "displayScriptTh": "สเปกไม่ได้มี 2 ด้านเสมอไป งานวัดขนาดทั่วไปมักมีทั้ง LSL และ USL แต่ในงานประกอบและอิเล็กทรอนิกส์อย่าง แรงดึงลวดทองคำ (Wire Bond Pull) จะมีแค่ LSL ด้านล่างด้านเดียว ยิ่งดึงขาดยากยิ่งดี ส่วน ค่าความเรียบผิวหรือกระแสรั่วไหล จะมีแค่ USL ด้านบนด้านเดียว จำไว้ว่าสเปกด้านเดียว หาค่า Cp ไม่ได้ จะดูเฉพาะ Cpl หรือ Cpu เท่านั้น",
         "ttsCleanTh": "สเปกไม่ได้มี 2 ด้านเสมอไป, งานวัดขนาดทั่วไปมักมีทั้ง แอลเอสแอล และ ยูเอสแอล แต่ในงานประกอบและอิเล็กทรอนิกส์อย่าง แรงดึงลวดทองคำ จะมีแค่ แอลเอสแอล ด้านล่างด้านเดียว ยิ่งดึงขาดยากยิ่งดี ส่วนค่าความเรียบผิวหรือกระแสรั่วไหล จะมีแค่ ยูเอสแอล ด้านบนด้านเดียว, จำไว้ว่าสเปกด้านเดียว หาค่า ซีพี ไม่ได้ จะดูเฉพาะ ซีพีแอล หรือ ซีพียู เท่านั้น",
         "enReference": "Specifications can be two-sided or one-sided. Unilateral limits like minimum pull force or maximum leakage have no Cp—only Cpl or Cpu applies."
@@ -676,7 +676,7 @@
       "voiceover": {
         "audioId": "AUD-M4L2-S03",
         "audioFile": "/audio/module-04/AUD-M4L2-S03.mp3",
-        "duration": "35 sec",
+        "duration": "18 sec",
         "displayScriptTh": "แยกเส้นทั้ง 3 ชนิดให้ขาดในหัว หนึ่ง Spec Limit ของลูกค้าใช้ตัดสินชิ้นงานรายชิ้น สอง Natural Spread คือ 6 ซิกม่าของเครื่องจักร และ สาม Control Limit ที่เราจะเรียนในบทหน้าใช้ตัดสินค่าเฉลี่ย Subgroup บน Control Chart",
         "ttsCleanTh": "แยกเส้นทั้ง 3 ชนิดให้ขาดในหัว, หนึ่ง สเปก ลิมิต ของลูกค้าใช้ตัดสินชิ้นงานรายชิ้น สอง แนเชอรัล สเปรด คือ 6 ซิกม่า ของเครื่องจักร และ สาม คอนโทรล ลิมิต ที่เราจะเรียนในบทหน้าใช้ตัดสินค่าเฉลี่ย ซับกรุ๊ป บน คอนโทรล ชาร์ท",
         "enReference": "Keep these three distinct: Specification limits judge individual parts, Natural spread measures process width, and Control limits monitor subgroup statistics."
@@ -781,7 +781,7 @@
       "voiceover": {
         "audioId": "AUD-M4L2-S04",
         "audioFile": "/audio/module-04/AUD-M4L2-S04.mp3",
-        "duration": "30 sec",
+        "duration": "21 sec",
         "displayScriptTh": "ลองเลื่อนปรับตำแหน่ง Mean และขนาด Sigma ในหน้าจอด้านล่าง แล้วดูว่าเส้นโค้งของเครื่องจักรกินพื้นที่ Tolerance ของลูกค้าไปกี่เปอร์เซ็นต์ เมื่อค่าเฉลี่ยอยู่ตรงกลาง งานยานยนต์และงานทั่วไปที่ต้องการ Cpk 1.67 ควรใช้ไม่เกิน 60% ส่วนงานเซมิคอนดักเตอร์ที่ต้องการ 1.50 ไม่เกินประมาณ 66.7%",
         "ttsCleanTh": "ลองเลื่อนปรับตำแหน่ง มีน และขนาด ซิกม่า ในหน้าจอด้านล่าง แล้วดูว่าเส้นโค้งของเครื่องจักรกินพื้นที่ ทอเลอแรนซ์ ของลูกค้าไปกี่เปอร์เซ็นต์ เมื่อค่าเฉลี่ยอยู่ตรงกลาง งานยานยนต์และงานทั่วไปที่ต้องการ ซีพีเค 1.67 ควรใช้ไม่เกิน 60 เปอร์เซ็นต์ ส่วนงาน เซมิคอนดักเตอร์ ที่ต้องการ 1.50 ไม่เกินประมาณ 66.7 เปอร์เซ็นต์",
         "enReference": "Adjust process mean and sigma below to observe tolerance utilization—with a centered mean, automotive and general work targeting Cpk 1.67 should use no more than 60%, and semiconductor work targeting 1.50 no more than about 66.7%."
@@ -801,7 +801,7 @@
       "voiceover": {
         "audioId": "AUD-M4L2-S05",
         "audioFile": "/audio/module-04/AUD-M4L2-S05.mp3",
-        "duration": "20 sec",
+        "duration": "6 sec",
         "displayScriptTh": "ทบทวนความเข้าใจเรื่องสเปก 1 ด้าน 2 ด้าน และเส้นควบคุมทั้ง 3 ชนิด ด้วยคำถาม 2 ข้อ",
         "ttsCleanTh": "ทบทวนความเข้าใจเรื่องสเปก 1 ด้าน 2 ด้าน และเส้นควบคุมทั้ง 3 ชนิด ด้วยคำถาม 2 ข้อ",
         "enReference": "Answer two quick questions on specification types and process limits."
@@ -823,7 +823,7 @@
       "voiceover": {
         "audioId": "AUD-M4L3-S01",
         "audioFile": "/audio/module-04/AUD-M4L3-S01.mp3",
-        "duration": "40 sec",
+        "duration": "24 sec",
         "displayScriptTh": "ดัชนีตัวแรกคือ Cp สูตรคือ ความกว้างของสเปกลูกค้า หารด้วย ความกว้าง 6 ซิกม่าของเครื่องจักร บอกศักยภาพสูงสุดถ้าเครื่องตั้งอยู่ตรงกลางเป๊ะ แต่ระวัง! Cp ไม่สนตำแหน่งเลย ต่อให้เครื่องตั้งค่าเบี้ยวไปชนขอบ USL จนของเสีย 50% ค่า Cp ก็ยังโชว์ตัวเลขสูงหลอกตาเราได้!",
         "ttsCleanTh": "ดัชนีตัวแรกคือ ซีพี, สูตรคือ ความกว้างของสเปกลูกค้า หารด้วย ความกว้าง 6 ซิกม่า ของเครื่องจักร บอกศักยภาพสูงสุดถ้าเครื่องตั้งอยู่ตรงกลางเป๊ะ, แต่ระวัง ซีพี ไม่สนตำแหน่งเลย ต่อให้เครื่องตั้งค่าเบี้ยวไปชนขอบ ยูเอสแอล จนของเสีย 50 เปอร์เซ็นต์ ค่า ซีพี ก็ยังโชว์ตัวเลขสูงหลอกตาเราได้",
         "enReference": "Cp divides specification width by six-sigma process spread, measuring potential capability—but it ignores centering and can look high even when 50% of parts fail."
@@ -905,7 +905,7 @@
       "voiceover": {
         "audioId": "AUD-M4L3-S02",
         "audioFile": "/audio/module-04/AUD-M4L3-S02.mp3",
-        "duration": "40 sec",
+        "duration": "19 sec",
         "displayScriptTh": "เพื่อไม่ให้โดน Cp หลอก เราจึงต้องดู Cpk สูตรจะวัดระยะจากค่าเฉลี่ยไปยังขอบสเปก ฝั่งที่ใกล้กว่า แล้วหารด้วย 3 ซิกม่า ดังนั้น Cpk จะน้อยกว่าหรือเท่ากับ Cp เสมอ และถ้าค่าเฉลี่ยหลุดออกนอกสเปก ค่า Cpk จะติดลบให้เห็นทันที",
         "ttsCleanTh": "เพื่อไม่ให้โดน ซีพี หลอก เราจึงต้องดู ซีพีเค, สูตรจะวัดระยะจากค่าเฉลี่ยไปยังขอบสเปกฝั่งที่ใกล้กว่า แล้วหารด้วย 3 ซิกม่า, ดังนั้น ซีพีเค จะน้อยกว่าหรือเท่ากับ ซีพี เสมอ และถ้าค่าเฉลี่ยหลุดออกนอกสเปก ค่า ซีพีเค จะติดลบให้เห็นทันที",
         "enReference": "Cpk evaluates the nearer specification limit divided by three sigma. Therefore Cpk is always less than or equal to Cp, turning negative if the mean exits specification."
@@ -987,7 +987,7 @@
       "voiceover": {
         "audioId": "AUD-M4L3-S03",
         "audioFile": "/audio/module-04/AUD-M4L3-S03.mp3",
-        "duration": "45 sec",
+        "duration": "23 sec",
         "displayScriptTh": "ทีนี้มาดูจุดที่วิศวกรสับสนที่สุดในชีวิตการทำงาน: ความต่างของ $\\sigma_{\\text{within}}$ กับ $s_{\\text{overall}}$ Sigma Within คำนวณจากค่า Range เฉลี่ยภายในแต่ละ Subgroup (`Rbar หาร d2`) สะท้อนความนิ่งระยะสั้นของเครื่องจักร ส่วน Sigma Overall คำนวณจากทุกชิ้นรวดเดียว จึงรวมความแปรปรวนที่เครื่องไหลหรือเปลี่ยนกะข้ามชั่วโมงเข้าไปด้วย",
         "ttsCleanTh": "ทีนี้มาดูจุดที่วิศวกรสับสนที่สุดในชีวิตการทำงาน ความต่างของ ซิกม่า วิทอิน กับ เอส โอเวอร์ออล, ซิกม่า วิทอิน คำนวณจากค่า เรนจ์ เฉลี่ยภายในแต่ละ ซับกรุ๊ป หรือ อาร์บาร์ หาร ดีทู สะท้อนความนิ่งระยะสั้นของเครื่องจักร, ส่วน เอส โอเวอร์ออล คำนวณจากทุกชิ้นรวดเดียว จึงรวมความแปรปรวนที่เครื่องไหลหรือเปลี่ยนกะข้ามชั่วโมงเข้าไปด้วย",
         "enReference": "Within-subgroup sigma estimates short-term machine capability from R-bar over d2, while overall standard deviation includes shifts and drifts across subgroups."
@@ -1068,7 +1068,7 @@
       "voiceover": {
         "audioId": "AUD-M4L3-S04",
         "audioFile": "/audio/module-04/AUD-M4L3-S04.mp3",
-        "duration": "45 sec",
+        "duration": "25 sec",
         "displayScriptTh": "เมื่อนำ Sigma Overall มาใช้แทน ก็จะได้ Pp และ Ppk หรือดัชนีสมรรถนะระยะยาว วิธีอ่านคู่กันง่ายมาก: ถ้า Cpk กับ Ppk พอๆ กัน แปลว่าเครื่องเสถียรดี แต่ถ้า Cpk สูงลิ่วแต่ Ppk ต่ำเตี้ย แปลว่าเครื่องจักรดีนะ แต่คุมไม่อยู่ — เกิดการไหลหรือเปลี่ยนค่าระหว่างชั่วโมงหรือระหว่างกะ ต้องรีบจับ Special Cause !",
         "ttsCleanTh": "เมื่อนำ เอส โอเวอร์ออล มาใช้แทน ก็จะได้ พีพี และ พีพีเค หรือดัชนีสมรรถนะระยะยาว, วิธีอ่านคู่กันง่ายมาก ถ้า ซีพีเค กับ พีพีเค พอๆ กัน แปลว่าเครื่องเสถียรดี, แต่ถ้า ซีพีเค สูงลิ่วแต่ พีพีเค ต่ำเตี้ย แปลว่าเครื่องจักรดีนะ แต่คุมไม่อยู่ เกิดการไหลหรือเปลี่ยนค่าระหว่างชั่วโมงหรือระหว่างกะ ต้องรีบจับ สเปเชียล คอส",
         "enReference": "Pp and Ppk use overall variation. When Cpk and Ppk match, the process is stable; when Cpk far exceeds Ppk, between-subgroup shifts or drifts are degrading real performance."
@@ -1157,7 +1157,7 @@
       "voiceover": {
         "audioId": "AUD-M4L3-S05",
         "audioFile": "/audio/module-04/AUD-M4L3-S05.mp3",
-        "duration": "35 sec",
+        "duration": "23 sec",
         "displayScriptTh": "ตัวเลข Cpk แปลงเป็นอัตราของเสียต่อล้านชิ้น หรือ PPM ได้ทันที `Cpk 1.00` เสีย ~2,700 PPM, `Cpk 1.33` เหลือเพียง 63 PPM, และ `Cpk 1.67` ลดลงเหลือไม่ถึง 1 PPM ยิ่งเพิ่ม Cpk แค่ 0.33 ของเสียลดลงเป็นสิบเท่าเลย!",
         "ttsCleanTh": "ตัวเลข ซีพีเค แปลงเป็นอัตราของเสียต่อล้านชิ้น หรือ พีพีเอ็ม ได้ทันที, ซีพีเค 1.00 เสียประมาณ 2,700 พีพีเอ็ม, ซีพีเค 1.33 เหลือเพียง 63 พีพีเอ็ม, และ ซีพีเค 1.67 ลดลงเหลือไม่ถึง 1 พีพีเอ็ม ยิ่งเพิ่ม ซีพีเค แค่ 0.33 ของเสียลดลงเป็นสิบเท่าเลย",
         "enReference": "Capability maps directly to defect rates: Cpk 1.00 yields roughly 2,700 PPM, 1.33 drops to 63 PPM, and 1.67 falls below 1 PPM."
@@ -1234,7 +1234,7 @@
       "voiceover": {
         "audioId": "AUD-M4L3-S06",
         "audioFile": "/audio/module-04/AUD-M4L3-S06.mp3",
-        "duration": "45 sec",
+        "duration": "26 sec",
         "displayScriptTh": "ลองดูตัวอย่างคำนวณจริง 4 ขั้นตอน สำหรับความยาวพิน `10.00 ± 0.15 mm` กลุ่มละ 5 ชิ้น ใช้ค่าคงที่ `d2 = 2.326` จะได้ `Cp = 1.87, Cpk = 1.64` ดูเผินๆ เหมือนเก่งมาก แต่พอหารด้วย `s_overall` จะเห็นว่า `Ppk` เหลือเพียง `1.15` เท่านั้น",
         "ttsCleanTh": "ลองดูตัวอย่างคำนวณจริง 4 ขั้นตอน สำหรับความยาวพิน 10.00 บวกลบ 0.15 มิลลิเมตร กลุ่มละ 5 ชิ้น ใช้ค่าคงที่ ดีทู เท่ากับ 2.326, จะได้ ซีพี 1.87 ซีพีเค 1.64 ดูเผินๆ เหมือนเก่งมาก แต่พอหารด้วย เอส โอเวอร์ออล จะเห็นว่า พีพีเค เหลือเพียง 1.15 เท่านั้น",
         "enReference": "Walk through the four-step calculation using d2 = 2.326 for subgroups of five, revealing how overall drift reduces Cpk 1.64 down to Ppk 1.15."
@@ -1333,7 +1333,7 @@
       "voiceover": {
         "audioId": "AUD-M4L3-S07",
         "audioFile": "/audio/module-04/AUD-M4L3-S07.mp3",
-        "duration": "35 sec",
+        "duration": "20 sec",
         "displayScriptTh": "มาลองเล่น Cp vs Cpk Playground ลองเลื่อน Mean ออกจากเป้าหมายแล้วสังเกตดูว่า Cp ไม่ขยับเลย แต่ Cpk ร่วงลงพร้อมค่า PPM ที่พุ่งสูงขึ้นทันที จากนั้นลองลด Sigma เพื่อให้ถึงเกณฑ์งานยานยนต์และงานทั่วไปที่ 1.67 ดู",
         "ttsCleanTh": "มาลองเล่น ซีพี กับ ซีพีเค เพลย์กราวด์ ลองเลื่อน มีน ออกจากเป้าหมายแล้วสังเกตดูว่า ซีพี ไม่ขยับเลย แต่ ซีพีเค ร่วงลงพร้อมค่า พีพีเอ็ม ที่พุ่งสูงขึ้นทันที จากนั้นลองลด ซิกม่า เพื่อให้ถึงเกณฑ์งานยานยนต์และงานทั่วไปที่ 1.67 ดู",
         "enReference": "Move the mean and sigma sliders in the playground to see why Cp stays blind to centering while Cpk and PPM respond immediately."
@@ -1355,7 +1355,7 @@
       "voiceover": {
         "audioId": "AUD-M4L3-S08",
         "audioFile": "/audio/module-04/AUD-M4L3-S08.mp3",
-        "duration": "25 sec",
+        "duration": "9 sec",
         "displayScriptTh": "ลองจับคู่รายงานค่า `Cp, Cpk, Pp, Ppk` ทั้ง 4 สถานการณ์ด้านล่างว่าแต่ละเครื่องควรปรับแก้ตรงจุดไหน",
         "ttsCleanTh": "ลองจับคู่รายงานค่า ซีพี ซีพีเค พีพี พีพีเค ทั้ง 4 สถานการณ์ด้านล่างว่าแต่ละเครื่องควรปรับแก้ตรงจุดไหน",
         "enReference": "Diagnose these four capability profiles by matching their Cp, Cpk, Pp, and Ppk patterns to the right engineering action."
@@ -1375,7 +1375,7 @@
       "voiceover": {
         "audioId": "AUD-M4L3-S09",
         "audioFile": "/audio/module-04/AUD-M4L3-S09.mp3",
-        "duration": "20 sec",
+        "duration": "6 sec",
         "displayScriptTh": "ทบทวนความเข้าใจสูตรและการวินิจฉัย Cp, Cpk, Pp, Ppk ด้วยคำถาม 3 ข้อ",
         "ttsCleanTh": "ทบทวนความเข้าใจสูตรและการวินิจฉัย ซีพี ซีพีเค พีพี พีพีเค ด้วยคำถาม 3 ข้อ",
         "enReference": "Answer three check questions on capability indices before reviewing AIAG/VDA requirements and JEDEC JESD557C."
@@ -1397,7 +1397,7 @@
       "voiceover": {
         "audioId": "AUD-M4L4-S01",
         "audioFile": "/audio/module-04/AUD-M4L4-S01.mp3",
-        "duration": "35 sec",
+        "duration": "22 sec",
         "displayScriptTh": "ก่อนจะส่ง Report ค่า Cpk ให้ลูกค้า ต้องผ่าน 3 ด่านบังคับก่อนเสมอ หนึ่ง ระบบวัด (MSA) ต้องแม่น สอง Control Chart ต้องเสถียรก่อน ถ้ายังไม่นิ่ง ยังไม่รายงานความสามารถ หากลูกค้าบังคับ ให้ติดป้ายว่าเป็น performance ของข้อมูลชุดนั้น ทำนายอนาคตไม่ได้ และสาม Normality Test ต้องผ่าน",
         "ttsCleanTh": "ก่อนจะส่ง รีพอร์ต ค่า ซีพีเค ให้ลูกค้า ต้องผ่าน 3 ด่านบังคับก่อนเสมอ, หนึ่ง ระบบวัด เอ็มเอสเอ ต้องแม่น สอง คอนโทรล ชาร์ท ต้องเสถียรก่อน ถ้ายังไม่นิ่ง ยังไม่รายงานความสามารถ หากลูกค้าบังคับ ให้ติดป้ายว่าเป็น เพอร์ฟอร์แมนซ์ ของข้อมูลชุดนั้น ทำนายอนาคตไม่ได้ และสาม การทดสอบ นอร์มอลิตี้ ต้องผ่าน",
         "enReference": "Never report capability before verified MSA, statistical stability, and checked normality. If a customer insists on an unstable data set, label it as performance of that data only; it cannot predict the future."
@@ -1487,7 +1487,7 @@
       "voiceover": {
         "audioId": "AUD-M4L4-S02",
         "audioFile": "/audio/module-04/AUD-M4L4-S02.mp3",
-        "duration": "40 sec",
+        "duration": "29 sec",
         "displayScriptTh": "เกณฑ์ผ่านของโรงงานเลือกตามอุตสาหกรรม ยานยนต์และงานทั่วไป ใช้ Cpk แบบ AIAG ซึ่งใช้ σ ภายในกลุ่ม ต้องได้ `1.67` ขึ้นไป ส่วน เซมิคอนดักเตอร์และอิเล็กทรอนิกส์ ใช้ Cpk แบบ JEDEC ซึ่งใช้ SD ของข้อมูลทั้งชุด ต้องได้ `1.50` ขึ้นไป ปัดเป็นทศนิยมสองตำแหน่งก่อนเทียบ ถ้าต่ำกว่าเกณฑ์คือไม่ผ่าน ต้องกักและคัดกรองของ แล้วทำแผนแก้ไข",
         "ttsCleanTh": "เกณฑ์ผ่านของโรงงานเลือกตามอุตสาหกรรม, ยานยนต์และงานทั่วไปใช้ ซีพีเค แบบ เอไอเอจี ซึ่งใช้ ซิกม่า ภายในกลุ่ม ต้องได้ 1.67 ขึ้นไป ส่วน เซมิคอนดักเตอร์ และอิเล็กทรอนิกส์ ใช้ ซีพีเค แบบ เจเด็ค ซึ่งใช้ เอสดี ของข้อมูลทั้งชุด ต้องได้ 1.50 ขึ้นไป, ปัดเป็นทศนิยมสองตำแหน่งก่อนเทียบ ถ้าต่ำกว่าเกณฑ์คือไม่ผ่าน ต้องกักและคัดกรองของ แล้วทำแผนแก้ไข",
         "enReference": "Automotive and general work uses AIAG-style Cpk (within-subgroup sigma) of at least 1.67; semiconductor and electronics work uses JEDEC-style Cpk (standard deviation of all raw data) of at least 1.50. Round Cpk to two decimals before comparing; below the limit fails and requires containment and a corrective action plan."
@@ -1572,7 +1572,7 @@
       "voiceover": {
         "audioId": "AUD-M4L4-S03",
         "audioFile": "/audio/module-04/AUD-M4L4-S03.mp3",
-        "duration": "50 sec",
+        "duration": "23 sec",
         "displayScriptTh": "ทีนี้มาดูมาตรฐาน JEDEC `JESD557C` มาตรฐานให้ ผู้ผลิตกำหนด Cpk target เอง ตามความสำคัญของคุณลักษณะ ส่วน Cp และ Cpk ใช้ SD ของข้อมูลดิบทั้งหมด และต้องระบุนิยามที่ใช้เมื่อรายงาน เส้นควบคุมของกราฟค่าเฉลี่ยใช้ SD ของค่าเฉลี่ยกลุ่ม และเมื่อออกนอกการควบคุมต้องมี OCAP และสืบหาสาเหตุ",
         "ttsCleanTh": "ทีนี้มาดูมาตรฐาน เจเด็ค เจอีเอสดี 557 ซี, มาตรฐานให้ผู้ผลิตกำหนดเป้า ซีพีเค เองตามความสำคัญของคุณลักษณะ ส่วน ซีพี และ ซีพีเค ใช้ เอสดี ของข้อมูลดิบทั้งหมด และต้องระบุนิยามที่ใช้เมื่อรายงาน, เส้นควบคุมของกราฟค่าเฉลี่ยใช้ เอสดี ของค่าเฉลี่ยกลุ่ม และเมื่อออกนอกการควบคุมต้องมี โอแค็ป และสืบหาสาเหตุ",
         "enReference": "JEDEC JESD557C lets the manufacturer set Cpk targets by criticality, defines Cp and Cpk with the standard deviation of all raw data (state the definition when reporting), bases mean-chart limits on the standard deviation of subgroup means, and requires an OCAP and cause investigation."
@@ -1653,7 +1653,7 @@
       "voiceover": {
         "audioId": "AUD-M4L4-S04",
         "audioFile": "/audio/module-04/AUD-M4L4-S04.mp3",
-        "duration": "45 sec",
+        "duration": "41 sec",
         "displayScriptTh": "หลายคนสงสัยว่า Cpk ของ JEDEC ต่างจาก Cpk ของ AIAG อย่างไร? คำตอบคือ ชื่อดัชนีเหมือนกัน แต่นิยาม σ ต่างกัน AIAG ใช้ σ ภายในกลุ่มจาก R̄/d2 ส่วน JESD557C ใช้ SD ของข้อมูลดิบทั้งหมด ซึ่งใกล้กับ Ppk ของ AIAG จึงต้องระบุนิยามทุกครั้งที่รายงาน ส่วนเกณฑ์ของโรงงาน: ยานยนต์และงานทั่วไป ผ่านเมื่อ `≥ 1.67` แบบ AIAG และ เซมิคอนดักเตอร์และอิเล็กทรอนิกส์ ผ่านเมื่อ `≥ 1.50` แบบ JEDEC ถ้าต่ำกว่านั้นคือไม่ผ่าน ต้องกักคัดกรองและทำแผนแก้ไข",
         "ttsCleanTh": "หลายคนสงสัยว่า ซีพีเค ของ เจเด็ค ต่างจาก ซีพีเค ของ เอไอเอจี อย่างไร, คำตอบคือ ชื่อดัชนีเหมือนกัน แต่นิยาม ซิกม่า ต่างกัน เอไอเอจี ใช้ ซิกม่า ภายในกลุ่มจาก อาร์บาร์ หาร ดีสอง ส่วน เจอีเอสดี 557 ซี ใช้ เอสดี ของข้อมูลดิบทั้งหมด ซึ่งใกล้กับ พีพีเค ของ เอไอเอจี, จึงต้องระบุนิยามทุกครั้งที่รายงาน, ส่วนเกณฑ์ของโรงงาน ยานยนต์และงานทั่วไป ผ่านเมื่อได้ 1.67 ขึ้นไปแบบ เอไอเอจี และ เซมิคอนดักเตอร์ และอิเล็กทรอนิกส์ ผ่านเมื่อได้ 1.50 ขึ้นไปแบบ เจเด็ค ถ้าต่ำกว่านั้นคือไม่ผ่าน ต้องกักคัดกรองและทำแผนแก้ไข",
         "enReference": "JEDEC and AIAG use the same index names but different sigma definitions: AIAG uses within-subgroup sigma from R-bar over d2, JESD557C uses the standard deviation of all raw data. State the definition when reporting; factory limits follow the industry: at least 1.67 (AIAG method) for automotive and general work, at least 1.50 (JEDEC method) for semiconductor and electronics; anything lower fails and needs containment and corrective action."
@@ -1759,7 +1759,7 @@
       "voiceover": {
         "audioId": "AUD-M4L4-S05",
         "audioFile": "/audio/module-04/AUD-M4L4-S05.mp3",
-        "duration": "25 sec",
+        "duration": "8 sec",
         "displayScriptTh": "ลองสวมบทบาท Engineer ตรวจอนุมัติกระบวนการ 5 เคสจริงด้านล่าง ดูว่าจะกด Approve หรือ Hold",
         "ttsCleanTh": "ลองสวมบทบาท เอนจิเนียร์ ตรวจอนุมัติกระบวนการ 5 เคสจริงด้านล่าง ดูว่าจะกดอนุมัติ หรือสั่งหยุด",
         "enReference": "Act as the release engineer and evaluate five capability study reports against the factory acceptance criteria."
@@ -1781,7 +1781,7 @@
       "voiceover": {
         "audioId": "AUD-M4L4-S06",
         "audioFile": "/audio/module-04/AUD-M4L4-S06.mp3",
-        "duration": "45 sec",
+        "duration": "19 sec",
         "displayScriptTh": "ถึงเวลา Workshop ประจำ Module 4 เรามีชุดข้อมูลความยาว Pin 100 ชิ้น แบ่งเป็น 20 Subgroups กลุ่มละ 5 ชิ้น ลองคำนวณค่า `Cp, Cpk, Pp, Ppk` แล้วตัดสินด้วย Cpk ตามเกณฑ์งานทั่วไป 1.67 และหาสาเหตุที่แท้จริงในข้อมูลชุดนี้",
         "ttsCleanTh": "ถึงเวลา เวิร์คช็อป ประจำ โมดูล 4, เรามีชุดข้อมูลความยาวพิน 100 ชิ้น แบ่งเป็น 20 ซับกรุ๊ป กลุ่มละ 5 ชิ้น ลองคำนวณค่า ซีพี ซีพีเค พีพี พีพีเค แล้วตัดสินด้วย ซีพีเค ตามเกณฑ์งานทั่วไป 1.67 และหาสาเหตุที่แท้จริงในข้อมูลชุดนี้",
         "enReference": "Analyze the 100-part pin length dataset across 20 subgroups, calculate Cp, Cpk, Pp, and Ppk, and make the process release decision."
@@ -1854,7 +1854,7 @@
       "voiceover": {
         "audioId": "AUD-M4L4-S07",
         "audioFile": "/audio/module-04/AUD-M4L4-S07.mp3",
-        "duration": "40 sec",
+        "duration": "31 sec",
         "displayScriptTh": "มาดูเฉลยกัน รวม 20 กลุ่มได้ `Cp 1.87, Cpk 1.64` โดย Cpk นี้ ไม่ถึงเกณฑ์ `1.67` จึงไม่ผ่าน! ส่วน `Ppk` ที่ร่วงลงมาที่ `1.15` ช่วยชี้ว่ามีการไหลข้ามกลุ่ม ต้นเหตุเกิดจากกะดึกช่วง `SG-15` ถึง `20` ขนาดพินไหลขึ้น `+0.060 มิลลิเมตร` เมื่อดูเฉพาะช่วงเสถียร Cpk เป็น `1.83` ซึ่งยังเป็น ค่าเบื้องต้น เพราะมีเพียง 14 กลุ่ม",
         "ttsCleanTh": "มาดูเฉลยกัน, รวม 20 กลุ่มได้ ซีพี 1.87 ซีพีเค 1.64 โดย ซีพีเค นี้ไม่ถึงเกณฑ์ 1.67 จึงไม่ผ่าน, ส่วน พีพีเค ที่ร่วงลงมาที่ 1.15 ช่วยชี้ว่ามีการไหลข้ามกลุ่ม, ต้นเหตุเกิดจากกะดึกช่วง เอสจี 15 ถึง 20 ขนาดพินไหลขึ้น 0.060 มิลลิเมตร เมื่อดูเฉพาะช่วงเสถียร ซีพีเค เป็น 1.83 ซึ่งยังเป็นค่าเบื้องต้น เพราะมีเพียง 14 กลุ่ม",
         "enReference": "The overall study gives Cpk 1.64, below the 1.67 limit, so it fails; the lower Ppk of 1.15 points to a +0.060 mm shift in subgroups 15–20. Using only the stable subgroups, Cpk is 1.83, a preliminary value from 14 subgroups."
@@ -1951,7 +1951,7 @@
       "voiceover": {
         "audioId": "AUD-M4L4-S08",
         "audioFile": "/audio/module-04/AUD-M4L4-S08.mp3",
-        "duration": "25 sec",
+        "duration": "19 sec",
         "displayScriptTh": "ยินดีด้วย ตอนนี้คุณเชื่อม VOP, VOC, Cp, Cpk, Pp, Ppk และมาตรฐาน AIAG/JEDEC ได้ครบถ้วนแล้ว ทำแบบทดสอบ 20 ข้อให้ผ่าน 80% แล้วไปเข้าสู่หัวใจหลักใน Module 5 เรื่อง SPC Concept กัน!",
         "ttsCleanTh": "ยินดีด้วย ตอนนี้คุณเชื่อม วีโอพี วีโอซี ซีพี ซีพีเค พีพี พีพีเค และมาตรฐาน เอไอเอจี กับ เจเด็ค ได้ครบถ้วนแล้ว, ทำแบบทดสอบ 20 ข้อให้ผ่าน 80 เปอร์เซ็นต์ แล้วไปเข้าสู่หัวใจหลักใน โมดูล 5 เรื่อง เอสพีซี คอนเซปต์ กัน",
         "enReference": "Congratulations! Complete the 20-question final exam with 80% or higher to advance into Module 5: SPC Concept and Methodology."

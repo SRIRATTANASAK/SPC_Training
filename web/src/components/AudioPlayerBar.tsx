@@ -9,6 +9,21 @@ import { getAudioCueRatios } from '../lib/audioCues';
 
 const AUDIO_POSITIONS_KEY = 'spc_audio_positions_v1';
 const SPEEDS: readonly (1 | 1.25 | 1.5 | 2)[] = [1, 1.25, 1.5, 2];
+const MIN_VALID_EN_DURATION_SEC = 1.5;
+
+function deriveAudioFile(audioFile: string | undefined, lang: 'th' | 'en'): string {
+  if (!audioFile) return '';
+  if (lang === 'en' && /\.mp3$/i.test(audioFile)) {
+    return audioFile.replace(/\.mp3$/i, '.en.mp3');
+  }
+  return audioFile;
+}
+
+function parseDurationSeconds(label: string | undefined): number {
+  if (!label) return 0;
+  const m = label.match(/(\d+(?:\.\d+)?)/);
+  return m ? Number(m[1]) : 0;
+}
 
 function readAudioPositions(): Record<string, number> {
   try {
@@ -74,6 +89,8 @@ export interface MasterAudioPlayerBarProps {
   onTimeUpdate?: (currentTime: number, duration: number) => void;
   /** Callback แจ้งสถานะการเล่นว่ากำลังเล่นอยู่หรือไม่ */
   onPlayStateChange?: (isPlaying: boolean) => void;
+  /** Callback แจ้งภาษาเสียงที่ใช้งานจริง (th / en) และความยาวเสียงไทยอ้างอิง (วินาที) */
+  onAudioLangChange?: (lang: 'th' | 'en', thaiDuration: number) => void;
   /** ส่วนแสดงผลฝั่งซ้ายของแถบ Header ด้านบน (เช่น ชื่อหลักสูตร / Breadcrumbs) */
   leftSlot?: React.ReactNode;
   /** ส่วนแสดงผลฝั่งขวาของแถบ Header ด้านบน (เช่น สารบัญ / Resources / Progress) */
@@ -102,6 +119,7 @@ export const AudioPlayerBar: React.FC<MasterAudioPlayerBarProps> = ({
   onCaptionsChange,
   onTimeUpdate,
   onPlayStateChange,
+  onAudioLangChange,
   leftSlot,
   rightSlot,
 }) => {
@@ -114,8 +132,17 @@ export const AudioPlayerBar: React.FC<MasterAudioPlayerBarProps> = ({
   });
   const lastSavedAtRef = useRef(0);
   const appliedResumeRef = useRef<string | null>(null);
+  const loadedSrcRef = useRef<string>('');
+  const pendingSwitchRef = useRef<{ active: boolean; shouldPlay: boolean }>({
+    active: false,
+    shouldPlay: false,
+  });
+  const thaiDurationRef = useRef<number>(parseDurationSeconds(voiceover?.duration));
+  const prevScreenRef = useRef(screenId);
   const activeScreenRef = useRef(screenId);
   const errorCheckAbortRef = useRef<AbortController | null>(null);
+  const onAudioLangChangeRef = useRef(onAudioLangChange);
+  onAudioLangChangeRef.current = onAudioLangChange;
   activeScreenRef.current = screenId;
   const [playing, setPlaying] = useState(false);
   const [audioStatus, setAudioStatus] = useState<AudioStatus>(() =>
@@ -127,11 +154,27 @@ export const AudioPlayerBar: React.FC<MasterAudioPlayerBarProps> = ({
   const [autoplayBlocked, setAutoplayBlocked] = useState(false);
   const [speed, setSpeed] = useState<1 | 1.25 | 1.5 | 2>(1);
   const [captionLang, setCaptionLang] = useState<'th' | 'en'>('th');
+  const [fallbackScreenId, setFallbackScreenId] = useState<string | null>(null);
   const [showCaptions, setShowCaptions] = useState(true);
   const [autoPlay, setAutoPlay] = useState(true);
   const [volume, setVolume] = useState<number>(1);
   const [muted, setMuted] = useState<boolean>(false);
   const [hydrated, setHydrated] = useState(false);
+
+  const enFallbackToTh = fallbackScreenId === screenId;
+  const effectiveAudioLang: 'th' | 'en' = captionLang === 'en' && !enFallbackToTh ? 'en' : 'th';
+  const positionKey = effectiveAudioLang === 'en' ? `${screenId}:en` : screenId;
+  const resolvedAudioFile = deriveAudioFile(voiceover?.audioFile, effectiveAudioLang);
+  const effectiveAudioLangRef = useRef(effectiveAudioLang);
+  const positionKeyRef = useRef(positionKey);
+  effectiveAudioLangRef.current = effectiveAudioLang;
+  positionKeyRef.current = positionKey;
+
+  if (prevScreenRef.current !== screenId) {
+    prevScreenRef.current = screenId;
+    pendingSwitchRef.current = { active: false, shouldPlay: false };
+    thaiDurationRef.current = parseDurationSeconds(voiceover?.duration);
+  }
 
   // โหลดค่ากำหนดของผู้เรียนจาก localStorage เมื่อเปิดหน้าจอ
   useEffect(() => {
@@ -147,6 +190,12 @@ export const AudioPlayerBar: React.FC<MasterAudioPlayerBarProps> = ({
     setMuted(typeof saved.audioMuted === 'boolean' ? saved.audioMuted : false);
     setHydrated(true);
   }, []);
+
+  // ซิงค์ภาษาเสียงที่ใช้งานจริงให้ ScreenStage
+  useEffect(() => {
+    if (!hydrated) return;
+    onAudioLangChangeRef.current?.(effectiveAudioLang, thaiDurationRef.current);
+  }, [hydrated, effectiveAudioLang, screenId, voiceover?.duration]);
 
   // ซิงค์ระดับเสียงและสถานะ Mute ไปยัง audioRef เมื่อมีการเปลี่ยนแปลง
   useEffect(() => {
@@ -194,22 +243,68 @@ export const AudioPlayerBar: React.FC<MasterAudioPlayerBarProps> = ({
     const el = audioRef.current;
     if (!el) return;
     playIntentRef.current++;
+    pendingSwitchRef.current = { active: false, shouldPlay: false };
     el.pause();
     setPlaying(false);
     onPlayStateChange?.(false);
     if (audioStatus === 'ready' && Number.isFinite(el.duration) && el.duration > 0) {
-      saveAudioPosition(screenId, el.currentTime, el.duration);
+      saveAudioPosition(positionKeyRef.current, el.currentTime, el.duration);
     }
+  };
+
+  const fallbackToThai = (el?: HTMLAudioElement | null) => {
+    if (effectiveAudioLangRef.current !== 'en') return;
+    const shouldPlay = pendingSwitchRef.current.active
+      ? pendingSwitchRef.current.shouldPlay
+      : playing || Boolean(el && !el.paused) || (appliedResumeRef.current === null && hydrated && autoPlay);
+    playIntentRef.current++;
+    if (el && !el.paused) {
+      el.pause();
+    }
+    pendingSwitchRef.current = { active: true, shouldPlay };
+    appliedResumeRef.current = null;
+    setCurrentTime(0);
+    setDuration(0);
+    setAudioStatus('loading');
+    setFallbackScreenId(screenId);
   };
 
   const applyMetadataAndResume = (el: HTMLAudioElement) => {
     if (!Number.isFinite(el.duration) || el.duration <= 0) return;
+    const lang = effectiveAudioLangRef.current;
+    if (lang === 'en' && el.duration < MIN_VALID_EN_DURATION_SEC) {
+      fallbackToThai(el);
+      return;
+    }
+    if (lang === 'th') {
+      thaiDurationRef.current = el.duration;
+      onAudioLangChangeRef.current?.('th', el.duration);
+    } else {
+      onAudioLangChangeRef.current?.('en', thaiDurationRef.current);
+    }
     setDuration(el.duration);
     setAudioStatus('ready');
 
-    if (appliedResumeRef.current !== screenId) {
-      appliedResumeRef.current = screenId;
-      const savedPos = loadSavedPosition(screenId);
+    const resumeToken = `${screenId}:${lang}`;
+    if (appliedResumeRef.current !== resumeToken) {
+      appliedResumeRef.current = resumeToken;
+      if (pendingSwitchRef.current.active) {
+        const { shouldPlay } = pendingSwitchRef.current;
+        pendingSwitchRef.current = { active: false, shouldPlay: false };
+        el.currentTime = 0;
+        setCurrentTime(0);
+        onTimeUpdate?.(0, el.duration);
+        if (shouldPlay) {
+          startPlayback(el);
+        } else {
+          el.pause();
+          setPlaying(false);
+          onPlayStateChange?.(false);
+        }
+        return;
+      }
+
+      const savedPos = loadSavedPosition(positionKeyRef.current);
       if (savedPos > 0 && savedPos < el.duration - 0.25) {
         el.currentTime = savedPos;
         setCurrentTime(savedPos);
@@ -221,13 +316,16 @@ export const AudioPlayerBar: React.FC<MasterAudioPlayerBarProps> = ({
     }
   };
 
-  // จัดการโหลดและเล่นเสียงเมื่อเปลี่ยนหน้าจอหรือเมื่อ Hydrated สำเร็จ
+  // จัดการโหลดและเล่นเสียงเมื่อเปลี่ยนหน้าจอ เปลี่ยนภาษา หรือเมื่อ Hydrated สำเร็จ
   useEffect(() => {
+    if (!hydrated) return;
     playIntentRef.current++;
     dragRef.current.active = false;
     dragRef.current.wasPlaying = false;
     setDragValue(null);
-    setPlaying(false);
+    if (!pendingSwitchRef.current.active) {
+      setPlaying(false);
+    }
     setAutoplayBlocked(false);
     setCurrentTime(0);
     setDuration(0);
@@ -236,7 +334,8 @@ export const AudioPlayerBar: React.FC<MasterAudioPlayerBarProps> = ({
     errorCheckAbortRef.current?.abort();
     errorCheckAbortRef.current = null;
 
-    if (!voiceover?.audioFile) {
+    if (!resolvedAudioFile) {
+      loadedSrcRef.current = '';
       setAudioStatus('missing');
       return;
     }
@@ -245,28 +344,31 @@ export const AudioPlayerBar: React.FC<MasterAudioPlayerBarProps> = ({
 
     const el = audioRef.current;
     if (el) {
+      const targetUrl = withBase(resolvedAudioFile);
+      const srcChanged = loadedSrcRef.current !== targetUrl;
+      loadedSrcRef.current = targetUrl;
       el.playbackRate = speed;
       el.volume = volume;
       el.muted = muted;
-      if (el.readyState >= 1 && Number.isFinite(el.duration) && el.duration > 0) {
+      if (!srcChanged && el.readyState >= 1 && Number.isFinite(el.duration) && el.duration > 0) {
         applyMetadataAndResume(el);
       } else {
         el.load();
       }
     }
-  }, [screenId, voiceover?.audioFile, hydrated]);
+  }, [screenId, resolvedAudioFile, hydrated]);
 
   // บันทึกตำแหน่งเสียงเมื่อปิด/เปลี่ยนหน้า
   useEffect(() => {
     const handlePageHide = () => {
       const el = audioRef.current;
       if (el && audioStatus === 'ready' && Number.isFinite(el.duration) && el.duration > 0) {
-        saveAudioPosition(screenId, el.currentTime, el.duration);
+        saveAudioPosition(positionKeyRef.current, el.currentTime, el.duration);
       }
     };
     window.addEventListener('pagehide', handlePageHide);
     return () => window.removeEventListener('pagehide', handlePageHide);
-  }, [screenId, audioStatus]);
+  }, [screenId, positionKey, audioStatus]);
 
   // ปลดล็อกเสียงอัตโนมัติทันทีเมื่อผู้ใช้แตะหรือคลิกที่ใดก็ได้บนหน้าจอ (ยกเว้นแถบ seek)
   useEffect(() => {
@@ -384,7 +486,7 @@ export const AudioPlayerBar: React.FC<MasterAudioPlayerBarProps> = ({
       el.currentTime = target;
       setCurrentTime(target);
       onTimeUpdate?.(target, dur);
-      saveAudioPosition(screenId, target, dur);
+      saveAudioPosition(positionKeyRef.current, target, dur);
       return;
     }
     setDragValue(val);
@@ -425,7 +527,7 @@ export const AudioPlayerBar: React.FC<MasterAudioPlayerBarProps> = ({
     el.currentTime = target;
     setCurrentTime(target);
     onTimeUpdate?.(target, dur);
-    saveAudioPosition(screenId, target, dur);
+    saveAudioPosition(positionKeyRef.current, target, dur);
 
     if (wasPlaying && target < dur - 0.25) {
       startPlayback(el);
@@ -438,7 +540,9 @@ export const AudioPlayerBar: React.FC<MasterAudioPlayerBarProps> = ({
   const handleRetry = () => {
     const el = audioRef.current;
     if (!el || !voiceover?.audioFile) return;
+    setFallbackScreenId(null);
     appliedResumeRef.current = null;
+    loadedSrcRef.current = '';
     setAudioStatus('loading');
     el.load();
   };
@@ -459,7 +563,7 @@ export const AudioPlayerBar: React.FC<MasterAudioPlayerBarProps> = ({
     el.currentTime = target;
     setCurrentTime(target);
     onTimeUpdate?.(target, dur);
-    saveAudioPosition(screenId, target, dur);
+    saveAudioPosition(positionKeyRef.current, target, dur);
   };
 
   const handleRestart = () => {
@@ -471,7 +575,7 @@ export const AudioPlayerBar: React.FC<MasterAudioPlayerBarProps> = ({
       return;
     }
     const el = audioRef.current;
-    clearSavedPosition(screenId);
+    clearSavedPosition(positionKeyRef.current);
     if (!el) return;
     el.currentTime = 0;
     setCurrentTime(0);
@@ -540,8 +644,44 @@ export const AudioPlayerBar: React.FC<MasterAudioPlayerBarProps> = ({
 
   const handleLangToggle = () => {
     const nextLang: 'th' | 'en' = captionLang === 'th' ? 'en' : 'th';
+    const el = audioRef.current;
+    if (
+      !pendingSwitchRef.current.active &&
+      el &&
+      audioStatus === 'ready' &&
+      Number.isFinite(el.duration) &&
+      el.duration > 0
+    ) {
+      saveAudioPosition(positionKeyRef.current, el.currentTime, el.duration);
+    }
+    const shouldPlay = pendingSwitchRef.current.active
+      ? pendingSwitchRef.current.shouldPlay
+      : playing || Boolean(el && !el.paused);
+    const nextResolvedFile = deriveAudioFile(voiceover?.audioFile, nextLang);
+    playIntentRef.current++;
+    setFallbackScreenId(null);
     setCaptionLang(nextLang);
     progressStore.save({ captionLang: nextLang });
+
+    if (nextResolvedFile === resolvedAudioFile && el) {
+      pendingSwitchRef.current = { active: false, shouldPlay: false };
+      el.currentTime = 0;
+      setCurrentTime(0);
+      onTimeUpdate?.(0, el.duration || 0);
+      if (shouldPlay) {
+        startPlayback(el);
+      } else {
+        el.pause();
+        setPlaying(false);
+        onPlayStateChange?.(false);
+      }
+      return;
+    }
+
+    if (el && !el.paused) {
+      el.pause();
+    }
+    pendingSwitchRef.current = { active: true, shouldPlay };
   };
 
   const handleCaptionsToggle = () => {
@@ -560,10 +700,10 @@ export const AudioPlayerBar: React.FC<MasterAudioPlayerBarProps> = ({
   const handleEnded = () => {
     setPlaying(false);
     onPlayStateChange?.(false);
-    clearSavedPosition(screenId);
+    clearSavedPosition(positionKeyRef.current);
   };
 
-  const cueRatios = getAudioCueRatios(screenId, duration);
+  const cueRatios = effectiveAudioLang === 'en' ? [] : getAudioCueRatios(screenId, duration);
   const displayTime = dragValue ?? currentTime;
 
   const captionText =
@@ -577,7 +717,7 @@ export const AudioPlayerBar: React.FC<MasterAudioPlayerBarProps> = ({
       {voiceover?.audioFile && (
         <audio
           ref={audioRef}
-          src={withBase(voiceover.audioFile)}
+          src={hydrated && resolvedAudioFile ? withBase(resolvedAudioFile) : undefined}
           onEnded={handleEnded}
           onLoadedMetadata={(e) => applyMetadataAndResume(e.currentTarget)}
           onTimeUpdate={(e) => {
@@ -590,7 +730,7 @@ export const AudioPlayerBar: React.FC<MasterAudioPlayerBarProps> = ({
             const now = performance.now();
             if (audioStatus === 'ready' && dur > 0 && now - lastSavedAtRef.current >= 5000) {
               lastSavedAtRef.current = now;
-              saveAudioPosition(screenId, t, dur);
+              saveAudioPosition(positionKeyRef.current, t, dur);
             }
           }}
           onSeeked={(e) => {
@@ -607,18 +747,23 @@ export const AudioPlayerBar: React.FC<MasterAudioPlayerBarProps> = ({
             onPlayStateChange?.(true);
           }}
           onPause={() => {
-            if (!dragRef.current.active) {
+            if (!dragRef.current.active && !pendingSwitchRef.current.active) {
               setPlaying(false);
               onPlayStateChange?.(false);
             }
           }}
           onError={(e) => {
             const el = e.currentTarget;
+            if (effectiveAudioLangRef.current === 'en') {
+              fallbackToThai(el);
+              return;
+            }
             if (Number.isFinite(el.duration) && el.duration > 0 && el.currentTime > 0) {
-              saveAudioPosition(screenId, el.currentTime, el.duration);
+              saveAudioPosition(positionKeyRef.current, el.currentTime, el.duration);
             }
             dragRef.current.active = false;
             dragRef.current.wasPlaying = false;
+            pendingSwitchRef.current = { active: false, shouldPlay: false };
             setDragValue(null);
             setAudioStatus('loading');
             setDuration(0);
@@ -708,7 +853,9 @@ export const AudioPlayerBar: React.FC<MasterAudioPlayerBarProps> = ({
 
           {/* Audio Track Badge */}
           <div className="flex items-center gap-1.5 px-1 text-[11px] font-bold text-slate-900 shrink-0">
-            <span className="text-slate-500 font-normal">({voiceover?.duration})</span>
+            <span className="text-slate-500 font-normal" data-testid="audio-duration-label">
+              ({duration > 0 ? `${Math.round(duration)} sec` : voiceover?.duration})
+            </span>
             {isQuizOrWorkshop && (
               <span className="hidden md:inline rounded bg-amber-500/20 px-1.5 py-0.5 text-[10px] font-semibold text-amber-700">
                 กิจกรรม (รอผู้เรียนกดถัดไป)

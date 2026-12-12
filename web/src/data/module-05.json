@@ -73,7 +73,7 @@
       "voiceover": {
         "audioId": "AUD-M5L1-S01",
         "audioFile": "/audio/module-05/AUD-M5L1-S01.mp3",
-        "duration": "25 sec",
+        "duration": "21 sec",
         "displayScriptTh": "ยินดีต้อนรับเข้าสู่ Module ที่ 5 หัวใจของหลักสูตรนี้คือ SPC Concept and Methodology จาก Module 4 เราเห็นแล้วว่าต่อให้เครื่องมี `Cpk` สูงแค่ไหน ถ้าไม่มีระบบคอยเฝ้าระวัง ปัญหาการไหลระหว่างกะก็แอบเข้ามาพังคุณภาพได้ทันที มาสร้าง \"เรดาร์ตรวจจับความผิดปกติ\" ประจำสายการผลิตกัน",
         "ttsCleanTh": "ยินดีต้อนรับเข้าสู่ โมดูลที่ 5 หัวใจของหลักสูตรนี้คือ เอสพีซี คอนเซปต์ แอนด์ เมธอดโดโลจี, จาก โมดูล 4 เราเห็นแล้วว่าต่อให้เครื่องมี ซีพีเค สูงแค่ไหน ถ้าไม่มีระบบคอยเฝ้าระวัง ปัญหาการไหลระหว่างกะก็แอบเข้ามาพังคุณภาพได้ทันที มาสร้าง เรดาร์ตรวจจับความผิดปกติ ประจำสายการผลิตกัน",
         "enReference": "Welcome to Module 5: SPC Concept and Methodology. Even a highly capable machine needs real-time statistical monitoring to catch shifts before scrap occurs."
@@ -95,7 +95,7 @@
       "voiceover": {
         "audioId": "AUD-M5L1-S02",
         "audioFile": "/audio/module-05/AUD-M5L1-S02.mp3",
-        "duration": "35 sec",
+        "duration": "20 sec",
         "displayScriptTh": "SPC ถือกำเนิดขึ้นในปี 1924 เมื่อ ดร. วอลเตอร์ ชูฮาร์ท (Walter Shewhart) แห่ง Bell Labs วาด Control Chart ใบแรกของโลก แนวคิดเรียบง่ายแต่ทรงพลังมาก คือ อย่ารีบปรับเครื่องเพราะความแกว่งปกติ (Noise) แต่ให้ใช้เส้นสถิติเป็นตัวชี้เป้าว่าเมื่อไรเกิด Signal หรือ Special Cause จริงๆ",
         "ttsCleanTh": "เอสพีซี ถือกำเนิดขึ้นในปี 1924 เมื่อ ดอกเตอร์ วอลเตอร์ ชูฮาร์ท แห่ง เบลล์ แล็บส์ วาด คอนโทรล ชาร์ท ใบแรกของโลก, แนวคิดเรียบง่ายแต่ทรงพลังมาก คือ อย่ารีบปรับเครื่องเพราะความแกว่งปกติ หรือ นอยส์ แต่ให้ใช้เส้นสถิติเป็นตัวชี้เป้าว่าเมื่อไรเกิด ซิกแนล หรือ สเปเชียล คอส จริงๆ",
         "enReference": "In 1924, Walter Shewhart created the first control chart at Bell Labs, teaching engineers to separate random background noise from true assignable signals."
@@ -117,7 +117,7 @@
       "voiceover": {
         "audioId": "AUD-M5L1-S03",
         "audioFile": "/audio/module-05/AUD-M5L1-S03.mp3",
-        "duration": "35 sec",
+        "duration": "21 sec",
         "displayScriptTh": "ความต่างสำคัญระหว่างการตรวจปลายสาย (Detection) กับ SPC (Prevention) คือเวลา การตรวจปลายทางบอกเราแค่ว่า \"มีของเสียเกิดขึ้นแล้วกี่ชิ้น\" เสียเงินไปแล้วเรียบร้อย แต่ SPC เตือนเราตั้งแต่ กราฟเริ่มขยับผิดปกติ ทั้งที่ชิ้นงานทุกชิ้นยังผ่านสเปกอยู่เลย ทำให้เราหยุดแก้ไขได้ก่อนของเสียจะเกิดขึ้น",
         "ttsCleanTh": "ความต่างสำคัญระหว่างการตรวจปลายสาย หรือ ดีเทคชั่น กับ เอสพีซี หรือ พรีเวนชั่น คือเวลา, การตรวจปลายทางบอกเราแค่ว่า มีของเสียเกิดขึ้นแล้วกี่ชิ้น เสียเงินไปแล้วเรียบร้อย, แต่ เอสพีซี เตือนเราตั้งแต่ กราฟเริ่มขยับผิดปกติ ทั้งที่ชิ้นงานทุกชิ้นยังผ่านสเปกอยู่เลย ทำให้เราหยุดแก้ไขได้ก่อนของเสียจะเกิดขึ้น",
         "enReference": "Detection counts scrap after money is wasted; SPC provides prevention by signaling process drift while parts are still inside specification."
@@ -139,7 +139,7 @@
       "voiceover": {
         "audioId": "AUD-M5L1-S04",
         "audioFile": "/audio/module-05/AUD-M5L1-S04.mp3",
-        "duration": "40 sec",
+        "duration": "25 sec",
         "displayScriptTh": "ในโรงงานจริง ปัจจุบันเราใช้กรอบมาตรฐานคู่กัน 2 ค่ายหลัก ฝั่งยานยนต์ใช้ AIAG SPC เชื่อม Control Chart เข้ากับ Control Plan เพื่อควบคุมความเสถียรและต่อยอด $C_{pk}$ ส่วนฝั่งเซมิคอนดักเตอร์และอิเล็กทรอนิกส์มี JEDEC `JESD557C` ซึ่งระบุระบบ SPC แบบ online หรือ real-time ตัวอย่างกฎ Western Electric และการมี OCAP",
         "ttsCleanTh": "ในโรงงานจริง ปัจจุบันเราใช้กรอบมาตรฐานคู่กัน 2 ค่ายหลัก ฝั่งยานยนต์ใช้ เอไอเอจี เอสพีซี เชื่อม คอนโทรล ชาร์ท เข้ากับ คอนโทรล แพลน เพื่อควบคุมความเสถียรและต่อยอด ซีพีเค, ส่วนฝั่งเซมิคอนดักเตอร์และอิเล็กทรอนิกส์มี เจเด็ค เจอีเอสดี 557 ซี ซึ่งระบุระบบ เอสพีซี แบบออนไลน์หรือเรียลไทม์ ตัวอย่างกฎ เวสเทิร์น อิเล็กทริก และการมี โอแค็ป",
         "enReference": "Automotive factories rely on AIAG SPC linked to Control Plans, while JEDEC JESD557C covers online or real-time SPC for electronics, with Western Electric rules as an example and an OCAP."
@@ -159,7 +159,7 @@
       "voiceover": {
         "audioId": "AUD-M5L1-S05",
         "audioFile": "/audio/module-05/AUD-M5L1-S05.mp3",
-        "duration": "20 sec",
+        "duration": "6 sec",
         "displayScriptTh": "เช็คความเข้าใจเรื่องแนวคิด Walter Shewhart และการป้องกันด้วย SPC จำนวน 2 ข้อ",
         "ttsCleanTh": "เช็คความเข้าใจเรื่องแนวคิด วอลเตอร์ ชูฮาร์ท และการป้องกันด้วย เอสพีซี จำนวน 2 ข้อ",
         "enReference": "Answer two quick review questions on Shewhart's SPC philosophy and prevention."
@@ -181,7 +181,7 @@
       "voiceover": {
         "audioId": "AUD-M5L2-S01",
         "audioFile": "/audio/module-05/AUD-M5L2-S01.mp3",
-        "duration": "35 sec",
+        "duration": "21 sec",
         "displayScriptTh": "บน Control Chart จะมีเส้น 3 เส้นและแถบโซน เส้นกลางคือ Center Line (`CL`) ส่วนเส้นบนกับเส้นล่างคือ `UCL` และ `LCL` ซึ่งตั้งอยู่ที่ระยะ `±3 ซิกม่า` จากค่ากลาง ถ้าจินตนาการเอา Bell Curve มาตั้งตะแคง เราจะแบ่งพื้นที่ออกเป็น Zone C (`±1σ`), Zone B (`1–2σ`) และ Zone A (`2–3σ`) ไว้ใช้อ่านสัญญาณเตือนล่วงหน้า",
         "ttsCleanTh": "บน คอนโทรล ชาร์ท จะมีเส้น 3 เส้นและแถบโซน, เส้นกลางคือ เซ็นเตอร์ ไลน์ ส่วนเส้นบนกับเส้นล่างคือ ยูซีแอล และ แอลซีแอล ซึ่งตั้งอยู่ที่ระยะ บวกลบ 3 ซิกม่า จากค่ากลาง, ถ้าจินตนาการเอา เบลล์ เคิร์ฟ มาตั้งตะแคง เราจะแบ่งพื้นที่ออกเป็น โซน ซี โซน บี และ โซน เอ ไว้ใช้อ่านสัญญาณเตือนล่วงหน้า",
         "enReference": "A control chart plots the Center Line with UCL and LCL at plus-or-minus three sigma, divided into Zones C, B, and A for sensitive pattern detection."
@@ -203,7 +203,7 @@
       "voiceover": {
         "audioId": "AUD-M5L2-S02",
         "audioFile": "/audio/module-05/AUD-M5L2-S02.mp3",
-        "duration": "45 sec",
+        "duration": "25 sec",
         "displayScriptTh": "ข้อผิดพลาดอันดับหนึ่งของโรงงานคือ เอาเส้น Spec (`USL/LSL`) มาวาดเป็น Control Limit บนกราฟ $\\bar{X}$! จำให้ขึ้นใจ: `USL/LSL` เป็นเสียงลูกค้าใช้ตรวจ ชิ้นงานรายชิ้น ส่วน `UCL/LCL` เป็นเสียงเครื่องจักรใช้ตรวจ ค่าเฉลี่ยของ Subgroup ซึ่งแคบกว่าชิ้นเดี่ยวถึง $\\sqrt{n}$ เท่า! ถ้าเอาเส้น Spec มาวางแทน กว่ากราฟจะเตือน ของเสียก็ล้นสายพานไปแล้ว",
         "ttsCleanTh": "ข้อผิดพลาดอันดับหนึ่งของโรงงานคือ เอาเส้น สเปก มาวาดเป็น คอนโทรล ลิมิต บนกราฟ เอ็กซ์บาร์, จำให้ขึ้นใจ ยูเอสแอล แอลเอสแอล เป็นเสียงลูกค้าใช้ตรวจ ชิ้นงานรายชิ้น ส่วน ยูซีแอล แอลซีแอล เป็นเสียงเครื่องจักรใช้ตรวจ ค่าเฉลี่ยของ ซับกรุ๊ป ซึ่งแคบกว่าชิ้นเดี่ยวถึง รูท เอ็น เท่า, ถ้าเอาเส้น สเปก มาวางแทน กว่ากราฟจะเตือน ของเสียก็ล้นสายพานไปแล้ว",
         "enReference": "Never plot specification limits on an X-bar control chart. Spec limits judge individual parts, while control limits monitor subgroup means that are narrower by square root of n."
@@ -226,7 +226,7 @@
       "voiceover": {
         "audioId": "AUD-M5L2-S03",
         "audioFile": "/audio/module-05/AUD-M5L2-S03.mp3",
-        "duration": "40 sec",
+        "duration": "22 sec",
         "displayScriptTh": "สูตรคำนวณเส้นควบคุมของ $\\bar{X}$-$R$ Chart ไม่ต้องนั่งถอดรูทให้เหนื่อย เราใช้ค่าคงที่มาตรฐานจาก AIAG อย่างที่ `n = 5` ใช้ `A2 = 0.577` และ `D4 = 2.114` เอาค่าเฉลี่ยพิสัย $\\bar{R}$ มาคูณตรงๆ ได้ทั้ง `UCL_X`, `LCL_X` และ `UCL_R` อย่างรวดเร็ว",
         "ttsCleanTh": "สูตรคำนวณเส้นควบคุมของ เอ็กซ์บาร์ อาร์ ชาร์ท ไม่ต้องนั่งถอดรูทให้เหนื่อย เราใช้ค่าคงที่มาตรฐานจาก เอไอเอจี อย่างที่ เอ็น เท่ากับ 5 ใช้ เอทู เท่ากับ 0.577 และ ดีโฟร์ เท่ากับ 2.114 เอาค่าเฉลี่ยพิสัย อาร์บาร์ มาคูณตรงๆ ได้ทั้ง ยูซีแอล เอ็กซ์ แอลซีแอล เอ็กซ์ และ ยูซีแอล อาร์ อย่างรวดเร็ว",
         "enReference": "X-bar and R control limits use standard AIAG constants such as A2 equals 0.577 and D4 equals 2.114 for subgroups of five."
@@ -248,7 +248,7 @@
       "voiceover": {
         "audioId": "AUD-M5L2-S04",
         "audioFile": "/audio/module-05/AUD-M5L2-S04.mp3",
-        "duration": "40 sec",
+        "duration": "24 sec",
         "displayScriptTh": "การทำ Control Chart แบ่งเป็น 2 เฟส Phase 1 คือช่วงตั้งเส้น เราเก็บ 20–25 Subgroup เพื่อหา Trial Limits ถ้าเจอจุดหลุดและ รู้ต้นเหตุแก้ไขแล้ว ให้ตัดจุดนั้นออกแล้วคำนวณใหม่ พอเข้า Phase 2 ให้ ล็อกเส้น `UCL/LCL` ไว้ตายตัว ห้ามคำนวณใหม่ทุกวันเด็ดขาด ไม่อย่างนั้นเส้นจะถ่างตามปัญหาจนกราฟตาบอด!",
         "ttsCleanTh": "การทำ คอนโทรล ชาร์ท แบ่งเป็น 2 เฟส, เฟส 1 คือช่วงตั้งเส้น เราเก็บ 20 ถึง 25 ซับกรุ๊ป เพื่อหา ไทรอัล ลิมิต ถ้าเจอจุดหลุดและรู้ต้นเหตุแก้ไขแล้ว ให้ตัดจุดนั้นออกแล้วคำนวณใหม่, พอเข้า เฟส 2 ให้ ล็อกเส้น ยูซีแอล แอลซีแอล ไว้ตายตัว ห้ามคำนวณใหม่ทุกวันเด็ดขาด ไม่อย่างนั้นเส้นจะถ่างตามปัญหาจนกราฟตาบอด",
         "enReference": "Phase 1 establishes trial limits over 20–25 subgroups and removes only assignable-cause points. Phase 2 freezes those limits for ongoing monitoring so drift cannot widen the boundaries."
@@ -270,7 +270,7 @@
       "voiceover": {
         "audioId": "AUD-M5L2-S05",
         "audioFile": "/audio/module-05/AUD-M5L2-S05.mp3",
-        "duration": "30 sec",
+        "duration": "11 sec",
         "displayScriptTh": "ลองกดสลับดูกับดัก Spec Limit บนกราฟ $\\bar{X}$ และลองตัดจุดที่มี Special Cause ออกจาก Phase I เพื่อสังเกตว่า Revised Control Limits หดคมขึ้นอย่างไร",
         "ttsCleanTh": "ลองกดสลับดูกับดัก สเปก ลิมิต บนกราฟ เอ็กซ์บาร์ และลองตัดจุดที่มี สเปเชียล คอส ออกจาก เฟส 1 เพื่อสังเกตว่า รีไวส์ คอนโทรล ลิมิต หดคมขึ้นอย่างไร",
         "enReference": "Toggle between spec-limit traps and real control limits, then exclude the verified special cause in Phase 1 to tighten revised limits."
@@ -290,7 +290,7 @@
       "voiceover": {
         "audioId": "AUD-M5L2-S06",
         "audioFile": "/audio/module-05/AUD-M5L2-S06.mp3",
-        "duration": "20 sec",
+        "duration": "6 sec",
         "displayScriptTh": "ทบทวนความเข้าใจเรื่อง Control Limit, Spec Limit และ Phase 1–2 ด้วยคำถาม 2 ข้อ",
         "ttsCleanTh": "ทบทวนความเข้าใจเรื่อง คอนโทรล ลิมิต สเปก ลิมิต และ เฟส 1 ถึง 2 ด้วยคำถาม 2 ข้อ",
         "enReference": "Answer two quick check questions on control chart limits and Phase 1 versus Phase 2."
@@ -312,7 +312,7 @@
       "voiceover": {
         "audioId": "AUD-M5L3-S01",
         "audioFile": "/audio/module-05/AUD-M5L3-S01.mp3",
-        "duration": "35 sec",
+        "duration": "18 sec",
         "displayScriptTh": "เมื่อเปิดกราฟ $\\bar{X}$-$R$ ขึ้นมา กฎข้อแรกคือ ต้องดู $R$ Chart ข้างล่างก่อนดู $\\bar{X}$ Chart ข้างบนเสมอ! เพราะความกว้างเส้นของ $\\bar{X}$ คำนวณมาจาก $\\bar{R}$ ถ้า $R$ Chart ยังแกว่งหลุดควบคุม เส้นบนกราฟ $\\bar{X}$ ก็จะใช้ตัดสินไม่ได้ ต้องแก้ความนิ่งภายในกลุ่มก่อน",
         "ttsCleanTh": "เมื่อเปิดกราฟ เอ็กซ์บาร์ อาร์ ขึ้นมา กฎข้อแรกคือ ต้องดู อาร์ ชาร์ท ข้างล่างก่อนดู เอ็กซ์บาร์ ชาร์ท ข้างบนเสมอ, เพราะความกว้างเส้นของ เอ็กซ์บาร์ คำนวณมาจาก อาร์บาร์ ถ้า อาร์ ชาร์ท ยังแกว่งหลุดควบคุม เส้นบนกราฟ เอ็กซ์บาร์ ก็จะใช้ตัดสินไม่ได้ ต้องแก้ความนิ่งภายในกลุ่มก่อน",
         "enReference": "Always evaluate the Range chart before the X-bar chart, because X-bar control limits depend directly on R-bar."
@@ -334,7 +334,7 @@
       "voiceover": {
         "audioId": "AUD-M5L3-S02",
         "audioFile": "/audio/module-05/AUD-M5L3-S02.mp3",
-        "duration": "40 sec",
+        "duration": "19 sec",
         "displayScriptTh": "รูปทรงของจุดบนกราฟบอกใบ้ต้นตอในโรงงานได้แม่นยำมาก ถ้ากราฟ กระโดดข้ามระดับทันที (Sudden Shift) มักเกิดจากเปลี่ยนล็อตวัตถุดิบหรือตั้ง Offset ใหม่ แต่ถ้า ค่อยๆ เอียงขึ้นหรือลงเป็นทางลาด (Trend) มักเป็นการสึกหรอของมีดกลึง หรืออุณหภูมิเครื่องจักรที่สะสมเพิ่มขึ้น",
         "ttsCleanTh": "รูปทรงของจุดบนกราฟบอกใบ้ต้นตอในโรงงานได้แม่นยำมาก ถ้ากราฟ กระโดดข้ามระดับทันที มักเกิดจากเปลี่ยนล็อตวัตถุดิบหรือตั้ง ออฟเซ็ต ใหม่, แต่ถ้า ค่อยๆ เอียงขึ้นหรือลงเป็นทางลาด มักเป็นการสึกหรอของมีดกลึง หรืออุณหภูมิเครื่องจักรที่สะสมเพิ่มขึ้น",
         "enReference": "Sudden shifts point to lot changes, setups, or offsets, while steady trends indicate gradual tool wear or thermal buildup."
@@ -356,7 +356,7 @@
       "voiceover": {
         "audioId": "AUD-M5L3-S03",
         "audioFile": "/audio/module-05/AUD-M5L3-S03.mp3",
-        "duration": "40 sec",
+        "duration": "21 sec",
         "displayScriptTh": "แบบที่ 3 คือ ขึ้นลงเป็นคลื่นสม่ำเสมอ (Cyclic) มักเกิดจากรอบอุณหภูมิกลางวัน-กลางคืน หรือรอบการจ่ายไฟ และแบบที่ 4 Mixture จุดวิ่งไปชิดทั้งขอบบนและขอบล่างโดยแทบไม่ผ่านตรงกลาง แสดงว่าคุณเอา 2 เครื่องหรือ 2 Cavities ที่ตั้งค่าต่างกันมารวมในกราฟเดียว ต้องรีบจับแยกกราฟ!",
         "ttsCleanTh": "แบบที่ 3 คือ ขึ้นลงเป็นคลื่นสม่ำเสมอ หรือ ไซคลิก มักเกิดจากรอบอุณหภูมิกลางวันกลางคืน หรือรอบการจ่ายไฟ, และแบบที่ 4 มิกซ์เจอร์ จุดวิ่งไปชิดทั้งขอบบนและขอบล่างโดยแทบไม่ผ่านตรงกลาง แสดงว่าคุณเอา 2 เครื่องหรือ 2 คาวิตี้ ที่ตั้งค่าต่างกันมารวมในกราฟเดียว ต้องรีบจับแยกกราฟ",
         "enReference": "Cyclic waves trace periodic shifts like temperature cycles, whereas mixture patterns alternating near top and bottom limits signal two unstratified streams."
@@ -378,7 +378,7 @@
       "voiceover": {
         "audioId": "AUD-M5L3-S04",
         "audioFile": "/audio/module-05/AUD-M5L3-S04.mp3",
-        "duration": "40 sec",
+        "duration": "21 sec",
         "displayScriptTh": "แต่ระวังรูปทรงที่ 5 นี้ให้ดี: กราฟนิ่งสนิท เกาะเส้นกลาง `CL` แน่นไม่ยอมแตะขอบเลย! อย่าเพิ่งดีใจ อาการนี้ฟ้อง 2 อย่าง คือ หนึ่ง เก็บ Rational Subgroup ผิดโดยผสมหลายแหล่งจน $\\bar{R}$ บวมและถ่างเส้นควบคุมกว้างเกินจริง หรือสอง มีการเขียนตัวเลขปลอม!",
         "ttsCleanTh": "แต่ระวังรูปทรงที่ 5 นี้ให้ดี กราฟนิ่งสนิท เกาะเส้นกลาง เซ็นเตอร์ ไลน์ แน่นไม่ยอมแตะขอบเลย, อย่าเพิ่งดีใจ อาการนี้ฟ้อง 2 อย่าง คือ หนึ่ง เก็บ แรชันนัล ซับกรุ๊ป ผิดโดยผสมหลายแหล่งจน อาร์บาร์ บวมและถ่างเส้นควบคุมกว้างเกินจริง หรือสอง มีการเขียนตัวเลขปลอม",
         "enReference": "Be suspicious when points hug the center line within one sigma. This usually signals mixed-stream subgroups inflating R-bar—or falsified inspection logs."
@@ -400,7 +400,7 @@
       "voiceover": {
         "audioId": "AUD-M5L3-S05",
         "audioFile": "/audio/module-05/AUD-M5L3-S05.mp3",
-        "duration": "40 sec",
+        "duration": "21 sec",
         "displayScriptTh": "สุดท้ายคือ 2 บทเรียนสำคัญหน้างาน หนึ่ง อย่าทำ Tampering เมื่อจุดยังวิ่งปกติใน `UCL/LCL` การปรับเครื่องทุกชั่วโมงมีแต่จะเพิ่มความแปรปรวน และ สอง ถ้าจุดหลุด `UCL` แต่ชิ้นงานยังอยู่ใน Spec นั่นคือ ข่าวดีที่สุด เพราะ SPC แจ้งเตือนให้เราซ่อมเครื่องได้ก่อนเกิดของเสียแม้แต่ชิ้นเดียว!",
         "ttsCleanTh": "สุดท้ายคือ 2 บทเรียนสำคัญหน้างาน, หนึ่ง อย่าทำ แทมเพอริง เมื่อจุดยังวิ่งปกติใน ยูซีแอล แอลซีแอล การปรับเครื่องทุกชั่วโมงมีแต่จะเพิ่มความแปรปรวน, และ สอง ถ้าจุดหลุด ยูซีแอล แต่ชิ้นงานยังอยู่ใน สเปก นั่นคือ ข่าวดีที่สุด เพราะ เอสพีซี แจ้งเตือนให้เราซ่อมเครื่องได้ก่อนเกิดของเสียแม้แต่ชิ้นเดียว",
         "enReference": "Avoid tampering with common-cause fluctuations inside control limits—and celebrate when an out-of-control signal arrives before any part violates specification."
@@ -422,7 +422,7 @@
       "voiceover": {
         "audioId": "AUD-M5L3-S06",
         "audioFile": "/audio/module-05/AUD-M5L3-S06.mp3",
-        "duration": "25 sec",
+        "duration": "6 sec",
         "displayScriptTh": "มาฝึกอ่านรูปทรง Control Chart 6 แบบด้านล่าง แล้วลองจับคู่ให้ตรงกับต้นตอปัญหาในโรงงาน",
         "ttsCleanTh": "มาฝึกอ่านรูปทรง คอนโทรล ชาร์ท 6 แบบด้านล่าง แล้วลองจับคู่ให้ตรงกับต้นตอปัญหาในโรงงาน",
         "enReference": "Match all six control chart patterns below to their underlying shop-floor causes."
@@ -442,7 +442,7 @@
       "voiceover": {
         "audioId": "AUD-M5L3-S07",
         "audioFile": "/audio/module-05/AUD-M5L3-S07.mp3",
-        "duration": "20 sec",
+        "duration": "6 sec",
         "displayScriptTh": "ทบทวนความเข้าใจเรื่องการอ่าน R Chart และรูปทรง Special Cause ด้วยคำถาม 2 ข้อ",
         "ttsCleanTh": "ทบทวนความเข้าใจเรื่องการอ่าน อาร์ ชาร์ท และรูปทรง สเปเชียล คอส ด้วยคำถาม 2 ข้อ",
         "enReference": "Answer two check questions on stability assessment and chart signatures."
@@ -464,7 +464,7 @@
       "voiceover": {
         "audioId": "AUD-M5L4-S01",
         "audioFile": "/audio/module-05/AUD-M5L4-S01.mp3",
-        "duration": "35 sec",
+        "duration": "24 sec",
         "displayScriptTh": "ทำไมเราไม่ดูแค่จุดที่หลุด `3 ซิกม่า` อย่างเดียว? เพราะหากกระบวนการนิ่งจริง โอกาสที่จุดจะตกลงด้านเดียวกับเส้นกลางติดต่อกันถึง 7 จุดตาม AIAG มีประมาณ 1.6 เปอร์เซ็นต์ (ตำรา ISQC ใช้ 8 จุด ซึ่งไม่ถึง 1 เปอร์เซ็นต์) กฎ Run Rules จึงใช้ความน่าจะเป็นใน Zone A, B, C ช่วยจับการไหลเล็กๆ ได้ไวขึ้นมาก",
         "ttsCleanTh": "ทำไมเราไม่ดูแค่จุดที่หลุด 3 ซิกม่า อย่างเดียว, เพราะหากกระบวนการนิ่งจริง โอกาสที่จุดจะตกลงด้านเดียวกับเส้นกลางติดต่อกันถึง 7 จุดตาม เอไอเอจี มีประมาณ 1.6 เปอร์เซ็นต์ ส่วนตำรา ไอเอสคิวซี ใช้ 8 จุด ซึ่งไม่ถึง 1 เปอร์เซ็นต์ กฎ รัน รูลส์ จึงใช้ความน่าจะเป็นใน โซน เอ บี ซี ช่วยจับการไหลเล็กๆ ได้ไวขึ้นมาก",
         "enReference": "Seven consecutive points on one side of the center line (AIAG) happen by chance only about 1.6% of the time (ISQC uses eight, under 1%), so run rules detect subtle shifts much faster."
@@ -486,7 +486,7 @@
       "voiceover": {
         "audioId": "AUD-M5L4-S02",
         "audioFile": "/audio/module-05/AUD-M5L4-S02.mp3",
-        "duration": "50 sec",
+        "duration": "27 sec",
         "displayScriptTh": "จำ Western Electric Rules 4 ข้อหลัก ให้แม่น ข้อ 1: 1 จุดหลุด `3 ซิกม่า` — จับ Shift ใหญ่ทันที ข้อ 2: 2 ใน 3 จุดอยู่ใน Zone A เกิน `2 ซิกม่า` ฝั่งเดียวกัน ข้อ 3: 4 ใน 5 จุดเกิน `1 ซิกม่า` ฝั่งเดียวกัน และ ข้อ 4: 7 จุดติดกันอยู่ข้างเดียวกันของ Center Line ตาม AIAG (ตำรา ISQC ใช้ 8 จุด)",
         "ttsCleanTh": "จำ เวสเทิร์น อิเล็กทริก รูลส์ 4 ข้อหลัก ให้แม่น, ข้อ 1 คือ 1 จุดหลุด 3 ซิกม่า จับ ซิฟต์ ใหญ่ทันที, ข้อ 2 คือ 2 ใน 3 จุดอยู่ใน โซน เอ เกิน 2 ซิกม่า ฝั่งเดียวกัน, ข้อ 3 คือ 4 ใน 5 จุดเกิน 1 ซิกม่า ฝั่งเดียวกัน และ ข้อ 4 คือ 7 จุดติดกันอยู่ข้างเดียวกันของ เซ็นเตอร์ ไลน์ ตาม เอไอเอจี ส่วนตำรา ไอเอสคิวซี ใช้ 8 จุด",
         "enReference": "Master the four core run rules: one point beyond 3 sigma, two of three beyond 2 sigma, four of five beyond 1 sigma, and seven consecutive points on one side (AIAG; ISQC uses eight)."
@@ -508,7 +508,7 @@
       "voiceover": {
         "audioId": "AUD-M5L4-S03",
         "audioFile": "/audio/module-05/AUD-M5L4-S03.mp3",
-        "duration": "50 sec",
+        "duration": "27 sec",
         "displayScriptTh": "นอกจากนี้ยังมี Nelson Rules ที่จับ Trend 6 จุดเรียง, ฟันปลา 14 จุดสลับขึ้นลง, เกาะกลาง 15 จุด, และ หนีตรงกลาง 8 จุด แต่ระวัง! ถ้าใช้ Rule 1 อย่างเดียวจะเกิด False Alarm แค่ทุก 370 จุด ถ้าเปิดชุด Western Electric 4 กฎ (ชุดที่ใช้ 8 จุด) False Alarm จะถี่ขึ้นเป็นประมาณทุก 91 จุด และยิ่งเปิดกฎมากกว่านี้ยิ่งถี่ จนช่างหน้างานชินชาต่อสัญญาณเตือน!",
         "ttsCleanTh": "นอกจากนี้ยังมี เนลสัน รูลส์ ที่จับ เทรนด์ 6 จุดเรียง ฟันปลา 14 จุดสลับขึ้นลง เกาะกลาง 15 จุด และ หนีตรงกลาง 8 จุด, แต่ระวัง ถ้าใช้ รูล 1 อย่างเดียวจะเกิด ฟอลส์ อะลาร์ม แค่ทุก 370 จุด ถ้าเปิดชุด เวสเทิร์น อิเล็กทริก 4 กฎ ซึ่งใช้ 8 จุด ฟอลส์ อะลาร์ม จะถี่ขึ้นเป็นประมาณทุก 91 จุด และยิ่งเปิดกฎมากกว่านี้ยิ่งถี่ จนช่างหน้างานชินชาต่อสัญญาณเตือน",
         "enReference": "Nelson rules add trends, alternating waves, hugging patterns, and mixtures. The four Western Electric rules (with the eight-point rule) already cut the average run length to false alarm from 370 to about 91 points; enabling more rules makes false alarms even more frequent."
@@ -532,7 +532,7 @@
       "voiceover": {
         "audioId": "AUD-M5L4-S04",
         "audioFile": "/audio/module-05/AUD-M5L4-S04.mp3",
-        "duration": "55 sec",
+        "duration": "65 sec",
         "displayScriptTh": "ทีนี้มาดูวิธีเลือกตั้งค่า SPC Rules อย่างมืออาชีพ ปกติ Rule 1 (`1 จุดนอก UCL/LCL`) บน Mean Chart ใช้ได้ทั้งขอบบนและขอบล่าง แต่ระวังลักษณะงานแบบ ยิ่งน้อยยิ่งดี เช่น Roughness, Flatness, Coplanarity หรือ Tilt ที่ค่ามักเข้าใกล้ศูนย์ ทำให้สูตรคำนวณ `LCL` ติดลบ ซึ่งในโลกจริงวัดค่าติดลบไม่ได้ `LCL` นั้นจึงไม่ Valid ต้องตัดฝั่ง `LCL` ทิ้งและเช็กเฉพาะ `UCL` เช่นเดียวกับ Variation Chart (`R` หรือ `S`) ที่มีค่าต่ำสุดคือศูนย์ เมื่อ `LCL = 0` ก็ไม่จำเป็นต้องตั้งกฎเช็กต่ำกว่า `LCL` นอกจากนี้ในระบบยุคใหม่ เรายังเพิ่มกฎตรวจ Individual Raw Data เทียบกับ Specification Limits ควบคู่กับ Rule 1 เรียกกลุ่มนี้ว่า Mandatory SPC Rules ที่ทุกชาร์ตต้องมี ส่วนกฎเสริมที่เหลือ ควรเลือกเปิดอย่างน้อย 1 ข้อ โดยอาศัยทั้ง Engineering Judgement และ Process Characteristic วิศวกรต้องเข้าใจกระบวนการของตัวเองจริงๆ เพื่อหลีกเลี่ยง False Alarm",
         "ttsCleanTh": "ทีนี้มาดูวิธีเลือกตั้งค่า เอสพีซี รูลส์ อย่างมืออาชีพ, ปกติ รูล 1 หรือ 1 จุดนอก ยูซีแอล แอลซีแอล บน มีน ชาร์ท ใช้ได้ทั้งขอบบนและขอบล่าง แต่ระวังลักษณะงานแบบ ยิ่งน้อยยิ่งดี เช่น รัฟเนส แฟลตเนส โคพลานาริตี้ หรือ ทิลต์ ที่ค่ามักเข้าใกล้ศูนย์ ทำให้สูตรคำนวณ แอลซีแอล ติดลบ ซึ่งในโลกจริงวัดค่าติดลบไม่ได้ แอลซีแอล นั้นจึงไม่แวลิด ต้องตัดฝั่ง แอลซีแอล ทิ้งและเช็กเฉพาะ ยูซีแอล, เช่นเดียวกับ แวริเอชั่น ชาร์ท อย่าง อาร์ หรือ เอส ที่มีค่าต่ำสุดคือศูนย์ เมื่อ แอลซีแอล เท่ากับศูนย์ ก็ไม่จำเป็นต้องตั้งกฎเช็กต่ำกว่า แอลซีแอล, นอกจากนี้ในระบบยุคใหม่ เรายังเพิ่มกฎตรวจ อินดิวิจวล รอว์ ดาต้า เทียบกับ สเปซิฟิเคชั่น ลิมิต ควบคู่กับ รูล 1 เรียกกลุ่มนี้ว่า แมนดาโทรี เอสพีซี รูลส์ ที่ทุกชาร์ตต้องมี, ส่วนกฎเสริมที่เหลือ ควรเลือกเปิดอย่างน้อย 1 ข้อ โดยอาศัยทั้ง เอนจิเนียริง จัดจ์เมนต์ และ โพรเซส คาแร็กเทอริสติก วิศวกรต้องเข้าใจกระบวนการของตัวเองจริงๆ เพื่อหลีกเลี่ยง ฟอลส์ อะลาร์ม",
         "enReference": "Rule 1 checks both UCL and LCL on standard mean charts. However, for lower-is-better traits near zero—like roughness, flatness, coplanarity, or tilt—a negative calculated LCL is physically impossible and invalid, so monitor only UCL. Likewise, on variation charts where the physical minimum is zero, an LCL of zero needs no lower rule check. Together with modern individual raw data versus specification checks, these form Mandatory SPC Rules required on every chart. Remaining rules should have at least one option selected using engineering judgement and process characteristics to prevent false alarms."
@@ -554,7 +554,7 @@
       "voiceover": {
         "audioId": "AUD-M5L4-S05",
         "audioFile": "/audio/module-05/AUD-M5L4-S05.mp3",
-        "duration": "30 sec",
+        "duration": "18 sec",
         "displayScriptTh": "เมื่อสัญญาณเตือนดังขึ้น ห้ามกดผ่านเฉยๆ ให้ทำตาม 3 ขั้นของ OCAP คือ หนึ่ง เช็คว่าไม่ได้วัดผิด สอง กักกันสินค้าตั้งแต่ Subgroup ล่าสุดที่ดี และ สาม ลงมือหาและแก้ Special Cause ซึ่งเราจะเจาะลึกวิธีทำเต็มรูปแบบใน Module 8",
         "ttsCleanTh": "เมื่อสัญญาณเตือนดังขึ้น ห้ามกดผ่านเฉยๆ ให้ทำตาม 3 ขั้นของ โอแค็ป คือ หนึ่ง เช็คว่าไม่ได้วัดผิด สอง กักกันสินค้าตั้งแต่ ซับกรุ๊ป ล่าสุดที่ดี และ สาม ลงมือหาและแก้ สเปเชียล คอส ซึ่งเราจะเจาะลึกวิธีทำเต็มรูปแบบใน โมดูล 8",
         "enReference": "When any rule triggers, execute OCAP immediately: verify measurement, contain parts since the last good subgroup, and resolve the special cause."
@@ -576,7 +576,7 @@
       "voiceover": {
         "audioId": "AUD-M5L4-S06",
         "audioFile": "/audio/module-05/AUD-M5L4-S06.mp3",
-        "duration": "40 sec",
+        "duration": "19 sec",
         "displayScriptTh": "มาลองเล่น Trigger Lab กัน ลองสลับเลือกชนิด Process ทั้งแบบปกติ แบบค่ายิ่งน้อยยิ่งดีใกล้ศูนย์ และกราฟ Variation สังเกตขอบเขต Mandatory Rules แล้วเลือกเปิด Optional Rule อย่างน้อย 1 ข้อ พร้อมกดจำลองเหตุการณ์ดูค่า ARL แบบ Real-time",
         "ttsCleanTh": "มาลองเล่น ทริกเกอร์ แล็บ กัน ลองสลับเลือกชนิด โพรเซส ทั้งแบบปกติ แบบค่ายิ่งน้อยยิ่งดีใกล้ศูนย์ และกราฟ แวริเอชั่น สังเกตขอบเขต แมนดาโทรี รูลส์ แล้วเลือกเปิด ออปชันนอล รูล อย่างน้อย 1 ข้อ พร้อมกดจำลองเหตุการณ์ดูค่า เออาร์แอล แบบ เรียลไทม์",
         "enReference": "Experiment in the trigger lab by switching process profiles—normal, near-zero lower-is-better, and variation charts—verifying mandatory rule bounds, choosing at least one optional rule, and testing real-time ARL triggers."
@@ -598,7 +598,7 @@
       "voiceover": {
         "audioId": "AUD-M5L4-S07",
         "audioFile": "/audio/module-05/AUD-M5L4-S07.mp3",
-        "duration": "45 sec",
+        "duration": "16 sec",
         "displayScriptTh": "ถึงเวลา Workshop ประจำ Module 5 เรามีข้อมูลเส้นผ่านศูนย์กลางเพลา 125 ชิ้น หรือ 25 Subgroups ลองคำนวณ Trial Control Limits ดูว่ากลุ่มไหนติดกฎ Western Electric ข้อใดบ้าง ทั้งที่ชิ้นงานยังอยู่ใน Spec",
         "ttsCleanTh": "ถึงเวลา เวิร์คช็อป ประจำ โมดูล 5, เรามีข้อมูลเส้นผ่านศูนย์กลางเพลา 125 ชิ้น หรือ 25 ซับกรุ๊ป ลองคำนวณ ไทรอัล คอนโทรล ลิมิต ดูว่ากลุ่มไหนติดกฎ เวสเทิร์น อิเล็กทริก ข้อใดบ้าง ทั้งที่ชิ้นงานยังอยู่ใน สเปก",
         "enReference": "In this workshop, analyze 25 subgroups of shaft diameter data to compute trial limits, identify triggered Western Electric rules, and establish revised limits."
@@ -620,7 +620,7 @@
       "voiceover": {
         "audioId": "AUD-M5L4-S08",
         "audioFile": "/audio/module-05/AUD-M5L4-S08.mp3",
-        "duration": "45 sec",
+        "duration": "28 sec",
         "displayScriptTh": "มาดูเฉลยกัน จุด `SG-11` พุ่งหลุด Rule 1 ทั้งกราฟ $\\bar{X}$ และ $R$ Chart ส่วนช่วง `SG-18` ถึง `25` ไม่มีจุดไหนหลุด `UCL` เลย แต่ Rule 4 (7 จุดเหนือเส้นกลาง) กับ Rule 2 (Zone A) และ Rule 3 (Zone B) จับ Shift ได้ที่ `SG-24`! ที่น่าทึ่งคือทุกชิ้นยังอยู่ในสเปก `24.92–25.08 mm` นี่แหละพลังของ SPC!",
         "ttsCleanTh": "มาดูเฉลยกัน, จุด เอสจี 11 พุ่งหลุด รูล 1 ทั้งกราฟ เอ็กซ์บาร์ และ อาร์ ชาร์ท, ส่วนช่วง เอสจี 18 ถึง 25 ไม่มีจุดไหนหลุด ยูซีแอล เลย แต่ รูล 4 ที่มี 7 จุดเหนือเส้นกลาง กับ รูล 2 ใน โซน เอ และ รูล 3 ใน โซน บี จับ ซิฟต์ ได้ที่ เอสจี 24, ที่น่าทึ่งคือทุกชิ้นยังอยู่ในสเปก 24.92 ถึง 25.08 มิลลิเมตร นี่แหละพลังของ เอสพีซี",
         "enReference": "SG-11 breaches Rule 1 on both charts, while SG-18 to SG-25 stay inside UCL yet trigger Rule 4 (seven points), Rule 2 and Rule 3 from SG-24—catching the shift before any defective part is produced."
@@ -642,7 +642,7 @@
       "voiceover": {
         "audioId": "AUD-M5L4-S09",
         "audioFile": "/audio/module-05/AUD-M5L4-S09.mp3",
-        "duration": "25 sec",
+        "duration": "13 sec",
         "displayScriptTh": "ตอนนี้คุณเข้าใจหัวใจของ SPC และกลยุทธ์การเลือกตั้งค่า Rules ครบถ้วนแล้ว ใน Module 6 ต่อไป เราจะมาเรียนวิธี \"เลือก Control Chart ให้ถูกชนิด\" กับงานจริง 10 สถานการณ์!",
         "ttsCleanTh": "ตอนนี้คุณเข้าใจหัวใจของ เอสพีซี และกลยุทธ์การเลือกตั้งค่า รูลส์ ครบถ้วนแล้ว ใน โมดูล 6 ต่อไป เราจะมาเรียนวิธี เลือก คอนโทรล ชาร์ท ให้ถูกชนิด กับงานจริง 10 สถานการณ์",
         "enReference": "With SPC fundamentals and rule selection strategy mastered, Module 6 teaches how to select the exact right control chart across variable and attribute factory scenarios."
@@ -662,7 +662,7 @@
       "voiceover": {
         "audioId": "AUD-M5L4-S10",
         "audioFile": "/audio/module-05/AUD-M5L4-S10.mp3",
-        "duration": "20 sec",
+        "duration": "6 sec",
         "displayScriptTh": "ทำแบบทดสอบประมวลผล Module 5 จำนวน 20 ข้อให้ผ่าน 80 เปอร์เซ็นต์ เพื่อก้าวสู่ Module 6 ได้เลย!",
         "ttsCleanTh": "ทำแบบทดสอบประมวลผล โมดูล 5 จำนวน 20 ข้อให้ผ่าน 80 เปอร์เซ็นต์ เพื่อก้าวสู่ โมดูล 6 ได้เลย",
         "enReference": "Complete the 20-question Module 5 exam with 80% or higher to advance to Module 6."

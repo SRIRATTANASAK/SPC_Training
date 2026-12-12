@@ -68,7 +68,7 @@
       "voiceover": {
         "audioId": "AUD-M10L1-S01",
         "audioFile": "/audio/module-10/AUD-M10L1-S01.mp3",
-        "duration": "25 sec",
+        "duration": "16 sec",
         "displayScriptTh": "ยินดีต้อนรับสู่ Module 10 บทส่งท้าย ! วันนี้เราจะนำความรู้ทั้งหมดตั้งแต่ Module 1 ถึง 9 มาลงสนามจริงใน 4 กรณีศึกษาอุตสาหกรรมมาตรฐาน AIAG ทั้งงานกลึง, งานประกอบ, งานคุมของเสีย, และงานอนุมัติ PPAP",
         "ttsCleanTh": "ยินดีต้อนรับสู่ โมดูล 10 บทส่งท้าย, วันนี้เราจะนำความรู้ทั้งหมดตั้งแต่ โมดูล 1 ถึง 9 มาลงสนามจริงใน 4 กรณีศึกษาอุตสาหกรรมมาตรฐาน เอไอเอจี ทั้งงานกลึง งานประกอบ งานคุมของเสีย และงานอนุมัติ พีแพป",
         "enReference": "Welcome to Module 10, the final capstone! Today we apply everything from Modules 1 through 9 across four real AIAG-based industrial case studies."
@@ -90,7 +90,7 @@
       "voiceover": {
         "audioId": "AUD-M10L1-S02",
         "audioFile": "/audio/module-10/AUD-M10L1-S02.mp3",
-        "duration": "30 sec",
+        "duration": "17 sec",
         "displayScriptTh": "เริ่มที่ Case 1 งานกลึงเพลา CNC Spec `30.000 ± 0.050 mm` ผ่าน MSA เรียบร้อยที่ `%GRR = 6.5%` เก็บ `n = 5` ชิ้นต่อเนื่องทุก 30 นาที รวม 20 กลุ่ม ใช้ `X̄-R` Chart",
         "ttsCleanTh": "เริ่มที่ เคส 1 งานกลึงเพลา ซีเอ็นซี สเปก 30.000 บวกลบ 0.050 มิลลิเมตร ผ่าน เอ็มเอสเอ เรียบร้อยที่ เปอร์เซ็นต์ จีอาร์อาร์ 6.5 เปอร์เซ็นต์ เก็บ เอ็น เท่ากับ 5 ชิ้นต่อเนื่องทุก 30 นาที รวม 20 กลุ่ม ใช้ เอ็กซ์บาร์ อาร์ ชาร์ท",
         "enReference": "Case 1 covers CNC shaft turning at 30.000 plus or minus 0.050 millimeters, MSA-verified at 6.5 percent GRR, tracked with an X-bar R chart of 20 subgroups."
@@ -112,7 +112,7 @@
       "voiceover": {
         "audioId": "AUD-M10L1-S03",
         "audioFile": "/audio/module-10/AUD-M10L1-S03.mp3",
-        "duration": "40 sec",
+        "duration": "21 sec",
         "displayScriptTh": "จากช่วงเสถียร `SG-01` ถึง `15` ได้ `UCL_X = 30.0028` และ `Cpk = 8.08` แต่พอถึง `SG-16` ถึง `20` แม้ `R` Chart จะยังนิ่ง แต่ `X̄` ไหลขึ้นต่อเนื่องจาก มีดกลึงสึกหรอ จนทะลุ `UCL_X` ชัดเจน",
         "ttsCleanTh": "จากช่วงเสถียร เอสจี 01 ถึง 15 ได้ ยูซีแอล เอ็กซ์ 30.0028 และ ซีพีเค 8.08 แต่พอถึง เอสจี 16 ถึง 20 แม้ อาร์ ชาร์ท จะยังนิ่ง แต่ เอ็กซ์บาร์ ไหลขึ้นต่อเนื่องจาก มีดกลึงสึกหรอ จนทะลุ ยูซีแอล เอ็กซ์ ชัดเจน",
         "enReference": "Baseline subgroups yield UCL X of 30.0028 and Cpk 8.08, while subgroups 16 through 20 drift steadily above UCL X due to progressive tool wear."
@@ -134,7 +134,7 @@
       "voiceover": {
         "audioId": "AUD-M10L1-S04",
         "audioFile": "/audio/module-10/AUD-M10L1-S04.mp3",
-        "duration": "30 sec",
+        "duration": "14 sec",
         "displayScriptTh": "แม้ `30.0150 mm` ยังไม่หลุด `USL` แต่ `X̄` หลุด `UCL_X` แล้ว! ต้องทำตาม OCAP เปลี่ยนเม็ดมีด, ลง Event Log, และตั้ง Tool Life Counter เปลี่ยนก่อนถึงกลุ่มที่ 16",
         "ttsCleanTh": "แม้ 30.0150 มิลลิเมตร ยังไม่หลุด ยูเอสแอล แต่ เอ็กซ์บาร์ หลุด ยูซีแอล เอ็กซ์ แล้ว ต้องทำตาม โอแค็ป เปลี่ยนเม็ดมีด ลง อีเวนต์ ล็อก และตั้ง ทูล ไลฟ์ เคาน์เตอร์ เปลี่ยนก่อนถึงกลุ่มที่ 16",
         "enReference": "Even before breaching USL, violating UCL X triggers OCAP: replace the cutting insert, log the event, and set a preventive tool-life counter."
@@ -156,7 +156,7 @@
       "voiceover": {
         "audioId": "AUD-M10L1-S05",
         "audioFile": "/audio/module-10/AUD-M10L1-S05.mp3",
-        "duration": "30 sec",
+        "duration": "6 sec",
         "displayScriptTh": "ลองคลิกตรวจจุด OOC บนกราฟ Case 1 และเลือกมาตรการ OCAP ที่ถูกต้องใน Dashboard ด้านล่าง",
         "ttsCleanTh": "ลองคลิกตรวจจุด โอโอซี บนกราฟ เคส 1 และเลือกมาตรการ โอแค็ป ที่ถูกต้องใน แดชบอร์ด ด้านล่าง",
         "enReference": "Inspect the out-of-control points on the Case 1 dashboard below and select the proper OCAP action."
@@ -176,7 +176,7 @@
       "voiceover": {
         "audioId": "AUD-M10L1-S06",
         "audioFile": "/audio/module-10/AUD-M10L1-S06.mp3",
-        "duration": "20 sec",
+        "duration": "5 sec",
         "displayScriptTh": "เช็คความเข้าใจ Case 1 งาน Machining จำนวน 2 ข้อ",
         "ttsCleanTh": "เช็คความเข้าใจ เคส 1 งาน แมชชีนนิ่ง จำนวน 2 ข้อ",
         "enReference": "Complete two review questions on Case 1 Machining SPC."
@@ -198,7 +198,7 @@
       "voiceover": {
         "audioId": "AUD-M10L2-S01",
         "audioFile": "/audio/module-10/AUD-M10L2-S01.mp3",
-        "duration": "30 sec",
+        "duration": "16 sec",
         "displayScriptTh": "มาต่อที่ Case 2 สถานีขันสกรูอัตโนมัติ Spec `25.0 ± 3.0 Nm` PLC อ่านค่าแรงบิด 100 เปอร์เซ็นต์ทีละชิ้น (`n = 1`) จึงใช้ `I-MR` Chart เฝ้าระวัง",
         "ttsCleanTh": "มาต่อที่ เคส 2 สถานีขันสกรูอัตโนมัติ สเปก 25.0 บวกลบ 3.0 นิวตันเมตร พีแอลซี อ่านค่าแรงบิด 100 เปอร์เซ็นต์ทีละชิ้น เอ็น เท่ากับ 1 จึงใช้ ไอ เอ็มอาร์ ชาร์ท เฝ้าระวัง",
         "enReference": "Case 2 monitors automated bolt torque at 25.0 plus or minus 3.0 Newton-meters using an I-MR chart for 100 percent single-piece PLC readings."
@@ -220,7 +220,7 @@
       "voiceover": {
         "audioId": "AUD-M10L2-S02",
         "audioFile": "/audio/module-10/AUD-M10L2-S02.mp3",
-        "duration": "40 sec",
+        "duration": "18 sec",
         "displayScriptTh": "ช่วง 20 ชิ้นแรกนิ่งมากที่ `25.01 Nm` (`LCL_I = 24.19`) แต่พอถึงจุด `PT-21` ถึง `25` แรงบิดร่วงลงเหลือ `22.4` ถึง `22.8 Nm` ต่ำกว่า `LCL_I` ทันที และ `MR` พุ่งทะลุ `UCL_MR` ด้วย!",
         "ttsCleanTh": "ช่วง 20 ชิ้นแรกนิ่งมากที่ 25.01 นิวตันเมตร แอลซีแอล ไอ 24.19 แต่พอถึงจุด พีที 21 ถึง 25 แรงบิดร่วงลงเหลือ 22.4 ถึง 22.8 นิวตันเมตร ต่ำกว่า แอลซีแอล ไอ ทันที และ เอ็มอาร์ พุ่งทะลุ ยูซีแอล เอ็มอาร์ ด้วย",
         "enReference": "After 20 stable readings around 25.01 Newton-meters, points 21 through 25 drop below LCL I at 24.19 with a sharp Moving Range spike."
@@ -242,7 +242,7 @@
       "voiceover": {
         "audioId": "AUD-M10L2-S03",
         "audioFile": "/audio/module-10/AUD-M10L2-S03.mp3",
-        "duration": "30 sec",
+        "duration": "17 sec",
         "displayScriptTh": "สังเกตว่า `22.4 Nm` ยังไม่หลุด `LSL (22.0)` แต่ SPC จับได้ก่อน! เราพบว่า Clutch ปืนขันสกรูสึก จึงเปลี่ยน Clutch และตั้ง PLC Auto-Interlock หยุดสายพานทันทีเมื่อต่ำกว่า `LCL_I`",
         "ttsCleanTh": "สังเกตว่า 22.4 นิวตันเมตร ยังไม่หลุด แอลเอสแอล 22.0 แต่ เอสพีซี จับได้ก่อน เราพบว่า คลัตช์ ปืนขันสกรูสึก จึงเปลี่ยน คลัตช์ และตั้ง พีแอลซี ออโต้ อินเตอร์ล็อก หยุดสายพานทันทีเมื่อต่ำกว่า แอลซีแอล ไอ",
         "enReference": "Control limits caught the worn driver clutch before breaching LSL 22.0—replace the clutch and enable a PLC auto-interlock at LCL I."
@@ -264,7 +264,7 @@
       "voiceover": {
         "audioId": "AUD-M10L2-S04",
         "audioFile": "/audio/module-10/AUD-M10L2-S04.mp3",
-        "duration": "30 sec",
+        "duration": "7 sec",
         "displayScriptTh": "ตรวจสอบกราฟ `I-MR` ของ Case 2 และเปิดใช้งาน PLC Interlock ใน Dashboard ด้านล่าง",
         "ttsCleanTh": "ตรวจสอบกราฟ ไอ เอ็มอาร์ ของ เคส 2 และเปิดใช้งาน พีแอลซี อินเตอร์ล็อก ใน แดชบอร์ด ด้านล่าง",
         "enReference": "Analyze the Case 2 I-MR dashboard below and activate the PLC interlock."
@@ -284,7 +284,7 @@
       "voiceover": {
         "audioId": "AUD-M10L2-S05",
         "audioFile": "/audio/module-10/AUD-M10L2-S05.mp3",
-        "duration": "20 sec",
+        "duration": "5 sec",
         "displayScriptTh": "เช็คความเข้าใจ Case 2 งาน Assembly Torque จำนวน 2 ข้อ",
         "ttsCleanTh": "เช็คความเข้าใจ เคส 2 งาน แอสเซมบลี ทอร์ก จำนวน 2 ข้อ",
         "enReference": "Answer two review questions on Case 2 Assembly Torque SPC."
@@ -306,7 +306,7 @@
       "voiceover": {
         "audioId": "AUD-M10L3-S01",
         "audioFile": "/audio/module-10/AUD-M10L3-S01.mp3",
-        "duration": "30 sec",
+        "duration": "13 sec",
         "displayScriptTh": "Case 3 เป็นการคุมของเสีย 20 Lots (`∑n = 2,835` ชิ้น) ที่ขนาด Lot เปลี่ยนไปมา เราใช้ `p` Chart คุมสัดส่วนชิ้นเสีย และ `u` Chart คุมจุดตำหนิต่อชิ้น",
         "ttsCleanTh": "เคส 3 เป็นการคุมของเสีย 20 ล็อต รวม 2835 ชิ้น ที่ขนาด ล็อต เปลี่ยนไปมา เราใช้ พี ชาร์ท คุมสัดส่วนชิ้นเสีย และ ยู ชาร์ท คุมจุดตำหนิต่อชิ้น",
         "enReference": "Case 3 monitors 20 varying-size lots totaling 2,835 units using a p chart for defective units and a u chart for defects per unit."
@@ -328,7 +328,7 @@
       "voiceover": {
         "audioId": "AUD-M10L3-S02",
         "audioFile": "/audio/module-10/AUD-M10L3-S02.mp3",
-        "duration": "40 sec",
+        "duration": "15 sec",
         "displayScriptTh": "เส้นควบคุมจะหยักเป็น ขั้นบันได ตามขนาด Lot ผลคือ `LOT-13` ทะลุ `UCL_p` ที่ `0.0875` ส่วน `LOT-17` ทะลุ `UCL_u` ที่ `0.1500`",
         "ttsCleanTh": "เส้นควบคุมจะหยักเป็น ขั้นบันได ตามขนาด ล็อต ผลคือ ล็อต 13 ทะลุ ยูซีแอล พี ที่ 0.0875 ส่วน ล็อต 17 ทะลุ ยูซีแอล ยู ที่ 0.1500",
         "enReference": "With staircase control limits adjusting to each lot size, LOT-13 triggers an OOC signal on the p chart while LOT-17 triggers an OOC signal on the u chart."
@@ -350,7 +350,7 @@
       "voiceover": {
         "audioId": "AUD-M10L3-S03",
         "audioFile": "/audio/module-10/AUD-M10L3-S03.mp3",
-        "duration": "30 sec",
+        "duration": "15 sec",
         "displayScriptTh": "ที่ `LOT-17` มีชิ้นเสียแค่ `3` ชิ้น (`p` ปกติ) แต่มีจุดตำหนิรวม `18` จุดบนชิ้นเหล่านั้น (`u` OOC ทันที)! การใช้ทั้ง `p` และ `u` คู่กันจึงไม่พลาดปัญหาที่จำนวนจุดต่อหน่วยสูง",
         "ttsCleanTh": "ที่ ล็อต 17 มีชิ้นเสียแค่ 3 ชิ้น พี ปกติ แต่มีจุดตำหนิรวม 18 จุดบนชิ้นเหล่านั้น ยู โอโอซี ทันที การใช้ทั้ง พี และ ยู คู่กันจึงไม่พลาดปัญหาที่จำนวนจุดต่อหน่วยสูง",
         "enReference": "LOT-17 had only 3 defective units but 18 total scratches—proving why pairing p and u charts catches surface defect spikes early."
@@ -372,7 +372,7 @@
       "voiceover": {
         "audioId": "AUD-M10L3-S04",
         "audioFile": "/audio/module-10/AUD-M10L3-S04.mp3",
-        "duration": "30 sec",
+        "duration": "6 sec",
         "displayScriptTh": "ลองสลับดู `p Chart` และ `u Chart` ใน Dashboard ด้านล่างเพื่อจับ `LOT-13` และ `LOT-17`",
         "ttsCleanTh": "ลองสลับดู พี ชาร์ท และ ยู ชาร์ท ใน แดชบอร์ด ด้านล่างเพื่อจับ ล็อต 13 และ ล็อต 17",
         "enReference": "Switch between the p and u charts below to flag LOT-13 and LOT-17."
@@ -392,7 +392,7 @@
       "voiceover": {
         "audioId": "AUD-M10L3-S05",
         "audioFile": "/audio/module-10/AUD-M10L3-S05.mp3",
-        "duration": "20 sec",
+        "duration": "4 sec",
         "displayScriptTh": "เช็คความเข้าใจ Case 3 งาน Defect Monitoring จำนวน 2 ข้อ",
         "ttsCleanTh": "เช็คความเข้าใจ เคส 3 งาน ดีเฟกต์ มอนิเตอริ่ง จำนวน 2 ข้อ",
         "enReference": "Complete two review questions on Case 3 Attribute Defect Monitoring."
@@ -414,7 +414,7 @@
       "voiceover": {
         "audioId": "AUD-M10L4-S01",
         "audioFile": "/audio/module-10/AUD-M10L4-S01.mp3",
-        "duration": "30 sec",
+        "duration": "17 sec",
         "displayScriptTh": "Case 4 บททดสอบสุดท้าย คือการทำ PPAP Initial Process Study งาน `Bracket Width` (`50.000 ± 0.100 mm`) เก็บ 100 ชิ้น (`20 × 5`) เพื่อตัดสินใจเสนอขออนุมัติเปิดสายผลิต",
         "ttsCleanTh": "เคส 4 บททดสอบสุดท้าย คือการทำ พีแพป อินิเชียล โพรเซส สตัดดี้ งาน แบร็กเกต วิดธ์ 50.000 บวกลบ 0.100 มิลลิเมตร เก็บ 100 ชิ้น 20 คูณ 5 เพื่อตัดสินใจเสนอขออนุมัติเปิดสายผลิต",
         "enReference": "Case 4 evaluates a 100-piece PPAP Initial Process Study for Bracket Width at 50.000 plus or minus 0.100 millimeters."
@@ -436,7 +436,7 @@
       "voiceover": {
         "audioId": "AUD-M10L4-S02",
         "audioFile": "/audio/module-10/AUD-M10L4-S02.mp3",
-        "duration": "35 sec",
+        "duration": "12 sec",
         "displayScriptTh": "ก่อนคำนวณ `Cpk` ส่งลูกค้า ต้องผ่าน 3 ด่านบังคับ ก่อน: หนึ่ง MSA `< 10%`, สอง Stability `0` OOC, และสาม Normality ผ่านทั้งหมด!",
         "ttsCleanTh": "ก่อนคำนวณ ซีพีเค ส่งลูกค้า ต้องผ่าน 3 ด่านบังคับ ก่อน หนึ่ง เอ็มเอสเอ น้อยกว่า 10 เปอร์เซ็นต์ สอง สเตบิลิตี้ 0 โอโอซี และสาม นอร์มอลลิตี้ ผ่านทั้งหมด",
         "enReference": "Before calculating Cpk, verify all three prerequisite gates: MSA under 10 percent, zero out-of-control points, and normality."
@@ -458,7 +458,7 @@
       "voiceover": {
         "audioId": "AUD-M10L4-S03",
         "audioFile": "/audio/module-10/AUD-M10L4-S03.mp3",
-        "duration": "35 sec",
+        "duration": "21 sec",
         "displayScriptTh": "จากข้อมูล 100 ชิ้น ได้ค่าเฉลี่ย `50.0019 mm`, ซิกม่าภายในกลุ่ม `0.01338` คำนวณได้ `Cpk = 2.44` ผ่านเกณฑ์งานยานยนต์ที่ `1.67` ขึ้นไป → เสนอขออนุมัติ PPAP Release ได้",
         "ttsCleanTh": "จากข้อมูล 100 ชิ้น ได้ค่าเฉลี่ย 50.0019 มิลลิเมตร ซิกม่า ภายในกลุ่ม 0.01338 คำนวณได้ ซีพีเค เท่ากับ 2.44 ผ่านเกณฑ์งานยานยนต์ที่ 1.67 ขึ้นไป จึงเสนอขออนุมัติ พีแพป รีลีส ได้",
         "enReference": "With a mean of 50.0019 and a within-subgroup sigma of 0.01338, Cpk equals 2.44, meeting the automotive limit of at least 1.67, so the study can be submitted for PPAP approval."
@@ -480,7 +480,7 @@
       "voiceover": {
         "audioId": "AUD-M10L4-S04",
         "audioFile": "/audio/module-10/AUD-M10L4-S04.mp3",
-        "duration": "30 sec",
+        "duration": "4 sec",
         "displayScriptTh": "ตรวจ 3 Gates และกดส่งขออนุมัติ PPAP Release ใน Capstone Console ด้านล่าง",
         "ttsCleanTh": "ตรวจ 3 เกตส์ และกดส่งขออนุมัติ พีแพป รีลีส ใน แคปสโตน คอนโซล ด้านล่าง",
         "enReference": "Verify the three gates and submit for PPAP approval in the Capstone Console below."
@@ -502,7 +502,7 @@
       "voiceover": {
         "audioId": "AUD-M10L4-S05",
         "audioFile": "/audio/module-10/AUD-M10L4-S05.mp3",
-        "duration": "35 sec",
+        "duration": "11 sec",
         "displayScriptTh": "ขอแสดงความยินดีด้วย! คุณได้เชื่อมโยงความรู้ครบทั้ง 10 Modules ตั้งแต่สถิติพื้นฐาน, Capability, Control Chart, OCAP, และ MSA จนถึง 4 กรณีศึกษาโรงงานจริงแล้ว!",
         "ttsCleanTh": "ขอแสดงความยินดีด้วย, คุณได้เชื่อมโยงความรู้ครบทั้ง 10 โมดูล ตั้งแต่สถิติพื้นฐาน คาพาบิลิตี้ คอนโทรล ชาร์ท โอแค็ป และ เอ็มเอสเอ จนถึง 4 กรณีศึกษาโรงงานจริงแล้ว",
         "enReference": "Congratulations! You have mastered the complete 10-module SPC playbook from foundational statistics and MSA to real-world industrial deployment."
@@ -522,7 +522,7 @@
       "voiceover": {
         "audioId": "AUD-M10L4-S06",
         "audioFile": "/audio/module-10/AUD-M10L4-S06.mp3",
-        "duration": "20 sec",
+        "duration": "5 sec",
         "displayScriptTh": "เช็คความเข้าใจ Case 4 งาน PPAP Release จำนวน 2 ข้อ",
         "ttsCleanTh": "เช็คความเข้าใจ เคส 4 งาน พีแพป รีลีส จำนวน 2 ข้อ",
         "enReference": "Answer two review questions on Case 4 PPAP Release."
@@ -544,7 +544,7 @@
       "voiceover": {
         "audioId": "AUD-M10L4-S07",
         "audioFile": "/audio/module-10/AUD-M10L4-S07.mp3",
-        "duration": "20 sec",
+        "duration": "6 sec",
         "displayScriptTh": "ทบทวนสูตรทั้ง 4 Cases ใน Cheat Sheet ให้พร้อมก่อนเข้าสู่การสอบปลายหลักสูตร",
         "ttsCleanTh": "ทบทวนสูตรทั้ง 4 เคส ใน ชีตชีต ให้พร้อมก่อนเข้าสู่การสอบปลายหลักสูตร",
         "enReference": "Review the four-case master checklist before starting the final assessment."
@@ -566,7 +566,7 @@
       "voiceover": {
         "audioId": "AUD-M10L4-S08",
         "audioFile": "/audio/module-10/AUD-M10L4-S08.mp3",
-        "duration": "20 sec",
+        "duration": "7 sec",
         "displayScriptTh": "พร้อมแล้วเริ่มทำแบบทดสอบปลาย Module 10 จำนวน 20 ข้อ เกณฑ์ผ่าน 80 เปอร์เซ็นต์ เพื่อรับใบประกาศจบหลักสูตร!",
         "ttsCleanTh": "พร้อมแล้วเริ่มทำแบบทดสอบปลาย โมดูล 10 จำนวน 20 ข้อ เกณฑ์ผ่าน 80 เปอร์เซ็นต์ เพื่อรับใบประกาศจบหลักสูตร",
         "enReference": "Begin the 20-question Module 10 Final Assessment. Score at least 80 percent to earn your course completion certificate!"

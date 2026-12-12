@@ -298,8 +298,17 @@ export const ScreenStage: React.FC<Props> = ({ screen, moduleData }) => {
   const [audioTime, setAudioTime] = useState(0);
   const [audioDuration, setAudioDuration] = useState(0);
   const [audioPlaying, setAudioPlaying] = useState(false);
+  const [audioLang, setAudioLang] = useState<'th' | 'en'>('th');
+  const [thaiDuration, setThaiDuration] = useState<number>(() => {
+    const m = (screen.voiceover?.duration ?? '').match(/(\d+(?:\.\d+)?)/);
+    return m ? Number(m[1]) : 0;
+  });
   const [sceneCaptions, setSceneCaptions] = useState(true);
-  const activeStep = stepAt(screen.screenId, audioTime);
+  const activeStep = audioLang === 'en' ? undefined : stepAt(screen.screenId, audioTime);
+  const sceneTime =
+    audioLang === 'en' && audioDuration > 0 && thaiDuration > 0
+      ? (audioTime * thaiDuration) / audioDuration
+      : audioTime;
 
   const hasVisibleAsset = useMemo(
     () => (screen.assetIds ?? []).some((id) => VISIBLE_ASSET_IDS.has(id)),
@@ -395,6 +404,8 @@ export const ScreenStage: React.FC<Props> = ({ screen, moduleData }) => {
     setAudioTime(0);
     setAudioDuration(0);
     setAudioPlaying(false);
+    const m = (screen.voiceover?.duration ?? '').match(/(\d+(?:\.\d+)?)/);
+    setThaiDuration(m ? Number(m[1]) : 0);
     const next = store.markScreenCompleted(screen.screenId);
     const filteredCompleted = next.var_completed_screens.filter((id) => validScreenIds.has(id));
     setCompletedCount(filteredCompleted.length);
@@ -529,6 +540,10 @@ export const ScreenStage: React.FC<Props> = ({ screen, moduleData }) => {
           setAudioDuration(duration);
         }}
         onPlayStateChange={setAudioPlaying}
+        onAudioLangChange={(lang, thDur) => {
+          setAudioLang(lang);
+          if (thDur > 0) setThaiDuration(thDur);
+        }}
         leftSlot={headerLeft}
         rightSlot={headerRight}
       />
@@ -580,7 +595,7 @@ export const ScreenStage: React.FC<Props> = ({ screen, moduleData }) => {
             }`}
           >
             {screen.scenes?.length && currentSlide.kind === 'visual-content' ? (
-              <ScenePlayer scenes={screen.scenes} time={audioTime} playing={audioPlaying} showCaptions={sceneCaptions} />
+              <ScenePlayer scenes={screen.scenes} time={sceneTime} playing={audioPlaying} showCaptions={sceneCaptions} />
             ) : screen.screenId === 'M1L1-S01' ? (
               <div className="flex h-full flex-col items-center justify-center gap-4 w-full max-w-6xl mx-auto">
                 <AssetViewer assetIds={screen.assetIds} screenId={screen.screenId} step={activeStep} />

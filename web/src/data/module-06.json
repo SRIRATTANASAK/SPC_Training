@@ -73,7 +73,7 @@
       "voiceover": {
         "audioId": "AUD-M6L1-S01",
         "audioFile": "/audio/module-06/AUD-M6L1-S01.mp3",
-        "duration": "25 sec",
+        "duration": "17 sec",
         "displayScriptTh": "ยินดีต้อนรับสู่ Module 6 ! จาก Module 5 เราเข้าใจหลักการทำงานของ Control Chart แล้ว แต่ถ้าเลือกชนิดของกราฟผิดตั้งแต่ต้น เส้นควบคุมจะเพี้ยนจนตาบอดหรือเตือนมั่วทันที วันนี้เรามาเรียนรู้วิธีเลือกทั้ง 7 กราฟมาตรฐานให้แม่น 100%",
         "ttsCleanTh": "ยินดีต้อนรับสู่ โมดูล 6, จาก โมดูล 5 เราเข้าใจหลักการทำงานของ คอนโทรล ชาร์ท แล้ว แต่ถ้าเลือกชนิดของกราฟผิดตั้งแต่ต้น เส้นควบคุมจะเพี้ยนจนตาบอดหรือเตือนมั่วทันที วันนี้เรามาเรียนรู้วิธีเลือกทั้ง 7 กราฟมาตรฐานให้แม่น 100 เปอร์เซ็นต์",
         "enReference": "Welcome to Module 6: Control Chart Selection. Choosing the wrong chart distorts control limits and blinds your line—today we master all seven standard variable and attribute charts."
@@ -95,7 +95,7 @@
       "voiceover": {
         "audioId": "AUD-M6L1-S02",
         "audioFile": "/audio/module-06/AUD-M6L1-S02.mp3",
-        "duration": "35 sec",
+        "duration": "22 sec",
         "displayScriptTh": "เริ่มจากฝั่ง Variable Data ที่วัดเป็นตัวเลขต่อเนื่องเช่น มิลลิเมตร องศา หรือแรงบิด การเลือกกราฟฝั่งนี้ถามคำถามเดียวเลยคือ Subgroup Size `n` เท่าไร? ถ้า `n = 1` ใช้ `I-MR`, ถ้า `n = 2 ถึง 10` ใช้ $\\bar{X}$-$R$, และถ้า `n > 10` ให้ใช้ $\\bar{X}$-$S$",
         "ttsCleanTh": "เริ่มจากฝั่ง แวริเอเบิล ดาต้า ที่วัดเป็นตัวเลขต่อเนื่องเช่น มิลลิเมตร องศา หรือแรงบิด การเลือกกราฟฝั่งนี้ถามคำถามเดียวเลยคือ ซับกรุ๊ป ไซส์ เอ็น เท่าไร, ถ้า เอ็น เท่ากับ 1 ใช้ ไอ เอ็มอาร์, ถ้า เอ็น 2 ถึง 10 ใช้ เอ็กซ์บาร์ อาร์, และถ้า เอ็น มากกว่า 10 ให้ใช้ เอ็กซ์บาร์ เอส",
         "enReference": "For continuous variable measurements, chart selection depends on one question: subgroup size n. Choose I-MR for n equals 1, X-bar and R for n between 2 and 10, and X-bar and S when n exceeds 10."
@@ -117,7 +117,7 @@
       "voiceover": {
         "audioId": "AUD-M6L1-S03",
         "audioFile": "/audio/module-06/AUD-M6L1-S03.mp3",
-        "duration": "45 sec",
+        "duration": "31 sec",
         "displayScriptTh": "ตัวแรกคือ `I-MR` Chart (`n = 1`) เหมาะกับงานที่เป็น Batch เช่น อุณหภูมิอ่างเคมี, การทดสอบแบบทำลายชิ้นงานราคาแพง, หรือเครื่องที่ตรวจ 100% ชิ้นต่อชิ้น เราใช้ระยะห่างระหว่างสองจุดติดกัน หรือ Moving Range มาคำนวณเส้นควบคุมด้วยค่าคงที่ `E2 = 2.660` แต่จำไว้ว่า `I` Chart ไวต่อการแจกแจงเบ้มากกว่ากราฟค่าเฉลี่ย และต้องอ่าน $MR$ Chart ก่อนเสมอ",
         "ttsCleanTh": "ตัวแรกคือ ไอ เอ็มอาร์ ชาร์ท ที่ เอ็น เท่ากับ 1, เหมาะกับงานที่เป็น แบตช์ เช่น อุณหภูมิอ่างเคมี การทดสอบแบบทำลายชิ้นงานราคาแพง หรือเครื่องที่ตรวจ 100 เปอร์เซ็นต์ ชิ้นต่อชิ้น, เราใช้ระยะห่างระหว่างสองจุดติดกัน หรือ มูฟวิ่ง เรนจ์ มาคำนวณเส้นควบคุมด้วยค่าคงที่ อีทู เท่ากับ 2.660 แต่จำไว้ว่า ไอ ชาร์ท ไวต่อการแจกแจงเบ้มากกว่ากราฟค่าเฉลี่ย และต้องอ่าน เอ็มอาร์ ชาร์ท ก่อนเสมอ",
         "enReference": "Use the I-MR chart when only one observation exists per period, such as batch processes or destructive tests, using moving ranges with constant E2 equal to 2.660—while checking non-normality and reading MR first."
@@ -139,7 +139,7 @@
       "voiceover": {
         "audioId": "AUD-M6L1-S04",
         "audioFile": "/audio/module-06/AUD-M6L1-S04.mp3",
-        "duration": "40 sec",
+        "duration": "21 sec",
         "displayScriptTh": "ตัวที่สองคือ $\\bar{X}$-$R$ Chart ขวัญใจโรงงาน ใช้เมื่อเก็บ `n = 2` ถึง `10` ชิ้น โดยเฉพาะ `n = 4` หรือ `5` อย่างเช่น วัดเพลา CNC ชั่วโมงละ 5 ชิ้น จุดเด่นคือใช้พิสัย Range (`Max - Min`) คำนวณง่ายหน้าเครื่องจักรด้วย `A2`, `D3`, `D4` และแม่นยำเทียบเท่า SD ในกลุ่มขนาดเล็ก",
         "ttsCleanTh": "ตัวที่สองคือ เอ็กซ์บาร์ อาร์ ชาร์ท ขวัญใจโรงงาน ใช้เมื่อเก็บ เอ็น เท่ากับ 2 ถึง 10 ชิ้น โดยเฉพาะ เอ็น เท่ากับ 4 หรือ 5 อย่างเช่น วัดเพลา ซีเอ็นซี ชั่วโมงละ 5 ชิ้น, จุดเด่นคือใช้พิสัย เรนจ์ คำนวณง่ายหน้าเครื่องจักรด้วย เอทู ดีทรี ดีโฟร์ และแม่นยำเทียบเท่า เอสดี ในกลุ่มขนาดเล็ก",
         "enReference": "The X-bar and R chart is the shop-floor workhorse for subgroups of 2 to 10—especially n equals 4 or 5—combining ease of range calculation with strong statistical sensitivity."
@@ -161,7 +161,7 @@
       "voiceover": {
         "audioId": "AUD-M6L1-S05",
         "audioFile": "/audio/module-06/AUD-M6L1-S05.mp3",
-        "duration": "45 sec",
+        "duration": "18 sec",
         "displayScriptTh": "แต่ถ้ากลุ่มตัวอย่างใหญ่กว่า 10 ชิ้น ห้ามใช้ Range แล้ว! เพราะ Range ใช้แค่ค่าสูงสุดกับต่ำสุดแล้ว โยนข้อมูลตรงกลางทิ้งทั้งหมด ทำให้เสียประสิทธิภาพมาก เราจึงต้องใช้ $\\bar{X}$-$S$ Chart ที่นำทุกจุดมาคำนวณ Standard Deviation ด้วยค่าคงที่ `A3`, `B3`, `B4`, `c4`",
         "ttsCleanTh": "แต่ถ้ากลุ่มตัวอย่างใหญ่กว่า 10 ชิ้น ห้ามใช้ เรนจ์ แล้ว, เพราะ เรนจ์ ใช้แค่ค่าสูงสุดกับต่ำสุดแล้ว โยนข้อมูลตรงกลางทิ้งทั้งหมด ทำให้เสียประสิทธิภาพมาก เราจึงต้องใช้ เอ็กซ์บาร์ เอส ชาร์ท ที่นำทุกจุดมาคำนวณ สแตนดาร์ด ดีวิเอชั่น ด้วยค่าคงที่ เอทรี บีทรี บีโฟร์ ซีโฟร์",
         "enReference": "Once subgroup size exceeds 10, range discards all middle data points and loses efficiency. Switch to the X-bar and S chart using standard deviation and constants A3, B3, B4, and c4."
@@ -183,7 +183,7 @@
       "voiceover": {
         "audioId": "AUD-M6L1-S06",
         "audioFile": "/audio/module-06/AUD-M6L1-S06.mp3",
-        "duration": "35 sec",
+        "duration": "29 sec",
         "displayScriptTh": "ตารางนี้รวมค่าคงที่มาตรฐานของ Variable Charts ตั้งแต่ `n = 2` ถึง `15` ไว้ครบ จำง่ายๆ: `n = 2` ใช้ $E_2 = 2.660$ กับ `I-MR`, `n = 5` ใช้ $A_2 = 0.577$ กับ $\\bar{X}$-$R$, และ `n = 15` ใช้ $A_3 = 0.789, B_3 = 0.428, B_4 = 1.572$ กับ $\\bar{X}$-$S$",
         "ttsCleanTh": "ตารางนี้รวมค่าคงที่มาตรฐานของ แวริเอเบิล ชาร์ท ตั้งแต่ เอ็น เท่ากับ 2 ถึง 15 ไว้ครบ จำง่ายๆ เอ็น เท่ากับ 2 ใช้ อีทู เท่ากับ 2.660 กับ ไอ เอ็มอาร์, เอ็น เท่ากับ 5 ใช้ เอทู เท่ากับ 0.577 กับ เอ็กซ์บาร์ อาร์, และ เอ็น เท่ากับ 15 ใช้ เอทรี 0.789 บีทรี 0.428 บีโฟร์ 1.572 กับ เอ็กซ์บาร์ เอส",
         "enReference": "Keep this constants table handy: E2 equals 2.660 for moving ranges, A2 equals 0.577 at n equals 5 for X-bar R, and A3/B3/B4 for large X-bar S subgroups."
@@ -205,7 +205,7 @@
       "voiceover": {
         "audioId": "AUD-M6L1-S07",
         "audioFile": "/audio/module-06/AUD-M6L1-S07.mp3",
-        "duration": "30 sec",
+        "duration": "9 sec",
         "displayScriptTh": "ลองสลับโหมด `n = 1`, `n = 5`, และ `n = 15` ใน Lab ด้านล่าง เพื่อดูความต่างของการคำนวณเส้นควบคุมทั้ง 3 ชนิด",
         "ttsCleanTh": "ลองสลับโหมด เอ็น เท่ากับ 1 เอ็น เท่ากับ 5 และ เอ็น เท่ากับ 15 ใน แล็บ ด้านล่าง เพื่อดูความต่างของการคำนวณเส้นควบคุมทั้ง 3 ชนิด",
         "enReference": "Switch between n equals 1, 5, and 15 in the interactive lab below to see limit widths and constants change in real time."
@@ -225,7 +225,7 @@
       "voiceover": {
         "audioId": "AUD-M6L1-S08",
         "audioFile": "/audio/module-06/AUD-M6L1-S08.mp3",
-        "duration": "20 sec",
+        "duration": "7 sec",
         "displayScriptTh": "ทบทวนความรู้เรื่อง `I-MR`, $\\bar{X}$-$R$ และ $\\bar{X}$-$S$ Chart ด้วยคำถาม 2 ข้อ",
         "ttsCleanTh": "ทบทวนความรู้เรื่อง ไอ เอ็มอาร์ เอ็กซ์บาร์ อาร์ และ เอ็กซ์บาร์ เอส ชาร์ท ด้วยคำถาม 2 ข้อ",
         "enReference": "Complete two quick review questions on selecting variable control charts."
@@ -247,7 +247,7 @@
       "voiceover": {
         "audioId": "AUD-M6L2-S01",
         "audioFile": "/audio/module-06/AUD-M6L2-S01.mp3",
-        "duration": "35 sec",
+        "duration": "19 sec",
         "displayScriptTh": "ทีนี้มาดูฝั่ง Attribute Data หรือข้อมูลนับจำนวน เหมาะกับการตรวจด้วยสายตา Pass/Fail หรือนับรอยตำหนิ แต่ข้อควรจำคือ Attribute ใช้ข้อมูลเยอะกว่า Variable มาก ต้องเก็บถึง `50–200+` ชิ้นต่อจุดถึงจะเห็นความผิดปกติชัด",
         "ttsCleanTh": "ทีนี้มาดูฝั่ง แอตทริบิวต์ ดาต้า หรือข้อมูลนับจำนวน เหมาะกับการตรวจด้วยสายตา พาส เฟล หรือนับรอยตำหนิ แต่ข้อควรจำคือ แอตทริบิวต์ ใช้ข้อมูลเยอะกว่า แวริเอเบิล มาก ต้องเก็บถึง 50 ถึง 200 ชิ้นขึ้นไปต่อจุดถึงจะเห็นความผิดปกติชัด",
         "enReference": "Attribute charts monitor count or pass/fail data such as visual defects, but require much larger sample sizes—often 50 to 200 or more units per sample—than variable charts."
@@ -269,7 +269,7 @@
       "voiceover": {
         "audioId": "AUD-M6L2-S02",
         "audioFile": "/audio/module-06/AUD-M6L2-S02.mp3",
-        "duration": "45 sec",
+        "duration": "19 sec",
         "displayScriptTh": "นี่คือจุดตายอันดับหนึ่งที่วิศวกรมักสับสน! แยก Defective (ชิ้นเสีย) ออกจาก Defect (จุดตำหนิ) ให้ขาด: สมมติแผ่น PCB 1 แผ่นมีรอยขีดข่วน 5 จุด — ถ้านับว่าเสียทั้งแผ่น มันคือ `1 Defective` (ใช้ `p` หรือ `np`) แต่ถ้านับรอยเสียทั้งหมด มันคือ `5 Defects` (ใช้ `c` หรือ `u`) !",
         "ttsCleanTh": "นี่คือจุดตายอันดับหนึ่งที่วิศวกรมักสับสน, แยก ดีเฟกทีฟ หรือชิ้นเสีย ออกจาก ดีเฟกต์ หรือจุดตำหนิ ให้ขาด สมมติแผ่น พีซีบี 1 แผ่นมีรอยขีดข่วน 5 จุด, ถ้านับว่าเสียทั้งแผ่น มันคือ 1 ดีเฟกทีฟ ใช้ พี หรือ เอ็นพี, แต่ถ้านับรอยเสียทั้งหมด มันคือ 5 ดีเฟกต์ส ใช้ ซี หรือ ยู",
         "enReference": "Never confuse defective units with defects. One circuit board with five scratches counts as 1 defective unit for p or np charts, yet 5 defects for c or u charts."
@@ -291,7 +291,7 @@
       "voiceover": {
         "audioId": "AUD-M6L2-S03",
         "audioFile": "/audio/module-06/AUD-M6L2-S03.mp3",
-        "duration": "45 sec",
+        "duration": "23 sec",
         "displayScriptTh": "สำหรับ Defective (ชิ้นเสีย) มี 2 กราฟ ถ้าขนาดตัวอย่างในแต่ละ Lot เปลี่ยนไปมาไม่เท่ากัน ต้องใช้ `p` Chart พล็อตสัดส่วนของเสีย ทำให้เส้น `UCL` และ `LCL` หยักเป็น ขั้นบันได ตามขนาด $n_i$ แต่ถ้าตรวจจำนวน เท่ากันเป๊ะทุกวัน เช่น วันละ `100` ชิ้น ใช้ `np` Chart พล็อตเป็นจำนวนชิ้นเสียอ่านง่ายๆ ได้เลย",
         "ttsCleanTh": "สำหรับ ดีเฟกทีฟ หรือชิ้นเสีย มี 2 กราฟ ถ้าขนาดตัวอย่างในแต่ละ ล็อต เปลี่ยนไปมาไม่เท่ากัน ต้องใช้ พี ชาร์ท พล็อตสัดส่วนของเสีย ทำให้เส้น ยูซีแอล และ แอลซีแอล หยักเป็น ขั้นบันได ตามขนาด เอ็นไอ, แต่ถ้าตรวจจำนวน เท่ากันเป๊ะทุกวัน เช่น วันละ 100 ชิ้น ใช้ เอ็นพี ชาร์ท พล็อตเป็นจำนวนชิ้นเสียอ่านง่ายๆ ได้เลย",
         "enReference": "For defective units, choose the p chart when sample sizes vary—producing staircase limits—or choose the np chart to plot raw defective counts whenever sample size remains strictly constant."
@@ -313,7 +313,7 @@
       "voiceover": {
         "audioId": "AUD-M6L2-S04",
         "audioFile": "/audio/module-06/AUD-M6L2-S04.mp3",
-        "duration": "45 sec",
+        "duration": "23 sec",
         "displayScriptTh": "ส่วนฝั่ง Defects (จุดตำหนิ) ก็มี 2 กราฟคู่กัน ถ้าหน่วยตรวจสอบขนาดคงที่เสมอ เช่น นับรอยตำหนิสีบนรถ 1 คันรุ่นเดิมทุกวัน ใช้ `c` Chart แต่ถ้าขนาดกลุ่มตรวจเปลี่ยนไป เช่น วันนี้ตรวจ PCB `8` แผง พรุ่งนี้ตรวจ `20` แผง ต้องใช้ `u` Chart คำนวณตำหนิต่อหน่วยพร้อมเส้นขั้นบันได!",
         "ttsCleanTh": "ส่วนฝั่ง ดีเฟกต์ส หรือจุดตำหนิ ก็มี 2 กราฟคู่กัน ถ้าหน่วยตรวจสอบขนาดคงที่เสมอ เช่น นับรอยตำหนิสีบนรถ 1 คันรุ่นเดิมทุกวัน ใช้ ซี ชาร์ท, แต่ถ้าขนาดกลุ่มตรวจเปลี่ยนไป เช่น วันนี้ตรวจ พีซีบี 8 แผง พรุ่งนี้ตรวจ 20 แผง ต้องใช้ ยู ชาร์ท คำนวณตำหนิต่อหน่วยพร้อมเส้นขั้นบันได",
         "enReference": "For defect counts, use the c chart when the inspection opportunity is constant, and switch to the u chart for defects per unit whenever inspected lot sizes fluctuate."
@@ -335,7 +335,7 @@
       "voiceover": {
         "audioId": "AUD-M6L2-S05",
         "audioFile": "/audio/module-06/AUD-M6L2-S05.mp3",
-        "duration": "40 sec",
+        "duration": "28 sec",
         "displayScriptTh": "ข้อสังเกตสำคัญที่ต่อยอดจาก Module 5 เวลาคำนวณ `LCL` ของ `p, np, c, u` แล้วติดลบ ค่าของเสียจริงไม่มีทางติดลบได้ `LCL` นั้นจึง ไม่ Valid ต้องปัดเป็น `0` ทันที และระวังสายผลิตที่ตรวจปริมาณหลักหมื่นชิ้นต่อวัน เส้นอาจแคบเกินจริงจนต้องใช้ Laney `p'/u'` Chart เข้าช่วย",
         "ttsCleanTh": "ข้อสังเกตสำคัญที่ต่อยอดจาก โมดูล 5 เวลาคำนวณ แอลซีแอล ของ พี เอ็นพี ซี ยู แล้วติดลบ ค่าของเสียจริงไม่มีทางติดลบได้ แอลซีแอล นั้นจึง ไม่แวลิด ต้องปัดเป็น ศูนย์ ทันที และระวังสายผลิตที่ตรวจปริมาณหลักหมื่นชิ้นต่อวัน เส้นอาจแคบเกินจริงจนต้องใช้ เลนีย์ พีไพรม์ ยูไพรม์ ชาร์ท เข้าช่วย",
         "enReference": "Just as in Module 5, whenever calculated LCL on an attribute chart falls below zero, it is invalid—clamp it to zero. Also watch for overdispersion in massive daily sample sizes, where Laney charts help."
@@ -357,7 +357,7 @@
       "voiceover": {
         "audioId": "AUD-M6L2-S06",
         "audioFile": "/audio/module-06/AUD-M6L2-S06.mp3",
-        "duration": "30 sec",
+        "duration": "10 sec",
         "displayScriptTh": "มาลองเล่น Interactive Sandbox ด้านล่าง ลองสลับระหว่างจำนวนชิ้นเสีย กับจุดตำหนิ และเปลี่ยน Sample Size เพื่อดูเส้น Staircase UCL เปลี่ยนตามจริง",
         "ttsCleanTh": "มาลองเล่น อินเทอร์แอคทีฟ แซนด์บ็อกซ์ ด้านล่าง ลองสลับระหว่างจำนวนชิ้นเสีย กับจุดตำหนิ และเปลี่ยน แซมเปิล ไซส์ เพื่อดูเส้น สแตร์เคส ยูซีแอล เปลี่ยนตามจริง",
         "enReference": "Use the sandbox below to compare defective versus defect counts and watch staircase control limits respond as sample size varies."
@@ -377,7 +377,7 @@
       "voiceover": {
         "audioId": "AUD-M6L2-S07",
         "audioFile": "/audio/module-06/AUD-M6L2-S07.mp3",
-        "duration": "20 sec",
+        "duration": "5 sec",
         "displayScriptTh": "เช็คความเข้าใจเรื่อง Defective vs Defect และกราฟ `p, np, c, u` จำนวน 2 ข้อ",
         "ttsCleanTh": "เช็คความเข้าใจเรื่อง ดีเฟกทีฟ กับ ดีเฟกต์ และกราฟ พี เอ็นพี ซี ยู จำนวน 2 ข้อ",
         "enReference": "Answer two check questions on defective versus defect classification and attribute control charts."
@@ -399,7 +399,7 @@
       "voiceover": {
         "audioId": "AUD-M6L3-S01",
         "audioFile": "/audio/module-06/AUD-M6L3-S01.mp3",
-        "duration": "40 sec",
+        "duration": "24 sec",
         "displayScriptTh": "สรุปเป็น Decision Tree 3 คำถามจบ ใช้ได้ตลอดชีวิตทำงาน หนึ่ง: เป็น Variable หรือ Attribute? สอง: ถ้า Variable ดูขนาด `n` (`1`, `2–10`, `>10`) แต่ถ้า Attribute ดูว่านับชิ้นเสีย (`Defective`) หรือจุดตำหนิ (`Defect`)? สาม: ขนาดตัวอย่างคงที่หรือเปลี่ยนไปมา? แค่นี้ก็ชี้เป้าถูกทั้ง 7 ชาร์ต!",
         "ttsCleanTh": "สรุปเป็น ดีซิชั่น ทรี 3 คำถามจบ ใช้ได้ตลอดชีวิตทำงาน, หนึ่ง เป็น แวริเอเบิล หรือ แอตทริบิวต์, สอง ถ้า แวริเอเบิล ดูขนาด เอ็น ว่า 1 หรือ 2 ถึง 10 หรือมากกว่า 10 แต่ถ้า แอตทริบิวต์ ดูว่านับชิ้นเสีย ดีเฟกทีฟ หรือจุดตำหนิ ดีเฟกต์, สาม ขนาดตัวอย่างคงที่หรือเปลี่ยนไปมา แค่นี้ก็ชี้เป้าถูกทั้ง 7 ชาร์ต",
         "enReference": "Any standard control chart can be chosen in three questions: Variable or Attribute, subgroup size or defect type, and constant versus varying sample size."
@@ -421,7 +421,7 @@
       "voiceover": {
         "audioId": "AUD-M6L3-S02",
         "audioFile": "/audio/module-06/AUD-M6L3-S02.mp3",
-        "duration": "40 sec",
+        "duration": "9 sec",
         "displayScriptTh": "หน้านี้คือ Master Selection Matrix รวมสูตร ขนาดกลุ่มตัวอย่าง และตัวอย่างโรงงานจริงของทั้ง 7 Control Charts ให้คุณเซฟไว้ใช้เทียบหน้าเครื่องจักรได้ทันที",
         "ttsCleanTh": "หน้านี้คือ มาสเตอร์ ซีเลกชั่น เมทริกซ์ รวมสูตร ขนาดกลุ่มตัวอย่าง และตัวอย่างโรงงานจริงของทั้ง 7 คอนโทรล ชาร์ท ให้คุณเซฟไว้ใช้เทียบหน้าเครื่องจักรได้ทันที",
         "enReference": "Save this master matrix summarizing formulas, sample sizes, and industrial examples for all seven control charts."
@@ -465,7 +465,7 @@
       "voiceover": {
         "audioId": "AUD-M6L3-S04",
         "audioFile": "/audio/module-06/AUD-M6L3-S04.mp3",
-        "duration": "30 sec",
+        "duration": "9 sec",
         "displayScriptTh": "ลองใช้งาน Interactive Chart Selection Wizard เลือกตอบทีละคำถามจากโจทย์โรงงาน แล้วดู Chart สูตร และกฎ LCL ที่ Wizard แนะนำ",
         "ttsCleanTh": "ลองใช้งาน อินเทอร์แอคทีฟ ชาร์ท ซีเลกชั่น วิซาร์ด เลือกตอบทีละคำถามจากโจทย์โรงงาน แล้วดู ชาร์ท สูตร และกฎ แอลซีแอล ที่ วิซาร์ด แนะนำ",
         "enReference": "Step through the interactive chart selection wizard to match real process conditions with the proper control chart, formula, and rule boundaries."
@@ -485,7 +485,7 @@
       "voiceover": {
         "audioId": "AUD-M6L3-S05",
         "audioFile": "/audio/module-06/AUD-M6L3-S05.mp3",
-        "duration": "20 sec",
+        "duration": "5 sec",
         "displayScriptTh": "ทดสอบการตัดสินใจเลือก Control Chart จากสถานการณ์จริง 2 ข้อ",
         "ttsCleanTh": "ทดสอบการตัดสินใจเลือก คอนโทรล ชาร์ท จากสถานการณ์จริง 2 ข้อ",
         "enReference": "Answer two check questions applying the control chart selection matrix and avoiding common traps."
@@ -507,7 +507,7 @@
       "voiceover": {
         "audioId": "AUD-M6L4-S01",
         "audioFile": "/audio/module-06/AUD-M6L4-S01.mp3",
-        "duration": "45 sec",
+        "duration": "14 sec",
         "displayScriptTh": "เข้าสู่ Workshop Part A เรามีสถานการณ์หน้างานจริง 10 โรงงาน (`SCEN-01` ถึง `SCEN-10`) ลองสวมหมวก Quality Engineer ตัดสินใจเลือก Control Chart ให้ถูกต้องอย่างน้อย 8 ใน 10 ข้อ !",
         "ttsCleanTh": "เข้าสู่ เวิร์คช็อป พาร์ท เอ, เรามีสถานการณ์หน้างานจริง 10 โรงงาน ตั้งแต่ เอสซีอีเอ็น 01 ถึง 10 ลองสวมหมวก ควอลิตี้ เอนจิเนียร์ ตัดสินใจเลือก คอนโทรล ชาร์ท ให้ถูกต้องอย่างน้อย 8 ใน 10 ข้อ",
         "enReference": "In Workshop Part A, test your engineering decision-making across ten real manufacturing scenarios and aim for at least eight out of ten correct."
@@ -529,7 +529,7 @@
       "voiceover": {
         "audioId": "AUD-M6L4-S02",
         "audioFile": "/audio/module-06/AUD-M6L4-S02.mp3",
-        "duration": "45 sec",
+        "duration": "24 sec",
         "displayScriptTh": "มาดูเฉลย Case 1 ถึง 5 อุณหภูมิอ่างเคมีราย Batch ใช้ `I-MR`, เพลากลึง CNC ชั่วโมงละ 5 ชิ้นใช้ $\\bar{X}$-$R$, วัด Wafer `16` จุดต่อแผ่น ใช้ `I-MR` ของค่าเฉลี่ยต่อแผ่น พร้อม chart ความแปรปรวนภายในแผ่น, ตำหนิบัดกรี PCB ที่จำนวนแผงไม่เท่ากันใช้ `u` Chart, และตรวจมอเตอร์คงที่กะละ `100` ตัว Pass/Fail ใช้ `np` Chart",
         "ttsCleanTh": "มาดูเฉลย เคส 1 ถึง 5 อุณหภูมิอ่างเคมีราย แบตช์ ใช้ ไอ เอ็มอาร์, เพลากลึง ซีเอ็นซี ชั่วโมงละ 5 ชิ้นใช้ เอ็กซ์บาร์ อาร์, วัด เวเฟอร์ 16 จุดต่อแผ่น ใช้ ไอ เอ็มอาร์ ของค่าเฉลี่ยต่อแผ่น พร้อม ชาร์ท ความแปรปรวนภายในแผ่น, ตำหนิบัดกรี พีซีบี ที่จำนวนแผงไม่เท่ากันใช้ ยู ชาร์ท, และตรวจมอเตอร์คงที่กะละ 100 ตัว พาส เฟล ใช้ เอ็นพี ชาร์ท",
         "enReference": "Cases 1 to 5 match bath temperature to I-MR, CNC five-part samples to X-bar R, 16-site wafers to I-MR of wafer means plus a within-wafer variation chart, variable PCB defect counts to u chart, and constant 100-motor audits to np chart."
@@ -551,7 +551,7 @@
       "voiceover": {
         "audioId": "AUD-M6L4-S03",
         "audioFile": "/audio/module-06/AUD-M6L4-S03.mp3",
-        "duration": "45 sec",
+        "duration": "24 sec",
         "displayScriptTh": "ต่อที่ Case 6 ถึง 10 ตรวจรับ Lot ที่ยอดไม่เท่ากันดูชิ้นเสียใช้ `p` Chart, นับรอยขีดข่วนรถ `1` คันรุ่นเดิมใช้ `c` Chart, ทดสอบดึงทำลาย 1 ชิ้นต่อกะใช้ `I-MR`, วัด `12` Spindles หัวละ 1 ค่า ใช้ `I-MR` แยกราย Spindle หรือ Group Chart, และชั่งน้ำหนักพลาสติกกลุ่ม `4` ชิ้นใช้ $\\bar{X}$-$R$ !",
         "ttsCleanTh": "ต่อที่ เคส 6 ถึง 10 ตรวจรับ ล็อต ที่ยอดไม่เท่ากันดูชิ้นเสียใช้ พี ชาร์ท, นับรอยขีดข่วนรถ 1 คันรุ่นเดิมใช้ ซี ชาร์ท, ทดสอบดึงทำลาย 1 ชิ้นต่อกะใช้ ไอ เอ็มอาร์, วัด 12 สปินเดิลส์ หัวละ 1 ค่า ใช้ ไอ เอ็มอาร์ แยกรายสปินเดิล หรือ กรุ๊ป ชาร์ท, และชั่งน้ำหนักพลาสติกกลุ่ม 4 ชิ้นใช้ เอ็กซ์บาร์ อาร์",
         "enReference": "Cases 6 to 10 assign varying incoming defective lots to p chart, single car body defects to c chart, destructive pull tests to I-MR, 12-spindle bores to I-MR per spindle or a group chart, and four-part mold weights to X-bar R."
@@ -573,7 +573,7 @@
       "voiceover": {
         "audioId": "AUD-M6L4-S04",
         "audioFile": "/audio/module-06/AUD-M6L4-S04.mp3",
-        "duration": "40 sec",
+        "duration": "15 sec",
         "displayScriptTh": "ต่อด้วย Workshop Part B ข้อมูลตรวจรับจริง `20 Lots` ขนาดตัวอย่างเปลี่ยนตั้งแต่ `100` ถึง `180` ชิ้น ลองคำนวณทั้ง `p` Chart (ชิ้นเสีย) และ `u` Chart (จุดตำหนิต่อชิ้น) ดูสิว่า Lot ไหนผิดปกติบนกราฟใด!",
         "ttsCleanTh": "ต่อด้วย เวิร์คช็อป พาร์ท บี ข้อมูลตรวจรับจริง 20 ล็อต, ขนาดตัวอย่างเปลี่ยนตั้งแต่ 100 ถึง 180 ชิ้น ลองคำนวณทั้ง พี ชาร์ท หรือชิ้นเสีย และ ยู ชาร์ท หรือจุดตำหนิต่อชิ้น ดูสิว่า ล็อต ไหนผิดปกติบนกราฟใด",
         "enReference": "In Workshop Part B, analyze 20 incoming lots with varying sample sizes on both p and u charts to spot staircase OOC lots."
@@ -595,7 +595,7 @@
       "voiceover": {
         "audioId": "AUD-M6L4-S05",
         "audioFile": "/audio/module-06/AUD-M6L4-S05.mp3",
-        "duration": "45 sec",
+        "duration": "25 sec",
         "displayScriptTh": "เฉลย Part B สุดยอดมาก! บน `p` Chart เส้น `LCL` ติดลบหมดต้องปัดเป็น `0` และจับ `LOT-12` (`9.33%`) ทะลุ `UCL` แต่ที่เด็ดคือ `LOT-17` ผ่าน `p Chart` แบบปกติที่ `2.86%` ทว่าบน `u` Chart กลับพุ่งหลุด `UCL` ที่ `0.1714` จุดต่อชิ้น เพราะชิ้นงานเสียเหล่านั้นมีตำหนิพ่วงชิ้นละหลายจุดนั่นเอง!",
         "ttsCleanTh": "เฉลย พาร์ท บี สุดยอดมาก บน พี ชาร์ท เส้น แอลซีแอล ติดลบหมดต้องปัดเป็น 0 และจับ ล็อต 12 ที่ 9.33 เปอร์เซ็นต์ ทะลุ ยูซีแอล, แต่ที่เด็ดคือ ล็อต 17 ผ่าน พี ชาร์ท แบบปกติที่ 2.86 เปอร์เซ็นต์ ทว่าบน ยู ชาร์ท กลับพุ่งหลุด ยูซีแอล ที่ 0.1714 จุดต่อชิ้น เพราะชิ้นงานเสียเหล่านั้นมีตำหนิพ่วงชิ้นละหลายจุดนั่นเอง",
         "enReference": "The p chart flags LOT-12 at 9.33% while clamping negative LCLs to zero. Meanwhile, LOT-17 looks fine on the p chart yet explodes above UCL on the u chart—proving how defects-per-unit reveals hidden quality drops."
@@ -617,7 +617,7 @@
       "voiceover": {
         "audioId": "AUD-M6L4-S06",
         "audioFile": "/audio/module-06/AUD-M6L4-S06.mp3",
-        "duration": "35 sec",
+        "duration": "12 sec",
         "displayScriptTh": "เมื่อเลือก Control Chart และกฎ SPC Rules ครบแล้ว ให้บันทึกทุกอย่างลงใน Control Plan ของโรงงาน ทั้งชนิดกราฟ ขนาด `n` ความถี่สุ่ม และแผนโต้ตอบเมื่อหลุดควบคุม",
         "ttsCleanTh": "เมื่อเลือก คอนโทรล ชาร์ท และกฎ เอสพีซี รูลส์ ครบแล้ว ให้บันทึกทุกอย่างลงใน คอนโทรล แพลน ของโรงงาน ทั้งชนิดกราฟ ขนาด เอ็น ความถี่สุ่ม และแผนโต้ตอบเมื่อหลุดควบคุม",
         "enReference": "Document every selected chart, subgroup size, frequency, rule set, and reaction trigger directly inside your manufacturing Control Plan."
@@ -639,7 +639,7 @@
       "voiceover": {
         "audioId": "AUD-M6L4-S07",
         "audioFile": "/audio/module-06/AUD-M6L4-S07.mp3",
-        "duration": "25 sec",
+        "duration": "14 sec",
         "displayScriptTh": "ยอดเยี่ยมมาก คุณเลือกเป็นครบทั้ง 7 กราฟแล้ว! ใน Module 7 หน้าเราจะไปวางระบบ SPC ในสายการผลิตจริง ทั้ง Machining, Assembly, Injection, Stamping และ LPA !",
         "ttsCleanTh": "ยอดเยี่ยมมาก คุณเลือกเป็นครบทั้ง 7 กราฟแล้ว ใน โมดูล 7 หน้าเราจะไปวางระบบ เอสพีซี ในสายการผลิตจริง ทั้ง แมชชีนนิ่ง แอสเซมบลี อินเจกชั่น แสตมปิ้ง และ แอลพีเอ",
         "enReference": "With all seven control charts mastered, Module 7 takes you onto the manufacturing floor to deploy SPC across machining, assembly, injection, stamping, and layered audits."
@@ -659,7 +659,7 @@
       "voiceover": {
         "audioId": "AUD-M6L4-S08",
         "audioFile": "/audio/module-06/AUD-M6L4-S08.mp3",
-        "duration": "20 sec",
+        "duration": "7 sec",
         "displayScriptTh": "ทำแบบทดสอบประมวลผล Module 6 จำนวน 20 ข้อให้ผ่าน 80 เปอร์เซ็นต์ เพื่อปลดล็อก Module 7 ได้เลย!",
         "ttsCleanTh": "ทำแบบทดสอบประมวลผล โมดูล 6 จำนวน 20 ข้อให้ผ่าน 80 เปอร์เซ็นต์ เพื่อปลดล็อก โมดูล 7 ได้เลย",
         "enReference": "Complete the 20-question Module 6 assessment with 80% or higher to advance to Module 7."

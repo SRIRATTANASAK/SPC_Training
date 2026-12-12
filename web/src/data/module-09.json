@@ -75,7 +75,7 @@
       "voiceover": {
         "audioId": "AUD-M9L1-S01",
         "audioFile": "/audio/module-09/AUD-M9L1-S01.mp3",
-        "duration": "25 sec",
+        "duration": "20 sec",
         "displayScriptTh": "ยินดีต้อนรับสู่ Module 9 ! เคยสงสัยไหมว่าทำไมบางครั้ง Control Chart ถึงร้องเตือนมั่ว หรือค่า $C_{pk}$ ตกต่ำทั้งที่เครื่องจักรยังดีอยู่? คำตอบมักซ่อนอยู่ใน ระบบการวัด หรือ MSA กฎเหล็กคือต้องตรวจ MSA ให้ผ่านก่อนเชื่อถือกราฟ SPC เสมอ",
         "ttsCleanTh": "ยินดีต้อนรับสู่ โมดูล 9, เคยสงสัยไหมว่าทำไมบางครั้ง คอนโทรล ชาร์ท ถึงร้องเตือนมั่ว หรือค่า ซีพีเค ตกต่ำทั้งที่เครื่องจักรยังดีอยู่ คำตอบมักซ่อนอยู่ใน ระบบการวัด หรือ เอ็มเอสเอ กฎเหล็กคือต้องตรวจ เอ็มเอสเอ ให้ผ่านก่อนเชื่อถือกราฟ เอสพีซี เสมอ",
         "enReference": "Welcome to Module 9: MSA Connection to SPC. Before blaming your machine for false alarms or low Cpk, always verify your measurement system first."
@@ -97,7 +97,7 @@
       "voiceover": {
         "audioId": "AUD-M9L1-S02",
         "audioFile": "/audio/module-09/AUD-M9L1-S02.mp3",
-        "duration": "40 sec",
+        "duration": "24 sec",
         "displayScriptTh": "ตัวเลขทุกตัวที่เราอ่านจากเครื่องวัด ไม่ใช่ขนาดจริงของชิ้นงานร้อยเปอร์เซ็นต์ แต่มาจาก ความแปรปรวนจริงของชิ้นงาน บวกกับ ความแปรปรวนของเครื่องวัด ถ้าความแปรปรวนของเครื่องวัดใหญ่เกินไป มันจะทำให้เส้นควบคุมถ่างออก เกิด False OOC และกดค่า `Cpk` จริงให้ดูต่ำลง จนไม่ผ่าน PPAP ได้เลย",
         "ttsCleanTh": "ตัวเลขทุกตัวที่เราอ่านจากเครื่องวัด ไม่ใช่ขนาดจริงของชิ้นงานร้อยเปอร์เซ็นต์ แต่มาจาก ความแปรปรวนจริงของชิ้นงาน บวกกับ ความแปรปรวนของเครื่องวัด ถ้าความแปรปรวนของเครื่องวัดใหญ่เกินไป มันจะทำให้เส้นควบคุมถ่างออก เกิด ฟอลส์ โอโอซี และกดค่า ซีพีเค จริงให้ดูต่ำลง จนไม่ผ่าน พีแพป ได้เลย",
         "enReference": "Observed variance equals true part variance plus measurement variance. Excessive gage variation inflates control limits, triggers false alarms, and artificially deflates Cpk."
@@ -119,7 +119,7 @@
       "voiceover": {
         "audioId": "AUD-M9L1-S03",
         "audioFile": "/audio/module-09/AUD-M9L1-S03.mp3",
-        "duration": "40 sec",
+        "duration": "22 sec",
         "displayScriptTh": "ลองดูตัวอย่างตัวเลข ถ้า `%GRR` สูงถึง 70 เปอร์เซ็นต์ ค่า $C_{pk}$ ที่วัดได้จะหดหายไปเกือบ 30 เปอร์เซ็นต์ เลยทีเดียว! และอย่าลืมกฎ 10 ต่อ 1: ความละเอียดของเครื่องวัดต้องละเอียดอย่างน้อย 1 ใน 10 ของ Tolerance เช่น Tolerance 0.10 มิลลิเมตร ห้ามใช้เวอร์เนียร์ 0.05 มิลลิเมตรเด็ดขาด",
         "ttsCleanTh": "ลองดูตัวอย่างตัวเลข ถ้า เปอร์เซ็นต์ จีอาร์อาร์ สูงถึง 70 เปอร์เซ็นต์ ค่า ซีพีเค ที่วัดได้จะหดหายไปเกือบ 30 เปอร์เซ็นต์ เลยทีเดียว, และอย่าลืมกฎ 10 ต่อ 1 ความละเอียดของเครื่องวัดต้องละเอียดอย่างน้อย 1 ใน 10 ของ ทอเลอแรนซ์ เช่น ทอเลอแรนซ์ 0.10 มิลลิเมตร ห้ามใช้เวอร์เนียร์ 0.05 มิลลิเมตรเด็ดขาด",
         "enReference": "A 70 percent GRR can shrink observed Cpk by nearly 30 percent. Always enforce the 10-to-1 resolution rule: gage discrimination must be at least one-tenth of tolerance."
@@ -141,7 +141,7 @@
       "voiceover": {
         "audioId": "AUD-M9L1-S04",
         "audioFile": "/audio/module-09/AUD-M9L1-S04.mp3",
-        "duration": "30 sec",
+        "duration": "13 sec",
         "displayScriptTh": "ลองเลื่อน Slider เพิ่มค่า `%Repeatability` และ `%Reproducibility` ด้านล่าง เพื่อดูกราฟ Control Chart เกิด False Signal และค่า `Cpk` ถูกกดต่ำลงแบบ Real-time",
         "ttsCleanTh": "ลองเลื่อน สไลเดอร์ เพิ่มค่า เปอร์เซ็นต์ รีพีททะบิลิตี้ และ เปอร์เซ็นต์ รีโพรดิวซิบิลิตี้ ด้านล่าง เพื่อดูกราฟ คอนโทรล ชาร์ท เกิด ฟอลส์ ซิกแนล และค่า ซีพีเค ถูกกดต่ำลงแบบ เรียลไทม์",
         "enReference": "Adjust Repeatability and Reproducibility sliders below to watch false out-of-control signals appear and observed Cpk drop in real time."
@@ -161,7 +161,7 @@
       "voiceover": {
         "audioId": "AUD-M9L1-S05",
         "audioFile": "/audio/module-09/AUD-M9L1-S05.mp3",
-        "duration": "20 sec",
+        "duration": "7 sec",
         "displayScriptTh": "เช็คความเข้าใจเรื่องผลกระทบของ MSA ต่อ Control Chart และกฎ 10 ต่อ 1 จำนวน 2 ข้อ",
         "ttsCleanTh": "เช็คความเข้าใจเรื่องผลกระทบของ เอ็มเอสเอ ต่อ คอนโทรล ชาร์ท และกฎ 10 ต่อ 1 จำนวน 2 ข้อ",
         "enReference": "Answer two review questions on why MSA precedes SPC and the 10-to-1 resolution rule."
@@ -183,7 +183,7 @@
       "voiceover": {
         "audioId": "AUD-M9L2-S01",
         "audioFile": "/audio/module-09/AUD-M9L2-S01.mp3",
-        "duration": "40 sec",
+        "duration": "23 sec",
         "displayScriptTh": "Gage R&R แยกความแปรปรวนออกเป็น 2 ตัว ตัวแรก Repeatability หรือ `EV` คือ คนเดิม เกจเดิม ชิ้นเดิม วัดซ้ำแล้วค่าแกว่ง สะท้อนคุณภาพตัวเครื่องวัด ตัวที่สอง Reproducibility หรือ `AV` คือ คนวัดต่างกัน แต่วัดชิ้นเดียวกันแล้วค่าเฉลี่ยต่างกัน สะท้อนความต่างของวิธีจับหรือแรงกด",
         "ttsCleanTh": "เกจ อาร์แอนด์อาร์ แยกความแปรปรวนออกเป็น 2 ตัว ตัวแรก รีพีททะบิลิตี้ หรือ อีวี คือ คนเดิม เกจเดิม ชิ้นเดิม วัดซ้ำแล้วค่าแกว่ง สะท้อนคุณภาพตัวเครื่องวัด, ตัวที่สอง รีโพรดิวซิบิลิตี้ หรือ เอวี คือ คนวัดต่างกัน แต่วัดชิ้นเดียวกันแล้วค่าเฉลี่ยต่างกัน สะท้อนความต่างของวิธีจับหรือแรงกด",
         "enReference": "Repeatability, EV, measures variation when one appraiser repeats measurements on the same part. Reproducibility, AV, measures average differences between different appraisers."
@@ -205,7 +205,7 @@
       "voiceover": {
         "audioId": "AUD-M9L2-S02",
         "audioFile": "/audio/module-09/AUD-M9L2-S02.mp3",
-        "duration": "35 sec",
+        "duration": "21 sec",
         "displayScriptTh": "มาตรฐาน AIAG MSA นิยมเก็บข้อมูลแบบ `10 × 3 × 3` คือใช้ 10 ชิ้นงาน ที่กระจายตัวแทนช่วงผลิตจริง, 3 คนวัด, วัดคนละ 3 รอบ รวม 90 การวัด โดยต้อง ปิดเบอร์ชิ้นงานและสุ่มลำดับ (Blind & Randomized) เพื่อไม่ให้คนวัดจำค่าเดิมได้",
         "ttsCleanTh": "มาตรฐาน เอไอเอจี เอ็มเอสเอ นิยมเก็บข้อมูลแบบ 10 คูณ 3 คูณ 3 คือใช้ 10 ชิ้นงาน ที่กระจายตัวแทนช่วงผลิตจริง 3 คนวัด วัดคนละ 3 รอบ รวม 90 การวัด โดยต้อง ปิดเบอร์ชิ้นงานและสุ่มลำดับ หรือ ไบลด์ แอนด์ แรนดอมไมซ์ เพื่อไม่ให้คนวัดจำค่าเดิมได้",
         "enReference": "A standard AIAG Gage R&R uses 10 representative parts, 3 appraisers, and 3 blind randomized trials each—totaling 90 measurements without memory bias."
@@ -227,7 +227,7 @@
       "voiceover": {
         "audioId": "AUD-M9L2-S03",
         "audioFile": "/audio/module-09/AUD-M9L2-S03.mp3",
-        "duration": "45 sec",
+        "duration": "21 sec",
         "displayScriptTh": "ตัวชี้วัดสำคัญมี 3 ตัว หนึ่ง `%GRR` เทียบ Study Variation ใช้ดูว่าเกจดีพอสำหรับ ทำ SPC หรือไม่ สอง `%Tolerance` ใช้ดูว่าเกจดีพอสำหรับ คัด Spec หรือไม่ และสาม `ndc` คือจำนวนกลุ่มข้อมูลที่เครื่องวัดแยกแยะได้",
         "ttsCleanTh": "ตัวชี้วัดสำคัญมี 3 ตัว หนึ่ง เปอร์เซ็นต์ จีอาร์อาร์ เทียบ สตัดดี้ แวริเอชั่น ใช้ดูว่าเกจดีพอสำหรับ ทำ เอสพีซี หรือไม่ สอง เปอร์เซ็นต์ ทอเลอแรนซ์ ใช้ดูว่าเกจดีพอสำหรับ คัด สเปก หรือไม่ และสาม เอ็นดีซี คือจำนวนกลุ่มข้อมูลที่เครื่องวัดแยกแยะได้",
         "enReference": "Evaluate three key metrics: percent GRR of Study Variation for SPC suitability, percent Tolerance for part acceptance, and ndc for distinct category resolution."
@@ -249,7 +249,7 @@
       "voiceover": {
         "audioId": "AUD-M9L2-S04",
         "audioFile": "/audio/module-09/AUD-M9L2-S04.mp3",
-        "duration": "40 sec",
+        "duration": "15 sec",
         "displayScriptTh": "เกณฑ์ตัดสินของ AIAG จำง่ายมาก `< 10%` ผ่านสมบูรณ์, `10% ถึง 30%` ยอมรับแบบมีเงื่อนไข, แต่ถ้า `> 30%` ตกทันทีห้ามใช้! และสำหรับงาน SPC ค่า `ndc` ต้องมากกว่าหรือเท่ากับ `5` เสมอ",
         "ttsCleanTh": "เกณฑ์ตัดสินของ เอไอเอจี จำง่ายมาก น้อยกว่า 10 เปอร์เซ็นต์ ผ่านสมบูรณ์, 10 ถึง 30 เปอร์เซ็นต์ ยอมรับแบบมีเงื่อนไข, แต่ถ้า มากกว่า 30 เปอร์เซ็นต์ ตกทันทีห้ามใช้, และสำหรับงาน เอสพีซี ค่า เอ็นดีซี ต้องมากกว่าหรือเท่ากับ 5 เสมอ",
         "enReference": "AIAG rules are clear: under 10 percent is acceptable, 10 to 30 percent is marginal, over 30 percent is unacceptable, and ndc must be at least 5 for SPC."
@@ -271,7 +271,7 @@
       "voiceover": {
         "audioId": "AUD-M9L2-S05",
         "audioFile": "/audio/module-09/AUD-M9L2-S05.mp3",
-        "duration": "35 sec",
+        "duration": "20 sec",
         "displayScriptTh": "เมื่อผลไม่ผ่าน ให้ดูว่าใครใหญ่กว่ากัน ถ้า `EV` ใหญ่กว่า `AV` แปลว่าตัวเกจหรือ Fixture หลวม ต้องซ่อมหรือเปลี่ยนเกจที่ละเอียดขึ้น แต่ถ้า `AV` ใหญ่กว่า `EV` แปลว่าคนวัดต่างกัน ต้องปรับ WI วิธีจับ หรือเปลี่ยนมาใช้ Ratchet Stop Micrometer",
         "ttsCleanTh": "เมื่อผลไม่ผ่าน ให้ดูว่าใครใหญ่กว่ากัน ถ้า อีวี ใหญ่กว่า เอวี แปลว่าตัวเกจหรือ ฟิกซ์เจอร์ หลวม ต้องซ่อมหรือเปลี่ยนเกจที่ละเอียดขึ้น แต่ถ้า เอวี ใหญ่กว่า อีวี แปลว่าคนวัดต่างกัน ต้องปรับ ดับเบิลยูไอ วิธีจับ หรือเปลี่ยนมาใช้ แรตเชต สต็อป ไมโครมิเตอร์",
         "enReference": "If EV dominates, fix or upgrade the gage; if AV dominates, standardize clamping technique or switch to a constant-force ratchet stop micrometer."
@@ -293,7 +293,7 @@
       "voiceover": {
         "audioId": "AUD-M9L2-S06",
         "audioFile": "/audio/module-09/AUD-M9L2-S06.mp3",
-        "duration": "30 sec",
+        "duration": "9 sec",
         "displayScriptTh": "ลองสลับดูอาการ `EV > AV` กับ `AV > EV` ใน Lab ด้านล่าง แล้วเลือกวิธีแก้ให้ `%GRR` ผ่านเกณฑ์",
         "ttsCleanTh": "ลองสลับดูอาการ อีวี มากกว่า เอวี กับ เอวี มากกว่า อีวี ใน แล็บ ด้านล่าง แล้วเลือกวิธีแก้ให้ เปอร์เซ็นต์ จีอาร์อาร์ ผ่านเกณฑ์",
         "enReference": "Toggle between EV-dominant and AV-dominant scenarios below and apply the right corrective fix."
@@ -315,7 +315,7 @@
       "voiceover": {
         "audioId": "AUD-M9L2-S07",
         "audioFile": "/audio/module-09/AUD-M9L2-S07.mp3",
-        "duration": "40 sec",
+        "duration": "20 sec",
         "displayScriptTh": "วิธีคำนวณ Gage R&R มี 2 แบบ `X̄-R` Method คำนวณมือง่าย ไว เหมาะกับ Quick Check หน้าไลน์ แต่แยก Interaction ไม่ได้ ส่วน `ANOVA` Method ใช้ซอฟต์แวร์คำนวณ แม่นยำกว่า แยก `Part × Appraiser Interaction` ได้ จึงเป็นวิธีที่ AIAG แนะนำหลักสำหรับรายงานส่งลูกค้า",
         "ttsCleanTh": "วิธีคำนวณ เกจ อาร์แอนด์อาร์ มี 2 แบบ เอ็กซ์บาร์ อาร์ เมธอด คำนวณมือง่าย ไว เหมาะกับ ควิก เช็ก หน้าไลน์ แต่แยก อินเตอร์แอคชั่น ไม่ได้ ส่วน อะโนวา เมธอด ใช้ซอฟต์แวร์คำนวณ แม่นยำกว่า แยก พาร์ต คูณ แอปเพรเซอร์ อินเตอร์แอคชั่น ได้ จึงเป็นวิธีที่ เอไอเอจี แนะนำหลักสำหรับรายงานส่งลูกค้า",
         "enReference": "Use the X-bar R method for quick shop-floor checks, and choose ANOVA whenever software is available or you need to detect part-by-appraiser interaction for customer PPAP reports."
@@ -337,7 +337,7 @@
       "voiceover": {
         "audioId": "AUD-M9L2-S08",
         "audioFile": "/audio/module-09/AUD-M9L2-S08.mp3",
-        "duration": "40 sec",
+        "duration": "23 sec",
         "displayScriptTh": "สำหรับ Variable MSA แบ่งเป็น 2 แบบ Non-Destructive ชิ้นงานไม่เสีย วัดซ้ำชิ้นเดิมได้ ใช้ Crossed Study 10×3×3 ปกติ แต่ถ้าเป็น Destructive เช่น Pull Test ดึงขาด วัดซ้ำไม่ได้ ให้ใช้ Nested Study โดยสุ่มชิ้นงานจาก Batch เดียวกันที่ผลิตต่อเนื่องติดกัน แบ่งให้แต่ละคนวัด",
         "ttsCleanTh": "สำหรับ แวริเอเบิล เอ็มเอสเอ แบ่งเป็น 2 แบบ นอนดีสตรักทีฟ ชิ้นงานไม่เสีย วัดซ้ำชิ้นเดิมได้ ใช้ ครอส สตัดดี้ 10 คูณ 3 คูณ 3 ปกติ แต่ถ้าเป็น ดีสตรักทีฟ เช่น พูล เทสต์ ดึงขาด วัดซ้ำไม่ได้ ให้ใช้ เนสเต็ด สตัดดี้ โดยสุ่มชิ้นงานจาก แบตช์ เดียวกันที่ผลิตต่อเนื่องติดกัน แบ่งให้แต่ละคนวัด",
         "enReference": "Non-destructive tests repeat measurements on the same parts in a crossed study, whereas destructive tests require a nested design using homogeneous consecutive batches."
@@ -359,7 +359,7 @@
       "voiceover": {
         "audioId": "AUD-M9L2-S09",
         "audioFile": "/audio/module-09/AUD-M9L2-S09.mp3",
-        "duration": "40 sec",
+        "duration": "22 sec",
         "displayScriptTh": "ถ้ามี Appraiser แค่ 1 คน ทำ Gage R&R มาตรฐานไม่ได้ เพราะหา `AV` ไม่ได้ ให้แก้โดยทำ Type 1 Gage Study วัด Master ซ้ำ 50 ครั้งแทน ส่วนกรณี เครื่องวัดอัตโนมัติ ที่คนแค่ Load งานแล้วกดปุ่ม ให้ทำ EV Study ของเครื่อง และลองสลับ 2–3 คนมา Load งานเพื่อพิสูจน์ว่าคนไม่มีผล",
         "ttsCleanTh": "ถ้ามี แอปเพรเซอร์ แค่ 1 คน ทำ เกจ อาร์แอนด์อาร์ มาตรฐานไม่ได้ เพราะหา เอวี ไม่ได้ ให้แก้โดยทำ ไทป์ วัน เกจ สตัดดี้ วัด มาสเตอร์ ซ้ำ 50 ครั้งแทน, ส่วนกรณี เครื่องวัดอัตโนมัติ ที่คนแค่ โหลด งานแล้วกดปุ่ม ให้ทำ อีวี สตัดดี้ ของเครื่อง และลองสลับ 2 ถึง 3 คนมา โหลด งานเพื่อพิสูจน์ว่าคนไม่มีผล",
         "enReference": "With only one appraiser, AV cannot be estimated—run a Type 1 Gage Study on a master part instead. For automated gages, evaluate machine EV and verify part-loading consistency across operators."
@@ -379,7 +379,7 @@
       "voiceover": {
         "audioId": "AUD-M9L2-S10",
         "audioFile": "/audio/module-09/AUD-M9L2-S10.mp3",
-        "duration": "20 sec",
+        "duration": "7 sec",
         "displayScriptTh": "ทบทวนความเข้าใจเรื่อง Gage R&R, `X̄-R` vs `ANOVA`, และ Destructive MSA จำนวน 2 ข้อ",
         "ttsCleanTh": "ทบทวนความเข้าใจเรื่อง เกจ อาร์แอนด์อาร์ เอ็กซ์บาร์ อาร์ เทียบ อะโนวา และ ดีสตรักทีฟ เอ็มเอสเอ จำนวน 2 ข้อ",
         "enReference": "Complete two review questions on Gage R&R methods, destructive studies, and special appraiser cases."
@@ -401,7 +401,7 @@
       "voiceover": {
         "audioId": "AUD-M9L3-S01",
         "audioFile": "/audio/module-09/AUD-M9L3-S01.mp3",
-        "duration": "35 sec",
+        "duration": "15 sec",
         "displayScriptTh": "Gage R&R บอกแค่ว่าเกจวัด เกาะกลุ่มกันไหม (Precision) แต่ยังไม่บอกว่าวัด ตรงความจริงไหม (Accuracy) เราจึงต้องตรวจอีก 3 ตัวคือ Bias, Linearity, และ Stability",
         "ttsCleanTh": "เกจ อาร์แอนด์อาร์ บอกแค่ว่าเกจวัด เกาะกลุ่มกันไหม หรือ พรีซิชั่น แต่ยังไม่บอกว่าวัด ตรงความจริงไหม หรือ แอคคิวราซี เราจึงต้องตรวจอีก 3 ตัวคือ ไบแอส ลิเนียริตี้ และ สเตบิลิตี้",
         "enReference": "Gage R&R evaluates precision only. To ensure true accuracy, you must also verify Bias, Linearity, and Stability."
@@ -423,7 +423,7 @@
       "voiceover": {
         "audioId": "AUD-M9L3-S02",
         "audioFile": "/audio/module-09/AUD-M9L3-S02.mp3",
-        "duration": "35 sec",
+        "duration": "16 sec",
         "displayScriptTh": "Bias คือผลต่างระหว่าง ค่าเฉลี่ยที่วัดได้ เทียบกับ ค่าจริงของ Master Gage Block ถ้าวัด Master ซ้ำ 10–15 ครั้งแล้ว `0` ไม่อยู่ในช่วงความเชื่อมั่น แปลว่าเกจมี Offset ต้อง Zero หรือ Calibrate ใหม่",
         "ttsCleanTh": "ไบแอส คือผลต่างระหว่าง ค่าเฉลี่ยที่วัดได้ เทียบกับ ค่าจริงของ มาสเตอร์ เกจ บล็อก ถ้าวัด มาสเตอร์ ซ้ำ 10 ถึง 15 ครั้งแล้ว 0 ไม่อยู่ในช่วงความเชื่อมั่น แปลว่าเกจมี ออฟเซต ต้อง ซีโร่ หรือ คาลิเบรต ใหม่",
         "enReference": "Bias is the average offset from a master reference block. If zero falls outside the confidence interval, zero or recalibrate the gage."
@@ -445,7 +445,7 @@
       "voiceover": {
         "audioId": "AUD-M9L3-S03",
         "audioFile": "/audio/module-09/AUD-M9L3-S03.mp3",
-        "duration": "40 sec",
+        "duration": "18 sec",
         "displayScriptTh": "Linearity คือการตรวจว่า Bias คงที่ตลอดช่วงการใช้งาน หรือไม่ โดยใช้ Master อย่างน้อย 5 ขนาด ตั้งแต่ค่าน้อยสุดถึงมากสุด ถ้ากราฟเอียงชัน แปลว่าวัดชิ้นเล็กแม่นแต่วัดชิ้นใหญ่เพี้ยน ต้องส่งซ่อมหรือสอบเทียบ",
         "ttsCleanTh": "ลิเนียริตี้ คือการตรวจว่า ไบแอส คงที่ตลอดช่วงการใช้งาน หรือไม่ โดยใช้ มาสเตอร์ อย่างน้อย 5 ขนาด ตั้งแต่ค่าน้อยสุดถึงมากสุด ถ้ากราฟเอียงชัน แปลว่าวัดชิ้นเล็กแม่นแต่วัดชิ้นใหญ่เพี้ยน ต้องส่งซ่อมหรือสอบเทียบ",
         "enReference": "Linearity checks whether bias stays constant across five master sizes spanning your operating range; a steep slope signals mechanical wear or calibration error."
@@ -467,7 +467,7 @@
       "voiceover": {
         "audioId": "AUD-M9L3-S04",
         "audioFile": "/audio/module-09/AUD-M9L3-S04.mp3",
-        "duration": "40 sec",
+        "duration": "17 sec",
         "displayScriptTh": "Stability คือความนิ่งของเกจ เมื่อเวลาผ่านไป วิธีตรวจเท่มากคือเอา Control Chart มาคุมเครื่องวัดเอง โดยวัด Master Check Standard ทุกกะหรือทุกวัน ถ้าเกิดจุด OOC แปลว่าเกจเริ่ม Drift ต้องหยุดใช้ทันที",
         "ttsCleanTh": "สเตบิลิตี้ คือความนิ่งของเกจ เมื่อเวลาผ่านไป วิธีตรวจเท่มากคือเอา คอนโทรล ชาร์ท มาคุมเครื่องวัดเอง โดยวัด มาสเตอร์ เช็ก สแตนดาร์ด ทุกกะหรือทุกวัน ถ้าเกิดจุด โอโอซี แปลว่าเกจเริ่ม ดริฟต์ ต้องหยุดใช้ทันที",
         "enReference": "Stability tracks measurement consistency over time by plotting a master check standard on an X-bar R control chart every shift or day."
@@ -489,7 +489,7 @@
       "voiceover": {
         "audioId": "AUD-M9L3-S05",
         "audioFile": "/audio/module-09/AUD-M9L3-S05.mp3",
-        "duration": "30 sec",
+        "duration": "3 sec",
         "displayScriptTh": "ลองวินิจฉัยกราฟทั้ง 3 อาการและจับคู่วิธีแก้ไขที่ถูกต้องด้านล่าง",
         "ttsCleanTh": "ลองวินิจฉัยกราฟทั้ง 3 อาการและจับคู่วิธีแก้ไขที่ถูกต้องด้านล่าง",
         "enReference": "Diagnose the three accuracy charts below and match each to its proper corrective action."
@@ -509,7 +509,7 @@
       "voiceover": {
         "audioId": "AUD-M9L3-S06",
         "audioFile": "/audio/module-09/AUD-M9L3-S06.mp3",
-        "duration": "20 sec",
+        "duration": "6 sec",
         "displayScriptTh": "เช็คความเข้าใจเรื่อง Bias, Linearity และ Stability จำนวน 2 ข้อ",
         "ttsCleanTh": "เช็คความเข้าใจเรื่อง ไบแอส ลิเนียริตี้ และ สเตบิลิตี้ จำนวน 2 ข้อ",
         "enReference": "Answer two quick check questions on Bias, Linearity, and Stability."
@@ -531,7 +531,7 @@
       "voiceover": {
         "audioId": "AUD-M9L4-S01",
         "audioFile": "/audio/module-09/AUD-M9L4-S01.mp3",
-        "duration": "40 sec",
+        "duration": "17 sec",
         "displayScriptTh": "เวลาอ่าน Gage R&R Report 6 ช่อง จำหลักง่ายๆ หนึ่ง `R` Chart ต้องนิ่งอยู่ในเส้นควบคุม แต่สอง `Xbar` Chart ต้อง หลุดออกนอกเส้น `UCL/LCL` ให้มากที่สุด เพื่อพิสูจน์ว่าเกจแยกความต่างระหว่างชิ้นงานได้จริง!",
         "ttsCleanTh": "เวลาอ่าน เกจ อาร์แอนด์อาร์ รีพอร์ต 6 ช่อง จำหลักง่ายๆ หนึ่ง อาร์ ชาร์ท ต้องนิ่งอยู่ในเส้นควบคุม แต่สอง เอ็กซ์บาร์ ชาร์ท ต้อง หลุดออกนอกเส้น ยูซีแอล แอลซีแอล ให้มากที่สุด เพื่อพิสูจน์ว่าเกจแยกความต่างระหว่างชิ้นงานได้จริง",
         "enReference": "When reading a six-panel Gage R&R report, the Range chart should stay in control while the X-bar chart should show points outside control limits to confirm part discrimination."
@@ -553,7 +553,7 @@
       "voiceover": {
         "audioId": "AUD-M9L4-S02",
         "audioFile": "/audio/module-09/AUD-M9L4-S02.mp3",
-        "duration": "35 sec",
+        "duration": "18 sec",
         "displayScriptTh": "มาลงมือทำ Workshop อ่านผล Gage R&R ของงาน Pin OD (`12.000 ± 0.100 mm`) จากข้อมูลจริง 90 การวัดในไฟล์ CSV กัน มาดูว่าทำไมรายงานถึงสอบตกและต้องแก้ตรงไหน!",
         "ttsCleanTh": "มาลงมือทำ เวิร์กช็อป อ่านผล เกจ อาร์แอนด์อาร์ ของงาน พิน โอดี ขนาด 12.000 บวกลบ 0.100 มิลลิเมตร จากข้อมูลจริง 90 การวัดในไฟล์ ซีเอสวี กัน มาดูว่าทำไมรายงานถึงสอบตกและต้องแก้ตรงไหน",
         "enReference": "In this workshop, analyze 90 real Pin OD measurements in the CSV dataset to diagnose why the Gage R&R failed and how to fix it."
@@ -575,7 +575,7 @@
       "voiceover": {
         "audioId": "AUD-M9L4-S03",
         "audioFile": "/audio/module-09/AUD-M9L4-S03.mp3",
-        "duration": "35 sec",
+        "duration": "12 sec",
         "displayScriptTh": "ตรวจตัวเลข `%GRR`, `%Tolerance`, `ndc` และค่าเฉลี่ยของ Appraiser A, B, C ด้านล่าง เพื่อชี้ตัวการและเลือกวิธีแก้ที่ถูกต้อง",
         "ttsCleanTh": "ตรวจตัวเลข เปอร์เซ็นต์ จีอาร์อาร์ เปอร์เซ็นต์ ทอเลอแรนซ์ เอ็นดีซี และค่าเฉลี่ยของ แอปเพรเซอร์ เอ บี ซี ด้านล่าง เพื่อชี้ตัวการและเลือกวิธีแก้ที่ถูกต้อง",
         "enReference": "Inspect percent GRR, percent Tolerance, ndc, and appraiser averages below to pinpoint the culprit and apply the fix."
@@ -597,7 +597,7 @@
       "voiceover": {
         "audioId": "AUD-M9L4-S04",
         "audioFile": "/audio/module-09/AUD-M9L4-S04.mp3",
-        "duration": "35 sec",
+        "duration": "22 sec",
         "displayScriptTh": "เฉลยชัดเจน! ตัวเครื่องวัดแม่นยำมาก (`EV` ต่ำ) แต่ `AV` สูงเพราะ Appraiser B กดไมโครมิเตอร์แรงเกินไป `-0.022 mm` ทำให้ `%GRR` พุ่งถึง `51.25%` พอเปลี่ยนมาใช้ Ratchet Stop ค่า `%GRR` ลดเหลือต่ำกว่า `8%` และ `ndc >= 15` ผ่านฉลุย!",
         "ttsCleanTh": "เฉลยชัดเจน ตัวเครื่องวัดแม่นยำมาก อีวี ต่ำ แต่ เอวี สูงเพราะ แอปเพรเซอร์ บี กดไมโครมิเตอร์แรงเกินไป ลบ 0.022 มิลลิเมตร ทำให้ เปอร์เซ็นต์ จีอาร์อาร์ พุ่งถึง 51.25 เปอร์เซ็นต์ พอเปลี่ยนมาใช้ แรตเชต สต็อป ค่า เปอร์เซ็นต์ จีอาร์อาร์ ลดเหลือต่ำกว่า 8 เปอร์เซ็นต์ และ เอ็นดีซี มากกว่าหรือเท่ากับ 15 ผ่านฉลุย",
         "enReference": "The gage itself was repeatable, but Appraiser B pressed too hard by minus 0.022 millimeters, driving GRR to 51.25 percent. Standardizing with a ratchet stop cuts GRR below 8 percent."
@@ -619,7 +619,7 @@
       "voiceover": {
         "audioId": "AUD-M9L4-S05",
         "audioFile": "/audio/module-09/AUD-M9L4-S05.mp3",
-        "duration": "30 sec",
+        "duration": "12 sec",
         "displayScriptTh": "สำหรับงานตรวจด้วยสายตา Pass/Fail เราใช้ Attribute MSA (`Kappa`) โดยต้องได้ `Kappa >= 0.75` และมี Visual Boundary Samples เป็นตัวเทียบมาตรฐาน",
         "ttsCleanTh": "สำหรับงานตรวจด้วยสายตา พาส เฟล เราใช้ แอตทริบิวต์ เอ็มเอสเอ แคปป้า โดยต้องได้ แคปป้า มากกว่าหรือเท่ากับ 0.75 และมี วิชวล บาวน์ดารี แซมเพิลส์ เป็นตัวเทียบมาตรฐาน",
         "enReference": "For visual pass/fail inspections, use Attribute MSA Kappa, targeting at least 0.75 supported by visual boundary samples."
@@ -641,7 +641,7 @@
       "voiceover": {
         "audioId": "AUD-M9L4-S06",
         "audioFile": "/audio/module-09/AUD-M9L4-S06.mp3",
-        "duration": "35 sec",
+        "duration": "16 sec",
         "displayScriptTh": "ยินดีด้วยที่จบ Module 9! ตอนนี้เรามีครบทั้งสถิติ, Capability, Control Chart, Problem Solving, และระบบวัด MSA แล้ว ใน Module 10 บทส่งท้าย เราจะลงสนาม 4 กรณีศึกษาอุตสาหกรรมมาตรฐาน AIAG แบบครบวงจร!",
         "ttsCleanTh": "ยินดีด้วยที่จบ โมดูล 9, ตอนนี้เรามีครบทั้งสถิติ คาพาบิลิตี้ คอนโทรล ชาร์ท พรอบเบลม ซอล์ฟวิ่ง และระบบวัด เอ็มเอสเอ แล้ว ใน โมดูล 10 บทส่งท้าย เราจะลงสนาม 4 กรณีศึกษาอุตสาหกรรมมาตรฐาน เอไอเอจี แบบครบวงจร",
         "enReference": "Congratulations on completing Module 9! Next in Module 10, we bring every skill together across four full AIAG-based industrial case studies."
@@ -661,7 +661,7 @@
       "voiceover": {
         "audioId": "AUD-M9L4-S07",
         "audioFile": "/audio/module-09/AUD-M9L4-S07.mp3",
-        "duration": "20 sec",
+        "duration": "6 sec",
         "displayScriptTh": "ทบทวนความเข้าใจเรื่องการอ่าน Gage R&R Report และ Attribute Kappa จำนวน 2 ข้อ",
         "ttsCleanTh": "ทบทวนความเข้าใจเรื่องการอ่าน เกจ อาร์แอนด์อาร์ รีพอร์ต และ แอตทริบิวต์ แคปป้า จำนวน 2 ข้อ",
         "enReference": "Complete two review questions on reading Gage R&R reports and Attribute Kappa."
@@ -683,7 +683,7 @@
       "voiceover": {
         "audioId": "AUD-M9L4-S08",
         "audioFile": "/audio/module-09/AUD-M9L4-S08.mp3",
-        "duration": "20 sec",
+        "duration": "7 sec",
         "displayScriptTh": "ทบทวนเกณฑ์ AIAG MSA 4th Edition ใน Cheat Sheet ให้พร้อมก่อนเข้าสู่แบบทดสอบปลาย Module 9",
         "ttsCleanTh": "ทบทวนเกณฑ์ เอไอเอจี เอ็มเอสเอ โฟร์ธ เอดิชั่น ใน ชีตชีต ให้พร้อมก่อนเข้าสู่แบบทดสอบปลาย โมดูล 9",
         "enReference": "Review the AIAG MSA quick reference checklist before starting the Module 9 Final Assessment."
@@ -703,7 +703,7 @@
       "voiceover": {
         "audioId": "AUD-M9L4-S09",
         "audioFile": "/audio/module-09/AUD-M9L4-S09.mp3",
-        "duration": "20 sec",
+        "duration": "7 sec",
         "displayScriptTh": "พร้อมแล้วเริ่มทำแบบทดสอบปลาย Module 9 จำนวน 20 ข้อ เกณฑ์ผ่าน 80 เปอร์เซ็นต์ สู้ๆ !",
         "ttsCleanTh": "พร้อมแล้วเริ่มทำแบบทดสอบปลาย โมดูล 9 จำนวน 20 ข้อ เกณฑ์ผ่าน 80 เปอร์เซ็นต์ สู้ๆ",
         "enReference": "Begin the 20-question Module 9 Final Assessment. Score at least 80 percent to unlock Module 10."
