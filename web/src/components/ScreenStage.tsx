@@ -2081,7 +2081,15 @@ export const ScreenStage: React.FC<Props> = ({ screen, moduleData }) => {
               </button>
             </div>
 
-            {drawer === 'resources' && <MarkdownContent markdown={moduleData.resourcesMarkdown} />}
+            {drawer === 'resources' && (
+              <MarkdownContent
+                markdown={
+                  captionLang === 'en'
+                    ? (moduleData.resourcesMarkdownEn || moduleData.resourcesMarkdown)
+                    : moduleData.resourcesMarkdown
+                }
+              />
+            )}
 
             {drawer === 'nav' && (
               <div className="space-y-4">

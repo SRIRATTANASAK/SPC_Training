@@ -45,7 +45,14 @@ export interface QuestionItem {
   difficulty: string;
   type: string;
   question: string;
+  questionEn?: string;
   choices: {
+    A: string;
+    B: string;
+    C: string;
+    D: string;
+  };
+  choicesEn?: {
     A: string;
     B: string;
     C: string;
@@ -53,6 +60,7 @@ export interface QuestionItem {
   };
   correct: 'A' | 'B' | 'C' | 'D';
   explanation: string;
+  explanationEn?: string;
 }
 
 export interface ClassificationRow {
@@ -104,6 +112,7 @@ export interface ModulePayload {
     ctqBore?: CtqBoreRow[];
   };
   resourcesMarkdown: string;
+  resourcesMarkdownEn?: string;
 }
 
 export interface CourseProgressState {

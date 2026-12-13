@@ -2,6 +2,7 @@ import React, { useEffect, useMemo, useState } from 'react';
 import type { QuestionItem } from '../../lib/types';
 import { getProgressStore } from '../../lib/storage';
 import { InlineMarkdown } from '../MarkdownContent';
+import { useLang } from '../../lib/langContext';
 
 interface Props {
   lessonId: string;
@@ -93,6 +94,7 @@ export const KnowledgeCheck: React.FC<Props> = ({
   moduleId,
   showQuestionId = false,
 }) => {
+  const lang = useLang();
   const [selected, setSelected] = useState<Record<string, string>>({});
   const [submitted, setSubmitted] = useState(false);
 
@@ -176,7 +178,7 @@ export const KnowledgeCheck: React.FC<Props> = ({
         <div key={q.id} className="rounded-xl border border-slate-300 bg-white p-3.5 sm:p-4 shadow-sm space-y-2.5">
           <div className="flex items-center justify-between gap-2">
             <div className="text-sm sm:text-base font-bold text-slate-900 leading-snug">
-              ข้อ {idx + 1}. <InlineMarkdown text={q.question} />
+              ข้อ {idx + 1}. <InlineMarkdown text={lang === 'en' ? (q.questionEn || q.question) : q.question} />
             </div>
             {showQuestionId && (
               <span className="shrink-0 rounded bg-slate-100 px-2 py-0.5 font-mono text-[11px] font-bold text-slate-600">
@@ -206,14 +208,16 @@ export const KnowledgeCheck: React.FC<Props> = ({
                         : 'border-slate-200 bg-white hover:bg-slate-50 text-slate-800'
                   }`}
                 >
-                  <strong className="mr-1 text-slate-900">{displayLetter})</strong> <InlineMarkdown text={label} />
+                  <strong className="mr-1 text-slate-900">{displayLetter})</strong>{' '}
+                  <InlineMarkdown text={lang === 'en' ? (q.choicesEn?.[key] || label) : label} />
                 </button>
               );
             })}
           </div>
           {submitted && (
             <div className="rounded-lg bg-sky-50/80 p-2.5 text-xs sm:text-sm text-slate-800 border border-sky-200">
-              <strong className="text-sky-900">เฉลย:</strong> <InlineMarkdown text={q.explanation} />
+              <strong className="text-sky-900">เฉลย:</strong>{' '}
+              <InlineMarkdown text={lang === 'en' ? (q.explanationEn || q.explanation) : q.explanation} />
             </div>
           )}
         </div>

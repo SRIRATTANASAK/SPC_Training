@@ -3,6 +3,7 @@ import type { QuestionItem } from '../../lib/types';
 import { getProgressStore } from '../../lib/storage';
 import { InlineMarkdown } from '../MarkdownContent';
 import { withBase } from '../../lib/base';
+import { useLang } from '../../lib/langContext';
 
 interface Props {
   questions: QuestionItem[];
@@ -119,6 +120,7 @@ const WEAK_LESSON_LINKS: Record<string, Record<string, { href: string; label: st
 const PAGE_SIZE = 2;
 
 export const FinalExam: React.FC<Props> = ({ questions, examId, moduleId, showQuestionId = false }) => {
+  const lang = useLang();
   const resolvedModuleId = useMemo(() => {
     if (moduleId) return moduleId.toUpperCase();
     if (examId && examId.startsWith('EXAM-M')) return examId.replace('EXAM-', '').toUpperCase();
@@ -257,7 +259,7 @@ export const FinalExam: React.FC<Props> = ({ questions, examId, moduleId, showQu
                 {showQuestionId && <span className="font-mono text-[11px] text-slate-500">{q.id}</span>}
               </div>
               <div className="text-sm font-bold text-slate-900">
-                {qNum}. <InlineMarkdown text={q.question} />
+                {qNum}. <InlineMarkdown text={lang === 'en' ? (q.questionEn || q.question) : q.question} />
               </div>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                 {q.shuffledChoices.map(({ key: k, label }, choiceIdx) => {
@@ -281,14 +283,16 @@ export const FinalExam: React.FC<Props> = ({ questions, examId, moduleId, showQu
                             : 'border-slate-200 bg-white hover:bg-slate-100'
                       }`}
                     >
-                      <strong>{displayLetter})</strong> <InlineMarkdown text={label} />
+                      <strong>{displayLetter})</strong>{' '}
+                      <InlineMarkdown text={lang === 'en' ? (q.choicesEn?.[k] || label) : label} />
                     </button>
                   );
                 })}
               </div>
               {submitted && (
                 <div className="rounded bg-white p-2 text-xs text-slate-700 border border-slate-200">
-                  <strong>เฉลย ({q.correct}):</strong> <InlineMarkdown text={q.explanation} />
+                  <strong>เฉลย ({q.correct}):</strong>{' '}
+                  <InlineMarkdown text={lang === 'en' ? (q.explanationEn || q.explanation) : q.explanation} />
                 </div>
               )}
             </div>
