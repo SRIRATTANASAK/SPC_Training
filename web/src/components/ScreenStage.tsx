@@ -930,20 +930,20 @@ export const ScreenStage: React.FC<Props> = ({ screen, moduleData }) => {
                     <div className="relative h-[175px] sm:h-[195px] lg:h-[210px] w-full @@K0@@ overflow-hidden">
                       <img
                         src={withBase('/images/module-01/AST-M1-006.jpg')}
-                        alt="Variable Data: การวัดค่าต่อเนื่องด้วย Micrometer, Torque Wrench และ Thermocouple"
+                        alt={L('Variable Data: การวัดค่าต่อเนื่องด้วย Micrometer, Torque Wrench และ Thermocouple', 'Variable Data: Continuous measurements using Micrometer, Torque Wrench, and Thermocouple')}
                         className="h-full w-full object-cover object-center"
                         loading="lazy"
                       />
                       <div className="absolute top-2.5 left-2.5 rounded-lg bg-sky-800/95 backdrop-blur px-2.5 py-1 text-xs font-extrabold text-white shadow-md border border-sky-400/40">
-                        Variable Data (ข้อมูลเชิงปริมาณ)
+                        {L('Variable Data (ข้อมูลเชิงปริมาณ)', 'Variable Data (Quantitative)')}
                       </div>
                     </div>
                     <div className="bg-gradient-to-r from-sky-50 to-white px-3.5 py-2 border-t border-sky-200 flex items-center justify-between text-xs sm:text-sm">
                       <span className="font-bold text-sky-950">
-                        Micrometer, Torque, อุณหภูมิ
+                        {L('Micrometer, Torque, อุณหภูมิ', 'Micrometer, Torque, Temperature')}
                       </span>
                       <span className="rounded-md bg-sky-100 px-2 py-0.5 text-xs font-bold text-sky-800 border border-sky-300">
-                        ได้จากการ "วัดค่า" มีทศนิยม
+                        {L('ได้จากการ "วัดค่า" มีทศนิยม', 'Measured on a continuous scale')}
                       </span>
                     </div>
                   </div>
@@ -953,12 +953,12 @@ export const ScreenStage: React.FC<Props> = ({ screen, moduleData }) => {
                     <div className="relative h-[175px] sm:h-[195px] lg:h-[210px] w-full @@K0@@ overflow-hidden">
                       <img
                         src={withBase('/images/module-01/AST-M1-007.jpg')}
-                        alt="Attribute Data: การตรวจสอบ Pass/Fail และ Go/No-Go Plug Gauge"
+                        alt={L('Attribute Data: การตรวจสอบ Pass/Fail และ Go/No-Go Plug Gauge', 'Attribute Data: Pass/Fail inspection and Go/No-Go Plug Gauge')}
                         className="h-full w-full object-cover object-center"
                         loading="lazy"
                       />
                       <div className="absolute top-2.5 left-2.5 rounded-lg bg-amber-600/95 backdrop-blur px-2.5 py-1 text-xs font-extrabold text-white shadow-md border border-amber-300/40">
-                        Attribute Data (ข้อมูลเชิงคุณลักษณะ)
+                        {L('Attribute Data (ข้อมูลเชิงคุณลักษณะ)', 'Attribute Data (Qualitative / Counts)')}
                       </div>
                     </div>
                     <div className="bg-gradient-to-r from-amber-50 to-white px-3.5 py-2 border-t border-amber-200 flex items-center justify-between text-xs sm:text-sm">
@@ -966,7 +966,7 @@ export const ScreenStage: React.FC<Props> = ({ screen, moduleData }) => {
                         Go/No-Go Plug Gauge, Pass/Fail
                       </span>
                       <span className="rounded-md bg-amber-100 px-2 py-0.5 text-xs font-bold text-amber-900 border border-amber-300">
-                        ได้จากการ "นับ/จำแนก" ดี-เสีย
+                        {L('ได้จากการ "นับ/จำแนก" ดี-เสีย', 'Counted or classified (Pass/Fail)')}
                       </span>
                     </div>
                   </div>
@@ -979,13 +979,13 @@ export const ScreenStage: React.FC<Props> = ({ screen, moduleData }) => {
                       <thead>
                         <tr className="border-b border-slate-300 bg-white text-slate-900">
                           <th className="w-[22%] px-4 py-2.5 sm:py-3 border-r border-slate-300 font-extrabold text-slate-900">
-                            หัวข้อเปรียบเทียบ
+                            {L('หัวข้อเปรียบเทียบ', 'Comparison')}
                           </th>
                           <th className="w-[39%] px-4 py-2.5 sm:py-3 border-r border-slate-300 font-extrabold text-sky-700">
-                            Variable Data (ข้อมูลเชิงปริมาณ)
+                            {L('Variable Data (ข้อมูลเชิงปริมาณ)', 'Variable Data')}
                           </th>
                           <th className="w-[39%] px-4 py-2.5 sm:py-3 font-extrabold text-amber-700">
-                            Attribute Data (ข้อมูลเชิงคุณลักษณะ)
+                            {L('Attribute Data (ข้อมูลเชิงคุณลักษณะ)', 'Attribute Data')}
                           </th>
                         </tr>
                       </thead>
@@ -993,52 +993,55 @@ export const ScreenStage: React.FC<Props> = ({ screen, moduleData }) => {
                         {/* แถวที่ 1: วิธีได้มา */}
                         <tr className="hover:bg-slate-50 transition-colors">
                           <td className="px-4 py-2.5 sm:py-3 border-r border-slate-200 font-bold text-slate-900 bg-slate-50/70">
-                            วิธีได้มา
+                            {L('วิธีได้มา', 'How Obtained')}
                           </td>
                           <td className="px-4 py-2.5 sm:py-3 border-r border-slate-200 text-slate-800 bg-sky-50/20 leading-relaxed">
-                            <strong className="text-sky-900 font-bold">วัดค่า</strong> ด้วยเครื่องมือวัดที่มีสเกลความละเอียด
+                            <strong className="text-sky-900 font-bold">{L('วัดค่า', 'Measured')}</strong>{' '}
+                            {L('ด้วยเครื่องมือวัดที่มีสเกลความละเอียด', 'with a calibrated measuring instrument')}
                           </td>
                           <td className="px-4 py-2.5 sm:py-3 text-slate-800 bg-amber-50/20 leading-relaxed">
-                            <strong className="text-amber-900 font-bold">นับจำนวน</strong> หรือ <strong className="text-amber-900 font-bold">จำแนกหมวดหมู่</strong>
+                            <strong className="text-amber-900 font-bold">{L('นับจำนวน', 'Counted')}</strong>{' '}
+                            {L('หรือ', 'or')}{' '}
+                            <strong className="text-amber-900 font-bold">{L('จำแนกหมวดหมู่', 'Classified')}</strong>
                           </td>
                         </tr>
 
                         {/* แถวที่ 2: ตัวอย่างหน้างาน */}
                         <tr className="hover:bg-slate-50 transition-colors">
                           <td className="px-4 py-2.5 sm:py-3 border-r border-slate-200 font-bold text-slate-900 bg-slate-50/70">
-                            ตัวอย่างหน้างาน
+                            {L('ตัวอย่างหน้างาน', 'Shop-Floor Examples')}
                           </td>
                           <td className="px-4 py-2.5 sm:py-3 border-r border-slate-200 text-slate-700 bg-sky-50/20 leading-relaxed">
-                            ความยาว (mm), น้ำหนัก (g), แรงบิด (N·m), อุณหภูมิ (°C)
+                            {L('ความยาว (mm), น้ำหนัก (g), แรงบิด (N·m), อุณหภูมิ (°C)', 'Length (mm), Weight (g), Torque (N·m), Temperature (°C)')}
                           </td>
                           <td className="px-4 py-2.5 sm:py-3 text-slate-700 bg-amber-50/20 leading-relaxed">
-                            Pass/Fail, Go/No-Go, จำนวน Scratch, Burr, Dent
+                            {L('Pass/Fail, Go/No-Go, จำนวน Scratch, Burr, Dent', 'Pass/Fail, Go/No-Go, Scratch, Burr, Dent counts')}
                           </td>
                         </tr>
 
                         {/* แถวที่ 3: ปริมาณข้อมูลเชิงลึก */}
                         <tr className="hover:bg-slate-50 transition-colors">
                           <td className="px-4 py-2.5 sm:py-3 border-r border-slate-200 font-bold text-slate-900 bg-slate-50/70">
-                            ปริมาณข้อมูลเชิงลึก
+                            {L('ปริมาณข้อมูลเชิงลึก', 'Information Depth')}
                           </td>
                           <td className="px-4 py-2.5 sm:py-3 border-r border-slate-200 text-slate-800 bg-sky-50/20 leading-relaxed">
                             <span className="inline-block rounded bg-sky-100 px-2 py-0.5 text-xs font-bold text-sky-900 border border-sky-300 mr-2">
-                              สูง
+                              {L('สูง', 'High')}
                             </span>
-                            รู้ว่าใกล้ขอบ Spec แค่ไหน (ใช้กลุ่มตัวอย่างน้อย)
+                            {L('รู้ว่าใกล้ขอบ Spec แค่ไหน (ใช้กลุ่มตัวอย่างน้อย)', 'Shows how close parts are to spec limits (smaller sample size)')}
                           </td>
                           <td className="px-4 py-2.5 sm:py-3 text-slate-800 bg-amber-50/20 leading-relaxed">
                             <span className="inline-block rounded bg-amber-100 px-2 py-0.5 text-xs font-bold text-amber-900 border border-amber-300 mr-2">
-                              ต่ำกว่า
+                              {L('ต่ำกว่า', 'Lower')}
                             </span>
-                            รู้แค่ผ่านหรือไม่ผ่าน (ต้องใช้กลุ่มตัวอย่างเยอะ)
+                            {L('รู้แค่ผ่านหรือไม่ผ่าน (ต้องใช้กลุ่มตัวอย่างเยอะ)', 'Only shows pass or fail (requires larger sample size)')}
                           </td>
                         </tr>
 
                         {/* แถวที่ 4: Control Chart ที่ใช้ */}
                         <tr className="hover:bg-slate-50 transition-colors">
                           <td className="px-4 py-2.5 sm:py-3 border-r border-slate-200 font-bold text-slate-900 bg-slate-50/70">
-                            Control Chart ที่ใช้
+                            {L('Control Chart ที่ใช้', 'Control Charts')}
                           </td>
                           <td className="px-4 py-2.5 sm:py-3 border-r border-slate-200 font-medium text-slate-900 bg-sky-50/20 leading-relaxed">
                             <span className="font-mono font-bold text-sky-900 bg-white px-2 py-0.5 rounded border border-sky-300 mr-1.5 shadow-2xs">
@@ -1081,11 +1084,13 @@ export const ScreenStage: React.FC<Props> = ({ screen, moduleData }) => {
                         C
                       </span>
                       <span className="text-xs font-bold uppercase tracking-wider text-sky-800">
-                        Continuous Data (ข้อมูลต่อเนื่อง)
+                        {L('Continuous Data (ข้อมูลต่อเนื่อง)', 'Continuous Data')}
                       </span>
                     </div>
                     <p className="text-sm sm:text-base font-bold text-slate-900 leading-snug">
-                      ได้จากการ <strong className="text-sky-800">"วัดค่า"</strong> ตามความละเอียดของเครื่องมือวัด ซอยเป็นทศนิยมได้ไม่สิ้นสุด
+                      {L('ได้จากการ', 'Obtained by')}{' '}
+                      <strong className="text-sky-800">{L('"วัดค่า"', 'measuring')}</strong>{' '}
+                      {L('ตามความละเอียดของเครื่องมือวัด ซอยเป็นทศนิยมได้ไม่สิ้นสุด', 'along an infinitely divisible decimal scale')}
                     </p>
                   </div>
 
@@ -1095,11 +1100,13 @@ export const ScreenStage: React.FC<Props> = ({ screen, moduleData }) => {
                         A
                       </span>
                       <span className="text-xs font-bold uppercase tracking-wider text-amber-900">
-                        Discrete / Attribute Data (ข้อมูลเชิงคุณลักษณะ/จำนวนนับ)
+                        {L('Discrete / Attribute Data (ข้อมูลเชิงคุณลักษณะ/จำนวนนับ)', 'Discrete / Attribute Data')}
                       </span>
                     </div>
                     <p className="text-sm sm:text-base font-bold text-slate-900 leading-snug">
-                      ได้จากการ <strong className="text-amber-800">"นับจำนวนหรือจัดหมวดหมู่"</strong> เป็นจำนวนเต็มชัดเจน ไม่มีทศนิยม
+                      {L('ได้จากการ', 'Obtained by')}{' '}
+                      <strong className="text-amber-800">{L('"นับจำนวนหรือจัดหมวดหมู่"', 'counting or classifying')}</strong>{' '}
+                      {L('เป็นจำนวนเต็มชัดเจน ไม่มีทศนิยม', 'into whole numbers or distinct categories')}
                     </p>
                   </div>
                 </div>
@@ -1111,13 +1118,13 @@ export const ScreenStage: React.FC<Props> = ({ screen, moduleData }) => {
                       <thead>
                         <tr className="border-b border-slate-300 bg-white text-slate-900">
                           <th className="w-[22%] px-4 sm:px-5 py-3 border-r border-slate-300 text-sm sm:text-base font-extrabold text-slate-900">
-                            มิติเปรียบเทียบ
+                            {L('มิติเปรียบเทียบ', 'Dimension')}
                           </th>
                           <th className="w-[39%] px-4 sm:px-5 py-3 border-r border-slate-300 text-sm sm:text-base font-extrabold text-sky-700">
-                            Continuous Data (ข้อมูลต่อเนื่อง)
+                            {L('Continuous Data (ข้อมูลต่อเนื่อง)', 'Continuous Data')}
                           </th>
                           <th className="w-[39%] px-4 sm:px-5 py-3 text-sm sm:text-base font-extrabold text-amber-700">
-                            Discrete / Attribute Data (ข้อมูลเชิงคุณลักษณะ/จำนวนนับ)
+                            {L('Discrete / Attribute Data (ข้อมูลเชิงคุณลักษณะ/จำนวนนับ)', 'Discrete / Attribute Data')}
                           </th>
                         </tr>
                       </thead>
@@ -1125,25 +1132,25 @@ export const ScreenStage: React.FC<Props> = ({ screen, moduleData }) => {
                         {/* แถวที่ 1: ลักษณะค่าข้อมูล */}
                         <tr className="hover:bg-slate-50 transition-colors">
                           <td className="px-4 sm:px-5 py-3.5 sm:py-4 border-r border-slate-200 font-bold text-slate-900 bg-slate-50/70 align-top">
-                            ลักษณะค่าข้อมูล
+                            {L('ลักษณะค่าข้อมูล', 'Data Nature')}
                           </td>
                           <td className="px-4 sm:px-5 py-3.5 sm:py-4 border-r border-slate-200 text-slate-700 leading-relaxed bg-sky-50/20 align-top">
                             <div>
-                              แบ่งย่อยเป็นทศนิยมได้ไม่สิ้นสุดตามความละเอียดของเครื่องมือวัด
+                              {L('แบ่งย่อยเป็นทศนิยมได้ไม่สิ้นสุดตามความละเอียดของเครื่องมือวัด', 'Infinitely divisible into decimals based on instrument resolution')}
                             </div>
                             <div className="mt-1.5 flex flex-wrap gap-1.5 text-xs text-sky-800 font-semibold">
                               <span className="rounded bg-sky-100 px-2 py-0.5 border border-sky-300">
-                                ซอยละเอียดเป็นช่วงต่อเนื่อง (Continuum)
+                                {L('ซอยละเอียดเป็นช่วงต่อเนื่อง (Continuum)', 'Divisible along a Continuum')}
                               </span>
                             </div>
                           </td>
                           <td className="px-4 sm:px-5 py-3.5 sm:py-4 text-slate-700 leading-relaxed bg-amber-50/20 align-top">
                             <div>
-                              เป็นจำนวนนับเต็มหน่วย หรือหมวดหมู่ชัดเจน (ไม่มีทศนิยม)
+                              {L('เป็นจำนวนนับเต็มหน่วย หรือหมวดหมู่ชัดเจน (ไม่มีทศนิยม)', 'Whole-number counts or distinct categories (no decimals)')}
                             </div>
                             <div className="mt-1.5 flex flex-wrap gap-1.5 text-xs text-amber-900 font-semibold">
                               <span className="rounded bg-amber-100 px-2 py-0.5 border border-amber-300">
-                                นับเป็นจำนวนเต็มชัดเจน (ไม่มี 1.5 จุด)
+                                {L('นับเป็นจำนวนเต็มชัดเจน (ไม่มี 1.5 จุด)', 'Strict whole counts (no 1.5 defects)')}
                               </span>
                             </div>
                           </td>
@@ -1152,11 +1159,11 @@ export const ScreenStage: React.FC<Props> = ({ screen, moduleData }) => {
                         {/* แถวที่ 2: ตัวอย่างในโรงงาน */}
                         <tr className="hover:bg-slate-50 transition-colors">
                           <td className="px-4 sm:px-5 py-3.5 sm:py-4 border-r border-slate-200 font-bold text-slate-900 bg-slate-50/70 align-top">
-                            ตัวอย่างในโรงงาน
+                            {L('ตัวอย่างในโรงงาน', 'Factory Examples')}
                           </td>
                           <td className="px-4 sm:px-5 py-3.5 sm:py-4 border-r border-slate-200 text-slate-800 leading-relaxed bg-sky-50/20 align-top">
                             <div className="font-semibold text-slate-900 mb-1">
-                              ขนาดเพลา:
+                              {L('ขนาดเพลา:', 'Shaft Diameter:')}
                             </div>
                             <div className="flex flex-wrap items-center gap-1.5 font-mono text-xs sm:text-sm">
                               <span className="rounded bg-white px-2 py-0.5 border border-slate-300 text-sky-900 font-bold">50.00 mm</span>
@@ -1166,22 +1173,24 @@ export const ScreenStage: React.FC<Props> = ({ screen, moduleData }) => {
                               <span className="rounded bg-white px-2 py-0.5 border border-slate-300 text-sky-900 font-bold">50.014 mm</span>
                             </div>
                             <div className="text-xs text-slate-500 mt-1.5">
-                              รวมถึงน้ำหนัก (g), แรงบิด (N·m), อุณหภูมิ (°C)
+                              {L('รวมถึงน้ำหนัก (g), แรงบิด (N·m), อุณหภูมิ (°C)', 'Also Weight (g), Torque (N·m), Temperature (°C)')}
                             </div>
                           </td>
                           <td className="px-4 sm:px-5 py-3.5 sm:py-4 text-slate-800 leading-relaxed bg-amber-50/20 align-top">
                             <div className="font-semibold text-slate-900 mb-1">
-                              จำนวนจุดเสีย &amp; สถานะ:
+                              {L('จำนวนจุดเสีย & สถานะ:', 'Defect Counts & Status:')}
                             </div>
                             <div className="flex flex-wrap items-center gap-1.5 text-xs sm:text-sm">
-                              <span className="rounded bg-white px-2 py-0.5 border border-slate-300 font-mono font-bold text-amber-900">0, 1, 2, 3 จุด</span>
+                              <span className="rounded bg-white px-2 py-0.5 border border-slate-300 font-mono font-bold text-amber-900">
+                                {L('0, 1, 2, 3 จุด', '0, 1, 2, 3 defects')}
+                              </span>
                               <span className="text-slate-500">|</span>
                               <span className="rounded bg-white px-2 py-0.5 border border-slate-300 font-semibold text-slate-800">Pass / Fail</span>
                               <span className="text-slate-500">|</span>
                               <span className="rounded bg-white px-2 py-0.5 border border-slate-300 font-semibold text-slate-800">Day / Night</span>
                             </div>
                             <div className="text-xs text-slate-500 mt-1.5">
-                              เช่น จำนวน Scratch, รอย Burr, ฟองอากาศ, คราบน้ำมัน
+                              {L('เช่น จำนวน Scratch, รอย Burr, ฟองอากาศ, คราบน้ำมัน', 'e.g., Scratch, Burr, Air Bubble, Oil Stain counts')}
                             </div>
                           </td>
                         </tr>
@@ -1189,22 +1198,26 @@ export const ScreenStage: React.FC<Props> = ({ screen, moduleData }) => {
                         {/* แถวที่ 3: ข้อควรระวังหน้างาน */}
                         <tr className="hover:bg-slate-50 transition-colors">
                           <td className="px-4 sm:px-5 py-3.5 sm:py-4 border-r border-slate-200 font-bold text-slate-900 bg-slate-50/70 align-top">
-                            ข้อควรระวังหน้างาน
+                            {L('ข้อควรระวังหน้างาน', 'Shop-Floor Caution')}
                           </td>
                           <td className="px-4 sm:px-5 py-3.5 sm:py-4 border-r border-slate-200 text-slate-700 leading-relaxed bg-sky-50/20 align-top">
                             <div>
-                              หากใช้เครื่องมือวัดหยาบเกินไป (Resolution ต่ำ เช่น อ่านได้ทีละ <code className="rounded bg-slate-100 px-1 py-0.5 font-mono text-xs text-slate-800">0.5 mm</code>) ข้อมูลจะกลายเป็นขั้นๆ จนวิเคราะห์ SPC ไม่แม่นยำ
+                              {L('หากใช้เครื่องมือวัดหยาบเกินไป (Resolution ต่ำ เช่น อ่านได้ทีละ ', 'Using an overly coarse gauge (low resolution, e.g. ')}
+                              <code className="rounded bg-slate-100 px-1 py-0.5 font-mono text-xs text-slate-800">0.5 mm</code>
+                              {L(') ข้อมูลจะกลายเป็นขั้นๆ จนวิเคราะห์ SPC ไม่แม่นยำ', ' steps) turns data into steps and weakens SPC analysis')}
                             </div>
                             <div className="mt-2 inline-flex items-center gap-1.5 rounded-md bg-rose-50 border border-rose-300 px-2.5 py-1 text-xs font-bold text-rose-800">
-                              ⚠️ ระวัง Chunky Data (Insufficient Discrimination)
+                              {L('⚠️ ระวัง Chunky Data (Insufficient Discrimination)', '⚠️ Beware Chunky Data (Insufficient Discrimination)')}
                             </div>
                           </td>
                           <td className="px-4 sm:px-5 py-3.5 sm:py-4 text-slate-700 leading-relaxed bg-amber-50/20 align-top">
                             <div>
-                              ต้องเก็บขนาดตัวอย่าง (<strong className="text-slate-900">Sample Size</strong>) ให้มากพอจึงจะเห็นแนวโน้มการเปลี่ยนแปลงและสัญญาณเตือน
+                              {L('ต้องเก็บขนาดตัวอย่าง (', 'Must collect a large enough ')}
+                              <strong className="text-slate-900">Sample Size</strong>
+                              {L(') ให้มากพอจึงจะเห็นแนวโน้มการเปลี่ยนแปลงและสัญญาณเตือน', ' to detect shifts and early warning signals')}
                             </div>
                             <div className="mt-2 inline-flex items-center gap-1.5 rounded-md bg-amber-100/80 border border-amber-300 px-2.5 py-1 text-xs font-bold text-amber-900">
-                              💡 ต้องใช้ขนาดตัวอย่างมากกว่า Variable หลายเท่า
+                              {L('💡 ต้องใช้ขนาดตัวอย่างมากกว่า Variable หลายเท่า', '💡 Requires a much larger sample size than Variable data')}
                             </div>
                           </td>
                         </tr>
@@ -1224,11 +1237,12 @@ export const ScreenStage: React.FC<Props> = ({ screen, moduleData }) => {
                         N
                       </span>
                       <span className="text-sm sm:text-base font-extrabold text-sky-900">
-                        Nominal (นามบัญญัติ)
+                        {L('Nominal (นามบัญญัติ)', 'Nominal')}
                       </span>
                     </div>
                     <p className="text-xs sm:text-sm text-slate-700 leading-tight">
-                      แค่ชื่อหรือป้ายกำกับ <strong className="text-rose-700 font-bold">(ห้าม Mean!)</strong>
+                      {L('แค่ชื่อหรือป้ายกำกับ', 'Names or labels only')}{' '}
+                      <strong className="text-rose-700 font-bold">{L('(ห้าม Mean!)', '(No Mean!)')}</strong>
                     </p>
                   </div>
 
@@ -1239,11 +1253,11 @@ export const ScreenStage: React.FC<Props> = ({ screen, moduleData }) => {
                         O
                       </span>
                       <span className="text-sm sm:text-base font-extrabold text-indigo-900">
-                        Ordinal (เรียงลำดับ)
+                        {L('Ordinal (เรียงลำดับ)', 'Ordinal')}
                       </span>
                     </div>
                     <p className="text-xs sm:text-sm text-slate-700 leading-tight">
-                      จัดลำดับได้ แต่ช่วงห่างไม่เท่ากัน
+                      {L('จัดลำดับได้ แต่ช่วงห่างไม่เท่ากัน', 'Ranked order, unequal intervals')}
                     </p>
                   </div>
 
@@ -1254,11 +1268,12 @@ export const ScreenStage: React.FC<Props> = ({ screen, moduleData }) => {
                         I
                       </span>
                       <span className="text-sm sm:text-base font-extrabold text-amber-900">
-                        Interval (อันตรภาค)
+                        {L('Interval (อันตรภาค)', 'Interval')}
                       </span>
                     </div>
                     <p className="text-xs sm:text-sm text-slate-700 leading-tight">
-                      ช่วงห่างเท่ากัน แต่ <strong className="text-slate-900 font-semibold">ไม่มีศูนย์แท้</strong>
+                      {L('ช่วงห่างเท่ากัน แต่', 'Equal intervals,')}{' '}
+                      <strong className="text-slate-900 font-semibold">{L('ไม่มีศูนย์แท้', 'no true zero')}</strong>
                     </p>
                   </div>
 
@@ -1269,11 +1284,11 @@ export const ScreenStage: React.FC<Props> = ({ screen, moduleData }) => {
                         R
                       </span>
                       <span className="text-sm sm:text-base font-extrabold text-emerald-900">
-                        Ratio (อัตราส่วน)
+                        {L('Ratio (อัตราส่วน)', 'Ratio')}
                       </span>
                     </div>
                     <p className="text-xs sm:text-sm text-slate-700 leading-tight">
-                      มีศูนย์แท้ ทรงพลังที่สุดใน SPC
+                      {L('มีศูนย์แท้ ทรงพลังที่สุดใน SPC', 'True zero, most powerful in SPC')}
                     </p>
                   </div>
                 </div>
@@ -1285,19 +1300,19 @@ export const ScreenStage: React.FC<Props> = ({ screen, moduleData }) => {
                       <thead>
                         <tr className="border-b border-slate-300 bg-white text-slate-900 text-xs sm:text-sm">
                           <th className="w-[15%] px-4 py-2.5 sm:py-3 border-r border-slate-300 font-extrabold text-slate-900">
-                            มาตรา (Scale)
+                            {L('มาตรา (Scale)', 'Scale')}
                           </th>
                           <th className="w-[21%] px-4 py-2.5 sm:py-3 border-r border-slate-300 font-extrabold text-sky-700">
-                            ความหมาย &amp; นิยาม
+                            {L('ความหมาย & นิยาม', 'Meaning & Definition')}
                           </th>
                           <th className="w-[23%] px-4 py-2.5 sm:py-3 border-r border-slate-300 font-extrabold text-amber-700">
-                            ตัวอย่างในโรงงาน
+                            {L('ตัวอย่างในโรงงาน', 'Factory Examples')}
                           </th>
                           <th className="w-[20%] px-4 py-2.5 sm:py-3 border-r border-slate-300 font-extrabold text-emerald-700">
-                            สถิติที่คำนวณได้
+                            {L('สถิติที่คำนวณได้', 'Valid Statistics')}
                           </th>
                           <th className="w-[21%] px-4 py-2.5 sm:py-3 font-extrabold text-rose-700">
-                            ข้อควรระวังสำคัญ
+                            {L('ข้อควรระวังสำคัญ', 'Key Caution')}
                           </th>
                         </tr>
                       </thead>
@@ -1309,22 +1324,23 @@ export const ScreenStage: React.FC<Props> = ({ screen, moduleData }) => {
                               <span className="rounded bg-sky-700 px-2 py-0.5 text-xs font-bold text-white shadow-2xs">N</span>
                               <span className="text-sm sm:text-base font-bold">Nominal</span>
                             </div>
-                            <div className="text-xs text-slate-500 mt-0.5">นามบัญญัติ</div>
+                            <div className="text-xs text-slate-500 mt-0.5">{L('นามบัญญัติ', 'Categories / Labels')}</div>
                           </td>
                           <td className="px-4 py-2.5 sm:py-3 border-r border-slate-200 text-slate-800 leading-relaxed">
-                            ชื่อ/ป้ายกำกับ จำแนกกลุ่ม <span className="text-slate-500">(เรียงลำดับไม่ได้)</span>
+                            {L('ชื่อ/ป้ายกำกับ จำแนกกลุ่ม', 'Names/labels grouping items')}{' '}
+                            <span className="text-slate-500">{L('(เรียงลำดับไม่ได้)', '(no inherent order)')}</span>
                           </td>
                           <td className="px-4 py-2.5 sm:py-3 border-r border-slate-200 text-slate-800 leading-relaxed">
-                            รหัสกะ (<code className="rounded bg-slate-100 px-1.5 py-0.5 font-mono text-xs">Day/Night</code>), ชนิด Defect, <strong className="text-sky-950 font-bold">Cavity 1, 2, 3, 4</strong>
+                            {L('รหัสกะ', 'Shift')} (<code className="rounded bg-slate-100 px-1.5 py-0.5 font-mono text-xs">Day/Night</code>), {L('ชนิด Defect', 'Defect type')}, <strong className="text-sky-950 font-bold">Cavity 1, 2, 3, 4</strong>
                           </td>
                           <td className="px-4 py-2.5 sm:py-3 border-r border-slate-200 text-slate-800 leading-relaxed">
                             <span className="rounded bg-sky-100 px-2 py-0.5 text-xs font-bold text-sky-900 border border-sky-300 mr-1.5 shadow-2xs">Mode</span>
-                            % สัดส่วน, Pareto
+                            {L('% สัดส่วน, Pareto', '%, Proportions, Pareto')}
                           </td>
                           <td className="px-4 py-2.5 sm:py-3 bg-rose-50/30 text-rose-800 leading-relaxed font-bold">
-                            ⚠️ ห้ามหา Mean เด็ดขาด
+                            {L('⚠️ ห้ามหา Mean เด็ดขาด', '⚠️ Never calculate a Mean')}
                             <div className="text-xs font-normal text-slate-600 mt-0.5">
-                              (Cavity 1 กับ 3 เฉลี่ยเป็น 2 ไม่ได้)
+                              {L('(Cavity 1 กับ 3 เฉลี่ยเป็น 2 ไม่ได้)', '(Cavity 1 & 3 do not average to 2)')}
                             </div>
                           </td>
                         </tr>
@@ -1336,22 +1352,24 @@ export const ScreenStage: React.FC<Props> = ({ screen, moduleData }) => {
                               <span className="rounded bg-indigo-700 px-2 py-0.5 text-xs font-bold text-white shadow-2xs">O</span>
                               <span className="text-sm sm:text-base font-bold">Ordinal</span>
                             </div>
-                            <div className="text-xs text-slate-500 mt-0.5">เรียงลำดับ</div>
+                            <div className="text-xs text-slate-500 mt-0.5">{L('เรียงลำดับ', 'Ranked Order')}</div>
                           </td>
                           <td className="px-4 py-2.5 sm:py-3 border-r border-slate-200 text-slate-800 leading-relaxed">
-                            จัดอันดับได้ แต่ช่วงห่างแต่ละขั้น <strong className="text-slate-900 font-bold">ไม่เท่ากัน</strong>
+                            {L('จัดอันดับได้ แต่ช่วงห่างแต่ละขั้น', 'Can be ranked, but intervals are')}{' '}
+                            <strong className="text-slate-900 font-bold">{L('ไม่เท่ากัน', 'unequal')}</strong>
                           </td>
                           <td className="px-4 py-2.5 sm:py-3 border-r border-slate-200 text-slate-800 leading-relaxed">
-                            เกรดผิว (<code className="rounded bg-slate-100 px-1.5 py-0.5 font-mono text-xs">Poor/Fair/Good</code>), คะแนน <code className="rounded bg-slate-100 px-1.5 py-0.5 font-mono text-xs">1–5 ดาว</code>, ทักษะช่าง
+                            {L('เกรดผิว', 'Surface grade')} (<code className="rounded bg-slate-100 px-1.5 py-0.5 font-mono text-xs">Poor/Fair/Good</code>),{' '}
+                            {L('คะแนน', 'Rating')} <code className="rounded bg-slate-100 px-1.5 py-0.5 font-mono text-xs">{L('1–5 ดาว', '1–5 stars')}</code>, {L('ทักษะช่าง', 'Skill level')}
                           </td>
                           <td className="px-4 py-2.5 sm:py-3 border-r border-slate-200 text-slate-800 leading-relaxed">
                             <span className="rounded bg-indigo-100 px-2 py-0.5 text-xs font-bold text-indigo-900 border border-indigo-300 mr-1.5 shadow-2xs">Median</span>
                             Mode, Percentile
                           </td>
                           <td className="px-4 py-2.5 sm:py-3 bg-amber-50/30 text-slate-800 leading-relaxed">
-                            ระยะห่าง <code className="font-mono text-xs font-bold text-amber-900 bg-white px-1.5 py-0.5 rounded border border-amber-300">1→2 ≠ 4→5</code>
+                            {L('ระยะห่าง', 'Gap')} <code className="font-mono text-xs font-bold text-amber-900 bg-white px-1.5 py-0.5 rounded border border-amber-300">1→2 ≠ 4→5</code>
                             <div className="text-xs text-slate-600 mt-0.5">
-                              (ห้ามนำมาบวกลบตรงๆ)
+                              {L('(ห้ามนำมาบวกลบตรงๆ)', '(Cannot add/subtract directly)')}
                             </div>
                           </td>
                         </tr>
@@ -1363,15 +1381,16 @@ export const ScreenStage: React.FC<Props> = ({ screen, moduleData }) => {
                               <span className="rounded bg-amber-600 px-2 py-0.5 text-xs font-bold text-white shadow-2xs">I</span>
                               <span className="text-sm sm:text-base font-bold">Interval</span>
                             </div>
-                            <div className="text-xs text-slate-500 mt-0.5">อันตรภาค</div>
+                            <div className="text-xs text-slate-500 mt-0.5">{L('อันตรภาค', 'Equal Intervals')}</div>
                           </td>
                           <td className="px-4 py-2.5 sm:py-3 border-r border-slate-200 text-slate-800 leading-relaxed">
-                            ช่วงห่างเท่ากัน บวกลบได้ แต่ <strong className="text-amber-950 font-bold">ไม่มีศูนย์แท้</strong>
+                            {L('ช่วงห่างเท่ากัน บวกลบได้ แต่', 'Equal intervals, add/subtract valid,')}{' '}
+                            <strong className="text-amber-950 font-bold">{L('ไม่มีศูนย์แท้', 'no true zero')}</strong>
                           </td>
                           <td className="px-4 py-2.5 sm:py-3 border-r border-slate-200 text-slate-800 leading-relaxed">
-                            อุณหภูมิเตาอบ <code className="rounded bg-slate-100 px-1.5 py-0.5 font-mono text-xs">°C / °F</code>
+                            {L('อุณหภูมิเตาอบ', 'Oven temp')} <code className="rounded bg-slate-100 px-1.5 py-0.5 font-mono text-xs">°C / °F</code>
                             <div className="text-xs text-slate-500 mt-0.5">
-                              (0°C ไม่ได้แปลว่าไร้ความร้อน)
+                              {L('(0°C ไม่ได้แปลว่าไร้ความร้อน)', '(0°C does not mean zero heat)')}
                             </div>
                           </td>
                           <td className="px-4 py-2.5 sm:py-3 border-r border-slate-200 text-slate-800 leading-relaxed">
@@ -1379,7 +1398,8 @@ export const ScreenStage: React.FC<Props> = ({ screen, moduleData }) => {
                             SD, Variance, Range
                           </td>
                           <td className="px-4 py-2.5 sm:py-3 text-slate-800 leading-relaxed">
-                            ห้ามพูดว่า <strong className="text-slate-900 font-bold">"40°C ร้อนเป็น 2 เท่าของ 20°C"</strong>
+                            {L('ห้ามพูดว่า', 'Never say')}{' '}
+                            <strong className="text-slate-900 font-bold">{L('"40°C ร้อนเป็น 2 เท่าของ 20°C"', '"40°C is twice as hot as 20°C"')}</strong>
                           </td>
                         </tr>
 
@@ -1390,26 +1410,30 @@ export const ScreenStage: React.FC<Props> = ({ screen, moduleData }) => {
                               <span className="rounded bg-emerald-700 px-2 py-0.5 text-xs font-bold text-white shadow-2xs">R</span>
                               <span className="text-sm sm:text-base font-bold">Ratio</span>
                             </div>
-                            <div className="text-xs text-slate-500 mt-0.5">อัตราส่วน</div>
+                            <div className="text-xs text-slate-500 mt-0.5">{L('อัตราส่วน', 'True Zero')}</div>
                           </td>
                           <td className="px-4 py-2.5 sm:py-3 border-r border-slate-200 text-slate-800 leading-relaxed">
-                            ช่วงห่างเท่ากัน และ <strong className="text-emerald-950 font-bold">มีศูนย์แท้ (True Zero)</strong>
+                            {L('ช่วงห่างเท่ากัน และ', 'Equal intervals and')}{' '}
+                            <strong className="text-emerald-950 font-bold">{L('มีศูนย์แท้ (True Zero)', 'True Zero')}</strong>
                           </td>
                           <td className="px-4 py-2.5 sm:py-3 border-r border-slate-200 text-slate-800 leading-relaxed">
-                            ความยาว (<code className="rounded bg-slate-100 px-1.5 py-0.5 font-mono text-xs">mm</code>), น้ำหนัก (<code className="rounded bg-slate-100 px-1.5 py-0.5 font-mono text-xs">g</code>), Torque (<code className="rounded bg-slate-100 px-1.5 py-0.5 font-mono text-xs">N·m</code>), Defect
+                            {L('ความยาว', 'Length')} (<code className="rounded bg-slate-100 px-1.5 py-0.5 font-mono text-xs">mm</code>), {L('น้ำหนัก', 'Weight')} (<code className="rounded bg-slate-100 px-1.5 py-0.5 font-mono text-xs">g</code>), Torque (<code className="rounded bg-slate-100 px-1.5 py-0.5 font-mono text-xs">N·m</code>), Defect
                           </td>
                           <td className="px-4 py-2.5 sm:py-3 border-r border-slate-200 text-emerald-950 font-bold leading-relaxed">
                             <span className="inline-block rounded bg-emerald-100 px-2 py-0.5 text-xs font-bold text-emerald-950 border border-emerald-300 shadow-2xs">
-                              คำนวณได้ทุกตัว
+                              {L('คำนวณได้ทุกตัว', 'All Statistics Valid')}
                             </span>
                             <div className="text-xs font-normal text-slate-600 mt-0.5">
-                              Mean, SD, CV, % สัดส่วน
+                              {L('Mean, SD, CV, % สัดส่วน', 'Mean, SD, CV, % Proportions')}
                             </div>
                           </td>
                           <td className="px-4 py-2.5 sm:py-3 bg-emerald-50/30 text-emerald-950 leading-relaxed">
-                            💡 <strong className="text-emerald-950 font-bold">ทรงพลังที่สุดในวิศวกรรม</strong>
+                            💡 <strong className="text-emerald-950 font-bold">{L('ทรงพลังที่สุดในวิศวกรรม', 'Most powerful in engineering')}</strong>
                             <div className="text-xs text-slate-600 mt-0.5">
-                              มี 0 แท้ คำนวณสัดส่วนกี่เท่าและค่า CV (%) ได้ครบทุกตัว (ส่วน Control Chart และ Cpk ใช้ได้ตั้งแต่ระดับ Interval Scale เช่น อุณหภูมิ °C เป็นต้นไป)
+                              {L(
+                                'มี 0 แท้ คำนวณสัดส่วนกี่เท่าและค่า CV (%) ได้ครบทุกตัว (ส่วน Control Chart และ Cpk ใช้ได้ตั้งแต่ระดับ Interval Scale เช่น อุณหภูมิ °C เป็นต้นไป)',
+                                'True zero allows ratios and CV (%) for all values (Control Charts and Cpk work from Interval scale upward, e.g. °C)'
+                              )}
                             </div>
                           </td>
                         </tr>
@@ -1428,10 +1452,10 @@ export const ScreenStage: React.FC<Props> = ({ screen, moduleData }) => {
                     </span>
                     <div>
                       <h3 className="text-sm sm:text-base font-extrabold text-slate-900 leading-tight">
-                        สรุป 3 กับดักที่พบบ่อยจาก Workshop 1 (Common Pitfalls &amp; Statistical Rationale)
+                        {L('สรุป 3 กับดักที่พบบ่อยจาก Workshop 1 (Common Pitfalls & Statistical Rationale)', '3 Common Pitfalls from Workshop 1 (Statistical Rationale)')}
                       </h3>
                       <p className="text-xs text-slate-600 mt-0.5">
-                        จุดวิกฤตที่วิศวกรมักจำแนกผิดพลาด พร้อมคำอธิบายและเหตุผลทางสถิติวิศวกรรม
+                        {L('จุดวิกฤตที่วิศวกรมักจำแนกผิดพลาด พร้อมคำอธิบายและเหตุผลทางสถิติวิศวกรรม', 'Critical classification mistakes engineers often make, with statistical explanations')}
                       </p>
                     </div>
                   </div>
@@ -1447,16 +1471,16 @@ export const ScreenStage: React.FC<Props> = ({ screen, moduleData }) => {
                       <thead>
                         <tr className="border-b border-slate-300 bg-white text-slate-900">
                           <th className="w-[28%] px-4 py-3 border-r border-slate-300 text-xs sm:text-sm font-extrabold text-slate-900">
-                            รายการข้อมูลหน้างาน
+                            {L('รายการข้อมูลหน้างาน', 'Shop-Floor Item')}
                           </th>
                           <th className="w-[20%] px-4 py-3 border-r border-slate-300 text-xs sm:text-sm font-extrabold text-rose-700">
-                            มักเข้าใจผิดเป็น ⚠️
+                            {L('มักเข้าใจผิดเป็น ⚠️', 'Common Mistake ⚠️')}
                           </th>
                           <th className="w-[24%] px-4 py-3 border-r border-slate-300 text-xs sm:text-sm font-extrabold text-emerald-700">
-                            คำตอบที่ถูกต้อง ✓
+                            {L('คำตอบที่ถูกต้อง ✓', 'Correct Answer ✓')}
                           </th>
                           <th className="w-[28%] px-4 py-3 text-xs sm:text-sm font-extrabold text-sky-700">
-                            เหตุผลทางสถิติวิศวกรรม
+                            {L('เหตุผลทางสถิติวิศวกรรม', 'Statistical Rationale')}
                           </th>
                         </tr>
                       </thead>
@@ -1468,7 +1492,7 @@ export const ScreenStage: React.FC<Props> = ({ screen, moduleData }) => {
                               1. Go / No-Go Plug Gauge
                             </div>
                             <div className="text-xs text-slate-500 font-normal mt-0.5">
-                              (เกจสวมเช็คขนาดรูหรือเพลา)
+                              {L('(เกจสวมเช็คขนาดรูหรือเพลา)', '(Pin/plug gauge for bore or shaft)')}
                             </div>
                           </td>
                           <td className="px-4 py-3.5 border-r border-slate-200 bg-rose-50/20 text-rose-900 align-top leading-relaxed">
@@ -1476,7 +1500,7 @@ export const ScreenStage: React.FC<Props> = ({ screen, moduleData }) => {
                               ✕ Variable Data
                             </span>
                             <div className="text-xs text-slate-600">
-                              เห็นว่าเช็คขนาดมิติ จึงนึกว่าวัดค่าได้
+                              {L('เห็นว่าเช็คขนาดมิติ จึงนึกว่าวัดค่าได้', 'Checks dimensions, so assumed to be measured')}
                             </div>
                           </td>
                           <td className="px-4 py-3.5 border-r border-slate-200 bg-emerald-50/20 text-emerald-950 align-top leading-relaxed">
@@ -1484,11 +1508,14 @@ export const ScreenStage: React.FC<Props> = ({ screen, moduleData }) => {
                               ✓ Attribute (Nominal)
                             </span>
                             <div className="text-xs text-slate-700">
-                              ผลที่ได้คือสถานะ "ผ่าน / ไม่ผ่าน"
+                              {L('ผลที่ได้คือสถานะ "ผ่าน / ไม่ผ่าน"', 'Output is only "Pass / Fail" status')}
                             </div>
                           </td>
                           <td className="px-4 py-3.5 text-slate-700 align-top leading-relaxed">
-                            แม้ใช้ตรวจขนาดเพลา แต่ค่าที่บันทึกคือ <strong className="text-slate-900 font-bold">"ผ่าน หรือ ไม่ผ่าน"</strong> ไม่ใช่ตัวเลขต่อเนื่องที่วัดได้ จึงต้องใช้ Attribute Control Charts
+                            {L(
+                              'แม้ใช้ตรวจขนาดเพลา แต่ค่าที่บันทึกคือ "ผ่าน หรือ ไม่ผ่าน" ไม่ใช่ตัวเลขต่อเนื่องที่วัดได้ จึงต้องใช้ Attribute Control Charts',
+                              'Even though it checks shaft size, the recorded result is "Pass or Fail", not a continuous number — so use Attribute Control Charts'
+                            )}
                           </td>
                         </tr>
 
@@ -1496,10 +1523,10 @@ export const ScreenStage: React.FC<Props> = ({ screen, moduleData }) => {
                         <tr className="hover:bg-slate-50 transition-colors">
                           <td className="px-4 py-3.5 border-r border-slate-200 font-bold text-slate-900 bg-slate-50/70 align-top">
                             <div className="text-sm sm:text-base text-slate-900 font-extrabold">
-                              2. หมายเลข Cavity (1, 2, 3, 4)
+                              {L('2. หมายเลข Cavity (1, 2, 3, 4)', '2. Cavity Number (1, 2, 3, 4)')}
                             </div>
                             <div className="text-xs text-slate-500 font-normal mt-0.5">
-                              (หลุมแม่พิมพ์ฉีดพลาสติก)
+                              {L('(หลุมแม่พิมพ์ฉีดพลาสติก)', '(Injection mold cavities)')}
                             </div>
                           </td>
                           <td className="px-4 py-3.5 border-r border-slate-200 bg-rose-50/20 text-rose-900 align-top leading-relaxed">
@@ -1507,7 +1534,7 @@ export const ScreenStage: React.FC<Props> = ({ screen, moduleData }) => {
                               ✕ Ratio Scale
                             </span>
                             <div className="text-xs text-slate-600">
-                              เห็นตัวเลข 1, 2, 3, 4 จึงนึกว่าเป็นตัวเลข
+                              {L('เห็นตัวเลข 1, 2, 3, 4 จึงนึกว่าเป็นตัวเลข', 'Sees digits 1, 2, 3, 4 and assumes numeric')}
                             </div>
                           </td>
                           <td className="px-4 py-3.5 border-r border-slate-200 bg-emerald-50/20 text-emerald-950 align-top leading-relaxed">
@@ -1515,11 +1542,14 @@ export const ScreenStage: React.FC<Props> = ({ screen, moduleData }) => {
                               ✓ Attribute (Nominal)
                             </span>
                             <div className="text-xs text-slate-700">
-                              เป็นป้ายชื่อระบุตำแหน่ง (Label)
+                              {L('เป็นป้ายชื่อระบุตำแหน่ง (Label)', 'Just a location label')}
                             </div>
                           </td>
                           <td className="px-4 py-3.5 text-slate-700 align-top leading-relaxed">
-                            ตัวเลขเป็นเพียง <strong className="text-slate-900 font-bold">ชื่อเรียกหลุมแม่พิมพ์</strong> นำมาบวกลบหรือหาค่าเฉลี่ยไม่ได้ (เช่น Cavity 1 กับ 3 ไม่ได้เฉลี่ยเป็น Cavity 2)
+                            {L(
+                              'ตัวเลขเป็นเพียง ชื่อเรียกหลุมแม่พิมพ์ นำมาบวกลบหรือหาค่าเฉลี่ยไม่ได้ (เช่น Cavity 1 กับ 3 ไม่ได้เฉลี่ยเป็น Cavity 2)',
+                              'The digits are only mold cavity labels and cannot be added or averaged (e.g., Cavity 1 and 3 do not average to Cavity 2)'
+                            )}
                           </td>
                         </tr>
 
@@ -1527,10 +1557,10 @@ export const ScreenStage: React.FC<Props> = ({ screen, moduleData }) => {
                         <tr className="hover:bg-slate-50 transition-colors">
                           <td className="px-4 py-3.5 border-r border-slate-200 font-bold text-slate-900 bg-slate-50/70 align-top">
                             <div className="text-sm sm:text-base text-slate-900 font-extrabold">
-                              3. อุณหภูมิเตาอบ (°C)
+                              {L('3. อุณหภูมิเตาอบ (°C)', '3. Oven Temperature (°C)')}
                             </div>
                             <div className="text-xs text-slate-500 font-normal mt-0.5">
-                              (องศาเซลเซียส / ฟาเรนไฮต์)
+                              {L('(องศาเซลเซียส / ฟาเรนไฮต์)', '(Celsius / Fahrenheit)')}
                             </div>
                           </td>
                           <td className="px-4 py-3.5 border-r border-slate-200 bg-rose-50/20 text-rose-900 align-top leading-relaxed">
@@ -1538,7 +1568,7 @@ export const ScreenStage: React.FC<Props> = ({ screen, moduleData }) => {
                               ✕ Ratio Scale
                             </span>
                             <div className="text-xs text-slate-600">
-                              วัดค่าได้ มีทศนิยม จึงนึกว่ามีศูนย์แท้
+                              {L('วัดค่าได้ มีทศนิยม จึงนึกว่ามีศูนย์แท้', 'Measured with decimals, so assumed true zero')}
                             </div>
                           </td>
                           <td className="px-4 py-3.5 border-r border-slate-200 bg-emerald-50/20 text-emerald-950 align-top leading-relaxed">
@@ -1546,11 +1576,15 @@ export const ScreenStage: React.FC<Props> = ({ screen, moduleData }) => {
                               ✓ Variable Continuous (Interval)
                             </span>
                             <div className="text-xs text-slate-700">
-                              อันตรภาค (ช่วงห่างเท่ากัน แต่ไม่มีศูนย์แท้)
+                              {L('อันตรภาค (ช่วงห่างเท่ากัน แต่ไม่มีศูนย์แท้)', 'Interval (equal steps, no true zero)')}
                             </div>
                           </td>
                           <td className="px-4 py-3.5 text-slate-700 align-top leading-relaxed">
-                            ที่ <strong className="text-slate-900 font-bold">0 °C ไม่ใช่จุดที่พลังงานความร้อนเป็นศูนย์แท้</strong> (เทียบสัดส่วนกี่เท่าไม่ได้ ห้ามพูดว่า 40°C ร้อนเป็น 2 เท่าของ 20°C)
+                            {L('ที่ ', 'At ')}
+                            <strong className="text-slate-900 font-bold">
+                              {L('0 °C ไม่ใช่จุดที่พลังงานความร้อนเป็นศูนย์แท้', '0 °C there is still thermal energy (not true zero)')}
+                            </strong>{' '}
+                            {L('(เทียบสัดส่วนกี่เท่าไม่ได้ ห้ามพูดว่า 40°C ร้อนเป็น 2 เท่าของ 20°C)', '(ratios are invalid — never say 40°C is twice as hot as 20°C)')}
                           </td>
                         </tr>
                       </tbody>

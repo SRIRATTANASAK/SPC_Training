@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { useLang } from '../../lib/langContext';
 
 export const CopqIcebergSvg: React.FC = () => {
   const [showHidden, setShowHidden] = useState(true);
@@ -53,34 +54,39 @@ export const CopqIcebergSvg: React.FC = () => {
 };
 
 export const NoirScaleCards: React.FC = () => {
+  const lang = useLang();
+  const L = (th: string, en: string) => (lang === 'en' ? en : th);
   const [flipped, setFlipped] = useState<Record<string, boolean>>({});
   const cards = [
     {
       id: 'N',
-      title: 'Nominal (นามบัญญัติ)',
+      title: L('Nominal (นามบัญญัติ)', 'Nominal'),
       example: 'Cavity ID (1,2,3,4), Pass/Fail, Defect Code',
-      math: 'Count / Mode เท่านั้น (ห้ามหา Mean!)',
+      math: L('Count / Mode เท่านั้น (ห้ามหา Mean!)', 'Count / Mode only (Never calculate Mean!)'),
       color: 'border-sky-300 bg-sky-50',
     },
     {
       id: 'O',
-      title: 'Ordinal (เรียงลำดับ)',
-      example: 'เกรดผิวงาน (Poor / Fair / Good / Excellent)',
-      math: 'เรียงลำดับได้ ใช้ Median / Mode ได้',
+      title: L('Ordinal (เรียงลำดับ)', 'Ordinal'),
+      example: L('เกรดผิวงาน (Poor / Fair / Good / Excellent)', 'Surface grade (Poor / Fair / Good / Excellent)'),
+      math: L('เรียงลำดับได้ ใช้ Median / Mode ได้', 'Rankable; Median / Mode valid'),
       color: 'border-indigo-300 bg-indigo-50',
     },
     {
       id: 'I',
-      title: 'Interval (อันตรภาค)',
-      example: 'อุณหภูมิเตาอบ (°C, °F) — ไม่มี 0 แท้',
-      math: 'บวกลบได้ แต่อ้างเป็น "2 เท่า" ไม่ได้',
+      title: L('Interval (อันตรภาค)', 'Interval'),
+      example: L('อุณหภูมิเตาอบ (°C, °F) — ไม่มี 0 แท้', 'Oven temperature (°C, °F) — no true 0'),
+      math: L('บวกลบได้ แต่อ้างเป็น "2 เท่า" ไม่ได้', 'Add/subtract valid, but cannot claim "2x" ratios'),
       color: 'border-amber-300 bg-amber-50',
     },
     {
       id: 'R',
-      title: 'Ratio (อัตราส่วน)',
-      example: 'Shaft OD (mm), น้ำหนัก (g), แรงบิด (N·m)',
-      math: 'มี 0 แท้ คำนวณสัดส่วนกี่เท่าและค่า CV (%) ได้ครบทุกตัว (ส่วน Control Chart และ Cpk ใช้ได้ตั้งแต่ระดับ Interval Scale เช่น อุณหภูมิ °C เป็นต้นไป)',
+      title: L('Ratio (อัตราส่วน)', 'Ratio'),
+      example: L('Shaft OD (mm), น้ำหนัก (g), แรงบิด (N·m)', 'Shaft OD (mm), Weight (g), Torque (N·m)'),
+      math: L(
+        'มี 0 แท้ คำนวณสัดส่วนกี่เท่าและค่า CV (%) ได้ครบทุกตัว (ส่วน Control Chart และ Cpk ใช้ได้ตั้งแต่ระดับ Interval Scale เช่น อุณหภูมิ °C เป็นต้นไป)',
+        'True 0; ratios and CV (%) valid for all values (Control Charts and Cpk apply from Interval scale upward, e.g. °C)'
+      ),
       color: 'border-emerald-300 bg-emerald-50',
     },
   ];
@@ -98,7 +104,7 @@ export const NoirScaleCards: React.FC = () => {
             <div className="flex items-center justify-between">
               <span className="text-base font-bold text-slate-900">{c.title}</span>
               <span className="rounded bg-white px-2 py-0.5 text-xs font-semibold text-slate-600 shadow-sm">
-                {isOpen ? 'ซ่อน' : 'คลิกดู Allowed Math'}
+                {isOpen ? L('ซ่อน', 'Hide') : L('คลิกดู Allowed Math', 'Click for Allowed Math')}
               </span>
             </div>
             <p className="mt-1.5 text-sm text-slate-700">{c.example}</p>
