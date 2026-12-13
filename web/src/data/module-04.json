@@ -478,7 +478,7 @@
       "lessonId": "M4-L1",
       "lessonTitle": "Understanding Process Variation — VOP vs VOC",
       "title": "Lesson 1 Knowledge Check (`KC-M4-L1`)",
-      "markdown": "- ทบทวน 2 ข้อ (`M4-Q001`, `M4-Q006`) จาก [06_assessment_bank.md](06_assessment_bank.md)",
+      "markdown": "- ทบทวน 2 ข้อ (`M4-Q001`, `M4-Q006`) จากคลังข้อสอบของโมดูลนี้",
       "interactiveIds": [],
       "assetIds": [],
       "voiceover": {
@@ -491,7 +491,7 @@
       },
       "prevScreenId": "M4L1-S04",
       "nextScreenId": "M4L2-S01",
-      "markdownEn": "- Review 2 questions (`M4-Q001`, `M4-Q006`) from [06_assessment_bank.md](06_assessment_bank.md)"
+      "markdownEn": "- Review 2 questions (`M4-Q001`, `M4-Q006`) from this module's question bank"
     },
     {
       "index": 6,
@@ -1877,7 +1877,7 @@
       "lessonId": "M4-L4",
       "lessonTitle": "AIAG/VDA & JEDEC JESD557C + Capability Workshop",
       "title": "Workshop Solution & Diagnosis",
-      "markdown": "- **รวม 20 Subgroups:** `Cp = 1.87`, `Cpk = 1.64` vs `Pp = 1.31`, **`Ppk = 1.15`** (ใช้วินิจฉัย Drift ไม่ใช่เกณฑ์ผ่าน) · ตัดสินด้วย Cpk: `1.64 < 1.67` **ไม่ผ่าน** *(ข้อมูลยังไม่เสถียร — เป็น performance ของข้อมูลชุดนี้ ทำนายอนาคตไม่ได้)*\n- **วินิจฉัย:** เครื่องจักรมีความสามารถภายในกลุ่มดีมาก (`Cp = 1.87`) แต่ช่วง `SG-15..20` ค่าเฉลี่ยไหลขึ้น `+0.060 mm` ทำให้ `s_overall` พุ่งจาก `0.0268` เป็น `0.0383` จน `Ppk` ร่วงลงมาที่ `1.15`!\n- **เมื่อแก้ Drift (ดูเฉพาะช่วงเสถียร `SG-01..14`):** `Cp = 1.83`, `Cpk = 1.83`, `Ppk = 1.93` → Cpk `1.83 ≥ 1.67` แต่เป็น **ค่าเบื้องต้น** ยังไม่ใช้ตัดสินผ่าน ดูเฉลยละเอียดใน [07_workshop_guide.md](07_workshop_guide.md)\n- **$\\bar{X}$ Chart (เส้นจาก 20 กลุ่ม: `LCL 9.9822` – `UCL 10.0542`):** `SG-07` (`9.9696`) หลุด LCL และ `SG-15, 16, 18, 19, 20` หลุด UCL\n- **เส้นจาก 14 กลุ่ม (`SG-01..14`):** `SG-07` อยู่ในเส้น แต่ 14 กลุ่มน้อยกว่า 25 กลุ่ม (AIAG p.57) → `Cpk 1.83` / `Ppk 1.93` เป็น **ค่าเบื้องต้น**",
+      "markdown": "- **รวม 20 Subgroups:** `Cp = 1.87`, `Cpk = 1.64` vs `Pp = 1.31`, **`Ppk = 1.15`** (ใช้วินิจฉัย Drift ไม่ใช่เกณฑ์ผ่าน) · ตัดสินด้วย Cpk: `1.64 < 1.67` **ไม่ผ่าน** *(ข้อมูลยังไม่เสถียร — เป็น performance ของข้อมูลชุดนี้ ทำนายอนาคตไม่ได้)*\n- **วินิจฉัย:** เครื่องจักรมีความสามารถภายในกลุ่มดีมาก (`Cp = 1.87`) แต่ช่วง `SG-15..20` ค่าเฉลี่ยไหลขึ้น `+0.060 mm` ทำให้ `s_overall` พุ่งจาก `0.0268` เป็น `0.0383` จน `Ppk` ร่วงลงมาที่ `1.15`!\n- **เมื่อแก้ Drift (ดูเฉพาะช่วงเสถียร `SG-01..14`):** `Cp = 1.83`, `Cpk = 1.83`, `Ppk = 1.93` → Cpk `1.83 ≥ 1.67` แต่เป็น **ค่าเบื้องต้น** ยังไม่ใช้ตัดสินผ่าน\n- **$\\bar{X}$ Chart (เส้นจาก 20 กลุ่ม: `LCL 9.9822` – `UCL 10.0542`):** `SG-07` (`9.9696`) หลุด LCL และ `SG-15, 16, 18, 19, 20` หลุด UCL\n- **เส้นจาก 14 กลุ่ม (`SG-01..14`):** `SG-07` อยู่ในเส้น แต่ 14 กลุ่มน้อยกว่า 25 กลุ่ม (AIAG p.57) → `Cpk 1.83` / `Ppk 1.93` เป็น **ค่าเบื้องต้น**",
       "interactiveIds": [],
       "assetIds": [
         "AST-M4-018"
@@ -1969,7 +1969,7 @@
           "enReference": "Looking only at the stable stretch, Cpk is 1.83, and that is still a preliminary figure because it covers only 14 groups."
         }
       ],
-      "markdownEn": "- **All 20 Subgroups:** `Cp = 1.87`, `Cpk = 1.64` vs `Pp = 1.31`, **`Ppk = 1.15`** (used to diagnose Drift, not as the pass criterion) · Decision by Cpk: `1.64 < 1.67` **Fail** *(data are not yet stable — reflects performance of this dataset only, cannot predict the future)*\n- **Diagnosis:** The machine has very strong within-subgroup capability (`Cp = 1.87`), but during `SG-15..20` the mean drifted up by `+0.060 mm`, pushing `s_overall` from `0.0268` to `0.0383` and dropping `Ppk` to `1.15`!\n- **After fixing Drift (looking only at stable `SG-01..14`):** `Cp = 1.83`, `Cpk = 1.83`, `Ppk = 1.93` → Cpk `1.83 ≥ 1.67`, but this is a **preliminary value** and cannot yet be used for final pass/fail — see full solution in [07_workshop_guide.md](07_workshop_guide.md)\n- **$\\bar{X}$ Chart (limits from 20 subgroups: `LCL 9.9822` – `UCL 10.0542`):** `SG-07` (`9.9696`) falls below LCL and `SG-15, 16, 18, 19, 20` exceed UCL\n- **Limits from 14 subgroups (`SG-01..14`):** `SG-07` stays inside the limits, but 14 subgroups is fewer than 25 subgroups (AIAG p.57) → `Cpk 1.83` / `Ppk 1.93` are **preliminary values**"
+      "markdownEn": "- **All 20 Subgroups:** `Cp = 1.87`, `Cpk = 1.64` vs `Pp = 1.31`, **`Ppk = 1.15`** (used to diagnose Drift, not as the pass criterion) · Decision by Cpk: `1.64 < 1.67` **Fail** *(data are not yet stable — reflects performance of this dataset only, cannot predict the future)*\n- **Diagnosis:** The machine has very strong within-subgroup capability (`Cp = 1.87`), but during `SG-15..20` the mean drifted up by `+0.060 mm`, pushing `s_overall` from `0.0268` to `0.0383` and dropping `Ppk` to `1.15`!\n- **After fixing Drift (looking only at stable `SG-01..14`):** `Cp = 1.83`, `Cpk = 1.83`, `Ppk = 1.93` → Cpk `1.83 ≥ 1.67`, but this is a **preliminary value** and cannot yet be used for final pass/fail\n- **$\\bar{X}$ Chart (limits from 20 subgroups: `LCL 9.9822` – `UCL 10.0542`):** `SG-07` (`9.9696`) falls below LCL and `SG-15, 16, 18, 19, 20` exceed UCL\n- **Limits from 14 subgroups (`SG-01..14`):** `SG-07` stays inside the limits, but 14 subgroups is fewer than 25 subgroups (AIAG p.57) → `Cpk 1.83` / `Ppk 1.93` are **preliminary values**"
     },
     {
       "index": 27,
@@ -1977,7 +1977,7 @@
       "lessonId": "M4-L4",
       "lessonTitle": "AIAG/VDA & JEDEC JESD557C + Capability Workshop",
       "title": "Module 4 Final Assessment (`EXAM-M4`)",
-      "markdown": "- สอบประมวลผลสุ่ม **20 ข้อ** จากคลัง [06_assessment_bank.md](06_assessment_bank.md) (`M4-Q001`–`M4-Q060`) | เกณฑ์ผ่าน **80% (`16/20`)**",
+      "markdown": "- สอบประมวลผลสุ่ม **20 ข้อ** จากคลังข้อสอบของโมดูลนี้ (`M4-Q001`–`M4-Q060`) | เกณฑ์ผ่าน **80% (`16/20`)**",
       "interactiveIds": [],
       "assetIds": [],
       "voiceover": {
@@ -1990,7 +1990,7 @@
       },
       "prevScreenId": "M4L4-S07",
       "nextScreenId": null,
-      "markdownEn": "- Comprehensive randomized exam of **20 questions** from [06_assessment_bank.md](06_assessment_bank.md) (`M4-Q001`–`M4-Q060`) | Pass threshold **80% (`16/20`)**"
+      "markdownEn": "- Comprehensive randomized exam of **20 questions** from this module's question bank (`M4-Q001`–`M4-Q060`) | Pass threshold **80% (`16/20`)**"
     }
   ],
   "questions": [

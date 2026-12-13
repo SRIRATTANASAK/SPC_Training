@@ -355,7 +355,7 @@
       "lessonId": "M3-L1",
       "lessonTitle": "Sampling Strategy",
       "title": "Lesson 1 Knowledge Check (`KC-M3-L1`)",
-      "markdown": "- ทบทวน 4 ข้อ (`M3-Q001`, `M3-Q006`, `M3-Q061`, `M3-Q062`) จาก [06_assessment_bank.md](06_assessment_bank.md)",
+      "markdown": "- ทบทวน 4 ข้อ (`M3-Q001`, `M3-Q006`, `M3-Q061`, `M3-Q062`) จากคลังข้อสอบของโมดูลนี้",
       "interactiveIds": [],
       "assetIds": [],
       "voiceover": {
@@ -368,7 +368,7 @@
       },
       "prevScreenId": "M3L1-S05",
       "nextScreenId": "M3L2-S01",
-      "markdownEn": "- Review 4 questions (`M3-Q001`, `M3-Q006`, `M3-Q061`, `M3-Q062`) from [06_assessment_bank.md](06_assessment_bank.md)"
+      "markdownEn": "- Review 4 questions (`M3-Q001`, `M3-Q006`, `M3-Q061`, `M3-Q062`) from this module's question bank"
     },
     {
       "index": 7,
