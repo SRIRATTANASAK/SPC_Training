@@ -1,4 +1,5 @@
 import React from 'react';
+import { uiT } from '../../lib/uiI18n';
 import type { SceneVisualProps } from './M3L1Visuals';
 
 const TONE_MAP: Record<string, { border: string; bg: string; title: string; fill: string; stroke: string }> = {
@@ -10,7 +11,7 @@ const TONE_MAP: Record<string, { border: string; bg: string; title: string; fill
 
 export const BigNumber: React.FC<SceneVisualProps> = ({ params }) => {
   const value = String(params?.value ?? '—');
-  const label = String(params?.label ?? '');
+  const label = uiT(String(params?.label ?? ''));
   return (
     <div className="flex flex-col items-center justify-center w-full h-full min-h-[340px] p-6">
       <div className="w-full max-w-2xl h-[78%] min-h-[260px] flex flex-col items-center justify-center rounded-2xl border-2 border-sky-200 bg-sky-50/80 px-10 py-10 text-center shadow-sm">
@@ -29,7 +30,7 @@ export const BigNumber: React.FC<SceneVisualProps> = ({ params }) => {
 
 export const ValueCard: React.FC<SceneVisualProps> = ({ params }) => {
   const value = String(params?.value ?? '—');
-  const label = String(params?.label ?? '');
+  const label = uiT(String(params?.label ?? ''));
   return (
     <div className="flex flex-col items-center justify-center w-full h-full min-h-[340px] p-6">
       <div className="w-full max-w-2xl h-[78%] min-h-[260px] flex flex-col items-center justify-center rounded-xl border border-slate-200 bg-white px-8 py-8 text-center shadow-sm">
@@ -249,8 +250,8 @@ export const ScaleBars: React.FC<SceneVisualProps> = ({ params }) => {
   return (
     <div className="flex flex-col justify-center w-full max-w-2xl mx-auto h-full min-h-[340px] p-6 gap-7">
       {bars.map((b, i) => {
-        const textLabel = String(b.label ?? b.n ?? '');
-        const rightText = b.value !== undefined && b.value !== '' ? b.value : `${b.w}%`;
+        const textLabel = uiT(String(b.label ?? b.n ?? ''));
+        const rightText = b.value !== undefined && b.value !== '' ? uiT(String(b.value)) : `${b.w}%`;
         return (
           <div key={i} className="space-y-2">
             <div className="flex justify-between text-base sm:text-lg font-bold text-slate-700">
@@ -271,7 +272,7 @@ export const ScaleBars: React.FC<SceneVisualProps> = ({ params }) => {
 };
 
 export const PlanCalendar: React.FC<SceneVisualProps> = () => {
-  const steps = ['1. ตั้งเป้า', '2. คำนวณ n', '3. เก็บข้อมูล'];
+  const steps = [uiT('1. ตั้งเป้า'), uiT('2. คำนวณ n'), uiT('3. เก็บข้อมูล')];
   return (
     <div className="flex items-center justify-center w-full h-full min-h-[340px] p-6">
       <div className="flex flex-wrap items-center justify-center gap-4">
@@ -305,10 +306,10 @@ export const PairCards: React.FC<SceneVisualProps> = ({ params }) => {
               className={`flex flex-col justify-center rounded-2xl border-2 ${t.border} ${t.bg} p-6 shadow-sm min-h-[220px]`}
             >
               <div className={`text-xl sm:text-2xl font-extrabold ${t.title}`}>
-                {item.title}
+                {uiT(item.title)}
               </div>
               <div className="mt-3 text-base sm:text-lg font-medium text-slate-700 leading-relaxed">
-                {item.body}
+                {uiT(item.body)}
               </div>
             </div>
           );
@@ -363,7 +364,7 @@ export const DistAreas: React.FC<SceneVisualProps> = ({ params }) => {
               <polygon points={pts} fill={t.fill} fillOpacity="0.45" />
               {sh.label && (
                 <text x={midX} y="282" fontSize="14" fontWeight="700" fill={t.stroke} textAnchor="middle">
-                  {sh.label}
+                  {uiT(sh.label)}
                 </text>
               )}
             </g>
@@ -378,7 +379,7 @@ export const DistAreas: React.FC<SceneVisualProps> = ({ params }) => {
               <line x1={mx} y1="55" x2={mx} y2="255" stroke="#0f172a" strokeWidth="2.5" strokeDasharray="5 4" />
               {mk.label && (
                 <text x={mx} y="42" fontSize="14" fontWeight="700" fill="#0f172a" textAnchor="middle">
-                  {mk.label}
+                  {uiT(mk.label)}
                 </text>
               )}
             </g>
@@ -413,7 +414,7 @@ export const ChecklistRows: React.FC<SceneVisualProps> = ({ params }) => {
               {st.icon}
             </span>
             <span className="text-base sm:text-xl font-bold text-slate-800">
-              {item.label}
+              {uiT(item.label)}
             </span>
           </div>
         );
@@ -459,7 +460,7 @@ export const MeanErrorBars: React.FC<SceneVisualProps> = ({ params }) => {
           return (
             <g key={i}>
               <text x="108" y={y + 5} fontSize="15" fontWeight="700" fill="#0f172a" textAnchor="end">
-                {g.label}
+                {uiT(g.label)}
               </text>
               <line x1={xLo} y1={y} x2={xHi} y2={y} stroke="#0284c7" strokeWidth="4" />
               <line x1={xLo} y1={y - 10} x2={xLo} y2={y + 10} stroke="#0284c7" strokeWidth="3" />
@@ -489,7 +490,7 @@ export const StepsList: React.FC<SceneVisualProps> = ({ params }) => {
             {i + 1}
           </span>
           <span className="text-base sm:text-xl font-bold text-slate-800">
-            {step}
+            {uiT(step)}
           </span>
         </div>
       ))}

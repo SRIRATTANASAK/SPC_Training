@@ -1,4 +1,5 @@
 import React from 'react';
+import { uiT } from '../../lib/uiI18n';
 import { withBase } from '../../lib/base';
 import { SamplingDiagram } from '../visuals/kit/SamplingDiagram';
 
@@ -38,10 +39,10 @@ export const ConveyorMagnifier: React.FC<SceneVisualProps> = ({ playing }) => (
     </svg>
     <div className="flex items-center justify-center gap-6 text-sm">
       <span className="px-4 py-1.5 rounded-full bg-amber-50 border border-amber-300 text-amber-900 font-semibold">
-        สุ่มถูกวิธี = ประหยัดเวลา &amp; ข้อมูลแม่นยำ
+        {uiT('สุ่มถูกวิธี = ประหยัดเวลา & ข้อมูลแม่นยำ')}
       </span>
       <span className="px-4 py-1.5 rounded-full bg-rose-50 border border-rose-300 text-rose-800 font-semibold">
-        สุ่มผิดวิธี = ข้อมูลหลอกทั้งไลน์
+        {uiT('สุ่มผิดวิธี = ข้อมูลหลอกทั้งไลน์')}
       </span>
     </div>
   </div>
@@ -51,10 +52,10 @@ export const ThreeIcons: React.FC<SceneVisualProps> = ({ playing }) => (
   <div className="w-[92%] h-[88%] flex items-center justify-center">
     <div className="grid grid-cols-4 gap-4 w-full h-full items-stretch">
       {[
-        { num: '1', title: 'ออกแบบการเก็บข้อมูล', sub: 'Sampling Strategy', color: 'border-sky-400 bg-sky-50 text-sky-900' },
-        { num: '2', title: 'ช่วงความเชื่อมั่น', sub: 'Confidence Interval', color: 'border-indigo-400 bg-indigo-50 text-indigo-900' },
-        { num: '3', title: 'ทดสอบสมมติฐาน', sub: 'Hypothesis Testing', color: 'border-emerald-400 bg-emerald-50 text-emerald-900' },
-        { num: '4', title: 'ลงมือทดสอบจริง', sub: 'Applied Testing', color: 'border-amber-400 bg-amber-50 text-amber-900' },
+        { num: '1', title: uiT('ออกแบบการเก็บข้อมูล'), sub: 'Sampling Strategy', color: 'border-sky-400 bg-sky-50 text-sky-900' },
+        { num: '2', title: uiT('ช่วงความเชื่อมั่น'), sub: 'Confidence Interval', color: 'border-indigo-400 bg-indigo-50 text-indigo-900' },
+        { num: '3', title: uiT('ทดสอบสมมติฐาน'), sub: 'Hypothesis Testing', color: 'border-emerald-400 bg-emerald-50 text-emerald-900' },
+        { num: '4', title: uiT('ลงมือทดสอบจริง'), sub: 'Applied Testing', color: 'border-amber-400 bg-amber-50 text-amber-900' },
       ].map((item, idx) => (
         <div
           key={item.num}
@@ -76,9 +77,9 @@ export const ThreeIcons: React.FC<SceneVisualProps> = ({ playing }) => (
 
 export const PipelineScene: React.FC<SceneVisualProps & { step: 1 | 2 | 3 }> = ({ step, playing }) => {
   const steps = [
-    { id: 1, title: 'ขั้น 1: Rational Subgroup', desc: 'กำหนดว่าเอาหน่วยไหนไว้ในกลุ่มเดียวกัน' },
-    { id: 2, title: 'ขั้น 2: เทคนิคการสุ่ม', desc: 'Simple Random / Systematic / Stratified' },
-    { id: 3, title: 'ขั้น 3: ขนาดกลุ่มและความถี่', desc: 'เช่น กลุ่มละ 5 ชิ้น ทุก 1 ชั่วโมง' },
+    { id: 1, title: uiT('ขั้น 1: Rational Subgroup'), desc: uiT('กำหนดว่าเอาหน่วยไหนไว้ในกลุ่มเดียวกัน') },
+    { id: 2, title: uiT('ขั้น 2: เทคนิคการสุ่ม'), desc: 'Simple Random / Systematic / Stratified' },
+    { id: 3, title: uiT('ขั้น 3: ขนาดกลุ่มและความถี่'), desc: uiT('เช่น กลุ่มละ 5 ชิ้น ทุก 1 ชั่วโมง') },
   ];
   return (
     <div className="w-[90%] h-[88%] flex flex-col items-center justify-center gap-6">
@@ -108,7 +109,7 @@ export const PipelineScene: React.FC<SceneVisualProps & { step: 1 | 2 | 3 }> = (
         })}
       </div>
       <div className="text-sm font-semibold text-amber-900 bg-amber-50 border border-amber-300 px-5 py-2 rounded-full">
-        ลำดับนี้สำคัญ: ถ้ากลุ่มผิด เทคนิคดีแค่ไหนก็ไม่ช่วย
+        {uiT('ลำดับนี้สำคัญ: ถ้ากลุ่มผิด เทคนิคดีแค่ไหนก็ไม่ช่วย')}
       </div>
     </div>
   );
@@ -120,7 +121,7 @@ export const ConveyorWindowN5: React.FC<SceneVisualProps> = ({ playing }) => (
       <rect x="20" y="175" width="780" height="26" rx="13" fill="#e2e8f0" />
       <rect x="180" y="55" width="380" height="108" rx="18" fill="#e0f2fe" stroke="#0284c7" strokeWidth="3.5" strokeDasharray="8 5" />
       <text x="370" y="38" textAnchor="middle" fontSize="18" fontWeight="700" fill="#0369a1">
-        Subgroup Window (n = 5 ชิ้นติดกัน)
+        {uiT('Subgroup Window (n = 5 ชิ้นติดกัน)')}
       </text>
       <g className={playing ? 'anim-conveyor' : ''}>
         {[90, 220, 295, 370, 445, 520, 650, 730].map((cx, i) => {
@@ -140,7 +141,7 @@ export const ConveyorWindowN5: React.FC<SceneVisualProps> = ({ playing }) => (
       </g>
     </svg>
     <div className="text-base text-slate-700 font-semibold">
-      ผลิตต่อเนื่องในเวลาสั้นๆ · n = 4–5 ชิ้นเป็นค่าทั่วไปของ X-bar R
+      {uiT('ผลิตต่อเนื่องในเวลาสั้นๆ · n = 4–5 ชิ้นเป็นค่าทั่วไปของ X-bar R')}
     </div>
   </div>
 );
@@ -149,7 +150,7 @@ export const WithinVsMixed: React.FC<SceneVisualProps> = ({ playing }) => (
   <div className="w-[88%] h-[88%] flex items-center justify-center">
     <div className="grid grid-cols-2 gap-6 w-full h-full items-stretch">
       <div className="rounded-2xl border-2 border-emerald-400 bg-emerald-50/70 p-6 flex flex-col justify-between">
-        <div className="text-lg font-bold text-emerald-900">✓ ภายในกลุ่มนิ่ง (Common Cause เท่านั้น)</div>
+        <div className="text-lg font-bold text-emerald-900">{uiT('✓ ภายในกลุ่มนิ่ง (Common Cause เท่านั้น)')}</div>
         <div className={`flex items-center justify-center gap-3 py-6 bg-white rounded-xl border border-emerald-200 ${playing ? 'anim-float' : ''}`}>
           {[1, 2, 3, 4, 5].map((n) => (
             <span key={n} className="w-11 h-11 rounded-full bg-emerald-500 text-white text-base font-bold flex items-center justify-center shadow-sm">
@@ -157,10 +158,10 @@ export const WithinVsMixed: React.FC<SceneVisualProps> = ({ playing }) => (
             </span>
           ))}
         </div>
-        <div className="text-sm font-medium text-emerald-900">เครื่องเดียวกัน · กะเดียวกัน · เวลาติดกัน</div>
+        <div className="text-sm font-medium text-emerald-900">{uiT('เครื่องเดียวกัน · กะเดียวกัน · เวลาติดกัน')}</div>
       </div>
       <div className="rounded-2xl border-2 border-rose-400 bg-rose-50/70 p-6 flex flex-col justify-between">
-        <div className="text-lg font-bold text-rose-900">✕ ห้ามผสม (Mixed Sources)</div>
+        <div className="text-lg font-bold text-rose-900">{uiT('✕ ห้ามผสม (Mixed Sources)')}</div>
         <div className={`flex items-center justify-center gap-3 py-6 bg-white rounded-xl border border-rose-200 ${playing ? 'animate-pulse' : ''}`}>
           <span className="w-11 h-11 rounded-full bg-sky-500 text-white text-base font-bold flex items-center justify-center">A</span>
           <span className="w-11 h-11 rounded-full bg-amber-500 text-white text-base font-bold flex items-center justify-center">B</span>
@@ -168,7 +169,7 @@ export const WithinVsMixed: React.FC<SceneVisualProps> = ({ playing }) => (
           <span className="w-11 h-11 rounded-full bg-amber-500 text-white text-base font-bold flex items-center justify-center">B</span>
           <span className="w-11 h-11 rounded-full bg-sky-500 text-white text-base font-bold flex items-center justify-center">A</span>
         </div>
-        <div className="text-sm font-medium text-rose-900">ห้ามเอา 2 เครื่องหรือคนละกะมารวมใน 1 กลุ่ม</div>
+        <div className="text-sm font-medium text-rose-900">{uiT('ห้ามเอา 2 เครื่องหรือคนละกะมารวมใน 1 กลุ่ม')}</div>
       </div>
     </div>
   </div>
@@ -208,7 +209,7 @@ export const TimelineDrift: React.FC<SceneVisualProps> = ({ playing }) => (
       <text x="660" y="24" fontSize="16" fill="#dc2626" fontWeight="700">Special Cause!</text>
     </svg>
     <div className="text-sm text-slate-700 font-semibold">
-      ดอกกัดเสื่อม / เปลี่ยนล็อต / อุณหภูมิไหล → โผล่ชัดระหว่างกลุ่มทันที
+      {uiT('ดอกกัดเสื่อม / เปลี่ยนล็อต / อุณหภูมิไหล → โผล่ชัดระหว่างกลุ่มทันที')}
     </div>
   </div>
 );
@@ -217,11 +218,11 @@ export const Cards5: React.FC<SceneVisualProps> = ({ playing }) => (
   <div className="w-[90%] h-[86%] flex items-center justify-center">
     <div className="grid grid-cols-5 gap-4 w-full h-full items-stretch">
       {[
-        { name: 'Simple Random', th: 'สุ่มอย่างง่าย' },
-        { name: 'Systematic', th: 'สุ่มเป็นระบบ' },
-        { name: 'Stratified', th: 'สุ่มแบ่งชั้น' },
-        { name: 'Cluster', th: 'สุ่มแบบกลุ่ม' },
-        { name: 'Multi-stage', th: 'สุ่มหลายขั้น' },
+        { name: 'Simple Random', th: uiT('สุ่มอย่างง่าย') },
+        { name: 'Systematic', th: uiT('สุ่มเป็นระบบ') },
+        { name: 'Stratified', th: uiT('สุ่มแบ่งชั้น') },
+        { name: 'Cluster', th: uiT('สุ่มแบบกลุ่ม') },
+        { name: 'Multi-stage', th: uiT('สุ่มหลายขั้น') },
       ].map((c, i) => (
         <div
           key={c.name}
@@ -247,8 +248,8 @@ export const SrsSystematic: React.FC<SceneVisualProps> = ({ playing }) => {
     <div className="w-[90%] h-[88%] flex items-stretch justify-center gap-6">
       <div className={`flex-1 rounded-2xl border-2 border-sky-200 bg-white p-5 flex flex-col justify-between ${playing ? 'anim-float' : ''}`}>
         <div className="flex items-center justify-between mb-2">
-          <div className="text-base font-bold text-sky-700">Simple Random (โอกาสเท่ากันทุกชิ้น)</div>
-          <span className="px-2.5 py-0.5 rounded-full bg-sky-100 text-sky-800 text-xs font-bold">สุ่ม 5 ชิ้น</span>
+          <div className="text-base font-bold text-sky-700">{uiT('Simple Random (โอกาสเท่ากันทุกชิ้น)')}</div>
+          <span className="px-2.5 py-0.5 rounded-full bg-sky-100 text-sky-800 text-xs font-bold">{uiT('สุ่ม 5 ชิ้น')}</span>
         </div>
         <div className="grid grid-cols-6 gap-2.5 flex-1 items-center py-1">
           {Array.from({ length: 30 }, (_, i) => {
@@ -266,12 +267,12 @@ export const SrsSystematic: React.FC<SceneVisualProps> = ({ playing }) => {
             );
           })}
         </div>
-        <div className="text-xs text-slate-500 mt-2">สุ่มเท่ากันทุกชิ้น (ไม่เว้นช่วง)</div>
+        <div className="text-xs text-slate-500 mt-2">{uiT('สุ่มเท่ากันทุกชิ้น (ไม่เว้นช่วง)')}</div>
       </div>
       <div className={`flex-1 rounded-2xl border-2 border-indigo-200 bg-white p-5 flex flex-col justify-between ${playing ? 'anim-float' : ''}`} style={playing ? { animationDelay: '250ms' } : undefined}>
         <div className="flex items-center justify-between mb-2">
-          <div className="text-base font-bold text-indigo-700">Systematic (ทุกช่วงคงที่)</div>
-          <span className="px-2.5 py-0.5 rounded-full bg-indigo-100 text-indigo-800 text-xs font-bold">ทุกๆ 4 ชิ้น (k = 4)</span>
+          <div className="text-base font-bold text-indigo-700">{uiT('Systematic (ทุกช่วงคงที่)')}</div>
+          <span className="px-2.5 py-0.5 rounded-full bg-indigo-100 text-indigo-800 text-xs font-bold">{uiT('ทุกๆ 4 ชิ้น (k = 4)')}</span>
         </div>
         <div className="grid grid-cols-5 gap-2 flex-1 items-center">
           {Array.from({ length: 20 }, (_, i) => {
@@ -291,7 +292,7 @@ export const SrsSystematic: React.FC<SceneVisualProps> = ({ playing }) => {
             );
           })}
         </div>
-        <div className="text-xs text-slate-500 mt-2">ระวังรอบเครื่องจักรตรงกับช่วงสุ่ม</div>
+        <div className="text-xs text-slate-500 mt-2">{uiT('ระวังรอบเครื่องจักรตรงกับช่วงสุ่ม')}</div>
       </div>
     </div>
   );
@@ -306,7 +307,7 @@ export const StratifiedCluster: React.FC<SceneVisualProps> = ({ playing }) => {
   return (
     <div className="w-[90%] h-[88%] flex items-stretch justify-center gap-6">
       <div className={`flex-1 rounded-2xl border-2 border-emerald-200 bg-white p-5 flex flex-col justify-center ${playing ? 'anim-float' : ''}`}>
-        <div className="text-base font-bold text-emerald-700 mb-3">Stratified (ครบทุก Cavity / กะ)</div>
+        <div className="text-base font-bold text-emerald-700 mb-3">{uiT('Stratified (ครบทุก Cavity / กะ)')}</div>
         <SamplingDiagram
           w={380}
           title="Stratified"
@@ -316,7 +317,7 @@ export const StratifiedCluster: React.FC<SceneVisualProps> = ({ playing }) => {
         />
       </div>
       <div className="flex-1 rounded-2xl border-2 border-amber-200 bg-white p-5 flex flex-col justify-between">
-        <div className="text-base font-bold text-amber-800">Cluster / Multi-stage (สุ่มเป็นชุด/พาเลท)</div>
+        <div className="text-base font-bold text-amber-800">{uiT('Cluster / Multi-stage (สุ่มเป็นชุด/พาเลท)')}</div>
         <div className="grid grid-cols-3 gap-3 py-2 flex-1 items-center">
           {[1, 2, 3, 4, 5, 6].map((p) => {
             const picked = p === 2 || p === 5;
@@ -329,12 +330,12 @@ export const StratifiedCluster: React.FC<SceneVisualProps> = ({ playing }) => {
                     : 'border-slate-200 bg-slate-50 text-slate-400'
                 }`}
               >
-                พาเลท {p}
+                {uiT('พาเลท {0}', p)}
               </div>
             );
           })}
         </div>
-        <div className="text-sm text-slate-600 font-medium">สุ่ม 2 จาก 6 พาเลท แล้ววัดทุกชิ้นในพาเลท</div>
+        <div className="text-sm text-slate-600 font-medium">{uiT('สุ่ม 2 จาก 6 พาเลท แล้ววัดทุกชิ้นในพาเลท')}</div>
       </div>
     </div>
   );
@@ -351,12 +352,12 @@ export const NonprobCrossed: React.FC<SceneVisualProps> = ({ playing }) => (
           }`}
         >
           <span className="text-rose-600 font-bold text-2xl">✕</span>
-          <span className="text-lg font-bold text-rose-900 line-through">{m}</span>
+          <span className="text-lg font-bold text-rose-900 line-through">{uiT(m)}</span>
         </div>
       ))}
     </div>
     <div className="mt-4 text-sm font-bold text-rose-800 bg-rose-50 border border-rose-300 px-5 py-2 rounded-full">
-      ไม่ควรใช้กับ SPC เพราะผลอาจเอนเอียง (Biased)
+      {uiT('ไม่ควรใช้กับ SPC เพราะผลอาจเอนเอียง (Biased)')}
     </div>
   </div>
 );
@@ -364,16 +365,16 @@ export const NonprobCrossed: React.FC<SceneVisualProps> = ({ playing }) => (
 export const NSliderLimits: React.FC<SceneVisualProps> = ({ playing }) => (
   <div className="w-[88%] h-[86%] flex items-stretch justify-center gap-6">
     <div className="flex-1 rounded-2xl border-2 border-slate-200 bg-white p-6 flex flex-col justify-between text-center">
-      <div className="text-base font-bold text-slate-700">n = 2 (ขีดจำกัดกว้าง)</div>
+      <div className="text-base font-bold text-slate-700">{uiT('n = 2 (ขีดจำกัดกว้าง)')}</div>
       <div className="flex-1 my-4 border-y-4 border-dashed border-rose-400 flex items-center justify-center text-base font-semibold text-rose-700 bg-rose-50/50 rounded-lg">
-        จับความผิดปกติได้ช้ากว่า
+        {uiT('จับความผิดปกติได้ช้ากว่า')}
       </div>
     </div>
     <div className={`flex items-center text-4xl font-bold text-sky-600 ${playing ? 'animate-pulse' : ''}`}>→</div>
     <div className="flex-1 rounded-2xl border-2 border-sky-400 bg-sky-50/50 p-6 flex flex-col justify-between text-center">
-      <div className="text-base font-bold text-sky-900">n = 5 (ขีดจำกัดแคบลง)</div>
+      <div className="text-base font-bold text-sky-900">{uiT('n = 5 (ขีดจำกัดแคบลง)')}</div>
       <div className={`h-24 my-auto border-y-4 border-dashed border-emerald-500 flex items-center justify-center text-base font-semibold text-emerald-800 bg-emerald-50/80 rounded-lg ${playing ? 'anim-float' : ''}`}>
-        จับ Shift เล็กๆ ได้ไวขึ้น
+        {uiT('จับ Shift เล็กๆ ได้ไวขึ้น')}
       </div>
     </div>
   </div>
@@ -393,7 +394,7 @@ export const SubgroupGrid25: React.FC<SceneVisualProps> = ({ playing }) => (
         </div>
       ))}
     </div>
-    <div className="mt-3 text-base font-semibold text-slate-700">โดยทั่วไป 25 กลุ่มขึ้นไป (รวมราว 100 ค่าขึ้นไป)</div>
+    <div className="mt-3 text-base font-semibold text-slate-700">{uiT('โดยทั่วไป 25 กลุ่มขึ้นไป (รวมราว 100 ค่าขึ้นไป)')}</div>
   </div>
 );
 
@@ -405,23 +406,23 @@ export const FrequencyClock: React.FC<SceneVisualProps> = ({ playing }) => (
           <circle cx="32" cy="32" r="26" fill="#fff" stroke="#d97706" strokeWidth="3" />
           <line x1="32" y1="32" x2="32" y2="14" stroke="#b45309" strokeWidth="3" strokeLinecap="round" className={playing ? 'anim-spin' : ''} />
         </svg>
-        <div className="text-lg font-bold text-amber-900">เปลี่ยนเร็ว</div>
-        <div className="text-sm text-amber-800">เก็บถี่ขึ้น (เช่น ทุก 15–30 นาที)</div>
+        <div className="text-lg font-bold text-amber-900">{uiT('เปลี่ยนเร็ว')}</div>
+        <div className="text-sm text-amber-800">{uiT('เก็บถี่ขึ้น (เช่น ทุก 15–30 นาที)')}</div>
       </div>
       <div className="flex-1 rounded-2xl border-2 border-sky-300 bg-sky-50 p-6 flex flex-col items-center justify-center gap-2 text-center">
         <svg viewBox="0 0 64 64" className="w-12 h-12">
           <circle cx="32" cy="32" r="26" fill="#fff" stroke="#0284c7" strokeWidth="3" />
           <line x1="32" y1="32" x2="46" y2="32" stroke="#0369a1" strokeWidth="3" strokeLinecap="round" />
         </svg>
-        <div className="text-lg font-bold text-sky-900">กระบวนการนิ่ง</div>
-        <div className="text-sm text-sky-800">เก็บห่างขึ้น (เช่น ทุก 1–2 ชั่วโมง)</div>
+        <div className="text-lg font-bold text-sky-900">{uiT('กระบวนการนิ่ง')}</div>
+        <div className="text-sm text-sky-800">{uiT('เก็บห่างขึ้น (เช่น ทุก 1–2 ชั่วโมง)')}</div>
       </div>
     </div>
     <a
       href={withBase('/module-03/M3L2-S03')}
       className="mt-3 text-sm font-semibold text-sky-700 hover:text-sky-900 underline underline-offset-4"
     >
-      ดูสูตรคำนวณขนาดตัวอย่างจากความแม่นยำ → บทช่วงความเชื่อมั่น (M3L2-S03)
+      {uiT('ดูสูตรคำนวณขนาดตัวอย่างจากความแม่นยำ → บทช่วงความเชื่อมั่น (M3L2-S03)')}
     </a>
   </div>
 );
