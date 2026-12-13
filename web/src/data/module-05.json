@@ -79,7 +79,8 @@
         "enReference": "Welcome to Module 5: SPC Concept and Methodology. Even a highly capable machine needs real-time statistical monitoring to catch shifts before scrap occurs."
       },
       "prevScreenId": null,
-      "nextScreenId": "M5L1-S02"
+      "nextScreenId": "M5L1-S02",
+      "markdownEn": "- **Continuing from Module 4:** Even when a machine has high capability ($C_{pk} = 1.83$), on the shop floor without a monitoring system, **Shift/Drift (such as night shift `SG-15..20`)** will silently destroy performance!\n- **Module 5 Learning Objectives:**\n  1. Understand the origins of **Statistical Process Control (SPC)** by Walter Shewhart, the **AIAG SPC** framework, and **JEDEC `JESD557C`**\n  2. Strictly distinguish **Control Limits (`UCL/CL/LCL`)** from **Specification Limits (`USL/LSL`)**, and understand **Phase I vs Phase II**\n  3. Assess **Process Stability** and accurately read Special Cause pattern signatures on a chart\n  4. Apply **Western Electric Rules (1–4)** and **Nelson Rules** to catch issues before defects occur without flooding the line with False Alarms"
     },
     {
       "index": 2,
@@ -101,7 +102,8 @@
         "enReference": "In 1924, Walter Shewhart created the first control chart at Bell Labs, teaching engineers to separate random background noise from true assignable signals."
       },
       "prevScreenId": "M5L1-S01",
-      "nextScreenId": "M5L1-S03"
+      "nextScreenId": "M5L1-S03",
+      "markdownEn": "- **Historical Origin (May 16, 1924):** **Dr. Walter A. Shewhart** of Bell Telephone Laboratories sent a one-page memo containing the world's first Control Chart to solve instability in communications equipment\n- **Core Shewhart Philosophy:**\n  - Every process has two types of **Variation**: **Chance Cause (Common Cause)** and **Assignable Cause (Special Cause)**\n  - *Do not adjust a machine for ordinary random points;* instead, use statistical limit lines to separate **\"Normal Noise\"** from **\"Real Signal\"**\n- This concept was brought to Japan by **Dr. W. Edwards Deming** to revolutionize quality, becoming the foundation of **TQM, IATF 16949, and Six Sigma**"
     },
     {
       "index": 3,
@@ -123,7 +125,9 @@
         "enReference": "Detection counts scrap after money is wasted; SPC provides prevention by signaling process drift while parts are still inside specification."
       },
       "prevScreenId": "M5L1-S02",
-      "nextScreenId": "M5L1-S04"
+      "nextScreenId": "M5L1-S04",
+      "titleEn": "Prevention vs Detection",
+      "markdownEn": "| Quality Approach | Detection (End-of-Line Inspection) | Prevention with SPC (In-Process Control) |\n|---|---|---|\n| **Practice** | Produce first, then inspect 100% or sample at the end of the line | Measure samples at scheduled intervals on a **Control Chart** during production |\n| **When You Know** | Known only **after defects are already made** (Waste, Rework, Scrap) | Known as soon as the **chart starts shifting/trending** while parts are still in Spec! |\n| **Impact on COPQ** | Sky-high Appraisal + Internal Failure costs | Reduces Scrap, prevents customer Escapes, and keeps the Process Predictable |"
     },
     {
       "index": 4,
@@ -145,7 +149,9 @@
         "enReference": "Automotive factories rely on AIAG SPC linked to Control Plans, while JEDEC JESD557C covers online or real-time SPC for electronics, with Western Electric rules as an example and an OCAP."
       },
       "prevScreenId": "M5L1-S03",
-      "nextScreenId": "M5L1-S05"
+      "nextScreenId": "M5L1-S05",
+      "titleEn": "AIAG SPC Framework & JEDEC `JESD557C`",
+      "markdownEn": "- **AIAG SPC (2nd Edition, July 2005) — Automotive & IATF 16949 Standard:**\n  - Emphasizes **Continual Improvement & Variation Reduction**, linking Control Charts with **PFMEA** and **Control Plan**\n  - 3-step cycle: *1) Collect Data → 2) Control (Stability) → 3) Analyze Capability ($C_{pk}/P_{pk}$)*\n- **JEDEC `JESD557C` — Semiconductor & Electronics:**\n  - **Online / real-time** SPC system\n  - Example detection rules such as **Western Electric rules** and a requirement for an **out-of-control corrective action plan (OCAP)**"
     },
     {
       "index": 5,
@@ -165,7 +171,8 @@
         "enReference": "Answer two quick review questions on Shewhart's SPC philosophy and prevention."
       },
       "prevScreenId": "M5L1-S04",
-      "nextScreenId": "M5L2-S01"
+      "nextScreenId": "M5L2-S01",
+      "markdownEn": "- Review 2 questions (`M5-Q001`, `M5-Q006`)"
     },
     {
       "index": 6,
@@ -187,7 +194,8 @@
         "enReference": "A control chart plots the Center Line with UCL and LCL at plus-or-minus three sigma, divided into Zones C, B, and A for sensitive pattern detection."
       },
       "prevScreenId": "M5L1-S05",
-      "nextScreenId": "M5L2-S02"
+      "nextScreenId": "M5L2-S02",
+      "markdownEn": "- **3 Main Lines on a Control Chart:**\n  - **Center Line (`CL`):** The average of the data (e.g., $\\bar{\\bar{x}}$ or $\\bar{R}$) representing the normal state\n  - **Upper / Lower Control Limits (`UCL / LCL`):** Located at **$\\pm 3\\sigma_{\\text{stat}}$** from `CL` (covering **`99.73%`** of normal random chance, leaving only `0.27%` False Alarm or 1 in 370 points)\n- **Zone Bands (Zones C, B, A):**\n  - **Zone C:** Within $\\pm 1\\sigma$ (`~68.27%`)\n  - **Zone B:** Between $\\pm 1\\sigma$ and $\\pm 2\\sigma$ (`~27.18%`)\n  - **Zone A:** Between $\\pm 2\\sigma$ and $\\pm 3\\sigma$ (`~4.28%`)"
     },
     {
       "index": 7,
@@ -209,7 +217,9 @@
         "enReference": "Never plot specification limits on an X-bar control chart. Spec limits judge individual parts, while control limits monitor subgroup means that are narrower by square root of n."
       },
       "prevScreenId": "M5L2-S01",
-      "nextScreenId": "M5L2-S03"
+      "nextScreenId": "M5L2-S03",
+      "titleEn": "Control Limits vs Spec Limits",
+      "markdownEn": "| Comparison | Control Limits (`UCL / LCL`) | Specification Limits (`USL / LSL`) |\n|---|---|---|\n| **Whose Voice?** | **Voice of Process (VOP)** — calculated from actual data | **Voice of Customer (VOC)** — defined on the Drawing |\n| **Plotted For What?** | **Subgroup** statistics (e.g., $\\bar{X}, R$) to check Stability | Compared against **individual parts** to decide Pass / Fail |\n| **Width / Position** | **$\\bar{\\bar{x}} \\pm 3\\frac{\\sigma}{\\sqrt{n}}$** (narrower than individual parts by $\\sqrt{n}$ times!) | `Target ± Tolerance` |\n\n- **Golden Rule:** **Never draw `USL/LSL` as `UCL/LCL` on an $\\bar{X}$ Chart!** Because subgroup averages have narrower spread than individual parts, using Spec Limits instead will hide a shift until a whole bin of scrap is produced!"
     },
     {
       "index": 8,
@@ -232,7 +242,8 @@
         "enReference": "X-bar and R control limits use standard AIAG constants such as A2 equals 0.577 and D4 equals 2.114 for subgroups of five."
       },
       "prevScreenId": "M5L2-S02",
-      "nextScreenId": "M5L2-S04"
+      "nextScreenId": "M5L2-S04",
+      "markdownEn": "$$\\text{CL}_{\\bar{X}} = \\bar{\\bar{x}}, \\quad \\text{UCL}_{\\bar{X}} = \\bar{\\bar{x}} + A_2\\bar{R}, \\quad \\text{LCL}_{\\bar{X}} = \\bar{\\bar{x}} - A_2\\bar{R}$$\n$$\\text{CL}_{R} = \\bar{R}, \\quad \\text{UCL}_{R} = D_4\\bar{R}, \\quad \\text{LCL}_{R} = D_3\\bar{R}$$\n\n- **Standard Constants Table (`AIAG SPC`):**\n  - `n = 2`: `A2 = 1.880`, `D3 = 0`, `D4 = 3.267`, `d2 = 1.128`\n  - `n = 3`: `A2 = 1.023`, `D3 = 0`, `D4 = 2.574`, `d2 = 1.693`\n  - `n = 4`: `A2 = 0.729`, `D3 = 0`, `D4 = 2.282`, `d2 = 2.059`\n  - **`n = 5`: `A2 = 0.577`, `D3 = 0`, `D4 = 2.114`, `d2 = 2.326`**\n- **Note:** Control Limits use $\\bar{R}$ (**Within-subgroup**), which measures variation *within* each subgroup so the limits are not inflated by level shifts *between* subgroups — level shifts between subgroups appear on the $\\bar{X}$ chart, not on the $R$ chart"
     },
     {
       "index": 9,
@@ -254,7 +265,8 @@
         "enReference": "Phase 1 establishes trial limits over 20–25 subgroups and removes only assignable-cause points. Phase 2 freezes those limits for ongoing monitoring so drift cannot widen the boundaries."
       },
       "prevScreenId": "M5L2-S03",
-      "nextScreenId": "M5L2-S05"
+      "nextScreenId": "M5L2-S05",
+      "markdownEn": "- **Phase I — Retrospective / Establishing Limits:**\n  1. Collect at least **`20–25` Subgroups** (`~100+` parts)\n  2. Calculate **Trial Control Limits** ($R$ Chart first, then $\\bar{X}$ Chart)\n  3. If a Special Cause point is found that **has an identified and resolved root cause** → remove that point and recalculate **Revised Control Limits** (never delete points without a cause!)\n- **Phase II — Real-Time Process Monitoring:**\n  - **Freeze** the stabilized `UCL/CL/LCL` limits to monitor live hourly production — **never recalculate limits every day**, or the limits will widen with problems until shifts become invisible! (Recalculate only after a permanent system improvement or qualified stable accumulation)"
     },
     {
       "index": 10,
@@ -276,7 +288,8 @@
         "enReference": "Toggle between spec-limit traps and real control limits, then exclude the verified special cause in Phase 1 to tighten revised limits."
       },
       "prevScreenId": "M5L2-S04",
-      "nextScreenId": "M5L2-S06"
+      "nextScreenId": "M5L2-S06",
+      "markdownEn": "- Toggle between **\"Misleading Spec Limits on an $\\bar{X}$ Chart\"** and **\"True Control Limits ($\\pm 3\\sigma/\\sqrt{n}$)\"**, and click to remove a Subgroup with a Special Cause to see Revised Limits recalculated"
     },
     {
       "index": 11,
@@ -296,7 +309,8 @@
         "enReference": "Answer two quick check questions on control chart limits and Phase 1 versus Phase 2."
       },
       "prevScreenId": "M5L2-S05",
-      "nextScreenId": "M5L3-S01"
+      "nextScreenId": "M5L3-S01",
+      "markdownEn": "- Review 2 questions (`M5-Q013`, `M5-Q019`)"
     },
     {
       "index": 12,
@@ -318,7 +332,8 @@
         "enReference": "Always evaluate the Range chart before the X-bar chart, because X-bar control limits depend directly on R-bar."
       },
       "prevScreenId": "M5L2-S06",
-      "nextScreenId": "M5L3-S02"
+      "nextScreenId": "M5L3-S02",
+      "markdownEn": "- **Statistical Control / Stability:** A state where past results can **predict the future (Predictable)** because only Common Cause variation is present\n- **Golden Rule for Reading Two-Chart Pairs: Always read the $R$ (or $S$) Chart before the $\\bar{X}$ Chart!**\n  - **Why check the $R$ Chart first?** Because the $\\text{UCL}/\\text{LCL}$ formula for the $\\bar{X}$ Chart uses $\\bar{R}$ (`A2 × R̄`)! If within-subgroup variation ($R$) is unstable, the $\\bar{X}$ control limits are **unreliable**"
     },
     {
       "index": 13,
@@ -340,7 +355,8 @@
         "enReference": "Sudden shifts point to lot changes, setups, or offsets, while steady trends indicate gradual tool wear or thermal buildup."
       },
       "prevScreenId": "M5L3-S01",
-      "nextScreenId": "M5L3-S03"
+      "nextScreenId": "M5L3-S03",
+      "markdownEn": "- **1. Sudden Shift / Level Shift:**\n  - Appearance: The mean jumps up or down immediately and stays at the new level\n  - Shop-floor causes: Raw material lot change, shift change / operator offset adjustment, new tool/setup change\n- **2. Trend / Drift:**\n  - Appearance: Points move continuously in one direction for 6+ points\n  - Shop-floor causes: **Tool Wear**, thermal buildup in the machine, chemical bath gradual dilution, pressure drop"
     },
     {
       "index": 14,
@@ -362,7 +378,8 @@
         "enReference": "Cyclic waves trace periodic shifts like temperature cycles, whereas mixture patterns alternating near top and bottom limits signal two unstratified streams."
       },
       "prevScreenId": "M5L3-S02",
-      "nextScreenId": "M5L3-S04"
+      "nextScreenId": "M5L3-S04",
+      "markdownEn": "- **3. Cyclic Pattern:**\n  - Appearance: Regular up-and-down waves over time\n  - Shop-floor causes: Day vs. night ambient temperature, A/C or chiller on/off cycles, operator fatigue or shift rotation, Voltage Fluctuation\n- **4. Mixture / Two Streams:**\n  - Appearance: Points bounce near `UCL` and `LCL` (rarely near the center `CL`)\n  - Shop-floor causes: Mixing parts from **2 machines, 2 cavities, or 2 differently set heads** onto a single chart → fix by **Stratifying into separate charts per machine/cavity**!"
     },
     {
       "index": 15,
@@ -384,7 +401,8 @@
         "enReference": "Be suspicious when points hug the center line within one sigma. This usually signals mixed-stream subgroups inflating R-bar—or falsified inspection logs."
       },
       "prevScreenId": "M5L3-S03",
-      "nextScreenId": "M5L3-S05"
+      "nextScreenId": "M5L3-S05",
+      "markdownEn": "- **5. Stratification / Hugging the Center Line:**\n  - Appearance: All 15+ points **cluster tightly inside Zone C ($\\pm 1\\sigma$)** and never approach `UCL/LCL`!\n  - 2 very common root causes:\n    1. **Mixing different groups into 1 Subgroup (Violating Rational Subgroup):** e.g., pulling parts from Cavities 1–5 into one subgroup, making within-subgroup $R$ **artificially inflated** so `A2 × R̄` widens `UCL/LCL` abnormally\n    2. **Wrong Control Limit calculation / Data falsification (Pencil-whipping):** recording numbers that always look nicely close to Target!"
     },
     {
       "index": 16,
@@ -406,7 +424,8 @@
         "enReference": "Avoid tampering with common-cause fluctuations inside control limits—and celebrate when an out-of-control signal arrives before any part violates specification."
       },
       "prevScreenId": "M5L3-S04",
-      "nextScreenId": "M5L3-S06"
+      "nextScreenId": "M5L3-S06",
+      "markdownEn": "- **Over-Control / Tampering:** When points fluctuate normally within `UCL/LCL` (`Common Cause`) but an operator adjusts the machine every hour → result: **process variation increases significantly** (just like the Deming Funnel Experiment) and the chart shows a sawtooth pattern!\n- **Unstable-Yet-In-Spec Warning:** On real production lines, `UCL` is often much narrower than `USL`. A point can **breach the Control Limit (Special Cause)** while every single part is still **within Spec** — this is the **\"Golden Early-Warning Signal\"** giving us time to fix the machine before actual defects are made!"
     },
     {
       "index": 17,
@@ -428,7 +447,8 @@
         "enReference": "Match all six control chart patterns below to their underlying shop-floor causes."
       },
       "prevScreenId": "M5L3-S05",
-      "nextScreenId": "M5L3-S07"
+      "nextScreenId": "M5L3-S07",
+      "markdownEn": "- Examine 6 real Control Chart patterns (`Sudden Shift`, `Trend`, `Cyclic`, `Mixture`, `Stratification`, `Tampering`) and select the correct shop-floor root cause and corrective action"
     },
     {
       "index": 18,
@@ -448,7 +468,8 @@
         "enReference": "Answer two check questions on stability assessment and chart signatures."
       },
       "prevScreenId": "M5L3-S06",
-      "nextScreenId": "M5L4-S01"
+      "nextScreenId": "M5L4-S01",
+      "markdownEn": "- Review 2 questions (`M5-Q025`, `M5-Q033`)"
     },
     {
       "index": 19,
@@ -470,7 +491,8 @@
         "enReference": "Seven consecutive points on one side of the center line (AIAG) happen by chance only about 1.6% of the time (ISQC uses eight, under 1%), so run rules detect subtle shifts much faster."
       },
       "prevScreenId": "M5L3-S07",
-      "nextScreenId": "M5L4-S02"
+      "nextScreenId": "M5L4-S02",
+      "markdownEn": "- If a process is truly stable (`Normal`), the random probability of the next point is:\n  - Outside $\\pm 3\\sigma$: `0.27%` (`0.0027`) — virtually impossible by chance!\n  - Beyond $\\pm 2\\sigma$ for 2 out of 3 points (same side): random chance ≈ `0.31%` (both sides combined · one side ≈ 0.15%)\n  - On the same side of `CL` consecutively for **7 points (AIAG — primary)**: $(0.5)^7 \\times 2 \\approx 1.56\\%$ · **8 points (ISQC)**: $(0.5)^8 \\times 2 \\approx 0.78\\%$\n- **Summary:** Run Rules **increase sensitivity** to catch small-to-medium shifts (`1σ–2σ`) faster without waiting for a `3σ` breach!"
     },
     {
       "index": 20,
@@ -492,7 +514,8 @@
         "enReference": "Master the four core run rules: one point beyond 3 sigma, two of three beyond 2 sigma, four of five beyond 1 sigma, and seven consecutive points on one side (AIAG; ISQC uses eight)."
       },
       "prevScreenId": "M5L4-S01",
-      "nextScreenId": "M5L4-S03"
+      "nextScreenId": "M5L4-S03",
+      "markdownEn": "| Rule | Detection Condition | Problem Pattern Usually Caught |\n|---|---|---|\n| **WE Rule 1** | **1 point** outside control limits (`> +3σ` or `< −3σ`) | **Large Sudden Shift**, measurement error, severe machine fault |\n| **WE Rule 2** | **2 of 3 consecutive points** in **Zone A or beyond** (`> 2σ` same side) | **Medium Shift (~2σ)** beginning clearly |\n| **WE Rule 3** | **4 of 5 consecutive points** in **Zone B or beyond** (`> 1σ` same side) | **Small–Medium Shift (~1.5σ)** drifting |\n| **Rule 4 (Shift)** | **8 consecutive points** on the same side of Center Line (**WE Rule 4 / ISQC**) · **AIAG Shift Rule** baseline uses **7 points** | **Small Sustained Shift (~1σ)** e.g., material lot change, shift offset |\n\n> *(Note: Some textbook summaries combine Zone conditions on a single Chart, and on an $\\bar{X}$ Control Chart all 4 rules apply directly)*\n> This course follows **AIAG** (7 points same side · trend 6) alongside **ISQC** (8 points same side · trend 6) — the two manuals use different counts · Note: AIAG specifies 7 points up/down in text, differing from its table specifying trend 6"
     },
     {
       "index": 21,
@@ -514,7 +537,8 @@
         "enReference": "Nelson rules add trends, alternating waves, hugging patterns, and mixtures. The four Western Electric rules (with the eight-point rule) already cut the average run length to false alarm from 370 to about 91 points; enabling more rules makes false alarms even more frequent."
       },
       "prevScreenId": "M5L4-S02",
-      "nextScreenId": "M5L4-S04"
+      "nextScreenId": "M5L4-S04",
+      "markdownEn": "- **Nelson Rules 3, 4, 7, 8 (1984) common in statistical software (Minitab / JMP / AIAG):**\n  - **Trend Rule:** **6 consecutive points** steadily increasing or steadily decreasing (AIAG; ISQC) → *Tool Wear, Thermal Drift*\n  - **Alternating Rule:** **14 consecutive points** alternating up and down like a sawtooth → *2 alternating heads or Tampering!*\n  - **Stratification Rule:** **15 consecutive points** hugging Zone C ($\\pm 1\\sigma$) → *Wrong Rational Subgroup or falsified data*\n  - **Mixture Rule:** **8 consecutive points** with none in Zone C (alternating outside $> \\pm 1\\sigma$ on both sides) → *2 mixed streams*\n- **Engineering Warning on False Alarms (`ARL` Trade-off):**\n  - Using **Rule 1 alone:** False Alarm on average every **`~370 points`** (`p = 0.0027`)\n  - Enabling all **4 Western Electric rules**: False Alarm on average every **`~91 points`** (ISQC: `ARL₀ = 91.25` — for the WE set with 8-point Rule 4, not 7-point) and **enabling even more rules increases False Alarms**, causing shop-floor operators to suffer **\"Alarm Fatigue\"**\n- **Best Practice:** Structure rules systematically (e.g., **Rule 1 + Raw Data Check** as mandatory rules, plus optional rules selected for actual process behavior) — explored in detail on the next screen!"
     },
     {
       "index": 22,
@@ -538,7 +562,8 @@
         "enReference": "Rule 1 checks both UCL and LCL on standard mean charts. However, for lower-is-better traits near zero—like roughness, flatness, coplanarity, or tilt—a negative calculated LCL is physically impossible and invalid, so monitor only UCL. Likewise, on variation charts where the physical minimum is zero, an LCL of zero needs no lower rule check. Together with modern individual raw data versus specification checks, these form Mandatory SPC Rules required on every chart. Remaining rules should have at least one option selected using engineering judgement and process characteristics to prevent false alarms."
       },
       "prevScreenId": "M5L4-S03",
-      "nextScreenId": "M5L4-S05"
+      "nextScreenId": "M5L4-S05",
+      "markdownEn": "- **1. Scope of Rule 1 (`1 point outside control limit`) by Chart Type:**\n  - **Standard Mean Chart ($\\bar{X}$) (Two-sided):** Use Rule 1 to detect both **above `UCL` and below `LCL`**\n  - **\"Lower-is-Better\" Characteristics (`Lower-is-Better` / Non-negative Near Zero):** such as **Roughness ($R_a$), Flatness, Coplanarity, Tilt, Warpage**, whose values tend toward **`0`** → when calculated statistically, **`LCL` may become negative (`LCL < 0`)!** In reality, **measured values cannot be negative**, so a **negative `LCL` is Invalid** → **drop `LCL` (N/A)** and apply Rule 1 **on the `UCL` upper side only!**\n  - **Variation Chart ($R$ Chart / $S$ Chart):** The physical minimum variation is **`0`**. When **`LCL = 0`** (e.g., `n = 2–6` where `D3 = 0`) → **no SPC Rule is needed to check below `LCL` on a Variation Chart**; monitor only the upper side (`> UCL`)!\n- **2. Modern Era Mandatory Rules — `Mandatory SPC Rules`:**\n  - **Mandatory SPC Rules** are **rules required on every Control Chart**, consisting of:\n    1. **Rule 1 (`1 point outside valid UCL / LCL`)** (omit `< LCL` if `LCL < 0` or `LCL_R = 0`)\n    2. **Individual Raw Data vs Specification Limits (`> USL` / `< LSL`):** Modern production lines also check **individual raw data against Spec Limits** *(as a parallel part-level layer alongside the Control Chart — never by plotting Spec in place of `UCL/LCL`!)* to stop defects from leaving the line immediately\n- **3. Selecting Remaining `Optional SPC Rules` (at least `1` Rule recommended):**\n  - Beyond Mandatory Rules, select at least **`1` optional SPC Rule** based on **`2` pillars**:\n    1. **Engineering Judgement:** Machine risk (e.g., tool wear → enable Trend `6 pts`; lot/offset change → enable Shift `7 pts` (AIAG; ISQC 8)), shift sensitivity, and False Alarm cost\n    2. **Process Characteristic:** Actual data distribution, e.g., symmetric Normal data vs. skewed near-zero data (`Roughness / Coplanarity`) where lower-side rules should not trigger false alarms\n  - **Engineer's Core Principle:** **Engineers must deeply understand their own Process** to select accurate SPC Rules and successfully **avoid False Alarms (Alarm Fatigue)** on the shop floor!"
     },
     {
       "index": 23,
@@ -560,7 +585,9 @@
         "enReference": "When any rule triggers, execute OCAP immediately: verify measurement, contain parts since the last good subgroup, and resolve the special cause."
       },
       "prevScreenId": "M5L4-S04",
-      "nextScreenId": "M5L4-S06"
+      "nextScreenId": "M5L4-S06",
+      "titleEn": "From OOC Signal to OCAP",
+      "markdownEn": "- When any Rule triggers → never just dismiss the popup! Follow the **OCAP (Out-of-Control Action Plan)** immediately:\n  1. **Verify:** Recheck for measurement or data-entry error (`1` minute)\n  2. **Contain:** Quarantine product back to the Last Good Point\n  3. **Investigate & Fix:** Fix the Special Cause at its root (never adjust blindly for Noise!) and record a Log entry on the Control Chart"
     },
     {
       "index": 24,
@@ -582,7 +609,8 @@
         "enReference": "Experiment in the trigger lab by switching process profiles—normal, near-zero lower-is-better, and variation charts—verifying mandatory rule bounds, choosing at least one optional rule, and testing real-time ARL triggers."
       },
       "prevScreenId": "M5L4-S05",
-      "nextScreenId": "M5L4-S07"
+      "nextScreenId": "M5L4-S07",
+      "markdownEn": "- Select a **Process Profile** (`Normal Mean`, `Lower-is-Better Near-Zero: Flatness/Roughness`, `Variation R Chart`) to inspect **Mandatory Rules (`Rule 1 Valid Bounds` + `Raw Data vs Spec`)**, simulate all 7 scenarios while picking **Optional Rules (at least `1`)**, and observe real-time **False Alarm (`ARL`)** values"
     },
     {
       "index": 25,
@@ -604,7 +632,9 @@
         "enReference": "In this workshop, analyze 25 subgroups of shaft diameter data to compute trial limits, identify triggered Western Electric rules, and establish revised limits."
       },
       "prevScreenId": "M5L4-S06",
-      "nextScreenId": "M5L4-S08"
+      "nextScreenId": "M5L4-S08",
+      "titleEn": "Workshop: Find Special Causes from Real Control Chart Data",
+      "markdownEn": "- **Dataset:** [data/workshop_m5_control_chart_subgroups.csv](../../data/workshop_m5_control_chart_subgroups.csv) (`125` parts, `25 Subgroups × 5 parts`, `Shaft_OD_mm`, Spec `25.000 ± 0.080 mm`, constants for `n = 5`: `A2 = 0.577, D3 = 0, D4 = 2.114`)\n- **Mission:** Calculate Trial Control Limits (`CL, UCL, LCL` for $\\bar{X}$ and $R$), detect triggered **WE Rules 1–4**, isolate Special Cause points, and compute **Revised Baseline Control Limits**"
     },
     {
       "index": 26,
@@ -626,7 +656,8 @@
         "enReference": "SG-11 breaches Rule 1 on both charts, while SG-18 to SG-25 stay inside UCL yet trigger Rule 4 (seven points), Rule 2 and Rule 3 from SG-24—catching the shift before any defective part is produced."
       },
       "prevScreenId": "M5L4-S07",
-      "nextScreenId": "M5L4-S09"
+      "nextScreenId": "M5L4-S09",
+      "markdownEn": "- **Trial Control Limits (`All 25 Subgroups`):**\n  - $\\bar{X}$ Chart: `CL = 25.0067 mm`, `UCL = 25.0226 mm`, `LCL = 24.9907 mm` | $R$ Chart: `CL_R = 0.0276 mm`, `UCL_R = 0.0584 mm`\n- **Detected Special Cause Signals (even though the max individual part `25.068 mm` was still below `USL = 25.080`!):**\n  1. **`SG-11` (`18:00`):** `X̄ = 25.0350 > UCL_X` and `R = 0.0720 > UCL_R` → **WE Rule 1** on both $\\bar{X}$ and $R$ charts (e.g., chipped cutting tool / loose fixture)\n  2. **`SG-18` – `SG-25` (`01:00`–`08:00`):** Subgroup means stayed continuously above `CL` → **7-point rule (AIAG)** first signaled at **`SG-24`** (ISQC 8-point rule at `SG-25`), while **Rule 2 (2 of 3 `> +2σ` = 25.0173 mm)** and **Rule 3 (4 of 5 `> +1σ` = 25.0120 mm)** also triggered at **`SG-24`** and continued at **`SG-25`** without any point exceeding `UCL_X`!\n- **Revised Control Limits (after removing `SG-11` and `SG-18..25`, leaving `16` stable subgroups):** `CL_X = 25.0013`, `UCL_X = 25.0181`, `LCL_X = 24.9845` | `UCL_R = 0.0616`"
     },
     {
       "index": 27,
@@ -648,7 +679,8 @@
         "enReference": "With SPC fundamentals and rule selection strategy mastered, Module 6 teaches how to select the exact right control chart across variable and attribute factory scenarios."
       },
       "prevScreenId": "M5L4-S08",
-      "nextScreenId": "M5L4-S10"
+      "nextScreenId": "M5L4-S10",
+      "markdownEn": "- Now you understand how Control Charts work and how to select SPC Rules professionally — in **Module 6**, we will answer the next key question: *\"For each type of factory data (`Variable` vs `Attribute`, `n=1`, `n=5`, `n>10`, `P/NP/C/U`), which Control Chart should you choose?\"*"
     },
     {
       "index": 28,
@@ -668,7 +700,8 @@
         "enReference": "Complete the 20-question Module 5 exam with 80% or higher to advance to Module 6."
       },
       "prevScreenId": "M5L4-S09",
-      "nextScreenId": null
+      "nextScreenId": null,
+      "markdownEn": "- Comprehensive randomized exam of **20 questions** (`M5-Q001`–`M5-Q060`) | Passing score **80% (`16/20`)**"
     }
   ],
   "questions": [
@@ -686,7 +719,15 @@
         "D": "Ronald Fisher"
       },
       "correct": "B",
-      "explanation": "Walter Shewhart ส่งบันทึก Memo พร้อม Control Chart แผ่นแรกในวันที่ 16 พ.ค. 1924"
+      "explanation": "Walter Shewhart ส่งบันทึก Memo พร้อม Control Chart แผ่นแรกในวันที่ 16 พ.ค. 1924",
+      "questionEn": "Who created the **world's first Control Chart** at Bell Laboratories in 1924?",
+      "choicesEn": {
+        "A": "Karl Pearson",
+        "B": "**Dr. Walter A. Shewhart**",
+        "C": "Genichi Taguchi",
+        "D": "Ronald Fisher"
+      },
+      "explanationEn": "Walter Shewhart sent a memo with the first Control Chart on May 16, 1924."
     },
     {
       "id": "M5-Q002",
@@ -702,7 +743,15 @@
         "D": "ตรวจชิ้นงาน 100% เสมอ"
       },
       "correct": "B",
-      "explanation": "Shewhart ชี้ให้เห็นว่าความแปรปรวนปกติไม่ควรถูกแทรกแซง แต่ต้องจับ Assignable Cause ให้เจอ"
+      "explanation": "Shewhart ชี้ให้เห็นว่าความแปรปรวนปกติไม่ควรถูกแทรกแซง แต่ต้องจับ Assignable Cause ให้เจอ",
+      "questionEn": "What is the core philosophy of **Walter Shewhart** behind creating Control Limits?",
+      "choicesEn": {
+        "A": "Adjust the machine every time a value deviates from target",
+        "B": "**Separate \"Noise (Common Cause)\" from \"Signal (Special Cause)\" to prevent blind machine adjustments**",
+        "C": "Use Spec lines instead of statistical limits",
+        "D": "Always inspect 100% of parts"
+      },
+      "explanationEn": "Shewhart showed that normal variation should not be intervened in, while Assignable Causes must be caught."
     },
     {
       "id": "M5-Q003",
@@ -718,7 +767,15 @@
         "D": "Detection ไม่ต้องใช้เครื่องมือวัด"
       },
       "correct": "B",
-      "explanation": "SPC เป็นระบบเตือนภัยล่วงหน้ากลางสายการผลิต (In-process prevention)"
+      "explanation": "SPC เป็นระบบเตือนภัยล่วงหน้ากลางสายการผลิต (In-process prevention)",
+      "questionEn": "What is the most important difference between **Detection (end-of-line inspection)** and **Prevention with SPC**?",
+      "choicesEn": {
+        "A": "Detection is always cheaper",
+        "B": "**Detection finds out after defects are already made (money already wasted), whereas SPC warns as soon as the chart shifts before defects occur**",
+        "C": "SPC can only be used in warehouses",
+        "D": "Detection requires no measuring instruments"
+      },
+      "explanationEn": "SPC is an in-process prevention early-warning system on the production line."
     },
     {
       "id": "M5-Q004",
@@ -734,7 +791,15 @@
         "D": "เพราะ Control Chart ใช้แทนเครื่องวัดได้"
       },
       "correct": "B",
-      "explanation": "Capability เป็นภาพถ่าย ณ เวลาหนึ่ง ส่วน SPC คือระบบเฝ้าระวังแบบ Real-time เพื่อรักษาเสถียรภาพ"
+      "explanation": "Capability เป็นภาพถ่าย ณ เวลาหนึ่ง ส่วน SPC คือระบบเฝ้าระวังแบบ Real-time เพื่อรักษาเสถียรภาพ",
+      "questionEn": "Even when a machine already has a very high **$C_{pk} = 1.83$** in Module 4, why do we still need ongoing **SPC (Module 5)**?",
+      "choicesEn": {
+        "A": "Because `Cpk` can only be calculated once a year",
+        "B": "**Because a machine that is capable today can develop a Special Cause (e.g., Tool wear, night-shift Drift) tomorrow at any time**",
+        "C": "Because SPC widens customer Tolerance",
+        "D": "Because Control Charts replace gauges"
+      },
+      "explanationEn": "Capability is a snapshot at one point in time, whereas SPC is a real-time monitoring system to maintain stability."
     },
     {
       "id": "M5-Q005",
@@ -750,7 +815,15 @@
         "D": "วัดแค่ 1 ชิ้นต่อเดือน"
       },
       "correct": "B",
-      "explanation": "ต้องสร้างเสถียรภาพบน Control Chart ให้ได้ก่อน แล้วจึงประเมินและลดความแปรปรวนในระบบ"
+      "explanation": "ต้องสร้างเสถียรภาพบน Control Chart ให้ได้ก่อน แล้วจึงประเมินและลดความแปรปรวนในระบบ",
+      "questionEn": "In the **AIAG SPC (2nd Edition, July 2005) & IATF 16949** framework, what is the correct cycle sequence?",
+      "choicesEn": {
+        "A": "Calculate `Cpk` → Collect data → Delete points",
+        "B": "**Collect Data → Control Stability → Analyze Capability (`Cpk/Ppk`) and continually improve**",
+        "C": "Widen Spec → Stop inspecting",
+        "D": "Measure only 1 part per month"
+      },
+      "explanationEn": "Stability must be established on a Control Chart first, before evaluating and reducing system variation."
     },
     {
       "id": "M5-Q006",
@@ -766,7 +839,15 @@
         "D": "ไม่สนใจ Non-normal data"
       },
       "correct": "B",
-      "explanation": "`JESD557C` p.9: ระบบ SPC แบบ online/real-time ตัวอย่างกฎ Western Electric และ OCAP"
+      "explanation": "`JESD557C` p.9: ระบบ SPC แบบ online/real-time ตัวอย่างกฎ Western Electric และ OCAP",
+      "questionEn": "Which statement matches what **JEDEC (`JESD557C`)** specifies for an SPC system?",
+      "choicesEn": {
+        "A": "Plot charts on graph paper at month-end",
+        "B": "**Use online / real-time SPC checked with rules such as Western Electric rules and an OCAP**",
+        "C": "Use visual inspection only",
+        "D": "Ignore Non-normal data"
+      },
+      "explanationEn": "`JESD557C` p.9: online/real-time SPC system with example Western Electric rules and OCAP."
     },
     {
       "id": "M5-Q007",
@@ -782,7 +863,15 @@
         "D": "William Gosset"
       },
       "correct": "B",
-      "explanation": "Deming เป็นลูกศิษย์และผู้เผยแพร่ Shewhart Control Chart และ PDCA สู่ญี่ปุ่น"
+      "explanation": "Deming เป็นลูกศิษย์และผู้เผยแพร่ Shewhart Control Chart และ PDCA สู่ญี่ปุ่น",
+      "questionEn": "Which statistician and quality guru taught Shewhart's Control Chart concept and revolutionized Japanese industry after World War II?",
+      "choicesEn": {
+        "A": "Vilfredo Pareto",
+        "B": "**Dr. W. Edwards Deming**",
+        "C": "Kaoru Ishikawa only",
+        "D": "William Gosset"
+      },
+      "explanationEn": "Deming was a student of Shewhart and spread the Shewhart Control Chart and PDCA to Japan."
     },
     {
       "id": "M5-Q008",
@@ -798,7 +887,15 @@
         "D": "ช่วยเตือนก่อนชิ้นงานตกสเปก"
       },
       "correct": "B",
-      "explanation": "SPC ไม่ได้เปลี่ยนสเปกลูกค้า แต่ช่วยควบคุมและลดความแปรปรวนของเครื่องจักรให้สอดคล้องกับสเปก"
+      "explanation": "SPC ไม่ได้เปลี่ยนสเปกลูกค้า แต่ช่วยควบคุมและลดความแปรปรวนของเครื่องจักรให้สอดคล้องกับสเปก",
+      "questionEn": "Which of the following is **NOT** a direct benefit of implementing SPC in a factory?",
+      "choicesEn": {
+        "A": "Helps reduce COPQ from Scrap and Rework",
+        "B": "**Automatically widens the customer's Drawing specification**",
+        "C": "Helps separate Operator-driven issues from machine-system issues",
+        "D": "Warns before parts fall out of spec"
+      },
+      "explanationEn": "SPC does not change customer specs; it controls and reduces machine variation to meet those specs."
     },
     {
       "id": "M5-Q009",
@@ -814,7 +911,15 @@
         "D": "Random Noise"
       },
       "correct": "B",
-      "explanation": "Shewhart เรียก Common Cause ว่า Chance Cause และเรียก Special Cause ว่า Assignable Cause"
+      "explanation": "Shewhart เรียก Common Cause ว่า Chance Cause และเรียก Special Cause ว่า Assignable Cause",
+      "questionEn": "What modern term corresponds to **\"Assignable Cause\"** in Shewhart's original writings?",
+      "choicesEn": {
+        "A": "Common Cause Variation",
+        "B": "**Special Cause Variation**",
+        "C": "Chance Cause Variation",
+        "D": "Random Noise"
+      },
+      "explanationEn": "Shewhart called Common Cause \"Chance Cause\" and Special Cause \"Assignable Cause.\""
     },
     {
       "id": "M5-Q010",
@@ -830,7 +935,15 @@
         "D": "SPC ทำให้เครื่องจักรเดินเร็วขึ้น 2 เท่า"
       },
       "correct": "B",
-      "explanation": "Inspection 100% ไม่เคยแม่นยำ 100% และเป็นต้นทุน Appraisal/Scrap ที่แพงกว่า Prevention มาก"
+      "explanation": "Inspection 100% ไม่เคยแม่นยำ 100% และเป็นต้นทุน Appraisal/Scrap ที่แพงกว่า Prevention มาก",
+      "questionEn": "Production complains: *\"SPC wastes time measuring every hour; 100% sorting at final packing is better.\"* Which argument should a quality engineer use to counter this?",
+      "choicesEn": {
+        "A": "The law requires drawing charts",
+        "B": "**100% inspection misses defects due to human fatigue (~15%) and only catches them after production money is already spent, unlike SPC which catches shifts before parts become scrap**",
+        "C": "100% inspection requires Python programming",
+        "D": "SPC makes machines run 2x faster"
+      },
+      "explanationEn": "100% Inspection is never 100% accurate and incurs Appraisal/Scrap costs that are far higher than Prevention."
     },
     {
       "id": "M5-Q011",
@@ -846,7 +959,15 @@
         "D": "-"
       },
       "correct": "A",
-      "explanation": "หากไม่มีบันทึก Event Log เมื่อจุดหลุด Control Limit เราจะหาสาเหตุรากเหง้าไม่ได้เลย"
+      "explanation": "หากไม่มีบันทึก Event Log เมื่อจุดหลุด Control Limit เราจะหาสาเหตุรากเหง้าไม่ได้เลย",
+      "questionEn": "SPC success depends on machine operators recording Event Logs (e.g., tool changes, lot changes) alongside the numbers on the chart.",
+      "choicesEn": {
+        "A": "**True**",
+        "B": "False",
+        "C": "-",
+        "D": "-"
+      },
+      "explanationEn": "Without an Event Log, when a point breaches a Control Limit we cannot trace the root cause."
     },
     {
       "id": "M5-Q012",
@@ -862,7 +983,15 @@
         "D": "ห้ามบันทึกจุดที่เกินเส้นประ"
       },
       "correct": "B",
-      "explanation": "Deming เน้นย้ำว่าต้องกำจัดความกลัว (Drive out fear) เพื่อให้ข้อมูล SPC สะท้อนความจริง"
+      "explanation": "Deming เน้นย้ำว่าต้องกำจัดความกลัว (Drive out fear) เพื่อให้ข้อมูล SPC สะท้อนความจริง",
+      "questionEn": "Which behavior reflects a factory culture that truly understands **\"Statistical Thinking\"** and **\"SPC\"**?",
+      "choicesEn": {
+        "A": "Hiding charts that breach UCL so the customer never sees them",
+        "B": "**Bringing OOC points caught on the line into the open to find root causes and fix the system, rather than punishing operators who report the truth**",
+        "C": "Ordering a machine adjustment every time a reading differs from Target",
+        "D": "Forbidding recording points beyond the dashed line"
+      },
+      "explanationEn": "Deming emphasized \"Drive out fear\" so that SPC data reflects reality."
     },
     {
       "id": "M5-Q013",
@@ -878,7 +1007,15 @@
         "D": "เพราะค่าเฉลี่ยไม่เกี่ยวข้องกับ Spec"
       },
       "correct": "B",
-      "explanation": "กฎเหล็กข้อใหญ่สุดของ Control Chart: `UCL/LCL` วัดการเปลี่ยนแปลงของสถิติ Subgroup (`VOP`) ส่วน `USL/LSL` ตัดสินชิ้นงาน (`VOC`)"
+      "explanation": "กฎเหล็กข้อใหญ่สุดของ Control Chart: `UCL/LCL` วัดการเปลี่ยนแปลงของสถิติ Subgroup (`VOP`) ส่วน `USL/LSL` ตัดสินชิ้นงาน (`VOC`)",
+      "questionEn": "Why must **Specification Limits (`USL/LSL`) NEVER be drawn as Control Limits** on an $\\bar{X}$ Chart?",
+      "choicesEn": {
+        "A": "Because Spec lines cannot be drawn in red ink",
+        "B": "**Because Spec judges individual parts, while a Control Chart plots Subgroup means ($\\bar{X}$) which are narrower than individual parts by $\\sqrt{n}$ times — placing Spec on the chart hides shifts until the line is full of scrap!**",
+        "C": "Because Spec is always narrower than Control Limits",
+        "D": "Because the mean has nothing to do with Spec"
+      },
+      "explanationEn": "The biggest golden rule of Control Charts: `UCL/LCL` measure changes in Subgroup statistics (`VOP`), while `USL/LSL` judge parts (`VOC`)."
     },
     {
       "id": "M5-Q014",
@@ -894,7 +1031,15 @@
         "D": "`±6σ`"
       },
       "correct": "C",
-      "explanation": "ระยะ `±3σ` ให้สมดุลดีที่สุดระหว่างการจับ Special Cause กับการคุม False Alarm ไว้ที่ ~`0.27%`"
+      "explanation": "ระยะ `±3σ` ให้สมดุลดีที่สุดระหว่างการจับ Special Cause กับการคุม False Alarm ไว้ที่ ~`0.27%`",
+      "questionEn": "Shewhart's international standard places **`UCL` and `LCL`** how many Standard Errors ($\\sigma_{\\text{stat}}$) away from the Center Line (`CL`) on each side?",
+      "choicesEn": {
+        "A": "`±1σ`",
+        "B": "`±2σ`",
+        "C": "**`±3σ`** (`covers ~99.73%`)",
+        "D": "`±6σ`"
+      },
+      "explanationEn": "`±3σ` gives the best balance between catching Special Causes and keeping False Alarms around ~`0.27%`."
     },
     {
       "id": "M5-Q015",
@@ -910,7 +1055,15 @@
         "D": "เท่ากับ `LSL, Target, USL`"
       },
       "correct": "B",
-      "explanation": "Zone C คือแถบตรงกลาง `±1σ`, ถัดออกไป `1–2σ` คือ Zone B, และติดเส้นควบคุม `2–3σ` คือ Zone A"
+      "explanation": "Zone C คือแถบตรงกลาง `±1σ`, ถัดออกไป `1–2σ` คือ Zone B, และติดเส้นควบคุม `2–3σ` คือ Zone A",
+      "questionEn": "Measured from `CL`, what are the ranges of **Zone C, Zone B, and Zone A** on a Control Chart respectively?",
+      "choicesEn": {
+        "A": "`0–3σ`, `3–6σ`, `>6σ`",
+        "B": "**`0–1σ`, `1–2σ`, `2–3σ`**",
+        "C": "`2–3σ`, `1–2σ`, `0–1σ`",
+        "D": "Equal to `LSL, Target, USL`"
+      },
+      "explanationEn": "Zone C is the middle band `±1σ`, next out `1–2σ` is Zone B, and nearest the control limits `2–3σ` is Zone A."
     },
     {
       "id": "M5-Q016",
@@ -926,7 +1079,15 @@
         "D": "`50.0577` / `49.9423`"
       },
       "correct": "B",
-      "explanation": "$\\text{UCL}_{\\bar{X}} = 50.00 + 0.577(0.20) = 50.1154$; $\\text{LCL}_{\\bar{X}} = 50.00 - 0.1154 = 49.8846$"
+      "explanation": "$\\text{UCL}_{\\bar{X}} = 50.00 + 0.577(0.20) = 50.1154$; $\\text{LCL}_{\\bar{X}} = 50.00 - 0.1154 = 49.8846$",
+      "questionEn": "An $\\bar{X}$-$R$ Chart has subgroup size `n = 5` (`A2 = 0.577, D3 = 0, D4 = 2.114`) with measured $\\bar{\\bar{x}} = 50.00\\text{ mm}$ and $\\bar{R} = 0.20\\text{ mm}$. What are **`UCL_X` and `LCL_X`**?",
+      "choicesEn": {
+        "A": "`50.20` / `49.80`",
+        "B": "**`50.1154` / `49.8846`**",
+        "C": "`50.4228` / `49.5772`",
+        "D": "`50.0577` / `49.9423`"
+      },
+      "explanationEn": "$\\text{UCL}_{\\bar{X}} = 50.00 + 0.577(0.20) = 50.1154$; $\\text{LCL}_{\\bar{X}} = 50.00 - 0.1154 = 49.8846$"
     },
     {
       "id": "M5-Q017",
@@ -942,7 +1103,15 @@
         "D": "`2.1140` / `0`"
       },
       "correct": "B",
-      "explanation": "$\\text{UCL}_R = D_4\\bar{R} = 2.114 \\times 0.20 = 0.4228\\text{ mm}$; $\\text{LCL}_R = D_3\\bar{R} = 0 \\times 0.20 = 0$"
+      "explanation": "$\\text{UCL}_R = D_4\\bar{R} = 2.114 \\times 0.20 = 0.4228\\text{ mm}$; $\\text{LCL}_R = D_3\\bar{R} = 0 \\times 0.20 = 0$",
+      "questionEn": "Using the data from the previous question (`n = 5, D3 = 0, D4 = 2.114, R̄ = 0.20 mm`), what are **`UCL_R` and `LCL_R`** for the $R$ Chart?",
+      "choicesEn": {
+        "A": "`0.1154` / `0`",
+        "B": "**`0.4228` / `0`**",
+        "C": "`0.6000` / `0.2000`",
+        "D": "`2.1140` / `0`"
+      },
+      "explanationEn": "$\\text{UCL}_R = D_4\\bar{R} = 2.114 \\times 0.20 = 0.4228\\text{ mm}$; $\\text{LCL}_R = D_3\\bar{R} = 0 \\times 0.20 = 0$"
     },
     {
       "id": "M5-Q018",
@@ -958,7 +1127,15 @@
         "D": "เพราะไม่มีขอบล่าง"
       },
       "correct": "B",
-      "explanation": "ตั้งแต่ `n = 7` ขึ้นไป จึงจะเริ่มมีค่า `D3 > 0` ให้เห็น `LCL_R > 0`"
+      "explanation": "ตั้งแต่ `n = 7` ขึ้นไป จึงจะเริ่มมีค่า `D3 > 0` ให้เห็น `LCL_R > 0`",
+      "questionEn": "Why is the constant **`D3` for `n = 2` through `n = 6`** always equal to **`0`** (`LCL_R = 0`)?",
+      "choicesEn": {
+        "A": "Because the calculator made an error",
+        "B": "**Because when $n \\le 6$, the lower limit of Range (`CL - 3σ_R`) falls below zero, and since Range cannot be negative it is clamped to `0`**",
+        "C": "Because Range never changes",
+        "D": "Because there is no lower bound"
+      },
+      "explanationEn": "Starting at `n = 7` and above, `D3 > 0` appears, giving `LCL_R > 0`."
     },
     {
       "id": "M5-Q019",
@@ -974,7 +1151,15 @@
         "D": "Phase II ต้องคำนวณเส้นใหม่ทุก 15 นาที"
       },
       "correct": "B",
-      "explanation": "Phase I = Establish baseline limits; Phase II = Monitor against fixed/frozen baseline"
+      "explanation": "Phase I = Establish baseline limits; Phase II = Monitor against fixed/frozen baseline",
+      "questionEn": "What is the difference between **Phase I** and **Phase II** of Control Charting?",
+      "choicesEn": {
+        "A": "Phase I collects 2 points, Phase II collects none",
+        "B": "**Phase I establishes Trial Limits (20–25 subgroups) to screen out points with real causes and clean the limits; Phase II Freezes those limits for ongoing production control**",
+        "C": "Phase I uses Spec Limits, Phase II uses Control Limits",
+        "D": "Phase II recalculates limits every 15 minutes"
+      },
+      "explanationEn": "Phase I = Establish baseline limits; Phase II = Monitor against fixed/frozen baseline."
     },
     {
       "id": "M5-Q020",
@@ -990,7 +1175,15 @@
         "D": "ทำให้ค่าเฉลี่ยกลายเป็นศูนย์"
       },
       "correct": "B",
-      "explanation": "AIAG ระบุชัดเจนว่าตัดจุดได้เฉพาะเมื่อระบุ \"Special Cause ที่แก้ไขแล้ว\" (หรือเข้าใจสาเหตุการบันทึกผิด) เท่านั้น"
+      "explanation": "AIAG ระบุชัดเจนว่าตัดจุดได้เฉพาะเมื่อระบุ \"Special Cause ที่แก้ไขแล้ว\" (หรือเข้าใจสาเหตุการบันทึกผิด) เท่านั้น",
+      "questionEn": "During Phase I, an engineer finds `SG-07` above `UCL` and **immediately deletes `SG-07` from the table without investigating any cause** to get narrower, prettier Control Limits. Why does this violate SPC?",
+      "choicesEn": {
+        "A": "It does not violate anything; deleting more is better",
+        "B": "**Never delete a point unless a real Assignable Cause is found and resolved; otherwise, control limits become artificially narrow and trigger False Alarms across the line in Phase II!**",
+        "C": "All points below CL must also be deleted",
+        "D": "It forces the average to become zero"
+      },
+      "explanationEn": "AIAG clearly states points may only be excluded when a \"resolved Special Cause\" (or confirmed recording error) is identified."
     },
     {
       "id": "M5-Q021",
@@ -1006,7 +1199,15 @@
         "D": "ไม่สามารถพล็อต Subgroup ใหม่ได้"
       },
       "correct": "B",
-      "explanation": "Control limits ต้อง Fix เพื่อเป็นไม้บรรทัดเปรียบเทียบกับ Baseline ที่ดี ไม่ใช่ยืดหดตามความเสื่อมของเครื่อง"
+      "explanation": "Control limits ต้อง Fix เพื่อเป็นไม้บรรทัดเปรียบเทียบกับ Baseline ที่ดี ไม่ใช่ยืดหดตามความเสื่อมของเครื่อง",
+      "questionEn": "If shop-floor software is configured to **\"Continuously recalculate `UCL/LCL` on a rolling basis every day as points move up and down\"** during Phase II, what harm occurs?",
+      "choicesEn": {
+        "A": "The chart runs faster",
+        "B": "**If the process gradually drifts or variation spikes, `UCL` expands along with the problem until abnormalities become invisible (a blind chart!)**",
+        "C": "Control limits become flat straight lines",
+        "D": "New subgroups cannot be plotted"
+      },
+      "explanationEn": "Control limits must be fixed as a ruler against a good Baseline, not stretched and shrunk with machine degradation."
     },
     {
       "id": "M5-Q022",
@@ -1022,7 +1223,15 @@
         "D": "1 Subgroup"
       },
       "correct": "B",
-      "explanation": "`20–25` Subgroups ให้ค่า $\\bar{\\bar{x}}$ และ $\\bar{R}$ ที่เสถียรพอสำหรับการประมาณพารามิเตอร์"
+      "explanation": "`20–25` Subgroups ให้ค่า $\\bar{\\bar{x}}$ และ $\\bar{R}$ ที่เสถียรพอสำหรับการประมาณพารามิเตอร์",
+      "questionEn": "Generally under **AIAG SPC**, when establishing Trial Limits (Phase I), at least how many Subgroups (totaling roughly how many parts at `n=4–5`) are recommended?",
+      "choicesEn": {
+        "A": "3 Subgroups (~15 parts)",
+        "B": "**20–25 Subgroups (~100+ parts)**",
+        "C": "500 Subgroups",
+        "D": "1 Subgroup"
+      },
+      "explanationEn": "`20–25` Subgroups provide $\\bar{\\bar{x}}$ and $\\bar{R}$ estimates stable enough for parameter estimation."
     },
     {
       "id": "M5-Q023",
@@ -1038,7 +1247,15 @@
         "D": "แคบกว่า 4 เท่า"
       },
       "correct": "B",
-      "explanation": "เพราะ $\\sigma_{\\bar{X}} = \\sigma / \\sqrt{n}$ ดังนั้นเมื่อ `n = 4` เส้นควบคุมของ $\\bar{X}$ แคบกว่าชิ้นเดี่ยว $\\sqrt{4} = 2$ เท่า"
+      "explanation": "เพราะ $\\sigma_{\\bar{X}} = \\sigma / \\sqrt{n}$ ดังนั้นเมื่อ `n = 4` เส้นควบคุมของ $\\bar{X}$ แคบกว่าชิ้นเดี่ยว $\\sqrt{4} = 2$ เท่า",
+      "questionEn": "Comparing the width of `UCL - LCL` for a **Subgroup Mean `n = 4`** against the spread of individual parts (`6σ`), what is their relationship?",
+      "choicesEn": {
+        "A": "4 times wider",
+        "B": "**Half as wide ($\\sqrt{4} = 2$ times narrower)**",
+        "C": "Equal width",
+        "D": "4 times narrower"
+      },
+      "explanationEn": "Because $\\sigma_{\\bar{X}} = \\sigma / \\sqrt{n}$, when `n = 4` the $\\bar{X}$ control limits are $\\sqrt{4} = 2$ times narrower than individual parts."
     },
     {
       "id": "M5-Q024",
@@ -1054,7 +1271,15 @@
         "D": "-"
       },
       "correct": "A",
-      "explanation": "เมื่อ $C_{pk} = 2.00$ แปลว่า `6σ` ใช้แค่ 50% ของ Spec และ `UCL/LCL` ของ $\\bar{X}$ ยังแคบลงอีก $\\sqrt{n}$ เท่า"
+      "explanation": "เมื่อ $C_{pk} = 2.00$ แปลว่า `6σ` ใช้แค่ 50% ของ Spec และ `UCL/LCL` ของ $\\bar{X}$ ยังแคบลงอีก $\\sqrt{n}$ เท่า",
+      "questionEn": "If a process has very high Capability ($C_{pk} = 2.00$), the `UCL/LCL` lines on the $\\bar{X}$ Chart will sit **well inside** the `USL/LSL` lines.",
+      "choicesEn": {
+        "A": "**True**",
+        "B": "False",
+        "C": "-",
+        "D": "-"
+      },
+      "explanationEn": "When $C_{pk} = 2.00$, `6σ` uses only 50% of Spec, and `UCL/LCL` of $\\bar{X}$ are narrower by another factor of $\\sqrt{n}$."
     },
     {
       "id": "M5-Q025",
@@ -1070,7 +1295,15 @@
         "D": "ดูเฉพาะจุดสุดท้าย"
       },
       "correct": "B",
-      "explanation": "ลำดับ Golden Rule ของ AIAG: Analyze Spread ($R$ or $S$) BEFORE Location ($\\bar{X}$)!"
+      "explanation": "ลำดับ Golden Rule ของ AIAG: Analyze Spread ($R$ or $S$) BEFORE Location ($\\bar{X}$)!",
+      "questionEn": "When analyzing an **$\\bar{X}$-$R$ Chart** pair, which chart must be checked first and why?",
+      "choicesEn": {
+        "A": "Always check the $\\bar{X}$ Chart first",
+        "B": "**Always check the $R$ Chart (Range) first, because the $\\bar{X}$ Chart's control limit width is calculated from $\\bar{R}$ (`A2 × R̄`) — if $R$ is unstable, the $\\bar{X}$ limits are unreliable**",
+        "C": "Check Spec Limits first",
+        "D": "Check only the last point"
+      },
+      "explanationEn": "AIAG Golden Rule sequence: Analyze Spread ($R$ or $S$) BEFORE Location ($\\bar{X}$)!"
     },
     {
       "id": "M5-Q026",
@@ -1086,7 +1319,15 @@
         "D": "`Cpk` ต้องมากกว่า `2.00` เสมอ"
       },
       "correct": "B",
-      "explanation": "Stability = Predictability (คงเส้นคงวาตามเวลา) แม้ระดับความแกว่งอาจจะยังไม่เก่งพอเทียบ Spec ก็ตาม"
+      "explanation": "Stability = Predictability (คงเส้นคงวาตามเวลา) แม้ระดับความแกว่งอาจจะยังไม่เก่งพอเทียบ Spec ก็ตาม",
+      "questionEn": "What is the meaning of **Process Stability (Statistical Control)**?",
+      "choicesEn": {
+        "A": "Every part is completely identical with zero difference",
+        "B": "**The process has only Common Cause variation and no Special Causes, making future behavior Predictable**",
+        "C": "Every part is within Spec",
+        "D": "`Cpk` must always exceed `2.00`"
+      },
+      "explanationEn": "Stability = Predictability (consistent over time), even if the spread is not yet capable relative to Spec."
     },
     {
       "id": "M5-Q027",
@@ -1102,7 +1343,15 @@
         "D": "การปลอมแปลงข้อมูล"
       },
       "correct": "B",
-      "explanation": "Step change เกิดจากเหตุการณ์เปลี่ยนแปลงฉับพลัน (Discrete change) ณ จุดเวลาเดียว"
+      "explanation": "Step change เกิดจากเหตุการณ์เปลี่ยนแปลงฉับพลัน (Discrete change) ณ จุดเวลาเดียว",
+      "questionEn": "On an $\\bar{X}$ Chart, the mean points **jump immediately to a new level (`Sudden Step Shift`)** and remain there. What is the most common shop-floor cause?",
+      "choicesEn": {
+        "A": "Gradual cutting-tool wear",
+        "B": "**New raw material lot change, shift change, or machine Offset / Setup adjustment**",
+        "C": "Periodic vibration over time",
+        "D": "Data falsification"
+      },
+      "explanationEn": "A step change comes from a sudden discrete change at a single point in time."
     },
     {
       "id": "M5-Q028",
@@ -1118,7 +1367,15 @@
         "D": "ข้อมูลปลอม"
       },
       "correct": "B",
-      "explanation": "การเปลี่ยนแปลงแบบค่อยเป็นค่อยไปตามเวลาเป็นลายเซ็นของ Tool/Thermal Drift"
+      "explanation": "การเปลี่ยนแปลงแบบค่อยเป็นค่อยไปตามเวลาเป็นลายเซ็นของ Tool/Thermal Drift",
+      "questionEn": "On an $\\bar{X}$ Chart, the mean line **slopes steadily upward for 7–8 consecutive points**. This **Trend** pattern is typically caused by what?",
+      "choicesEn": {
+        "A": "1 lot change",
+        "B": "**Tool Wear (gradual cutting-edge wear), rising machine/hydraulic oil temperature, or chemical degradation**",
+        "C": "Mixing 2 Cavities on one chart",
+        "D": "Falsified data"
+      },
+      "explanationEn": "Gradual change over time is the signature of Tool/Thermal Drift."
     },
     {
       "id": "M5-Q029",
@@ -1134,7 +1391,15 @@
         "D": "`n` ใหญ่เกินไป"
       },
       "correct": "A",
-      "explanation": "Cyclic pattern เกิดจากปัจจัยที่แปรผันเป็นรอบซ้ำๆ (Periodic environmental/machine factor)"
+      "explanation": "Cyclic pattern เกิดจากปัจจัยที่แปรผันเป็นรอบซ้ำๆ (Periodic environmental/machine factor)",
+      "questionEn": "A chart shows points **rising and falling in a regular periodic wave (Cyclic Pattern)**, such as high in the afternoon and low at night. Which factor should be suspected first?",
+      "choicesEn": {
+        "A": "Time-of-day voltage or ambient temperature (e.g., day–night A/C or chiller) or shift rotation",
+        "B": "A single broken cutting tool",
+        "C": "Wrong constant $A_2$",
+        "D": "`n` is too large"
+      },
+      "explanationEn": "A cyclic pattern comes from a repeating periodic environmental or machine factor."
     },
     {
       "id": "M5-Q030",
@@ -1150,7 +1415,15 @@
         "D": "ขยาย USL/LSL"
       },
       "correct": "B",
-      "explanation": "รูปทรงคล้ายตัว U สะท้อนการแจกแจงแบบ 2 ยอด (Bimodal) จาก 2 แหล่งผลิตปนกัน"
+      "explanation": "รูปทรงคล้ายตัว U สะท้อนการแจกแจงแบบ 2 ยอด (Bimodal) จาก 2 แหล่งผลิตปนกัน",
+      "questionEn": "Points on an $\\bar{X}$ Chart **cluster near the upper `UCL` and lower `LCL`** with almost no points near the center `CL` (**Mixture / Two Streams**). What is the root cause and fix?",
+      "choicesEn": {
+        "A": "The machine is performing excellently",
+        "B": "**Data from 2 sources with different means (e.g., 2 machines or 2 cavities) are combined on one chart → Stratify into separate charts!**",
+        "C": "Reduce Subgroup size to 1",
+        "D": "Widen USL/LSL"
+      },
+      "explanationEn": "The U-shaped distribution reflects a 2-peak (Bimodal) distribution from 2 production streams mixed together."
     },
     {
       "id": "M5-Q031",
@@ -1166,7 +1439,15 @@
         "D": "เกิด Tool wear ฉับพลัน"
       },
       "correct": "B",
-      "explanation": "กราฟที่นิ่ง \"เกินความน่าจะเป็นทางธรรมชาติ\" เป็น Red Flag สำคัญในการตรวจประเมินคุณภาพ (Audit)"
+      "explanation": "กราฟที่นิ่ง \"เกินความน่าจะเป็นทางธรรมชาติ\" เป็น Red Flag สำคัญในการตรวจประเมินคุณภาพ (Audit)",
+      "questionEn": "An $\\bar{X}$ Chart looks *\"super calm\"* — all 18 consecutive points **hug tightly inside $\\pm 1\\sigma$ (`Zone C`)** far from `UCL/LCL` (**Stratification / Hugging CL**). What should a quality engineer suspect?",
+      "choicesEn": {
+        "A": "The machine is at Six Sigma level; approve and move on",
+        "B": "**Improper Rational Subgroup sampling (mixing 2 machines/multiple cavities into 1 subgroup, inflating `R̄` and widening `UCL/LCL` artificially) or data falsification**",
+        "C": "Constant $D_4$ is too high",
+        "D": "Sudden tool wear occurred"
+      },
+      "explanationEn": "A chart that is \"unnaturally quiet\" beyond probability is a major Red Flag in quality audits."
     },
     {
       "id": "M5-Q032",
@@ -1182,7 +1463,15 @@
         "D": "จำนวนกลุ่มมากเกินไป"
       },
       "correct": "B",
-      "explanation": "นี่คือเหตุผลที่ต้องสร้าง 1 Subgroup จาก Cavity เดียวกัน (Rational Subgroup) และแยกกราฟหรือใช้ Multi-Vari"
+      "explanation": "นี่คือเหตุผลที่ต้องสร้าง 1 Subgroup จาก Cavity เดียวกัน (Rational Subgroup) และแยกกราฟหรือใช้ Multi-Vari",
+      "questionEn": "If **Stratification (Hugging CL)** occurs because Cavities `1, 2, 3, 4` were mixed into 1 Subgroup for $\\bar{X}$-$R$, what causes `UCL/LCL` to widen abnormally?",
+      "choicesEn": {
+        "A": "The value of $\\bar{\\bar{x}}$ drops to zero",
+        "B": "**Within-subgroup $\\bar{R}$ becomes artificially high from cavity-to-cavity differences, causing $A_2\\bar{R}$ to widen `UCL/LCL` so much that abnormalities go undetected**",
+        "C": "The value of $d_2$ increases",
+        "D": "Too many subgroups"
+      },
+      "explanationEn": "This is why 1 Subgroup must come from a single Cavity (Rational Subgroup), with separate charts or Multi-Vari used across cavities."
     },
     {
       "id": "M5-Q033",
@@ -1198,7 +1487,15 @@
         "D": "Zero Defect"
       },
       "correct": "B",
-      "explanation": "เหมือนการทดลอง Deming Funnel ใน Module 2: การแทรกแซงระบบที่นิ่งอยู่แล้วยิ่งทำให้พัง"
+      "explanation": "เหมือนการทดลอง Deming Funnel ใน Module 2: การแทรกแซงระบบที่นิ่งอยู่แล้วยิ่งทำให้พัง",
+      "questionEn": "When a line supervisor orders an Offset adjustment every time the mean fluctuates normally **even though all points are inside `UCL/LCL` (Common Cause)**, what is this called and what is its effect?",
+      "choicesEn": {
+        "A": "Continuous Improvement — boosts `Cpk`",
+        "B": "**Over-Control / Tampering — increases process variation (potentially up to 2x!) and creates a sawtooth chart**",
+        "C": "Stratification — reduces $\\bar{R}$",
+        "D": "Zero Defect"
+      },
+      "explanationEn": "Just like the Deming Funnel experiment in Module 2: intervening in a stable system makes it worse."
     },
     {
       "id": "M5-Q034",
@@ -1214,7 +1511,15 @@
         "D": "ลบจุดนั้นทิ้งจากกราฟ"
       },
       "correct": "B",
-      "explanation": "การรอให้หลุด `USL/LSL` ก่อนค่อยแก้คือแนวคิด Detection แบบเก่า ไม่ใช่ SPC"
+      "explanation": "การรอให้หลุด `USL/LSL` ก่อนค่อยแก้คือแนวคิด Detection แบบเก่า ไม่ใช่ SPC",
+      "questionEn": "The latest point on an $\\bar{X}$ Chart **clearly breaches `UCL`**, yet measuring all 5 parts against the Drawing shows **all of them are still within `USL/LSL`**. What decision should be made?",
+      "choicesEn": {
+        "A": "Ignore it because no part is out of spec yet",
+        "B": "**Stop and investigate the Special Cause immediately! This is an early-warning signal allowing us to fix the machine before producing actual defects**",
+        "C": "Raise `UCL` higher",
+        "D": "Delete that point from the chart"
+      },
+      "explanationEn": "Waiting until parts breach `USL/LSL` before acting is the old Detection mindset, not SPC."
     },
     {
       "id": "M5-Q035",
@@ -1230,7 +1535,15 @@
         "D": "`LSL` แคบลง"
       },
       "correct": "B",
-      "explanation": "$R$ Chart วัด Short-term consistency (Within-subgroup spread)"
+      "explanation": "$R$ Chart วัด Short-term consistency (Within-subgroup spread)",
+      "questionEn": "If the **$R$ Chart** has 1 point spiking above `UCL_R`, what does it mean?",
+      "choicesEn": {
+        "A": "The daily average shifted",
+        "B": "**Consistency within 1 Subgroup broke down (the 5 consecutive parts in that subgroup varied abnormally from each other)**",
+        "C": "The machine improved",
+        "D": "`LSL` narrowed"
+      },
+      "explanationEn": "The $R$ Chart measures short-term consistency (Within-subgroup spread)."
     },
     {
       "id": "M5-Q036",
@@ -1246,7 +1559,15 @@
         "D": "ขาดวัตถุดิบ"
       },
       "correct": "A",
-      "explanation": "การสลับข้อมูลจาก 2 แหล่งทีละจุด (A, B, A, B) หรือการปรับชดเชยสวนทางทุกจุดจะสร้างฟันปลาชัดเจน"
+      "explanation": "การสลับข้อมูลจาก 2 แหล่งทีละจุด (A, B, A, B) หรือการปรับชดเชยสวนทางทุกจุดจะสร้างฟันปลาชัดเจน",
+      "questionEn": "In a sawtooth chart alternating up and down regularly (`14 alternating points`) on a dual-spindle lathe or 2-cavity mold, what operator practice or action usually causes it?",
+      "choicesEn": {
+        "A": "**Sampling alternately from left and right heads/spindles one part after another (Channel/Spindle Alternation) or Tampering by over-compensating every point**",
+        "B": "Broken cutting tool",
+        "C": "Machine turned off",
+        "D": "Out of raw material"
+      },
+      "explanationEn": "Alternating data from 2 sources point-by-point (A, B, A, B) or counter-adjusting every point produces a clear sawtooth."
     },
     {
       "id": "M5-Q037",
@@ -1262,7 +1583,15 @@
         "D": "Pareto Chart"
       },
       "correct": "B",
-      "explanation": "Histogram ตัดแกนเวลาทิ้งจึงไม่เห็น Trend หรือ Shift แต่ Control Chart เห็นลำดับเวลาครบถ้วน"
+      "explanation": "Histogram ตัดแกนเวลาทิ้งจึงไม่เห็น Trend หรือ Shift แต่ Control Chart เห็นลำดับเวลาครบถ้วน",
+      "questionEn": "Which chart **assesses Stability more accurately** for a production line with slow, continuous component wear?",
+      "choicesEn": {
+        "A": "Histogram alone",
+        "B": "**Time-ordered Control Chart ($\\bar{X}$-$R$)**",
+        "C": "Monthly pooled Box Plot",
+        "D": "Pareto Chart"
+      },
+      "explanationEn": "A Histogram discards the time axis so Trends or Shifts are invisible, whereas a Control Chart preserves complete time order."
     },
     {
       "id": "M5-Q038",
@@ -1278,7 +1607,15 @@
         "D": "ย้ายจุดบน $\\bar{X}$ Chart"
       },
       "correct": "B",
-      "explanation": "ความแปรปรวนภายในกลุ่มเป็นพื้นฐานของกราฟทั้งหมด"
+      "explanation": "ความแปรปรวนภายในกลุ่มเป็นพื้นฐานของกราฟทั้งหมด",
+      "questionEn": "An auditor sees that on the $R$ Chart, **`SG-09` spikes above `UCL_R`**, while on the $\\bar{X}$ Chart other points are near `CL`. What should be done first?",
+      "choicesEn": {
+        "A": "Evaluate $C_{pk}$ capability immediately",
+        "B": "**Investigate `SG-09` on the $R$ Chart first to find why within-subgroup Range was abnormally wide (e.g., loose fixture or measurement error)**",
+        "C": "Increase `n` to 10",
+        "D": "Move the point on the $\\bar{X}$ Chart"
+      },
+      "explanationEn": "Within-subgroup variation is the foundation of the entire chart pair."
     },
     {
       "id": "M5-Q039",
@@ -1294,7 +1631,15 @@
         "D": "-"
       },
       "correct": "A",
-      "explanation": "สอดคล้องกับบทเรียน Module 4 และ Module 5 อย่างสมบูรณ์"
+      "explanation": "สอดคล้องกับบทเรียน Module 4 และ Module 5 อย่างสมบูรณ์",
+      "questionEn": "A \"Stable\" process is not necessarily \"Capable\" of meeting spec, but a reliably \"Capable\" process must start by being Stable first.",
+      "choicesEn": {
+        "A": "**True**",
+        "B": "False",
+        "C": "-",
+        "D": "-"
+      },
+      "explanationEn": "Fully consistent with Modules 4 and 5."
     },
     {
       "id": "M5-Q040",
@@ -1310,7 +1655,15 @@
         "D": "ความถี่ของแท่งข้อมูล"
       },
       "correct": "B",
-      "explanation": "Histogram ขาดแกน Time-order จึงมองไม่เห็น Drift หรือ Time-dependent pattern"
+      "explanation": "Histogram ขาดแกน Time-order จึงมองไม่เห็น Drift หรือ Time-dependent pattern",
+      "questionEn": "Which signal **cannot** be seen on a Histogram, yet is clearly visible on a Control Chart?",
+      "choicesEn": {
+        "A": "Max and Min values of the data",
+        "B": "**Time-based Trend drift, Sudden Shift, and a Run of 8 points on one side of the center line**",
+        "C": "Overall midpoint",
+        "D": "Frequency of data bars"
+      },
+      "explanationEn": "A Histogram lacks a Time-order axis, so Drift or Time-dependent patterns cannot be seen."
     },
     {
       "id": "M5-Q041",
@@ -1326,7 +1679,15 @@
         "D": "3 จุดอยู่ใน Zone B"
       },
       "correct": "A",
-      "explanation": "Rule 1 เป็นกฎพื้นฐานที่สุดของ Shewhart Control Chart"
+      "explanation": "Rule 1 เป็นกฎพื้นฐานที่สุดของ Shewhart Control Chart",
+      "questionEn": "Under **Western Electric Rule 1**, what is the Out-of-Control detection condition?",
+      "choicesEn": {
+        "A": "**1 point outside the control limits (`> +3σ` or `< -3σ`)**",
+        "B": "2 points in Zone C",
+        "C": "4 points on the Center Line",
+        "D": "3 points in Zone B"
+      },
+      "explanationEn": "Rule 1 is the most fundamental rule of the Shewhart Control Chart."
     },
     {
       "id": "M5-Q042",
@@ -1342,7 +1703,15 @@
         "D": "5 จุดอยู่ใน Zone C"
       },
       "correct": "B",
-      "explanation": "2 of 3 points beyond 2σ on the same side of the center line"
+      "explanation": "2 of 3 points beyond 2σ on the same side of the center line",
+      "questionEn": "Under **Western Electric Rule 2**, what is the alert condition?",
+      "choicesEn": {
+        "A": "1 point beyond `1σ`",
+        "B": "**2 of 3 consecutive points in Zone A or beyond (`> 2σ` on the same side of CL)**",
+        "C": "8 points alternating up and down",
+        "D": "5 points in Zone C"
+      },
+      "explanationEn": "2 of 3 points beyond 2σ on the same side of the center line."
     },
     {
       "id": "M5-Q043",
@@ -1358,7 +1727,15 @@
         "D": "15 จุดอยู่ใน Zone C"
       },
       "correct": "B",
-      "explanation": "4 of 5 points beyond 1σ on the same side of CL (ไวต่อ Shift ขนาดเล็ก-กลาง `~1.5σ`)"
+      "explanation": "4 of 5 points beyond 1σ on the same side of CL (ไวต่อ Shift ขนาดเล็ก-กลาง `~1.5σ`)",
+      "questionEn": "Under **Western Electric Rule 3**, what is the alert condition?",
+      "choicesEn": {
+        "A": "2 of 3 points beyond `2σ`",
+        "B": "**4 of 5 consecutive points in Zone B or beyond (`> 1σ` on the same side of CL)**",
+        "C": "6 points steadily increasing",
+        "D": "15 points in Zone C"
+      },
+      "explanationEn": "4 of 5 points beyond 1σ on the same side of CL (sensitive to small-to-medium shifts `~1.5σ`)."
     },
     {
       "id": "M5-Q044",
@@ -1374,7 +1751,15 @@
         "D": "2 จุด"
       },
       "correct": "C",
-      "explanation": "AIAG pp.71, 75 ใช้ 7 จุด (โอกาสสุ่ม $(0.5)^7 \\times 2 \\approx 1.56\\%$) ส่วน Western Electric Rule 4 ตาม ISQC pp.196–197 ใช้ 8 จุด"
+      "explanation": "AIAG pp.71, 75 ใช้ 7 จุด (โอกาสสุ่ม $(0.5)^7 \\times 2 \\approx 1.56\\%$) ส่วน Western Electric Rule 4 ตาม ISQC pp.196–197 ใช้ 8 จุด",
+      "questionEn": "Under the **AIAG Shift / Run Rule** (primary rule used in this course), how many consecutive points must fall on the **same side of the Center Line (`CL`)**?",
+      "choicesEn": {
+        "A": "3 points",
+        "B": "5 points",
+        "C": "**7 consecutive points**",
+        "D": "2 points"
+      },
+      "explanationEn": "AIAG pp.71, 75 uses 7 points (random probability $(0.5)^7 \\times 2 \\approx 1.56\\%$), while Western Electric Rule 4 per ISQC pp.196–197 uses 8 points."
     },
     {
       "id": "M5-Q045",
@@ -1390,7 +1775,15 @@
         "D": "เปลี่ยนไปใช้ Attribute Chart"
       },
       "correct": "B",
-      "explanation": "ค่าลักษณะที่มีขอบเขตทางกายภาพอยู่ที่ `0` (`Lower-is-Better`) ห้ามปล่อยให้ `LCL < 0` ใช้งานจริง — คุมเฉพาะด้านบน (`> UCL`)"
+      "explanation": "ค่าลักษณะที่มีขอบเขตทางกายภาพอยู่ที่ `0` (`Lower-is-Better`) ห้ามปล่อยให้ `LCL < 0` ใช้งานจริง — คุมเฉพาะด้านบน (`> UCL`)",
+      "questionEn": "For **\"Lower-is-Better\"** quality characteristics such as **Roughness ($R_a$), Flatness, Coplanarity, or Tilt** whose values approach `0`, if the Mean Chart formula produces a **negative `LCL` (`< 0`)**, how should **Rule 1 (`1 point outside control limit`)** be handled?",
+      "choicesEn": {
+        "A": "Force the chart to alarm whenever a point falls below the negative value",
+        "B": "**Treat the negative `LCL` as Invalid (since actual measured values cannot be negative), omit the `< LCL` side, and apply Rule 1 only to the upper `UCL`**",
+        "C": "Expand `UCL` by 2x",
+        "D": "Switch to an Attribute Chart"
+      },
+      "explanationEn": "Characteristics with a physical boundary at `0` (`Lower-is-Better`) must never have `LCL < 0` active — control only the upper side (`> UCL`)."
     },
     {
       "id": "M5-Q046",
@@ -1406,7 +1799,15 @@
         "D": "20 จุด"
       },
       "correct": "B",
-      "explanation": "6 points in a row all increasing or all decreasing (เช่น Tool wear)"
+      "explanation": "6 points in a row all increasing or all decreasing (เช่น Tool wear)",
+      "questionEn": "How many consecutive increasing or decreasing points does the **Nelson Trend Rule** detect?",
+      "choicesEn": {
+        "A": "3 points",
+        "B": "**6 consecutive points (all increasing or all decreasing)**",
+        "C": "14 points",
+        "D": "20 points"
+      },
+      "explanationEn": "6 points in a row all increasing or all decreasing (e.g., Tool wear)."
     },
     {
       "id": "M5-Q047",
@@ -1422,7 +1823,15 @@
         "D": "30 จุด"
       },
       "correct": "C",
-      "explanation": "14 alternating points ชี้ชัดถึง 2 แหล่งสลับคิวหรือ Over-adjustment"
+      "explanation": "14 alternating points ชี้ชัดถึง 2 แหล่งสลับคิวหรือ Over-adjustment",
+      "questionEn": "How many consecutive alternating up-and-down points does the **Nelson Oscillating Rule (sawtooth)** detect?",
+      "choicesEn": {
+        "A": "4 points",
+        "B": "8 points",
+        "C": "**14 consecutive points (Alternating up and down)**",
+        "D": "30 points"
+      },
+      "explanationEn": "14 alternating points clearly indicate 2 alternating sources or Over-adjustment."
     },
     {
       "id": "M5-Q048",
@@ -1438,7 +1847,15 @@
         "D": "เพราะค่า `R` เป็นลบได้เสมอ"
       },
       "correct": "B",
-      "explanation": "เมื่อ `LCL = 0` บน Variation Chart การเปิด Rule เช็ก `< LCL` ย่อมไม่มีวันเป็นจริงและไม่จำเป็น"
+      "explanation": "เมื่อ `LCL = 0` บน Variation Chart การเปิด Rule เช็ก `< LCL` ย่อมไม่มีวันเป็นจริงและไม่จำเป็น",
+      "questionEn": "When a **Variation Chart (`R` Chart or `S` Chart)** yields **`LCL = 0`**, why is it **unnecessary** to enable an SPC Rule checking below `LCL`?",
+      "choicesEn": {
+        "A": "Because a `Variation Chart` is meaningless",
+        "B": "**Because the physical minimum possible variation is `0` — no point can be less than `0`, so only the upper side (`> UCL`) is monitored**",
+        "C": "Because only `LSL` needs to be checked",
+        "D": "Because `R` can always be negative"
+      },
+      "explanationEn": "When `LCL = 0` on a Variation Chart, a rule checking `< LCL` can never trigger and is unnecessary."
     },
     {
       "id": "M5-Q049",
@@ -1454,7 +1871,15 @@
         "D": "ทุกๆ 1,000,000 จุด"
       },
       "correct": "C",
-      "explanation": "$1 / 0.0027 \\approx 370.4$ Subgroups ต่อ False Alarm 1 ครั้ง"
+      "explanation": "$1 / 0.0027 \\approx 370.4$ Subgroups ต่อ False Alarm 1 ครั้ง",
+      "questionEn": "When using **Rule 1 (`3σ`) alone**, what is the average False Alarm rate (**$\\text{ARL}_0$**) when the process is normal?",
+      "choicesEn": {
+        "A": "Every 10 points",
+        "B": "Every 91 points",
+        "C": "**Approximately every `370` points (`1 / 0.0027`)**",
+        "D": "Every 1,000,000 points"
+      },
+      "explanationEn": "$1 / 0.0027 \\approx 370.4$ Subgroups per 1 False Alarm."
     },
     {
       "id": "M5-Q050",
@@ -1470,7 +1895,15 @@
         "D": "เพิ่มเป็น 1,000 จุด"
       },
       "correct": "B",
-      "explanation": "ISQC p.198: $\\text{ARL}_0 = 91.25$ เป็นค่าของชุด Western Electric 4 กฎ (กฎฝั่งเดียว 8 จุด) การเปิดกฎมากกว่านี้ทำให้ False Alarm ยิ่งถี่"
+      "explanation": "ISQC p.198: $\\text{ARL}_0 = 91.25$ เป็นค่าของชุด Western Electric 4 กฎ (กฎฝั่งเดียว 8 จุด) การเปิดกฎมากกว่านี้ทำให้ False Alarm ยิ่งถี่",
+      "questionEn": "If more rules than the **4 Western Electric rules** are enabled in SPC software, what happens to False Alarms?",
+      "choicesEn": {
+        "A": "False Alarms drop to 0",
+        "B": "**False Alarms become more frequent (even with just the 4 WE rules, $\\text{ARL}_0$ drops from `~370` to `~91` points), risking Alarm Fatigue**",
+        "C": "No change at all",
+        "D": "Increases to 1,000 points"
+      },
+      "explanationEn": "ISQC p.198: $\\text{ARL}_0 = 91.25$ is for the 4 Western Electric rules (8-point one-sided rule); enabling more rules makes False Alarms even more frequent."
     },
     {
       "id": "M5-Q051",
@@ -1486,7 +1919,15 @@
         "D": "เปิดครบทั้ง 8 กฎเสมอไม่ต้องคิด"
       },
       "correct": "B",
-      "explanation": "วิศวกรต้องเข้าใจ Process ของตนเองอย่างลึกซึ้งเพื่อเลือกกฎเสริมที่ตรงกับพฤติกรรมจริงและไม่สร้าง False Alarm"
+      "explanation": "วิศวกรต้องเข้าใจ Process ของตนเองอย่างลึกซึ้งเพื่อเลือกกฎเสริมที่ตรงกับพฤติกรรมจริงและไม่สร้าง False Alarm",
+      "questionEn": "After setting **Mandatory SPC Rules**, selecting the remaining **SPC Rules (at least `1` Rule recommended)** must be based on which **2 main criteria** to prevent False Alarms?",
+      "choicesEn": {
+        "A": "Random preference and chart color",
+        "B": "**1) Engineering Judgement and 2) Process Characteristic**",
+        "C": "Computer screen size and printer brand",
+        "D": "Always turn on all 8 rules without thinking"
+      },
+      "explanationEn": "Engineers must deeply understand their own Process to select optional rules that match real behavior without creating False Alarms."
     },
     {
       "id": "M5-Q052",
@@ -1502,7 +1943,15 @@
         "D": "ขยายเส้น UCL"
       },
       "correct": "B",
-      "explanation": "ป้องกันการปล่อยของเสียหลุดออกไปพร้อมป้องกันการซ่อมเครื่องผิดจุดหากแค่คีย์เลขผิด"
+      "explanation": "ป้องกันการปล่อยของเสียหลุดออกไปพร้อมป้องกันการซ่อมเครื่องผิดจุดหากแค่คีย์เลขผิด",
+      "questionEn": "When an Out-of-Control signal sounds at a machine, what is the correct sequence of the **3 OCAP steps**?",
+      "choicesEn": {
+        "A": "Adjust Offset → Delete point → Go home",
+        "B": "**1) Verify measurement/data entry → 2) Contain product back to Last Good Subgroup → 3) Find and fix the Special Cause**",
+        "C": "Shut down the line permanently for 1 month",
+        "D": "Widen UCL"
+      },
+      "explanationEn": "Prevents shipping defects while also preventing mis-adjusting the machine if it was only a typo."
     },
     {
       "id": "M5-Q053",
@@ -1518,7 +1967,15 @@
         "D": "ติด WE Rule 4"
       },
       "correct": "B",
-      "explanation": "จุดที่ 1 (`+2.4σ`) และจุดที่ 3 (`+2.2σ`) อยู่ใน Zone A ฝั่งบวก ทำให้เข้าเงื่อนไข 2 ใน 3 ทันที!"
+      "explanation": "จุดที่ 1 (`+2.4σ`) และจุดที่ 3 (`+2.2σ`) อยู่ใน Zone A ฝั่งบวก ทำให้เข้าเงื่อนไข 2 ใน 3 ทันที!",
+      "questionEn": "The last 3 points on an $\\bar{X}$ Chart fall at **`+2.4σ`, `+0.8σ`, and `+2.2σ`**. Does this trigger any **Western Electric** rule?",
+      "choicesEn": {
+        "A": "None, because all 3 points are below `3σ`",
+        "B": "**Triggers WE Rule 2 (`2 of 3 consecutive points in Zone A > +2σ` on the same side)**",
+        "C": "Triggers WE Rule 1",
+        "D": "Triggers WE Rule 4"
+      },
+      "explanationEn": "Point 1 (`+2.4σ`) and point 3 (`+2.2σ`) are both in Zone A on the positive side, immediately satisfying 2 of 3!"
     },
     {
       "id": "M5-Q054",
@@ -1534,7 +1991,15 @@
         "D": "ติด Nelson Trend"
       },
       "correct": "B",
-      "explanation": "มีถึง 4 จุด (`-1.3, -1.6, -1.2, -1.8`) ที่เลย `-1σ` ไปอยู่ใน Zone B/A ฝั่งเดียวกัน"
+      "explanation": "มีถึง 4 จุด (`-1.3, -1.6, -1.2, -1.8`) ที่เลย `-1σ` ไปอยู่ใน Zone B/A ฝั่งเดียวกัน",
+      "questionEn": "The last 5 points fall at **`-1.3σ`, `-0.5σ`, `-1.6σ`, `-1.2σ`, `-1.8σ`**. Which **Western Electric** rule is triggered?",
+      "choicesEn": {
+        "A": "No rule triggered",
+        "B": "**Triggers WE Rule 3 (`4 of 5 consecutive points beyond 1σ` on the same negative side)**",
+        "C": "Triggers WE Rule 1",
+        "D": "Triggers Nelson Trend"
+      },
+      "explanationEn": "4 points (`-1.3, -1.6, -1.2, -1.8`) exceed `-1σ` into Zone B/A on the same side."
     },
     {
       "id": "M5-Q055",
@@ -1550,7 +2015,15 @@
         "D": "`UCL_X = 25.0343, UCL_R = 0.0276`"
       },
       "correct": "B",
-      "explanation": "$\\text{UCL}_{\\bar{X}} = 25.0067 + 0.577(0.0276) = 25.0226\\text{ mm}$; $\\text{UCL}_R = 2.114(0.0276) = 0.0584\\text{ mm}$"
+      "explanation": "$\\text{UCL}_{\\bar{X}} = 25.0067 + 0.577(0.0276) = 25.0226\\text{ mm}$; $\\text{UCL}_R = 2.114(0.0276) = 0.0584\\text{ mm}$",
+      "questionEn": "From Workshop 5 (`Shaft_OD_mm`, 25 Subgroups, `n = 5`, `A2 = 0.577, D4 = 2.114`), we get $\\bar{\\bar{x}} = 25.0067\\text{ mm}, \\bar{R} = 0.0276\\text{ mm}$. What are **Trial `UCL_X` and `UCL_R`**?",
+      "choicesEn": {
+        "A": "`UCL_X = 25.0800, UCL_R = 0.0800`",
+        "B": "**`UCL_X = 25.0226, UCL_R = 0.0584`**",
+        "C": "`UCL_X = 25.0181, UCL_R = 0.0616`",
+        "D": "`UCL_X = 25.0343, UCL_R = 0.0276`"
+      },
+      "explanationEn": "$\\text{UCL}_{\\bar{X}} = 25.0067 + 0.577(0.0276) = 25.0226\\text{ mm}$; $\\text{UCL}_R = 2.114(0.0276) = 0.0584\\text{ mm}$"
     },
     {
       "id": "M5-Q056",
@@ -1566,7 +2039,15 @@
         "D": "ติดเฉพาะ Zone C Hug"
       },
       "correct": "B",
-      "explanation": "เมื่อตรวจ R Chart ก่อนก็พบความแกว่งผิดปกติทันที และ X̄ ก็ทะลุ UCL ด้วย"
+      "explanation": "เมื่อตรวจ R Chart ก่อนก็พบความแกว่งผิดปกติทันที และ X̄ ก็ทะลุ UCL ด้วย",
+      "questionEn": "In Workshop 5, subgroup **`SG-11` (`18:00`)** has $\\bar{X} = 25.0350\\text{ mm}$ and $R = 0.0720\\text{ mm}$. Which signal occurs on the Control Chart?",
+      "choicesEn": {
+        "A": "Normal on both charts",
+        "B": "**Triggers WE Rule 1 on both the $R$ Chart (`0.0720 > 0.0584`) and $\\bar{X}$ Chart (`25.0350 > 25.0226`)**",
+        "C": "Triggers Rule 4 only",
+        "D": "Triggers Zone C Hug only"
+      },
+      "explanationEn": "Checking the R Chart first immediately reveals abnormal spread, and X̄ also breaches UCL."
     },
     {
       "id": "M5-Q057",
@@ -1582,7 +2063,15 @@
         "D": "ติด Rule 14 จุดสลับขึ้นลง"
       },
       "correct": "B",
-      "explanation": "เป็นตัวอย่างจริงของการจับ Sustained Shift ก่อนจุดจะทะลุเส้น `3σ` (ISQC ใช้กฎฝั่งเดียว 8 จุด ซึ่งส่งสัญญาณที่ `SG-25`)"
+      "explanation": "เป็นตัวอย่างจริงของการจับ Sustained Shift ก่อนจุดจะทะลุเส้น `3σ` (ISQC ใช้กฎฝั่งเดียว 8 จุด ซึ่งส่งสัญญาณที่ `SG-25`)",
+      "questionEn": "In Workshop 5 from **`SG-18` to `SG-25` (`01:00–08:00`)**, no point breaches `UCL_X = 25.0226` at all, yet which rule catches this Mean Shift in time?",
+      "choicesEn": {
+        "A": "No rule triggered",
+        "B": "**Triggers AIAG Rule 4 (7 consecutive points above `CL = 25.0067`, first signaled at `SG-24`), and `SG-24`, `SG-25` also trigger Rule 2 (2 of 3 beyond `+2σ`) and Rule 3 (4 of 5 beyond `+1σ`)**",
+        "C": "Triggers Nelson Zone C Hug",
+        "D": "Triggers the 14-point alternating rule"
+      },
+      "explanationEn": "A real-world example of catching a Sustained Shift before any point breaches the `3σ` limit (ISQC uses the 8-point one-sided rule, signaling at `SG-25`)."
     },
     {
       "id": "M5-Q058",
@@ -1598,7 +2087,15 @@
         "D": "ควรปิด Rule 2 และ Rule 4 ทิ้ง"
       },
       "correct": "B",
-      "explanation": "Control Chart ที่ดีต้องเตือนล่วงหน้า (Leading indicator) ไม่ใช่เตือนหลังเสีย (Lagging indicator)"
+      "explanation": "Control Chart ที่ดีต้องเตือนล่วงหน้า (Leading indicator) ไม่ใช่เตือนหลังเสีย (Lagging indicator)",
+      "questionEn": "In Workshop 5, all 125 parts measure between **`24.960` and `25.068 mm`** (customer Spec `24.920 – 25.080 mm`), yet SPC catches 2 abnormal events. Which engineering conclusion is correct?",
+      "choicesEn": {
+        "A": "Control Charts are overly sensitive; replace them with Spec Limits",
+        "B": "**This is the ultimate success of Prevention — SPC warned us to fix `SG-11` and `SG-18..25` before producing even a single out-of-spec defect!**",
+        "C": "Widen UCL out to `25.080`",
+        "D": "Disable Rule 2 and Rule 4"
+      },
+      "explanationEn": "A good Control Chart acts as a Leading indicator, not a Lagging indicator after defects occur."
     },
     {
       "id": "M5-Q059",
@@ -1614,7 +2111,15 @@
         "D": "การลบจุดที่เกินเส้นทิ้ง"
       },
       "correct": "B",
-      "explanation": "Mandatory Rule ช่วยป้องกันทั้งความผิดปกติของค่าเฉลี่ย/การกระจาย (`Rule 1`) และกันชิ้นงานเดี่ยวหลุด Spec (`Raw Data vs Spec`)"
+      "explanation": "Mandatory Rule ช่วยป้องกันทั้งความผิดปกติของค่าเฉลี่ย/การกระจาย (`Rule 1`) และกันชิ้นงานเดี่ยวหลุด Spec (`Raw Data vs Spec`)",
+      "questionEn": "In **modern SPC systems**, what does **`Mandatory SPC Rules`** required on every Control Chart refer to?",
+      "choicesEn": {
+        "A": "Only the 14-point alternating rule",
+        "B": "**Rule 1 (outside valid `UCL/LCL`) paired with checking Individual Raw Data against Specification Limits (`USL/LSL`)**",
+        "C": "Enabling all 8 Nelson Rules",
+        "D": "Deleting points that exceed the limits"
+      },
+      "explanationEn": "Mandatory Rules protect against both mean/spread abnormalities (`Rule 1`) and individual parts escaping Spec (`Raw Data vs Spec`)."
     },
     {
       "id": "M5-Q060",
@@ -1630,7 +2135,15 @@
         "D": "การทำ Regression Analysis"
       },
       "correct": "B",
-      "explanation": "Module 5 สอนกลไกและวิธีเลือกกฎของ Control Chart; Module 6 จะสอนเลือกชนิด Chart ให้ตรงกับงานจริงทุกประเภท"
+      "explanation": "Module 5 สอนกลไกและวิธีเลือกกฎของ Control Chart; Module 6 จะสอนเลือกชนิด Chart ให้ตรงกับงานจริงทุกประเภท",
+      "questionEn": "After learning SPC concepts and control rules in Module 5, what is the next key topic in **Module 6**?",
+      "choicesEn": {
+        "A": "Calculating basic Mean and SD",
+        "B": "**Choosing the right Control Chart type for each data type and sample size (Variable: I-MR, $\\bar{X}$-$R$, $\\bar{X}$-$S$ and Attribute: P, NP, C, U)**",
+        "C": "Designing customer Drawings",
+        "D": "Performing Regression Analysis"
+      },
+      "explanationEn": "Module 5 teaches how Control Charts and rule selection work; Module 6 teaches choosing the right chart type for every real-world application."
     }
   ],
   "workshops": {
@@ -2512,5 +3025,6 @@
       }
     ]
   },
-  "resourcesMarkdown": "# Module 5 Quick Reference: Formula Cheat Sheet & Glossary\n\nเอกสารสรุปสำหรับปุ่ม **`Resources`** ประจำ Module 5 (SPC Concept, Control Limits, Stability & WECO/Nelson Rules)\n\n---\n\n## 1. Control Limits vs Specification Limits (ห้ามสับสนเด็ดขาด!)\n\n| หัวข้อ | Control Limits (`UCL / CL / LCL`) | Specification Limits (`USL / LSL`) |\n|---|---|---|\n| **ที่มา** | **Voice of Process (VOP)** จากข้อมูลจริงบนเครื่อง | **Voice of Customer (VOC)** จาก Drawing |\n| **ใช้วัดอะไร** | ความเสถียรของ **Subgroup Statistic** ($\\bar{X}, R$) | ตัดสิน **ชิ้นงานรายชิ้น** (Pass / Fail) |\n| **ความกว้าง** | $\\bar{\\bar{x}} \\pm 3\\frac{\\sigma}{\\sqrt{n}}$ (แคบกว่าชิ้นเดี่ยว $\\sqrt{n}$ เท่า) | `Target ± Tolerance` |\n\n> **กฎทอง 2 ข้อ:**  \n> 1) **ห้ามเอา `USL/LSL` มาวาดแทน `UCL/LCL` บน $\\bar{X}$ Chart**  \n> 2) **อ่าน $R$ Chart (ความแปรปรวน) ให้เสถียรก่อนดู $\\bar{X}$ Chart เสมอ!**\n\n---\n\n## 2. สูตรเส้นควบคุม $\\bar{X}$-$R$ และค่าคงที่มาตรฐาน (`AIAG SPC`)\n\n$$\\text{CL}_{\\bar{X}} = \\bar{\\bar{x}}, \\quad \\text{UCL}_{\\bar{X}} = \\bar{\\bar{x}} + A_2\\bar{R}, \\quad \\text{LCL}_{\\bar{X}} = \\bar{\\bar{x}} - A_2\\bar{R}$$\n$$\\text{CL}_R = \\bar{R}, \\quad \\text{UCL}_R = D_4\\bar{R}, \\quad \\text{LCL}_R = D_3\\bar{R}$$\n\n| Subgroup Size ($n$) | $A_2$ | $D_3$ | $D_4$ | $d_2$ (หา $\\hat{\\sigma} = \\bar{R}/d_2$) |\n|---|---|---|---|---|\n| `n = 2` | `1.880` | `0` | `3.267` | `1.128` |\n| `n = 3` | `1.023` | `0` | `2.574` | `1.693` |\n| `n = 4` | `0.729` | `0` | `2.282` | `2.059` |\n| **`n = 5`** | **`0.577`** | **`0`** | **`2.114`** | **`2.326`** |\n\n- **Phase I (ตั้งเส้น):** เก็บ `20–25` กลุ่ม → หา Trial Limits → ตัดเฉพาะจุดที่มี Assignable Cause แก้ไขแล้ว → คำนวณ Revised Limits  \n- **Phase II (ใช้งานจริง):** **Freeze เส้นควบคุม** (ห้ามคำนวณใหม่ทุกวัน)\n\n---\n\n## 3. อาการผิดปกติบน Control Chart (Special Cause Signatures)\n\n| รูปทรงบนกราฟ | ต้นตอที่พบบ่อยในโรงงาน | การแก้ไข |\n|---|---|---|\n| **Sudden Shift** (กระโดดระดับทันที) | เปลี่ยน Lot วัตถุดิบ, เปลี่ยนกะ/Setup, ปรับ Offset | ตรวจ Log เปลี่ยน Lot/Setup |\n| **Trend** (เอียงขึ้น/ลงต่อเนื่อง) | **Tool Wear** (มีดกลึงสึก), อุณหภูมิสะสม | เปลี่ยน/ชดเชย Tool ตามรอบ |\n| **Cyclic** (คลื่นขึ้น-ลงเป็นรอบ) | อุณหภูมิกลางวัน–กลางคืน, รอบเครื่อง/แรงดันไฟ | คุม Environment / แยกกะ |\n| **Mixture** (วิ่งชิดขอบบน & ขอบล่าง) | รวม 2 เครื่อง / 2 Cavities ในกราฟเดียว | **Stratify แยกกราฟ** รายเครื่อง/Cavity |\n| **Stratification / Hugging CL** (เกาะใน ±1σ) | ผสมหลายแหล่งใน 1 Subgroup (ทำให้ `R̄` บวม) หรือ **ปลอมตัวเลข** | แก้การเก็บ Rational Subgroup / Audit ข้อมูล |\n| **Sawtooth Zigzag** (ฟันปลาขึ้นลงถี่) | **Over-Control / Tampering** (ปรับเครื่องตาม Noise) | หยุดปรับมั่วเมื่ออยู่ใน `UCL/LCL`! |\n\n---\n\n## 4. กฎตรวจจับ: Western Electric (1–4) + Nelson Rules & `ARL`\n\n| กฎ | เงื่อนไข | จับอะไร / ข้อควรระวัง |\n|---|---|---|\n| **WE Rule 1** | **1 จุด** ออกนอก $\\pm 3\\sigma$ (`> UCL` หรือ `< LCL`) | Shift รุนแรง — **False Alarm `ARL ≈ 370`** (`0.27%`) |\n| **WE Rule 2** | **2 ใน 3 จุด** ใน **Zone A** หรือไกลกว่า (`> 2σ` ฝั่งเดียว) | Shift ขนาดกลาง (`~2σ`) |\n| **WE Rule 3** | **4 ใน 5 จุด** ใน **Zone B** หรือไกลกว่า (`> 1σ` ฝั่งเดียว) | Shift ขนาดเล็ก-กลาง (`~1.5σ`) |\n| **Rule 4 (Shift)** | **7 จุดติดกัน** อยู่ **ฝั่งเดียวกันของ `CL`** (AIAG — หลัก) · ISQC: **8 จุด** | Sustained Small Shift (`~1σ`) |\n| **Nelson Extra** | **6 Trend** (AIAG p.75; ISQC) / **14 สลับขึ้นลง** / **15 ใน Zone C** / **8 นอก Zone C** | *คำเตือน:* ชุด **WE 4 กฎ** มี `ARL₀ ≈ 91` (ISQC p.198: 91.25 ใช้ 8 จุด ไม่ใช่ 7 จุด) — **เปิดกฎมากกว่านี้ False Alarm ยิ่งถี่** |\n\n> หลักสูตรยึด **AIAG** (7 จุดฝั่งเดียว pp.71, 75 · trend 6 p.75) กำกับด้วย **ISQC pp.196–197** (8 จุดฝั่งเดียว · trend 6) — สองเล่มใช้ค่าต่างกัน · หมายเหตุ: AIAG p.71 ระบุขึ้น/ลง 7 จุด ต่างจากตาราง p.75 ที่ระบุ trend 6\n\n---\n\n## 5. กลยุทธ์เลือก SPC Rules (`Mandatory` vs `Optional` & ขอบเขตศูนย์)\n\n1. **ขอบเขตของ Rule 1 (`1 จุดนอกเส้นควบคุม`):**\n   - **Mean Chart ปกติ:** ใช้ได้ทั้ง `> UCL` และ `< LCL`\n   - **Lower-is-Better (ชิด 0) เช่น `Roughness, Flatness, Coplanarity, Tilt`:** หากคำนวณ **`LCL < 0`** → **ไม่ Valid** (ค่าจริงติดลบไม่ได้) ให้ตัด `< LCL` ออก เหลือเฉพาะ **`UCL`**\n   - **Variation Chart (`R / S` Chart):** ค่าต่ำสุดคือ `0` เมื่อ **`LCL = 0`** → **ไม่จำเป็น** ต้องตั้งกฎเช็ก `< LCL`\n2. **Mandatory SPC Rules (กฎบังคับทุก Chart):** **`Rule 1` (บนขอบเขตที่ Valid)** + *(ยุคใหม่)* **ตรวจ `Individual Raw Data` เทียบกับ `Specification Limits (USL/LSL)`**\n3. **Optional SPC Rules (กฎที่เหลือ):** ควรเลือกเปิดเพิ่ม **อย่างน้อย `1` Rule** ตาม **`1) Engineering Judgement`** และ **`2) Process Characteristic`** (วิศวกรต้องเข้าใจ Process ของตนเองเพื่อเลี่ยง False Alarm)\n\n---\n\n## 6. อภิธานศัพท์ (Bilingual Glossary)\n\n| Term (EN) | คำศัพท์ / ความหมาย (TH) |\n|---|---|\n| **Walter A. Shewhart** | บิดาแห่ง Statistical Process Control ผู้คิดค้น Control Chart ในปี 1924 |\n| **Control Limits (`UCL / CL / LCL`)** | เส้นขอบเขตทางสถิติ ($\\pm 3\\sigma$ ของสถิติ Subgroup) สำหรับแยก Special Cause จาก Noise |\n| **Zones A, B, C** | แถบช่วง `2–3σ`, `1–2σ`, และ `0–1σ` รอบ Center Line สำหรับอ่าน Run Rules |\n| **Phase I / Phase II SPC** | ช่วงสร้าง-ปรับเส้นควบคุม (20–25 กลุ่ม) / ช่วงล็อกเส้นควบคุมใช้งานจริงต่อเนื่อง |\n| **Statistical Stability** | สภาวะเสถียรที่ไม่มี Special Cause ทำให้กระบวนการคาดการณ์ผลในอนาคตได้ |\n| **Over-Control / Tampering** | การปรับแต่งเครื่องจักรตามความแปรปรวนปกติ (Noise) จนทำให้ Variance เพิ่มขึ้น |\n| **Western Electric Rules (WECO)** | ชุดกฎ 4 ข้อมาตรฐาน (1>3σ, 2/3>2σ, 4/5>1σ, 8 ด้านเดียว) เพื่อจับสัญญาณ OOC |\n| **Mandatory SPC Rules** | กฎบังคับทุกชาร์ต (`Rule 1` บนเส้น Valid + ยุคใหม่ตรวจ `Raw Data vs Spec Limits`) |\n| **Lower-is-Better Zero Bound** | คุณลักษณะชิดศูนย์ (`Roughness, Flatness, Coplanarity, Tilt`) ที่ `LCL < 0` จะไม่ Valid |\n| **Average Run Length (`ARL`)** | จำนวน Subgroup เฉลี่ยก่อนที่กราฟจะเกิดสัญญาณ (ยิ่ง `ARL₀` สูง False Alarm ยิ่งน้อย) |\n| **OCAP (Out-of-Control Action Plan)** | ขั้นตอนมาตรฐานทันทีเมื่อเกิดจุดหลุดควบคุม: `Verify → Contain → Fix` |\n"
+  "resourcesMarkdown": "# Module 5 Quick Reference: Formula Cheat Sheet & Glossary\n\nเอกสารสรุปสำหรับปุ่ม **`Resources`** ประจำ Module 5 (SPC Concept, Control Limits, Stability & WECO/Nelson Rules)\n\n---\n\n## 1. Control Limits vs Specification Limits (ห้ามสับสนเด็ดขาด!)\n\n| หัวข้อ | Control Limits (`UCL / CL / LCL`) | Specification Limits (`USL / LSL`) |\n|---|---|---|\n| **ที่มา** | **Voice of Process (VOP)** จากข้อมูลจริงบนเครื่อง | **Voice of Customer (VOC)** จาก Drawing |\n| **ใช้วัดอะไร** | ความเสถียรของ **Subgroup Statistic** ($\\bar{X}, R$) | ตัดสิน **ชิ้นงานรายชิ้น** (Pass / Fail) |\n| **ความกว้าง** | $\\bar{\\bar{x}} \\pm 3\\frac{\\sigma}{\\sqrt{n}}$ (แคบกว่าชิ้นเดี่ยว $\\sqrt{n}$ เท่า) | `Target ± Tolerance` |\n\n> **กฎทอง 2 ข้อ:**  \n> 1) **ห้ามเอา `USL/LSL` มาวาดแทน `UCL/LCL` บน $\\bar{X}$ Chart**  \n> 2) **อ่าน $R$ Chart (ความแปรปรวน) ให้เสถียรก่อนดู $\\bar{X}$ Chart เสมอ!**\n\n---\n\n## 2. สูตรเส้นควบคุม $\\bar{X}$-$R$ และค่าคงที่มาตรฐาน (`AIAG SPC`)\n\n$$\\text{CL}_{\\bar{X}} = \\bar{\\bar{x}}, \\quad \\text{UCL}_{\\bar{X}} = \\bar{\\bar{x}} + A_2\\bar{R}, \\quad \\text{LCL}_{\\bar{X}} = \\bar{\\bar{x}} - A_2\\bar{R}$$\n$$\\text{CL}_R = \\bar{R}, \\quad \\text{UCL}_R = D_4\\bar{R}, \\quad \\text{LCL}_R = D_3\\bar{R}$$\n\n| Subgroup Size ($n$) | $A_2$ | $D_3$ | $D_4$ | $d_2$ (หา $\\hat{\\sigma} = \\bar{R}/d_2$) |\n|---|---|---|---|---|\n| `n = 2` | `1.880` | `0` | `3.267` | `1.128` |\n| `n = 3` | `1.023` | `0` | `2.574` | `1.693` |\n| `n = 4` | `0.729` | `0` | `2.282` | `2.059` |\n| **`n = 5`** | **`0.577`** | **`0`** | **`2.114`** | **`2.326`** |\n\n- **Phase I (ตั้งเส้น):** เก็บ `20–25` กลุ่ม → หา Trial Limits → ตัดเฉพาะจุดที่มี Assignable Cause แก้ไขแล้ว → คำนวณ Revised Limits  \n- **Phase II (ใช้งานจริง):** **Freeze เส้นควบคุม** (ห้ามคำนวณใหม่ทุกวัน)\n\n---\n\n## 3. อาการผิดปกติบน Control Chart (Special Cause Signatures)\n\n| รูปทรงบนกราฟ | ต้นตอที่พบบ่อยในโรงงาน | การแก้ไข |\n|---|---|---|\n| **Sudden Shift** (กระโดดระดับทันที) | เปลี่ยน Lot วัตถุดิบ, เปลี่ยนกะ/Setup, ปรับ Offset | ตรวจ Log เปลี่ยน Lot/Setup |\n| **Trend** (เอียงขึ้น/ลงต่อเนื่อง) | **Tool Wear** (มีดกลึงสึก), อุณหภูมิสะสม | เปลี่ยน/ชดเชย Tool ตามรอบ |\n| **Cyclic** (คลื่นขึ้น-ลงเป็นรอบ) | อุณหภูมิกลางวัน–กลางคืน, รอบเครื่อง/แรงดันไฟ | คุม Environment / แยกกะ |\n| **Mixture** (วิ่งชิดขอบบน & ขอบล่าง) | รวม 2 เครื่อง / 2 Cavities ในกราฟเดียว | **Stratify แยกกราฟ** รายเครื่อง/Cavity |\n| **Stratification / Hugging CL** (เกาะใน ±1σ) | ผสมหลายแหล่งใน 1 Subgroup (ทำให้ `R̄` บวม) หรือ **ปลอมตัวเลข** | แก้การเก็บ Rational Subgroup / Audit ข้อมูล |\n| **Sawtooth Zigzag** (ฟันปลาขึ้นลงถี่) | **Over-Control / Tampering** (ปรับเครื่องตาม Noise) | หยุดปรับมั่วเมื่ออยู่ใน `UCL/LCL`! |\n\n---\n\n## 4. กฎตรวจจับ: Western Electric (1–4) + Nelson Rules & `ARL`\n\n| กฎ | เงื่อนไข | จับอะไร / ข้อควรระวัง |\n|---|---|---|\n| **WE Rule 1** | **1 จุด** ออกนอก $\\pm 3\\sigma$ (`> UCL` หรือ `< LCL`) | Shift รุนแรง — **False Alarm `ARL ≈ 370`** (`0.27%`) |\n| **WE Rule 2** | **2 ใน 3 จุด** ใน **Zone A** หรือไกลกว่า (`> 2σ` ฝั่งเดียว) | Shift ขนาดกลาง (`~2σ`) |\n| **WE Rule 3** | **4 ใน 5 จุด** ใน **Zone B** หรือไกลกว่า (`> 1σ` ฝั่งเดียว) | Shift ขนาดเล็ก-กลาง (`~1.5σ`) |\n| **Rule 4 (Shift)** | **7 จุดติดกัน** อยู่ **ฝั่งเดียวกันของ `CL`** (AIAG — หลัก) · ISQC: **8 จุด** | Sustained Small Shift (`~1σ`) |\n| **Nelson Extra** | **6 Trend** (AIAG p.75; ISQC) / **14 สลับขึ้นลง** / **15 ใน Zone C** / **8 นอก Zone C** | *คำเตือน:* ชุด **WE 4 กฎ** มี `ARL₀ ≈ 91` (ISQC p.198: 91.25 ใช้ 8 จุด ไม่ใช่ 7 จุด) — **เปิดกฎมากกว่านี้ False Alarm ยิ่งถี่** |\n\n> หลักสูตรยึด **AIAG** (7 จุดฝั่งเดียว pp.71, 75 · trend 6 p.75) กำกับด้วย **ISQC pp.196–197** (8 จุดฝั่งเดียว · trend 6) — สองเล่มใช้ค่าต่างกัน · หมายเหตุ: AIAG p.71 ระบุขึ้น/ลง 7 จุด ต่างจากตาราง p.75 ที่ระบุ trend 6\n\n---\n\n## 5. กลยุทธ์เลือก SPC Rules (`Mandatory` vs `Optional` & ขอบเขตศูนย์)\n\n1. **ขอบเขตของ Rule 1 (`1 จุดนอกเส้นควบคุม`):**\n   - **Mean Chart ปกติ:** ใช้ได้ทั้ง `> UCL` และ `< LCL`\n   - **Lower-is-Better (ชิด 0) เช่น `Roughness, Flatness, Coplanarity, Tilt`:** หากคำนวณ **`LCL < 0`** → **ไม่ Valid** (ค่าจริงติดลบไม่ได้) ให้ตัด `< LCL` ออก เหลือเฉพาะ **`UCL`**\n   - **Variation Chart (`R / S` Chart):** ค่าต่ำสุดคือ `0` เมื่อ **`LCL = 0`** → **ไม่จำเป็น** ต้องตั้งกฎเช็ก `< LCL`\n2. **Mandatory SPC Rules (กฎบังคับทุก Chart):** **`Rule 1` (บนขอบเขตที่ Valid)** + *(ยุคใหม่)* **ตรวจ `Individual Raw Data` เทียบกับ `Specification Limits (USL/LSL)`**\n3. **Optional SPC Rules (กฎที่เหลือ):** ควรเลือกเปิดเพิ่ม **อย่างน้อย `1` Rule** ตาม **`1) Engineering Judgement`** และ **`2) Process Characteristic`** (วิศวกรต้องเข้าใจ Process ของตนเองเพื่อเลี่ยง False Alarm)\n\n---\n\n## 6. อภิธานศัพท์ (Bilingual Glossary)\n\n| Term (EN) | คำศัพท์ / ความหมาย (TH) |\n|---|---|\n| **Walter A. Shewhart** | บิดาแห่ง Statistical Process Control ผู้คิดค้น Control Chart ในปี 1924 |\n| **Control Limits (`UCL / CL / LCL`)** | เส้นขอบเขตทางสถิติ ($\\pm 3\\sigma$ ของสถิติ Subgroup) สำหรับแยก Special Cause จาก Noise |\n| **Zones A, B, C** | แถบช่วง `2–3σ`, `1–2σ`, และ `0–1σ` รอบ Center Line สำหรับอ่าน Run Rules |\n| **Phase I / Phase II SPC** | ช่วงสร้าง-ปรับเส้นควบคุม (20–25 กลุ่ม) / ช่วงล็อกเส้นควบคุมใช้งานจริงต่อเนื่อง |\n| **Statistical Stability** | สภาวะเสถียรที่ไม่มี Special Cause ทำให้กระบวนการคาดการณ์ผลในอนาคตได้ |\n| **Over-Control / Tampering** | การปรับแต่งเครื่องจักรตามความแปรปรวนปกติ (Noise) จนทำให้ Variance เพิ่มขึ้น |\n| **Western Electric Rules (WECO)** | ชุดกฎ 4 ข้อมาตรฐาน (1>3σ, 2/3>2σ, 4/5>1σ, 8 ด้านเดียว) เพื่อจับสัญญาณ OOC |\n| **Mandatory SPC Rules** | กฎบังคับทุกชาร์ต (`Rule 1` บนเส้น Valid + ยุคใหม่ตรวจ `Raw Data vs Spec Limits`) |\n| **Lower-is-Better Zero Bound** | คุณลักษณะชิดศูนย์ (`Roughness, Flatness, Coplanarity, Tilt`) ที่ `LCL < 0` จะไม่ Valid |\n| **Average Run Length (`ARL`)** | จำนวน Subgroup เฉลี่ยก่อนที่กราฟจะเกิดสัญญาณ (ยิ่ง `ARL₀` สูง False Alarm ยิ่งน้อย) |\n| **OCAP (Out-of-Control Action Plan)** | ขั้นตอนมาตรฐานทันทีเมื่อเกิดจุดหลุดควบคุม: `Verify → Contain → Fix` |\n",
+  "resourcesMarkdownEn": "# Module 5 Quick Reference: Formula Cheat Sheet & Glossary\n\nSummary reference for the **`Resources`** drawer in Module 5 (SPC Concept, Control Limits, Stability & WECO/Nelson Rules)\n\n---\n\n## 1. Control Limits vs Specification Limits (Never Confuse Them!)\n\n| Topic | Control Limits (`UCL / CL / LCL`) | Specification Limits (`USL / LSL`) |\n|---|---|---|\n| **Source** | **Voice of Process (VOP)** from actual machine data | **Voice of Customer (VOC)** from the Drawing |\n| **What It Measures** | Stability of a **Subgroup Statistic** ($\\bar{X}, R$) | Judges **individual parts** (Pass / Fail) |\n| **Width** | $\\bar{\\bar{x}} \\pm 3\\frac{\\sigma}{\\sqrt{n}}$ (narrower than individual parts by $\\sqrt{n}$ times) | `Target ± Tolerance` |\n\n> **2 Golden Rules:**  \n> 1) **Never plot `USL/LSL` in place of `UCL/LCL` on an $\\bar{X}$ Chart**  \n> 2) **Always verify $R$ Chart (variation) stability before reading the $\\bar{X}$ Chart!**\n\n---\n\n## 2. $\\bar{X}$-$R$ Control Limit Formulas & Standard Constants (`AIAG SPC`)\n\n$$\\text{CL}_{\\bar{X}} = \\bar{\\bar{x}}, \\quad \\text{UCL}_{\\bar{X}} = \\bar{\\bar{x}} + A_2\\bar{R}, \\quad \\text{LCL}_{\\bar{X}} = \\bar{\\bar{x}} - A_2\\bar{R}$$\n$$\\text{CL}_R = \\bar{R}, \\quad \\text{UCL}_R = D_4\\bar{R}, \\quad \\text{LCL}_R = D_3\\bar{R}$$\n\n| Subgroup Size ($n$) | $A_2$ | $D_3$ | $D_4$ | $d_2$ (for $\\hat{\\sigma} = \\bar{R}/d_2$) |\n|---|---|---|---|---|\n| `n = 2` | `1.880` | `0` | `3.267` | `1.128` |\n| `n = 3` | `1.023` | `0` | `2.574` | `1.693` |\n| `n = 4` | `0.729` | `0` | `2.282` | `2.059` |\n| **`n = 5`** | **`0.577`** | **`0`** | **`2.114`** | **`2.326`** |\n\n- **Phase I (Establishing Limits):** Collect `20–25` subgroups → compute Trial Limits → remove only points with resolved Assignable Causes → compute Revised Limits  \n- **Phase II (Ongoing Control):** **Freeze Control Limits** (never recalculate daily)\n\n---\n\n## 3. Special Cause Signatures on a Control Chart\n\n| Chart Pattern | Common Shop-Floor Root Cause | Corrective Action |\n|---|---|---|\n| **Sudden Shift** (immediate level jump) | Raw material lot change, shift/setup change, offset adjustment | Check Lot/Setup change log |\n| **Trend** (continuous upward/downward drift) | **Tool Wear**, thermal buildup | Replace/compensate tool on schedule |\n| **Cyclic** (periodic up-and-down wave) | Day–night ambient temperature, equipment cycle/voltage | Control environment / stratify by shift |\n| **Mixture** (hugging upper & lower limits) | Combining 2 machines / 2 cavities on one chart | **Stratify into separate charts** by machine/cavity |\n| **Stratification / Hugging CL** (clustering in ±1σ) | Mixing multiple streams in 1 Subgroup (inflating `R̄`) or **falsified numbers** | Fix Rational Subgroup sampling / audit data |\n| **Sawtooth Zigzag** (rapid up-down alternation) | **Over-Control / Tampering** (adjusting for Noise) | Stop adjusting when inside `UCL/LCL`! |\n\n---\n\n## 4. Detection Rules: Western Electric (1–4) + Nelson Rules & `ARL`\n\n| Rule | Condition | What It Catches / Caution |\n|---|---|---|\n| **WE Rule 1** | **1 point** outside $\\pm 3\\sigma$ (`> UCL` or `< LCL`) | Severe shift — **False Alarm `ARL ≈ 370`** (`0.27%`) |\n| **WE Rule 2** | **2 of 3 points** in **Zone A** or beyond (`> 2σ` same side) | Medium shift (`~2σ`) |\n| **WE Rule 3** | **4 of 5 points** in **Zone B** or beyond (`> 1σ` same side) | Small-to-medium shift (`~1.5σ`) |\n| **Rule 4 (Shift)** | **7 consecutive points** on the **same side of `CL`** (AIAG — primary) · ISQC: **8 points** | Sustained small shift (`~1σ`) |\n| **Nelson Extra** | **6 Trend** (AIAG p.75; ISQC) / **14 alternating** / **15 in Zone C** / **8 outside Zone C** | *Warning:* The **4 WE rules** together have `ARL₀ ≈ 91` (ISQC p.198: 91.25 using 8 points, not 7 points) — **enabling more rules increases False Alarms** |\n\n> This course follows **AIAG** (7 points same side pp.71, 75 · trend 6 p.75) alongside **ISQC pp.196–197** (8 points same side · trend 6) — the two manuals use different counts · Note: AIAG p.71 specifies 7 points up/down, differing from table p.75 specifying trend 6\n\n---\n\n## 5. SPC Rule Selection Strategy: `Mandatory` vs `Optional` & Zero-Bounds\n\n1. **Scope of Rule 1 (`1 point outside control limit`):**\n   - **Standard Mean Chart:** Applies to both `> UCL` and `< LCL`\n   - **Lower-is-Better (near 0) e.g., `Roughness, Flatness, Coplanarity, Tilt`:** If **`LCL < 0`** → **Invalid** (real values cannot be negative); drop `< LCL` and keep **`UCL` only**\n   - **Variation Chart (`R / S` Chart):** Physical minimum is `0`; when **`LCL = 0`** → **no need** to enable a `< LCL` check rule\n2. **Mandatory SPC Rules (required on every Chart):** **`Rule 1` (on valid bounds)** + *(modern era)* **Check `Individual Raw Data` against `Specification Limits (USL/LSL)`**\n3. **Optional SPC Rules (remaining rules):** Enable **at least `1` Rule** based on **`1) Engineering Judgement`** and **`2) Process Characteristic`** (engineers must understand their own process to avoid False Alarms)\n\n---\n\n## 6. Glossary\n\n| Term | Definition |\n|---|---|\n| **Walter A. Shewhart** | Father of Statistical Process Control who invented the Control Chart in 1924 |\n| **Control Limits (`UCL / CL / LCL`)** | Statistical bounds ($\\pm 3\\sigma$ of the subgroup statistic) separating Special Cause from Noise |\n| **Zones A, B, C** | Bands of `2–3σ`, `1–2σ`, and `0–1σ` around the Center Line used for reading Run Rules |\n| **Phase I / Phase II SPC** | Trial/limit-establishing phase (20–25 subgroups) / frozen-limit ongoing monitoring phase |\n| **Statistical Stability** | Stable state free of Special Causes, making future process behavior predictable |\n| **Over-Control / Tampering** | Adjusting a machine for normal variation (Noise), which increases Variance |\n| **Western Electric Rules (WECO)** | Standard 4-rule set (1>3σ, 2/3>2σ, 4/5>1σ, 8 same side) for catching OOC signals |\n| **Mandatory SPC Rules** | Rules required on every chart (`Rule 1` on valid bounds + modern `Raw Data vs Spec Limits`) |\n| **Lower-is-Better Zero Bound** | Near-zero characteristics (`Roughness, Flatness, Coplanarity, Tilt`) where `LCL < 0` is Invalid |\n| **Average Run Length (`ARL`)** | Average number of Subgroups before a chart signals (higher `ARL₀` means fewer False Alarms) |\n| **OCAP (Out-of-Control Action Plan)** | Standard immediate response when an out-of-control point occurs: `Verify → Contain → Fix` |"
 }
