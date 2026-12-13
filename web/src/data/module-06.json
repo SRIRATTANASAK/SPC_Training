@@ -537,7 +537,7 @@
       },
       "prevScreenId": "M6L3-S05",
       "nextScreenId": "M6L4-S02",
-      "markdownEn": "- **Part A — 10 Real Factory Case Studies:** [data/workshop_m6_scenarios_10_cases.csv](../../data/workshop_m6_scenarios_10_cases.csv)\n  - Practice selecting the right Control Chart across 10 real production lines (chemical, CNC, semiconductor Wafer, PCB, motor, incoming inspection, car body paint, Destructive Weld, Multi-spindle, plastic molding) and score `>= 8/10`\n- **Part B — Attribute Inspection Calculation Lab:** [data/workshop_m6_attribute_inspection.csv](../../data/workshop_m6_attribute_inspection.csv)\n  - Analyze 20 Lots of inspection data (`Sample_Size_n` varying from `100–180`, `Defective_Parts`, `Total_Defects`) to calculate **`p` Chart** and **`u` Chart**"
+      "markdownEn": "- **Part A — 10 Real Factory Case Studies:** [data/workshop_m6_scenarios_10_cases.en.csv](../../data/workshop_m6_scenarios_10_cases.en.csv)\n  - Practice selecting the right Control Chart across 10 real production lines (chemical, CNC, semiconductor Wafer, PCB, motor, incoming inspection, car body paint, Destructive Weld, Multi-spindle, plastic molding) and score `>= 8/10`\n- **Part B — Attribute Inspection Calculation Lab:** [data/workshop_m6_attribute_inspection.csv](../../data/workshop_m6_attribute_inspection.csv)\n  - Analyze 20 Lots of inspection data (`Sample_Size_n` varying from `100–180`, `Defective_Parts`, `Total_Defects`) to calculate **`p` Chart** and **`u` Chart**"
     },
     {
       "index": 22,
