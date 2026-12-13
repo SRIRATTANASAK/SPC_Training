@@ -91,6 +91,8 @@ export interface MasterAudioPlayerBarProps {
   onPlayStateChange?: (isPlaying: boolean) => void;
   /** Callback แจ้งภาษาเสียงที่ใช้งานจริง (th / en) และความยาวเสียงไทยอ้างอิง (วินาที) */
   onAudioLangChange?: (lang: 'th' | 'en', thaiDuration: number) => void;
+  /** Callback เมื่อเสียงเล่นจบ (เรียกเมื่อเปิด Auto เท่านั้น หลังหน่วง ~0.6 วินาที) */
+  onEnded?: () => void;
   /** ส่วนแสดงผลฝั่งซ้ายของแถบ Header ด้านบน (เช่น ชื่อหลักสูตร / Breadcrumbs) */
   leftSlot?: React.ReactNode;
   /** ส่วนแสดงผลฝั่งขวาของแถบ Header ด้านบน (เช่น สารบัญ / Resources / Progress) */
@@ -104,7 +106,7 @@ export interface MasterAudioPlayerBarProps {
  * - เล่น / หยุดชั่วคราว (Play/Pause)
  * - ปุ่มปิดเสียง / เปิดเสียง (Mute/Unmute)
  * - ตัวเลือกปรับระดับเสียง (Volume Slider + ปุ่มเพิ่ม-ลด + แสดงผลเปอร์เซ็นต์)
- * - เปิด/ปิด การเล่นเสียงอัตโนมัติ (ไม่มีการเปลี่ยนหน้าหรือสเต็ปเมื่อเสียงจบ)
+ * - เปิด/ปิด การเล่นเสียงอัตโนมัติ (เมื่อเปิด Auto และเสียงจบ จะเรียก onEnded หลังหน่วง ~0.6 วินาที)
  * - ปรับความเร็วเสียง (Speed 1x / 1.25x)
  * - สลับภาษาคำบรรยาย (TH / EN)
  * - เปิด/ปิด แถบคำบรรยาย (CC)
@@ -120,6 +122,7 @@ export const AudioPlayerBar: React.FC<MasterAudioPlayerBarProps> = ({
   onTimeUpdate,
   onPlayStateChange,
   onAudioLangChange,
+  onEnded,
   leftSlot,
   rightSlot,
 }) => {
@@ -141,9 +144,19 @@ export const AudioPlayerBar: React.FC<MasterAudioPlayerBarProps> = ({
   const prevScreenRef = useRef(screenId);
   const activeScreenRef = useRef(screenId);
   const errorCheckAbortRef = useRef<AbortController | null>(null);
+  const endedTimerRef = useRef<number | null>(null);
   const onAudioLangChangeRef = useRef(onAudioLangChange);
+  const onEndedRef = useRef(onEnded);
   onAudioLangChangeRef.current = onAudioLangChange;
+  onEndedRef.current = onEnded;
   activeScreenRef.current = screenId;
+
+  const clearEndedTimer = () => {
+    if (endedTimerRef.current !== null) {
+      window.clearTimeout(endedTimerRef.current);
+      endedTimerRef.current = null;
+    }
+  };
   const [playing, setPlaying] = useState(false);
   const [audioStatus, setAudioStatus] = useState<AudioStatus>(() =>
     voiceover?.audioFile ? 'loading' : 'missing'
@@ -208,6 +221,7 @@ export const AudioPlayerBar: React.FC<MasterAudioPlayerBarProps> = ({
 
   // ฟังก์ชันเริ่มเล่นเสียงอย่างปลอดภัยพร้อมจัดการ Autoplay Policy ของเบราว์เซอร์
   const startPlayback = (audioEl?: HTMLAudioElement | null) => {
+    clearEndedTimer();
     const el = audioEl || audioRef.current;
     if (!el || !voiceover?.audioFile) return;
 
@@ -318,6 +332,11 @@ export const AudioPlayerBar: React.FC<MasterAudioPlayerBarProps> = ({
 
   // จัดการโหลดและเล่นเสียงเมื่อเปลี่ยนหน้าจอ เปลี่ยนภาษา หรือเมื่อ Hydrated สำเร็จ
   useEffect(() => {
+    return () => clearEndedTimer();
+  }, []);
+
+  useEffect(() => {
+    clearEndedTimer();
     if (!hydrated) return;
     playIntentRef.current++;
     dragRef.current.active = false;
@@ -449,6 +468,7 @@ export const AudioPlayerBar: React.FC<MasterAudioPlayerBarProps> = ({
   };
 
   const handleSeekStart = () => {
+    clearEndedTimer();
     if (dragRef.current.active) return;
     if (isPreviewMode) {
       dragRef.current.active = true;
@@ -470,6 +490,7 @@ export const AudioPlayerBar: React.FC<MasterAudioPlayerBarProps> = ({
   };
 
   const handleSeekInput = (val: number) => {
+    clearEndedTimer();
     if (isPreviewMode && previewDuration) {
       const target = Math.max(0, Math.min(previewDuration, val));
       previewBaseTimeRef.current = target;
@@ -499,6 +520,7 @@ export const AudioPlayerBar: React.FC<MasterAudioPlayerBarProps> = ({
   };
 
   const handleSeekEnd = (val: number) => {
+    clearEndedTimer();
     if (isPreviewMode && previewDuration) {
       const target = Math.max(0, Math.min(previewDuration, val));
       const wasPlaying = dragRef.current.wasPlaying;
@@ -548,6 +570,7 @@ export const AudioPlayerBar: React.FC<MasterAudioPlayerBarProps> = ({
   };
 
   const handleSeekStep = (deltaSeconds: number) => {
+    clearEndedTimer();
     if (isPreviewMode && previewDuration) {
       const target = Math.max(0, Math.min(previewDuration, currentTime + deltaSeconds));
       previewBaseTimeRef.current = target;
@@ -567,6 +590,7 @@ export const AudioPlayerBar: React.FC<MasterAudioPlayerBarProps> = ({
   };
 
   const handleRestart = () => {
+    clearEndedTimer();
     if (isPreviewMode && previewDuration) {
       previewBaseTimeRef.current = 0;
       previewStartTsRef.current = performance.now();
@@ -693,6 +717,9 @@ export const AudioPlayerBar: React.FC<MasterAudioPlayerBarProps> = ({
 
   const handleAutoPlayToggle = () => {
     const nextAuto = !autoPlay;
+    if (!nextAuto) {
+      clearEndedTimer();
+    }
     setAutoPlay(nextAuto);
     progressStore.save({ autoPlay: nextAuto });
   };
@@ -701,6 +728,13 @@ export const AudioPlayerBar: React.FC<MasterAudioPlayerBarProps> = ({
     setPlaying(false);
     onPlayStateChange?.(false);
     clearSavedPosition(positionKeyRef.current);
+    clearEndedTimer();
+    if (autoPlay && onEndedRef.current) {
+      endedTimerRef.current = window.setTimeout(() => {
+        endedTimerRef.current = null;
+        onEndedRef.current?.();
+      }, 600);
+    }
   };
 
   const cueRatios = effectiveAudioLang === 'en' ? [] : getAudioCueRatios(screenId, duration);

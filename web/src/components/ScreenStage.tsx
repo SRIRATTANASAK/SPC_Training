@@ -323,6 +323,7 @@ export const ScreenStage: React.FC<Props> = ({ screen, moduleData }) => {
       (screen.assetIds && screen.assetIds.includes('AST-M1-002')),
     [screen.screenId, hasInteractive, screen.assetIds]
   );
+  const autoAdvanceBlocked = hasInteractive || PAUSE_AUTO_ADVANCE_SCREENS.has(screen.screenId);
 
   // Build sub-slides so every view fits comfortably on a single viewport without vertical scrolling
   const slides = useMemo<SlideView[]>(() => {
@@ -543,6 +544,11 @@ export const ScreenStage: React.FC<Props> = ({ screen, moduleData }) => {
         onAudioLangChange={(lang, thDur) => {
           setAudioLang(lang);
           if (thDur > 0) setThaiDuration(thDur);
+        }}
+        onEnded={() => {
+          if (!autoAdvanceBlocked && screen.nextScreenId) {
+            window.location.assign(withBase(`/${moduleSlug}/${screen.nextScreenId}`));
+          }
         }}
         leftSlot={headerLeft}
         rightSlot={headerRight}
