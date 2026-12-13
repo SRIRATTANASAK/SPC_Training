@@ -74,7 +74,8 @@
         "enReference": "Welcome to Module 10, the final capstone! Today we apply everything from Modules 1 through 9 across four real AIAG-based industrial case studies."
       },
       "prevScreenId": null,
-      "nextScreenId": "M10L1-S02"
+      "nextScreenId": "M10L1-S02",
+      "markdownEn": "- **Course Finale (`Modules 1–9` Integration):** Across the past 9 modules, you have built a complete toolkit from **Data & Probability (M1–2) → Hypothesis Testing (M3) → Capability (M4) → SPC Rules (M5) → Chart Selection (M6) → Shop-Floor Control Plan & LPA (M7) → OCAP & RCA (M8) → MSA (M9)**\n- **Module 10 Mission:** Analyze **4 AIAG-standard industrial case studies** using real CSV datasets and make end-to-end engineering decisions!"
     },
     {
       "index": 2,
@@ -96,7 +97,8 @@
         "enReference": "Case 1 covers CNC shaft turning at 30.000 plus or minus 0.050 millimeters, MSA-verified at 6.5 percent GRR, tracked with an X-bar R chart of 20 subgroups."
       },
       "prevScreenId": "M10L1-S01",
-      "nextScreenId": "M10L1-S03"
+      "nextScreenId": "M10L1-S03",
+      "markdownEn": "- **Factory Brief:** CNC shaft turning line (`Shaft OD`) — Spec **`30.000 ± 0.050 mm`** (`LSL = 29.950`, `USL = 30.050`)\n- **MSA Readiness:** Passed Gage R&R with a `0.001 mm` micrometer (`%GRR = 6.5% < 10%`, `ndc = 18`) *(illustrative problem spec — no Case 1 MSA report file in the dataset)*\n- **Sampling Plan:** Collect `n = 5` consecutive parts every 30 minutes (`20 Subgroups = 100 parts`) → use **`X̄-R` Chart** ([data/case1_machining_xbar_r.csv](../../data/case1_machining_xbar_r.csv))"
     },
     {
       "index": 3,
@@ -118,7 +120,8 @@
         "enReference": "Baseline subgroups yield UCL X of 30.0028 and Cpk 8.08, while subgroups 16 through 20 drift steadily above UCL X due to progressive tool wear."
       },
       "prevScreenId": "M10L1-S02",
-      "nextScreenId": "M10L1-S04"
+      "nextScreenId": "M10L1-S04",
+      "markdownEn": "- **Phase I Baseline (`SG-01..15`):**\n  - $\\bar{\\bar{X}} = 30.0000\\text{ mm}$, $\\bar{R} = 0.0048\\text{ mm}$\n  - `UCL_X` $= 30.0000 + 0.577(0.0048) = \\mathbf{30.0028\\text{ mm}}$ | `LCL_X` $= \\mathbf{29.9972\\text{ mm}}$\n  - `UCL_R` $= 2.114(0.0048) = \\mathbf{0.0101\\text{ mm}}$ | `LCL_R = 0`\n  - **Stable-period Capability:** $\\hat{\\sigma}_{\\text{within}} = 0.0048 / 2.326 = 0.00206\\text{ mm}$ → **`Cp = 8.08`, `Cpk = 8.08`**!\n- **What Happens in `SG-16..20`:** The `R` Chart stays stable inside control limits, while `X̄` drifts steadily upward (**Tool Wear Drift**) and breaks above `UCL_X` across `SG-16..20` (`30.0040 → 30.0150 mm`)!"
     },
     {
       "index": 4,
@@ -140,7 +143,8 @@
         "enReference": "Even before breaching USL, violating UCL X triggers OCAP: replace the cutting insert, log the event, and set a preventive tool-life counter."
       },
       "prevScreenId": "M10L1-S03",
-      "nextScreenId": "M10L1-S05"
+      "nextScreenId": "M10L1-S05",
+      "markdownEn": "- **Engineering Decision:**\n  - Even though `30.0150 mm` has not yet breached `USL (30.050)`, `X̄` **has already broken `UCL_X`!** → Follow **OCAP**, replace the cutting `Tool Insert`, log an **Event Log**, and set a preventive **Tool Life Counter** before Subgroup 16!"
     },
     {
       "index": 5,
@@ -162,7 +166,8 @@
         "enReference": "Inspect the out-of-control points on the Case 1 dashboard below and select the proper OCAP action."
       },
       "prevScreenId": "M10L1-S04",
-      "nextScreenId": "M10L1-S06"
+      "nextScreenId": "M10L1-S06",
+      "markdownEn": "- Load `case1_machining_xbar_r.csv` → inspect OOC points on the `X̄-R` Chart, check `Cp/Cpk`, and choose the right OCAP Action (`+15 pts`)"
     },
     {
       "index": 6,
@@ -182,7 +187,8 @@
         "enReference": "Complete two review questions on Case 1 Machining SPC."
       },
       "prevScreenId": "M10L1-S05",
-      "nextScreenId": "M10L2-S01"
+      "nextScreenId": "M10L2-S01",
+      "markdownEn": "- Review 2 questions (`M10-Q001`, `M10-Q008`)"
     },
     {
       "index": 7,
@@ -204,7 +210,8 @@
         "enReference": "Case 2 monitors automated bolt torque at 25.0 plus or minus 3.0 Newton-meters using an I-MR chart for 100 percent single-piece PLC readings."
       },
       "prevScreenId": "M10L1-S06",
-      "nextScreenId": "M10L2-S02"
+      "nextScreenId": "M10L2-S02",
+      "markdownEn": "- **Factory Brief:** Automated screw-fastening station (`Automated Torque Driver`) — Spec **`25.0 ± 3.0 Nm`** (`LSL = 22.0`, `USL = 28.0`)\n- **Why `I-MR` Chart:** The PLC reads every single part (`n = 1`, `25` consecutive points) ([data/case2_assembly_imr_torque.csv](../../data/case2_assembly_imr_torque.csv))"
     },
     {
       "index": 8,
@@ -226,7 +233,8 @@
         "enReference": "After 20 stable readings around 25.01 Newton-meters, points 21 through 25 drop below LCL I at 24.19 with a sharp Moving Range spike."
       },
       "prevScreenId": "M10L2-S01",
-      "nextScreenId": "M10L2-S03"
+      "nextScreenId": "M10L2-S03",
+      "markdownEn": "- **Phase I Baseline (`PT-01..20`):**\n  - $\\bar{I} = 25.01\\text{ Nm}$, $\\overline{MR} = 0.305\\text{ Nm}$\n  - `UCL_I` $= 25.01 + 2.660(0.305) = \\mathbf{25.82\\text{ Nm}}$ | `LCL_I` $= 25.01 - 2.660(0.305) = \\mathbf{24.19\\text{ Nm}}$\n  - `UCL_MR` $= 3.267(0.305) = \\mathbf{1.00\\text{ Nm}}$\n- **OOC Signal (`PT-21..25`):** Torque drops to **`22.4 – 22.8 Nm`, below `LCL_I (24.19)`** for `5` consecutive points! (And `MR` at the transition `PT-21` spikes to `2.30 > 1.00`)"
     },
     {
       "index": 9,
@@ -248,7 +256,8 @@
         "enReference": "Control limits caught the worn driver clutch before breaching LSL 22.0—replace the clutch and enable a PLC auto-interlock at LCL I."
       },
       "prevScreenId": "M10L2-S02",
-      "nextScreenId": "M10L2-S04"
+      "nextScreenId": "M10L2-S04",
+      "markdownEn": "- **Key Observation:** `22.4 Nm` **has not yet breached `LSL (22.0)`** — without SPC, the line would keep shipping parts until screws loosen!\n- **Fix (illustrative case study):** Likely root cause is **worn driver Clutch** → replace Clutch assembly + enable **PLC Auto-Interlock** to stop the line immediately below `LCL_I` *(CSV data does not record root cause, so confirm on the floor)*"
     },
     {
       "index": 10,
@@ -270,7 +279,8 @@
         "enReference": "Analyze the Case 2 I-MR dashboard below and activate the PLC interlock."
       },
       "prevScreenId": "M10L2-S03",
-      "nextScreenId": "M10L2-S05"
+      "nextScreenId": "M10L2-S05",
+      "markdownEn": "- Load `case2_assembly_imr_torque.csv` → pinpoint OOC points on the `I` & `MR` Charts and trigger PLC Interlock (`+15 pts`)"
     },
     {
       "index": 11,
@@ -290,7 +300,8 @@
         "enReference": "Answer two review questions on Case 2 Assembly Torque SPC."
       },
       "prevScreenId": "M10L2-S04",
-      "nextScreenId": "M10L3-S01"
+      "nextScreenId": "M10L3-S01",
+      "markdownEn": "- Review 2 questions (`M10-Q016`, `M10-Q023`)"
     },
     {
       "index": 12,
@@ -312,7 +323,8 @@
         "enReference": "Case 3 monitors 20 varying-size lots totaling 2,835 units using a p chart for defective units and a u chart for defects per unit."
       },
       "prevScreenId": "M10L2-S05",
-      "nextScreenId": "M10L3-S02"
+      "nextScreenId": "M10L3-S02",
+      "markdownEn": "- **Factory Brief:** Inspect **`20 Lots` (`∑n = 2,835` parts)** with varying Lot sizes (`n_i = 100–180` parts) ([data/case3_defect_p_u_chart.csv](../../data/case3_defect_p_u_chart.csv))\n  - **`p` Chart:** Tracks the proportion of **Defective Units** per Lot\n  - **`u` Chart:** Tracks average **Total Defects per Unit** per Lot"
     },
     {
       "index": 13,
@@ -334,7 +346,8 @@
         "enReference": "With staircase control limits adjusting to each lot size, LOT-13 triggers an OOC signal on the p chart while LOT-17 triggers an OOC signal on the u chart."
       },
       "prevScreenId": "M10L3-S01",
-      "nextScreenId": "M10L3-S03"
+      "nextScreenId": "M10L3-S03",
+      "markdownEn": "- **Overall Averages:** $\\bar{p} = \\mathbf{0.0282}$ (`2.82%`), $\\bar{u} = \\mathbf{0.0519}$ defects/unit *(`LOT-13` uses `Total_Defects = 14` as illustrative data)*\n- **Staircase Limits:** Control limits change with each Lot's $n_i$!\n- **OOC Detection Results:**\n  - **`LOT-13` (`n = 160`):** `14` defective units → $p = 0.0875 > \\text{UCL}_p (0.0675)$ (**`OOC on p Chart`**)\n  - **`LOT-17` (`n = 120`):** `18` defects (across `3` defective units) → $u = 0.1500 > \\text{UCL}_u (0.1142)$ (**`OOC on u Chart`**)"
     },
     {
       "index": 14,
@@ -356,7 +369,8 @@
         "enReference": "LOT-17 had only 3 defective units but 18 total scratches—proving why pairing p and u charts catches surface defect spikes early."
       },
       "prevScreenId": "M10L3-S02",
-      "nextScreenId": "M10L3-S04"
+      "nextScreenId": "M10L3-S04",
+      "markdownEn": "- **Key Insight:** At `LOT-17`, only `3` parts are defective (`p = 0.0250` normal!), yet those `3` parts carry `18` total defects (defect types unspecified in dataset), triggering an immediate **`u` Chart alarm!** → Separating `Defective` from `Defect` catches high defect-per-unit issues faster than a `p` Chart alone"
     },
     {
       "index": 15,
@@ -378,7 +392,8 @@
         "enReference": "Switch between the p and u charts below to flag LOT-13 and LOT-17."
       },
       "prevScreenId": "M10L3-S03",
-      "nextScreenId": "M10L3-S05"
+      "nextScreenId": "M10L3-S05",
+      "markdownEn": "- Load `case3_defect_p_u_chart.csv` → toggle between `p Chart` and `u Chart` to catch `LOT-13` and `LOT-17` (`+15 pts`)"
     },
     {
       "index": 16,
@@ -398,7 +413,8 @@
         "enReference": "Complete two review questions on Case 3 Attribute Defect Monitoring."
       },
       "prevScreenId": "M10L3-S04",
-      "nextScreenId": "M10L4-S01"
+      "nextScreenId": "M10L4-S01",
+      "markdownEn": "- Review 2 questions (`M10-Q031`, `M10-Q038`)"
     },
     {
       "index": 17,
@@ -420,7 +436,8 @@
         "enReference": "Case 4 evaluates a 100-piece PPAP Initial Process Study for Bracket Width at 50.000 plus or minus 0.100 millimeters."
       },
       "prevScreenId": "M10L3-S05",
-      "nextScreenId": "M10L4-S02"
+      "nextScreenId": "M10L4-S02",
+      "markdownEn": "- **Factory Brief:** Pre-shipment production trial (**PPAP Initial Process Study / Run-at-Rate**) for `Bracket Width` — Spec **`50.000 ± 0.100 mm`** (`LSL = 49.900`, `USL = 50.100`), collecting `20 Subgroups × 5 = 100` parts ([data/case4_ppap_release_ppk.csv](../../data/case4_ppap_release_ppk.csv))"
     },
     {
       "index": 18,
@@ -442,7 +459,8 @@
         "enReference": "Before calculating Cpk, verify all three prerequisite gates: MSA under 10 percent, zero out-of-control points, and normality."
       },
       "prevScreenId": "M10L4-S01",
-      "nextScreenId": "M10L4-S03"
+      "nextScreenId": "M10L4-S03",
+      "markdownEn": "- Before calculating $C_{pk}$ and making a release decision, **3 mandatory gates** must pass:\n  1. **MSA Gate:** `%GRR < 10%` (passed per separate MSA report — no MSA report file in Case 4 dataset)\n  2. **Stability Gate:** All `20` subgroups on the `X̄-R` Chart must have **`0` OOC** (Pass!)\n  3. **Normality Gate:** The `100` parts are approximately normal (Skew ≈ −0.13, Kurtosis ≈ 0.25) — *no formal normality test included in dataset*"
     },
     {
       "index": 19,
@@ -464,7 +482,8 @@
         "enReference": "With a mean of 50.0019 and a within-subgroup sigma of 0.01338, Cpk equals 2.44, meeting the automotive limit of at least 1.67, so the study can be submitted for PPAP approval."
       },
       "prevScreenId": "M10L4-S02",
-      "nextScreenId": "M10L4-S04"
+      "nextScreenId": "M10L4-S04",
+      "markdownEn": "- **Calculations from `100` Parts:**\n  - $\\bar{X} = \\mathbf{50.0019\\text{ mm}}$, $\\bar{R} = \\mathbf{0.031125\\text{ mm}}$, $\\hat{\\sigma}_{\\text{within}} = \\bar{R}/2.326 = \\mathbf{0.01338\\text{ mm}}$\n  - $C_{pu} = \\frac{50.100 - 50.0019}{3 \\times 0.01338} = 2.44$, $\\quad C_{pl} = \\frac{50.0019 - 49.900}{3 \\times 0.01338} = 2.54$\n  - Evaluated against **Plant Target: AIAG $\\ge 1.67$**: **$C_{pk} = \\mathbf{2.44} \\ge 1.67$** → **passes Cpk criterion**, and after passing Gates 1–3, submit for PPAP Release approval · once approved, start production and monitor $C_{pk}$ against the same target per Control Plan\n  - Reference note (not used for automotive release): using overall dataset SD (`0.01322 mm`), which combines within- and between-subgroup variation, gives `2.47`, close to $C_{pk} = 2.44$"
     },
     {
       "index": 20,
@@ -486,7 +505,8 @@
         "enReference": "Verify the three gates and submit for PPAP approval in the Capstone Console below."
       },
       "prevScreenId": "M10L4-S03",
-      "nextScreenId": "M10L4-S05"
+      "nextScreenId": "M10L4-S05",
+      "markdownEn": "- Load `case4_ppap_release_ppk.csv` → verify all 3 Gates, confirm `Cpk = 2.44`, and submit for **PPAP Release** approval (`+15 pts`)"
     },
     {
       "index": 21,
@@ -508,7 +528,8 @@
         "enReference": "Congratulations! You have mastered the complete 10-module SPC playbook from foundational statistics and MSA to real-world industrial deployment."
       },
       "prevScreenId": "M10L4-S04",
-      "nextScreenId": "M10L4-S06"
+      "nextScreenId": "M10L4-S06",
+      "markdownEn": "- Congratulations! You have connected all **10 Modules** from statistical foundations (`M1–M3`) → Capability (`M4`) → SPC Rules & Chart Selection (`M5–M6`) → Shop-Floor Deployment & LPA (`M7`) → Problem Solving (`M8`) → MSA (`M9`) → **4 AIAG Industrial Cases (`M10`)**!"
     },
     {
       "index": 22,
@@ -528,7 +549,8 @@
         "enReference": "Answer two review questions on Case 4 PPAP Release."
       },
       "prevScreenId": "M10L4-S05",
-      "nextScreenId": "M10L4-S07"
+      "nextScreenId": "M10L4-S07",
+      "markdownEn": "- Review 2 questions (`M10-Q046`, `M10-Q052`)"
     },
     {
       "index": 23,
@@ -550,7 +572,8 @@
         "enReference": "Before the final exam, review four cases: X-bar R, I-MR, p and u, and Cpk."
       },
       "prevScreenId": "M10L4-S06",
-      "nextScreenId": "M10L4-S08"
+      "nextScreenId": "M10L4-S08",
+      "markdownEn": "- Download [08_cheatsheet_and_glossary.md](../../data/08_cheatsheet_and_glossary_m10.md) and review all 4 Cases' formulas before entering the Final Exam"
     },
     {
       "index": 24,
@@ -572,7 +595,8 @@
         "enReference": "Begin the 20-question Module 10 Final Assessment. Score at least 80 percent to earn your course completion certificate!"
       },
       "prevScreenId": "M10L4-S07",
-      "nextScreenId": null
+      "nextScreenId": null,
+      "markdownEn": "- Module 10 Final Assessment: **20 randomized questions by lesson (`M10-Q001`–`M10-Q060`)** — passing score **`>= 80%` (`16/20`)** to earn your **Certificate of Completion (SPC & Manufacturing Statistics)**!"
     }
   ],
   "questions": [
@@ -590,7 +614,15 @@
         "D": "เพื่อเปลี่ยน Spec Drawing"
       },
       "correct": "B",
-      "explanation": "กฎทอง MSA Before SPC จาก Module 9"
+      "explanation": "กฎทอง MSA Before SPC จาก Module 9",
+      "questionEn": "In **Case 1 (CNC Shaft Turning)**, why must we verify **`%GRR = 6.5% < 10%`** before collecting `X̄-R` Chart data?",
+      "choicesEn": {
+        "A": "To reduce gage price",
+        "B": "**To ensure measurement system variation does not contaminate and distort Control Limits and `Cpk`**",
+        "C": "To increase Spindle speed",
+        "D": "To change the drawing Spec"
+      },
+      "explanationEn": "Golden rule from Module 9: MSA Before SPC."
     },
     {
       "id": "M10-Q002",
@@ -606,7 +638,15 @@
         "D": "เพราะเป็นข้อมูลนับจำนวนตำหนิ"
       },
       "correct": "B",
-      "explanation": "`n = 2..10` Variable Data ใช้ `X̄-R`"
+      "explanation": "`n = 2..10` Variable Data ใช้ `X̄-R`",
+      "questionEn": "In **Case 1**, **`n = 5` consecutive parts are sampled every 30 minutes**. Why is an **`X̄-R` Chart** chosen?",
+      "choicesEn": {
+        "A": "Because `n = 1`",
+        "B": "**Because the data is continuous Variable Data and subgroup size `n = 5` is in `2–10`, where `X̄-R` is simple and accurate**",
+        "C": "Because `n > 10`",
+        "D": "Because it is defect count data"
+      },
+      "explanationEn": "`n = 2..10` Variable Data uses `X̄-R`."
     },
     {
       "id": "M10-Q003",
@@ -622,7 +662,15 @@
         "D": "`30.1000` และ `29.9000`"
       },
       "correct": "B",
-      "explanation": "$30.0000 \\pm 0.577(0.0048)$"
+      "explanation": "$30.0000 \\pm 0.577(0.0048)$",
+      "questionEn": "From stable baseline `SG-01..15` in **Case 1** ($\\bar{\\bar{X}} = 30.0000$, $\\bar{R} = 0.0048$, $n=5$), what are **`UCL_X`** and **`LCL_X`**?",
+      "choicesEn": {
+        "A": "`30.0500` and `29.9500`",
+        "B": "**`30.0028` and `29.9972` mm**",
+        "C": "`30.0101` and `0`",
+        "D": "`30.1000` and `29.9000`"
+      },
+      "explanationEn": "$30.0000 \\pm 0.577(0.0048)$."
     },
     {
       "id": "M10-Q004",
@@ -638,7 +686,15 @@
         "D": "ไฟโรงงานดับ"
       },
       "correct": "B",
-      "explanation": "`R` นิ่ง + `X̄` ไหลทางเดียว = Tool Wear คลาสสิก"
+      "explanation": "`R` นิ่ง + `X̄` ไหลทางเดียว = Tool Wear คลาสสิก",
+      "questionEn": "In **Case 1** during `SG-16..20`, the **`R` Chart stays inside control limits while `X̄` drifts steadily upward above `UCL_X`**. What does this indicate?",
+      "choicesEn": {
+        "A": "Broken gage",
+        "B": "**Cutting tool wear (Tool Wear Drift) increasing shaft diameter while within-subgroup spread remains normal**",
+        "C": "Operators changed shifts",
+        "D": "Plant power outage"
+      },
+      "explanationEn": "Stable `R` + one-way `X̄` drift = classic Tool Wear."
     },
     {
       "id": "M10-Q005",
@@ -654,7 +710,15 @@
         "D": "ลบ `SG-20` ทิ้ง"
       },
       "correct": "B",
-      "explanation": "Control Limit เตือนก่อนเกิดของเสียจริง"
+      "explanation": "Control Limit เตือนก่อนเกิดของเสียจริง",
+      "questionEn": "At `SG-20` in **Case 1**, `X̄ = 30.0150 mm` has **not yet breached `USL (30.050)`**. What should the engineer do?",
+      "choicesEn": {
+        "A": "Keep running until it breaches `USL`",
+        "B": "**Follow OCAP and stop to replace the cutting insert immediately because `X̄` has already broken `UCL_X (30.0028)`!**",
+        "C": "Widen `UCL_X`",
+        "D": "Delete `SG-20`"
+      },
+      "explanationEn": "Control Limits warn before actual defects occur."
     },
     {
       "id": "M10-Q006",
@@ -670,7 +734,15 @@
         "D": "ลด `n` เหลือ 1"
       },
       "correct": "B",
-      "explanation": "Event Log ช่วยอธิบายการกระโดดกลับเข้า `CL`"
+      "explanation": "Event Log ช่วยอธิบายการกระโดดกลับเข้า `CL`",
+      "questionEn": "After replacing the cutting insert in **Case 1**, what must the Operator do on the Control Chart immediately?",
+      "choicesEn": {
+        "A": "Log nothing",
+        "B": "**Record an Event Log (\"Tool Insert Replaced\") at that timestamp and collect a Confirmation Subgroup**",
+        "C": "Switch to a `p Chart`",
+        "D": "Reduce `n` to 1"
+      },
+      "explanationEn": "Event Log explains the jump back to `CL`."
     },
     {
       "id": "M10-Q007",
@@ -686,7 +758,15 @@
         "D": "เพิ่ม `USL`"
       },
       "correct": "B",
-      "explanation": "ป้องกันไม่ให้เกิด OOC ซ้ำ"
+      "explanation": "ป้องกันไม่ให้เกิด OOC ซ้ำ",
+      "questionEn": "What is the best long-term preventive action (**Systemic Prevention**) for **Case 1**?",
+      "choicesEn": {
+        "A": "Reprimand the operator",
+        "B": "**Set a Tool Life Counter to replace inserts preventively before wear occurs (e.g., before Subgroup 16)**",
+        "C": "Stop the machine every 5 minutes",
+        "D": "Increase `USL`"
+      },
+      "explanationEn": "Prevents repeat OOC events."
     },
     {
       "id": "M10-Q008",
@@ -702,7 +782,15 @@
         "D": "-"
       },
       "correct": "A",
-      "explanation": "เมื่อ Process Centered, $C_{pk} = C_p$"
+      "explanation": "เมื่อ Process Centered, $C_{pk} = C_p$",
+      "questionEn": "In **Case 1**, `Cp = 8.08` and `Cpk = 8.08` during `SG-01..15` are equal because $\\bar{\\bar{X}} = 30.0000$ is centered right on Target.",
+      "choicesEn": {
+        "A": "**True**",
+        "B": "False",
+        "C": "-",
+        "D": "-"
+      },
+      "explanationEn": "When a process is centered, $C_{pk} = C_p$."
     },
     {
       "id": "M10-Q009",
@@ -718,7 +806,15 @@
         "D": "$E_2 = 2.660$"
       },
       "correct": "B",
-      "explanation": "ค่ามาตรฐานสำหรับ `n = 5`"
+      "explanation": "ค่ามาตรฐานสำหรับ `n = 5`",
+      "questionEn": "What are the constants $A_2$ and $D_4$ for `n = 5` in **Case 1**?",
+      "choicesEn": {
+        "A": "$A_2 = 1.023, D_4 = 2.574$",
+        "B": "**$A_2 = 0.577, D_4 = 2.114$**",
+        "C": "$A_2 = 0.729, D_4 = 2.282$",
+        "D": "$E_2 = 2.660$"
+      },
+      "explanationEn": "Standard constants for `n = 5`."
     },
     {
       "id": "M10-Q010",
@@ -734,7 +830,15 @@
         "D": "ไม่มีผล"
       },
       "correct": "B",
-      "explanation": "ผิดหลัก Rational Subgroup"
+      "explanation": "ผิดหลัก Rational Subgroup",
+      "questionEn": "In **Case 1**, if an operator spaces out 1 part per hour (`08:10, 08:25, 08:40...`) instead of picking 5 consecutive parts, what goes wrong?",
+      "choicesEn": {
+        "A": "Chart becomes more accurate",
+        "B": "**Hour-to-hour Tool Wear leaks into `R`, widening `UCL_X` and hiding the tool wear**",
+        "C": "`Cpk` increases",
+        "D": "No effect"
+      },
+      "explanationEn": "Violates the Rational Subgroup principle."
     },
     {
       "id": "M10-Q011",
@@ -750,7 +854,15 @@
         "D": "`300` ชิ้น"
       },
       "correct": "B",
-      "explanation": "$120 \\times (30/60) = 60$ ชิ้น"
+      "explanation": "$120 \\times (30/60) = 60$ ชิ้น",
+      "questionEn": "If the CNC turning line runs `120 pcs/hr` and is sampled every `30 min`, what is the maximum **Containment Risk**?",
+      "choicesEn": {
+        "A": "`120` parts",
+        "B": "**`60` parts**",
+        "C": "`30` parts",
+        "D": "`300` parts"
+      },
+      "explanationEn": "$120 \\times (30/60) = 60$ parts."
     },
     {
       "id": "M10-Q012",
@@ -766,7 +878,15 @@
         "D": "ไม่มีกฎใดแจ้งเตือนจนกว่าจะมีชิ้นงานเกิน `USL`"
       },
       "correct": "B",
-      "explanation": "`SG-16` เกิน `UCL` ทันที ส่วนชุดที่เพิ่มต่อเนื่องเริ่มที่ `SG-15` จึงครบ 6 จุดที่ `SG-20` ช้ากว่า 4 กลุ่ม · เคสนี้ Trend rule ไม่ได้ช่วยให้รู้เร็วขึ้น และการเปิดกฎเสริมมีต้นทุนเรื่อง False Alarm"
+      "explanation": "`SG-16` เกิน `UCL` ทันที ส่วนชุดที่เพิ่มต่อเนื่องเริ่มที่ `SG-15` จึงครบ 6 จุดที่ `SG-20` ช้ากว่า 4 กลุ่ม · เคสนี้ Trend rule ไม่ได้ช่วยให้รู้เร็วขึ้น และการเปิดกฎเสริมมีต้นทุนเรื่อง False Alarm",
+      "questionEn": "In **Case 1**, comparing **Rule 1** (1 point outside control limits) vs **Trend rule** (6 consecutive increasing points) on the X̄ chart with `SG-14 = 30.0002`, `SG-15 = 30.0000`, `SG-16 = 30.0040`, `SG-17 = 30.0060`, `SG-18 = 30.0080`, `SG-19 = 30.0110`, `SG-20 = 30.0150` and `UCL_X = 30.0028`, which is correct?",
+      "choicesEn": {
+        "A": "Trend rule alerts at `SG-16` before Rule 1",
+        "B": "**Rule 1 alerts first at `SG-16`, while Trend rule completes 6 points at `SG-20`**",
+        "C": "Both rules alert together at `SG-20`",
+        "D": "Neither rule alerts until parts exceed `USL`"
+      },
+      "explanationEn": "`SG-16` exceeds `UCL` immediately, while the increasing run starts at `SG-15` and reaches 6 points at `SG-20` (4 subgroups later) · here Trend rule does not give earlier warning, and enabling optional rules carries a False Alarm cost."
     },
     {
       "id": "M10-Q013",
@@ -782,7 +902,15 @@
         "D": "$\\bar{R}^2$"
       },
       "correct": "B",
-      "explanation": "$\\hat{\\sigma}_{\\text{within}} = \\bar{R}/d_2$"
+      "explanation": "$\\hat{\\sigma}_{\\text{within}} = \\bar{R}/d_2$",
+      "questionEn": "Which formula calculates $\\hat{\\sigma}_{\\text{within}}$ from $\\bar{R}$ for `n = 5` ($d_2 = 2.326$)?",
+      "choicesEn": {
+        "A": "$\\bar{R} \\times 2.326$",
+        "B": "**$\\bar{R} / 2.326$**",
+        "C": "$\\bar{R} + 2.326$",
+        "D": "$\\bar{R}^2$"
+      },
+      "explanationEn": "$\\hat{\\sigma}_{\\text{within}} = \\bar{R}/d_2$."
     },
     {
       "id": "M10-Q014",
@@ -798,7 +926,15 @@
         "D": "ไม่มีเหตุผล"
       },
       "correct": "B",
-      "explanation": "กฎเหล็กการอ่าน Control Chart"
+      "explanation": "กฎเหล็กการอ่าน Control Chart",
+      "questionEn": "Why must **Case 1** always read the **`R` Chart before the `X̄` Chart**?",
+      "choicesEn": {
+        "A": "Because `R` is on top",
+        "B": "**Because if `R` is unstable, `UCL_X/LCL_X` calculated from $\\bar{R}$ cannot be trusted**",
+        "C": "Because `R` is harder to calculate",
+        "D": "No reason"
+      },
+      "explanationEn": "Golden rule of reading Control Charts."
     },
     {
       "id": "M10-Q015",
@@ -814,7 +950,15 @@
         "D": "ไม่ต้องทำ MSA"
       },
       "correct": "B",
-      "explanation": "ใน Case 1 `R` ยังอยู่ในเส้น แต่ `X̄` หลุด `UCL` ตั้งแต่ `SG-16` ขณะที่ค่ารายชิ้นยังไม่เกิน `USL` เส้นควบคุมจึงให้โอกาสแก้ก่อนเกิดของเสีย (Tool Life Counter เป็นมาตรการป้องกันที่ต้องติดตามผล)"
+      "explanation": "ใน Case 1 `R` ยังอยู่ในเส้น แต่ `X̄` หลุด `UCL` ตั้งแต่ `SG-16` ขณะที่ค่ารายชิ้นยังไม่เกิน `USL` เส้นควบคุมจึงให้โอกาสแก้ก่อนเกิดของเสีย (Tool Life Counter เป็นมาตรการป้องกันที่ต้องติดตามผล)",
+      "questionEn": "Which statement best summarizes the lesson from **Case 1**?",
+      "choicesEn": {
+        "A": "Wait until parts breach Spec before changing inserts",
+        "B": "**Use `X̄-R` (read `R` first); when `X̄` breaks `UCL`, execute OCAP immediately even if still in Spec, and use findings to set a Tool Life Counter**",
+        "C": "Use `p Chart` instead",
+        "D": "Skip MSA"
+      },
+      "explanationEn": "In Case 1, `R` stays in control while `X̄` breaks `UCL` at `SG-16` before individual parts exceed `USL`, giving a chance to act before defects occur (Tool Life Counter is a preventive action to monitor)."
     },
     {
       "id": "M10-Q016",
@@ -830,7 +974,15 @@
         "D": "เพราะ `n = 20`"
       },
       "correct": "B",
-      "explanation": "`n = 1` Continuous Data ใช้ `I-MR`"
+      "explanation": "`n = 1` Continuous Data ใช้ `I-MR`",
+      "questionEn": "In **Case 2 (Automated Bolt Torque)**, why is an **`I-MR` Chart** chosen?",
+      "choicesEn": {
+        "A": "Because `n = 5`",
+        "B": "**Because the PLC reads torque on 100% of parts (`n = 1` per 1 observation)**",
+        "C": "Because it is defect count data",
+        "D": "Because `n = 20`"
+      },
+      "explanationEn": "`n = 1` Continuous Data uses `I-MR`."
     },
     {
       "id": "M10-Q017",
@@ -846,7 +998,15 @@
         "D": "`1.00 Nm`"
       },
       "correct": "B",
-      "explanation": "$25.01 - 2.660(0.305) = 24.19$"
+      "explanation": "$25.01 - 2.660(0.305) = 24.19$",
+      "questionEn": "From stable baseline `PT-01..20` in **Case 2** ($\\bar{I} = 25.01$, $\\overline{MR} = 0.305$), what is **`LCL_I`**?",
+      "choicesEn": {
+        "A": "`22.00 Nm`",
+        "B": "**`24.19 Nm`**",
+        "C": "`25.82 Nm`",
+        "D": "`1.00 Nm`"
+      },
+      "explanationEn": "$25.01 - 2.660(0.305) = 24.19$."
     },
     {
       "id": "M10-Q018",
@@ -862,7 +1022,15 @@
         "D": "ข้อมูลหาย"
       },
       "correct": "B",
-      "explanation": "ชี้ถึง Sudden Step Shift ลงด้านล่าง"
+      "explanation": "ชี้ถึง Sudden Step Shift ลงด้านล่าง",
+      "questionEn": "In **Case 2**, what happens at points **`PT-21` to `PT-25`**?",
+      "choicesEn": {
+        "A": "Torque spikes above `USL`",
+        "B": "**Torque drops to `22.4–22.8 Nm`, below `LCL_I (24.19)` for 5 consecutive points, and `MR` spikes above `UCL_MR (1.00)`**",
+        "C": "Chart stays normal",
+        "D": "Data is missing"
+      },
+      "explanationEn": "Indicates a Sudden Step Shift downward."
     },
     {
       "id": "M10-Q019",
@@ -878,7 +1046,15 @@
         "D": "เพื่อเปลี่ยน Spec"
       },
       "correct": "B",
-      "explanation": "Control Limit เตือนภัยก่อนเกิด Defect"
+      "explanation": "Control Limit เตือนภัยก่อนเกิด Defect",
+      "questionEn": "Points `PT-21..25` (`22.4–22.8 Nm`) **have not yet breached `LSL (22.0 Nm)`** — why must we stop the line immediately?",
+      "choicesEn": {
+        "A": "To save electricity",
+        "B": "**Because readings broke `LCL_I`, showing the driver Clutch is slipping/wearing; continuing risks breaching `LSL` and loose screws**",
+        "C": "Because it is break time",
+        "D": "To change Spec"
+      },
+      "explanationEn": "Control Limits warn before defects occur."
     },
     {
       "id": "M10-Q020",
@@ -894,7 +1070,15 @@
         "D": "ตรวจวันละ 1 ชิ้น"
       },
       "correct": "B",
-      "explanation": "Preventive Engineering Control"
+      "explanation": "Preventive Engineering Control",
+      "questionEn": "What is the best **Poka-Yoke** for **Case 2** to prevent under-torqued screws from reaching the next station?",
+      "choicesEn": {
+        "A": "Post a warning sign",
+        "B": "**Enable PLC Auto-Interlock to stop the line automatically whenever torque falls below `LCL_I`**",
+        "C": "Have operators memorize values",
+        "D": "Inspect 1 part per day"
+      },
+      "explanationEn": "Preventive Engineering Control."
     },
     {
       "id": "M10-Q021",
@@ -910,7 +1094,15 @@
         "D": "$K_1 = 0.5908$"
       },
       "correct": "B",
-      "explanation": "ค่าคงที่มาตรฐาน `I-MR`"
+      "explanation": "ค่าคงที่มาตรฐาน `I-MR`",
+      "questionEn": "What are the constants $E_2$ and $D_4$ (for `n = 2` Moving Range) in an `I-MR` Chart?",
+      "choicesEn": {
+        "A": "$A_2 = 0.577, D_4 = 2.114$",
+        "B": "**$E_2 = 2.660, D_4 = 3.267$**",
+        "C": "$B_3 = 0, B_4 = 1.572$",
+        "D": "$K_1 = 0.5908$"
+      },
+      "explanationEn": "Standard `I-MR` constants."
     },
     {
       "id": "M10-Q022",
@@ -926,7 +1118,15 @@
         "D": "ส่วนเบี่ยงเบนมาตรฐาน"
       },
       "correct": "B",
-      "explanation": "Moving Range ใช้วัดความแกว่งช็อตต่อช็อต"
+      "explanation": "Moving Range ใช้วัดความแกว่งช็อตต่อช็อต",
+      "questionEn": "How is **`MR` (Moving Range)** calculated in **Case 2**?",
+      "choicesEn": {
+        "A": "Max minus min of all 25 parts",
+        "B": "**Absolute difference between 2 consecutive points ($\\lvert I_i - I_{i-1} \\rvert$)**",
+        "C": "Mean multiplied by 3",
+        "D": "Standard deviation"
+      },
+      "explanationEn": "Moving Range measures shot-to-shot variation."
     },
     {
       "id": "M10-Q023",
@@ -942,7 +1142,15 @@
         "D": "-"
       },
       "correct": "A",
-      "explanation": "ไม่มี Central Limit Theorem ช่วยปรับให้ Normal"
+      "explanation": "ไม่มี Central Limit Theorem ช่วยปรับให้ Normal",
+      "questionEn": "An `I-MR` Chart is more sensitive to non-normal distributions than an $\\bar{X}$-$R$ Chart because it does not average into subgroups.",
+      "choicesEn": {
+        "A": "**True**",
+        "B": "False",
+        "C": "-",
+        "D": "-"
+      },
+      "explanationEn": "No Central Limit Theorem smoothing."
     },
     {
       "id": "M10-Q024",
@@ -958,7 +1166,15 @@
         "D": "คีย์เลขผิด"
       },
       "correct": "B",
-      "explanation": "Step Shift มักทำให้ `MR` กระโดดแค่จุดรอยต่อ"
+      "explanation": "Step Shift มักทำให้ `MR` กระโดดแค่จุดรอยต่อ",
+      "questionEn": "In **Case 2**, **`PT-21`** causes `MR` to spike to `2.30 > 1.00`, yet at `PT-22..25` `MR` returns to small values. Why?",
+      "choicesEn": {
+        "A": "The machine fixed itself",
+        "B": "**Because `PT-21` is the transition of the Step Shift from 25.1 down to 22.8, while `PT-22..25` stay clustered around 22.6**",
+        "C": "Broken gage",
+        "D": "Typo in data entry"
+      },
+      "explanationEn": "A Step Shift typically spikes `MR` only at the transition point."
     },
     {
       "id": "M10-Q025",
@@ -974,7 +1190,15 @@
         "D": "เป็น 0 เสมอ"
       },
       "correct": "B",
-      "explanation": "Two-sided specification around 25.0 Nm"
+      "explanation": "Two-sided specification around 25.0 Nm",
+      "questionEn": "In **Case 2**, if `LCL_I` is calculated as `24.19 Nm`, can `LCL_I < 0` happen here?",
+      "choicesEn": {
+        "A": "Always",
+        "B": "**Not in this case (24.19 > 0), and bolt torque has a two-sided Target at 25.0 Nm**",
+        "C": "Yes if `n=100`",
+        "D": "Always 0"
+      },
+      "explanationEn": "Two-sided specification around 25.0 Nm."
     },
     {
       "id": "M10-Q026",
@@ -990,7 +1214,15 @@
         "D": "`100` ชิ้น"
       },
       "correct": "B",
-      "explanation": "100% Inline Inspection ลด Containment เหลือ 1 ชิ้น"
+      "explanation": "100% Inline Inspection ลด Containment เหลือ 1 ชิ้น",
+      "questionEn": "When the PLC Interlock stops the line at `PT-21`, how many parts must be quarantined (**Containment**)?",
+      "choicesEn": {
+        "A": "`1,200` parts",
+        "B": "**`1` part (Single-Piece Containment) because 100% of parts are inspected!**",
+        "C": "`500` parts",
+        "D": "`100` parts"
+      },
+      "explanationEn": "100% Inline Inspection shrinks Containment to 1 part."
     },
     {
       "id": "M10-Q027",
@@ -1006,7 +1238,15 @@
         "D": "ลบกราฟเก่า"
       },
       "correct": "B",
-      "explanation": "ยืนยันความพร้อมหลังซ่อม"
+      "explanation": "ยืนยันความพร้อมหลังซ่อม",
+      "questionEn": "After replacing the driver Clutch in **Case 2**, what should be done before releasing the line to production?",
+      "choicesEn": {
+        "A": "Run production immediately",
+        "B": "**Run a Verification fastening test and confirm the PLC Interlock works properly**",
+        "C": "Disable PLC Interlock",
+        "D": "Delete old charts"
+      },
+      "explanationEn": "Verify readiness after repair."
     },
     {
       "id": "M10-Q028",
@@ -1022,7 +1262,15 @@
         "D": "ตรวจ Go/No-Go 100 ชิ้น"
       },
       "correct": "B",
-      "explanation": "`n = 1` Continuous Data"
+      "explanation": "`n = 1` Continuous Data",
+      "questionEn": "Which other example fits an **`I-MR` Chart** like **Case 2**?",
+      "choicesEn": {
+        "A": "Sampling 5 shafts/hr",
+        "B": "**Oven temperature per Batch, expensive destructive testing, or 100% Sensor readings**",
+        "C": "Counting defects on a PCB",
+        "D": "Go/No-Go check on 100 parts"
+      },
+      "explanationEn": "`n = 1` Continuous Data."
     },
     {
       "id": "M10-Q029",
@@ -1038,7 +1286,15 @@
         "D": "กราฟสวยขึ้น"
       },
       "correct": "B",
-      "explanation": "ใช้ Spec Limit แทน Control Limit เป็นความผิดพลาดใหญ่"
+      "explanation": "ใช้ Spec Limit แทน Control Limit เป็นความผิดพลาดใหญ่",
+      "questionEn": "In **Case 2**, if `LSL = 22.0` were used as the machine-stop threshold instead of `LCL_I = 24.19`, what would go wrong?",
+      "choicesEn": {
+        "A": "Better than before",
+        "B": "**No early warning when the Clutch starts slipping at 22.4–22.8 Nm, creating high risk of breaching Spec**",
+        "C": "Saves repair cost",
+        "D": "Nicer-looking chart"
+      },
+      "explanationEn": "Using Spec Limits instead of Control Limits is a major mistake."
     },
     {
       "id": "M10-Q030",
@@ -1054,7 +1310,15 @@
         "D": "ปิด Sensor ทิ้ง"
       },
       "correct": "B",
-      "explanation": "Smart Manufacturing SPC"
+      "explanation": "Smart Manufacturing SPC",
+      "questionEn": "Which statement best summarizes the lesson from **Case 2**?",
+      "choicesEn": {
+        "A": "Wait until screws come loose",
+        "B": "**Use `I-MR` with PLC Auto-Interlock to catch Clutch Slippage before breaching `LSL` and keep Containment to 1 part**",
+        "C": "Use `np Chart`",
+        "D": "Turn off the Sensor"
+      },
+      "explanationEn": "Smart Manufacturing SPC."
     },
     {
       "id": "M10-Q031",
@@ -1070,7 +1334,15 @@
         "D": "เพราะง่ายกว่า"
       },
       "correct": "B",
-      "explanation": "Varying Sample Size ต้องใช้ `p` และ `u`"
+      "explanation": "Varying Sample Size ต้องใช้ `p` และ `u`",
+      "questionEn": "In **Case 3**, why must both **`p` Chart** and **`u` Chart** be used instead of `np` or `c` Charts?",
+      "choicesEn": {
+        "A": "Because `n` is constant every Lot",
+        "B": "**Because Lot sizes (`n_i`) vary (`100–180` parts), requiring division by `n_i` for proportion (`p`) and per-unit (`u`)**",
+        "C": "Because data is in millimeters",
+        "D": "Because it is easier"
+      },
+      "explanationEn": "Varying Sample Size requires `p` and `u`."
     },
     {
       "id": "M10-Q032",
@@ -1086,7 +1358,15 @@
         "D": "`u` ใช้กับน้ำหนัก"
       },
       "correct": "B",
-      "explanation": "Defective (`p`) vs Defect (`u`)"
+      "explanation": "Defective (`p`) vs Defect (`u`)",
+      "questionEn": "What is the difference between the **`p` Chart** and **`u` Chart** in **Case 3**?",
+      "choicesEn": {
+        "A": "Both are identical",
+        "B": "**`p` Chart monitors the proportion of \"Defective\" units, while `u` Chart monitors average \"Defects per unit\"**",
+        "C": "`p` is for length",
+        "D": "`u` is for weight"
+      },
+      "explanationEn": "Defective (`p`) vs Defect (`u`)."
     },
     {
       "id": "M10-Q033",
@@ -1102,7 +1382,15 @@
         "D": "เครื่องวัดพัง"
       },
       "correct": "B",
-      "explanation": "ตัวหาร $n_i$ อยู่ในรากที่สองของสูตร `UCL`"
+      "explanation": "ตัวหาร $n_i$ อยู่ในรากที่สองของสูตร `UCL`",
+      "questionEn": "Across `20 Lots` in **Case 3**, why do `UCL_p` and `UCL_u` have a **\"Staircase\"** shape?",
+      "choicesEn": {
+        "A": "Operator drew it crooked",
+        "B": "**Because daily Lot size ($n_i$) varies; larger $n_i$ produces narrower `UCL`**",
+        "C": "$\\bar{p}$ changes every day",
+        "D": "Broken gage"
+      },
+      "explanationEn": "$n_i$ is in the denominator inside the square root of `UCL`."
     },
     {
       "id": "M10-Q034",
@@ -1118,7 +1406,15 @@
         "D": "`LOT-20`"
       },
       "correct": "B",
-      "explanation": "`LOT-13` มีสัดส่วนชิ้นเสียพุ่งสูงกว่า 3 เท่าของค่าเฉลี่ย"
+      "explanation": "`LOT-13` มีสัดส่วนชิ้นเสียพุ่งสูงกว่า 3 เท่าของค่าเฉลี่ย",
+      "questionEn": "In **Case 3**, which Lot triggers OOC on the **`p` Chart**?",
+      "choicesEn": {
+        "A": "`LOT-01`",
+        "B": "**`LOT-13` (`n=160`, `14` defective units → `p = 0.0875 > UCL_p`)**",
+        "C": "`LOT-17`",
+        "D": "`LOT-20`"
+      },
+      "explanationEn": "`LOT-13` has a defective proportion over 3 times the average."
     },
     {
       "id": "M10-Q035",
@@ -1134,7 +1430,15 @@
         "D": "`LOT-10`"
       },
       "correct": "B",
-      "explanation": "`LOT-17` มีจุดตำหนิเฉลี่ยสูงผิดปกติ"
+      "explanation": "`LOT-17` มีจุดตำหนิเฉลี่ยสูงผิดปกติ",
+      "questionEn": "In **Case 3**, which Lot triggers OOC on the **`u` Chart**?",
+      "choicesEn": {
+        "A": "`LOT-13`",
+        "B": "**`LOT-17` (`n=120`, `18` defects → `u = 0.1500 > UCL_u`)**",
+        "C": "`LOT-05`",
+        "D": "`LOT-10`"
+      },
+      "explanationEn": "`LOT-17` has an abnormally high average defects per unit."
     },
     {
       "id": "M10-Q036",
@@ -1150,7 +1454,15 @@
         "D": "`p` Chart เสีย"
       },
       "correct": "B",
-      "explanation": "พิสูจน์คุณค่าของการติดตามทั้ง `p` และ `u` คู่กัน"
+      "explanation": "พิสูจน์คุณค่าของการติดตามทั้ง `p` และ `u` คู่กัน",
+      "questionEn": "Why does **`LOT-17`** **pass the `p` Chart (`p = 0.0250` normal)** yet trigger **OOC on the `u` Chart (`u = 0.1500`)**?",
+      "choicesEn": {
+        "A": "Calculation error",
+        "B": "**Because only `3` parts are defective, but those parts have `18` total defects — the `u` Chart catches defect severity faster!**",
+        "C": "`LOT-17` is the smallest Lot",
+        "D": "`p` Chart is broken"
+      },
+      "explanationEn": "Proves the value of tracking both `p` and `u` together."
     },
     {
       "id": "M10-Q037",
@@ -1166,7 +1478,15 @@
         "D": "`0.00` และ `0.00`"
       },
       "correct": "B",
-      "explanation": "คำนวณจากผลรวมทั้งหมดหารด้วย `2,835`"
+      "explanation": "คำนวณจากผลรวมทั้งหมดหารด้วย `2,835`",
+      "questionEn": "What are the overall averages $\\bar{p}$ and $\\bar{u}$ in **Case 3** (`∑n = 2,835`)?",
+      "choicesEn": {
+        "A": "`0.50` and `1.00`",
+        "B": "**`0.0282` (`2.82%`) and `0.0519` defects/unit**",
+        "C": "`0.10` and `0.20`",
+        "D": "`0.00` and `0.00`"
+      },
+      "explanationEn": "Calculated from total counts divided by `2,835`."
     },
     {
       "id": "M10-Q038",
@@ -1182,7 +1502,15 @@
         "D": "-"
       },
       "correct": "A",
-      "explanation": "Zero-bound rule สำหรับ Attribute Chart"
+      "explanation": "Zero-bound rule สำหรับ Attribute Chart",
+      "questionEn": "If `LCL_p` or `LCL_u` calculates to a negative number, set it to `0` and no lower-limit rule is needed.",
+      "choicesEn": {
+        "A": "**True**",
+        "B": "False",
+        "C": "-",
+        "D": "-"
+      },
+      "explanationEn": "Zero-bound rule for Attribute Charts."
     },
     {
       "id": "M10-Q039",
@@ -1198,7 +1526,15 @@
         "D": "ขยาย `UCL`"
       },
       "correct": "B",
-      "explanation": "เชื่อมเข้าสู่ OCAP Module 8"
+      "explanation": "เชื่อมเข้าสู่ OCAP Module 8",
+      "questionEn": "When `LOT-13` and `LOT-17` trigger OOC on Attribute charts, what is the right OCAP step?",
+      "choicesEn": {
+        "A": "Ship to customer",
+        "B": "**Quarantine the Lot (`Hold Lot`), run a Pareto by defect type, and investigate Special Cause (e.g., clogged Stencil / tray scratches)**",
+        "C": "Delete the Lot",
+        "D": "Widen `UCL`"
+      },
+      "explanationEn": "Connects to Module 8 OCAP."
     },
     {
       "id": "M10-Q040",
@@ -1214,7 +1550,15 @@
         "D": "Stability"
       },
       "correct": "B",
-      "explanation": "ป้องกันมาตรฐานสายตาคนตรวจไม่ตรงกัน"
+      "explanation": "ป้องกันมาตรฐานสายตาคนตรวจไม่ตรงกัน",
+      "questionEn": "Before trusting visual `p` and `u` Chart results in **Case 3**, which MSA should be performed?",
+      "choicesEn": {
+        "A": "`X̄-R` Gage R&R",
+        "B": "**Attribute MSA (`Kappa >= 0.75`) using `50` parts (Good/Bad/Borderline)**",
+        "C": "Linearity",
+        "D": "Stability"
+      },
+      "explanationEn": "Prevents inconsistent visual inspection standards."
     },
     {
       "id": "M10-Q041",
@@ -1230,7 +1574,15 @@
         "D": "ใช้ `X̄-S`"
       },
       "correct": "B",
-      "explanation": "แนวทางปฏิบัติ AIAG สำหรับ `p/u` Chart"
+      "explanation": "แนวทางปฏิบัติ AIAG สำหรับ `p/u` Chart",
+      "questionEn": "To reduce Staircase limit clutter for easier shop-floor reading, what condition allows a simplified limit when `n_i` varies within `±20%`?",
+      "choicesEn": {
+        "A": "Never use `p Chart`",
+        "B": "**Use average $\\bar{n}$ for temporary control limits (but always check points near the limit using exact $n_i$!)**",
+        "C": "Use `I-MR`",
+        "D": "Use `X̄-S`"
+      },
+      "explanationEn": "AIAG practical guideline for `p/u` Charts."
     },
     {
       "id": "M10-Q042",
@@ -1246,7 +1598,15 @@
         "D": "เครื่องวัดเสีย"
       },
       "correct": "B",
-      "explanation": "เชื่อมโยงความรู้จาก Module 6"
+      "explanation": "เชื่อมโยงความรู้จาก Module 6",
+      "questionEn": "If Lot size is very large (e.g., `n = 5,000` parts/day) and the `p` Chart alarms too often even when the process is normal, what is the issue?",
+      "choicesEn": {
+        "A": "`p` Chart is too accurate",
+        "B": "**Overdispersion — consider using `Laney p'` or `Laney u'` Chart**",
+        "C": "`n` is too small",
+        "D": "Broken gage"
+      },
+      "explanationEn": "Connects to Module 6."
     },
     {
       "id": "M10-Q043",
@@ -1262,7 +1622,15 @@
         "D": "Uniform ทั้งคู่"
       },
       "correct": "B",
-      "explanation": "เชื่อมโยงจาก Module 2 & 6"
+      "explanation": "เชื่อมโยงจาก Module 2 & 6",
+      "questionEn": "What are the underlying probability distributions for **`p` Chart** and **`u` Chart**?",
+      "choicesEn": {
+        "A": "Both Normal",
+        "B": "**`p` Chart uses Binomial, `u` Chart uses Poisson**",
+        "C": "`p` uses Poisson, `u` uses Binomial",
+        "D": "Both Uniform"
+      },
+      "explanationEn": "Connects to Modules 2 & 6."
     },
     {
       "id": "M10-Q044",
@@ -1278,7 +1646,15 @@
         "D": "คำนวณไม่ได้"
       },
       "correct": "B",
-      "explanation": "Variable Data ให้ข้อมูลเชิงลึกกว่าเสมอ"
+      "explanation": "Variable Data ให้ข้อมูลเชิงลึกกว่าเสมอ",
+      "questionEn": "What is a disadvantage of Attribute Charts (`p/u`) compared to Variable Charts (`X̄-R`)?",
+      "choicesEn": {
+        "A": "Harder to draw",
+        "B": "**Requires much larger sample sizes (`n = 50–200+`) and does not show directional drift before breaching Spec**",
+        "C": "Cannot be used in factories",
+        "D": "Cannot be calculated"
+      },
+      "explanationEn": "Variable Data always provides richer insight."
     },
     {
       "id": "M10-Q045",
@@ -1294,7 +1670,15 @@
         "D": "ไม่ต้องตรวจ `LOT-17`"
       },
       "correct": "B",
-      "explanation": "ครบถ้วนตาม AIAG Attribute SPC"
+      "explanation": "ครบถ้วนตาม AIAG Attribute SPC",
+      "questionEn": "Which statement best summarizes the lesson from **Case 3**?",
+      "choicesEn": {
+        "A": "Use only `p Chart`",
+        "B": "**Clearly separate Defective (`p`) from Defect (`u`), use Staircase Limits by `n_i`, and pair both charts so surface quality issues are not missed**",
+        "C": "Use `np` when `n` varies",
+        "D": "Skip `LOT-17`"
+      },
+      "explanationEn": "Complete AIAG Attribute SPC practice."
     },
     {
       "id": "M10-Q046",
@@ -1310,7 +1694,15 @@
         "D": "ใช้ `USL` และ `LSL` แทนเกณฑ์ `Cpk`"
       },
       "correct": "B",
-      "explanation": "ยานยนต์/งานทั่วไปใช้ AIAG `≥ 1.67` ส่วนเซมิคอนดักเตอร์/อิเล็กทรอนิกส์ใช้ JEDEC `≥ 1.50`"
+      "explanation": "ยานยนต์/งานทั่วไปใช้ AIAG `≥ 1.67` ส่วนเซมิคอนดักเตอร์/อิเล็กทรอนิกส์ใช้ JEDEC `≥ 1.50`",
+      "questionEn": "In **Case 4 (PPAP Initial Process Study)**, what source defines the `Cpk` threshold for process approval?",
+      "choicesEn": {
+        "A": "The highest `Cpk` the machine ever achieved",
+        "B": "**The plant's industry-specific threshold (Case 4 is automotive: AIAG `Cpk ≥ 1.67`), which must be known before evaluation**",
+        "C": "A number production picks after seeing the calculation",
+        "D": "Use `USL` and `LSL` instead of `Cpk`"
+      },
+      "explanationEn": "Automotive/general uses AIAG `≥ 1.67`, while semiconductor/electronics uses JEDEC `≥ 1.50`."
     },
     {
       "id": "M10-Q047",
@@ -1326,7 +1718,15 @@
         "D": "`p, np, c`"
       },
       "correct": "B",
-      "explanation": "หากไม่เสถียรหรือวัดเพี้ยน ค่า `Cpk` จะไร้ความหมาย"
+      "explanation": "หากไม่เสถียรหรือวัดเพี้ยน ค่า `Cpk` จะไร้ความหมาย",
+      "questionEn": "Before calculating **`Cpk`** for customer submission in **Case 4**, what **3 Prerequisite Gates** must pass?",
+      "choicesEn": {
+        "A": "Price, sales, profit",
+        "B": "**1) MSA (`%GRR < 10%`), 2) Stability (`0` OOC on Control Chart), and 3) Normality**",
+        "C": "Pareto, Fishbone, 5 Why",
+        "D": "`p, np, c`"
+      },
+      "explanationEn": "If unstable or mis-measured, `Cpk` is meaningless."
     },
     {
       "id": "M10-Q048",
@@ -1342,7 +1742,15 @@
         "D": "`5.00`"
       },
       "correct": "B",
-      "explanation": "$\\min((50.100-50.0019)/(3\\times 0.01338), (50.0019-49.900)/(3\\times 0.01338)) = 2.44$ · ผ่านเกณฑ์งานยานยนต์ `≥ 1.67`"
+      "explanation": "$\\min((50.100-50.0019)/(3\\times 0.01338), (50.0019-49.900)/(3\\times 0.01338)) = 2.44$ · ผ่านเกณฑ์งานยานยนต์ `≥ 1.67`",
+      "questionEn": "From the `100` parts in **Case 4** (`50.000 ± 0.100 mm`), $\\bar{X} = 50.0019$ and $\\hat{\\sigma}_{\\text{within}} = 0.01338$. What is **`Cpk`**?",
+      "choicesEn": {
+        "A": "`1.20`",
+        "B": "**`2.44`**",
+        "C": "`0.85`",
+        "D": "`5.00`"
+      },
+      "explanationEn": "$\\min((50.100-50.0019)/(3\\times 0.01338), (50.0019-49.900)/(3\\times 0.01338)) = 2.44$ · passes automotive target `≥ 1.67`."
     },
     {
       "id": "M10-Q049",
@@ -1358,7 +1766,15 @@
         "D": "เปลี่ยน Spec ให้แคบลงเอง"
       },
       "correct": "B",
-      "explanation": "ค่าดัชนีที่ถึงเกณฑ์เป็นหลักฐานประกอบการอนุมัติ หลังอนุมัติยังต้องติดตามความเสถียร และ Cpk ตามเกณฑ์โรงงาน"
+      "explanation": "ค่าดัชนีที่ถึงเกณฑ์เป็นหลักฐานประกอบการอนุมัติ หลังอนุมัติยังต้องติดตามความเสถียร และ Cpk ตามเกณฑ์โรงงาน",
+      "questionEn": "**Case 4** achieves `Cpk = 2.44` (AIAG), passing the plant target `≥ 1.67` and all 3 gates (MSA, Stability, Normality). What is the next step?",
+      "choicesEn": {
+        "A": "Shut down the plant",
+        "B": "**Submit results for PPAP approval; once approved, start production and monitor continuously with SPC per Control Plan**",
+        "C": "Cancel the Control Plan",
+        "D": "Tighten Spec on your own"
+      },
+      "explanationEn": "Meeting the index supports approval; after approval, continue monitoring stability and Cpk per plant criteria."
     },
     {
       "id": "M10-Q050",
@@ -1374,7 +1790,15 @@
         "D": "เปลี่ยนตัวเลขในรายงาน"
       },
       "correct": "B",
-      "explanation": "`1.45 < 1.67` ไม่ผ่านเกณฑ์โรงงาน ต้อง Containment และทำแผนแก้ไข"
+      "explanation": "`1.45 < 1.67` ไม่ผ่านเกณฑ์โรงงาน ต้อง Containment และทำแผนแก้ไข",
+      "questionEn": "Suppose **Case 4** is stable under AIAG plant criteria, but gets `Cpk = 1.45`. What must be done?",
+      "choicesEn": {
+        "A": "Scrap the machine immediately",
+        "B": "**Treat as failing, execute Containment, and propose a corrective action plan — never self-approve**",
+        "C": "100% approve with no action",
+        "D": "Change the numbers in the report"
+      },
+      "explanationEn": "`1.45 < 1.67` fails the plant target; Containment and a corrective plan are required."
     },
     {
       "id": "M10-Q051",
@@ -1390,7 +1814,15 @@
         "D": "เพราะข้อมูลมีเพียง 100 ชิ้น"
       },
       "correct": "B",
-      "explanation": "เกณฑ์เลือกตามอุตสาหกรรม และใช้มาตรฐานเดียว"
+      "explanation": "เกณฑ์เลือกตามอุตสาหกรรม และใช้มาตรฐานเดียว",
+      "questionEn": "Why does **Case 4** evaluate `Cpk` using AIAG `≥ 1.67`?",
+      "choicesEn": {
+        "A": "Because AIAG always gives higher numbers",
+        "B": "**Because it is an automotive part, where the plant specifies AIAG criteria**",
+        "C": "Because every job must pass both AIAG and JEDEC",
+        "D": "Because there are only 100 parts"
+      },
+      "explanationEn": "Criteria are chosen by industry using one consistent standard."
     },
     {
       "id": "M10-Q052",
@@ -1406,7 +1838,15 @@
         "D": "-"
       },
       "correct": "A",
-      "explanation": "Stability Gate เป็นข้อบังคับก่อน Capability"
+      "explanation": "Stability Gate เป็นข้อบังคับก่อน Capability",
+      "questionEn": "If **Case 4** shows an OOC point on the `X̄-R` Chart during Run-at-Rate, the Special Cause must be resolved before calculating `Cpk` for PPAP.",
+      "choicesEn": {
+        "A": "**True**",
+        "B": "False",
+        "C": "-",
+        "D": "-"
+      },
+      "explanationEn": "Stability Gate is mandatory before Capability."
     },
     {
       "id": "M10-Q053",
@@ -1422,7 +1862,15 @@
         "D": "ไม่ต้องทำ SPC"
       },
       "correct": "B",
-      "explanation": "`JESD557C` p.8 ระบุแนวทาง log-normal และ quantile สำหรับข้อมูลที่ไม่ปกติ"
+      "explanation": "`JESD557C` p.8 ระบุแนวทาง log-normal และ quantile สำหรับข้อมูลที่ไม่ปกติ",
+      "questionEn": "Per **JEDEC `JESD557C`**, if data is non-Normal, which approach does the standard specify for Capability?",
+      "choicesEn": {
+        "A": "Use negative `LCL`",
+        "B": "**Use a log-normal or quantile approach**",
+        "C": "Always use 2-sided `Cp`",
+        "D": "Skip SPC"
+      },
+      "explanationEn": "`JESD557C` p.8 specifies log-normal and quantile approaches for non-normal data."
     },
     {
       "id": "M10-Q054",
@@ -1438,7 +1886,15 @@
         "D": "ลบกราฟ"
       },
       "correct": "B",
-      "explanation": "มาตรฐานการโต้ตอบเดียวกันทั้งโรงงาน"
+      "explanation": "มาตรฐานการโต้ตอบเดียวกันทั้งโรงงาน",
+      "questionEn": "Connecting all 4 Cases: if **Case 1**, **Case 2**, or **Case 3** goes OOC, what is the first tool that must run identically in every case?",
+      "choicesEn": {
+        "A": "5 Why immediately",
+        "B": "**OCAP (Out of Control Action Plan): Pause → Containment Backtrack → Verify Data/Gage → RCA**",
+        "C": "Change Spec",
+        "D": "Delete the chart"
+      },
+      "explanationEn": "One standard plant-wide response."
     },
     {
       "id": "M10-Q055",
@@ -1454,7 +1910,15 @@
         "D": "โบรชัวร์สินค้า"
       },
       "correct": "B",
-      "explanation": "ระบบคุณภาพที่ยั่งยืน"
+      "explanation": "ระบบคุณภาพที่ยั่งยืน",
+      "questionEn": "What links **PFMEA → Control Plan → Live SPC → LPA** into a `Closed-Loop` system?",
+      "choicesEn": {
+        "A": "Sales receipt",
+        "B": "**Living Quality Ecosystem (Modules 7 & 8)**",
+        "C": "Leave request form",
+        "D": "Product brochure"
+      },
+      "explanationEn": "A sustainable quality system."
     },
     {
       "id": "M10-Q056",
@@ -1470,7 +1934,15 @@
         "D": "ลด `n` เหลือ 1"
       },
       "correct": "B",
-      "explanation": "เชื่อม Module 9 กลับเข้าหน้างาน"
+      "explanation": "เชื่อม Module 9 กลับเข้าหน้างาน",
+      "questionEn": "In **Case 1**, if the mean stays centered but **`R̄` keeps climbing** while the lathe checks out normal, what should you check back in **Module 9**?",
+      "choicesEn": {
+        "A": "Change factories",
+        "B": "**Check MSA (`Gage R&R` / `Stability` of the micrometer and appraisers)**",
+        "C": "Change `A2`",
+        "D": "Reduce `n` to 1"
+      },
+      "explanationEn": "Connects Module 9 back to the shop floor."
     },
     {
       "id": "M10-Q057",
@@ -1486,7 +1958,15 @@
         "D": "สีของกราฟ"
       },
       "correct": "B",
-      "explanation": "ทบทวนหัวใจ Module 5"
+      "explanation": "ทบทวนหัวใจ Module 5",
+      "questionEn": "When selecting **Optional SPC Rules** (Module 5), what 2 criteria should guide the choice?",
+      "choicesEn": {
+        "A": "Horoscope and birthday",
+        "B": "**1) Engineering Judgement and 2) Process Characteristic**",
+        "C": "Personal preference",
+        "D": "Chart colors"
+      },
+      "explanationEn": "Reviews the core of Module 5."
     },
     {
       "id": "M10-Q058",
@@ -1502,7 +1982,15 @@
         "D": "ลดภาษี"
       },
       "correct": "B",
-      "explanation": "ทบทวนหัวใจ Module 7"
+      "explanation": "ทบทวนหัวใจ Module 7",
+      "questionEn": "What problem does **Layered Process Audit (`LPA CQI-8`)** prevent on the production line?",
+      "choicesEn": {
+        "A": "Old machines",
+        "B": "**Prevents \"Wallpaper SPC\" (logging at shift end) and improper Rational Subgroup sampling**",
+        "C": "Power outages",
+        "D": "Reduces taxes"
+      },
+      "explanationEn": "Reviews the core of Module 7."
     },
     {
       "id": "M10-Q059",
@@ -1518,7 +2006,15 @@
         "D": "ทำเฉพาะ PPAP แล้วเลิก"
       },
       "correct": "B",
-      "explanation": "สรุป Roadmap ทั้งหลักสูตร"
+      "explanation": "สรุป Roadmap ทั้งหลักสูตร",
+      "questionEn": "Which sequence is most accurate for deploying SPC on a new production line from scratch to sustainment?",
+      "choicesEn": {
+        "A": "Draw chart → buy gage → find CTQ",
+        "B": "**1) Select CTQ (PFMEA) → 2) Pass MSA → 3) Choose Chart & Rational Subgroup → 4) Set Rules, Reaction/OCAP & LPA**",
+        "C": "Buy software only",
+        "D": "Run PPAP once and stop"
+      },
+      "explanationEn": "Full course Roadmap summary."
     },
     {
       "id": "M10-Q060",
@@ -1534,7 +2030,15 @@
         "D": "ปรับเครื่องทุกชั่วโมง"
       },
       "correct": "B",
-      "explanation": "ขอแสดงความยินดีกับการจบหลักสูตรครับ!"
+      "explanation": "ขอแสดงความยินดีกับการจบหลักสูตรครับ!",
+      "questionEn": "What is the ultimate goal of **SPC & Manufacturing Statistics (Modules 1–10)**?",
+      "choicesEn": {
+        "A": "Memorize formulas only for exams",
+        "B": "**Use real data and statistics properly for Defect Prevention, variation reduction, and sustainable quality improvement**",
+        "C": "Draw pretty charts",
+        "D": "Adjust machines every hour"
+      },
+      "explanationEn": "Congratulations on completing the course!"
     }
   ],
   "workshops": {
@@ -2357,5 +2861,6 @@
       }
     ]
   },
-  "resourcesMarkdown": "# Module 10 Quick Reference: Capstone Master Cheat Sheet\n\nเอกสารสรุปสำหรับปุ่ม **`Resources`** ประจำ Module 10 (สรุปรวม 4 กรณีศึกษา AIAG และสูตรสำคัญทั้งหลักสูตร)\n\n---\n\n## 1. ตารางสรุป 4 กรณีศึกษาอุตสาหกรรม (AIAG-Based)\n\n| Case | กระบวนการ | ข้อมูล & ขนาดกลุ่ม | Chart ที่ใช้ | เกณฑ์ / ผลลัพธ์สำคัญ |\n|---|---|---|---|---|\n| **Case 1** | **Machining** (`Shaft OD`) | Variable, `n = 5` | **`X̄-R` + `Cp/Cpk`** | `UCL_X = 30.0028`, `Cpk = 8.08` → จับ Tool Wear `SG-16..20` |\n| **Case 2** | **Assembly** (`Bolt Torque`) | Variable, `n = 1` (PLC) | **`I-MR`** | `LCL_I = 24.19` → จับ Clutch Slippage `PT-21..25` ก่อนหลุด `LSL` |\n| **Case 3** | **Defect Monitoring** | Attribute (`n_i` เปลี่ยน) | **`p` & `u` Chart** | `LOT-13` OOC `p` (`0.0875`), `LOT-17` OOC `u` (`0.1500`) |\n| **Case 4** | **PPAP Release** (`Bracket`) | `100` ชิ้น (`20 × 5`) | **3 Gates + `Cpk`** | `Cpk = 2.44 >= 1.67` (AIAG, ยานยนต์) → **ผ่านเกณฑ์โรงงาน เสนอขออนุมัติ PPAP Release** |\n\n---\n\n## 2. Master SPC Deployment Checklist (10-Module Integration)\n1. **CTQ & MSA First:** คัด CTQ จาก PFMEA → ตรวจ `10-to-1` Resolution, Bias/Linearity, และ Gage R&R (`%GRR < 10%`, `ndc >= 5`)\n2. **Chart & Subgroup:** เลือก Chart ให้ถูก (`I-MR`, `X̄-R`, `X̄-S`, `p, np, c, u`) และเก็บ Rational Subgroup ต่อเนื่องไม่ผสม Stream\n3. **Rules & OCAP:** ตั้ง `Mandatory Rules` + `>= 1 Optional Rule` → เกิด OOC ให้ **Pause → Contain Backtrack → Verify Gage/Data → 7 QC + 5 Why + Poka-Yoke**\n4. **Sustain:** ตรวจวินัยหน้างานด้วย **LPA (`AIAG CQI-8`)** และอัปเดต **PFMEA / Control Plan** แบบวงจรปิด\n"
+  "resourcesMarkdown": "# Module 10 Quick Reference: Capstone Master Cheat Sheet\n\nเอกสารสรุปสำหรับปุ่ม **`Resources`** ประจำ Module 10 (สรุปรวม 4 กรณีศึกษา AIAG และสูตรสำคัญทั้งหลักสูตร)\n\n---\n\n## 1. ตารางสรุป 4 กรณีศึกษาอุตสาหกรรม (AIAG-Based)\n\n| Case | กระบวนการ | ข้อมูล & ขนาดกลุ่ม | Chart ที่ใช้ | เกณฑ์ / ผลลัพธ์สำคัญ |\n|---|---|---|---|---|\n| **Case 1** | **Machining** (`Shaft OD`) | Variable, `n = 5` | **`X̄-R` + `Cp/Cpk`** | `UCL_X = 30.0028`, `Cpk = 8.08` → จับ Tool Wear `SG-16..20` |\n| **Case 2** | **Assembly** (`Bolt Torque`) | Variable, `n = 1` (PLC) | **`I-MR`** | `LCL_I = 24.19` → จับ Clutch Slippage `PT-21..25` ก่อนหลุด `LSL` |\n| **Case 3** | **Defect Monitoring** | Attribute (`n_i` เปลี่ยน) | **`p` & `u` Chart** | `LOT-13` OOC `p` (`0.0875`), `LOT-17` OOC `u` (`0.1500`) |\n| **Case 4** | **PPAP Release** (`Bracket`) | `100` ชิ้น (`20 × 5`) | **3 Gates + `Cpk`** | `Cpk = 2.44 >= 1.67` (AIAG, ยานยนต์) → **ผ่านเกณฑ์โรงงาน เสนอขออนุมัติ PPAP Release** |\n\n---\n\n## 2. Master SPC Deployment Checklist (10-Module Integration)\n1. **CTQ & MSA First:** คัด CTQ จาก PFMEA → ตรวจ `10-to-1` Resolution, Bias/Linearity, และ Gage R&R (`%GRR < 10%`, `ndc >= 5`)\n2. **Chart & Subgroup:** เลือก Chart ให้ถูก (`I-MR`, `X̄-R`, `X̄-S`, `p, np, c, u`) และเก็บ Rational Subgroup ต่อเนื่องไม่ผสม Stream\n3. **Rules & OCAP:** ตั้ง `Mandatory Rules` + `>= 1 Optional Rule` → เกิด OOC ให้ **Pause → Contain Backtrack → Verify Gage/Data → 7 QC + 5 Why + Poka-Yoke**\n4. **Sustain:** ตรวจวินัยหน้างานด้วย **LPA (`AIAG CQI-8`)** และอัปเดต **PFMEA / Control Plan** แบบวงจรปิด\n",
+  "resourcesMarkdownEn": "# Module 10 Quick Reference: Capstone Master Cheat Sheet\n\nSummary guide for the **`Resources`** button in Module 10 (summary of 4 AIAG case studies and core course formulas)\n\n---\n\n## 1. Summary Table of 4 Industrial Case Studies (AIAG-Based)\n\n| Case | Process | Data & Subgroup Size | Chart Used | Key Criteria / Results |\n|---|---|---|---|---|\n| **Case 1** | **Machining** (`Shaft OD`) | Variable, `n = 5` | **`X̄-R` + `Cp/Cpk`** | `UCL_X = 30.0028`, `Cpk = 8.08` → detects Tool Wear `SG-16..20` |\n| **Case 2** | **Assembly** (`Bolt Torque`) | Variable, `n = 1` (PLC) | **`I-MR`** | `LCL_I = 24.19` → detects Clutch Slippage `PT-21..25` before breaching `LSL` |\n| **Case 3** | **Defect Monitoring** | Attribute (varying `n_i`) | **`p` & `u` Chart** | `LOT-13` OOC `p` (`0.0875`), `LOT-17` OOC `u` (`0.1500`) |\n| **Case 4** | **PPAP Release** (`Bracket`) | `100` parts (`20 × 5`) | **3 Gates + `Cpk`** | `Cpk = 2.44 >= 1.67` (AIAG, automotive) → **passes plant target, submit for PPAP Release approval** |\n\n---\n\n## 2. Master SPC Deployment Checklist (10-Module Integration)\n1. **CTQ & MSA First:** Select CTQ from PFMEA → verify `10-to-1` Resolution, Bias/Linearity, and Gage R&R (`%GRR < 10%`, `ndc >= 5`)\n2. **Chart & Subgroup:** Choose the right chart (`I-MR`, `X̄-R`, `X̄-S`, `p, np, c, u`) and collect Rational Subgroups consecutively without mixing streams\n3. **Rules & OCAP:** Set `Mandatory Rules` + `>= 1 Optional Rule` → on OOC, **Pause → Contain Backtrack → Verify Gage/Data → 7 QC + 5 Why + Poka-Yoke**\n4. **Sustain:** Audit shop-floor discipline with **LPA (`AIAG CQI-8`)** and update **PFMEA / Control Plan** in a closed loop"
 }
