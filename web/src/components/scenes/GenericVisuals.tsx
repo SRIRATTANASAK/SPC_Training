@@ -10,7 +10,7 @@ const TONE_MAP: Record<string, { border: string; bg: string; title: string; fill
 };
 
 export const BigNumber: React.FC<SceneVisualProps> = ({ params }) => {
-  const value = String(params?.value ?? '—');
+  const value = uiT(String(params?.value ?? '—'));
   const label = uiT(String(params?.label ?? ''));
   return (
     <div className="flex flex-col items-center justify-center w-full h-full min-h-[340px] p-6">
@@ -29,7 +29,7 @@ export const BigNumber: React.FC<SceneVisualProps> = ({ params }) => {
 };
 
 export const ValueCard: React.FC<SceneVisualProps> = ({ params }) => {
-  const value = String(params?.value ?? '—');
+  const value = uiT(String(params?.value ?? '—'));
   const label = uiT(String(params?.label ?? ''));
   return (
     <div className="flex flex-col items-center justify-center w-full h-full min-h-[340px] p-6">
@@ -563,7 +563,7 @@ export const QuadrantMatrix: React.FC<SceneVisualProps> = ({ params }) => {
       <div className="flex items-center gap-3 w-full max-w-2xl">
         {yLabel && (
           <div className="text-xs sm:text-sm font-bold text-slate-500 -rotate-90 w-6 shrink-0 text-center whitespace-nowrap">
-            {yLabel}
+            {uiT(yLabel)}
           </div>
         )}
         <div className="grid grid-cols-2 gap-3 flex-1">
@@ -580,7 +580,7 @@ export const QuadrantMatrix: React.FC<SceneVisualProps> = ({ params }) => {
                 }`}
               >
                 <span className={`text-base sm:text-lg font-extrabold ${t.title}`}>
-                  {c.label}
+                  {uiT(c.label)}
                 </span>
               </div>
             );
@@ -588,7 +588,7 @@ export const QuadrantMatrix: React.FC<SceneVisualProps> = ({ params }) => {
         </div>
       </div>
       {xLabel && (
-        <div className="text-xs sm:text-sm font-bold text-slate-500">{xLabel}</div>
+        <div className="text-xs sm:text-sm font-bold text-slate-500">{uiT(xLabel)}</div>
       )}
     </div>
   );
@@ -620,7 +620,7 @@ export const StackedBands: React.FC<SceneVisualProps> = ({ params }) => {
           return (
             <g key={i}>
               <text x="138" y={y + 20} fontSize="14" fontWeight="700" fill="#0f172a" textAnchor="end">
-                {r.label}
+                {uiT(r.label)}
               </text>
               <rect
                 x={xLo}
@@ -651,11 +651,11 @@ export const FormulaCard: React.FC<SceneVisualProps> = ({ params }) => {
     <div className="flex flex-col items-center justify-center w-full h-full min-h-[340px] p-6">
       <div className="w-full max-w-2xl h-[78%] min-h-[260px] flex flex-col items-center justify-center rounded-2xl border-2 border-indigo-200 bg-indigo-50/70 px-8 py-8 text-center shadow-sm">
         <div className="text-[28px] sm:text-4xl font-extrabold tracking-tight text-indigo-900 font-mono leading-snug">
-          {formula}
+          {uiT(formula)}
         </div>
         {note && (
           <div className="mt-4 text-base sm:text-xl font-semibold text-slate-600">
-            {note}
+            {uiT(note)}
           </div>
         )}
       </div>
