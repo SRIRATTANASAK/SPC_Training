@@ -63,6 +63,7 @@
       "lessonTitle": "Concept of Variation",
       "title": "Welcome & Why Variation Matters for Probability",
       "markdown": "",
+      "markdownEn": "",
       "interactiveIds": [],
       "assetIds": [
         "AST-M2-001"
@@ -85,6 +86,7 @@
       "lessonTitle": "Concept of Variation",
       "title": "Common Cause & Special Cause Variation (Tampering Trap)",
       "markdown": "- **นิยาม:** ความแปรปรวนตามธรรมชาติที่ฝังอยู่ในระบบอยู่แล้ว เกิดจากปัจจัยเล็กๆ น้อยๆ นับไม่ถ้วนรวมกัน (เช่น แรงสั่นสะเทือนปกติ, ความต่างอุณหภูมิห้องเล็กน้อย, ความต่างความแข็งวัตถุดิบใน Spec)\n- **ลักษณะบนกราฟ:** สม่ำเสมอ คาดเดารูปแบบได้ เป็น **Noise (เสียงรบกวนปกติ)** กระบวนการอยู่ในสภาวะ **Stable / In Statistical Control**\n- **วิธีจัดการที่ถูกต้อง:** ห้ามปรับเครื่องเฉพาะหน้า! ถ้าต้องการลด Common Cause ต้องแก้ที่ **ระบบ (System Improvement)** โดยวิศวกร/ผู้บริหาร เช่น เปลี่ยนเครื่องจักร, ปรับ Tooling, ปรับ Process Parameter\n\n- **นิยาม:** ความแปรปรวนที่เกิดจาก **สาเหตุเฉพาะเจาะจงที่ระบุตัวได้ (Assignable Cause)** เช่น มีดกลึงบิ่น, Fixture หลวม, เปลี่ยน Lot วัตถุดิบผิด Spec, พนักงานใหม่ปรับ Offset ผิด\n- **ลักษณะบนกราฟ:** กระโดดเป็นจุดหลุด, ไหลเป็น Trend, หรือเลื่อนระดับ (Shift) — เป็น **Signal (สัญญาณผิดปกติ)** กระบวนการ **Unstable / Out of Control**\n- **กับดัก Tampering (Over-adjustment):** การเข้าไปปรับเครื่องทันทีเพราะเห็นค่าแกว่งแบบ Common Cause จะทำให้**ความแปรปรวนเพิ่มได้ถึง 2 เท่า (SD ≈1.4 เท่า)**\n\n| เปรียบเทียบ | Common Cause (Noise) | Special Cause (Signal) |\n|---|---|---|\n| **ความถี่/ลักษณะ** | เกิดตลอดเวลา เป็นธรรมชาติ | เกิดเป็นครั้งคราว มีเหตุการณ์กระตุ้น |\n| **สถานะกระบวนการ** | **Stable** (คาดเดาผลลัพธ์ได้) | **Unstable** (คาดเดาไม่ได้!) |\n| **ผู้รับผิดชอบหลัก** | System / Management / Engineering | Operator Reaction Plan + OCAP |",
+      "markdownEn": "- **Definition:** Natural variation inherent in the system itself, caused by countless minor factors combined (e.g., normal vibration, slight room temperature differences, raw material hardness differences within Spec)\n- **Chart Pattern:** Consistent and predictable — **Noise (normal background noise)**; the process is **Stable / In Statistical Control**\n- **Correct Action:** Do not adjust the machine on the fly! To reduce Common Cause, fix the **System (System Improvement)** by engineers/management, e.g., replace machine, adjust Tooling, adjust Process Parameter\n\n- **Definition:** Variation caused by **specific, identifiable causes (Assignable Cause)** such as a chipped cutting tool, loose Fixture, off-Spec raw material Lot, or a new operator setting the wrong Offset\n- **Chart Pattern:** Spikes as out-of-control points, drifts as a Trend, or shifts in level (Shift) — **Signal (abnormal signal)**; the process is **Unstable / Out of Control**\n- **Tampering Trap (Over-adjustment):** Adjusting the machine immediately upon seeing Common Cause fluctuation can **increase total variance up to 2 times (SD ≈1.4 times)**\n\n| Comparison | Common Cause (Noise) | Special Cause (Signal) |\n|---|---|---|\n| **Frequency/Pattern** | Occurs continuously; natural | Occurs occasionally; triggered by an event |\n| **Process State** | **Stable** (predictable outcomes) | **Unstable** (unpredictable!) |\n| **Primary Owner** | System / Management / Engineering | Operator Reaction Plan + OCAP |",
       "interactiveIds": [],
       "assetIds": [
         "AST-M2-002",
@@ -108,6 +110,7 @@
       "lessonTitle": "Concept of Variation",
       "title": "Interactive Classifier & Funnel Tampering Lab",
       "markdown": "- ทดลองจำแนกสถานการณ์โรงงาน 8 ข้อว่าเป็น Common Cause หรือ Special Cause + กดจำลอง **Deming Funnel Experiment** เพื่อดูผลของการปรับเครื่องมั่ว (Rule 2 Tampering) เทียบกับการปล่อยนิ่ง (Rule 1)",
+      "markdownEn": "- Classify 8 factory scenarios as Common Cause or Special Cause + run the **Deming Funnel Experiment** simulation to compare over-adjusting (Rule 2 Tampering) against leaving the process alone (Rule 1)",
       "interactiveIds": [
         "INT-M2-L1-01"
       ],
@@ -132,6 +135,7 @@
       "lessonTitle": "Concept of Variation",
       "title": "Lesson 1 Knowledge Check (`KC-M2-L1`)",
       "markdown": "- ทบทวน 2 ข้อ (`M2-Q001`, `M2-Q005`)",
+      "markdownEn": "- Review 2 questions (`M2-Q001`, `M2-Q005`)",
       "interactiveIds": [],
       "assetIds": [],
       "voiceover": {
@@ -152,6 +156,7 @@
       "lessonTitle": "Probability Basics & Sampling",
       "title": "Probability Concept & First Pass Yield (FPY)",
       "markdown": "- **ตัวอย่างโรงงาน — Series Line First Pass Yield (กฎการคูณของเหตุการณ์อิสระ):**\n  - ถ้าไลน์ประกอบมี 3 สถานีอิสระ แต่ละสถานีมีโอกาสผ่านดี 95% (`0.95`)\n  - **FPY รวมของทั้งไลน์** = $0.95 \\times 0.95 \\times 0.95 = 0.8574 \\text{ หรือ } \\mathbf{85.74\\%}$ (ไม่ใช่ 95%!)\n  - ยิ่งมีสถานีเยอะ ความน่าจะเป็นของเสียสะสมยิ่งสูง (Rolled Throughput Yield: RTY)",
+      "markdownEn": "- **Factory Example — Series Line First Pass Yield (Multiplication Rule for Independent Events):**\n  - If an assembly line has 3 independent stations, each with a 95% (`0.95`) chance of passing\n  - **Total line FPY** = $0.95 \\times 0.95 \\times 0.95 = 0.8574 \\text{ or } \\mathbf{85.74\\%}$ (not 95%!)\n  - The more stations there are, the higher the cumulative defect probability (Rolled Throughput Yield: RTY)",
       "interactiveIds": [],
       "assetIds": [
         "AST-M2-005"
@@ -174,6 +179,7 @@
       "lessonTitle": "Probability Basics & Sampling",
       "title": "Conditional Probability & Inspection Risk",
       "markdown": "- **เหตุการณ์ไม่เป็นอิสระ (Conditional Probability $P(B \\mid A)$):** เช่น *(ตัวอย่างสมมติ)* โอกาสเกิดรอยขีดข่วน *เมื่อใช้เครื่อง MC-B* สูงกว่า *เมื่อใช้ MC-A*",
+      "markdownEn": "- **Dependent Events (Conditional Probability $P(B \\mid A)$):** For example *(hypothetical example)*, the probability of scratches *when using machine MC-B* is higher than *when using MC-A*",
       "interactiveIds": [],
       "assetIds": [
         "AST-M2-006"
@@ -196,6 +202,7 @@
       "lessonTitle": "Probability Basics & Sampling",
       "title": "Why Sampling? (ทำไมไม่ตรวจ 100%)",
       "markdown": "",
+      "markdownEn": "",
       "interactiveIds": [],
       "assetIds": [
         "AST-M2-007"
@@ -218,6 +225,7 @@
       "lessonTitle": "Probability Basics & Sampling",
       "title": "Population vs Sample (ประชากร vs ตัวอย่าง)",
       "markdown": "| แนวคิด | Population (ประชากรทั้งหมด — Parameter) | Sample (กลุ่มตัวอย่าง — Statistic) |\n|---|---|---|\n| **ความหมาย** | ชิ้นงานทั้งหมดที่ผลิต (หรือกำลังจะผลิต) | ชิ้นงานบางส่วนที่สุ่มมาวัดเพื่อเป็นตัวแทน |\n| **ขนาด** | $N$ | $n$ |\n| **ค่าเฉลี่ย** | $\\mu$ (อ่านว่า มิว) | $\\bar{x}$ (เอ็กซ์บาร์) |\n| **ส่วนเบี่ยงเบนมาตรฐาน** | $\\sigma$ (ซิกม่า) | $s$ (เอส) |\n| **สัดส่วนของเสีย** | $p$ | $\\hat{p}$ (พี-แฮต) |\n\n- **Sampling Error:** ความคลาดเคลื่อนธรรมชาติที่ $\\bar{x} \\ne \\mu$ เพราะสุ่มมาบางส่วน *(ลดลงได้เมื่อเพิ่ม $n$)*\n- **Bias (Non-sampling Error):** ความเอนเอียงจากการสุ่มผิดวิธี เช่น หยิบเฉพาะชิ้นบนสุดของกล่อง *(เพิ่ม $n$ ก็ไม่หาย ต้องแก้ที่วิธีสุ่ม!)*",
+      "markdownEn": "| Concept | Population (Entire Population — Parameter) | Sample (Sample Group — Statistic) |\n|---|---|---|\n| **Meaning** | All parts produced (or to be produced) | A subset of parts randomly sampled and measured as a representative |\n| **Size** | $N$ | $n$ |\n| **Mean** | $\\mu$ (mu) | $\\bar{x}$ (x-bar) |\n| **Standard Deviation** | $\\sigma$ (sigma) | $s$ (s) |\n| **Defect Proportion** | $p$ | $\\hat{p}$ (p-hat) |\n\n- **Sampling Error:** Natural error where $\\bar{x} \\ne \\mu$ because only a subset is sampled *(decreases as $n$ increases)*\n- **Bias (Non-sampling Error):** Bias from an improper sampling method, such as picking only the top parts of a box *(increasing $n$ will not fix it; fix the sampling method!)*",
       "interactiveIds": [],
       "assetIds": [
         "AST-M2-008"
@@ -240,6 +248,7 @@
       "lessonTitle": "Probability Basics & Sampling",
       "title": "Interactive FPY & Random Sampling Simulator",
       "markdown": "- ปรับ % Yield รายสถานีเพื่อคำนวณ FPY รวม + ทดลองกด \"สุ่มตัวอย่าง\" `n = 5, 20, 50` จากประชากร `N = 1,000` ชิ้น ดูความคลาดเคลื่อนของ $\\bar{x}$ เทียบ $\\mu$",
+      "markdownEn": "- Adjust per-station % Yield to calculate total FPY + click \"Draw Sample\" `n = 5, 20, 50` from a population of `N = 1,000` parts to observe $\\bar{x}$ error versus $\\mu$",
       "interactiveIds": [
         "INT-M2-L2-01"
       ],
@@ -262,6 +271,7 @@
       "lessonTitle": "Probability Basics & Sampling",
       "title": "Lesson 2 Knowledge Check (`KC-M2-L2`)",
       "markdown": "- ทบทวน 2 ข้อ (`M2-Q012`, `M2-Q018`)",
+      "markdownEn": "- Review 2 questions (`M2-Q012`, `M2-Q018`)",
       "interactiveIds": [],
       "assetIds": [],
       "voiceover": {
@@ -282,6 +292,7 @@
       "lessonTitle": "Probability Distributions",
       "title": "Continuous vs Discrete Distributions Roadmap",
       "markdown": "",
+      "markdownEn": "",
       "interactiveIds": [],
       "assetIds": [
         "AST-M2-009"
@@ -304,6 +315,7 @@
       "lessonTitle": "Probability Distributions",
       "title": "Normal Distribution (การแจกแจงปกติ)",
       "markdown": "",
+      "markdownEn": "",
       "interactiveIds": [],
       "assetIds": [
         "AST-M2-010"
@@ -326,6 +338,7 @@
       "lessonTitle": "Probability Distributions",
       "title": "Z-Score Standardization & Defect Prediction",
       "markdown": "$$\nZ = \\frac{X - \\mu}{\\sigma}\n$$\n\n- **ความหมาย:** บอกว่าค่า $X$ อยู่ห่างจากค่าเฉลี่ยกี่เท่าของ $\\sigma$\n- **ตัวอย่างคำนวณ (รูเจาะ `USL = 20.10 mm`):** ถ้ากระบวนการมี\n\n$$\n\\mu = 20.04\\text{ mm}, \\quad \\sigma = 0.03\\text{ mm}\n$$\n\n$$\nZ_{\\text{USL}} = \\frac{20.10 - 20.04}{0.03} = \\mathbf{+2.00}\n$$\n\n- เปิดตาราง Z พบพื้นที่เกิน $+2.00 = 0.02275$ → คาดการณ์ของเสียฝั่งบน **$\\mathbf{2.28\\%}$ (`22,750 PPM`)**!",
+      "markdownEn": "$$\nZ = \\frac{X - \\mu}{\\sigma}\n$$\n\n- **Meaning:** Tells how many $\\sigma$ away value $X$ is from the mean\n- **Calculation Example (Bore `USL = 20.10 mm`):** If the process has\n\n$$\n\\mu = 20.04\\text{ mm}, \\quad \\sigma = 0.03\\text{ mm}\n$$\n\n$$\nZ_{\\text{USL}} = \\frac{20.10 - 20.04}{0.03} = \\mathbf{+2.00}\n$$\n\n- From the Z-table, the area beyond $+2.00 = 0.02275$ → predicted upper-tail defect rate is **$\\mathbf{2.28\\%}$ (`22,750 PPM`)**!",
       "interactiveIds": [
         "INT-M2-L3-01"
       ],
@@ -350,6 +363,7 @@
       "lessonTitle": "Probability Distributions",
       "title": "Normality Check & Non-Normal Reality (จุดเสริมสำคัญ)",
       "markdown": "",
+      "markdownEn": "",
       "interactiveIds": [],
       "assetIds": [
         "AST-M2-012"
@@ -372,6 +386,7 @@
       "lessonTitle": "Probability Distributions",
       "title": "Binomial Distribution (การแจกแจงทวินาม)",
       "markdown": "$$\nP(X = k) = \\binom{n}{k} p^k (1-p)^{n-k}\n$$\n\n**ตัวอย่าง:** สุ่มตรวจ $n = 20$ ชิ้น อัตราของเสีย $p = 0.05$\n\n$$\nP(X=0) = \\binom{20}{0}(0.05)^0(0.95)^{20}\n$$\n\n$$\n= 1 \\times 1 \\times 0.3585 = \\mathbf{0.3585}\n$$\n\n- $P(X=0) = \\mathbf{35.85\\%}$ คือโอกาสไม่พบของเสียเลยในตัวอย่าง 20 ชิ้น\n\n$$\nP(X=1) = \\binom{20}{1}(0.05)^1(0.95)^{19}\n$$\n\n$$\n= 20 \\times 0.05 \\times 0.3774 = \\mathbf{0.3774}\n$$\n\n- $P(X=1) = \\mathbf{37.74\\%}$ คือโอกาสพบของเสีย 1 ชิ้นในตัวอย่าง 20 ชิ้น",
+      "markdownEn": "$$\nP(X = k) = \\binom{n}{k} p^k (1-p)^{n-k}\n$$\n\n**Example:** Random inspection of $n = 20$ parts, defect rate $p = 0.05$\n\n$$\nP(X=0) = \\binom{20}{0}(0.05)^0(0.95)^{20}\n$$\n\n$$\n= 1 \\times 1 \\times 0.3585 = \\mathbf{0.3585}\n$$\n\n- $P(X=0) = \\mathbf{35.85\\%}$ is the probability of finding zero defective parts in a sample of 20\n\n$$\nP(X=1) = \\binom{20}{1}(0.05)^1(0.95)^{19}\n$$\n\n$$\n= 20 \\times 0.05 \\times 0.3774 = \\mathbf{0.3774}\n$$\n\n- $P(X=1) = \\mathbf{37.74\\%}$ is the probability of finding exactly 1 defective part in a sample of 20",
       "interactiveIds": [],
       "assetIds": [],
       "voiceover": {
@@ -392,6 +407,7 @@
       "lessonTitle": "Probability Distributions",
       "title": "Poisson Distribution (การแจกแจงปัวส์ซง)",
       "markdown": "$$\nP(X = k) = \\frac{e^{-\\lambda} \\lambda^k}{k!}\n$$\n\n**ตัวอย่าง:** จุดตำหนิบนแผ่นวงจร เฉลี่ย $\\lambda = 0.5$ จุด/แผ่น\n\n$$\nP(X=0) = \\frac{e^{-0.5}(0.5)^0}{0!}\n$$\n\n$$\n= \\frac{0.6065 \\times 1}{1} = \\mathbf{0.6065}\n$$\n\n- $P(X=0) = \\mathbf{60.65\\%}$ คือโอกาสไม่มีจุดตำหนิเลยบนแผ่นวงจร\n\n$$\nP(X=1) = \\frac{e^{-0.5}(0.5)^1}{1!}\n$$\n\n$$\n= \\frac{0.6065 \\times 0.5}{1} = \\mathbf{0.3033}\n$$\n\n- $P(X=1) = \\mathbf{30.33\\%}$ คือโอกาสพบตำหนิ 1 จุดพอดี",
+      "markdownEn": "$$\nP(X = k) = \\frac{e^{-\\lambda} \\lambda^k}{k!}\n$$\n\n**Example:** Defects on a circuit board, average $\\lambda = 0.5$ defects/board\n\n$$\nP(X=0) = \\frac{e^{-0.5}(0.5)^0}{0!}\n$$\n\n$$\n= \\frac{0.6065 \\times 1}{1} = \\mathbf{0.6065}\n$$\n\n- $P(X=0) = \\mathbf{60.65\\%}$ is the probability of finding zero defects on a circuit board\n\n$$\nP(X=1) = \\frac{e^{-0.5}(0.5)^1}{1!}\n$$\n\n$$\n= \\frac{0.6065 \\times 0.5}{1} = \\mathbf{0.3033}\n$$\n\n- $P(X=1) = \\mathbf{30.33\\%}$ is the probability of finding exactly 1 defect",
       "interactiveIds": [],
       "assetIds": [],
       "voiceover": {
@@ -412,6 +428,7 @@
       "lessonTitle": "Probability Distributions",
       "title": "Interactive Distribution Explorer",
       "markdown": "- สลับกราฟ `Normal` / `Binomial` / `Poisson` และปรับค่า $\\mu, \\sigma, n, p, \\lambda$ แบบ Real-time",
+      "markdownEn": "- Switch between `Normal` / `Binomial` / `Poisson` charts and adjust $\\mu, \\sigma, n, p, \\lambda$ in Real-time",
       "interactiveIds": [
         "INT-M2-L3-02"
       ],
@@ -434,6 +451,7 @@
       "lessonTitle": "Probability Distributions",
       "title": "Distribution Selection Matrix",
       "markdown": "- จับคู่โจทย์โรงงาน 6 สถานการณ์ให้ตรงกับการแจกแจง (Normal vs Binomial vs Poisson vs Non-normal/Skewed)",
+      "markdownEn": "- Match 6 factory scenarios to the appropriate distribution (Normal vs Binomial vs Poisson vs Non-normal/Skewed)",
       "interactiveIds": [
         "INT-M2-L3-03"
       ],
@@ -456,6 +474,7 @@
       "lessonTitle": "Probability Distributions",
       "title": "Lesson 3 Knowledge Check (`KC-M2-L3`)",
       "markdown": "- ทบทวน 3 ข้อ (`M2-Q026`, `M2-Q033`, `M2-Q040`)",
+      "markdownEn": "- Review 3 questions (`M2-Q026`, `M2-Q033`, `M2-Q040`)",
       "interactiveIds": [],
       "assetIds": [],
       "voiceover": {
@@ -476,6 +495,7 @@
       "lessonTitle": "Central Limit Theorem & CTQ Workshop",
       "title": "Sampling Distribution of the Mean ($\\bar{X}$)",
       "markdown": "",
+      "markdownEn": "",
       "interactiveIds": [],
       "assetIds": [
         "AST-M2-015"
@@ -498,6 +518,7 @@
       "lessonTitle": "Central Limit Theorem & CTQ Workshop",
       "title": "Central Limit Theorem (CLT)",
       "markdown": "",
+      "markdownEn": "",
       "interactiveIds": [],
       "assetIds": [
         "AST-M2-016"
@@ -520,6 +541,7 @@
       "lessonTitle": "Central Limit Theorem & CTQ Workshop",
       "title": "Standard Error, Spec Limits & CLT in SPC",
       "markdown": "$$\\mu_{\\bar{x}} = \\mu, \\qquad \\sigma_{\\bar{x}} = \\frac{\\sigma}{\\sqrt{n}}$$\n\n- **ความหมาย:** การแจกแจงของค่าเฉลี่ย $\\bar{X}$ **แคบกว่า** การแจกแจงของชิ้นงานรายชิ้นถึง $\\sqrt{n}$ เท่า! (เช่น $n=4$ แคบลง 2 เท่า, $n=9$ แคบลง 3 เท่า)\n- **กับดักอันตรายที่สุดของมือใหม่ SPC:** **ห้ามนำเส้น Specification Limit (`USL / LSL`) ของชิ้นงานรายชิ้น มาวาดเปรียบเทียบกับกราฟค่าเฉลี่ย $\\bar{X}$ เด็ดขาด!** เพราะ $\\bar{X}$ แคบกว่ามาก ถึงจุด $\\bar{X}$ อยู่ใน Spec ก็อาจมีชิ้นงานจริงหลุด Spec ไปแล้ว!\n\n1. **เหตุผลที่ $\\bar{X}$ Chart ใช้กฎ $\\pm 3\\sigma_{\\bar{x}}$ (Normal 99.73%) ได้:** เพราะ CLT รับประกันว่าค่าเฉลี่ย $\\bar{X}$ มีการแจกแจงใกล้เคียง Normal แม้ชิ้นงานเดี่ยวจะเบ้เล็กน้อย\n2. **เหตุผลที่โรงงานนิยมเก็บ Subgroup $n = 4$ หรือ $n = 5$:**\n   - $n=5$ ให้ $\\sigma_{\\bar{x}} = \\sigma / \\sqrt{5} \\approx 0.447\\sigma$ ทำให้จับความเคลื่อนตัวของ Mean (`Mean Shift`) ได้ไวกว่ากราฟรายชิ้น\n   - คำนวณหาร 5 ง่ายหน้างาน และค่า $n \\ge 4$ เพียงพอให้ CLT ทำงานได้มีประสิทธิภาพ",
+      "markdownEn": "$$\\mu_{\\bar{x}} = \\mu, \\qquad \\sigma_{\\bar{x}} = \\frac{\\sigma}{\\sqrt{n}}$$\n\n- **Meaning:** The distribution of the mean $\\bar{X}$ is **narrower** than the distribution of individual parts by $\\sqrt{n}$ times! (e.g., $n=4$ is 2 times narrower, $n=9$ is 3 times narrower)\n- **Most Dangerous Trap for SPC Beginners:** **Never plot individual-part Specification Limits (`USL / LSL`) on an $\\bar{X}$ mean chart!** Because $\\bar{X}$ is much narrower, even when $\\bar{X}$ points are inside Spec, actual individual parts may already be out of Spec!\n\n1. **Why the $\\bar{X}$ Chart can use the $\\pm 3\\sigma_{\\bar{x}}$ (Normal 99.73%) rule:** Because CLT guarantees that sample means $\\bar{X}$ follow an approximately Normal distribution even when individual parts are slightly skewed\n2. **Why factories prefer Subgroup size $n = 4$ or $n = 5$:**\n   - $n=5$ gives $\\sigma_{\\bar{x}} = \\sigma / \\sqrt{5} \\approx 0.447\\sigma$, making it faster to detect a Mean shift (`Mean Shift`) than an individuals chart\n   - Dividing by 5 is easy on the shop floor, and $n \\ge 4$ is sufficient for CLT to work effectively",
       "interactiveIds": [],
       "assetIds": [
         "AST-M2-017",
@@ -543,6 +565,7 @@
       "lessonTitle": "Central Limit Theorem & CTQ Workshop",
       "title": "Interactive Live CLT Simulator",
       "markdown": "- เลือกรูปทรงประชากร (`Normal`, `Right-Skewed`, `Uniform`, `Bimodal`) แล้วปรับ Subgroup Size `n = 1, 2, 5, 15, 30` ดู Sampling Distribution หดแคบลงด้วยอัตรา $1/\\sqrt{n}$ และแปลงร่างเป็นระฆังคว่ำทันที!",
+      "markdownEn": "- Choose a population shape (`Normal`, `Right-Skewed`, `Uniform`, `Bimodal`), then adjust Subgroup Size `n = 1, 2, 5, 15, 30` to watch the Sampling Distribution narrow at rate $1/\\sqrt{n}$ and transform into a bell curve!",
       "interactiveIds": [
         "INT-M2-L4-01"
       ],
@@ -565,6 +588,7 @@
       "lessonTitle": "Central Limit Theorem & CTQ Workshop",
       "title": "Workshop: วิเคราะห์ข้อมูล CTQ ชิ้นงานจริง",
       "markdown": "- **ไฟล์ข้อมูล:** [data/workshop_m2_ctq_parts.csv](../../data/workshop_m2_ctq_parts.csv) — ขนาดรูเจาะ `Bore_Diameter_mm` (`Target = 20.00 ± 0.10 mm`, `LSL = 19.90`, `USL = 20.10`) จำนวน `50` ชิ้น (`10 Subgroups × 5 ชิ้น`)\n- **ภารกิจ 4 ขั้นตอน:**\n  1. คำนวณ Mean, SD, Z-score และ % Out of Spec ของข้อมูลทั้งหมด (`n=50`)\n  2. พล็อต Subgroup Means (`SG-01` .. `SG-10`) เพื่อตรวจหา **Special Cause**\n  3. เปรียบเทียบ Baseline ที่เสถียร (`n=45`, ตัด `SG-09` ออก) vs ภาพรวมทั้งหมด (`n=50`) และตรวจดูการลดลงของความกว้างตาม CLT ($\\sigma_{\\bar{x}} = s / \\sqrt{5}$)\n  4. คำนวณอัตราของเสีย Binomial ($\\hat{p}$) และค่าเฉลี่ยจุดตำหนิ Poisson ($\\hat{\\lambda}$) จากคอลัมน์ Attribute",
+      "markdownEn": "- **Data file:** [data/workshop_m2_ctq_parts.csv](../../data/workshop_m2_ctq_parts.csv) — bore diameter `Bore_Diameter_mm` (`Target = 20.00 ± 0.10 mm`, `LSL = 19.90`, `USL = 20.10`), `50` parts (`10 Subgroups × 5 parts`)\n- **4-Step Mission:**\n  1. Calculate Mean, SD, Z-score, and % Out of Spec for all data (`n=50`)\n  2. Plot Subgroup Means (`SG-01` .. `SG-10`) to detect any **Special Cause**\n  3. Compare the stable Baseline (`n=45`, excluding `SG-09`) vs overall data (`n=50`), and check the spread reduction per CLT ($\\sigma_{\\bar{x}} = s / \\sqrt{5}$)\n  4. Calculate the Binomial defective rate ($\\hat{p}$) and Poisson average defect rate ($\\hat{\\lambda}$) from the Attribute columns",
       "interactiveIds": [
         "INT-M2-L4-02"
       ],
@@ -587,6 +611,7 @@
       "lessonTitle": "Central Limit Theorem & CTQ Workshop",
       "title": "Workshop Solution & Engineering Interpretation",
       "markdown": "- **ภาพรวม (`n=50`):** $\\bar{x} = 20.0102$, $s = 0.0356\\text{ mm}$, $Z_{\\text{USL}} = +2.52$, คาดการณ์ OOS = `0.68%` ❌ **ตัวอย่างว่าใช้ไม่ได้** — ข้อมูล `n=50` มี Special Cause (`SG-09`) และ Shapiro-Wilk `p=0.0005` (ไม่ปกติ) จึงห้ามใช้ทำนาย ให้รายงานผลทำนายเฉพาะช่วงเสถียร `n=45`\n- **พบ Special Cause ชัดเจนที่ `SG-09` (`16:00`):** ค่าเฉลี่ยพุ่งขึ้นเป็น **`20.0940 mm`** (ห่าง Target ถึง `+0.094 mm` หรือ ~`9.5` เท่าของ Standard Error!) และมีชิ้นงานทะลุ `USL 20.10` (`20.11, 20.12 mm`)\n- **Baseline เสถียร (`SG 1–8, 10`, `n=45`):** $\\bar{x} = 20.0009$, $s = 0.0220\\text{ mm}$, $Z_{\\text{USL}} = +4.50$, Shapiro-Wilk `p=0.26`, คาดการณ์ OOS ≈ `5.8 PPM` (สองด้าน), $\\sigma_{\\bar{x}} = 0.0220/\\sqrt{5} = 0.0099\\text{ mm}$ → หากคุมไม่มี Special Cause กระบวนการนี้แข็งแรงมาก!\n- **หมายเหตุวิธีทดสอบความปกติ:** เวิร์กชอปนี้ใช้ **Shapiro-Wilk** (เหมาะกับตัวอย่างขนาด `n=45–50`) ส่วนบทที่ 2.3 แสดงตัวอย่างด้วย **Anderson-Darling** เพื่อการสอน — ทั้งสองวิธีตอบคำถามเดียวกันคือ \"มีหลักฐานพอจะบอกว่าไม่ปกติหรือไม่\"",
+      "markdownEn": "- **Overall (`n=50`):** $\\bar{x} = 20.0102$, $s = 0.0356\\text{ mm}$, $Z_{\\text{USL}} = +2.52$, predicted OOS = `0.68%` ❌ **Example of what NOT to use** — the `n=50` data contains a Special Cause (`SG-09`) and Shapiro-Wilk `p=0.0005` (non-normal), so do not use it for prediction; report predictions only for the stable `n=45` range\n- **Clear Special Cause at `SG-09` (`16:00`):** The mean jumped to **`20.0940 mm`** (`+0.094 mm` from Target, or ~`9.5` times the Standard Error!) and parts exceeded `USL 20.10` (`20.11, 20.12 mm`)\n- **Stable Baseline (`SG 1–8, 10`, `n=45`):** $\\bar{x} = 20.0009$, $s = 0.0220\\text{ mm}$, $Z_{\\text{USL}} = +4.50$, Shapiro-Wilk `p=0.26`, predicted OOS ≈ `5.8 PPM` (two-sided), $\\sigma_{\\bar{x}} = 0.0220/\\sqrt{5} = 0.0099\\text{ mm}$ → When controlled without Special Causes, this process is very capable!\n- **Note on Normality Test Method:** This workshop uses **Shapiro-Wilk** (suited for sample sizes `n=45–50`), whereas Lesson 2.3 shows **Anderson-Darling** for teaching purposes — both tests answer the same question: \"Is there enough evidence to conclude non-normality?\"",
       "interactiveIds": [],
       "assetIds": [
         "AST-M2-019"
@@ -609,6 +634,7 @@
       "lessonTitle": "Central Limit Theorem & CTQ Workshop",
       "title": "Module 2 Final Assessment (`EXAM-M2`)",
       "markdown": "- สอบประมวลผลสุ่ม **20 ข้อ** (`M2-Q001`–`M2-Q060`) | เกณฑ์ผ่าน **80% (`16/20`)**",
+      "markdownEn": "- Random **20-question** assessment (`M2-Q001`–`M2-Q060`) | Passing score **80% (`16/20`)**",
       "interactiveIds": [],
       "assetIds": [],
       "voiceover": {
