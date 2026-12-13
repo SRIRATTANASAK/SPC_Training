@@ -91,6 +91,8 @@ export interface MasterAudioPlayerBarProps {
   onPlayStateChange?: (isPlaying: boolean) => void;
   /** Callback แจ้งภาษาเสียงที่ใช้งานจริง (th / en) และความยาวเสียงไทยอ้างอิง (วินาที) */
   onAudioLangChange?: (lang: 'th' | 'en', thaiDuration: number) => void;
+  /** Callback แจ้งภาษาคำบรรยายที่ผู้ใช้เลือก (th / en) */
+  onCaptionLangChange?: (lang: 'th' | 'en') => void;
   /** Callback เมื่อเสียงเล่นจบ (เรียกเมื่อเปิด Auto เท่านั้น หลังหน่วง ~0.6 วินาที) */
   onEnded?: () => void;
   /** ส่วนแสดงผลฝั่งซ้ายของแถบ Header ด้านบน (เช่น ชื่อหลักสูตร / Breadcrumbs) */
@@ -122,6 +124,7 @@ export const AudioPlayerBar: React.FC<MasterAudioPlayerBarProps> = ({
   onTimeUpdate,
   onPlayStateChange,
   onAudioLangChange,
+  onCaptionLangChange,
   onEnded,
   leftSlot,
   rightSlot,
@@ -146,8 +149,10 @@ export const AudioPlayerBar: React.FC<MasterAudioPlayerBarProps> = ({
   const errorCheckAbortRef = useRef<AbortController | null>(null);
   const endedTimerRef = useRef<number | null>(null);
   const onAudioLangChangeRef = useRef(onAudioLangChange);
+  const onCaptionLangChangeRef = useRef(onCaptionLangChange);
   const onEndedRef = useRef(onEnded);
   onAudioLangChangeRef.current = onAudioLangChange;
+  onCaptionLangChangeRef.current = onCaptionLangChange;
   onEndedRef.current = onEnded;
   activeScreenRef.current = screenId;
 
@@ -209,6 +214,11 @@ export const AudioPlayerBar: React.FC<MasterAudioPlayerBarProps> = ({
     if (!hydrated) return;
     onAudioLangChangeRef.current?.(effectiveAudioLang, thaiDurationRef.current);
   }, [hydrated, effectiveAudioLang, screenId, voiceover?.duration]);
+
+  // ซิงค์ภาษาคำบรรยาย (สำหรับสลับเนื้อหาบนจอ) ให้ ScreenStage
+  useEffect(() => {
+    onCaptionLangChangeRef.current?.(captionLang);
+  }, [captionLang]);
 
   // ซิงค์ระดับเสียงและสถานะ Mute ไปยัง audioRef เมื่อมีการเปลี่ยนแปลง
   useEffect(() => {

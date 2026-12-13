@@ -300,6 +300,7 @@ export const ScreenStage: React.FC<Props> = ({ screen, moduleData }) => {
   const [audioDuration, setAudioDuration] = useState(0);
   const [audioPlaying, setAudioPlaying] = useState(false);
   const [audioLang, setAudioLang] = useState<'th' | 'en'>('th');
+  const [captionLang, setCaptionLang] = useState<'th' | 'en'>('th');
   const [thaiDuration, setThaiDuration] = useState<number>(() => {
     const m = (screen.voiceover?.duration ?? '').match(/(\d+(?:\.\d+)?)/);
     return m ? Number(m[1]) : 0;
@@ -492,8 +493,9 @@ export const ScreenStage: React.FC<Props> = ({ screen, moduleData }) => {
     if (visualOnlyM2Screens.has(sid)) {
       return '';
     }
-    return (screen.markdown ?? '').replace(/^\*\*หัวข้อ:\*\*.*\n?/m, '').trim();
-  }, [screen.markdown, screen.screenId]);
+    const raw = captionLang === 'en' ? (screen.markdownEn ?? screen.markdown ?? '') : (screen.markdown ?? '');
+    return raw.replace(/^\*\*(?:หัวข้อ|Topic):\*\*.*\n?/m, '').trim();
+  }, [screen.markdown, screen.markdownEn, screen.screenId, captionLang]);
 
   // Fixed 16:9 training stage: identical layout on every window size, scaled to fit.
   const [stageScale, setStageScale] = useState(1);
@@ -538,6 +540,7 @@ export const ScreenStage: React.FC<Props> = ({ screen, moduleData }) => {
           setAudioLang(lang);
           if (thDur > 0) setThaiDuration(thDur);
         }}
+        onCaptionLangChange={setCaptionLang}
         onEnded={() => {
           if (!autoAdvanceBlocked && screen.nextScreenId) {
             window.location.assign(withBase(`/${moduleSlug}/${screen.nextScreenId}`));

@@ -27,6 +27,7 @@ export interface ScreenItem {
   lessonTitle: string;
   title: string;
   markdown: string;
+  markdownEn?: string;
   interactiveIds: string[];
   assetIds: string[];
   voiceover: VoiceoverTrack;

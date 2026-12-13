@@ -109,6 +109,7 @@
       "lessonTitle": "Why Statistics in Manufacturing?",
       "title": "Cost of Poor Quality (COPQ)",
       "markdown": "**หัวข้อ:** ภูเขาน้ำแข็งแห่งความสูญเสีย (Cost of Poor Quality)  \n \n\n$$\\text{Total COQ} = \\text{Cost of Conformance} + \\text{Cost of Non-Conformance (COPQ)}$$\n\n$$\\text{COPQ} = \\text{Internal Failure Costs} + \\text{External Failure Costs}$$\n\n| ส่วนของภูเขาน้ำแข็ง | การมองเห็นในบัญชี | ตัวอย่างต้นทุนความสูญเสียในโรงงาน | สัดส่วนผลกระทบ |\n|---|---|---|---|\n| **ส่วนยอดน้ำแข็ง (Visible Costs)** | มองเห็นชัดเจนในรายงานประจำเดือน | งานทิ้ง (**Scrap**), งานซ่อม (**Rework**) | ~20–25% ของความสูญเสียจริง (ค่าประมาณเพื่อการสอน) |\n| **ส่วนใต้น้ำ (Hidden Costs)** | ซ่อนอยู่ในโสหุ้ยและโอกาสที่เสียไป | ค่าแรงคัดแยก (**100% Sorting**), เครื่องจักรเสียโอกาสผลิต (**Lost Capacity**), ค่าขนส่งด่วน (**Premium Freight**), ค่าเคลม (**Warranty**), เสียความเชื่อมั่นลูกค้า | **ใหญ่กว่ายอดน้ำแข็ง 3–5 เท่า** (ค่าประมาณเพื่อการสอน) |",
+      "markdownEn": "**Topic:** The Iceberg of Losses (Cost of Poor Quality)  \n \n\n$$\\text{Total COQ} = \\text{Cost of Conformance} + \\text{Cost of Non-Conformance (COPQ)}$$\n\n$$\\text{COPQ} = \\text{Internal Failure Costs} + \\text{External Failure Costs}$$\n\n| Iceberg Layer | Accounting Visibility | Examples of Factory Loss Costs | Impact Share |\n|---|---|---|---|\n| **Visible Costs (Tip of the Iceberg)** | Clearly visible in monthly financial reports | **Scrap**, **Rework** | ~20–25% of true total losses (illustrative estimate) |\n| **Hidden Costs (Below the Waterline)** | Hidden in overhead and lost opportunities | Sorting labor (**100% Sorting**), machine capacity loss (**Lost Capacity**), **Premium Freight**, **Warranty** claims, customer dissatisfaction | **3–5 times larger than the visible tip** (illustrative estimate) |",
       "interactiveIds": [
         "INT-M1-L1-02"
       ],
@@ -428,6 +429,7 @@
       "lessonTitle": "Descriptive Statistics",
       "title": "Coefficient of Variation (CV — สัมประสิทธิ์การแปรผัน) & Workshop 2",
       "markdown": "$$CV = \\left(\\frac{s}{\\bar{x}}\\right) \\times 100\\%$$\n\n| รายการเปรียบเทียบ | ค่าเฉลี่ย ($\\bar{x}$) | ส่วนเบี่ยงเบนมาตรฐาน ($s$) | สัมประสิทธิ์การแปรผัน ($CV$) | สรุปความเสถียรเปรียบเทียบ |\n|---|---|---|---|---|\n| **พินขนาดเล็ก (Small Pin)** | `10.0 mm` | `0.20 mm` | $2.0\\%$ | แกว่งตัวสูงกว่าเมื่อเทียบกับขนาดชิ้นงาน |\n| **เพลายาว (Long Shaft)** | `500.0 mm` | `2.00 mm` | **$0.4\\%$** | **นิ่งกว่า 5 เท่า** เมื่อเทียบสัดส่วนขนาด |",
+      "markdownEn": "$$CV = \\left(\\frac{s}{\\bar{x}}\\right) \\times 100\\%$$\n\n| Comparison Item | Mean ($\\bar{x}$) | Standard Deviation ($s$) | Coefficient of Variation ($CV$) | Relative Stability Summary |\n|---|---|---|---|---|\n| **Small Pin** | `10.0 mm` | `0.20 mm` | $2.0\\%$ | Higher relative variation compared to part size |\n| **Long Shaft** | `500.0 mm` | `2.00 mm` | **$0.4\\%$** | **5 times more stable** relative to part size |",
       "interactiveIds": [],
       "assetIds": [
         "AST-M1-017",
@@ -494,6 +496,7 @@
       "lessonTitle": "Data Visualization & Final Assessment",
       "title": "Why Visualize Data?",
       "markdown": "- ตารางข้อมูล 30 แถวดูด้วยตาเปล่าอาจไม่เห็นความผิดปกติ แต่กราฟช่วยเปิดเผย **รูปร่าง (Shape), กลุ่มปัญหาใหญ่ (Vital Few), ความสัมพันธ์ (Correlation), และแนวโน้มตามเวลา (Drift)** ภายใน 3 วินาที",
+      "markdownEn": "- A 30-row data table may hide anomalies at a glance, whereas charts reveal **Shape, Vital Few contributors, Correlation, and time-based Drift** within 3 seconds",
       "interactiveIds": [],
       "assetIds": [
         "AST-M1-018"
@@ -516,6 +519,7 @@
       "lessonTitle": "Data Visualization & Final Assessment",
       "title": "Histogram (ดูรูปร่างการกระจายตัว)",
       "markdown": "| รูปร่างที่พบ | ชื่อเรียก | สาเหตุที่มักพบในโรงงาน |\n|---|---|---|\n| ระฆังคว่ำสมมาตร | Normal / Bell-shaped | รูปร่างยังสรุปความเสถียรไม่ได้ ต้องดู Run/Control Chart ต่อเพื่อสรุปความเสถียร |\n| หางยาวข้างเดียว | Skewed (Right/Left) | มีขีดจำกัดทางกายภาพด้านหนึ่ง หรือเกิด Tool wear ไหลทางเดียว |\n| สองยอด | Bimodal | ข้อมูลจาก 2 เครื่องจักร, 2 กะ, หรือ 2 Cavity ผสมกัน |\n| ขอบตัดตรงเป็นหน้าผา | Cliff / Truncated | **อาจ**มีการคัดงานเสีย (100% Sorting) ทิ้งไปก่อนบันทึกข้อมูล |",
+      "markdownEn": "| Observed Shape | Name | Common Factory Causes |\n|---|---|---|\n| Symmetric bell curve | Normal / Bell-shaped | Shape alone cannot confirm stability; check a Run/Control Chart next to assess stability |\n| One long tail | Skewed (Right/Left) | Physical boundary on one side, or one-directional tool wear |\n| Two peaks | Bimodal | Mixed data from 2 machines, 2 shifts, or 2 cavities |\n| Sharp cliff-shaped cutoff | Cliff / Truncated | **Possible** sorting artifact where defects were removed (**100% Sorting**) before recording data |",
       "interactiveIds": [],
       "assetIds": [
         "AST-M1-018"
@@ -538,6 +542,7 @@
       "lessonTitle": "Data Visualization & Final Assessment",
       "title": "Box Plot (เปรียบเทียบหลายกลุ่ม & จับ Outlier)",
       "markdown": "- **องค์ประกอบ 5 จุด:** `Q1` (25%), `Median` (เส้นกลางกล่อง 50%), `Q3` (75%), `Min`/`Max` = ค่าจริงต่ำสุด/สูงสุดที่ยังอยู่ในรั้ว Q1 − 1.5×IQR ถึง Q3 + 1.5×IQR (ไม่ใช่ค่าต่ำสุด/สูงสุดของข้อมูล) ค่าที่เกินรั้วแสดงเป็นจุด Outlier · เกณฑ์ **จุด Outlier** (`> Q3 + 1.5×IQR` หรือ `< Q1 − 1.5×IQR`) · **วิธีหาควอไทล์ของหลักสูตร: แบบ exclusive (ไม่นับค่ามัธยฐานรวมในครึ่งล่าง/ครึ่งบน)** — ถ้าใช้แบบ inclusive ค่า `IQR` ของ `MC-A` จะเป็น `0.015` และ `50.04` จะกลายเป็น Outlier\n\n| เครื่องจักร (Workshop 2) | Median (เส้นกลางกล่อง) | IQR ($Q_3 - Q_1$) | จุดผิดปกติ (Outlier) | การแปลผลจาก Box Plot |\n|---|---|---|---|---|\n| **เครื่อง MC-A (กะเช้า)** | `50.01 mm` | `0.02 mm` (กล่องแคบ · คำนวณแบบ exclusive) | ไม่พบ | กระบวนการเสถียรและแม่นยำ |\n| **เครื่อง MC-B (กะบ่าย)** | `50.04 mm` (เยื้องสูง) | `0.03 mm` (กล่องกว้าง) | พบที่ **`50.14 mm`** | ค่ากลางเลื่อนขึ้นและมีความแปรปรวนสูง ต้องตรวจสอบทันที |",
+      "markdownEn": "- **5-Point Summary:** `Q1` (25%), `Median` (center line 50%), `Q3` (75%), `Min`/`Max` = actual lowest/highest values still inside the fences Q1 − 1.5×IQR to Q3 + 1.5×IQR (not the raw data min/max); points beyond the fences are shown as outliers · **Outlier** rule (`> Q3 + 1.5×IQR` or `< Q1 − 1.5×IQR`) · **Course quartile method: exclusive (median excluded from lower/upper halves)** — using the inclusive method would give `MC-A` an `IQR` of `0.015` and turn `50.04` into an outlier\n\n| Machine (Workshop 2) | Median (Center Line) | IQR ($Q_3 - Q_1$) | Outlier | Box Plot Interpretation |\n|---|---|---|---|---|\n| **Machine MC-A (Morning Shift)** | `50.01 mm` | `0.02 mm` (narrow box · exclusive method) | None | Stable and accurate process |\n| **Machine MC-B (Afternoon Shift)** | `50.04 mm` (shifted high) | `0.03 mm` (wide box) | Detected at **`50.14 mm`** | Center shifted upward with high spread; investigate immediately |",
       "interactiveIds": [],
       "assetIds": [
         "AST-M1-020"
@@ -560,6 +565,7 @@
       "lessonTitle": "Data Visualization & Final Assessment",
       "title": "Pareto Chart (กฎ 80/20 (ค่าประมาณเพื่อการสอน) จัดลำดับความสำคัญ)",
       "markdown": "- เรียงแท่งความถี่จากมากไปน้อย + เส้น **Cumulative %**\n- **ผลจากข้อมูล Workshop 2 (รวม 15 Defects):**\n  - `Scratch`: 9 (`60.0%`) → `Burr`: 4 (`26.7%`, สะสม **`86.7%`**) → `Dent`: 1 (`6.7%`) → `Crack`: 1 (`6.7%`)\n  - **Action:** แก้เพียง 2 หัวข้อแรก (`Scratch + Burr`) จะลดของเสียได้ถึง **86.7%**!",
+      "markdownEn": "- Ranks defect categories from highest to lowest frequency + **Cumulative %** line\n- **Workshop 2 Results (15 Defects total):**\n  - `Scratch`: 9 (`60.0%`) → `Burr`: 4 (`26.7%`, cumulative **`86.7%`**) → `Dent`: 1 (`6.7%`) → `Crack`: 1 (`6.7%`)\n  - **Action:** Fixing just the top 2 categories (`Scratch + Burr`) reduces defects by **86.7%**!",
       "interactiveIds": [],
       "assetIds": [
         "AST-M1-019"
@@ -582,6 +588,7 @@
       "lessonTitle": "Data Visualization & Final Assessment",
       "title": "Scatter Plot (ความสัมพันธ์ระหว่าง 2 ตัวแปร)",
       "markdown": "- พล็อตตัวแปรต้น $X$ (แกนนอน) กับตัวแปรผล $Y$ (แกนตั้ง) เพื่อประเมินทิศทางและความแรงของสหสัมพันธ์ ($r \\in [-1, +1]$)\n- **ผลจากข้อมูล Workshop 2:** `Mold_Temp_C` vs `Shaft_Diameter_mm` ให้ค่า **$r = +0.9949$** (สหสัมพันธ์เชิงบวกสูงมาก)\n\n| ค่า Correlation ($r$) | ทิศทางความสัมพันธ์ | ตัวอย่างในโรงงาน | การแปลผลทางวิศวกรรม |\n|---|---|---|---|\n| **$r \\approx +1$** | เชิงบวกอย่างมาก (จุดเรียงขึ้นทางขวา) | อุณหภูมิแม่พิมพ์ vs ขนาดเส้นผ่านศูนย์กลางเพลา ($r = +0.9949$) | ตัวแปรต้นเพิ่ม ตัวแปรผลจะเพิ่มขึ้นตามอย่างชัดเจน |\n| **$r \\approx 0$** | ไม่มีความสัมพันธ์เชิงเส้น (จุดกระจายสุ่ม) | *(ตัวอย่างสมมติ)* ความชื้นสัมพัทธ์ในห้องประกอบ (%) vs แรงบิดขันสกรู (N·m) | ตัวแปรทั้งสองไม่มีความสัมพันธ์กันในเชิงสถิติ |\n| **$r \\approx -1$** | เชิงลบอย่างมาก (จุดเรียงลงทางขวา) | *(ตัวอย่างสมมติ)* ความเร็วรอบกลึง vs อายุการใช้งานของมีดกลึง | ตัวแปรต้นเพิ่ม จะส่งผลให้ตัวแปรผลลดลง |\n\n- **ข้อควรระวัง:** **Correlation ≠ Causation** — ต้องทดสอบยืนยันเชิงวิศวกรรมเสมอว่าไม่ใช่ตัวแปรแฝง (Confounding Factor)",
+      "markdownEn": "- Plots input variable $X$ (horizontal axis) against output variable $Y$ (vertical axis) to evaluate the direction and strength of correlation ($r \\in [-1, +1]$)\n- **Workshop 2 Results:** `Mold_Temp_C` vs `Shaft_Diameter_mm` yields **$r = +0.9949$** (very strong positive correlation)\n\n| Correlation ($r$) | Direction of Relationship | Factory Example | Engineering Interpretation |\n|---|---|---|---|\n| **$r \\approx +1$** | Strong positive (points slope upward to the right) | Mold temperature vs shaft diameter ($r = +0.9949$) | As the input increases, the output clearly increases |\n| **$r \\approx 0$** | No linear relationship (random scatter) | *(Hypothetical example)* Assembly room relative humidity (%) vs screw tightening torque (N·m) | The two variables show no statistical linear relationship |\n| **$r \\approx -1$** | Strong negative (points slope downward to the right) | *(Hypothetical example)* Turning spindle speed vs cutting tool life | As the input increases, the output decreases |\n\n- **Caution:** **Correlation ≠ Causation** — always run engineering verification to rule out a confounding factor",
       "interactiveIds": [],
       "assetIds": [
         "AST-M1-019"
@@ -604,6 +611,7 @@
       "lessonTitle": "Data Visualization & Final Assessment",
       "title": "Run Chart (แนวโน้มตามลำดับเวลา)",
       "markdown": "- **ผลจากข้อมูล Workshop 2:** เมื่อพล็อต `Sample 1..30` ตามเวลา `08:00–16:30` จะเห็นชัดทันทีว่าช่วงเช้า (`MC-A`) นิ่ง แต่ช่วงบ่าย (`MC-B`) ขนาดเพลาค่อยๆ ไหลสูงขึ้นเรื่อยๆ (**Upward Drift**) จนทะลุ USL (`50.05 mm`)\n\n| เครื่องมือกราฟิก | มิติการมองเห็นข้อมูล | จุดเด่น | ข้อจำกัดหน้างาน |\n|---|---|---|---|\n| **Histogram** | มองเห็น **รูปร่างและการกระจายตัว** (Shape & Spread) | ตรวจสอบว่าข้อมูลเบ้ซ้าย/ขวา สองยอด หรือคัดงานเสียทิ้ง | **มองไม่เห็นเวลา** (ไม่รู้ว่าชิ้นไหนผลิตก่อนหรือหลัง) |\n| **Run Chart** | มองเห็น **ลำดับเวลาในการผลิต (Time Order)** | จับสัญญาณการเลื่อน (Shift), ไหลเอียง (Drift), หรือเป็นรอบ (Cycles) | เป็นบันไดขั้นสำคัญก่อนเติมเส้น Control Limits ใน **SPC** |",
+      "markdownEn": "- **Workshop 2 Results:** Plotting `Sample 1..30` in time order (`08:00–16:30`) immediately reveals that the morning shift (`MC-A`) is stable, whereas the afternoon shift (`MC-B`) shows shaft diameter steadily drifting upward (**Upward Drift**) until exceeding the USL (`50.05 mm`)\n\n| Graphical Tool | Data Visibility Dimension | Strength | Shop-Floor Limitation |\n|---|---|---|---|\n| **Histogram** | Shows **Shape & Spread** | Checks for skewness, bimodal peaks, or sorting truncation | **Cannot see time order** (does not show which part was produced earlier or later) |\n| **Run Chart** | Shows **Time Order** | Detects **Shifts**, **Drifts**, or **Cycles** over time | Serves as the direct bridge before adding Control Limits in **SPC** |",
       "interactiveIds": [],
       "assetIds": [
         "AST-M1-020"
