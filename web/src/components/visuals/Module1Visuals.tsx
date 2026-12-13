@@ -2,6 +2,8 @@ import React, { useState } from 'react';
 import { useLang } from '../../lib/langContext';
 
 export const CopqIcebergSvg: React.FC = () => {
+  const lang = useLang();
+  const L = (th: string, en: string) => (lang === 'en' ? en : th);
   const [showHidden, setShowHidden] = useState(true);
   return (
     <div className="rounded-xl border border-slate-200 bg-gradient-to-b from-sky-50 via-sky-100 to-white p-4 text-slate-900">
@@ -14,7 +16,9 @@ export const CopqIcebergSvg: React.FC = () => {
           onClick={() => setShowHidden((v) => !v)}
           className="rounded-full bg-white/90 px-3 py-1 text-xs font-semibold text-sky-900 shadow hover:bg-white"
         >
-          {showHidden ? 'ซ่อนต้นทุนใต้น้ำ' : 'เปิดดูต้นทุนใต้น้ำ (Hidden)'}
+          {showHidden
+            ? L('ซ่อนต้นทุนใต้น้ำ', 'Hide Hidden Costs')
+            : L('เปิดดูต้นทุนใต้น้ำ (Hidden)', 'Show Hidden Costs')}
         </button>
       </div>
       <svg viewBox="0 0 640 300" className="w-full max-w-2xl mx-auto">
@@ -36,7 +40,7 @@ export const CopqIcebergSvg: React.FC = () => {
             Hidden Costs (~80%)
           </text>
           <text x="320" y="168" textAnchor="middle" className="fill-sky-100 text-[12px]">
-            • Sorting Labor (ค่าแรงคัดแยก 100%)
+            • {L('Sorting Labor (ค่าแรงคัดแยก 100%)', 'Sorting Labor (100% Inspection)')}
           </text>
           <text x="320" y="192" textAnchor="middle" className="fill-sky-100 text-[12px]">
             • Machine Downtime &amp; Lost Capacity
@@ -187,6 +191,8 @@ export const EmpiricalRuleBellSvg: React.FC = () => {
 // so the pin stays readable at 375 px.
 // ---------------------------------------------------------------------------
 export const AstM1018ScaleComparisonSvg: React.FC = () => {
+  const lang = useLang();
+  const L = (th: string, en: string) => (lang === 'en' ? en : th);
   return (
     <div className="rounded-xl border border-slate-200 bg-gradient-to-b from-slate-50 to-white p-3 shadow-sm">
       <svg viewBox="0 0 360 236" className="mx-auto block w-full max-w-[520px]">
@@ -200,33 +206,33 @@ export const AstM1018ScaleComparisonSvg: React.FC = () => {
 
         {/* Long shaft — 500.0 mm */}
         <text x="180" y="18" textAnchor="middle" className="fill-slate-800 text-[13px] font-extrabold">
-          เพลายาว (Long Shaft) — 500.0 mm
+          {L('เพลายาว (Long Shaft) — 500.0 mm', 'Long Shaft — 500.0 mm')}
         </text>
         <rect x="16" y="26" width="328" height="18" rx="4" fill="url(#m1-shaft-steel)" stroke="#334155" strokeWidth="1.2" />
         <line x1="16" y1="54" x2="16" y2="63" stroke="#0f172a" strokeWidth="1.2" />
         <line x1="344" y1="54" x2="344" y2="63" stroke="#0f172a" strokeWidth="1.2" />
         <line x1="16" y1="58" x2="344" y2="58" stroke="#0f172a" strokeWidth="1" />
         <text x="180" y="76" textAnchor="middle" className="fill-slate-700 text-[12px] font-bold">
-          500.0 mm (เต็มความกว้างสเกล)
+          {L('500.0 mm (เต็มความกว้างสเกล)', '500.0 mm (full scale width)')}
         </text>
 
         {/* Small pin at true relative scale (10 / 500 = 2%) */}
         <text x="16" y="100" className="fill-amber-800 text-[12.5px] font-extrabold">
-          พินเล็ก (Small Pin) — 10.0 mm
+          {L('พินเล็ก (Small Pin) — 10.0 mm', 'Small Pin — 10.0 mm')}
         </text>
         <rect x="16" y="106" width="6.6" height="15" rx="1" fill="#f59e0b" stroke="#b45309" strokeWidth="1.2" />
         <text x="30" y="136" className="fill-slate-600 text-[11px] font-semibold">
-          กว้าง ~2% ของเพลา
+          {L('กว้าง ~2% ของเพลา', '~2% of shaft length')}
         </text>
         <text x="30" y="150" className="fill-slate-600 text-[11px] font-semibold">
-          (มองแทบไม่เห็น)
+          {L('(มองแทบไม่เห็น)', '(barely visible)')}
         </text>
 
         {/* Zoom inset: pin enlarged 10x */}
         <line x1="24" y1="104" x2="204" y2="156" stroke="#b45309" strokeWidth="1.2" strokeDasharray="4 3" />
         <circle cx="250" cy="176" r="58" fill="#fffbeb" stroke="#f59e0b" strokeWidth="1.5" strokeDasharray="5 3" />
         <text x="250" y="132" textAnchor="middle" className="fill-amber-800 text-[11px] font-extrabold">
-          ขยาย 10 เท่า
+          {L('ขยาย 10 เท่า', '10x Zoom')}
         </text>
         <rect x="217" y="150" width="66" height="20" rx="2" fill="#f59e0b" stroke="#b45309" strokeWidth="1.2" />
         <line x1="217" y1="182" x2="217" y2="189" stroke="#92400e" strokeWidth="1.1" />
@@ -236,21 +242,21 @@ export const AstM1018ScaleComparisonSvg: React.FC = () => {
           10.0 mm
         </text>
         <text x="250" y="220" textAnchor="middle" className="fill-amber-800 text-[10.5px] font-semibold">
-          หัวพินจริง
+          {L('หัวพินจริง', 'Actual pin')}
         </text>
 
         {/* Explanation block */}
         <text x="16" y="172" className="fill-slate-700 text-[11.5px] font-bold">
-          เทียบที่สเกลจริง 1:50
+          {L('เทียบที่สเกลจริง 1:50', 'True 1:50 scale')}
         </text>
         <text x="16" y="189" className="fill-slate-600 text-[11.5px]">
-          ยาว 500 mm กับ 10 mm
+          {L('ยาว 500 mm กับ 10 mm', '500 mm vs 10 mm')}
         </text>
         <text x="16" y="206" className="fill-slate-600 text-[11.5px]">
-          ต่างกัน 50 เท่า
+          {L('ต่างกัน 50 เท่า', '50x size difference')}
         </text>
         <text x="16" y="223" className="fill-slate-600 text-[11.5px]">
-          จึงต้องซูมหัวพิน
+          {L('จึงต้องซูมหัวพิน', 'Pin zoomed in')}
         </text>
       </svg>
     </div>
