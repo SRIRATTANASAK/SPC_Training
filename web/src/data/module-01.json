@@ -80,7 +80,8 @@
         "enReference": "Welcome to Module 1: Statistics Foundation for Manufacturing. In manufacturing, no process produces exactly the same result every time. These natural differences are called VARIATION."
       },
       "prevScreenId": null,
-      "nextScreenId": "M1L1-S02"
+      "nextScreenId": "M1L1-S02",
+      "markdownEn": "**Topic:** Every Process Has Variation\n\n- **Shop-floor reality:** Even with the same CNC machine, the same raw-material lot, and the same operator, a shaft with a `50.00 mm` target will always measure slightly differently from part to part, such as `49.99`, `50.01`, `50.00`, `50.02 mm`.\n- **Module 1 Learning Objectives:**\n  1. Understand the role of statistics and variation reduction in Cost of Poor Quality (COPQ)\n  2. Accurately classify data types (Variable/Attribute, Continuous/Discrete) and the 4 measurement scales (NOIR)\n  3. Correctly calculate and interpret descriptive statistics (Mean, Median, Mode, Range, Variance, SD, CV)\n  4. Select and read 5 core charts (Histogram, Box Plot, Pareto, Scatter, Run Chart) from real factory data"
     },
     {
       "index": 2,
@@ -104,7 +105,8 @@
         "enReference": "Instead of relying on gut feelings, data-driven decision-making uses statistical evidence to pinpoint root causes, avoid trial-and-error waste, and shift from reactive firefighting to proactive control."
       },
       "prevScreenId": "M1L1-S01",
-      "nextScreenId": "M1L1-S03"
+      "nextScreenId": "M1L1-S03",
+      "markdownEn": "**Topic:** Data-Driven Decisions Instead of Gut Feeling\n\n| Decision Dimension | Traditional (Gut Feeling / Experience Only) | Data-Driven Decision (Using Statistics) |\n|---|---|---|\n| **Root-Cause Investigation** | Trial and error, repeatedly tweaking machine settings | Measure and test hypotheses to pinpoint the real cause |\n| **Perspective & Alignment** | Arguing based on opinions across shifts or departments | Use one shared set of numbers and discuss with evidence |\n| **Timing of Action** | Wait for customer claims or a pile of scrap (Reactive) | Detect trend signals before going out of Spec (Proactive) |"
     },
     {
       "index": 3,
@@ -158,7 +160,8 @@
         "enReference": "Consider a shaft with a target diameter of 50 millimeters. Even when stable, measurements fluctuate due to materials, machines, methods, manpower, measurement systems, and environment. Experiment with the Variation Explorer below."
       },
       "prevScreenId": "M1L1-S03",
-      "nextScreenId": "M1L1-S05"
+      "nextScreenId": "M1L1-S05",
+      "markdownEn": "**Topic:** Factory Statistics Examples & 6 Sources of Variation\n\n| Industry | Quality Characteristic Controlled | Example Statistical Application |\n|---|---|---|\n| **1. Machining (CNC)** | Shaft diameter `50.00 ± 0.05 mm` | Track cutting-tool wear (Tool Wear) before going out of spec |\n| **2. Injection Molding** | Part weight (Shot Weight) | Compare consistency across Cavity 1–4 |\n| **3. Stamping** | Sheet-metal thickness & burr count | Control press force and count defect frequency |\n| **4. Electronics / Assembly** | Screwdriving torque | Control mean torque and rank defects with Pareto |\n\n- **6 Sources of Variation (5M1E):**\n  `Man` • `Machine` • `Material` • `Method` • `Measurement` • `Environment`"
     },
     {
       "index": 5,
@@ -182,7 +185,8 @@
         "enReference": "Statistical Thinking helps us transform raw data into meaningful information. It enables engineers to understand process behavior and distinguish between normal process variation, which is inherent in the process, and abnormal variation that signals a problem requiring immediate investigation. This helps prevent unnecessary machine adjustments that can actually increase variation and make the process less stable."
       },
       "prevScreenId": "M1L1-S04",
-      "nextScreenId": "M1L1-S06"
+      "nextScreenId": "M1L1-S06",
+      "markdownEn": "**Topic:** Statistical Thinking\n\n1. **All work is a process:** Every job in the factory is an interconnected process (`Input → Process → Output`).\n2. **Variation exists in all processes:** Every process always has variation (stable ≠ identical every piece).\n3. **Understanding and reducing variation are keys to success:** Understanding and properly reducing variation is the key to success.\n\n| Variation Type | Causes | Process Behavior | Proper Management |\n|---|---|---|---|\n| **Normal Variation (Common Cause)** | Environment, natural machine vibration | Fluctuates consistently within normal bounds (In Control) | **Do not tweak the machine randomly (No Tampering)** |\n| **Abnormal Variation (Special Cause)** | Tool wear or breakage, out-of-spec raw material, wrong operator setup | Exceeds control limits or shows an abnormal trend (Out of Control) | **Stop the machine and find the Root Cause immediately** |"
     },
     {
       "index": 6,
@@ -204,7 +208,8 @@
         "enReference": "Let us check your understanding of Statistical Thinking and COPQ with two quick questions before moving to Lesson 2."
       },
       "prevScreenId": "M1L1-S05",
-      "nextScreenId": "M1L2-S01"
+      "nextScreenId": "M1L2-S01",
+      "markdownEn": "- Review 2 questions (`M1-Q001`, `M1-Q005`)"
     },
     {
       "index": 7,
@@ -229,7 +234,8 @@
         "enReference": "Manufacturing data fall into two main categories: variable data measured on a scale such as diameter or torque, and attribute data classified or counted such as pass-fail or defect counts."
       },
       "prevScreenId": "M1L1-S06",
-      "nextScreenId": "M1L2-S02"
+      "nextScreenId": "M1L2-S02",
+      "markdownEn": "| Comparison | Variable Data (Quantitative) | Attribute Data (Qualitative / Count) |\n|---|---|---|\n| **How Obtained** | **Measured** with a scaled instrument | **Counted** or **categorized** |\n| **Shop-Floor Examples** | Length (mm), weight (g), torque (N·m), temperature (°C) | Pass/Fail, Go/No-Go, count of Scratch, Burr, Dent |\n| **Information Depth** | High (shows how close to Spec limits; requires smaller sample) | Lower (only pass/fail; requires larger sample) |\n| **Control Chart Used** | $\\bar{X}\\text{-}R$, $\\bar{X}\\text{-}S$, $I\\text{-}MR$ | $P$, $NP$, $C$, $U$ |"
     },
     {
       "index": 8,
@@ -254,7 +260,8 @@
         "enReference": "Continuous data can take any value along a measurement continuum depending on gauge resolution, whereas attribute data consist of countable whole numbers or distinct categories."
       },
       "prevScreenId": "M1L2-S01",
-      "nextScreenId": "M1L2-S03"
+      "nextScreenId": "M1L2-S03",
+      "markdownEn": "**Separate the 2 axes clearly before reading the table:** (1) *Data type* — **Variable** (measured as a value) vs **Attribute** (counted or categorized); (2) *Number type* — **Continuous** (decimals) vs **Discrete** (whole counts). Most Attribute data are Discrete, but the two terms are not identical.\n\n| Comparison | Continuous Data | Discrete Data |\n|---|---|---|\n| **Data Nature** | Infinitely divisible into decimals based on instrument resolution | Whole-number counts or distinct categories (no decimals) |\n| **Factory Examples** | Shaft diameter `50.00`, `50.01`, `50.014 mm` | Defect count `0, 1, 2, 3 defects` or `Day / Night`, `Pass / Fail` |\n| **Shop-Floor Caution** | Using too coarse an instrument (low resolution, e.g. `0.5 mm` steps) creates Chunky Data, making SPC analysis inaccurate | Must collect a large enough Sample Size to see change trends |"
     },
     {
       "index": 9,
@@ -278,7 +285,8 @@
         "enReference": "Measurement scales determine which statistical operations are valid: Nominal labels without order, Ordinal ranks without equal intervals, Interval scales with arbitrary zero like Celsius, and Ratio scales with a true zero like millimeters and grams."
       },
       "prevScreenId": "M1L2-S02",
-      "nextScreenId": "M1L2-S04"
+      "nextScreenId": "M1L2-S04",
+      "markdownEn": "| Scale | Meaning | Factory Examples | Valid Statistics | Caution |\n|---|---|---|---|---|\n| **N — Nominal** | Names / labels (cannot be ordered) | Shift code (`Day/Night`), Defect type, **`Cavity 1,2,3,4`** | Mode, % proportion, Pareto | **Never calculate a Mean** |\n| **O — Ordinal** | Ordered, but intervals are unequal | Surface grade (`Poor/Fair/Good`), `1–5 star` rating, skill level | Median, Mode, Percentile | Distance `1→2` ≠ `4→5` |\n| **I — Interval** | Equal intervals, but **no true zero** | Temperature `°C` / `°F` | Mean, SD, Variance, Range | Cannot say `40°C is twice as hot as 20°C` |\n| **R — Ratio** | Equal intervals and **True Zero** | Length (`mm`), weight (`g`), Torque (`N·m`), Defect count | **All statistics valid** (Mean, SD, CV, % proportion) | Most powerful scale in engineering |"
     },
     {
       "index": 10,
@@ -303,7 +311,8 @@
         "enReference": "Now complete Workshop 1 : Data Classification by classifying real manufacturing items into Variable or Attribute data and matching their measurement scales."
       },
       "prevScreenId": "M1L2-S03",
-      "nextScreenId": "M1L2-S05"
+      "nextScreenId": "M1L2-S05",
+      "markdownEn": "- Use the real dataset from [data/workshop_m1_data_classification.csv](../../data/workshop_m1_data_classification.csv)\n- Classify Variable / Attribute and match the Measurement Scale (`Nominal / Ordinal / Interval / Ratio`)"
     },
     {
       "index": 11,
@@ -328,7 +337,8 @@
         "enReference": "Watch out for common traps: First, Go/No-Go gauge results are Attribute Nominal even when checking dimensions, because the record is Pass/Fail rather than a measured continuous value. Second, mold cavity numbers are labels (Nominal) rather than numbers for calculating averages. Third, oven temperature in Celsius is an Interval Scale rather than a Ratio Scale, because 0°C is not an absolute zero temperature and ratios cannot be computed."
       },
       "prevScreenId": "M1L2-S04",
-      "nextScreenId": "M1L2-S06"
+      "nextScreenId": "M1L2-S06",
+      "markdownEn": "Summary of 3 common traps from Workshop 1:\n\n| Shop-Floor Data Item | Often Mistaken For | Correct Answer | Statistical Engineering Reason |\n|---|---|---|---|\n| **1. Go / No-Go Plug Gauge** | Variable Data | **Attribute (Nominal)** | Even though it checks shaft size, the recorded value is \"Pass/Fail\", not a measured number |\n| **2. Cavity Number (1, 2, 3, 4)** | Ratio Scale | **Attribute (Nominal)** | The numbers are just mold-cavity labels; you cannot add or average them |\n| **3. Oven Temperature (°C)** | Ratio Scale | **Variable Continuous (Interval)** | `0 °C` is not a true zero of thermal energy (cannot compare ratios as multiples) |"
     },
     {
       "index": 12,
@@ -350,7 +360,8 @@
         "enReference": "Before choosing any statistical tool or control chart, always identify whether your data are variable or attribute. Complete the two check questions to unlock Lesson 3."
       },
       "prevScreenId": "M1L2-S05",
-      "nextScreenId": "M1L3-S01"
+      "nextScreenId": "M1L3-S01",
+      "markdownEn": "- Review 2 questions (`M1-Q012`, `M1-Q018`)"
     },
     {
       "index": 13,
@@ -376,7 +387,8 @@
         "enReference": "The MEAN represents the arithmetic center of a data set and helps evaluate process centering, but it is sensitive to extreme outliers."
       },
       "prevScreenId": "M1L2-S06",
-      "nextScreenId": "M1L3-S02"
+      "nextScreenId": "M1L3-S02",
+      "markdownEn": "$$\\bar{X} = \\frac{\\sum_{i=1}^{n} X_i}{n}$$\n\n- **Calculation Example:**\n\n$$\\bar{X} = \\frac{50.00 + 50.01 + 49.99 + 50.02 + 50.00}{5} = \\frac{250.02}{5} = 50.004\\text{ mm}$$\n\n- **Shop-floor use:** Measures **Process Centering** (on Target or shifted)\n- **Weakness:** Very sensitive to Outliers"
     },
     {
       "index": 14,
@@ -400,7 +412,8 @@
         "enReference": "The MEDIAN is the middle value when data are arranged in ascending order. Unlike the mean, the median is robust against outliers and skewed data."
       },
       "prevScreenId": "M1L3-S01",
-      "nextScreenId": "M1L3-S03"
+      "nextScreenId": "M1L3-S03",
+      "markdownEn": "- **How to find:** Sort data from smallest to largest: `49.99, 50.00, [50.00], 50.01, 50.02` → **Median = `50.00 mm`** (if $n$ is even, average the 2 middle values)\n\n| Data Scenario (5 parts) | Data Values (mm) | Mean ($\\bar{X}$) | Median | Shop-Floor Interpretation |\n|---|---|---|---|---|\n| **Normal (No Outlier)** | `49.99, 50.00, 50.00, 50.01, 50.02` | `50.004 mm` | `50.000 mm` | Very close values; symmetric distribution |\n| **1 Outlier Present** | `49.99, 50.00, 50.00, 50.01, 50.50` | **`50.100 mm`** (skewed!) | **`50.000 mm`** (stable!) | Median resists extreme values; ideal for skewed data like Lead Time / Cycle Time |"
     },
     {
       "index": 15,
@@ -424,7 +437,8 @@
         "enReference": "The MODE is the most frequently occurring value. In manufacturing, seeing two modes often signals mixed streams such as two machines, shifts, or mold cavities."
       },
       "prevScreenId": "M1L3-S02",
-      "nextScreenId": "M1L3-S04"
+      "nextScreenId": "M1L3-S04",
+      "markdownEn": "- **How to find:** Most frequent value → In the sample set, `50.00 mm` appears 2 times → **Mode = `50.00 mm`**\n\n| Measure of Central Tendency | Formula / Definition | Practical Strength | Limitation |\n|---|---|---|---|\n| **Mean ($\\bar{x}$)** | Sum of all values divided by $n$ | Used directly in SPC ($\\bar{X}$ Chart) and Capability | Sensitive to Outliers |\n| **Median** | Middle value when sorted | Resistant to Outliers and Skewed Distributions | Does not use every data point in calculation |\n| **Mode** | Most frequent value | Works with Nominal data and detects **Bimodal (2 peaks)** when 2 machines/shifts mix | Small datasets may have no Mode or multiple Modes |"
     },
     {
       "index": 16,
@@ -452,7 +466,8 @@
         "enReference": "In manufacturing dispersion analysis, we use three key tools: Range gives rapid shop-floor feedback from max minus min; Variance squares all individual deviations over n minus 1; and Standard Deviation returns spread to original measurement units, underpinning the 68-95-99.7% empirical rule and SPC control limits."
       },
       "prevScreenId": "M1L3-S03",
-      "nextScreenId": "M1L3-S05"
+      "nextScreenId": "M1L3-S05",
+      "markdownEn": "**Topic:** Measuring Dispersion: Range ($R$), Variance ($s^2$), and Standard Deviation ($s$)\n\nSample shaft diameter dataset (5 parts): `50.00, 50.01, 49.99, 50.02, 50.00 mm` ($\\bar{x} = 50.004\\text{ mm}$)\n\n1. **Range ($R$):**\n   $$R = X_{\\max} - X_{\\min} = 50.02 - 49.99 = 0.03\\text{ mm}$$\n   - *Strength:* Fast and easy to compute; ideal for small subgroups ($n = 2\\text{–}10$) in $\\bar{X}\\text{-}R$ Chart\n   - *Limitation:* Uses only the 2 extreme points; ignores variation of middle values\n\n2. **Sample Variance ($s^2$):**\n   $$s^2 = \\frac{\\sum_{i=1}^{n} (x_i - \\bar{x})^2}{n - 1}$$\n   - **Why divide by $n - 1$:** Estimating the mean ($\\bar{x}$) from sample data uses up 1 Degree of Freedom; dividing by $n - 1$ compensates for this and yields an Unbiased Estimator of variance.\n   - Sum of squared deviations from the mean: $(-0.004)^2 + (0.006)^2 + (-0.014)^2 + (0.016)^2 + (-0.004)^2 = 0.000520$\n   - Divide by $n - 1 = 4$: $s^2 = 0.000520 / 4 = 0.000130\\text{ mm}^2$\n\n3. **Sample Standard Deviation ($s$):**\n   $$s = \\sqrt{s^2} = \\sqrt{0.000130} \\approx 0.0114\\text{ mm}$$\n   - Taking the square root returns to the original part unit (millimeters).\n   - **Empirical Rule (68-95-99.73%):**\n     - $\\bar{x} \\pm 1\\sigma \\approx 68.27\\%$ (parts cluster near the center)\n     - $\\bar{x} \\pm 2\\sigma \\approx 95.45\\%$ (Warning Zone)\n     - $\\bar{x} \\pm 3\\sigma \\approx 99.73\\%$ (**Core of Control Limits UCL / LCL in SPC**)\n\n| Dispersion Measure | Formula | Practical Strength | Limitation |\n|---|---|---|---|\n| **Range ($R$)** | $X_{\\max} - X_{\\min}$ | Very fast and simple; ideal for small subgroups in $\\bar{X}\\text{-}R$ Chart | Uses only 2 extreme points; unsuitable for large datasets |\n| **Variance ($s^2$)** | $\\frac{\\sum (x_i - \\bar{x})^2}{n - 1}$ | Incorporates every data point | Squared units are hard to read on the shop floor |\n| **Standard Deviation ($s$)** | $\\sqrt{s^2}$ | Same unit as parts; uses all points; foundation for Control Limits | More complex to compute; requires software or calculator |"
     },
     {
       "index": 17,
@@ -503,7 +518,8 @@
         "enReference": "Move the sigma slider and observe the histogram. As sigma increases, the distribution widens toward specification limits, increasing nonconformance risk. Then proceed to match 7 statistical terms on the next screen."
       },
       "prevScreenId": "M1L3-S05",
-      "nextScreenId": "M1L3-S07"
+      "nextScreenId": "M1L3-S07",
+      "markdownEn": "- Adjust Sigma (`0.1` – `3.0`) against Spec limits (`LSL / USL`) and play the 7-term statistical matching game"
     },
     {
       "index": 19,
@@ -525,7 +541,8 @@
         "enReference": "This 3-question descriptive statistics check covers measures of center and spread — read each question carefully: definition, calculation, or comparison and interpretation."
       },
       "prevScreenId": "M1L3-S06",
-      "nextScreenId": "M1L4-S01"
+      "nextScreenId": "M1L4-S01",
+      "markdownEn": "- Review 3 questions randomly drawn from Lesson 3's 20-question bank (M1-Q031–M1-Q050) each time opened"
     },
     {
       "index": 20,
@@ -700,7 +717,8 @@
         "enReference": "In Workshop 2, match five engineering questions to the right charts and analyze our 30-part shaft production dataset to pinpoint the main defect drivers and machine drift."
       },
       "prevScreenId": "M1L4-S06",
-      "nextScreenId": "M1L4-S08"
+      "nextScreenId": "M1L4-S08",
+      "markdownEn": "- Download and analyze the real dataset [data/workshop_m1_dimensions_and_defects.csv](../../data/workshop_m1_dimensions_and_defects.csv)"
     },
     {
       "index": 27,
@@ -722,7 +740,8 @@
         "enReference": "Congratulations on completing Module 1. Take the 20-question final exam (80% passing score) to unlock Module 2: Probability and Distribution."
       },
       "prevScreenId": "M1L4-S07",
-      "nextScreenId": null
+      "nextScreenId": null,
+      "markdownEn": "- Comprehensive assessment: **20 random questions** (`M1-Q001`–`M1-Q060`) | Passing score **80% (`16/20`)**"
     }
   ],
   "questions": [
@@ -740,7 +759,15 @@
         "D": "-"
       },
       "correct": "A",
-      "explanation": "แม้กระบวนการเสถียรและทำงานปกติ ก็ยังมีความแปรปรวนตามธรรมชาติ (Common Cause Variation) เสมอ"
+      "explanation": "แม้กระบวนการเสถียรและทำงานปกติ ก็ยังมีความแปรปรวนตามธรรมชาติ (Common Cause Variation) เสมอ",
+      "questionEn": "A stable manufacturing process (Stable Process) always still has natural variation.",
+      "choicesEn": {
+        "A": "True — stable does not mean every part is identical",
+        "B": "False — if stable, there must be zero variation",
+        "C": "-",
+        "D": "-"
+      },
+      "explanationEn": "Even when a process is stable and running normally, natural variation (Common Cause Variation) is always present."
     },
     {
       "id": "M1-Q002",
@@ -756,7 +783,15 @@
         "D": "ลดความจำเป็นในการบันทึกข้อมูลหน้างาน"
       },
       "correct": "B",
-      "explanation": "Data-Driven Decision ช่วยให้วิศวกรตัดสินใจบนฐานข้อมูล ลดการลองผิดลองถูกและแก้ปัญหาได้ตรงจุด"
+      "explanation": "Data-Driven Decision ช่วยให้วิศวกรตัดสินใจบนฐานข้อมูล ลดการลองผิดลองถูกและแก้ปัญหาได้ตรงจุด",
+      "questionEn": "What is the primary goal of using Data-Driven Decision in a factory?",
+      "choicesEn": {
+        "A": "Increase 100% visual inspection",
+        "B": "Use statistical data and real evidence for decisions instead of gut feeling",
+        "C": "Adjust machine settings every time a value differs slightly from target",
+        "D": "Reduce the need to record shop-floor data"
+      },
+      "explanationEn": "Data-Driven Decision helps engineers decide based on data, reducing trial and error and solving problems at the right point."
     },
     {
       "id": "M1-Q003",
@@ -772,7 +807,15 @@
         "D": "ค่าจ้างพนักงานฝ่ายผลิตปกติ"
       },
       "correct": "C",
-      "explanation": "Scrap/Rework มักเห็นชัดบนรายงานบัญชี แต่ Sorting, Lost Capacity, Warranty Claim และเสียลูกค้าคือ Hidden COPQ ที่มักสูงกว่ามาก"
+      "explanation": "Scrap/Rework มักเห็นชัดบนรายงานบัญชี แต่ Sorting, Lost Capacity, Warranty Claim และเสียลูกค้าคือ Hidden COPQ ที่มักสูงกว่ามาก",
+      "questionEn": "Which of the following is classified as Hidden COPQ (like the underwater part of an iceberg)?",
+      "choicesEn": {
+        "A": "Raw-material cost of Scrap parts thrown in the bin",
+        "B": "Daily machine cleaning fluid cost",
+        "C": "Sorting labor, lost machine capacity, and customer claims",
+        "D": "Regular production operator wages"
+      },
+      "explanationEn": "Scrap/Rework are usually visible on accounting reports, while Sorting, Lost Capacity, Warranty Claim, and lost customers are Hidden COPQ that are often much higher."
     },
     {
       "id": "M1-Q004",
@@ -788,7 +831,15 @@
         "D": "10,000 บาท"
       },
       "correct": "C",
-      "explanation": "Internal Failure COPQ = Scrap + Rework + Sorting = 20,000 + 15,000 + 10,000 = 45,000 บาท/เดือน"
+      "explanation": "Internal Failure COPQ = Scrap + Rework + Sorting = 20,000 + 15,000 + 10,000 = 45,000 บาท/เดือน",
+      "questionEn": "A factory has Scrap cost 20,000 THB, Rework 15,000 THB, and Sorting labor 10,000 THB per month. What is the total Internal Failure COPQ?",
+      "choicesEn": {
+        "A": "20,000 THB",
+        "B": "35,000 THB",
+        "C": "45,000 THB",
+        "D": "10,000 THB"
+      },
+      "explanationEn": "Internal Failure COPQ = Scrap + Rework + Sorting = 20,000 + 15,000 + 10,000 = 45,000 THB/month."
     },
     {
       "id": "M1-Q005",
@@ -804,7 +855,15 @@
         "D": "Environment (สภาพแวดล้อม เช่น อุณหภูมิ)"
       },
       "correct": "C",
-      "explanation": "แหล่งความแปรปรวนในกระบวนการผลิตคือ Man, Machine, Material, Method, Measurement และ Environment"
+      "explanation": "แหล่งความแปรปรวนในกระบวนการผลิตคือ Man, Machine, Material, Method, Measurement และ Environment",
+      "questionEn": "Which of the following is **NOT** one of the 6 main sources of variation (5M1E / 4M1E+M) in a factory?",
+      "choicesEn": {
+        "A": "Material",
+        "B": "Measurement System",
+        "C": "Marketing Budget",
+        "D": "Environment (e.g., temperature)"
+      },
+      "explanationEn": "The sources of process variation are Man, Machine, Material, Method, Measurement, and Environment."
     },
     {
       "id": "M1-Q006",
@@ -820,7 +879,15 @@
         "D": "ค่า 50.01 mm ต้องทิ้งเป็น Scrap ทันที"
       },
       "correct": "A",
-      "explanation": "การเข้าไปปรับเครื่องตามความแปรปรวนปกติ (Tampering/Over-adjustment) จะทำให้กระบวนการแกว่งกว้างขึ้นกว่าเดิม"
+      "explanation": "การเข้าไปปรับเครื่องตามความแปรปรวนปกติ (Tampering/Over-adjustment) จะทำให้กระบวนการแกว่งกว้างขึ้นกว่าเดิม",
+      "questionEn": "An engineer finds one shaft measuring 50.01 mm against a 50.00 mm target (within normal machine range) and immediately adjusts the machine offset. Which Statistical Thinking principle does this violate?",
+      "choicesEn": {
+        "A": "Adjusting a machine without separating Normal vs Abnormal Variation increases variation (Over-adjustment)",
+        "B": "The measuring instrument is too precise",
+        "C": "Adjustments should only be made on the night shift",
+        "D": "50.01 mm must be scrapped immediately"
+      },
+      "explanationEn": "Adjusting a machine in response to normal variation (Tampering/Over-adjustment) makes the process swing wider than before."
     },
     {
       "id": "M1-Q007",
@@ -836,7 +903,15 @@
         "D": "ออกแบบโลโก้บริษัท"
       },
       "correct": "B",
-      "explanation": "สถิติช่วยวิเคราะห์ขนาด CTQ, ความสามารถเครื่องจักร, อัตราของเสีย และติดตามเสถียรภาพการผลิต"
+      "explanation": "สถิติช่วยวิเคราะห์ขนาด CTQ, ความสามารถเครื่องจักร, อัตราของเสีย และติดตามเสถียรภาพการผลิต",
+      "questionEn": "Which is an appropriate example of using statistics in manufacturing engineering?",
+      "choicesEn": {
+        "A": "Setting product selling prices based on competitors",
+        "B": "Collecting shaft diameter data to evaluate machine capability",
+        "C": "Guessing employee holidays",
+        "D": "Designing a company logo"
+      },
+      "explanationEn": "Statistics helps analyze CTQ dimensions, machine capability, defect rates, and monitor production stability."
     },
     {
       "id": "M1-Q008",
@@ -852,7 +927,15 @@
         "D": "เก็บข้อมูลเฉพาะตอนลูกค้าเคลมเท่านั้น"
       },
       "correct": "B",
-      "explanation": "Deming/Statistical Thinking เน้นว่าทุกงานเป็นกระบวนการที่มีความแปรปรวน ต้องเข้าใจและลดความแปรปรวนอย่างเป็นระบบ"
+      "explanation": "Deming/Statistical Thinking เน้นว่าทุกงานเป็นกระบวนการที่มีความแปรปรวน ต้องเข้าใจและลดความแปรปรวนอย่างเป็นระบบ",
+      "questionEn": "Which statement best describes the 3 principles of Statistical Thinking?",
+      "choicesEn": {
+        "A": "Work is a process → variation does not exist → fix things ad hoc",
+        "B": "Work is a process → all processes have variation → understanding and reducing variation is key to improvement",
+        "C": "Use 100% inspection → adjust machines frequently → widen specs",
+        "D": "Collect data only when customers complain"
+      },
+      "explanationEn": "Deming/Statistical Thinking emphasizes that all work is a process with variation that must be systematically understood and reduced."
     },
     {
       "id": "M1-Q009",
@@ -868,7 +951,15 @@
         "D": "Appraisal Cost ลดลง"
       },
       "correct": "B",
-      "explanation": "การเพิ่ม Sorting เป็นการเพิ่มต้นทุนโดยไม่ได้กำจัดสาเหตุรากเหง้า (Root Cause) ของความแปรปรวน"
+      "explanation": "การเพิ่ม Sorting เป็นการเพิ่มต้นทุนโดยไม่ได้กำจัดสาเหตุรากเหง้า (Root Cause) ของความแปรปรวน",
+      "questionEn": "A line supervisor worries about Scrap and adds 5 Sorting operators at the end of the line without fixing the machine root cause. What is the long-term effect on COPQ?",
+      "choicesEn": {
+        "A": "COPQ drops to zero immediately",
+        "B": "Internal Failure COPQ (Sorting labor) increases while process variation is not reduced",
+        "C": "Machine variation decreases automatically",
+        "D": "Appraisal Cost decreases"
+      },
+      "explanationEn": "Adding Sorting increases cost without eliminating the Root Cause of variation."
     },
     {
       "id": "M1-Q010",
@@ -884,7 +975,15 @@
         "D": "เพื่อยกเลิกการใช้ Spec ลูกค้า"
       },
       "correct": "B",
-      "explanation": "สถิติช่วยสกัด Pattern, แนวโน้ม และแยกความผิดปกติจริงออกจากความแกว่งตามธรรมชาติ"
+      "explanation": "สถิติช่วยสกัด Pattern, แนวโน้ม และแยกความผิดปกติจริงออกจากความแกว่งตามธรรมชาติ",
+      "questionEn": "Why must quality engineers summarize large numbers of data points into statistical metrics before reporting to management?",
+      "choicesEn": {
+        "A": "To make Excel files smaller",
+        "B": "To separate abnormal signals (Signal) from normal noise (Noise) and make accurate decisions",
+        "C": "To avoid measuring real parts",
+        "D": "To cancel customer specifications"
+      },
+      "explanationEn": "Statistics extracts patterns and trends, separating real abnormalities from natural fluctuation."
     },
     {
       "id": "M1-Q011",
@@ -900,7 +999,15 @@
         "D": "รหัสกะการผลิต (Day / Night)"
       },
       "correct": "C",
-      "explanation": "ความหนา (mm) ได้จากการวัดบนสเกลต่อเนื่อง จึงเป็น Variable Data"
+      "explanation": "ความหนา (mm) ได้จากการวัดบนสเกลต่อเนื่อง จึงเป็น Variable Data",
+      "questionEn": "Which of the following is **Variable Data**?",
+      "choicesEn": {
+        "A": "Number of parts with scratches",
+        "B": "Pass / Fail inspection result",
+        "C": "Sheet-metal thickness (1.52 mm)",
+        "D": "Production shift code (Day / Night)"
+      },
+      "explanationEn": "Thickness (mm) is obtained by measuring on a continuous scale, so it is Variable Data."
     },
     {
       "id": "M1-Q012",
@@ -916,7 +1023,15 @@
         "D": "จำนวนจุดเสียต่อแผงวงจร (2 จุด)"
       },
       "correct": "D",
-      "explanation": "การนับจำนวนจุดเสียเป็นข้อมูลแบบนับ (Count) จึงจัดเป็น Attribute Data"
+      "explanation": "การนับจำนวนจุดเสียเป็นข้อมูลแบบนับ (Count) จึงจัดเป็น Attribute Data",
+      "questionEn": "Which of the following is **Attribute Data**?",
+      "choicesEn": {
+        "A": "Injection-molded part weight (12.45 g)",
+        "B": "Nut tightening torque (25.1 N·m)",
+        "C": "Oven temperature (180.5 °C)",
+        "D": "Number of defects per PCB (2 defects)"
+      },
+      "explanationEn": "Counting the number of defects is count data, so it is Attribute Data."
     },
     {
       "id": "M1-Q013",
@@ -932,7 +1047,15 @@
         "D": "Attribute – Continuous"
       },
       "correct": "B",
-      "explanation": "จำนวนนับที่ไม่มีเศษทศนิยม (0, 1, 2) เป็น Attribute – Discrete Data"
+      "explanation": "จำนวนนับที่ไม่มีเศษทศนิยม (0, 1, 2) เป็น Attribute – Discrete Data",
+      "questionEn": "What type of data is \"number of air bubbles found on 1 part (0, 1, 2, 3)\"?",
+      "choicesEn": {
+        "A": "Variable – Continuous",
+        "B": "Attribute – Discrete",
+        "C": "Variable – Ordinal",
+        "D": "Attribute – Continuous"
+      },
+      "explanationEn": "Whole-number counts without decimals (0, 1, 2) are Attribute – Discrete Data."
     },
     {
       "id": "M1-Q014",
@@ -948,7 +1071,15 @@
         "D": "Ratio Data"
       },
       "correct": "C",
-      "explanation": "แม้จะตรวจมิติทางกล แต่ผลลัพธ์ที่บันทึกเป็นแค่ 2 กลุ่ม (ผ่าน/ไม่ผ่าน) จึงเป็น Attribute Data"
+      "explanation": "แม้จะตรวจมิติทางกล แต่ผลลัพธ์ที่บันทึกเป็นแค่ 2 กลุ่ม (ผ่าน/ไม่ผ่าน) จึงเป็น Attribute Data",
+      "questionEn": "An operator checks a hole diameter with a **Go / No-Go Plug Gauge** and records \"Go\" or \"No-Go\". What type of data is this?",
+      "choicesEn": {
+        "A": "Variable Data because it checks hole size",
+        "B": "Continuous Data",
+        "C": "Attribute Data (Nominal)",
+        "D": "Ratio Data"
+      },
+      "explanationEn": "Even though it checks a mechanical dimension, the recorded outcome is only 2 categories (Pass/Fail), so it is Attribute Data."
     },
     {
       "id": "M1-Q015",
@@ -964,7 +1095,15 @@
         "D": "เพราะ Attribute Data คำนวณเปอร์เซ็นต์ไม่ได้"
       },
       "correct": "B",
-      "explanation": "Variable ใช้กราฟเช่น Xbar-R/I-MR และ Cp/Cpk ส่วน Attribute ใช้ P/NP/C/U Chart"
+      "explanation": "Variable ใช้กราฟเช่น Xbar-R/I-MR และ Cp/Cpk ส่วน Attribute ใช้ P/NP/C/U Chart",
+      "questionEn": "Why must engineers correctly separate Variable Data and Attribute Data from the start?",
+      "choicesEn": {
+        "A": "To choose chart colors in PowerPoint",
+        "B": "Because different data types require different statistical tools and Control Charts",
+        "C": "Because Variable Data cannot be stored in Excel",
+        "D": "Because Attribute Data cannot calculate percentages"
+      },
+      "explanationEn": "Variable data use charts like Xbar-R/I-MR and Cp/Cpk, while Attribute data use P/NP/C/U Charts."
     },
     {
       "id": "M1-Q016",
@@ -980,7 +1119,15 @@
         "D": "Ratio"
       },
       "correct": "A",
-      "explanation": "Nominal Scale ใช้สำหรับตั้งชื่อ/จัดกลุ่มเท่านั้น เช่น รหัสเครื่องจักร, ประเภท Defect"
+      "explanation": "Nominal Scale ใช้สำหรับตั้งชื่อ/จัดกลุ่มเท่านั้น เช่น รหัสเครื่องจักร, ประเภท Defect",
+      "questionEn": "Which Measurement Scale can only name or categorize items and **cannot be ordered**?",
+      "choicesEn": {
+        "A": "Nominal",
+        "B": "Ordinal",
+        "C": "Interval",
+        "D": "Ratio"
+      },
+      "explanationEn": "Nominal Scale is used only for naming/grouping, such as machine IDs or defect types."
     },
     {
       "id": "M1-Q017",
@@ -996,7 +1143,15 @@
         "D": "Nominal"
       },
       "correct": "D",
-      "explanation": "เลข Cavity 1–4 เป็นเพียงป้ายระบุตำแหน่งแม่พิมพ์ ห้ามนำมาบวกหรือหาค่าเฉลี่ยว่า \"Cavity เฉลี่ย = 2.5\""
+      "explanation": "เลข Cavity 1–4 เป็นเพียงป้ายระบุตำแหน่งแม่พิมพ์ ห้ามนำมาบวกหรือหาค่าเฉลี่ยว่า \"Cavity เฉลี่ย = 2.5\"",
+      "questionEn": "In injection molding, mold cavity numbers **Cavity 1, 2, 3, 4** are recorded. Which Measurement Scale are these numbers?",
+      "choicesEn": {
+        "A": "Ratio",
+        "B": "Interval",
+        "C": "Ordinal",
+        "D": "Nominal"
+      },
+      "explanationEn": "Cavity numbers 1–4 are just position labels; you must never add or average them into \"average Cavity = 2.5\"."
     },
     {
       "id": "M1-Q018",
@@ -1012,7 +1167,15 @@
         "D": "Ratio"
       },
       "correct": "C",
-      "explanation": "°C มีช่วงห่างเท่ากัน แต่ 0 °C ไม่ใช่จุดที่ไม่มีพลังงานความร้อน (ไม่มีศูนย์แท้) จึงเป็น Interval Scale"
+      "explanation": "°C มีช่วงห่างเท่ากัน แต่ 0 °C ไม่ใช่จุดที่ไม่มีพลังงานความร้อน (ไม่มีศูนย์แท้) จึงเป็น Interval Scale",
+      "questionEn": "Temperature in **degrees Celsius (°C)** belongs to which Measurement Scale?",
+      "choicesEn": {
+        "A": "Nominal",
+        "B": "Ordinal",
+        "C": "Interval",
+        "D": "Ratio"
+      },
+      "explanationEn": "°C has equal intervals, but 0 °C is not the absence of thermal energy (no true zero), so it is an Interval Scale."
     },
     {
       "id": "M1-Q019",
@@ -1028,7 +1191,15 @@
         "D": "Ratio ใช้ได้กับข้อมูล Attribute เท่านั้น"
       },
       "correct": "B",
-      "explanation": "Ratio Scale มี Absolute/True Zero ทำให้การคูณ/หารเปรียบเทียบสัดส่วนมีความหมายจริง"
+      "explanation": "Ratio Scale มี Absolute/True Zero ทำให้การคูณ/หารเปรียบเทียบสัดส่วนมีความหมายจริง",
+      "questionEn": "Which sentence best explains the difference between **Ratio Scale** and **Interval Scale**?",
+      "choicesEn": {
+        "A": "Ratio has no decimal numbers",
+        "B": "Ratio has a True Zero, so ratios can be compared as multiples (e.g., 20 mm is 2 times as long as 10 mm)",
+        "C": "Interval cannot calculate a mean",
+        "D": "Ratio only works with Attribute data"
+      },
+      "explanationEn": "Ratio Scale has an Absolute/True Zero, making multiplication/division ratio comparisons meaningful."
     },
     {
       "id": "M1-Q020",
@@ -1044,7 +1215,15 @@
         "D": "Ratio"
       },
       "correct": "B",
-      "explanation": "มีการเรียงลำดับคุณภาพจากต่ำไปสูง แต่ระยะห่างความต่างระหว่างระดับไม่เท่ากันชัดเจน จึงเป็น Ordinal"
+      "explanation": "มีการเรียงลำดับคุณภาพจากต่ำไปสูง แต่ระยะห่างความต่างระหว่างระดับไม่เท่ากันชัดเจน จึงเป็น Ordinal",
+      "questionEn": "Grading part surface appearance as **\"Excellent / Good / Fair / Rework\"** belongs to which Measurement Scale?",
+      "choicesEn": {
+        "A": "Nominal",
+        "B": "Ordinal",
+        "C": "Interval",
+        "D": "Ratio"
+      },
+      "explanationEn": "There is a rank order from low to high quality, but the intervals between levels are not equal, so it is Ordinal."
     },
     {
       "id": "M1-Q021",
@@ -1060,7 +1239,15 @@
         "D": "รหัสพนักงาน และ เกรดคุณภาพ"
       },
       "correct": "A",
-      "explanation": "ทั้งความยาว (mm) และน้ำหนัก (g) วัดต่อเนื่องและมีค่าศูนย์แท้ทั้งคู่"
+      "explanation": "ทั้งความยาว (mm) และน้ำหนัก (g) วัดต่อเนื่องและมีค่าศูนย์แท้ทั้งคู่",
+      "questionEn": "Which pair of data are both **Variable – Continuous – Ratio**?",
+      "choicesEn": {
+        "A": "Length (mm) and Weight (g)",
+        "B": "Temperature (°C) and Pressure (kPa)",
+        "C": "Defect count and Length (mm)",
+        "D": "Employee ID and Quality grade"
+      },
+      "explanationEn": "Both length (mm) and weight (g) are measured continuously and have a true zero."
     },
     {
       "id": "M1-Q022",
@@ -1076,7 +1263,15 @@
         "D": "ไม่ส่งผลใดๆ ต่อการคำนวณ"
       },
       "correct": "B",
-      "explanation": "Gage resolution ที่หยาบเกินไปทำให้ Continuous data เกิดค่าซ้ำเป็นขั้นๆ (Insufficient Discrimination)"
+      "explanation": "Gage resolution ที่หยาบเกินไปทำให้ Continuous data เกิดค่าซ้ำเป็นขั้นๆ (Insufficient Discrimination)",
+      "questionEn": "If a sheet-metal thickness gauge has very coarse resolution (reading in 0.5 mm steps such as 1.0, 1.5, 2.0), how does this affect the data?",
+      "choicesEn": {
+        "A": "The data remain Attribute Nominal",
+        "B": "The true data are Continuous, but on a chart they look stepped like Discrete (Chunky Data), making SPC analysis difficult",
+        "C": "The data become Ordinal",
+        "D": "No effect on calculations"
+      },
+      "explanationEn": "Too coarse gage resolution causes continuous data to repeat in steps (Insufficient Discrimination)."
     },
     {
       "id": "M1-Q023",
@@ -1092,7 +1287,15 @@
         "D": "Variable – Interval"
       },
       "correct": "B",
-      "explanation": "เวลาเป็นค่าต่อเนื่องและมีศูนย์แท้ (0 วินาที = ไม่มีการใช้เวลา)"
+      "explanation": "เวลาเป็นค่าต่อเนื่องและมีศูนย์แท้ (0 วินาที = ไม่มีการใช้เวลา)",
+      "questionEn": "Cycle time for 1 production cycle (Cycle Time = 42.3 seconds) is what type of data?",
+      "choicesEn": {
+        "A": "Attribute – Nominal",
+        "B": "Variable – Continuous – Ratio",
+        "C": "Attribute – Ordinal",
+        "D": "Variable – Interval"
+      },
+      "explanationEn": "Time is continuous and has a true zero (0 seconds = no time elapsed)."
     },
     {
       "id": "M1-Q024",
@@ -1108,7 +1311,15 @@
         "D": "อุณหภูมิห้องคลีนรูม (°C)"
       },
       "correct": "B",
-      "explanation": "จำนวนรอยบิ่นเป็นจำนวนนับเต็มหน่วย (Discrete) และ 0 หมายถึงไม่มีรอยบิ่นเลย (True Zero)"
+      "explanation": "จำนวนรอยบิ่นเป็นจำนวนนับเต็มหน่วย (Discrete) และ 0 หมายถึงไม่มีรอยบิ่นเลย (True Zero)",
+      "questionEn": "Which of the following is **Discrete Ratio Data** (count data with a true zero)?",
+      "choicesEn": {
+        "A": "Satisfaction rating 1–5 stars",
+        "B": "Number of chips per part (0, 1, 2, 3 chips)",
+        "C": "Product model name (Model A, B, C)",
+        "D": "Cleanroom temperature (°C)"
+      },
+      "explanationEn": "Chip count is a whole-number count (Discrete) and 0 means zero chips (True Zero)."
     },
     {
       "id": "M1-Q025",
@@ -1124,7 +1335,15 @@
         "D": "หา Median ของเกรดคุณภาพ"
       },
       "correct": "C",
-      "explanation": "ข้อมูล Nominal หา Mean ไม่ได้เด็ดขาด ส่วน Ordinal ควรใช้ Median/Mode มากกว่า Mean"
+      "explanation": "ข้อมูล Nominal หา Mean ไม่ได้เด็ดขาด ส่วน Ordinal ควรใช้ Median/Mode มากกว่า Mean",
+      "questionEn": "Which calculation is the most unreasonable according to Measurement Scale rules?",
+      "choicesEn": {
+        "A": "Finding the Mode of defect types (Scratch, Burr, Dent)",
+        "B": "Finding the Mean of machine speed (RPM)",
+        "C": "Finding the Mean of Ordinal satisfaction ratings (1–5) assuming \"exact equal intervals\", or finding the Mean of Shift numbers",
+        "D": "Finding the Median of quality grades"
+      },
+      "explanationEn": "Nominal data must never use a Mean, and Ordinal data should use Median/Mode rather than Mean."
     },
     {
       "id": "M1-Q026",
@@ -1140,7 +1359,15 @@
         "D": "ข้อมูลแบบ Nominal"
       },
       "correct": "B",
-      "explanation": "Variable Data บอกได้ว่างานใกล้ขอบ Spec แค่ไหนและกระจายตัวอย่างไร จึงใช้ Sample Size น้อยกว่าแต่เห็นแนวโน้มชัดกว่า Attribute"
+      "explanation": "Variable Data บอกได้ว่างานใกล้ขอบ Spec แค่ไหนและกระจายตัวอย่างไร จึงใช้ Sample Size น้อยกว่าแต่เห็นแนวโน้มชัดกว่า Attribute",
+      "questionEn": "Which data type provides deeper detail for Process Improvement when measuring the same characteristic?",
+      "choicesEn": {
+        "A": "Attribute (Pass/Fail) always",
+        "B": "Variable (actual measured numeric values)",
+        "C": "Both provide equal detail",
+        "D": "Nominal data"
+      },
+      "explanationEn": "Variable Data show how close parts are to Spec limits and how they spread, requiring smaller Sample Size while revealing trends faster than Attribute."
     },
     {
       "id": "M1-Q027",
@@ -1156,7 +1383,15 @@
         "D": "Ratio"
       },
       "correct": "A",
-      "explanation": "เป็นรหัสระบุชื่อเหตุการณ์ที่ไม่มีลำดับสูงต่ำหรือระยะห่างเชิงปริมาณ"
+      "explanation": "เป็นรหัสระบุชื่อเหตุการณ์ที่ไม่มีลำดับสูงต่ำหรือระยะห่างเชิงปริมาณ",
+      "questionEn": "Error codes `E01 = Power Loss`, `E02 = Jam`, `E03 = Sensor Fault` belong to which Scale?",
+      "choicesEn": {
+        "A": "Nominal",
+        "B": "Ordinal",
+        "C": "Interval",
+        "D": "Ratio"
+      },
+      "explanationEn": "They are event-name codes with no high/low order or quantitative distance."
     },
     {
       "id": "M1-Q028",
@@ -1172,7 +1407,15 @@
         "D": "Ratio"
       },
       "correct": "B",
-      "explanation": "บอกลำดับขั้นความเชี่ยวชาญได้ (3 > 2 > 1) แต่ช่องว่างความเก่งแต่ละขั้นไม่เท่ากัน"
+      "explanation": "บอกลำดับขั้นความเชี่ยวชาญได้ (3 > 2 > 1) แต่ช่องว่างความเก่งแต่ละขั้นไม่เท่ากัน",
+      "questionEn": "Operator skill levels (`Level 1: Trainee`, `Level 2: Qualified`, `Level 3: Trainer`) belong to which Scale?",
+      "choicesEn": {
+        "A": "Nominal",
+        "B": "Ordinal",
+        "C": "Interval",
+        "D": "Ratio"
+      },
+      "explanationEn": "They indicate rank order of proficiency (3 > 2 > 1), but the skill gap between levels is not equal."
     },
     {
       "id": "M1-Q029",
@@ -1188,7 +1431,15 @@
         "D": "เมื่อแยกชนิดสินค้าตามสี"
       },
       "correct": "B",
-      "explanation": "การวัดขนาดจริง (Variable) ช่วยจับการไหลของเครื่องจักรก่อนชิ้นงานหลุด Spec ได้เร็วกว่าการรอให้ Fail"
+      "explanation": "การวัดขนาดจริง (Variable) ช่วยจับการไหลของเครื่องจักรก่อนชิ้นงานหลุด Spec ได้เร็วกว่าการรอให้ Fail",
+      "questionEn": "In which situation should an engineer switch from collecting **Attribute Data** to **Variable Data**?",
+      "choicesEn": {
+        "A": "When inspecting visual scratches only",
+        "B": "When wanting to reduce sample size and detect lathe drift before scrap occurs",
+        "C": "When counting daily purchase orders",
+        "D": "When sorting products by color"
+      },
+      "explanationEn": "Measuring actual dimensions (Variable) detects machine drift before parts go out of Spec faster than waiting for Fail."
     },
     {
       "id": "M1-Q030",
@@ -1204,7 +1455,15 @@
         "D": "Variable – Ordinal"
       },
       "correct": "A",
-      "explanation": "ค่าความดันวัดต่อเนื่องได้เป็นทศนิยมและมีศูนย์แท้ (0 kPa = ไม่รั่ว)"
+      "explanation": "ค่าความดันวัดต่อเนื่องได้เป็นทศนิยมและมีศูนย์แท้ (0 kPa = ไม่รั่ว)",
+      "questionEn": "Leak pressure drop (`Leak Pressure Drop = 0.14 kPa`) is what type of data?",
+      "choicesEn": {
+        "A": "Variable – Continuous",
+        "B": "Attribute – Discrete",
+        "C": "Attribute – Nominal",
+        "D": "Variable – Ordinal"
+      },
+      "explanationEn": "Pressure is measured continuously with decimals and has a true zero (0 kPa = no leak)."
     },
     {
       "id": "M1-Q031",
@@ -1220,7 +1479,15 @@
         "D": "Range"
       },
       "correct": "C",
-      "explanation": "Mean ($\\bar{x} = \\Sigma x / n$) คือค่าเฉลี่ยเลขคณิตของข้อมูลทุกตัว"
+      "explanation": "Mean ($\\bar{x} = \\Sigma x / n$) คือค่าเฉลี่ยเลขคณิตของข้อมูลทุกตัว",
+      "questionEn": "Which statistic indicates **Centering** by summing all values and dividing by the number of data points?",
+      "choicesEn": {
+        "A": "Median",
+        "B": "Mode",
+        "C": "Mean",
+        "D": "Range"
+      },
+      "explanationEn": "Mean ($\\bar{x} = \\Sigma x / n$) is the arithmetic average of all data points."
     },
     {
       "id": "M1-Q032",
@@ -1236,7 +1503,15 @@
         "D": "50.05 mm"
       },
       "correct": "B",
-      "explanation": "ผลรวม = 250.05 หารด้วย 5 = 50.01 mm"
+      "explanation": "ผลรวม = 250.05 หารด้วย 5 = 50.01 mm",
+      "questionEn": "Shaft length data for 5 parts: `49.98, 50.00, 50.01, 50.01, 50.05` mm. What is the **Mean**?",
+      "choicesEn": {
+        "A": "50.00 mm",
+        "B": "50.01 mm",
+        "C": "50.02 mm",
+        "D": "50.05 mm"
+      },
+      "explanationEn": "Sum = 250.05 divided by 5 = 50.01 mm."
     },
     {
       "id": "M1-Q033",
@@ -1252,7 +1527,15 @@
         "D": "Median = 50.01, Mode = 49.98"
       },
       "correct": "A",
-      "explanation": "เรียงแล้วตัวที่ 3 (ตรงกลาง) คือ 50.01 และค่าที่ซ้ำบ่อยสุด (2 ครั้ง) คือ 50.01"
+      "explanation": "เรียงแล้วตัวที่ 3 (ตรงกลาง) คือ 50.01 และค่าที่ซ้ำบ่อยสุด (2 ครั้ง) คือ 50.01",
+      "questionEn": "From the same dataset `49.98, 50.00, 50.01, 50.01, 50.05` mm, what are the **Median** and **Mode**?",
+      "choicesEn": {
+        "A": "Median = 50.01, Mode = 50.01",
+        "B": "Median = 50.00, Mode = 50.05",
+        "C": "Median = 50.05, Mode = 50.01",
+        "D": "Median = 50.01, Mode = 49.98"
+      },
+      "explanationEn": "When sorted, the 3rd (middle) value is 50.01 and the most frequent value (2 times) is 50.01."
     },
     {
       "id": "M1-Q034",
@@ -1268,7 +1551,15 @@
         "D": "10.07 mm"
       },
       "correct": "B",
-      "explanation": "เมื่อ n เป็นเลขคู่ (6 ตัว) Median = ค่าเฉลี่ยของตัวที่ 3 และ 4 = (10.04 + 10.06) / 2 = 10.05 mm"
+      "explanation": "เมื่อ n เป็นเลขคู่ (6 ตัว) Median = ค่าเฉลี่ยของตัวที่ 3 และ 4 = (10.04 + 10.06) / 2 = 10.05 mm",
+      "questionEn": "Hole diameter data for 6 parts (sorted): `10.01, 10.02, 10.04, 10.06, 10.07, 10.10` mm. What is the **Median**?",
+      "choicesEn": {
+        "A": "10.04 mm",
+        "B": "10.05 mm",
+        "C": "10.06 mm",
+        "D": "10.07 mm"
+      },
+      "explanationEn": "When n is even (6 items), Median = average of the 3rd and 4th values = (10.04 + 10.06) / 2 = 10.05 mm."
     },
     {
       "id": "M1-Q035",
@@ -1284,7 +1575,15 @@
         "D": "Variance"
       },
       "correct": "B",
-      "explanation": "Mean จะถูก 50.90 ดึงไปเป็น 50.188 ส่วน Median ยังคงอยู่ที่ 50.01 ไม่หวั่นไหวต่อ Outlier"
+      "explanation": "Mean จะถูก 50.90 ดึงไปเป็น 50.188 ส่วน Median ยังคงอยู่ที่ 50.01 ไม่หวั่นไหวต่อ Outlier",
+      "questionEn": "A dataset has 1 abnormally high Outlier (e.g., `50.00, 50.01, 50.01, 50.02, 50.90`). Which statistic best reflects the center of most data?",
+      "choicesEn": {
+        "A": "Mean",
+        "B": "Median",
+        "C": "Range",
+        "D": "Variance"
+      },
+      "explanationEn": "Mean is pulled to 50.188 by 50.90, while Median stays at 50.01, unaffected by the Outlier."
     },
     {
       "id": "M1-Q036",
@@ -1300,7 +1599,15 @@
         "D": "มีการลบข้อมูลทิ้ง"
       },
       "correct": "B",
-      "explanation": "Bimodal distribution มักเกิดจากการผสมของ 2 ประชากรย่อย (Mixed Streams) ที่ค่าเฉลี่ยต่างกัน"
+      "explanation": "Bimodal distribution มักเกิดจากการผสมของ 2 ประชากรย่อย (Mixed Streams) ที่ค่าเฉลี่ยต่างกัน",
+      "questionEn": "When plotting part-dimension frequencies and seeing a **Bimodal (two-peak)** distribution, what should an engineer suspect first?",
+      "choicesEn": {
+        "A": "Very high data precision",
+        "B": "Data mixed from 2 sources, such as 2 machines, 2 shifts, or 2 differently adjusted molds",
+        "C": "Too many samples",
+        "D": "Data were deleted"
+      },
+      "explanationEn": "A Bimodal distribution often comes from mixing 2 subpopulations (Mixed Streams) with different means."
     },
     {
       "id": "M1-Q037",
@@ -1316,7 +1623,15 @@
         "D": "0.16 mm"
       },
       "correct": "D",
-      "explanation": "Range = Max − Min = 50.14 − 49.98 = 0.16 mm"
+      "explanation": "Range = Max − Min = 50.14 − 49.98 = 0.16 mm",
+      "questionEn": "Dataset: `49.98, 50.00, 50.02, 50.04, 50.14` mm. What is the **Range ($R$)**?",
+      "choicesEn": {
+        "A": "0.04 mm",
+        "B": "0.06 mm",
+        "C": "0.14 mm",
+        "D": "0.16 mm"
+      },
+      "explanationEn": "Range = Max − Min = 50.14 − 49.98 = 0.16 mm."
     },
     {
       "id": "M1-Q038",
@@ -1332,7 +1647,15 @@
         "D": "มีค่าติดลบได้เสมอ"
       },
       "correct": "B",
-      "explanation": "Range มองแค่ตัวสูงสุดและต่ำสุด ทำให้ประสิทธิภาพลดลงมากเมื่อ subgroup size ใหญ่ขึ้น"
+      "explanation": "Range มองแค่ตัวสูงสุดและต่ำสุด ทำให้ประสิทธิภาพลดลงมากเมื่อ subgroup size ใหญ่ขึ้น",
+      "questionEn": "What is the key limitation of **Range** when used with large sample sizes ($n > 10$)?",
+      "choicesEn": {
+        "A": "Too hard to calculate",
+        "B": "Uses only 2 values (Max and Min), so it ignores middle spread and is sensitive to Outliers",
+        "C": "Units are squared",
+        "D": "Can always be negative"
+      },
+      "explanationEn": "Range looks only at the highest and lowest values, losing efficiency rapidly as subgroup size grows."
     },
     {
       "id": "M1-Q039",
@@ -1348,7 +1671,15 @@
         "D": "เพื่อตัดค่า Outlier ออก"
       },
       "correct": "B",
-      "explanation": "ผลรวมของ $(x - \\bar{x})$ จะเท่ากับ 0 เสมอ การยกกำลังสองทำให้ทุกความเบี่ยงเบนเป็นบวกและให้น้ำหนักกับค่าที่ห่างมาก"
+      "explanation": "ผลรวมของ $(x - \\bar{x})$ จะเท่ากับ 0 เสมอ การยกกำลังสองทำให้ทุกความเบี่ยงเบนเป็นบวกและให้น้ำหนักกับค่าที่ห่างมาก",
+      "questionEn": "Why are deviations $(x - \\bar{x})$ squared before summing when calculating **Variance**?",
+      "choicesEn": {
+        "A": "To make the mean higher",
+        "B": "To prevent positive and negative deviations from canceling out to zero",
+        "C": "To convert units to percentages",
+        "D": "To remove Outliers"
+      },
+      "explanationEn": "The sum of $(x - \\bar{x})$ is always 0; squaring makes every deviation positive and weights larger deviations more."
     },
     {
       "id": "M1-Q040",
@@ -1364,7 +1695,15 @@
         "D": "ใช้เฉพาะเมื่อข้อมูลเป็น Attribute"
       },
       "correct": "B",
-      "explanation": "การหารด้วย $n - 1$ (Degrees of Freedom) ชดเชยความจริงที่ว่า sample mean ใกล้ข้อมูลตัวอย่างมากกว่า population mean"
+      "explanation": "การหารด้วย $n - 1$ (Degrees of Freedom) ชดเชยความจริงที่ว่า sample mean ใกล้ข้อมูลตัวอย่างมากกว่า population mean",
+      "questionEn": "Why does the Sample Variance ($s^2$) formula divide by **$n - 1$** instead of $n$?",
+      "choicesEn": {
+        "A": "To calculate faster by hand",
+        "B": "To reduce bias (Unbiased Estimator) when using a sample to estimate population variance",
+        "C": "To make Variance smaller",
+        "D": "Only used for Attribute data"
+      },
+      "explanationEn": "Dividing by $n - 1$ (Degrees of Freedom) compensates for the fact that the sample mean is closer to sample points than the population mean."
     },
     {
       "id": "M1-Q041",
@@ -1380,7 +1719,15 @@
         "D": "$s^2 = 4.0$, $s = 2.00$"
       },
       "correct": "A",
-      "explanation": "$\\Sigma(x-\\bar{x})^2 = (-2)^2 + 0 + 0 + 0 + 2^2 = 8$; $s^2 = 8 / (5-1) = 2.0$; $s = \\sqrt{2.0} \\approx 1.414$"
+      "explanation": "$\\Sigma(x-\\bar{x})^2 = (-2)^2 + 0 + 0 + 0 + 2^2 = 8$; $s^2 = 8 / (5-1) = 2.0$; $s = \\sqrt{2.0} \\approx 1.414$",
+      "questionEn": "For 5 values: `2, 4, 4, 4, 6` (Mean = 4), what are **Sample Variance ($s^2$)** and **Sample SD ($s$)**?",
+      "choicesEn": {
+        "A": "$s^2 = 2.0$, $s = 1.41$",
+        "B": "$s^2 = 8.0$, $s = 2.83$",
+        "C": "$s^2 = 1.6$, $s = 1.26$",
+        "D": "$s^2 = 4.0$, $s = 2.00$"
+      },
+      "explanationEn": "$\\Sigma(x-\\bar{x})^2 = (-2)^2 + 0 + 0 + 0 + 2^2 = 8$; $s^2 = 8 / (5-1) = 2.0$; $s = \\sqrt{2.0} \\approx 1.414$."
     },
     {
       "id": "M1-Q042",
@@ -1396,7 +1743,15 @@
         "D": "ไม่อ่อนไหวต่อ Outlier เลย"
       },
       "correct": "A",
-      "explanation": "Variance มีหน่วยเป็นกำลังสอง (เช่น mm²) ส่วน SD ถอดรากกลับมาเป็น mm เหมือนค่าที่วัดจริง"
+      "explanation": "Variance มีหน่วยเป็นกำลังสอง (เช่น mm²) ส่วน SD ถอดรากกลับมาเป็น mm เหมือนค่าที่วัดจริง",
+      "questionEn": "What is the advantage of **Standard Deviation ($s$)** over **Variance ($s^2$)** in engineering?",
+      "choicesEn": {
+        "A": "It has the same unit as the actual data (e.g., mm), allowing direct comparison with Spec and Mean",
+        "B": "Faster to compute without taking a square root",
+        "C": "Never equals zero",
+        "D": "Completely immune to Outliers"
+      },
+      "explanationEn": "Variance has squared units (e.g., mm²), whereas SD takes the square root back to mm like the measured parts."
     },
     {
       "id": "M1-Q043",
@@ -1412,7 +1767,15 @@
         "D": "50.00%"
       },
       "correct": "C",
-      "explanation": "กฎ Empirical Rule: ±1σ ≈ 68.27%, ±2σ ≈ 95.45%, ±3σ ≈ 99.73%"
+      "explanation": "กฎ Empirical Rule: ±1σ ≈ 68.27%, ±2σ ≈ 95.45%, ±3σ ≈ 99.73%",
+      "questionEn": "According to the **Empirical Rule** for a Normal Distribution, approximately what percentage of data falls within **$\\bar{x} \\pm 3\\sigma$**?",
+      "choicesEn": {
+        "A": "68.27%",
+        "B": "95.45%",
+        "C": "99.73%",
+        "D": "50.00%"
+      },
+      "explanationEn": "Empirical Rule: ±1σ ≈ 68.27%, ±2σ ≈ 95.45%, ±3σ ≈ 99.73%."
     },
     {
       "id": "M1-Q044",
@@ -1428,7 +1791,15 @@
         "D": "เครื่อง B ผลิตได้ค่าเฉลี่ยดีกว่า"
       },
       "correct": "B",
-      "explanation": "เมื่อ Mean เท่ากัน กระบวนการที่มี SD ต่ำกว่าจะมีกราฟแคบกว่า นิ่งกว่า และเสี่ยงหลุด Spec น้อยกว่า"
+      "explanation": "เมื่อ Mean เท่ากัน กระบวนการที่มี SD ต่ำกว่าจะมีกราฟแคบกว่า นิ่งกว่า และเสี่ยงหลุด Spec น้อยกว่า",
+      "questionEn": "Machines A and B have the same Mean of 50.00 mm, but Machine A has SD = 0.015 mm while Machine B has SD = 0.030 mm. Which conclusion is correct?",
+      "choicesEn": {
+        "A": "Machine B is more consistent than Machine A",
+        "B": "Machine A has less variation (is more consistent) than Machine B",
+        "C": "Both machines have the same scrap risk",
+        "D": "Machine B produces a better mean"
+      },
+      "explanationEn": "With equal Means, the process with lower SD has a narrower curve, is more consistent, and has lower risk of exceeding Spec."
     },
     {
       "id": "M1-Q045",
@@ -1444,7 +1815,15 @@
         "D": "$s^2 / n$"
       },
       "correct": "B",
-      "explanation": "CV แสดงส่วนเบี่ยงเบนมาตรฐานเป็นสัดส่วนร้อยละเทียบกับค่าเฉลี่ย"
+      "explanation": "CV แสดงส่วนเบี่ยงเบนมาตรฐานเป็นสัดส่วนร้อยละเทียบกับค่าเฉลี่ย",
+      "questionEn": "What is the formula for **Coefficient of Variation (CV)**?",
+      "choicesEn": {
+        "A": "$(\\bar{x} / s) \\times 100\\%$",
+        "B": "$(s / \\bar{x}) \\times 100\\%$",
+        "C": "$(R / \\bar{x}) \\times 100\\%$",
+        "D": "$s^2 / n$"
+      },
+      "explanationEn": "CV expresses standard deviation as a percentage of the mean."
     },
     {
       "id": "M1-Q046",
@@ -1460,7 +1839,15 @@
         "D": "เปรียบเทียบไม่ได้เพราะคนละขนาด"
       },
       "correct": "B",
-      "explanation": "CV พิน = (0.2/10)×100 = 2.0% ส่วน CV เพลา = (2.0/500)×100 = 0.4% ดังนั้นสายเพลานิ่งกว่าเมื่อเทียบกับขนาด"
+      "explanation": "CV พิน = (0.2/10)×100 = 2.0% ส่วน CV เพลา = (2.0/500)×100 = 0.4% ดังนั้นสายเพลานิ่งกว่าเมื่อเทียบกับขนาด",
+      "questionEn": "A small-pin line has `Mean = 10 mm, SD = 0.2 mm` compared to a long-shaft line with `Mean = 500 mm, SD = 2.0 mm`. Which process has **lower relative variation (CV)**?",
+      "choicesEn": {
+        "A": "Pin line (CV = 2.0%)",
+        "B": "Shaft line (CV = 0.4%)",
+        "C": "Equal for both lines",
+        "D": "Cannot compare because sizes differ"
+      },
+      "explanationEn": "Pin CV = (0.2/10)×100 = 2.0%, while Shaft CV = (2.0/500)×100 = 0.4%, so the shaft line is more consistent relative to its size."
     },
     {
       "id": "M1-Q047",
@@ -1476,7 +1863,15 @@
         "D": "หาค่าไม่ได้"
       },
       "correct": "C",
-      "explanation": "เมื่อไม่มีความแตกต่างจากค่าเฉลี่ยเลย การกระจายตัว (Range, Variance, SD) ทั้งหมดเท่ากับ 0"
+      "explanation": "เมื่อไม่มีความแตกต่างจากค่าเฉลี่ยเลย การกระจายตัว (Range, Variance, SD) ทั้งหมดเท่ากับ 0",
+      "questionEn": "If all parts measure identically (`50.00, 50.00, 50.00, 50.00`), what is the **Standard Deviation**?",
+      "choicesEn": {
+        "A": "50.00",
+        "B": "1.00",
+        "C": "0.00",
+        "D": "Undefined"
+      },
+      "explanationEn": "When there is no difference from the mean, all dispersion measures (Range, Variance, SD) equal 0."
     },
     {
       "id": "M1-Q048",
@@ -1492,7 +1887,15 @@
         "D": "ถ้าคูณข้อมูลทุกตัวด้วย 2 ค่า SD จะเพิ่มเป็น 2 เท่า"
       },
       "correct": "C",
-      "explanation": "การบวกค่าคงที่ทำให้ตำแหน่ง (Mean) เลื่อนไป +5 แต่ความกว้างของการกระจาย (SD) ยังคงเท่าเดิม!"
+      "explanation": "การบวกค่าคงที่ทำให้ตำแหน่ง (Mean) เลื่อนไป +5 แต่ความกว้างของการกระจาย (SD) ยังคงเท่าเดิม!",
+      "questionEn": "Which of the following is **NOT** a property of Standard Deviation?",
+      "choicesEn": {
+        "A": "Always greater than or equal to 0",
+        "B": "Uses every data point in calculation",
+        "C": "Adding a constant +5 to every value also increases SD by +5",
+        "D": "Multiplying every value by 2 increases SD by 2 times"
+      },
+      "explanationEn": "Adding a constant shifts the location (Mean) by +5, but the spread (SD) remains unchanged!"
     },
     {
       "id": "M1-Q049",
@@ -1508,7 +1911,15 @@
         "D": "90 – 110 g"
       },
       "correct": "B",
-      "explanation": "ช่วง ~95% ของ Normal distribution คือ $\\bar{x} \\pm 2\\sigma = 100 \\pm 2(2) = 96\\text{–}104$ g"
+      "explanation": "ช่วง ~95% ของ Normal distribution คือ $\\bar{x} \\pm 2\\sigma = 100 \\pm 2(2) = 96\\text{–}104$ g",
+      "questionEn": "A process has Mean = 100 g and SD = 2 g. Under normal production, about 95% of parts should weigh within which range?",
+      "choicesEn": {
+        "A": "98 – 102 g",
+        "B": "96 – 104 g",
+        "C": "94 – 106 g",
+        "D": "90 – 110 g"
+      },
+      "explanationEn": "The ~95% range of a Normal distribution is $\\bar{x} \\pm 2\\sigma = 100 \\pm 2(2) = 96\\text{–}104$ g."
     },
     {
       "id": "M1-Q050",
@@ -1524,7 +1935,15 @@
         "D": "Mean = Mode เสมอ"
       },
       "correct": "A",
-      "explanation": "หางยาวด้านขวา (ค่าสูงๆ) จะดึง Mean ให้มีค่าสูงกว่า Median"
+      "explanation": "หางยาวด้านขวา (ค่าสูงๆ) จะดึง Mean ให้มีค่าสูงกว่า Median",
+      "questionEn": "When part-dimension data are strongly **Right-skewed**, what is the typical relationship between Mean and Median?",
+      "choicesEn": {
+        "A": "Mean > Median",
+        "B": "Mean < Median",
+        "C": "Mean = Median always",
+        "D": "Mean = Mode always"
+      },
+      "explanationEn": "The long right tail (high values) pulls the Mean above the Median."
     },
     {
       "id": "M1-Q051",
@@ -1540,7 +1959,15 @@
         "D": "Scatter Plot"
       },
       "correct": "B",
-      "explanation": "Histogram แสดงความถี่เป็นแท่งต่อเนื่อง ช่วยเห็นรูปร่าง (Normal, Skewed, Bimodal) ของ Variable Data"
+      "explanation": "Histogram แสดงความถี่เป็นแท่งต่อเนื่อง ช่วยเห็นรูปร่าง (Normal, Skewed, Bimodal) ของ Variable Data",
+      "questionEn": "Which chart is best for viewing the **Distribution Shape**, center, and spread of Variable data?",
+      "choicesEn": {
+        "A": "Pareto Chart",
+        "B": "Histogram",
+        "C": "Pie Chart",
+        "D": "Scatter Plot"
+      },
+      "explanationEn": "A Histogram shows frequency as contiguous bars, revealing the shape (Normal, Skewed, Bimodal) of Variable Data."
     },
     {
       "id": "M1-Q052",
@@ -1556,7 +1983,15 @@
         "D": "มีการผลิต 2 กะปนกัน"
       },
       "correct": "B",
-      "explanation": "Cliff-shaped histogram เป็นสัญญาณคลาสสิกของการคัดชิ้นงานที่หลุด Spec ออกก่อนเก็บข้อมูล"
+      "explanation": "Cliff-shaped histogram เป็นสัญญาณคลาสสิกของการคัดชิ้นงานที่หลุด Spec ออกก่อนเก็บข้อมูล",
+      "questionEn": "An engineer plots a Histogram and sees the right edge **cut off sharply like a cliff (Cliff Shape)** right at the USL. What is the most likely cause?",
+      "choicesEn": {
+        "A": "The machine is very stable",
+        "B": "Parts exceeding USL were sorted out before data submission (100% Sorting / Data Censoring)",
+        "C": "Instrument resolution is too good",
+        "D": "2 shifts were mixed together"
+      },
+      "explanationEn": "A cliff-shaped histogram is a classic sign of sorting out out-of-spec parts before collecting data."
     },
     {
       "id": "M1-Q053",
@@ -1572,7 +2007,15 @@
         "D": "Central Limit Theorem"
       },
       "correct": "B",
-      "explanation": "Pareto ช่วยเรียงลำดับสาเหตุความสูญเสีย เพื่อแก้กลุ่ม Vital Few ที่กระทบมากก่อน"
+      "explanation": "Pareto ช่วยเรียงลำดับสาเหตุความสูญเสีย เพื่อแก้กลุ่ม Vital Few ที่กระทบมากก่อน",
+      "questionEn": "On which key principle is a **Pareto Chart** built?",
+      "choicesEn": {
+        "A": "68–95–99.7 rule",
+        "B": "Vital Few vs Trivial Many",
+        "C": "Newton's laws of motion",
+        "D": "Central Limit Theorem"
+      },
+      "explanationEn": "Pareto ranks loss causes so teams fix the Vital Few high-impact causes first."
     },
     {
       "id": "M1-Q054",
@@ -1588,7 +2031,15 @@
         "D": "93.3%"
       },
       "correct": "C",
-      "explanation": "(9 + 4) / 15 = 13 / 15 = 86.67% (~86.7%)"
+      "explanation": "(9 + 4) / 15 = 13 / 15 = 86.67% (~86.7%)",
+      "questionEn": "From defect data: Scratch = 9, Burr = 4, Dent = 1, Crack = 1 (total 15), what is the cumulative percentage of `Scratch + Burr` on a **Pareto Chart**?",
+      "choicesEn": {
+        "A": "60.0%",
+        "B": "75.0%",
+        "C": "86.7%",
+        "D": "93.3%"
+      },
+      "explanationEn": "(9 + 4) / 15 = 13 / 15 = 86.67% (~86.7%)."
     },
     {
       "id": "M1-Q055",
@@ -1604,7 +2055,15 @@
         "D": "Bar Chart ธรรมดา"
       },
       "correct": "A",
-      "explanation": "Box Plot แสดง Median, IQR (Q1–Q3), Whiskers และ Outlier ของหลายกลุ่มเปรียบเทียบกันได้ชัดเจนมาก"
+      "explanation": "Box Plot แสดง Median, IQR (Q1–Q3), Whiskers และ Outlier ของหลายกลุ่มเปรียบเทียบกันได้ชัดเจนมาก",
+      "questionEn": "Which chart is best for **comparing distribution and Outliers across 4 machines simultaneously** in one figure?",
+      "choicesEn": {
+        "A": "Box Plot",
+        "B": "Pareto Chart",
+        "C": "Scatter Plot",
+        "D": "Simple Bar Chart"
+      },
+      "explanationEn": "Box Plot clearly displays Median, IQR (Q1–Q3), Whiskers, and Outliers for multiple groups side by side."
     },
     {
       "id": "M1-Q056",
@@ -1620,7 +2079,15 @@
         "D": "Standard Deviation"
       },
       "correct": "C",
-      "explanation": "กล่องใน Box Plot ขอบล่างคือ Q1, ขอบบนคือ Q3, และเส้นแบ่งกลางกล่องคือ Median (50th percentile)"
+      "explanation": "กล่องใน Box Plot ขอบล่างคือ Q1, ขอบบนคือ Q3, และเส้นแบ่งกลางกล่องคือ Median (50th percentile)",
+      "questionEn": "What statistic does the horizontal line **inside the box** of a Box Plot represent?",
+      "choicesEn": {
+        "A": "Mean",
+        "B": "Mode",
+        "C": "Median (Q2)",
+        "D": "Standard Deviation"
+      },
+      "explanationEn": "In a Box Plot, the bottom edge is Q1, top edge is Q3, and the line inside the box is the Median (50th percentile)."
     },
     {
       "id": "M1-Q057",
@@ -1636,7 +2103,15 @@
         "D": "Pareto Chart"
       },
       "correct": "C",
-      "explanation": "Scatter Plot ใช้พล็อตคู่ตัวแปร (X, Y) เพื่อดูความสัมพันธ์เชิงบวก ลบ หรือไม่มีความสัมพันธ์"
+      "explanation": "Scatter Plot ใช้พล็อตคู่ตัวแปร (X, Y) เพื่อดูความสัมพันธ์เชิงบวก ลบ หรือไม่มีความสัมพันธ์",
+      "questionEn": "An engineer wants to check whether **mold temperature (X)** is related to **diameter (Y)**. Which chart should be used?",
+      "choicesEn": {
+        "A": "Histogram",
+        "B": "Run Chart",
+        "C": "Scatter Plot",
+        "D": "Pareto Chart"
+      },
+      "explanationEn": "Scatter Plot plots (X, Y) pairs to show positive, negative, or no correlation."
     },
     {
       "id": "M1-Q058",
@@ -1652,7 +2127,15 @@
         "D": "ข้อมูลต้องเป็น Attribute เท่านั้น"
       },
       "correct": "B",
-      "explanation": "ตัวแปรสองตัวอาจเคลื่อนที่ตามกันเพราะตัวแปรที่สามแฝงอยู่ (Confounding Factor) จึงต้องพิสูจน์สาเหตุทางวิศวกรรม"
+      "explanation": "ตัวแปรสองตัวอาจเคลื่อนที่ตามกันเพราะตัวแปรที่สามแฝงอยู่ (Confounding Factor) จึงต้องพิสูจน์สาเหตุทางวิศวกรรม",
+      "questionEn": "When a Scatter Plot shows correlation $r = +0.95$, what is the key caution when drawing conclusions?",
+      "choicesEn": {
+        "A": "They must be 100% cause and effect",
+        "B": "**Correlation does not equal Causation** — verify the engineering mechanism or run experiments before concluding cause",
+        "C": "r must be negative to show a relationship",
+        "D": "Data must be Attribute only"
+      },
+      "explanationEn": "Two variables can move together due to a hidden third variable (Confounding Factor), so engineering proof is required."
     },
     {
       "id": "M1-Q059",
@@ -1668,7 +2151,15 @@
         "D": "Run Chart ใช้ดูเฉพาะข้อมูล Nominal"
       },
       "correct": "B",
-      "explanation": "Histogram รวมข้อมูลทุกเวลาเข้าด้วยกัน แต่ Run Chart พล็อตตามลำดับเวลาจริงทำให้เห็น Trend และ Shift ทันที"
+      "explanation": "Histogram รวมข้อมูลทุกเวลาเข้าด้วยกัน แต่ Run Chart พล็อตตามลำดับเวลาจริงทำให้เห็น Trend และ Shift ทันที",
+      "questionEn": "What weakness of a **Histogram** makes it necessary to pair it with a **Run Chart**?",
+      "choicesEn": {
+        "A": "Histogram does not show the Mean",
+        "B": "Histogram **does not show Time Order**, so it cannot reveal afternoon Drift",
+        "C": "Histogram cannot be used with mm data",
+        "D": "Run Chart only works for Nominal data"
+      },
+      "explanationEn": "Histogram pools all time periods together, whereas Run Chart plots in time order to reveal Trends and Shifts immediately."
     },
     {
       "id": "M1-Q060",
@@ -1684,7 +2175,15 @@
         "D": "เปรียบเทียบจำนวน Defect รายชนิด → Scatter Plot"
       },
       "correct": "D",
-      "explanation": "ประเภท Defect เป็นข้อมูลหมวดหมู่ (Nominal) ควรใช้ Pareto หรือ Bar Chart ไม่ใช่ Scatter Plot (ซึ่งต้องใช้ 2 ตัวแปรเชิงตัวเลข)"
+      "explanation": "ประเภท Defect เป็นข้อมูลหมวดหมู่ (Nominal) ควรใช้ Pareto หรือ Bar Chart ไม่ใช่ Scatter Plot (ซึ่งต้องใช้ 2 ตัวแปรเชิงตัวเลข)",
+      "questionEn": "Which situation uses the **wrong chart type**?",
+      "choicesEn": {
+        "A": "Tracking oven temperature every 15 minutes across a shift → Run Chart",
+        "B": "Ranking top defect types → Pareto Chart",
+        "C": "Checking relationship between spindle speed and surface roughness → Scatter Plot",
+        "D": "Comparing defect counts by defect type → Scatter Plot"
+      },
+      "explanationEn": "Defect type is categorical (Nominal) data and should use Pareto or Bar Chart, not Scatter Plot (which requires 2 numeric variables)."
     }
   ],
   "workshops": {
@@ -2223,5 +2722,6 @@
       }
     ]
   },
-  "resourcesMarkdown": "# Module 1 Quick Reference: Formula Cheat Sheet & Glossary\n\nเอกสารอ้างอิงสำหรับปุ่ม **`Resources`** บนหน้าเว็บอบรม (1 หน้าจบ พิมพ์ติดหน้าไลน์หรือเปิดดูขณะทำ Workshop ได้)\n\n---\n\n## 1. ตารางจำแนกชนิดข้อมูลและเครื่องมือที่เลือกใช้\n\n| คำถามหน้างาน | Variable Data | Attribute Data |\n|---|---|---|\n| **ได้มาอย่างไร?** | วัดค่าด้วยเครื่องมือมีสเกล (`mm`, `g`, `N·m`, `°C`) | นับจำนวนชิ้น/จุดเสีย หรือจัดกลุ่ม (`Pass/Fail`, `Go/No-Go`) |\n| **Scale ที่พบบ่อย** | Interval (`°C`), Ratio (`mm`, `g`, `sec`) | Nominal (`Defect Type`, `Cavity ID`), Ordinal (`Grade 1–5`), Ratio (`Count`) |\n| **สถิติที่เหมาะสม** | Mean, Median, Range, Variance, SD, CV | Mode, Count, Proportion (`%`), Defect per Unit |\n| **กราฟเบื้องต้น** | Histogram, Box Plot, Scatter Plot, Run Chart | Pareto Chart, Bar Chart |\n\n---\n\n## 2. สูตรสถิติเชิงพรรณนา (Descriptive Statistics)\n\n| ตัวชี้วัด | สูตร | ใช้ทำอะไร / จุดระวัง |\n|---|---|---|\n| **Mean ($\\bar{x}$)** | $\\bar{x} = \\dfrac{\\sum x_i}{n}$ | บอกตำแหน่งศูนย์กลาง (Process Centering) — *ไวต่อ Outlier* |\n| **Median** | ค่ากลางเมื่อเรียงข้อมูลจากน้อย→มาก | ใช้แทน Mean เมื่อข้อมูลเบ้หรือมี Outlier |\n| **Mode** | ค่าที่เกิดซ้ำมากที่สุด | ใช้ได้กับ Nominal; พบ 2 ยอด (Bimodal) = อาจมี 2 เครื่อง/กะปนกัน |\n| **Range ($R$)** | $R = X_{\\max} - X_{\\min}$ | คำนวณไวหน้างาน ($n \\le 10$); ใช้แค่ 2 ค่าหัวท้าย |\n| **Sample Variance ($s^2$)** | $s^2 = \\dfrac{\\sum (x_i - \\bar{x})^2}{n - 1}$ | วัดการกระจายตัวของข้อมูลทุกตัว (หน่วยยกกำลังสอง) |\n| **Sample SD ($s$)** | $s = \\sqrt{s^2}$ | หน่วยเดียวกับชิ้นงานจริง; $\\pm 3\\sigma \\approx 99.73\\%$ (Normal) |\n| **CV (%)** | $CV = \\left(\\dfrac{s}{\\bar{x}}\\right) \\times 100\\%$ | เทียบความนิ่งระหว่างกระบวนการที่ขนาด/หน่วยต่างกัน |\n\n---\n\n## 3. เลือกกราฟให้ตรงโจทย์ (5 Core Charts)\n\n- **อยากดูรูปร่างการกระจายตัว & เทียบ Spec** → **Histogram** *(ระวัง Cliff shape = มี Sorting)*\n- **อยากเทียบหลายเครื่องจักร / หลายกะ & หา Outlier** → **Box Plot** *(Q1, Median, Q3, Outlier)*\n- **อยากจัดลำดับปัญหาใหญ่สุดเพื่อลดของเสีย 80/20 (ค่าประมาณเพื่อการสอน)** → **Pareto Chart** *(Bars + Cumulative %)*\n- **อยากเช็คความสัมพันธ์ระหว่างตัวแปร $X$ กับ $Y$** → **Scatter Plot** *(Correlation ≠ Causation)*\n- **อยากเห็นการไหล (Drift) หรือความเปลี่ยนตามเวลา** → **Run Chart** *(ฐานก่อนเข้า Control Chart)*\n\n---\n\n## 4. อภิธานศัพท์วิศวกรรม (Bilingual Glossary)\n\n| Term (EN) | คำศัพท์ / ความหมาย (TH) |\n|---|---|\n| **Variation** | ความแปรปรวน — ความแตกต่างของผลลัพธ์จากกระบวนการผลิตแม้ตั้งค่าเหมือนเดิม |\n| **COPQ (Cost of Poor Quality)** | ต้นทุนความสูญเสียจากคุณภาพต่ำ: COPQ = Internal Failure + External Failure (โดย COQ = Cost of Conformance + COPQ) |\n| **Data-Driven Decision** | การตัดสินใจบนฐานข้อมูลและหลักฐานทางสถิติ |\n| **Statistical Thinking** | การคิดเชิงสถิติเพื่อแยก Normal Variation ออกจาก Abnormal Variation ก่อนปรับตั้งเครื่อง |\n| **Variable / Continuous Data** | ข้อมูลเชิงปริมาณแบบวัดค่าต่อเนื่องบนสเกล (เช่น mm, g, N·m) |\n| **Attribute / Discrete Data** | ข้อมูลเชิงคุณลักษณะจากการนับจำนวนเต็มหรือจัดหมวดหมู่ (เช่น Pass/Fail, จำนวนแผล) |\n| **Measurement Scale (NOIR)** | ระดับมาตราการวัด: Nominal (ชื่อ), Ordinal (อันดับ), Interval (ช่วงไม่มีศูนย์แท้), Ratio (มีศูนย์แท้) |\n| **Outlier** | ค่าผิดปกติที่โดดแยกออกจากกลุ่มข้อมูลส่วนใหญ่ |\n| **Bimodal Distribution** | การกระจายตัวที่มี 2 ยอด มักเกิดจากข้อมูล 2 แหล่ง (เช่น 2 เครื่อง/กะ) ปนกัน |\n| **Empirical Rule (68–95–99.7)** | สัดส่วนข้อมูลในการแจกแจงปกติภายใน $\\pm 1\\sigma$, $\\pm 2\\sigma$, $\\pm 3\\sigma$ |\n| **CTQ (Critical to Quality)** | คุณลักษณะสำคัญของชิ้นงานที่มีผลโดยตรงต่อความพึงพอใจลูกค้าและฟังก์ชันการทำงาน |\n| **Tampering / Over-adjustment** | การเข้าไปปรับเครื่องจักรตามความแปรปรวนปกติ จนทำให้กระบวนการยิ่งแกว่งกว้างขึ้น |\n"
+  "resourcesMarkdown": "# Module 1 Quick Reference: Formula Cheat Sheet & Glossary\n\nเอกสารอ้างอิงสำหรับปุ่ม **`Resources`** บนหน้าเว็บอบรม (1 หน้าจบ พิมพ์ติดหน้าไลน์หรือเปิดดูขณะทำ Workshop ได้)\n\n---\n\n## 1. ตารางจำแนกชนิดข้อมูลและเครื่องมือที่เลือกใช้\n\n| คำถามหน้างาน | Variable Data | Attribute Data |\n|---|---|---|\n| **ได้มาอย่างไร?** | วัดค่าด้วยเครื่องมือมีสเกล (`mm`, `g`, `N·m`, `°C`) | นับจำนวนชิ้น/จุดเสีย หรือจัดกลุ่ม (`Pass/Fail`, `Go/No-Go`) |\n| **Scale ที่พบบ่อย** | Interval (`°C`), Ratio (`mm`, `g`, `sec`) | Nominal (`Defect Type`, `Cavity ID`), Ordinal (`Grade 1–5`), Ratio (`Count`) |\n| **สถิติที่เหมาะสม** | Mean, Median, Range, Variance, SD, CV | Mode, Count, Proportion (`%`), Defect per Unit |\n| **กราฟเบื้องต้น** | Histogram, Box Plot, Scatter Plot, Run Chart | Pareto Chart, Bar Chart |\n\n---\n\n## 2. สูตรสถิติเชิงพรรณนา (Descriptive Statistics)\n\n| ตัวชี้วัด | สูตร | ใช้ทำอะไร / จุดระวัง |\n|---|---|---|\n| **Mean ($\\bar{x}$)** | $\\bar{x} = \\dfrac{\\sum x_i}{n}$ | บอกตำแหน่งศูนย์กลาง (Process Centering) — *ไวต่อ Outlier* |\n| **Median** | ค่ากลางเมื่อเรียงข้อมูลจากน้อย→มาก | ใช้แทน Mean เมื่อข้อมูลเบ้หรือมี Outlier |\n| **Mode** | ค่าที่เกิดซ้ำมากที่สุด | ใช้ได้กับ Nominal; พบ 2 ยอด (Bimodal) = อาจมี 2 เครื่อง/กะปนกัน |\n| **Range ($R$)** | $R = X_{\\max} - X_{\\min}$ | คำนวณไวหน้างาน ($n \\le 10$); ใช้แค่ 2 ค่าหัวท้าย |\n| **Sample Variance ($s^2$)** | $s^2 = \\dfrac{\\sum (x_i - \\bar{x})^2}{n - 1}$ | วัดการกระจายตัวของข้อมูลทุกตัว (หน่วยยกกำลังสอง) |\n| **Sample SD ($s$)** | $s = \\sqrt{s^2}$ | หน่วยเดียวกับชิ้นงานจริง; $\\pm 3\\sigma \\approx 99.73\\%$ (Normal) |\n| **CV (%)** | $CV = \\left(\\dfrac{s}{\\bar{x}}\\right) \\times 100\\%$ | เทียบความนิ่งระหว่างกระบวนการที่ขนาด/หน่วยต่างกัน |\n\n---\n\n## 3. เลือกกราฟให้ตรงโจทย์ (5 Core Charts)\n\n- **อยากดูรูปร่างการกระจายตัว & เทียบ Spec** → **Histogram** *(ระวัง Cliff shape = มี Sorting)*\n- **อยากเทียบหลายเครื่องจักร / หลายกะ & หา Outlier** → **Box Plot** *(Q1, Median, Q3, Outlier)*\n- **อยากจัดลำดับปัญหาใหญ่สุดเพื่อลดของเสีย 80/20 (ค่าประมาณเพื่อการสอน)** → **Pareto Chart** *(Bars + Cumulative %)*\n- **อยากเช็คความสัมพันธ์ระหว่างตัวแปร $X$ กับ $Y$** → **Scatter Plot** *(Correlation ≠ Causation)*\n- **อยากเห็นการไหล (Drift) หรือความเปลี่ยนตามเวลา** → **Run Chart** *(ฐานก่อนเข้า Control Chart)*\n\n---\n\n## 4. อภิธานศัพท์วิศวกรรม (Bilingual Glossary)\n\n| Term (EN) | คำศัพท์ / ความหมาย (TH) |\n|---|---|\n| **Variation** | ความแปรปรวน — ความแตกต่างของผลลัพธ์จากกระบวนการผลิตแม้ตั้งค่าเหมือนเดิม |\n| **COPQ (Cost of Poor Quality)** | ต้นทุนความสูญเสียจากคุณภาพต่ำ: COPQ = Internal Failure + External Failure (โดย COQ = Cost of Conformance + COPQ) |\n| **Data-Driven Decision** | การตัดสินใจบนฐานข้อมูลและหลักฐานทางสถิติ |\n| **Statistical Thinking** | การคิดเชิงสถิติเพื่อแยก Normal Variation ออกจาก Abnormal Variation ก่อนปรับตั้งเครื่อง |\n| **Variable / Continuous Data** | ข้อมูลเชิงปริมาณแบบวัดค่าต่อเนื่องบนสเกล (เช่น mm, g, N·m) |\n| **Attribute / Discrete Data** | ข้อมูลเชิงคุณลักษณะจากการนับจำนวนเต็มหรือจัดหมวดหมู่ (เช่น Pass/Fail, จำนวนแผล) |\n| **Measurement Scale (NOIR)** | ระดับมาตราการวัด: Nominal (ชื่อ), Ordinal (อันดับ), Interval (ช่วงไม่มีศูนย์แท้), Ratio (มีศูนย์แท้) |\n| **Outlier** | ค่าผิดปกติที่โดดแยกออกจากกลุ่มข้อมูลส่วนใหญ่ |\n| **Bimodal Distribution** | การกระจายตัวที่มี 2 ยอด มักเกิดจากข้อมูล 2 แหล่ง (เช่น 2 เครื่อง/กะ) ปนกัน |\n| **Empirical Rule (68–95–99.7)** | สัดส่วนข้อมูลในการแจกแจงปกติภายใน $\\pm 1\\sigma$, $\\pm 2\\sigma$, $\\pm 3\\sigma$ |\n| **CTQ (Critical to Quality)** | คุณลักษณะสำคัญของชิ้นงานที่มีผลโดยตรงต่อความพึงพอใจลูกค้าและฟังก์ชันการทำงาน |\n| **Tampering / Over-adjustment** | การเข้าไปปรับเครื่องจักรตามความแปรปรวนปกติ จนทำให้กระบวนการยิ่งแกว่งกว้างขึ้น |\n",
+  "resourcesMarkdownEn": "# Module 1 Quick Reference: Formula Cheat Sheet & Glossary\n\nReference sheet for the **`Resources`** button on the training web app (1-page summary, printable for the shop floor or while doing Workshops).\n\n---\n\n## 1. Data Classification & Tool Selection Table\n\n| Shop-Floor Question | Variable Data | Attribute Data |\n|---|---|---|\n| **How is it obtained?** | Measured with a scaled instrument (`mm`, `g`, `N·m`, `°C`) | Counted units/defects or categorized (`Pass/Fail`, `Go/No-Go`) |\n| **Common Scales** | Interval (`°C`), Ratio (`mm`, `g`, `sec`) | Nominal (`Defect Type`, `Cavity ID`), Ordinal (`Grade 1–5`), Ratio (`Count`) |\n| **Appropriate Statistics** | Mean, Median, Range, Variance, SD, CV | Mode, Count, Proportion (`%`), Defect per Unit |\n| **Basic Charts** | Histogram, Box Plot, Scatter Plot, Run Chart | Pareto Chart, Bar Chart |\n\n---\n\n## 2. Descriptive Statistics Formulas\n\n| Metric | Formula | Purpose / Caution |\n|---|---|---|\n| **Mean ($\\bar{x}$)** | $\\bar{x} = \\dfrac{\\sum x_i}{n}$ | Shows Process Centering — *sensitive to Outliers* |\n| **Median** | Middle value when sorted smallest→largest | Replaces Mean when data are skewed or have Outliers |\n| **Mode** | Most frequent value | Works for Nominal; 2 peaks (Bimodal) = may have 2 machines/shifts mixed |\n| **Range ($R$)** | $R = X_{\\max} - X_{\\min}$ | Fast on the shop floor ($n \\le 10$); uses only min & max |\n| **Sample Variance ($s^2$)** | $s^2 = \\dfrac{\\sum (x_i - \\bar{x})^2}{n - 1}$ | Measures spread across all points (squared units) |\n| **Sample SD ($s$)** | $s = \\sqrt{s^2}$ | Same unit as parts; $\\pm 3\\sigma \\approx 99.73\\%$ (Normal) |\n| **CV (%)** | $CV = \\left(\\dfrac{s}{\\bar{x}}\\right) \\times 100\\%$ | Compares consistency across processes with different sizes/units |\n\n---\n\n## 3. Choose the Right Chart (5 Core Charts)\n\n- **See distribution shape & compare to Spec** → **Histogram** *(watch for Cliff shape = Sorting)*\n- **Compare multiple machines / shifts & spot Outliers** → **Box Plot** *(Q1, Median, Q3, Outlier)*\n- **Prioritize biggest problems to cut defects 80/20 (illustrative teaching ratio)** → **Pareto Chart** *(Bars + Cumulative %)*\n- **Check relationship between $X$ and $Y$** → **Scatter Plot** *(Correlation ≠ Causation)*\n- **See drift or change over time** → **Run Chart** *(foundation before Control Chart)*\n\n---\n\n## 4. Engineering Glossary (Bilingual Glossary)\n\n| Term (EN) | Definition (EN) |\n|---|---|\n| **Variation** | Differences in process output even when settings remain unchanged |\n| **COPQ (Cost of Poor Quality)** | Cost of poor quality: COPQ = Internal Failure + External Failure (where COQ = Cost of Conformance + COPQ) |\n| **Data-Driven Decision** | Decision-making based on data and statistical evidence |\n| **Statistical Thinking** | Thinking statistically to separate Normal Variation from Abnormal Variation before adjusting a machine |\n| **Variable / Continuous Data** | Quantitative data measured continuously on a scale (e.g., mm, g, N·m) |\n| **Attribute / Discrete Data** | Qualitative data from whole-number counts or categories (e.g., Pass/Fail, defect count) |\n| **Measurement Scale (NOIR)** | Four measurement scales: Nominal (names), Ordinal (rank order), Interval (equal intervals, no true zero), Ratio (true zero) |\n| **Outlier** | An extreme value separated from the main group of data |\n| **Bimodal Distribution** | A distribution with 2 peaks, often caused by mixing 2 sources (e.g., 2 machines/shifts) |\n| **Empirical Rule (68–95–99.7)** | Proportion of normal data within $\\pm 1\\sigma$, $\\pm 2\\sigma$, $\\pm 3\\sigma$ |\n| **CTQ (Critical to Quality)** | Key part characteristics directly affecting customer satisfaction and function |\n| **Tampering / Over-adjustment** | Adjusting a machine in response to normal variation, making the process swing wider |"
 }
