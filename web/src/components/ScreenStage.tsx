@@ -564,7 +564,7 @@ export const ScreenStage: React.FC<Props> = ({ screen, moduleData }) => {
               </div>
               <div className="flex flex-wrap items-baseline gap-2.5">
                 <h1 className="text-lg sm:text-xl font-extrabold text-slate-900">
-                  <InlineMarkdown text={screen.title} />
+                  <InlineMarkdown text={captionLang === 'en' ? (screen.titleEn ?? screen.title) : screen.title} />
                 </h1>
                 {screen.screenId === 'M1L1-S01' && (
                   <span className="text-sm font-semibold text-slate-500">

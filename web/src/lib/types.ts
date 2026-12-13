@@ -26,6 +26,7 @@ export interface ScreenItem {
   lessonId: string;
   lessonTitle: string;
   title: string;
+  titleEn?: string;
   markdown: string;
   markdownEn?: string;
   interactiveIds: string[];
