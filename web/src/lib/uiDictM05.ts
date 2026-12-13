@@ -168,6 +168,7 @@ export const UI_DICT_M05: Record<string, string> = {
   'สรุป Module 5:': 'Module 5 Summary:',
   ' เข้าใจ Control Limits, Special Cause และ Run Rules → พร้อมเข้าสู่ ': ' Mastered Control Limits, Special Causes, and Run Rules → ready for ',
   ' เพื่อสร้างกราฟ ': ' to build real ',
+  'X̄–R, X̄–s และ I–MR': 'X̄–R, X̄–s, and I–MR',
   ' จริง': ' charts',
   'Module 5 (พื้นฐาน SPC)': 'Module 5 (SPC Foundations)',
   'สร้างและคำนวณกราฟจริง': 'Build & calculate real charts',

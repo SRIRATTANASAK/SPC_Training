@@ -790,7 +790,7 @@ export const AstM5019SummaryBridgeM6: React.FC<VisualProps> = ({ caption }) => (
     notes={
       <p>
         <b>{uiT('สรุป Module 5:')}</b>{uiT(' เข้าใจ Control Limits, Special Cause และ Run Rules → พร้อมเข้าสู่ ')}<b>Module 6</b>{uiT(' เพื่อสร้างกราฟ ')}{' '}
-        <b>X̄–R, X̄–s และ I–MR</b>{uiT(' จริง')}
+        <b>{uiT('X̄–R, X̄–s และ I–MR')}</b>{uiT(' จริง')}
       </p>
     }
   >
