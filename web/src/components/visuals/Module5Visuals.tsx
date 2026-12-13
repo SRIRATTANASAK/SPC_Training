@@ -487,13 +487,12 @@ export const AstM5001CapabilityToControl: React.FC<VisualProps> = ({ caption }) 
       }
     >
       <SpcChartResponsive
+        wideWidth={COLUMN_WIDE}
         title={uiT('จาก Capability (M4) สู่ Real-Time Control (M5): เฝ้าระวังต่อเนื่อง')}
         points={pts}
         cl={L.cl}
         ucl={L.ucl}
         lcl={L.lcl}
-        yLabel={uiT('ค่าเฉลี่ยตัวอย่าง')}
-        showZones
       />
     </SvgFigure>
   );
@@ -514,13 +513,12 @@ export const AstM5002Shewhart1924: React.FC<VisualProps> = ({ caption }) => {
       }
     >
       <SpcChartResponsive
+        wideWidth={COLUMN_WIDE}
         title={uiT('บันทึกประวัติศาสตร์ Bell Labs 1924: Common Cause vs Special Cause')}
         points={pts}
         cl={L.cl}
         ucl={L.ucl}
         lcl={L.lcl}
-        yLabel={uiT('ค่าที่วัดได้')}
-        highlightIndices={[10]}
       />
     </SvgFigure>
   );
@@ -592,12 +590,12 @@ export const AstM5008Phase1VsPhase2: React.FC<VisualProps> = ({ caption }) => {
       }
     >
       <SpcChartResponsive
+        wideWidth={COLUMN_WIDE}
         title={uiT('Phase I (คำนวณ Trial Limits) → Phase II (ล็อกลิมิตเฝ้าระวัง)')}
         points={pts}
         cl={L.cl}
         ucl={L.ucl}
         lcl={L.lcl}
-        yLabel={uiT('ค่าเฉลี่ย')}
       />
     </SvgFigure>
   );
@@ -618,12 +616,12 @@ export const AstM5009GoldenReadingOrder: React.FC<VisualProps> = ({ caption }) =
       }
     >
       <SpcChartResponsive
+        wideWidth={COLUMN_WIDE}
         title={uiT('ลำดับทองคำ: เช็กกราฟ R (ความผันผวน) ก่อนอ่านกราฟ X̄ (ค่าเฉลี่ย)')}
         points={pts}
         cl={L.cl}
         ucl={L.ucl}
         lcl={L.lcl}
-        yLabel="R / X̄"
       />
     </SvgFigure>
   );
@@ -643,13 +641,12 @@ export const AstM5012Stratification: React.FC<VisualProps> = ({ caption }) => {
       }
     >
       <SpcChartResponsive
+        wideWidth={COLUMN_WIDE}
         title={uiT('Stratification: 15 จุดติดกอดเส้น CL ในโซน C (ผิดปกติเพราะการสุ่มปนแหล่ง)')}
         points={pts}
         cl={L.cl}
         ucl={L.ucl}
         lcl={L.lcl}
-        yLabel="X̄"
-        showZones
       />
     </SvgFigure>
   );
@@ -669,12 +666,12 @@ export const AstM5013Tampering: React.FC<VisualProps> = ({ caption }) => {
       }
     >
       <SpcChartResponsive
+        wideWidth={COLUMN_WIDE}
         title={uiT('ผลของการปรับเครื่องเกินจำเป็น (Tampering): ความผันผวนบานออก')}
         points={pts}
         cl={L.cl}
         ucl={L.ucl}
         lcl={L.lcl}
-        yLabel={uiT('ค่าที่วัดได้')}
       />
     </SvgFigure>
   );
@@ -694,13 +691,12 @@ export const AstM5014ZoneLogic: React.FC<VisualProps> = ({ caption }) => {
       }
     >
       <SpcChartResponsive
+        wideWidth={COLUMN_WIDE}
         title={uiT('กฎความน่าจะเป็นบนแถบโซน C (68%) · B (95%) · A (99.7%)')}
         points={pts}
         cl={L.cl}
         ucl={L.ucl}
         lcl={L.lcl}
-        yLabel={uiT('ค่ามาตรฐาน')}
-        showZones
       />
     </SvgFigure>
   );
@@ -720,12 +716,12 @@ export const AstM5016NelsonRules58: React.FC<VisualProps> = ({ caption }) => {
       }
     >
       <SpcChartResponsive
+        wideWidth={COLUMN_WIDE}
         title={uiT('Nelson Rule 8 / Alternation: สลับขึ้น-ลงต่อเนื่อง 14 จุด')}
         points={pts}
         cl={L.cl}
         ucl={L.ucl}
         lcl={L.lcl}
-        yLabel={uiT('ค่าที่วัดได้')}
       />
     </SvgFigure>
   );
@@ -772,12 +768,12 @@ export const AstM5018WorkshopSolution: React.FC<VisualProps> = ({ caption }) => 
       }
     >
       <SpcChartResponsive
+        wideWidth={COLUMN_WIDE}
         title={uiT('เฉลย Workshop: Phase I → ตัด Special Cause → Revised Limits')}
         points={pts}
         cl={L.cl}
         ucl={L.ucl}
         lcl={L.lcl}
-        yLabel="X̄ (mm)"
       />
     </SvgFigure>
   );
