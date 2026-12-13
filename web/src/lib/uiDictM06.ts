@@ -201,4 +201,8 @@ export const UI_DICT_M06: Record<string, string> = {
   'ตัวอย่างหน้างาน': 'Shop-Floor Example',
   'เฉลยสถานการณ์ 1 ถึง 5 ชนิดข้อมูล ขนาด n และกราฟที่เลือก': 'Solution for scenarios 1 to 5: data type, sample size n, and selected chart',
   'เฉลยสถานการณ์ 6 ถึง 10 ชนิดข้อมูล ขนาด n และกราฟที่เลือก': 'Solution for scenarios 6 to 10: data type, sample size n, and selected chart',
+  'แผง R ใช้แค่ค่ามากสุดและน้อยสุด 2 จุดจาก 15 จุด': 'Panel R uses only the maximum and minimum (2 of 15 points)',
+  'แผง S ใช้ทุกจุดทั้ง 15 จุดคำนวณส่วนเบี่ยงเบนมาตรฐาน': 'Panel S uses all 15 points to compute standard deviation',
+  'R ใช้ 2 จุด (มากสุด − น้อยสุด)': 'R uses 2 points (max − min)',
+  'S ใช้ทุกจุด (ทั้ง 15 จุด)': 'S uses all points (all 15 points)',
 };
