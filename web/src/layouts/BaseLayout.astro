@@ -3,9 +3,11 @@ interface Props {
   title: string;
   description?: string;
   descriptionEn?: string;
+  metaDescription?: string;
 }
 
-const { title, description, descriptionEn } = Astro.props;
+const { title, description, descriptionEn, metaDescription } = Astro.props;
+const full = description ? (descriptionEn ? `${description} · ${descriptionEn}` : description) : undefined;
 ---
 <!doctype html>
 <html lang="th">
@@ -13,9 +15,9 @@ const { title, description, descriptionEn } = Astro.props;
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>{title}</title>
-    {description && <meta name="description" content={descriptionEn ? `${description} · ${descriptionEn}` : description} />}
+    {description && <meta name="description" content={metaDescription ?? full} />}
     {description && <meta property="og:title" content={title} />}
-    {description && <meta property="og:description" content={descriptionEn ? `${description} · ${descriptionEn}` : description} />}
+    {description && <meta property="og:description" content={full} />}
     {description && <meta property="og:type" content="website" />}
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
