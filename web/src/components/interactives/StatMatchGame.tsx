@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { progressStore } from '../../lib/storage';
+import { uiT } from '../../lib/uiI18n';
 
 const PAIRS = [
   { id: 'mean', term: 'Mean (ค่าเฉลี่ย)', def: 'ผลรวมข้อมูลทั้งหมดหารด้วยจำนวนตัวอย่าง — บอก Process Centering แต่วิ่งตาม Outlier' },
@@ -33,7 +34,7 @@ export const StatMatchGame: React.FC = () => {
         <div>
           <h3 className="text-lg font-bold text-slate-900">Statistics Match Game (7 Terms)</h3>
         </div>
-        <span className="text-xs font-semibold text-slate-600">เกณฑ์ผ่าน: ≥ 6/7 (85%)</span>
+        <span className="text-xs font-semibold text-slate-600">{uiT('เกณฑ์ผ่าน: ≥ 6/7 (85%)')}</span>
       </div>
 
       <div className="space-y-2.5">
@@ -41,9 +42,9 @@ export const StatMatchGame: React.FC = () => {
           const isOk = selected[p.id] === p.id;
           return (
             <div key={p.id} className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 rounded-lg border border-slate-200 bg-slate-50 p-3">
-              <div className="text-xs text-slate-700 sm:w-2/3">{p.def}</div>
+              <div className="text-xs text-slate-700 sm:w-2/3">{uiT(p.def)}</div>
               <select
-                aria-label={p.def}
+                aria-label={uiT(p.def)}
                 value={selected[p.id] ?? ''}
                 onChange={(e) => setSelected((prev) => ({ ...prev, [p.id]: e.target.value }))}
                 className={`rounded-lg border px-3 py-1.5 text-xs font-bold sm:w-1/3 ${
@@ -54,10 +55,10 @@ export const StatMatchGame: React.FC = () => {
                     : 'border-slate-300 bg-white'
                 }`}
               >
-                <option value="">-- เลือกคำศัพท์ --</option>
+                <option value="">{uiT('-- เลือกคำศัพท์ --')}</option>
                 {PAIRS.map((opt) => (
                   <option key={opt.id} value={opt.id}>
-                    {opt.term}
+                    {uiT(opt.term)}
                   </option>
                 ))}
               </select>
@@ -72,11 +73,11 @@ export const StatMatchGame: React.FC = () => {
           onClick={handleCheck}
           className="rounded-lg bg-sky-700 px-4 py-2 text-sm font-bold text-white hover:bg-sky-700"
         >
-          ตรวจคำตอบ Match Game
+          {uiT('ตรวจคำตอบ Match Game')}
         </button>
         {checked && (
           <div className={`text-sm font-bold ${correctCount >= 6 ? 'text-emerald-700' : 'text-amber-700'}`}>
-            ได้ {correctCount} / 7 {correctCount >= 6 ? '✓ ผ่านเกณฑ์!' : 'ลองทบทวนอีกครั้งนะคะ'}
+            {uiT('ได้')} {correctCount} {uiT('/ 7')} {uiT(correctCount >= 6 ? '✓ ผ่านเกณฑ์!' : 'ลองทบทวนอีกครั้งนะคะ')}
           </div>
         )}
       </div>

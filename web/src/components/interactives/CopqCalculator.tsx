@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { progressStore } from '../../lib/storage';
+import { uiT } from '../../lib/uiI18n';
 
 export const CopqCalculator: React.FC = () => {
   const [scrap, setScrap] = useState(15000);
@@ -22,13 +23,13 @@ export const CopqCalculator: React.FC = () => {
   };
 
   let statusClass = 'bg-emerald-50 border-emerald-300 text-emerald-900';
-  let statusBadge = '✓ Low Impact — ควบคุมได้ดี แต่ยังลดต่อได้';
+  let statusBadge = uiT('✓ Low Impact — ควบคุมได้ดี แต่ยังลดต่อได้');
   if (total >= 10000 && total <= 50000) {
     statusClass = 'bg-amber-50 border-amber-300 text-amber-900';
-    statusBadge = '⚠ Moderate Loss — สูญเสียเทียบเท่าค่าจ้างพนักงาน 1–3 คน/เดือน';
+    statusBadge = uiT('⚠ Moderate Loss — สูญเสียเทียบเท่าค่าจ้างพนักงาน 1–3 คน/เดือน');
   } else if (total > 50000) {
     statusClass = 'bg-rose-50 border-rose-300 text-rose-900';
-    statusBadge = '✕ Critical Profit Leak — ต้องรีบทำ SPC & Root Cause ทันที!';
+    statusBadge = uiT('✕ Critical Profit Leak — ต้องรีบทำ SPC & Root Cause ทันที!');
   }
 
   const fields = [
@@ -42,7 +43,7 @@ export const CopqCalculator: React.FC = () => {
     <div className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
       <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
         <div>
-          <h3 className="text-lg font-bold text-slate-900">COPQ Calculator (THB / เดือน)</h3>
+          <h3 className="text-lg font-bold text-slate-900">{uiT('COPQ Calculator (THB / เดือน)')}</h3>
         </div>
         <div className="flex gap-2">
           <button
@@ -56,7 +57,7 @@ export const CopqCalculator: React.FC = () => {
             }}
             className="rounded-lg bg-emerald-100 px-2.5 py-1 text-xs font-semibold text-emerald-800 hover:bg-emerald-200"
           >
-            Preset: โรงงานคุมดี
+            {uiT('Preset: โรงงานคุมดี')}
           </button>
           <button
             type="button"
@@ -69,7 +70,7 @@ export const CopqCalculator: React.FC = () => {
             }}
             className="rounded-lg bg-rose-100 px-2.5 py-1 text-xs font-semibold text-rose-800 hover:bg-rose-200"
           >
-            Preset: วิกฤตของเสีย
+            {uiT('Preset: วิกฤตของเสีย')}
           </button>
         </div>
       </div>
@@ -78,7 +79,7 @@ export const CopqCalculator: React.FC = () => {
         {fields.map((f) => (
           <label key={f.label} className="block rounded-lg border border-slate-200 bg-slate-50 p-3">
             <div className="flex justify-between text-xs font-semibold text-slate-700 mb-1.5">
-              <span>{f.label}</span>
+              <span>{uiT(f.label)}</span>
               <span className="text-sky-800">{f.val.toLocaleString()} ฿</span>
             </div>
             <input
@@ -101,8 +102,8 @@ export const CopqCalculator: React.FC = () => {
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div>
             <div className="text-xs font-semibold uppercase opacity-80">Total COPQ</div>
-            <div className="text-2xl font-extrabold">{total.toLocaleString()} THB / เดือน</div>
-            <div className="text-xs font-medium mt-0.5">สะสมต่อปี: {yearly.toLocaleString()} THB / ปี</div>
+            <div className="text-2xl font-extrabold">{total.toLocaleString()} {uiT('THB / เดือน')}</div>
+            <div className="text-xs font-medium mt-0.5">{uiT('สะสมต่อปี:')} {yearly.toLocaleString()} {uiT('THB / ปี')}</div>
           </div>
           <div className="rounded-lg bg-white/80 px-3 py-2 text-xs font-bold shadow-sm">{statusBadge}</div>
         </div>

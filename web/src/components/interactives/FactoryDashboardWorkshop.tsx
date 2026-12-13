@@ -1,6 +1,7 @@
 import React, { useMemo, useState } from 'react';
 import type { DimensionDefectRow } from '../../lib/types';
 import { Workshop2DataPreview, boxStats } from '../visuals/InteractiveLessonVisuals';
+import { uiT } from '../../lib/uiI18n';
 
 interface Props {
   rows: DimensionDefectRow[];
@@ -101,7 +102,7 @@ export const FactoryDashboardWorkshop: React.FC<Props> = ({ rows }) => {
 
       <details className="rounded-lg border border-slate-300 bg-white">
         <summary className="cursor-pointer px-3 py-2 text-xs sm:text-sm font-bold text-slate-900">
-          ดูตารางข้อมูลจริง {rows.length} ตัวอย่าง (จาก workshop_m1_dimensions_and_defects.csv)
+          {uiT('ดูตารางข้อมูลจริง')} {rows.length} {uiT('ตัวอย่าง (จาก workshop_m1_dimensions_and_defects.csv)')}
         </summary>
         <div className="p-2">
           <Workshop2DataPreview rows={rows} />
@@ -213,7 +214,7 @@ export const FactoryDashboardWorkshop: React.FC<Props> = ({ rows }) => {
                   <text x="275" y={y + 28} textAnchor="middle" className="fill-slate-700 text-[10px]">
                     Q1 {b.q1.toFixed(2)} · Median {b.med.toFixed(2)} · Q3 {b.q3.toFixed(2)} · Whisker {b.whiskerLo.toFixed(2)}–
                     {b.whiskerHi.toFixed(2)}
-                    {b.outliers.length ? '' : ' · ไม่มี Outlier'}
+                    {b.outliers.length ? '' : uiT(' · ไม่มี Outlier')}
                   </text>
                 </g>
               );
@@ -279,10 +280,10 @@ export const FactoryDashboardWorkshop: React.FC<Props> = ({ rows }) => {
       </div>
 
       <div className="space-y-3">
-        <h4 className="text-sm font-bold text-slate-900">คำถามวินิจฉัยจาก Workshop 2 (3 ข้อ)</h4>
+        <h4 className="text-sm font-bold text-slate-900">{uiT('คำถามวินิจฉัยจาก Workshop 2 (3 ข้อ)')}</h4>
         {DIAGNOSTICS.map((d, qi) => (
           <div key={qi} className="rounded-lg border border-slate-200 bg-slate-50 p-3.5">
-            <div className="text-xs font-bold text-slate-900 mb-2">{d.q}</div>
+            <div className="text-xs font-bold text-slate-900 mb-2">{uiT(d.q)}</div>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
               {d.options.map((opt, oi) => {
                 const picked = ans[qi] === oi;
@@ -304,14 +305,14 @@ export const FactoryDashboardWorkshop: React.FC<Props> = ({ rows }) => {
                           : 'border-slate-200 bg-white hover:bg-slate-100'
                     }`}
                   >
-                    {opt}
+                    {uiT(opt)}
                   </button>
                 );
               })}
             </div>
             {submitted && (
               <p className="mt-2 text-xs text-slate-700 bg-white rounded p-2 border border-slate-200">
-                <strong>คำอธิบาย:</strong> {d.exp}
+                <strong>{uiT('คำอธิบาย:')}</strong> {uiT(d.exp)}
               </p>
             )}
           </div>
@@ -321,7 +322,7 @@ export const FactoryDashboardWorkshop: React.FC<Props> = ({ rows }) => {
           onClick={() => setSubmitted(true)}
           className="rounded-lg bg-sky-700 px-4 py-2 text-sm font-bold text-white hover:bg-sky-700"
         >
-          ตรวจคำตอบ Workshop 2
+          {uiT('ตรวจคำตอบ Workshop 2')}
         </button>
       </div>
     </div>
