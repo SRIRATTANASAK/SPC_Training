@@ -3,6 +3,7 @@ import type { QuestionItem } from '../../lib/types';
 import { getProgressStore } from '../../lib/storage';
 import { InlineMarkdown } from '../MarkdownContent';
 import { useLang } from '../../lib/langContext';
+import { uiT } from '../../lib/uiI18n';
 
 interface Props {
   lessonId: string;
@@ -178,7 +179,7 @@ export const KnowledgeCheck: React.FC<Props> = ({
         <div key={q.id} className="rounded-xl border border-slate-300 bg-white p-3.5 sm:p-4 shadow-sm space-y-2.5">
           <div className="flex items-center justify-between gap-2">
             <div className="text-sm sm:text-base font-bold text-slate-900 leading-snug">
-              ข้อ {idx + 1}. <InlineMarkdown text={lang === 'en' ? (q.questionEn || q.question) : q.question} />
+              {uiT('ข้อ {0}.', idx + 1)} <InlineMarkdown text={lang === 'en' ? (q.questionEn || q.question) : q.question} />
             </div>
             {showQuestionId && (
               <span className="shrink-0 rounded bg-slate-100 px-2 py-0.5 font-mono text-[11px] font-bold text-slate-600">
@@ -216,7 +217,7 @@ export const KnowledgeCheck: React.FC<Props> = ({
           </div>
           {submitted && (
             <div className="rounded-lg bg-sky-50/80 p-2.5 text-xs sm:text-sm text-slate-800 border border-sky-200">
-              <strong className="text-sky-900">เฉลย:</strong>{' '}
+              <strong className="text-sky-900">{uiT('เฉลย:')}</strong>{' '}
               <InlineMarkdown text={lang === 'en' ? (q.explanationEn || q.explanation) : q.explanation} />
             </div>
           )}
@@ -230,11 +231,11 @@ export const KnowledgeCheck: React.FC<Props> = ({
             onClick={handleSubmit}
             className="rounded-lg bg-sky-700 px-5 py-2 text-xs sm:text-sm font-bold text-white shadow-sm hover:bg-sky-700 transition"
           >
-            ส่งคำตอบแบบทดสอบความเข้าใจ
+            {uiT('ส่งคำตอบแบบทดสอบความเข้าใจ')}
           </button>
         ) : (
           <span className="rounded-md bg-sky-100 px-3 py-1.5 text-xs sm:text-sm font-bold text-sky-900 border border-sky-300">
-            คะแนนที่ได้: {score} / {preparedQuestions.length} ข้อ
+            {uiT('คะแนนที่ได้: {0} / {1} ข้อ', score, preparedQuestions.length)}
           </span>
         )}
       </div>

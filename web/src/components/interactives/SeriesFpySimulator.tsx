@@ -1,5 +1,6 @@
 import React, { useMemo, useState } from 'react';
 import { getProgressStore } from '../../lib/storage';
+import { uiT } from '../../lib/uiI18n';
 
 // Pre-seeded population N=1000 with mean=20.000, sd=0.025
 const POPULATION_1000: number[] = (() => {
@@ -41,8 +42,8 @@ export const SeriesFpyPartA: React.FC<{ className?: string; fpyOnly?: boolean }>
         </h3>
         <p className={fpyOnly ? 'text-[11px] text-slate-600' : 'text-xs text-slate-600'}>
           {fpyOnly
-            ? 'เลื่อนปรับ Yield ของ 3 สถานีที่ต่ออนุกรมกัน (80%–100%): FPY = Y₁ × Y₂ × Y₃'
-            : 'ปรับ Yield ของ 3 สถานีที่ต่ออนุกรมกัน: FPY = Y₁ × Y₂ × Y₃'}
+            ? uiT('เลื่อนปรับ Yield ของ 3 สถานีที่ต่ออนุกรมกัน (80%–100%): FPY = Y₁ × Y₂ × Y₃')
+            : uiT('ปรับ Yield ของ 3 สถานีที่ต่ออนุกรมกัน: FPY = Y₁ × Y₂ × Y₃')}
         </p>
       </div>
 
@@ -73,14 +74,14 @@ export const SeriesFpyPartA: React.FC<{ className?: string; fpyOnly?: boolean }>
       <div className={`rounded-xl border border-sky-200 bg-sky-50/70 ${fpyOnly ? 'p-2 space-y-1' : 'p-3 space-y-2'}`}>
         {fpyOnly && (
           <div className="flex flex-wrap items-center justify-between gap-1 text-[11px]">
-            <span className="font-bold text-slate-700">สูตรการคูณ (Multiplication Rule):</span>
+            <span className="font-bold text-slate-700">{uiT('สูตรการคูณ (Multiplication Rule):')}</span>
             <span className="font-mono font-bold text-sky-900">
               {y1.toFixed(2)} × {y2.toFixed(2)} × {y3.toFixed(2)} = {fpyTotal.toFixed(4)}
             </span>
           </div>
         )}
         <div className={`flex items-center justify-between ${fpyOnly ? 'border-t border-sky-200/70 pt-0.5' : ''}`}>
-          <span className="text-xs font-bold text-slate-700">Rolled FPY รวมทั้งสายการผลิต:</span>
+          <span className="text-xs font-bold text-slate-700">{uiT('Rolled FPY รวมทั้งสายการผลิต:')}</span>
           <span className={`${fpyOnly ? 'text-base' : 'text-lg'} font-extrabold font-mono text-sky-900`}>
             {(fpyTotal * 100).toFixed(2)}%
           </span>
@@ -96,23 +97,23 @@ export const SeriesFpyPartA: React.FC<{ className?: string; fpyOnly?: boolean }>
           />
         </div>
         <div className="flex justify-between text-[11px] font-semibold">
-          <span className="text-emerald-800">ผ่านตั้งแต่รอบแรก: {(fpyTotal * 100).toFixed(2)}%</span>
-          <span className="text-rose-700">ของเสีย/ซ่อมสะสม: {(defectRate * 100).toFixed(2)}%</span>
+          <span className="text-emerald-800">{uiT('ผ่านตั้งแต่รอบแรก: {0}%', (fpyTotal * 100).toFixed(2))}</span>
+          <span className="text-rose-700">{uiT('ของเสีย/ซ่อมสะสม: {0}%', (defectRate * 100).toFixed(2))}</span>
         </div>
 
         {/* 10,000-unit Production Lot Breakdown (shown only when fpyOnly=true on M2L2-S01) */}
         {fpyOnly && (
           <div className="mt-1 grid grid-cols-2 gap-2 border-t border-sky-200/80 pt-1.5 text-center">
             <div className="rounded-lg border border-emerald-200 bg-emerald-50/90 px-2 py-1">
-              <div className="text-[10px] font-bold text-emerald-800">ชิ้นงานดี (จาก 10,000 ชิ้น)</div>
+              <div className="text-[10px] font-bold text-emerald-800">{uiT('ชิ้นงานดี (จาก 10,000 ชิ้น)')}</div>
               <div className="font-mono text-sm font-extrabold text-emerald-950">
-                {goodCount.toLocaleString()} ชิ้น
+                {uiT('{0} ชิ้น', goodCount.toLocaleString())}
               </div>
             </div>
             <div className="rounded-lg border border-rose-200 bg-rose-50/90 px-2 py-1">
-              <div className="text-[10px] font-bold text-rose-800">ของเสีย/ต้องซ่อม (จาก 10,000 ชิ้น)</div>
+              <div className="text-[10px] font-bold text-rose-800">{uiT('ของเสีย/ต้องซ่อม (จาก 10,000 ชิ้น)')}</div>
               <div className="font-mono text-sm font-extrabold text-rose-900">
-                {defectCount.toLocaleString()} ชิ้น
+                {uiT('{0} ชิ้น', defectCount.toLocaleString())}
               </div>
             </div>
           </div>
@@ -185,11 +186,11 @@ export const SeriesFpySimulator: React.FC<SeriesFpyProps> = ({ fpyOnly = false }
               Part B: Population (N = 1,000) Random Sampler
             </h3>
             <p className="text-xs text-slate-600">
-              ประชากรจริง: μ = 20.000 mm, σ = 0.025 mm — สังเกตความคลาดเคลื่อน |x̄ − μ| เมื่อเพิ่ม n
+              {uiT('ประชากรจริง: μ = 20.000 mm, σ = 0.025 mm — สังเกตความคลาดเคลื่อน |x̄ − μ| เมื่อเพิ่ม n')}
             </p>
           </div>
           <span className="rounded-full bg-slate-100 px-2.5 py-0.5 text-xs font-bold text-slate-700">
-            ทดลองแล้ว {testedSizes.size} ขนาดตัวอย่าง
+            {uiT('ทดลองแล้ว {0} ขนาดตัวอย่าง', testedSizes.size)}
           </span>
         </div>
 
@@ -251,9 +252,9 @@ export const SeriesFpySimulator: React.FC<SeriesFpyProps> = ({ fpyOnly = false }
         {/* Visual Number Line comparing Population Mean vs Sample Mean */}
         <div className="rounded-xl border border-slate-200 bg-white p-3 text-slate-900">
           <div className="text-[11px] text-slate-700 mb-1 flex justify-between">
-            <span>แผนภาพเปรียบเทียบค่าเฉลี่ยตัวอย่าง (x̄) เทียบกับค่าเฉลี่ยประชากร (μ = 20.000 mm)</span>
+            <span>{uiT('แผนภาพเปรียบเทียบค่าเฉลี่ยตัวอย่าง (x̄) เทียบกับค่าเฉลี่ยประชากร (μ = 20.000 mm)')}</span>
             <span className="font-mono text-amber-700">
-              {biasedMode ? 'โหมดสุ่มผิดวิธี (Convenience Bias)' : `สุ่มแบบไร้ความลำเอียง (Random n=${sampleSize})`}
+              {biasedMode ? uiT('โหมดสุ่มผิดวิธี (Convenience Bias)') : uiT('สุ่มแบบไร้ความลำเอียง (Random n={0})', sampleSize)}
             </span>
           </div>
           <svg viewBox="0 0 500 75" className="w-full">

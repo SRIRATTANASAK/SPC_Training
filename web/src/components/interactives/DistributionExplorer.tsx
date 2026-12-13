@@ -1,4 +1,5 @@
 import React, { useMemo, useState } from 'react';
+import { uiT } from '../../lib/uiI18n';
 import { getProgressStore } from '../../lib/storage';
 
 function comb(n: number, k: number): number {
@@ -88,7 +89,7 @@ export const DistributionExplorer: React.FC = () => {
             Interactive Distribution Explorer
           </h3>
           <p className="text-xs text-slate-600">
-            สลับสำรวจการแจกแจงทั้ง 3 แบบหลัก (Normal, Binomial, Poisson) และปรับพารามิเตอร์แบบ Real-time
+            {uiT('สลับสำรวจการแจกแจงทั้ง 3 แบบหลัก (Normal, Binomial, Poisson) และปรับพารามิเตอร์แบบ Real-time')}
           </p>
         </div>
         <div className="flex items-center gap-1.5">
@@ -114,7 +115,7 @@ export const DistributionExplorer: React.FC = () => {
           <div className="lg:col-span-5 space-y-3">
             <div className="space-y-1">
               <div className="flex justify-between text-xs font-bold">
-                <span>Mean (μ — ตำแหน่งศูนย์กลาง):</span>
+                <span>{uiT('Mean (μ — ตำแหน่งศูนย์กลาง):')}</span>
                 <span className="font-mono text-sky-800">{mu.toFixed(1)}</span>
               </div>
               <input
@@ -129,7 +130,7 @@ export const DistributionExplorer: React.FC = () => {
             </div>
             <div className="space-y-1">
               <div className="flex justify-between text-xs font-bold">
-                <span>Std Dev (σ — ความกว้างกราฟ):</span>
+                <span>{uiT('Std Dev (σ — ความกว้างกราฟ):')}</span>
                 <span className="font-mono text-sky-800">{sigma.toFixed(1)}</span>
               </div>
               <input
@@ -143,10 +144,10 @@ export const DistributionExplorer: React.FC = () => {
               />
             </div>
             <div className="rounded-lg border border-sky-200 bg-sky-50 p-3 text-xs space-y-1 text-slate-800">
-              <div className="font-bold text-sky-950">คุณสมบัติ Normal Distribution:</div>
-              <div>• ช่วง ±1σ = [{(mu - sigma).toFixed(2)}, {(mu + sigma).toFixed(2)}] (68.27%)</div>
-              <div>• ช่วง ±2σ = [{(mu - 2 * sigma).toFixed(2)}, {(mu + 2 * sigma).toFixed(2)}] (95.45%)</div>
-              <div>• ช่วง ±3σ = [{(mu - 3 * sigma).toFixed(2)}, {(mu + 3 * sigma).toFixed(2)}] (99.73%)</div>
+              <div className="font-bold text-sky-950">{uiT('คุณสมบัติ Normal Distribution:')}</div>
+              <div>{uiT('• ช่วง ±1σ = [{0}, {1}] (68.27%)', (mu - sigma).toFixed(2), (mu + sigma).toFixed(2))}</div>
+              <div>{uiT('• ช่วง ±2σ = [{0}, {1}] (95.45%)', (mu - 2 * sigma).toFixed(2), (mu + 2 * sigma).toFixed(2))}</div>
+              <div>{uiT('• ช่วง ±3σ = [{0}, {1}] (99.73%)', (mu - 3 * sigma).toFixed(2), (mu + 3 * sigma).toFixed(2))}</div>
             </div>
           </div>
 
@@ -156,7 +157,7 @@ export const DistributionExplorer: React.FC = () => {
               <line x1="260" y1="20" x2="260" y2="155" stroke="#334155" strokeDasharray="3 3" />
               <polyline fill="none" stroke="#38bdf8" strokeWidth="3" points={normalPoints} />
               <text x="260" y="172" textAnchor="middle" className="fill-slate-300 text-[11px]">
-                แกน X (-8 ถึง +8) | μ = {mu.toFixed(1)}, σ = {sigma.toFixed(1)}
+                {uiT('แกน X (-8 ถึง +8) | μ = {0}, σ = {1}', mu.toFixed(1), sigma.toFixed(1))}
               </text>
             </svg>
           </div>
@@ -168,7 +169,7 @@ export const DistributionExplorer: React.FC = () => {
           <div className="lg:col-span-5 space-y-3">
             <div className="space-y-1">
               <div className="flex justify-between text-xs font-bold">
-                <span>Sample Size (n ชิ้น):</span>
+                <span>{uiT('Sample Size (n ชิ้น):')}</span>
                 <span className="font-mono text-sky-800">{binomN}</span>
               </div>
               <input
@@ -198,22 +199,22 @@ export const DistributionExplorer: React.FC = () => {
             </div>
             <div className="rounded-lg border border-amber-200 bg-amber-50 p-3 text-xs space-y-1 text-slate-800">
               <div>
-                <strong>Mean (μ = np):</strong> {(binomN * binomP).toFixed(2)} ชิ้น |{' '}
+                <strong>{uiT('Mean (μ = np):')}</strong> {(binomN * binomP).toFixed(2)} {uiT('ชิ้น |')}{' '}
                 <strong>SD:</strong> {Math.sqrt(binomN * binomP * (1 - binomP)).toFixed(3)}
               </div>
               <div>
-                <strong>โอกาสไม่เจอของเสียเลย P(X = 0):</strong>{' '}
+                <strong>{uiT('โอกาสไม่เจอของเสียเลย P(X = 0):')}</strong>{' '}
                 <span className="font-mono font-bold text-amber-900">
                   {(Math.pow(1 - binomP, binomN) * 100).toFixed(2)}%
                 </span>
               </div>
               {binomN * binomP >= 5 && binomN * (1 - binomP) >= 5 ? (
                 <div className="mt-1 inline-block rounded bg-emerald-100 px-2 py-0.5 font-bold text-emerald-900 border border-emerald-300">
-                  ✓ np ≥ 5 และ n(1−p) ≥ 5: เข้าใกล้ Normal Approximation
+                  {uiT('✓ np ≥ 5 และ n(1−p) ≥ 5: เข้าใกล้ Normal Approximation')}
                 </div>
               ) : (
                 <div className="mt-1 inline-block rounded bg-slate-200 px-2 py-0.5 font-semibold text-slate-700">
-                  np &lt; 5: กราฟยังเบ้ขวา (Discrete Binomial)
+                  {uiT('np < 5: กราฟยังเบ้ขวา (Discrete Binomial)')}
                 </div>
               )}
             </div>
@@ -253,7 +254,7 @@ export const DistributionExplorer: React.FC = () => {
             <div className="space-y-1">
               <div className="flex justify-between text-xs font-bold">
                 <span>Average Defects per Unit (λ):</span>
-                <span className="font-mono text-sky-800">{lambda.toFixed(1)} จุด/หน่วย</span>
+                <span className="font-mono text-sky-800">{uiT('{0} จุด/หน่วย', lambda.toFixed(1))}</span>
               </div>
               <input
                 type="range"
@@ -271,13 +272,13 @@ export const DistributionExplorer: React.FC = () => {
                 <strong>SD (σ = √λ):</strong> {Math.sqrt(lambda).toFixed(3)}
               </div>
               <div>
-                <strong>โอกาสไร้ตำหนิ P(X = 0) = e⁻ᵞ:</strong>{' '}
+                <strong>{uiT('โอกาสไร้ตำหนิ P(X = 0) = e⁻ᵞ:')}</strong>{' '}
                 <span className="font-mono font-bold text-emerald-900">
                   {(Math.exp(-lambda) * 100).toFixed(2)}%
                 </span>
               </div>
               <div>
-                <strong>โอกาสพบ ≥ 2 จุด P(X ≥ 2):</strong>{' '}
+                <strong>{uiT('โอกาสพบ ≥ 2 จุด P(X ≥ 2):')}</strong>{' '}
                 <span className="font-mono font-bold text-rose-800">
                   {((1 - Math.exp(-lambda) * (1 + lambda)) * 100).toFixed(2)}%
                 </span>

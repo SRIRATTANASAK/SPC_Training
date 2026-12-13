@@ -1,7 +1,8 @@
 import { UI_DICT_SHARED } from './uiDictShared';
+import { UI_DICT_M02 } from './uiDictM02';
 
 const DICT: Record<string, string> = {};
-for (const dict of [UI_DICT_SHARED]) {
+for (const dict of [UI_DICT_SHARED, UI_DICT_M02]) {
   for (const [k, v] of Object.entries(dict)) {
     if (Object.prototype.hasOwnProperty.call(DICT, k)) {
       throw new Error(`Duplicate UI translation key: ${k}`);

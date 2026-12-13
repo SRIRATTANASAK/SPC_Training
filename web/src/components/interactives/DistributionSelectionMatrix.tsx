@@ -1,5 +1,6 @@
 import React, { useMemo, useState } from 'react';
 import { getProgressStore } from '../../lib/storage';
+import { uiT } from '../../lib/uiI18n';
 
 type DistOption =
   | 'Normal Distribution'
@@ -91,11 +92,11 @@ export const DistributionSelectionMatrix: React.FC = () => {
             Distribution Selection Matrix
           </h3>
           <p className="text-xs text-slate-600">
-            จับคู่โจทย์หน้างานโรงงาน 6 สถานการณ์ให้ตรงกับการแจกแจงความน่าจะเป็น (เกณฑ์ผ่าน ≥ 5/6)
+            {uiT('จับคู่โจทย์หน้างานโรงงาน 6 สถานการณ์ให้ตรงกับการแจกแจงความน่าจะเป็น (เกณฑ์ผ่าน ≥ 5/6)')}
           </p>
         </div>
         <span className="rounded-full bg-sky-100 px-3 py-0.5 text-xs font-bold text-sky-900 border border-sky-300">
-          คะแนน: {score} / 6
+          {uiT('คะแนน: {0} / 6', score)}
         </span>
       </div>
 
@@ -109,7 +110,7 @@ export const DistributionSelectionMatrix: React.FC = () => {
               className="rounded-lg border border-slate-200 bg-slate-50/70 p-3 space-y-2 text-xs"
             >
               <div className="font-bold text-slate-900 text-xs sm:text-sm">
-                {c.id}. {c.scenario}
+                {c.id}. {uiT(c.scenario)}
               </div>
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-1.5">
                 {OPTIONS.map((opt) => {
@@ -147,7 +148,7 @@ export const DistributionSelectionMatrix: React.FC = () => {
                       : 'bg-rose-50 text-rose-900 border border-rose-200'
                   }`}
                 >
-                  <strong>{isRight ? '✓ ถูกต้อง:' : `✕ เฉลยคือ ${c.correct}:`}</strong> {c.chartHint}
+                  <strong>{isRight ? uiT('✓ ถูกต้อง:') : uiT('✕ เฉลยคือ {0}:', c.correct)}</strong> {uiT(c.chartHint)}
                 </div>
               )}
             </div>
@@ -161,11 +162,11 @@ export const DistributionSelectionMatrix: React.FC = () => {
           onClick={handleSubmit}
           className="rounded-lg bg-sky-700 px-4 py-2 text-xs sm:text-sm font-bold text-white hover:bg-sky-700 shadow-xs cursor-pointer"
         >
-          ตรวจคำตอบทั้ง 6 สถานการณ์
+          {uiT('ตรวจคำตอบทั้ง 6 สถานการณ์')}
         </button>
         {submitted && (
           <span className={`text-xs font-bold ${score >= 5 ? 'text-emerald-700' : 'text-amber-700'}`}>
-            {score >= 5 ? '✓ ผ่านเกณฑ์ (≥ 5/6 ข้อ)' : 'ลองทบทวนข้อที่ยังเลือกผิดนะคะ'}
+            {score >= 5 ? uiT('✓ ผ่านเกณฑ์ (≥ 5/6 ข้อ)') : uiT('ลองทบทวนข้อที่ยังเลือกผิดนะคะ')}
           </span>
         )}
       </div>

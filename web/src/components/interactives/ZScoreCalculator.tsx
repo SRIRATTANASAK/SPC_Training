@@ -1,5 +1,6 @@
 import React, { useMemo, useState } from 'react';
 import { getProgressStore } from '../../lib/storage';
+import { uiT } from '../../lib/uiI18n';
 
 // Standard Normal CDF using Abramowitz & Stegun approximation
 export function normalCdf(z: number): number {
@@ -110,7 +111,7 @@ export const ZScoreCalculator: React.FC<Props> = ({ compact = false }) => {
           </h3>
           {!compact && (
             <p className="text-xs text-slate-600">
-              คำนวณ Z-Score และพื้นที่ของเสียใต้โค้งปกติเทียบเกณฑ์ LSL / USL
+              {uiT('คำนวณ Z-Score และพื้นที่ของเสียใต้โค้งปกติเทียบเกณฑ์ LSL / USL')}
             </p>
           )}
         </div>
@@ -126,7 +127,7 @@ export const ZScoreCalculator: React.FC<Props> = ({ compact = false }) => {
             }}
             className="rounded-md border border-sky-300 bg-sky-50 px-2 py-1 text-[11px] font-bold text-sky-900 hover:bg-sky-100 cursor-pointer"
           >
-            ค่าตัวอย่างตั้งต้น (Z = +2.00)
+            {uiT('ค่าตัวอย่างตั้งต้น (Z = +2.00)')}
           </button>
           <button
             type="button"
@@ -139,7 +140,7 @@ export const ZScoreCalculator: React.FC<Props> = ({ compact = false }) => {
             }}
             className="rounded-md border border-emerald-300 bg-emerald-50 px-2 py-1 text-[11px] font-bold text-emerald-900 hover:bg-emerald-100 cursor-pointer"
           >
-            จำลองกระบวนการตรงเป้า (Centered)
+            {uiT('จำลองกระบวนการตรงเป้า (Centered)')}
           </button>
         </div>
       </div>

@@ -70,6 +70,7 @@ import * as M10 from './Module10Visuals';
 import * as M3 from './Module3Visuals';
 import { withBase } from '../../lib/base';
 import { useLang } from '../../lib/langContext';
+import { uiT } from '../../lib/uiI18n';
 
 interface Props {
   assetIds: string[];
@@ -586,7 +587,7 @@ export const AssetViewer: React.FC<Props> = ({ assetIds, screenId, step }) => {
               <figure key={id} className="space-y-1.5 w-full">
                 <Component />
                 <figcaption className="rounded-lg bg-white px-3 py-1.5 text-xs text-slate-800 text-center">
-                  {caption}
+                  {uiT(caption)}
                 </figcaption>
               </figure>
             );
@@ -600,7 +601,7 @@ export const AssetViewer: React.FC<Props> = ({ assetIds, screenId, step }) => {
                 <Component />
               </div>
               <figcaption className="rounded-lg bg-white px-3 py-1 text-[11px] text-slate-800 text-center shrink-0">
-                {caption}
+                {uiT(caption)}
               </figcaption>
             </figure>
           );

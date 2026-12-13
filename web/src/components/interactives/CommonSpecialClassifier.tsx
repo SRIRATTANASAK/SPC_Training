@@ -1,5 +1,6 @@
 import React, { useMemo, useState } from 'react';
 import { getProgressStore } from '../../lib/storage';
+import { uiT } from '../../lib/uiI18n';
 
 interface ScenarioItem {
   id: number;
@@ -140,12 +141,12 @@ export const CommonSpecialClassifier: React.FC = () => {
         <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 pb-2">
           <div>
             <h3 className="text-sm sm:text-base font-extrabold text-slate-900">
-              Part A: จำแนก Common Cause vs Special Cause (8 สถานการณ์)
+              {uiT('Part A: จำแนก Common Cause vs Special Cause (8 สถานการณ์)')}
             </h3>
-            <p className="text-xs text-slate-600">เกณฑ์ผ่านกิจกรรม: ตอบถูกอย่างน้อย 6 / 8 ข้อ</p>
+            <p className="text-xs text-slate-600">{uiT('เกณฑ์ผ่านกิจกรรม: ตอบถูกอย่างน้อย 6 / 8 ข้อ')}</p>
           </div>
           <span className="rounded-full bg-sky-100 px-3 py-0.5 text-xs font-bold text-sky-900 border border-sky-300">
-            คะแนน: {score} / 8
+            {uiT('คะแนน: {0} / 8', score)}
           </span>
         </div>
 
@@ -161,7 +162,7 @@ export const CommonSpecialClassifier: React.FC = () => {
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                   <div className="font-semibold text-slate-900">
                     <span className="inline-block w-5 font-extrabold text-sky-800">{item.id}.</span>
-                    {item.text}
+                    {uiT(item.text)}
                   </div>
                   <div className="flex items-center gap-1.5 shrink-0">
                     {(['Common Cause', 'Special Cause'] as const).map((opt) => {
@@ -196,7 +197,7 @@ export const CommonSpecialClassifier: React.FC = () => {
                         : 'bg-rose-50 text-rose-900 border border-rose-200'
                     }`}
                   >
-                    <strong>{isCorrect ? '✓ ถูกต้อง:' : `✕ เฉลยคือ ${item.answer}:`}</strong> {item.reason}
+                    <strong>{isCorrect ? uiT('✓ ถูกต้อง:') : uiT('✕ เฉลยคือ {0}:', item.answer)}</strong> {uiT(item.reason)}
                   </div>
                 )}
               </div>
@@ -210,7 +211,7 @@ export const CommonSpecialClassifier: React.FC = () => {
             onClick={handleCheck}
             className="rounded-lg bg-sky-700 px-4 py-1.5 text-xs font-bold text-white hover:bg-sky-700 shadow-xs transition cursor-pointer"
           >
-            ตรวจคำตอบทั้ง 8 ข้อ
+            {uiT('ตรวจคำตอบทั้ง 8 ข้อ')}
           </button>
           {checked && (
             <span
@@ -218,7 +219,7 @@ export const CommonSpecialClassifier: React.FC = () => {
                 score >= 6 ? 'text-emerald-700' : 'text-amber-700'
               }`}
             >
-              {score >= 6 ? '✓ ผ่านเกณฑ์ Part A (≥ 6/8)' : 'ลองทบทวนข้อที่ยังผิดอีกครั้ง'}
+              {score >= 6 ? uiT('✓ ผ่านเกณฑ์ Part A (≥ 6/8)') : uiT('ลองทบทวนข้อที่ยังผิดอีกครั้ง')}
             </span>
           )}
         </div>
@@ -226,7 +227,7 @@ export const CommonSpecialClassifier: React.FC = () => {
 
       {/* Bridging Explanation between Part A and Part B */}
       <div className="w-full rounded-xl border border-amber-300 bg-amber-50/90 px-4 py-2.5 text-xs sm:text-sm font-semibold text-amber-950 shadow-2xs leading-relaxed">
-        เมื่อเข้าใจความแตกต่างแล้ว Deming Funnel ด้านล่างจะจำลองให้เห็นว่า หากเราเข้าใจผิดคิดว่า Common Cause คือ Special Cause แล้วพยายามปรับเครื่องชดเชย (Tampering) จะส่งผลเสียต่อกระบวนการอย่างไร
+        {uiT('เมื่อเข้าใจความแตกต่างแล้ว Deming Funnel ด้านล่างจะจำลองให้เห็นว่า หากเราเข้าใจผิดคิดว่า Common Cause คือ Special Cause แล้วพยายามปรับเครื่องชดเชย (Tampering) จะส่งผลเสียต่อกระบวนการอย่างไร')}
       </div>
 
       {/* Part B: Deming Funnel Simulator (Bottom) */}
@@ -236,7 +237,7 @@ export const CommonSpecialClassifier: React.FC = () => {
             Part B: Deming Funnel Experiment (30 Marbles)
           </h3>
           <p className="text-xs text-slate-600">
-            เปรียบเทียบการปล่อยกรวยนิ่ง (Rule 1) vs การปรับชดเชยทุกครั้งตามจุดตกก่อนหน้า (Rule 2 Tampering)
+            {uiT('เปรียบเทียบการปล่อยกรวยนิ่ง (Rule 1) vs การปรับชดเชยทุกครั้งตามจุดตกก่อนหน้า (Rule 2 Tampering)')}
           </p>
         </div>
 
@@ -250,8 +251,8 @@ export const CommonSpecialClassifier: React.FC = () => {
                 : 'border-slate-300 bg-white text-slate-700 hover:bg-slate-50'
             }`}
           >
-            <div className="font-extrabold">Rule 1: ห้ามปรับมั่ว (No Adjustment)</div>
-            <div className="text-[11px] text-slate-600 mt-0.5">ตั้งกรวยตรงเป้าคงที่ (σ ≈ 1.00)</div>
+            <div className="font-extrabold">{uiT('Rule 1: ห้ามปรับมั่ว (No Adjustment)')}</div>
+            <div className="text-[11px] text-slate-600 mt-0.5">{uiT('ตั้งกรวยตรงเป้าคงที่ (σ ≈ 1.00)')}</div>
           </button>
 
           <button
@@ -263,8 +264,8 @@ export const CommonSpecialClassifier: React.FC = () => {
                 : 'border-slate-300 bg-white text-slate-700 hover:bg-slate-50'
             }`}
           >
-            <div className="font-extrabold">Rule 2: ปรับแก้ตามจุดล่าสุด (Tampering)</div>
-            <div className="text-[11px] text-slate-600 mt-0.5">ขยับกรวยสวนทางความคลาดเคลื่อน (σ ≈ 1.414)</div>
+            <div className="font-extrabold">{uiT('Rule 2: ปรับแก้ตามจุดล่าสุด (Tampering)')}</div>
+            <div className="text-[11px] text-slate-600 mt-0.5">{uiT('ขยับกรวยสวนทางความคลาดเคลื่อน (σ ≈ 1.414)')}</div>
           </button>
         </div>
 
@@ -311,7 +312,7 @@ export const CommonSpecialClassifier: React.FC = () => {
             <div className="rounded-lg bg-white p-2 border border-slate-200">
               <div className="text-[10px] text-slate-500">Variance Ratio</div>
               <div className={`font-mono font-bold ${rule === 'Rule2' ? 'text-rose-600' : 'text-emerald-600'}`}>
-                {rule === 'Rule2' ? '≈ 2.00× (แย่ลง!)' : '1.00× (ต่ำสุด)'}
+                {rule === 'Rule2' ? uiT('≈ 2.00× (แย่ลง!)') : uiT('1.00× (ต่ำสุด)')}
               </div>
             </div>
           </div>
@@ -323,10 +324,10 @@ export const CommonSpecialClassifier: React.FC = () => {
             onClick={() => setRunSeed((s) => s + 1)}
             className="rounded-lg border border-slate-300 bg-slate-100 px-3 py-1.5 text-xs font-bold text-slate-800 hover:bg-slate-200 transition cursor-pointer"
           >
-            ปล่อยลูกแก้วชุดใหม่ (Re-drop 30 Marbles)
+            {uiT('ปล่อยลูกแก้วชุดใหม่ (Re-drop 30 Marbles)')}
           </button>
           <span className="text-[11px] font-semibold text-slate-600">
-            {triedRules.Rule1 && triedRules.Rule2 ? '✓ ทดลองครบทั้ง Rule 1 & Rule 2 แล้ว' : 'กดสลับดูทั้ง Rule 1 และ Rule 2'}
+            {triedRules.Rule1 && triedRules.Rule2 ? uiT('✓ ทดลองครบทั้ง Rule 1 & Rule 2 แล้ว') : uiT('กดสลับดูทั้ง Rule 1 และ Rule 2')}
           </span>
         </div>
       </div>

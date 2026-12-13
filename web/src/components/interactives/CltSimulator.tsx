@@ -1,5 +1,6 @@
 import React, { useMemo, useState } from 'react';
 import { getProgressStore } from '../../lib/storage';
+import { uiT } from '../../lib/uiI18n';
 
 type PopShape = 'Skewed' | 'Uniform' | 'Bimodal' | 'Normal';
 
@@ -89,7 +90,7 @@ export const CltSimulator: React.FC = () => {
             Live Central Limit Theorem (CLT) Simulator — 500 Subgroups
           </h3>
           <p className="text-xs text-slate-600">
-            เลือกรูปทรงประชากรดิบ (σ = 0.0300 mm) แล้วปรับขนาดตัวอย่าง n เพื่อดูการแจกแจงของค่าเฉลี่ย X̄ ลู่เข้าสู่ Normal
+            {uiT('เลือกรูปทรงประชากรดิบ (σ = 0.0300 mm) แล้วปรับขนาดตัวอย่าง n เพื่อดูการแจกแจงของค่าเฉลี่ย X̄ ลู่เข้าสู่ Normal')}
           </p>
         </div>
         <button
@@ -97,13 +98,13 @@ export const CltSimulator: React.FC = () => {
           onClick={() => setSeed((s) => s + 1)}
           className="rounded-lg border border-slate-300 bg-slate-100 px-3 py-1.5 text-xs font-bold text-slate-800 hover:bg-slate-200 cursor-pointer"
         >
-          สุ่ม 500 กลุ่มใหม่ (Re-simulate)
+          {uiT('สุ่ม 500 กลุ่มใหม่ (Re-simulate)')}
         </button>
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
         <div className="space-y-1.5">
-          <div className="text-xs font-bold text-slate-700">1. เลือกรูปร่างประชากรตั้งต้น (Population Shape):</div>
+          <div className="text-xs font-bold text-slate-700">{uiT('1. เลือกรูปร่างประชากรตั้งต้น (Population Shape):')}</div>
           <div className="flex flex-wrap gap-1.5">
             {(
               [
@@ -123,14 +124,14 @@ export const CltSimulator: React.FC = () => {
                     : 'border-slate-300 bg-white text-slate-700 hover:bg-slate-100'
                 }`}
               >
-                {s.label}
+                {uiT(s.label)}
               </button>
             ))}
           </div>
         </div>
 
         <div className="space-y-1.5">
-          <div className="text-xs font-bold text-slate-700">2. เลือกขนาดกลุ่มตัวอย่าง (Subgroup Size n):</div>
+          <div className="text-xs font-bold text-slate-700">{uiT('2. เลือกขนาดกลุ่มตัวอย่าง (Subgroup Size n):')}</div>
           <div className="flex flex-wrap gap-1.5">
             {[1, 2, 5, 10, 15, 30].map((n) => (
               <button
@@ -154,11 +155,12 @@ export const CltSimulator: React.FC = () => {
       <div className="rounded-xl border border-slate-200 bg-slate-50 p-3 text-slate-900">
         <div className="flex flex-wrap items-center justify-between text-xs text-slate-700 mb-1">
           <span>
-            Sampling Distribution of X̄ (ประชากร: <strong className="text-amber-700">{popShape}</strong> → สุ่มกลุ่มละ{' '}
-            <strong className="text-emerald-700">n = {sampleSize}</strong> จำนวน 500 กลุ่ม)
+            {uiT('Sampling Distribution of X̄ (ประชากร:')} <strong className="text-amber-700">{popShape}</strong>{' '}
+            {uiT('→ สุ่มกลุ่มละ')} <strong className="text-emerald-700">n = {sampleSize}</strong>{' '}
+            {uiT('จำนวน 500 กลุ่ม)')}
           </span>
           <span className="font-mono text-sky-700">
-            ความแคบลง: √{sampleSize} = {Math.sqrt(sampleSize).toFixed(2)}×
+            {uiT('ความแคบลง: √{0} = {1}×', sampleSize, Math.sqrt(sampleSize).toFixed(2))}
           </span>
         </div>
         <svg viewBox="0 0 540 175" className="w-full">

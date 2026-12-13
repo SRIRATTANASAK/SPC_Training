@@ -2,6 +2,7 @@ import React, { useMemo, useState } from 'react';
 import type { CtqBoreRow } from '../../lib/types';
 import { getProgressStore } from '../../lib/storage';
 import { normalCdf } from './ZScoreCalculator';
+import { uiT } from '../../lib/uiI18n';
 
 interface Props {
   rows: CtqBoreRow[];
@@ -144,7 +145,7 @@ export const CtqBoreAnalyzer: React.FC<Props> = ({ rows }) => {
               Workshop: CTQ Bore Diameter Analyzer (50 Parts • Spec 20.00 ± 0.10 mm)
             </h3>
             <p className="text-xs text-slate-600">
-              สลับโหมดเพื่อเปรียบเทียบข้อมูลทั้งหมด (n=50) กับข้อมูล Baseline หลังตัด Special Cause SG-09 (n=45)
+              {uiT('สลับโหมดเพื่อเปรียบเทียบข้อมูลทั้งหมด (n=50) กับข้อมูล Baseline หลังตัด Special Cause SG-09 (n=45)')}
             </p>
           </div>
           <div className="flex flex-wrap gap-1.5">
@@ -177,10 +178,10 @@ export const CtqBoreAnalyzer: React.FC<Props> = ({ rows }) => {
         <div className="rounded-xl border border-slate-200 bg-slate-50/70 p-3 space-y-2">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div className="text-xs font-extrabold text-slate-900">
-              ตารางข้อมูลชิ้นงานจริง ({rows.length} แถว • 10 Subgroups × 5 ชิ้น){' '}
+              {uiT('ตารางข้อมูลชิ้นงานจริง ({0} แถว • 10 Subgroups × 5 ชิ้น)', rows.length)}{' '}
               {excludeSg09 && (
                 <span className="ml-1 rounded bg-emerald-100 px-2 py-0.5 text-[11px] font-bold text-emerald-900 border border-emerald-300">
-                  โหมดตัด SG-09 (เหลือ n = 45 ชิ้นในการคำนวณ)
+                  {uiT('โหมดตัด SG-09 (เหลือ n = 45 ชิ้นในการคำนวณ)')}
                 </span>
               )}
             </div>
@@ -189,7 +190,7 @@ export const CtqBoreAnalyzer: React.FC<Props> = ({ rows }) => {
               onClick={() => setShowAllCols((v) => !v)}
               className="rounded-lg border border-sky-300 bg-white px-2.5 py-1 text-xs font-bold text-sky-900 hover:bg-sky-50 transition cursor-pointer"
             >
-              {showAllCols ? 'ย่อเหลือ 5 คอลัมน์หลัก' : 'แสดงครบ 9 คอลัมน์'}
+              {showAllCols ? uiT('ย่อเหลือ 5 คอลัมน์หลัก') : uiT('แสดงครบ 9 คอลัมน์')}
             </button>
           </div>
 
@@ -282,10 +283,10 @@ export const CtqBoreAnalyzer: React.FC<Props> = ({ rows }) => {
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div>
               <div className="text-xs font-extrabold text-sky-950">
-                แผงเครื่องมือช่วยคำนวณสถิติ (Calculation Helper Bar)
+                {uiT('แผงเครื่องมือช่วยคำนวณสถิติ (Calculation Helper Bar)')}
               </div>
               <div className="text-[11px] text-slate-600">
-                กดดึงค่าจากตารางเพื่อคำนวณ Mean, SD, Z, %OOS, SE (σ/√n), p̂ และ λ̂ แล้วส่งต่อไปยังขั้นถัดไป
+                {uiT('กดดึงค่าจากตารางเพื่อคำนวณ Mean, SD, Z, %OOS, SE (σ/√n), p̂ และ λ̂ แล้วส่งต่อไปยังขั้นถัดไป')}
               </div>
             </div>
             <div className="flex flex-wrap gap-1.5">
@@ -297,7 +298,7 @@ export const CtqBoreAnalyzer: React.FC<Props> = ({ rows }) => {
                 }}
                 className="rounded-lg bg-sky-700 px-3 py-1.5 text-xs font-bold text-white hover:bg-sky-700 shadow-2xs transition cursor-pointer"
               >
-                1. ดึงค่าจากตารางเข้าเครื่องคิดเลข (คำนวณ Mean &amp; SD)
+                {uiT('1. ดึงค่าจากตารางเข้าเครื่องคิดเลข (คำนวณ Mean & SD)')}
               </button>
               <button
                 type="button"
@@ -312,15 +313,15 @@ export const CtqBoreAnalyzer: React.FC<Props> = ({ rows }) => {
                     : 'border-slate-300 bg-slate-200 text-slate-500 cursor-not-allowed'
                 }`}
               >
-                2. นำค่าไปใช้ต่อ (คำนวณ Z / OOS / SE / p̂, λ̂)
+                {uiT('2. นำค่าไปใช้ต่อ (คำนวณ Z / OOS / SE / p̂, λ̂)')}
               </button>
             </div>
           </div>
 
           {!kpiUnlocked ? (
             <div className="rounded-lg border border-dashed border-sky-300 bg-white/80 px-3 py-2.5 text-center text-xs text-slate-600">
-              🔒 แผงสรุปผล KPI ด้านล่างจะแสดงผลเมื่อกดปุ่ม <strong>&ldquo;1. ดึงค่าจากตารางเข้าเครื่องคิดเลข&rdquo;</strong> ก่อน แล้วจึงกดปุ่ม{' '}
-              <strong>&ldquo;2. นำค่าไปใช้ต่อ&rdquo;</strong>
+              {uiT('🔒 แผงสรุปผล KPI ด้านล่างจะแสดงผลเมื่อกดปุ่ม')} <strong>{uiT('“1. ดึงค่าจากตารางเข้าเครื่องคิดเลข”')}</strong> {uiT('ก่อน แล้วจึงกดปุ่ม')}{' '}
+              <strong>{uiT('“2. นำค่าไปใช้ต่อ”')}</strong>
             </div>
           ) : (
             <div className="space-y-2.5">
@@ -343,7 +344,7 @@ export const CtqBoreAnalyzer: React.FC<Props> = ({ rows }) => {
                         : 'bg-white text-slate-700 border border-slate-300 hover:bg-slate-100'
                     }`}
                   >
-                    {st.label}
+                    {uiT(st.label)}
                   </button>
                 ))}
               </div>
@@ -352,30 +353,30 @@ export const CtqBoreAnalyzer: React.FC<Props> = ({ rows }) => {
               <div className="rounded-lg border border-sky-200 bg-white p-2.5 text-xs font-mono text-slate-800">
                 {helperStage === 'mean_sd' && (
                   <div>
-                    <strong>ผลดึงข้อมูล ({excludeSg09 ? 'Baseline n=45' : 'All Data n=50'}):</strong> x̄ ={' '}
+                    <strong>{uiT('ผลดึงข้อมูล ({0}):', excludeSg09 ? 'Baseline n=45' : 'All Data n=50')}</strong> x̄ ={' '}
                     <span className="font-bold text-sky-900">{analysis.mean.toFixed(4)} mm</span>, s ={' '}
-                    <span className="font-bold text-sky-900">{analysis.sd.toFixed(4)} mm</span> → กดปุ่ม{' '}
-                    <strong>&ldquo;นำค่าไปใช้ต่อ&rdquo;</strong> เพื่อส่งค่า x̄ และ s เข้าสูตร Z-Score
+                    <span className="font-bold text-sky-900">{analysis.sd.toFixed(4)} mm</span> {uiT('→ กดปุ่ม')}{' '}
+                    <strong>{uiT('“นำค่าไปใช้ต่อ”')}</strong> {uiT('เพื่อส่งค่า x̄ และ s เข้าสูตร Z-Score')}
                   </div>
                 )}
                 {helperStage === 'z_oos' && (
                   <div className="space-y-1">
                     <div>
-                      <strong>ส่งต่อค่า x̄ = {analysis.mean.toFixed(4)}, s = {analysis.sd.toFixed(4)} เข้าสูตร Z:</strong>{' '}
+                      <strong>{uiT('ส่งต่อค่า x̄ = {0}, s = {1} เข้าสูตร Z:', analysis.mean.toFixed(4), analysis.sd.toFixed(4))}</strong>{' '}
                       Z_USL = (20.10 − {analysis.mean.toFixed(4)}) / {analysis.sd.toFixed(4)} ={' '}
                       <span className="font-bold text-emerald-800">+{analysis.zUsl.toFixed(2)}</span> • Z_LSL = (19.90 −{' '}
                       {analysis.mean.toFixed(4)}) / {analysis.sd.toFixed(4)} ={' '}
                       <span className="font-bold text-emerald-800">{analysis.zLsl.toFixed(2)}</span>
                     </div>
                     <div>
-                      <strong>พื้นที่หางนอกสเปก (คำนวณจาก Z ค่าเต็มไม่ปัดก่อน):</strong>{' '}
+                      <strong>{uiT('พื้นที่หางนอกสเปก (คำนวณจาก Z ค่าเต็มไม่ปัดก่อน):')}</strong>{' '}
                       {excludeSg09 ? (
                         <span className="font-bold text-emerald-800">
-                          ≈ 5.8 PPM (0.0006%) (ค่าประมาณจากแบบจำลอง Normal, n=45)
+                          {uiT('≈ 5.8 PPM (0.0006%) (ค่าประมาณจากแบบจำลอง Normal, n=45)')}
                         </span>
                       ) : (
                         <span className="font-bold text-rose-800">
-                          {analysis.oosPct.toFixed(2)}% (≈ {Math.round(analysis.oosPpm).toLocaleString()} PPM) — ❌ ตัวอย่างว่าใช้ไม่ได้ (ข้อมูลมี Special Cause SG-09)
+                          {uiT('{0}% (≈ {1} PPM) — ❌ ตัวอย่างว่าใช้ไม่ได้ (ข้อมูลมี Special Cause SG-09)', analysis.oosPct.toFixed(2), Math.round(analysis.oosPpm).toLocaleString())}
                         </span>
                       )}
                     </div>
@@ -383,11 +384,11 @@ export const CtqBoreAnalyzer: React.FC<Props> = ({ rows }) => {
                 )}
                 {helperStage === 'se_attr' && (
                   <div>
-                    <strong>ส่งต่อค่า s = {analysis.sd.toFixed(4)} เข้าสูตร CLT &amp; Attribute (ชุดรวม n=50):</strong> σ_x̄ ={' '}
+                    <strong>{uiT('ส่งต่อค่า s = {0} เข้าสูตร CLT & Attribute (ชุดรวม n=50):', analysis.sd.toFixed(4))}</strong> σ_x̄ ={' '}
                     {analysis.sd.toFixed(4)} / √5 ={' '}
-                    <span className="font-bold text-sky-900">{analysis.se.toFixed(4)} mm</span> • Binomial p̂ (รวม n=50) ={' '}
+                    <span className="font-bold text-sky-900">{analysis.se.toFixed(4)} mm</span> {uiT('• Binomial p̂ (รวม n=50) =')}{' '}
                     {analysis.totalFails}/50 = <span className="font-bold text-amber-900">{analysis.pHat.toFixed(1)}%</span> •
-                    Poisson λ̂ (รวม n=50) = {analysis.totalDefects}/50 ={' '}
+                    {uiT('Poisson λ̂ (รวม n=50) = {0}/50 =', analysis.totalDefects)}{' '}
                     <span className="font-bold text-amber-900">{analysis.lambdaHat.toFixed(2)} defects/part</span>
                   </div>
                 )}
@@ -421,7 +422,7 @@ export const CtqBoreAnalyzer: React.FC<Props> = ({ rows }) => {
                 </div>
                 <div className="rounded-lg border border-rose-200 bg-rose-50 p-2">
                   <div className="text-[10px] text-rose-800">
-                    Predicted OOS {!excludeSg09 && '(ตัวอย่างว่าใช้ไม่ได้)'}
+                    Predicted OOS {!excludeSg09 && uiT('(ตัวอย่างว่าใช้ไม่ได้)')}
                   </div>
                   <div className="font-mono text-xs font-extrabold text-rose-900">
                     {excludeSg09
@@ -430,12 +431,12 @@ export const CtqBoreAnalyzer: React.FC<Props> = ({ rows }) => {
                   </div>
                   <div className="text-[9px] font-semibold text-rose-700 mt-0.5">
                     {excludeSg09
-                      ? '(ค่าประมาณจากแบบจำลอง Normal, n=45)'
-                      : '❌ มี Special Cause SG-09'}
+                      ? uiT('(ค่าประมาณจากแบบจำลอง Normal, n=45)')
+                      : uiT('❌ มี Special Cause SG-09')}
                   </div>
                 </div>
                 <div className="rounded-lg border border-amber-200 bg-amber-50 p-2">
-                  <div className="text-[10px] text-amber-900">Attribute p̂ / λ̂ (รวม n=50)</div>
+                  <div className="text-[10px] text-amber-900">{uiT('Attribute p̂ / λ̂ (รวม n=50)')}</div>
                   <div className="font-mono text-xs sm:text-sm font-extrabold text-amber-950">
                     {analysis.pHat.toFixed(1)}% / {analysis.lambdaHat.toFixed(2)}
                   </div>
@@ -448,7 +449,7 @@ export const CtqBoreAnalyzer: React.FC<Props> = ({ rows }) => {
         {/* Subgroup Xbar Trend Plot */}
         <div className="rounded-xl border border-slate-200 bg-slate-50 p-3 text-slate-900">
           <div className="flex justify-between text-[11px] text-slate-700 mb-1">
-            <span>กราฟค่าเฉลี่ยรายกลุ่มย่อย (Subgroup Mean X̄: SG-01 ถึง SG-10, กลุ่มละ n=5)</span>
+            <span>{uiT('กราฟค่าเฉลี่ยรายกลุ่มย่อย (Subgroup Mean X̄: SG-01 ถึง SG-10, กลุ่มละ n=5)')}</span>
             <span className="font-mono text-rose-600">🚨 SG-09 (16:00) = 20.094 mm (Special Cause!)</span>
           </div>
           <svg viewBox="0 0 540 155" className="w-full">
@@ -496,17 +497,17 @@ export const CtqBoreAnalyzer: React.FC<Props> = ({ rows }) => {
       <div className="rounded-xl border border-slate-300 bg-white p-4 shadow-sm space-y-3">
         <div className="flex items-center justify-between">
           <h4 className="text-sm font-extrabold text-slate-900">
-            คำถามวินิจฉัยผลจากข้อมูล CTQ 50 ชิ้น (เกณฑ์ผ่าน ≥ 3 / 4 ข้อ)
+            {uiT('คำถามวินิจฉัยผลจากข้อมูล CTQ 50 ชิ้น (เกณฑ์ผ่าน ≥ 3 / 4 ข้อ)')}
           </h4>
           <span className="rounded-full bg-sky-100 px-3 py-0.5 text-xs font-bold text-sky-900 border border-sky-300">
-            ตอบถูก {quizScore} / 4
+            {uiT('ตอบถูก {0} / 4', quizScore)}
           </span>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
           {DIAGNOSTIC_QUESTIONS.map((item, qi) => (
             <div key={qi} className="rounded-lg border border-slate-200 bg-slate-50 p-3 space-y-2 text-xs">
-              <div className="font-bold text-slate-900 leading-snug">{item.q}</div>
+              <div className="font-bold text-slate-900 leading-snug">{uiT(item.q)}</div>
               <div className="space-y-1">
                 {item.options.map((opt, oi) => {
                   const picked = ans[qi] === oi;
@@ -531,14 +532,14 @@ export const CtqBoreAnalyzer: React.FC<Props> = ({ rows }) => {
                             : 'border-slate-300 bg-white text-slate-800 hover:bg-slate-100'
                       }`}
                     >
-                      {opt}
+                      {uiT(opt)}
                     </button>
                   );
                 })}
               </div>
               {submitted && (
                 <div className="rounded bg-white p-2 text-[11px] text-slate-700 border border-slate-200">
-                  <strong>เฉลย:</strong> {item.exp}
+                  <strong>{uiT('เฉลย:')}</strong> {uiT(item.exp)}
                 </div>
               )}
             </div>
@@ -552,7 +553,7 @@ export const CtqBoreAnalyzer: React.FC<Props> = ({ rows }) => {
               onClick={handleSubmit}
               className="rounded-lg bg-sky-700 px-4 py-2 text-xs sm:text-sm font-bold text-white hover:bg-sky-700 shadow-xs cursor-pointer"
             >
-              ตรวจคำตอบ Workshop Module 2
+              {uiT('ตรวจคำตอบ Workshop Module 2')}
             </button>
             {submitted && (
               <button
@@ -560,13 +561,13 @@ export const CtqBoreAnalyzer: React.FC<Props> = ({ rows }) => {
                 onClick={() => setShowStepSolution((v) => !v)}
                 className="rounded-lg border border-amber-400 bg-amber-50 px-3.5 py-2 text-xs sm:text-sm font-extrabold text-amber-950 hover:bg-amber-100 transition cursor-pointer"
               >
-                {showStepSolution ? 'ซ่อนเฉลยวิธีคิดทีละขั้น' : 'ดูเฉลยวิธีคิดทีละขั้น'}
+                {showStepSolution ? uiT('ซ่อนเฉลยวิธีคิดทีละขั้น') : uiT('ดูเฉลยวิธีคิดทีละขั้น')}
               </button>
             )}
           </div>
           {submitted && (
             <span className={`text-xs font-bold ${quizScore >= 3 ? 'text-emerald-700' : 'text-amber-700'}`}>
-              {quizScore >= 3 ? '✓ ผ่านเกณฑ์ Workshop (≥ 3/4 ข้อ)!' : 'ลองทบทวนตัวเลขบน Dashboard อีกครั้งนะคะ'}
+              {quizScore >= 3 ? uiT('✓ ผ่านเกณฑ์ Workshop (≥ 3/4 ข้อ)!') : uiT('ลองทบทวนตัวเลขบน Dashboard อีกครั้งนะคะ')}
             </span>
           )}
         </div>
@@ -575,42 +576,42 @@ export const CtqBoreAnalyzer: React.FC<Props> = ({ rows }) => {
         {submitted && showStepSolution && (
           <div className="rounded-xl border border-amber-300 bg-amber-50/70 p-4 space-y-3 text-xs text-slate-800">
             <div className="font-extrabold text-sm text-amber-950 border-b border-amber-200 pb-1.5">
-              เฉลยวิธีคิดทีละขั้น (Step-by-step Engineering Solution)
+              {uiT('เฉลยวิธีคิดทีละขั้น (Step-by-step Engineering Solution)')}
             </div>
 
             <div className="space-y-1">
               <div className="font-bold text-slate-900">
-                ขั้นที่ 1: คำนวณภาพรวมทั้งหมด (n = 50 ชิ้น) — ตัวอย่างว่าใช้ไม่ได้เพราะมี Special Cause
+                {uiT('ขั้นที่ 1: คำนวณภาพรวมทั้งหมด (n = 50 ชิ้น) — ตัวอย่างว่าใช้ไม่ได้เพราะมี Special Cause')}
               </div>
               <div className="font-mono bg-white rounded border border-amber-200 p-2">
-                x̄ = 20.0102 mm, s = 0.0356 mm → Z_USL = (20.10 − 20.0102)/0.0356 = +2.52 (หางบน 0.59%), Z_LSL = (19.90 − 20.0102)/0.0356 = −3.10 (หางล่าง 0.10%) → รวมหางบน 0.59% + หางล่าง 0.10% ≈ 0.68% (เมื่อคำนวณจากค่า Z เต็มไม่ปัดก่อนจะได้ ≈ 6,808 PPM)
+                {uiT('x̄ = 20.0102 mm, s = 0.0356 mm → Z_USL = (20.10 − 20.0102)/0.0356 = +2.52 (หางบน 0.59%), Z_LSL = (19.90 − 20.0102)/0.0356 = −3.10 (หางล่าง 0.10%) → รวมหางบน 0.59% + หางล่าง 0.10% ≈ 0.68% (เมื่อคำนวณจากค่า Z เต็มไม่ปัดก่อนจะได้ ≈ 6,808 PPM)')}
               </div>
               <div className="text-rose-800 font-semibold">
-                *หมายเหตุวิศวกรรม: ค่า 0.68% นี้เป็น &ldquo;ตัวอย่างว่าใช้ไม่ได้&rdquo; เนื่องจากชุดข้อมูล n=50 มี Special Cause (SG-09) และไม่เป็น Normal (Shapiro-Wilk p = 0.0005)
+                {uiT('*หมายเหตุวิศวกรรม: ค่า 0.68% นี้เป็น “ตัวอย่างว่าใช้ไม่ได้” เนื่องจากชุดข้อมูล n=50 มี Special Cause (SG-09) และไม่เป็น Normal (Shapiro-Wilk p = 0.0005)')}
               </div>
             </div>
 
             <div className="space-y-1">
               <div className="font-bold text-slate-900">
-                ขั้นที่ 2: ชี้เป้า Special Cause ราย Subgroup (SG-01 ถึง SG-10)
+                {uiT('ขั้นที่ 2: ชี้เป้า Special Cause ราย Subgroup (SG-01 ถึง SG-10)')}
               </div>
               <div className="bg-white rounded border border-amber-200 p-2">
-                กลุ่ม SG-01 ถึง SG-08 และ SG-10 มีค่าเฉลี่ย X̄ เกาะอยู่ที่ <span className="font-mono font-bold">19.994–20.004 mm</span> แต่ที่เวลา 16:00 น. (<span className="font-mono font-bold text-rose-700">SG-09</span>) ค่าเฉลี่ยพุ่งขึ้นไปถึง <span className="font-mono font-bold text-rose-700">20.094 mm</span> และพบชิ้นงานจริงทะลุ USL 2 ชิ้น (20.11, 20.12 mm)
+                {uiT('กลุ่ม SG-01 ถึง SG-08 และ SG-10 มีค่าเฉลี่ย X̄ เกาะอยู่ที่')} <span className="font-mono font-bold">19.994–20.004 mm</span> {uiT('แต่ที่เวลา 16:00 น. (')}<span className="font-mono font-bold text-rose-700">SG-09</span>{uiT(') ค่าเฉลี่ยพุ่งขึ้นไปถึง')} <span className="font-mono font-bold text-rose-700">20.094 mm</span> {uiT('และพบชิ้นงานจริงทะลุ USL 2 ชิ้น (20.11, 20.12 mm)')}
               </div>
             </div>
 
             <div className="space-y-1">
               <div className="font-bold text-slate-900">
-                ขั้นที่ 3: วิเคราะห์ Baseline ช่วงเสถียร (ตัด SG-09 ออก เหลือ n = 45 ชิ้น) &amp; กฎ CLT
+                {uiT('ขั้นที่ 3: วิเคราะห์ Baseline ช่วงเสถียร (ตัด SG-09 ออก เหลือ n = 45 ชิ้น) & กฎ CLT')}
               </div>
               <div className="font-mono bg-white rounded border border-amber-200 p-2">
-                x̄ = 20.0009 mm, s = 0.0220 mm → Z_USL = +4.50, Z_LSL = −4.58 → คาดการณ์ของเสียสองด้าน ≈ 5.8 PPM (0.0006%) (ค่าประมาณจากแบบจำลอง Normal, n=45, คำนวณจากค่า Z ไม่ปัดก่อน: หางบน 3.4 PPM + หางล่าง 2.3 PPM) • Standard Error: σ_x̄ = s / √5 = 0.0220 / 2.2361 = 0.0099 mm
+                {uiT('x̄ = 20.0009 mm, s = 0.0220 mm → Z_USL = +4.50, Z_LSL = −4.58 → คาดการณ์ของเสียสองด้าน ≈ 5.8 PPM (0.0006%) (ค่าประมาณจากแบบจำลอง Normal, n=45, คำนวณจากค่า Z ไม่ปัดก่อน: หางบน 3.4 PPM + หางล่าง 2.3 PPM) • Standard Error: σ_x̄ = s / √5 = 0.0220 / 2.2361 = 0.0099 mm')}
               </div>
             </div>
 
             <div className="space-y-1">
               <div className="font-bold text-slate-900">
-                ขั้นที่ 4: คำนวณพารามิเตอร์ Attribute (Binomial &amp; Poisson จาก n = 50 ชิ้น)
+                {uiT('ขั้นที่ 4: คำนวณพารามิเตอร์ Attribute (Binomial & Poisson จาก n = 50 ชิ้น)')}
               </div>
               <div className="font-mono bg-white rounded border border-amber-200 p-2">
                 Binomial Defective Rate: p̂ = 4 / 50 = 0.08 (8.0%) • Poisson Defect Rate: λ̂ = 9 / 50 = 0.18 defects/part
