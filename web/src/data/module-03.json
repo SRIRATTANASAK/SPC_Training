@@ -101,7 +101,8 @@
           "displayScriptTh": "เรียน 4 เรื่อง: เก็บข้อมูล → ช่วงความเชื่อมั่น → ทดสอบสมมติฐาน → ลงมือทดสอบ\nThis module covers four topics: data collection, confidence intervals, hypothesis testing, and applied testing.",
           "enReference": "This module covers four topics in order: data collection design, confidence intervals, hypothesis testing, and applied testing."
         }
-      ]
+      ],
+      "markdownEn": "- **Poor sampling misleads the entire production line:** From Module 2 we know sampling saves time and cost, but if data is collected the wrong way, it will mislead the entire line.\n- **4 topics covered:** Data Collection → Confidence Intervals → Hypothesis Testing → Hands-on Testing"
     },
     {
       "index": 2,
@@ -158,7 +159,8 @@
           "displayScriptTh": "ขั้น 3 กำหนดขนาดกลุ่มและความถี่\nStep 3: set subgroup size and sampling frequency — for example five parts every hour. The order matters: a wrong subgroup cannot be rescued by a good technique.",
           "enReference": "Step 3: set subgroup size and sampling frequency — for example five parts every hour. The order matters: a wrong subgroup cannot be rescued by a good technique."
         }
-      ]
+      ],
+      "markdownEn": "- **Step 1:** Define the Rational Subgroup first (select units that belong in the same group).\n- **Step 2:** Choose a sampling technique (Simple Random, Systematic, Stratified, Cluster).\n- **Step 3:** Set subgroup size and sampling frequency (e.g., 5 parts every 1 hour)."
     },
     {
       "index": 3,
@@ -215,7 +217,8 @@
           "displayScriptTh": "ระหว่างกลุ่มต้องกว้าง: จับ Special Cause\nSecond, maximise the chance to catch special cause between subgroups — tool wear, lot change or temperature drift shows up immediately.",
           "enReference": "Second, maximise the chance to catch special cause between subgroups — tool wear, lot change or temperature drift shows up immediately."
         }
-      ]
+      ],
+      "markdownEn": "- **Shewhart's definition:** Pick consecutive parts produced in a short time window (`n = 4–5` parts is typical, not mandatory).\n- **Stable within subgroup:** Contains only Common Cause variation (never mix 2 machines or different shifts together).\n- **Sensitive between subgroups:** Clearly captures Special Cause variation (Tool Wear, Lot Change, Temperature Drift)."
     },
     {
       "index": 4,
@@ -285,7 +288,8 @@
           "displayScriptTh": "Non-probability 4 วิธี: ใช้กับ SPC ไม่ได้\nThe other four methods pick units by convenience or judgement; they cannot be used for SPC because the result is biased.",
           "enReference": "The other four methods pick units by convenience or judgement; they cannot be used for SPC because the result is biased."
         }
-      ]
+      ],
+      "markdownEn": "- **5 techniques usable with SPC:** Simple Random, Systematic, Stratified, Cluster, Multi-stage\n- **Simple Random · Systematic:** Equal chance for every part vs sampling at a fixed interval (watch out for machine cycles matching the sampling interval).\n- **Stratified · Cluster / Multi-stage:** Sample every subgroup (Cavity/Shift) vs sample by clusters (e.g., 2 out of 6 pallets).\n- **4 Non-probability methods:** Should not be used with SPC because results may be biased."
     },
     {
       "index": 5,
@@ -342,7 +346,8 @@
           "displayScriptTh": "ความถี่ตามความเร็วที่กระบวนการเปลี่ยน\nSampling frequency depends on how fast the process changes; faster change needs more frequent sampling. For a sample size calculated from precision, see the confidence interval lesson.",
           "enReference": "Sampling frequency depends on how fast the process changes; faster change needs more frequent sampling. For a sample size calculated from precision, see the confidence interval lesson."
         }
-      ]
+      ],
+      "markdownEn": "- **Larger subgroup `n` → narrower limits:** Detects small shifts faster, at the trade-off of higher measurement cost.\n- **Typically 25+ subgroups (about 100+ values total):** Gives key sources of variation a chance to appear.\n- **Frequency matches how fast the process changes:** Faster change requires more frequent sampling (see Confidence Intervals `M3L2-S03` for formula-based `n` calculation)."
     },
     {
       "index": 6,
@@ -362,7 +367,8 @@
         "enReference": "Answer these four check questions on sampling strategy and data collection order before moving to Lesson 2."
       },
       "prevScreenId": "M3L1-S05",
-      "nextScreenId": "M3L2-S01"
+      "nextScreenId": "M3L2-S01",
+      "markdownEn": "- Review 4 questions (`M3-Q001`, `M3-Q006`, `M3-Q061`, `M3-Q062`) from [06_assessment_bank.md](06_assessment_bank.md)"
     },
     {
       "index": 7,
@@ -439,7 +445,8 @@
           "displayScriptTh": "ช่วงความเชื่อมั่น บอกช่วงที่สมเหตุสมผล\nA confidence interval gives the plausible range for the true mean.",
           "enReference": "A confidence interval gives the plausible range for the true mean."
         }
-      ]
+      ],
+      "markdownEn": "- **Point Estimate:** A single number from a sample, e.g., mean pull force of `MC-A` = `119.50 N`.\n- **Problem:** If we sample another 20 parts, the mean will not be `119.50 N` exactly. We therefore build an **Interval Estimate (Confidence Interval)** to give a range where the true population mean ($\\mu$) likely lies. For example, sampling `n = 20` parts gives mean `119.50 N` and `s = 1.581 N` → the `95%` confidence interval for $\\mu$ is **`[118.76, 120.24] N`**."
     },
     {
       "index": 8,
@@ -508,7 +515,8 @@
           "displayScriptTh": "ไม่รู้ซิกม่า จึงใช้ t-distribution\nSigma is unknown, so the calculation uses the t distribution.",
           "enReference": "Sigma is unknown, so the calculation uses the t distribution."
         }
-      ]
+      ],
+      "markdownEn": "$$\\text{CI} = \\bar{x} \\pm t_{\\alpha/2, \\, n-1} \\left(\\frac{s}{\\sqrt{n}}\\right)$$\n\n- **Confidence Level (`90% / 95% / 99%`):** Industry standard commonly uses **`95%`** ($\\alpha = 0.05$).\n- **Correct interpretation:** *\"If we repeatedly take 100 random samples and build 100 confidence intervals, about 95 of those intervals will contain the true process population mean ($\\mu$).\"*\n- **Why use the t-distribution instead of Z?** On the shop floor we rarely know the population $\\sigma$ and must use the sample $s$, so we need the $t$-value with slightly wider tails (as $n$ grows large, $t$ converges to $Z = 1.96$)."
     },
     {
       "index": 9,
@@ -583,7 +591,8 @@
           "displayScriptTh": "จึงต้องวางแผนขนาดตัวอย่างล่วงหน้า\nThat is why the sample size is planned before data collection.",
           "enReference": "That is why the sample size is planned before data collection."
         }
-      ]
+      ],
+      "markdownEn": "$$\\text{Margin of Error (ME)} = t_{\\alpha/2, \\, n-1} \\cdot \\frac{s}{\\sqrt{n}}, \\qquad n = \\left(\\frac{Z_{\\alpha/2} \\cdot \\sigma}{E}\\right)^2$$\n- **When to use each formula:** The ME formula uses $t$ and $s$ after sample data is collected; the $n = (Z \\cdot \\sigma / E)^2$ formula is used during planning before sampling by estimating $\\sigma$ from historical data or process standards.\n\n- **3 factors that narrow the CI (higher precision):**\n  1. Increase sample size **`n`** *(reduces ME by $1/\\sqrt{n}$ — to cut ME in half, you must increase $n$ by **4x**!)*\n  2. Reduce process variation **`s`**\n  3. Lower Confidence Level (e.g., `99%` → `95%` narrows the interval, at the cost of lower confidence)"
     },
     {
       "index": 10,
@@ -605,7 +614,8 @@
         "enReference": "Adjust the confidence level and sample size below, then simulate 20 repeated samples to observe capture rates visually."
       },
       "prevScreenId": "M3L2-S03",
-      "nextScreenId": "M3L2-S05"
+      "nextScreenId": "M3L2-S05",
+      "markdownEn": "- Adjust `Confidence Level (90/95/99%)`, `Sample Size (n = 5..100)`, and `SD (s)`, then press **\"Simulate 20 Repeated Samples\"** to compare how many green intervals capture the true $\\mu$ versus red intervals that miss (~5% at 95% CI!)."
     },
     {
       "index": 11,
@@ -625,7 +635,8 @@
         "enReference": "Complete these two check questions on confidence intervals and margin of error."
       },
       "prevScreenId": "M3L2-S04",
-      "nextScreenId": "M3L3-S01"
+      "nextScreenId": "M3L3-S01",
+      "markdownEn": "- Review 2 questions (`M3-Q014`, `M3-Q020`)"
     },
     {
       "index": 12,
@@ -734,7 +745,8 @@
           "displayScriptTh": "ยึด H0 ไว้ก่อน จนหลักฐานแน่นพอ\nWe hold H0 until the numbers are strong enough to reject it.",
           "enReference": "We hold H0 until the numbers are strong enough to reject it."
         }
-      ]
+      ],
+      "markdownEn": "- **Like a court of law:** *\"Innocent until proven guilty beyond reasonable doubt\"*\n  - **$H_0$ (Null Hypothesis):** The baseline assumption of **\"no difference / no change\"** (e.g., $\\mu_A = \\mu_B$, or $\\mu = 120.0\\text{ N}$).\n  - **$H_1$ (Alternative Hypothesis):** The competing claim the engineer wants to prove (Two-sided: $\\mu_A \\ne \\mu_B$ or One-sided: $\\mu_B > \\mu_A$).\n- **Golden rule:** Never say *\"Accept $H_0$\"* — only say **\"Reject $H_0$\"** (sufficient evidence) or **\"Fail to Reject $H_0$\"** (insufficient evidence)."
     },
     {
       "index": 13,
@@ -829,7 +841,8 @@
           "displayScriptTh": "ตั้งเพดาน alpha = 0.05\nWe usually cap this risk at 0.05, five percent.",
           "enReference": "We usually cap this risk at 0.05, five percent."
         }
-      ]
+      ],
+      "markdownEn": "- **Definition:** **Rejecting $H_0$ when $H_0$ is actually true** = **False Alarm (Producer's Risk)**\n- **Shop-floor example:** Both machines actually produce identically, but random sampling happens to look skewed, leading to concluding \"the machines differ\" and stopping the line for an unnecessary adjustment.\n- Industry standard sets $\\alpha = 0.05$ (`5%` risk of a false alarm)."
     },
     {
       "index": 14,
@@ -922,7 +935,8 @@
           "displayScriptTh": "ตั้งเป้า Power อย่างน้อย 80% ด้วย n ที่พอ\nPower is usually targeted at 80 percent or more by collecting enough samples.",
           "enReference": "Power is usually targeted at 80 percent or more by collecting enough samples."
         }
-      ]
+      ],
+      "markdownEn": "- **Definition:** **Failing to reject $H_0$ when $H_0$ is actually false** = **Escape Risk (Missed Signal / Consumer's Risk)**\n- **Statistical Power ($1 - \\beta$):** The test's ability to **\"detect a real difference when it exists\"** (industry standard requires Power **$\\ge 80\\%$**, $\\beta \\le 0.20$).\n- **How to raise Power without increasing $\\alpha$:** **Increase sample size $n$** or reduce Measurement Noise (another way is targeting a larger difference) — $\\alpha$ stays at the preset level.\n\n| Reality on the Shop Floor | Decision: Fail to Reject $H_0$ | Decision: Reject $H_0$ |\n|---|---|---|\n| **$H_0$ True (No diff / Normal)** | ✓ Correct ($1 - \\alpha$) | **✕ Type I Error ($\u0007lpha$ — False Alarm)** |\n| **$H_0$ False (Real diff / Issue)** | **✕ Type II Error ($\beta$ — Missed Signal)** | ✓ Correct (**Power = $1 - \\beta$**) |"
     },
     {
       "index": 15,
@@ -1017,7 +1031,8 @@
           "displayScriptTh": "p >= 0.05 = หลักฐานยังไม่พอ\nIf p is at or above 0.05 the evidence is not enough to conclude a difference.",
           "enReference": "If p is at or above 0.05 the evidence is not enough to conclude a difference."
         }
-      ]
+      ],
+      "markdownEn": "- **Definition:** The probability of observing data this extreme (or more extreme) **assuming $H_0$ is true**.\n- **Easy rule of thumb:** ***\"If the p is low, the Null must go!\"***\n  - **`p-value < α` (e.g., `< 0.05`)** → **Reject $H_0$** (clear evidence of a statistically significant difference)\n  - **`p-value ≥ α` (e.g., `≥ 0.05`)** → **Fail to Reject $H_0$** (insufficient evidence to conclude a difference)"
     },
     {
       "index": 16,
@@ -1098,7 +1113,8 @@
           "displayScriptTh": "คุ้มค่าที่จะแก้จริงหรือไม่\nThe question is whether the difference is worth fixing in engineering terms.",
           "enReference": "The question is whether the difference is worth fixing in engineering terms."
         }
-      ]
+      ],
+      "markdownEn": "- **Warning for engineers:** With a huge sample size such as `n = 10,000` parts, a difference of only **`0.002 mm`** (assuming $\\sigma \\approx 0.06$ mm) can yield `p-value = 0.001` (Statistically Significant) even though it has zero engineering impact on part function (Not Practically Significant) — **always evaluate the Confidence Interval of the difference alongside Specification limits!**"
     },
     {
       "index": 17,
@@ -1120,7 +1136,8 @@
         "enReference": "Adjust alpha and sample size below to see the trade-off between Type I and Type II errors and how increasing n boosts power."
       },
       "prevScreenId": "M3L3-S05",
-      "nextScreenId": "M3L3-S07"
+      "nextScreenId": "M3L3-S07",
+      "markdownEn": "- **Key point:** α and β trade off — lowering α alone raises β. Holding α fixed, increasing sample size (n) lowers β, and a larger true difference (Δ) is easier to detect without changing α."
     },
     {
       "index": 18,
@@ -1140,7 +1157,8 @@
         "enReference": "Answer these three check questions on hypothesis testing, errors, power, and p-values."
       },
       "prevScreenId": "M3L3-S06",
-      "nextScreenId": "M3L4-S01"
+      "nextScreenId": "M3L4-S01",
+      "markdownEn": "- Review 3 questions (`M3-Q027`, `M3-Q034`, `M3-Q039`)"
     },
     {
       "index": 19,
@@ -1265,7 +1283,8 @@
           "displayScriptTh": "ด่าน 3: ความแปรปรวนไม่เท่า → Welch / robust\nGate three: when comparing two or more groups, check equal variance. If unequal, two groups use Welch, more groups need a method that allows unequal variance.",
           "enReference": "Gate three: when comparing two or more groups, check equal variance. If unequal, two groups use Welch, more groups need a method that allows unequal variance."
         }
-      ]
+      ],
+      "markdownEn": "- **Before running a T-Test or ANOVA, always check 3 items:**\n  1. **Independence:** Data points are randomly and independently sampled without mixing.\n  2. **Normality Check:** Anderson-Darling `p-value >= 0.05` (or CLT helps when $n$ is large; if severely skewed, use Non-parametric tests like Mann-Whitney / Kruskal-Wallis).\n  3. **Equal Variance Check (for 2-Sample / ANOVA):** Levene's / F-test `p-value >= 0.05` → if variances are unequal, use **Welch's T-Test** (the Minitab default!)."
     },
     {
       "index": 20,
@@ -1357,7 +1376,8 @@
           "displayScriptTh": "t = -1.415 · p = 0.173 → ยังไม่ต่างจากเป้า\nThe t value is minus 1.415 and p is 0.173, above 0.05, so there is not enough evidence that machine A differs from the target.",
           "enReference": "The t value is minus 1.415 and p is 0.173, above 0.05, so there is not enough evidence that machine A differs from the target."
         }
-      ]
+      ],
+      "markdownEn": "$$t = \\frac{\\bar{x} - \\mu_0}{s / \\sqrt{n}}, \\qquad df = n - 1$$\n\n- **When to use:** Compare the mean of **1 process** against a **Target / Standard ($\\mu_0$)**.\n- **Shop-floor example (`MC-A` from Workshop):** Target `120.0 N`, 20 parts measured give $\\bar{x} = 119.50\\text{ N}, s = 1.581\\text{ N}$\n  - $t = \\frac{119.50 - 120.00}{1.581 / \\sqrt{20}} = -1.415$ (`p = 0.173 >= 0.05`) → **Fail to Reject $H_0$** (the mean is not significantly different from the 120 N target)."
     },
     {
       "index": 21,
@@ -1453,7 +1473,8 @@
           "displayScriptTh": "paired ตัดความต่างระหว่างชิ้นงานออก\nThat case needs the paired t-test so the part to part differences are removed.",
           "enReference": "That case needs the paired t-test so the part to part differences are removed."
         }
-      ]
+      ],
+      "markdownEn": "$$t = \\frac{\\bar{x}_1 - \\bar{x}_2}{\\sqrt{\\frac{s_1^2}{n_1} + \\frac{s_2^2}{n_2}}}$$\n\n- **2-Sample T-Test (Independent):** Compare 2 independent groups, such as `Machine A` (20 parts) vs `Machine B` (20 other parts).\n- **Distinguish carefully from Paired T-Test:** If measuring the **\"exact same parts\"** before vs after heat treatment or with 2 gages → use **Paired T-Test** (analyzing pairwise differences $d_i$) to remove part-to-part variation!"
     },
     {
       "index": 22,
@@ -1569,7 +1590,8 @@
           "displayScriptTh": "ANOVA: F = ความแปรปรวนระหว่าง / ภายใน\nSo we use ANOVA, which compares the variance between groups with the variance inside groups as an F value. If p is below 0.05 we then look at which group differs.",
           "enReference": "So we use ANOVA, which compares the variance between groups with the variance inside groups as an F value. If p is below 0.05 we then look at which group differs."
         }
-      ]
+      ],
+      "markdownEn": "$$F = \\frac{\\text{Variation Between Groups (MS}_{\\text{between}}\\text{)}}{\\text{Variation Within Groups (MS}_{\\text{within}}\\text{)}}$$\n\n- **Why not run multiple pairwise 2-Sample T-Tests instead of ANOVA?** Because with 4 molds (`Cavity 1–4`), you would need 6 pairwise comparisons, inflating overall False Alarm risk from 5% to **`1 - 0.95⁶ = 26.5%`**!\n- **ANOVA** tests all groups simultaneously ($H_0: \\mu_1 = \\mu_2 = \\mu_3 = \\mu_4$): if `p-value < 0.05`, *at least 1 pair differs*, then use a Post-hoc test (Tukey) to pinpoint which pair differs (and check Residual Diagnostics)."
     },
     {
       "index": 23,
@@ -1591,7 +1613,8 @@
         "enReference": "Practice selecting the right hypothesis test across six manufacturing scenarios below."
       },
       "prevScreenId": "M3L4-S04",
-      "nextScreenId": "M3L4-S06"
+      "nextScreenId": "M3L4-S06",
+      "markdownEn": "- Practice choosing the right test (`1-Sample T`, `2-Sample T`, `Paired T`, `One-Way ANOVA`, `Equal Variance / Non-parametric`) across 6 shop-floor scenarios."
     },
     {
       "index": 24,
@@ -1686,7 +1709,9 @@
           "displayScriptTh": "ตอบคำถามวิเคราะห์ผล 4 ข้อ\nThen answer the four analysis questions.",
           "enReference": "Then answer the four analysis questions."
         }
-      ]
+      ],
+      "titleEn": "Workshop: Compare Machine A vs Machine B",
+      "markdownEn": "- **Data file:** [data/workshop_m3_machine_a_vs_b.csv](../../data/workshop_m3_machine_a_vs_b.csv) (`Pull_Force_N` for 20 parts of `MC-A` vs 20 parts of `MC-B`, Target = `120.0 N`, `LSL = 105.0 N`)\n- **4-step mission:**\n  1. Check 95% CI for `MC-A` and `MC-B`, and run a **1-Sample T-Test** of `MC-A` against target `120.0 N`.\n  2. Check **Equal Variance (F-Test)** between `MC-A` and `MC-B`.\n  3. Run a **2-Sample T-Test** ($H_0: \\mu_A = \\mu_B$) and read `t-stat`, `p-value`, and `95% CI of the difference`.\n  4. Conclude with an engineering decision (Statistical vs Practical Significance)."
     },
     {
       "index": 25,
@@ -1779,7 +1804,8 @@
           "displayScriptTh": "สรุป: B สูงกว่าอย่างมีนัยสำคัญ\nSo we conclude the parts from machine B have a significantly higher mean pull strength.",
           "enReference": "So we conclude the parts from machine B have a significantly higher mean pull strength."
         }
-      ]
+      ],
+      "markdownEn": "- **`MC-A`:** Mean = `119.500 N`, SD = `1.581 N`, 95% CI = `[118.760, 120.240] N` → 1-Sample `t = -1.415, p = 0.173` (on target `120 N`)\n- **`MC-B`:** Mean = `125.150 N`, SD = `1.290 N`, 95% CI = `[124.546, 125.754] N`\n- **Variance Check:** `F = 1.501` (`< 2.53`, `p = 0.382 >= 0.05`) → Variances are comparable.\n- **2-Sample T-Test (`MC-B - MC-A`):** Difference = **`+5.650 N`**, `t = 12.383`, `df = 38`, **`p < 0.0001`**, 95% CI of difference = **`[4.726, 6.574] N`** → **Reject $H_0$** (`MC-B` is clearly stronger than `MC-A` both statistically and practically, and its Cycle Time is slightly faster!)"
     },
     {
       "index": 26,
@@ -1845,7 +1871,8 @@
           "displayScriptTh": "โมดูลหน้า: Process Capability เทียบสเปกลูกค้า\nNext module we look at whether the process is good enough against the customer specification, in process capability.",
           "enReference": "Next module we look at whether the process is good enough against the customer specification, in process capability."
         }
-      ]
+      ],
+      "markdownEn": "- Review workflow: `Sample Strategy → CI → Assumptions Check → Hypothesis Test → Practical Action` and bridge to **Module 4 (Process Capability: Cp/Cpk/Pp/Ppk)**."
     },
     {
       "index": 27,
@@ -1865,7 +1892,8 @@
         "enReference": "Complete the 20-question final assessment with an 80% passing score to unlock Module 4."
       },
       "prevScreenId": "M3L4-S08",
-      "nextScreenId": null
+      "nextScreenId": null,
+      "markdownEn": "- Random **20-question** assessment (`M3-Q001`–`M3-Q060`) | Passing score **80% (`16/20`)**"
     }
   ],
   "questions": [
@@ -1883,7 +1911,15 @@
         "D": "Cluster Only"
       },
       "correct": "B",
-      "explanation": "Simple Random Sampling ให้ความน่าจะเป็นเท่ากันทุกหน่วยและปราศจากอคติการเลือก"
+      "explanation": "Simple Random Sampling ให้ความน่าจะเป็นเท่ากันทุกหน่วยและปราศจากอคติการเลือก",
+      "questionEn": "Which sampling strategy gives **every unit in a lot an equal chance of being selected** to evaluate the overall lot?",
+      "choicesEn": {
+        "A": "Convenience Sampling",
+        "B": "Simple Random Sampling",
+        "C": "Judgment Sampling",
+        "D": "Cluster Only"
+      },
+      "explanationEn": "Simple Random Sampling gives every unit an equal probability of selection without selection bias."
     },
     {
       "id": "M3-Q002",
@@ -1899,7 +1935,15 @@
         "D": "สุ่มหยิบจากถังรวมโดยไม่จด Cavity"
       },
       "correct": "B",
-      "explanation": "Stratified Sampling แยกกลุ่มย่อย (Strata) ก่อนสุ่ม ทำให้วิเคราะห์เทียบราย Cavity ได้แม่นยำ"
+      "explanation": "Stratified Sampling แยกกลุ่มย่อย (Strata) ก่อนสุ่ม ทำให้วิเคราะห์เทียบราย Cavity ได้แม่นยำ",
+      "questionEn": "An injection mold has 4 cavities (`C1–C4`). Which sampling method should the engineer use so that a problem in `C4` is not masked by the overall average?",
+      "choicesEn": {
+        "A": "Pick only from `C1`",
+        "B": "Stratified Sampling (sample across all `C1–C4` with cavity labels)",
+        "C": "Systematic every 4th part",
+        "D": "Grab from the mixed bin without recording Cavity"
+      },
+      "explanationEn": "Stratified Sampling separates subgroups (Strata) before sampling so each cavity can be analyzed accurately."
     },
     {
       "id": "M3-Q003",
@@ -1915,7 +1959,15 @@
         "D": "ใช้กับข้อมูล Attribute ไม่ได้"
       },
       "correct": "B",
-      "explanation": "ถ้าจังหวะ Cycle ของเครื่องตรงกับช่วงสุ่ม Systematic ข้อมูลจะเกิด Aliasing/Bias"
+      "explanation": "ถ้าจังหวะ Cycle ของเครื่องตรงกับช่วงสุ่ม Systematic ข้อมูลจะเกิด Aliasing/Bias",
+      "questionEn": "What is an important caution when using **Systematic Sampling** (e.g., picking every `k = 20`th part) on a production line?",
+      "choicesEn": {
+        "A": "The mean cannot be calculated",
+        "B": "If the machine has a periodic fault matching the `20`-part cycle, the issue may be missed completely or distorted",
+        "C": "It always takes longer than Simple Random",
+        "D": "It cannot be used with Attribute data"
+      },
+      "explanationEn": "If the machine cycle aligns with the systematic sampling interval, Aliasing/Bias occurs."
     },
     {
       "id": "M3-Q004",
@@ -1931,7 +1983,15 @@
         "D": "เก็บเดือนละ 1 ครั้ง"
       },
       "correct": "B",
-      "explanation": "Rational Subgroup มุ่งเก็บตัวอย่างที่สะท้อนสภาพเครื่องจักร ณ ช่วงเวลาเดียว เพื่อแยก Common (Within) ออกจาก Special Cause (Between)"
+      "explanation": "Rational Subgroup มุ่งเก็บตัวอย่างที่สะท้อนสภาพเครื่องจักร ณ ช่วงเวลาเดียว เพื่อแยก Common (Within) ออกจาก Special Cause (Between)",
+      "questionEn": "What is the definition of a **Rational Subgroup** in SPC?",
+      "choicesEn": {
+        "A": "Combine parts from all shifts into a single group",
+        "B": "Collect consecutive parts in a short time under the same production conditions (`n = 4–5` parts)",
+        "C": "Collect only good parts",
+        "D": "Collect 1 time per month"
+      },
+      "explanationEn": "A Rational Subgroup captures the machine state at one point in time to separate Common Cause (Within) from Special Cause (Between)."
     },
     {
       "id": "M3-Q005",
@@ -1947,7 +2007,15 @@
         "D": "ค่าเฉลี่ยเท่ากับศูนย์"
       },
       "correct": "B",
-      "explanation": "การผสมหลายแหล่งเข้า 1 Subgroup ทำลายหลัก Rational Subgroup ทำให้เส้นควบคุมกว้างผิดปกติ (Over-wide limits)"
+      "explanation": "การผสมหลายแหล่งเข้า 1 Subgroup ทำลายหลัก Rational Subgroup ทำให้เส้นควบคุมกว้างผิดปกติ (Over-wide limits)",
+      "questionEn": "If a line supervisor tells operators to collect a subgroup of `n = 4` parts by **picking from Machine 1, Machine 2, Machine 3, and Machine 4 into 1 group**, what goes wrong on the $\\bar{X}$-$R$ Chart?",
+      "choicesEn": {
+        "A": "The chart becomes more accurate",
+        "B": "Within-subgroup variation (`R`) becomes artificially inflated, widening the $\\bar{X}$ Control Limits so Special Causes go undetected!",
+        "C": "Data becomes Nominal",
+        "D": "The mean becomes zero"
+      },
+      "explanationEn": "Mixing multiple sources into 1 Subgroup violates the Rational Subgroup principle and produces over-wide control limits."
     },
     {
       "id": "M3-Q006",
@@ -1963,7 +2031,15 @@
         "D": "วัดน้ำหนักกล่องขนส่งสิ้นเดือน"
       },
       "correct": "B",
-      "explanation": "การเก็บติดกันทุกชั่วโมงช่วยติดตามการไหล (Tool wear / Shift) ตามเวลาได้ชัดเจน"
+      "explanation": "การเก็บติดกันทุกชั่วโมงช่วยติดตามการไหล (Tool wear / Shift) ตามเวลาได้ชัดเจน",
+      "questionEn": "Which task is best suited for a **Rational Subgroup**?",
+      "choicesEn": {
+        "A": "Inspecting 10,000 incoming screws from a supplier",
+        "B": "Collecting 5 consecutive turned shafts every hour to monitor stability on an $\\bar{X}$-$R$ Chart",
+        "C": "Annual customer satisfaction survey",
+        "D": "Weighing shipping boxes at month-end"
+      },
+      "explanationEn": "Collecting consecutive parts every hour clearly tracks drift over time (Tool wear / Shift)."
     },
     {
       "id": "M3-Q007",
@@ -1979,7 +2055,15 @@
         "D": "ลดขนาดตัวอย่างเหลือ `n = 1` เสมอ"
       },
       "correct": "B",
-      "explanation": "ภายในกลุ่มควรมีแค่ Common Cause ส่วนระหว่างกลุ่มควรจับ Special Cause ได้ไว"
+      "explanation": "ภายในกลุ่มควรมีแค่ Common Cause ส่วนระหว่างกลุ่มควรจับ Special Cause ได้ไว",
+      "questionEn": "What are the 2 main goals of a **Rational Subgroup**?",
+      "choicesEn": {
+        "A": "Increase Within-group and reduce Between-group",
+        "B": "**Minimize Within-subgroup variation** and **maximize the chance of seeing Between-subgroup variation (Special Cause)**",
+        "C": "Increase the number of Outliers",
+        "D": "Always reduce sample size to `n = 1`"
+      },
+      "explanationEn": "Within-subgroup variation should reflect only Common Cause, while between-subgroup variation should detect Special Cause quickly."
     },
     {
       "id": "M3-Q008",
@@ -1995,7 +2079,15 @@
         "D": "Rational Subgroup"
       },
       "correct": "B",
-      "explanation": "Convenience Sampling มักเกิด Selection Bias เพราะชิ้นงานที่หยิบง่ายอาจไม่เป็นตัวแทนของทั้งล็อต"
+      "explanation": "Convenience Sampling มักเกิด Selection Bias เพราะชิ้นงานที่หยิบง่ายอาจไม่เป็นตัวแทนของทั้งล็อต",
+      "questionEn": "A QC inspector grabs 10 parts from the **front of the conveyor where they are easiest to reach** without sampling deeper in. What is this called?",
+      "choicesEn": {
+        "A": "Simple Random Sampling",
+        "B": "Convenience Sampling (high risk of Bias)",
+        "C": "Stratified Sampling",
+        "D": "Rational Subgroup"
+      },
+      "explanationEn": "Convenience Sampling often introduces Selection Bias because easily reached parts may not represent the entire lot."
     },
     {
       "id": "M3-Q009",
@@ -2011,7 +2103,15 @@
         "D": "30 และ 70 ชิ้น"
       },
       "correct": "B",
-      "explanation": "สุ่มแบ่งชั้นตามสัดส่วนประชากร: เช้า 70% (70 ชิ้น), ดึก 30% (30 ชิ้น)"
+      "explanation": "สุ่มแบ่งชั้นตามสัดส่วนประชากร: เช้า 70% (70 ชิ้น), ดึก 30% (30 ชิ้น)",
+      "questionEn": "A production line runs 70% day shift and 30% night shift. To collect 100 parts using **Proportional Stratified Sampling**, how many parts should come from day shift and night shift?",
+      "choicesEn": {
+        "A": "50 and 50 parts",
+        "B": "70 and 30 parts",
+        "C": "100 and 0 parts",
+        "D": "30 and 70 parts"
+      },
+      "explanationEn": "Stratified sampling proportional to population: day 70% (70 parts), night 30% (30 parts)."
     },
     {
       "id": "M3-Q010",
@@ -2027,7 +2127,15 @@
         "D": "ต้องเก็บชั่วโมงละ 1,000 ชิ้นเท่านั้น"
       },
       "correct": "B",
-      "explanation": "การสุ่มกระจายตลอด 1 ชม. ทำให้ Range ภายในกลุ่มถ่างขึ้นจาก Tool wear ส่งผลให้ Control Limits กว้างเกินจริง"
+      "explanation": "การสุ่มกระจายตลอด 1 ชม. ทำให้ Range ภายในกลุ่มถ่างขึ้นจาก Tool wear ส่งผลให้ Control Limits กว้างเกินจริง",
+      "questionEn": "If a machine experiences **Tool Wear (gradual cutting tool wear)** over 8 hours, which produces a sharper Control Chart: collecting 5 consecutive parts every 1 hour, or randomly picking 5 parts spread throughout the 1-hour period?",
+      "choicesEn": {
+        "A": "Spreading parts across the 1-hour period is better",
+        "B": "**Collecting 5 consecutive parts** is better because the within-group Range will not absorb the hour-long tool wear",
+        "C": "Both are identical",
+        "D": "Must collect 1,000 parts per hour only"
+      },
+      "explanationEn": "Spreading samples across 1 hour inflates within-group Range from tool wear, making Control Limits overly wide."
     },
     {
       "id": "M3-Q011",
@@ -2043,7 +2151,15 @@
         "D": "ต้องลบข้อมูลที่ซ้ำกันทิ้งหมด"
       },
       "correct": "B",
-      "explanation": "คุณภาพของการตัดสินใจทางสถิติขึ้นอยู่กับคุณภาพของการสุ่มและระบบวัดตั้งแต่ต้นทาง"
+      "explanation": "คุณภาพของการตัดสินใจทางสถิติขึ้นอยู่กับคุณภาพของการสุ่มและระบบวัดตั้งแต่ต้นทาง",
+      "questionEn": "What does *\"Garbage In, Garbage Out\"* mean in factory statistics?",
+      "choicesEn": {
+        "A": "Statistical software always miscalculates",
+        "B": "If sampling or data collection has Bias, even advanced formulas will produce wrong conclusions",
+        "C": "Factory data cannot use statistics",
+        "D": "Duplicate data must all be deleted"
+      },
+      "explanationEn": "The quality of statistical decisions depends on the quality of sampling and the measurement system from the start."
     },
     {
       "id": "M3-Q012",
@@ -2059,7 +2175,15 @@
         "D": "วัดก่อน-หลังอบความร้อนชิ้นเดิม"
       },
       "correct": "B",
-      "explanation": "ในคลังสินค้าที่มองทั้ง Lot เป็นเอกพันธ์ Simple Random เป็นวิธีมาตรฐาน"
+      "explanation": "ในคลังสินค้าที่มองทั้ง Lot เป็นเอกพันธ์ Simple Random เป็นวิธีมาตรฐาน",
+      "questionEn": "Which task is best suited for **Simple Random Sampling**?",
+      "choicesEn": {
+        "A": "Monitoring SPC at a lathe every 30 minutes",
+        "B": "Sampling defects from a 5,000-piece finished goods lot in the warehouse for overall lot Acceptance",
+        "C": "Comparing 4 Cavities known to differ",
+        "D": "Measuring the same part before and after heat treatment"
+      },
+      "explanationEn": "In a warehouse where the lot is treated as homogeneous, Simple Random is the standard method."
     },
     {
       "id": "M3-Q013",
@@ -2075,7 +2199,15 @@
         "D": "เพื่อลดค่า Standard Deviation"
       },
       "correct": "B",
-      "explanation": "Point estimate ตัวเดียวไม่บอกว่ามีความคลาดเคลื่อนแค่ไหน แต่ CI บอกช่วงที่เป็นไปได้ของ $\\mu$"
+      "explanation": "Point estimate ตัวเดียวไม่บอกว่ามีความคลาดเคลื่อนแค่ไหน แต่ CI บอกช่วงที่เป็นไปได้ของ $\\mu$",
+      "questionEn": "Why should engineers always report a **Confidence Interval (CI)** alongside the Sample Mean ($\\bar{x}$)?",
+      "choicesEn": {
+        "A": "To make the report longer",
+        "B": "To show the **uncertainty / precision** of the mean estimated from the sample",
+        "C": "To replace Specification Limits",
+        "D": "To reduce Standard Deviation"
+      },
+      "explanationEn": "A single point estimate does not show how much error exists, whereas a CI shows the plausible range for $\\mu$."
     },
     {
       "id": "M3-Q014",
@@ -2091,7 +2223,15 @@
         "D": "มีโอกาส 95% ที่ชิ้นถัดไปจะอยู่ระหว่างช่วงนี้"
       },
       "correct": "B",
-      "explanation": "ระวังสับสน: CI ของ Mean ไม่ใช่ Tolerance Interval ของชิ้นงานรายชิ้น และ $\\mu$ เป็นค่าคงที่"
+      "explanation": "ระวังสับสน: CI ของ Mean ไม่ใช่ Tolerance Interval ของชิ้นงานรายชิ้น และ $\\mu$ เป็นค่าคงที่",
+      "questionEn": "Which interpretation of a **95% Confidence Interval `[118.76, 120.24] N`** is statistically correct?",
+      "choicesEn": {
+        "A": "95% of parts in the factory have pull force between `118.76` and `120.24 N`",
+        "B": "**If we repeat sampling and build CIs this way 100 times, about 95 intervals will contain the true population mean ($\\mu$)**",
+        "C": "The mean $\\mu$ moves around with 95% probability",
+        "D": "There is a 95% chance the next part will fall in this range"
+      },
+      "explanationEn": "Do not confuse CI of the Mean with a Tolerance Interval for individual parts; $\\mu$ is a fixed constant."
     },
     {
       "id": "M3-Q015",
@@ -2107,7 +2247,15 @@
         "D": "เพราะ $t$ ใช้ได้เมื่อ $n > 1000$ เท่านั้น"
       },
       "correct": "B",
-      "explanation": "Student's t-distribution มีหางหนากว่า Z เพื่อชดเชยความไม่แน่นอนจากการประมาณ $\\sigma$ ด้วย $s$"
+      "explanation": "Student's t-distribution มีหางหนากว่า Z เพื่อชดเชยความไม่แน่นอนจากการประมาณ $\\sigma$ ด้วย $s$",
+      "questionEn": "In $\\text{CI} = \\bar{x} \\pm t_{\\alpha/2, \\, n-1}(s/\\sqrt{n})$, why is the **$t$-distribution** used on the shop floor instead of the $Z$-distribution?",
+      "choicesEn": {
+        "A": "Because $t$ is easier to calculate",
+        "B": "Because we **do not know the true population $\\sigma$** and must use sample $s$ instead (adding tail uncertainty)",
+        "C": "Because $Z$ only works for Attribute data",
+        "D": "Because $t$ only works when $n > 1000$"
+      },
+      "explanationEn": "Student's t-distribution has heavier tails than Z to account for the uncertainty of estimating $\\sigma$ with $s$."
     },
     {
       "id": "M3-Q016",
@@ -2123,7 +2271,15 @@
         "D": "`[50.00, 50.04] mm`"
       },
       "correct": "B",
-      "explanation": "$\\text{CI} = \\bar{x} \\pm \\text{ME} = 50.00 \\pm 0.04 = [49.96, 50.04]\\text{ mm}$"
+      "explanation": "$\\text{CI} = \\bar{x} \\pm \\text{ME} = 50.00 \\pm 0.04 = [49.96, 50.04]\\text{ mm}$",
+      "questionEn": "If a sample gives $\\bar{x} = 50.00\\text{ mm}$ and Margin of Error (`ME`) = `±0.04 mm`, what is the **95% CI**?",
+      "choicesEn": {
+        "A": "`[49.98, 50.02] mm`",
+        "B": "`[49.96, 50.04] mm`",
+        "C": "`[49.92, 50.08] mm`",
+        "D": "`[50.00, 50.04] mm`"
+      },
+      "explanationEn": "$\\text{CI} = \\bar{x} \\pm \\text{ME} = 50.00 \\pm 0.04 = [49.96, 50.04]\\text{ mm}$"
     },
     {
       "id": "M3-Q017",
@@ -2139,7 +2295,15 @@
         "D": "10 เท่า"
       },
       "correct": "B",
-      "explanation": "เพราะ $\\text{ME} \\propto 1/\\sqrt{n}$ ดังนั้นเมื่อ $n$ เพิ่ม 4 เท่า $\\sqrt{4}=2$ จึงลด ME ลงครึ่งหนึ่ง"
+      "explanation": "เพราะ $\\text{ME} \\propto 1/\\sqrt{n}$ ดังนั้นเมื่อ $n$ เพิ่ม 4 เท่า $\\sqrt{4}=2$ จึงลด ME ลงครึ่งหนึ่ง",
+      "questionEn": "An engineer wants to cut the **Margin of Error in half (50% reduction)** while keeping $s$ and Confidence Level unchanged. By what factor must Sample Size ($n$) increase?",
+      "choicesEn": {
+        "A": "2x",
+        "B": "**4x**",
+        "C": "8x",
+        "D": "10x"
+      },
+      "explanationEn": "Since $\\text{ME} \\propto 1/\\sqrt{n}$, increasing $n$ by 4x gives $\\sqrt{4}=2$, cutting ME in half."
     },
     {
       "id": "M3-Q018",
@@ -2155,7 +2319,15 @@
         "D": "เป็นศูนย์"
       },
       "correct": "B",
-      "explanation": "ยิ่งอยากมั่นใจมากขึ้น (99%) ค่าวิกฤต $t$ ยิ่งใหญ่ขึ้น ช่วง CI จึงต้องถ่างกว้างขึ้น"
+      "explanation": "ยิ่งอยากมั่นใจมากขึ้น (99%) ค่าวิกฤต $t$ ยิ่งใหญ่ขึ้น ช่วง CI จึงต้องถ่างกว้างขึ้น",
+      "questionEn": "If you increase the **Confidence Level from 95% to 99%** (keeping $n$ and $s$ the same), how does the Confidence Interval width change?",
+      "choicesEn": {
+        "A": "Becomes narrower",
+        "B": "**Becomes wider** (to be more confident of capturing $\\mu$)",
+        "C": "Stays the same",
+        "D": "Becomes zero"
+      },
+      "explanationEn": "Higher confidence (99%) requires a larger critical $t$-value, making the CI wider."
     },
     {
       "id": "M3-Q019",
@@ -2171,7 +2343,15 @@
         "D": "`±10.32 g`"
       },
       "correct": "B",
-      "explanation": "$\\text{SE} = 5.0/\\sqrt{25} = 1.0\\text{ g}$; $\\text{ME} = 2.064 \\times 1.0 = \\pm 2.064\\text{ g}$"
+      "explanation": "$\\text{SE} = 5.0/\\sqrt{25} = 1.0\\text{ g}$; $\\text{ME} = 2.064 \\times 1.0 = \\pm 2.064\\text{ g}$",
+      "questionEn": "With sample size $n = 25$ parts, $\\bar{x} = 100.0\\text{ g}$, $s = 5.0\\text{ g}$ (using $t_{0.025, 24} \\approx 2.064$), what is the approximate **Margin of Error (95% CI)**?",
+      "choicesEn": {
+        "A": "`±1.00 g`",
+        "B": "`±2.064 g`",
+        "C": "`±5.00 g`",
+        "D": "`±10.32 g`"
+      },
+      "explanationEn": "$\\text{SE} = 5.0/\\sqrt{25} = 1.0\\text{ g}$; $\\text{ME} = 2.064 \\times 1.0 = \\pm 2.064\\text{ g}$"
     },
     {
       "id": "M3-Q020",
@@ -2187,7 +2367,15 @@
         "D": "ข้อมูลผิดพลาด"
       },
       "correct": "B",
-      "explanation": "หากช่วง 95% CI ของ $(\\mu_B - \\mu_A)$ รวมค่า `0` อยู่ข้างใน แปลว่าผลต่างที่เป็นศูนย์ยังเป็นไปได้ (ไม่ Reject $H_0$)"
+      "explanation": "หากช่วง 95% CI ของ $(\\mu_B - \\mu_A)$ รวมค่า `0` อยู่ข้างใน แปลว่าผลต่างที่เป็นศูนย์ยังเป็นไปได้ (ไม่ Reject $H_0$)",
+      "questionEn": "If the 95% CI for the pull-force difference between MC-B and MC-A is **`[-1.20, +4.50] N`**, what is the preliminary conclusion at $\\alpha = 0.05$?",
+      "choicesEn": {
+        "A": "MC-B is significantly higher than MC-A",
+        "B": "**Cannot conclude a significant difference** because the CI contains `0`",
+        "C": "MC-A is higher than MC-B",
+        "D": "The data is invalid"
+      },
+      "explanationEn": "If the 95% CI for $(\\mu_B - \\mu_A)$ includes `0`, zero difference remains plausible (Fail to Reject $H_0$)."
     },
     {
       "id": "M3-Q021",
@@ -2203,7 +2391,15 @@
         "D": "`n` น้อยเกินกว่าจะสร้าง CI"
       },
       "correct": "B",
-      "explanation": "95% CI กับ Two-sided Hypothesis Test ที่ $\\alpha = 0.05$ ให้ข้อสรุปสอดคล้องกันเสมอ"
+      "explanation": "95% CI กับ Two-sided Hypothesis Test ที่ $\\alpha = 0.05$ ให้ข้อสรุปสอดคล้องกันเสมอ",
+      "questionEn": "From the Workshop `MC-A` example: `95% CI = [118.76, 120.24] N` and the customer Target is `120.00 N`. Which statement is correct?",
+      "choicesEn": {
+        "A": "`120.00 N` is outside the CI, so it differs clearly from target",
+        "B": "**`120.00 N` lies inside the 95% CI, consistent with failing to reject $H_0: \\mu = 120$**",
+        "C": "This interval means every part exceeds 118.76 N",
+        "D": "`n` is too small to build a CI"
+      },
+      "explanationEn": "A 95% CI and a Two-sided Hypothesis Test at $\\alpha = 0.05$ always agree."
     },
     {
       "id": "M3-Q022",
@@ -2219,7 +2415,15 @@
         "D": "100 ชิ้น"
       },
       "correct": "B",
-      "explanation": "$n = (1.96 \\times 0.05 / 0.02)^2 = 4.9^2 = 24.01 \\rightarrow 25$ ชิ้น"
+      "explanation": "$n = (1.96 \\times 0.05 / 0.02)^2 = 4.9^2 = 24.01 \\rightarrow 25$ ชิ้น",
+      "questionEn": "Sample planning: to estimate the mean within Error $E = 0.02\\text{ mm}$ at 95% confidence ($Z = 1.96$) knowing $\\sigma \\approx 0.05\\text{ mm}$, at least how many parts are needed (`n = (1.96 × 0.05 / 0.02)²`)?",
+      "choicesEn": {
+        "A": "10 parts",
+        "B": "25 parts (24.01 → round up to 25)",
+        "C": "49 parts",
+        "D": "100 parts"
+      },
+      "explanationEn": "$n = (1.96 \\times 0.05 / 0.02)^2 = 4.9^2 = 24.01 \\rightarrow 25$ parts"
     },
     {
       "id": "M3-Q023",
@@ -2235,7 +2439,15 @@
         "D": "ลด Measurement Noise"
       },
       "correct": "C",
-      "explanation": "การเพิ่ม Confidence Level ทำให้ช่วง CI *กว้างขึ้น* ไม่ใช่แคบลง"
+      "explanation": "การเพิ่ม Confidence Level ทำให้ช่วง CI *กว้างขึ้น* ไม่ใช่แคบลง",
+      "questionEn": "Which factor **cannot** make a Confidence Interval narrower?",
+      "choicesEn": {
+        "A": "Increasing sample size ($n$)",
+        "B": "Reducing machine variation ($s$)",
+        "C": "**Increasing Confidence Level from 90% to 99%**",
+        "D": "Reducing Measurement Noise"
+      },
+      "explanationEn": "Increasing the Confidence Level makes the CI *wider*, not narrower."
     },
     {
       "id": "M3-Q024",
@@ -2251,7 +2463,15 @@
         "D": "`3.00`"
       },
       "correct": "C",
-      "explanation": "เมื่อ $df \\to \\infty$, $t_{0.025, df} \\to Z_{0.025} = 1.96$"
+      "explanation": "เมื่อ $df \\to \\infty$, $t_{0.025, df} \\to Z_{0.025} = 1.96$",
+      "questionEn": "When sample size $n$ is very large (e.g., $n > 100$), what value does the 95% CI critical value of the $t$-distribution approach?",
+      "choicesEn": {
+        "A": "`1.00`",
+        "B": "`1.645`",
+        "C": "**`1.96`**",
+        "D": "`3.00`"
+      },
+      "explanationEn": "As $df \\to \\infty$, $t_{0.025, df} \\to Z_{0.025} = 1.96$."
     },
     {
       "id": "M3-Q025",
@@ -2267,7 +2487,15 @@
         "D": "ชิ้นงานไม่ผ่าน Spec"
       },
       "correct": "B",
-      "explanation": "$H_0$ คือสถานะเดิม (\"ผู้ต้องหาบริสุทธิ์\") เช่น $\\mu_1 = \\mu_2$ หรือ $\\mu = \\mu_0$"
+      "explanation": "$H_0$ คือสถานะเดิม (\"ผู้ต้องหาบริสุทธิ์\") เช่น $\\mu_1 = \\mu_2$ หรือ $\\mu = \\mu_0$",
+      "questionEn": "In hypothesis testing, what does **$H_0$ (Null Hypothesis)** always represent?",
+      "choicesEn": {
+        "A": "There is a clear difference or change",
+        "B": "**No difference / no change / equal to the standard**",
+        "C": "The machine is definitely broken",
+        "D": "Parts fail Spec"
+      },
+      "explanationEn": "$H_0$ is the baseline status (\"innocent until proven guilty\"), such as $\\mu_1 = \\mu_2$ or $\\mu = \\mu_0$."
     },
     {
       "id": "M3-Q026",
@@ -2283,7 +2511,15 @@
         "D": "ไม่ต้องมี $H_1$"
       },
       "correct": "B",
-      "explanation": "เมื่อทิศทางที่สนใจเจาะจงชัดเจนทางเดียวว่า \"สูงกว่า\" จะใช้ One-sided $H_1$"
+      "explanation": "เมื่อทิศทางที่สนใจเจาะจงชัดเจนทางเดียวว่า \"สูงกว่า\" จะใช้ One-sided $H_1$",
+      "questionEn": "An engineer wants to prove that a new supplier gives **higher** pull force than the current supplier ($\\mu_{\\text{new}} > \\mu_{\\text{old}}$). Which Alternative Hypothesis ($H_1$) should be used?",
+      "choicesEn": {
+        "A": "Two-sided: $\\mu_{\\text{new}} \\ne \\mu_{\\text{old}}$",
+        "B": "One-sided (Right-tailed): $\\mu_{\\text{new}} > \\mu_{\\text{old}}$",
+        "C": "$H_1: \\mu_{\\text{new}} = \\mu_{\\text{old}}$",
+        "D": "No $H_1$ needed"
+      },
+      "explanationEn": "When the direction of interest is specifically one-way (\"higher\"), a One-sided $H_1$ is used."
     },
     {
       "id": "M3-Q027",
@@ -2299,7 +2535,15 @@
         "D": "วัดชิ้นงานด้วยไมโครมิเตอร์"
       },
       "correct": "B",
-      "explanation": "Type I Error คือการตัดสินว่าต่าง/ผิดปกติ ทั้งที่จริงเครื่องจักรไม่ได้เปลี่ยนเลย"
+      "explanation": "Type I Error คือการตัดสินว่าต่าง/ผิดปกติ ทั้งที่จริงเครื่องจักรไม่ได้เปลี่ยนเลย",
+      "questionEn": "What kind of error is **Alpha Risk ($\\alpha$ / Type I Error)**?",
+      "choicesEn": {
+        "A": "Failing to reject $H_0$ when $H_0$ is false",
+        "B": "**Rejecting $H_0$ when $H_0$ is actually true (False Alarm)**",
+        "C": "Increasing Sample Size unnecessarily",
+        "D": "Measuring parts with a micrometer"
+      },
+      "explanationEn": "Type I Error is concluding there is a difference/problem when the machine has not actually changed."
     },
     {
       "id": "M3-Q028",
@@ -2315,7 +2559,15 @@
         "D": "คำนวณ Mean ผิด"
       },
       "correct": "A",
-      "explanation": "Type II Error คือความเสี่ยงที่ปล่อยให้ความแตกต่างจริงหลุดรอดไปโดยจับไม่ได้"
+      "explanation": "Type II Error คือความเสี่ยงที่ปล่อยให้ความแตกต่างจริงหลุดรอดไปโดยจับไม่ได้",
+      "questionEn": "What kind of error is **Beta Risk ($\\beta$ / Type II Error)**?",
+      "choicesEn": {
+        "A": "**Failing to reject $H_0$ when $H_0$ is actually false (Missed Signal / Escape)**",
+        "B": "Rejecting $H_0$ when $H_0$ is true",
+        "C": "Using too low a p-value",
+        "D": "Miscalculating the Mean"
+      },
+      "explanationEn": "Type II Error is the risk of letting a real difference slip by undetected."
     },
     {
       "id": "M3-Q029",
@@ -2331,7 +2583,15 @@
         "D": "$\\alpha / \\beta$"
       },
       "correct": "B",
-      "explanation": "Power = $1 - \\beta$ คือความน่าจะเป็นในการ Reject $H_0$ ได้ถูกต้องเมื่อ $H_1$ เป็นจริง (เป้ามาตรฐาน $\\ge 0.80$)"
+      "explanation": "Power = $1 - \\beta$ คือความน่าจะเป็นในการ Reject $H_0$ ได้ถูกต้องเมื่อ $H_1$ เป็นจริง (เป้ามาตรฐาน $\\ge 0.80$)",
+      "questionEn": "Which formula calculates the **Statistical Power** of a hypothesis test?",
+      "choicesEn": {
+        "A": "$1 - \\alpha$",
+        "B": "**$1 - \\beta$**",
+        "C": "$\\alpha + \\beta$",
+        "D": "$\\alpha / \\beta$"
+      },
+      "explanationEn": "Power = $1 - \\beta$ is the probability of correctly rejecting $H_0$ when $H_1$ is true (standard target $\\ge 0.80$)."
     },
     {
       "id": "M3-Q030",
@@ -2347,7 +2607,15 @@
         "D": "ต้องเพิ่ม $\\alpha$ เป็น 0.10"
       },
       "correct": "B",
-      "explanation": "กฎ: $p = 0.012 < \\alpha = 0.05 \\implies$ Reject $H_0$"
+      "explanation": "กฎ: $p = 0.012 < \\alpha = 0.05 \\implies$ Reject $H_0$",
+      "questionEn": "At significance level $\\alpha = 0.05$, a test gives **`p-value = 0.012`**. What is the correct decision?",
+      "choicesEn": {
+        "A": "Accept $H_0$",
+        "B": "**Reject $H_0$** (statistically significant difference found)",
+        "C": "Fail to Reject $H_0$",
+        "D": "Must raise $\\alpha$ to 0.10"
+      },
+      "explanationEn": "Rule: $p = 0.012 < \\alpha = 0.05 \\implies$ Reject $H_0$."
     },
     {
       "id": "M3-Q031",
@@ -2363,7 +2631,15 @@
         "D": "ยกเลิกการทดสอบ"
       },
       "correct": "B",
-      "explanation": "เราไม่พูดว่า Accept $H_0$ เพราะการไม่เจอหลักฐานความต่าง ไม่ได้แปลว่าเท่ากัน 100% (อาจแค่ $n$ น้อยไป)"
+      "explanation": "เราไม่พูดว่า Accept $H_0$ เพราะการไม่เจอหลักฐานความต่าง ไม่ได้แปลว่าเท่ากัน 100% (อาจแค่ $n$ น้อยไป)",
+      "questionEn": "At $\\alpha = 0.05$, a test gives **`p-value = 0.240`**. Which phrasing is most statistically accurate?",
+      "choicesEn": {
+        "A": "Accept $H_0$ (proven 100% equal)",
+        "B": "**Fail to Reject $H_0$** (sample evidence is insufficient to conclude a difference)",
+        "C": "Reject $H_0$",
+        "D": "Cancel the test"
+      },
+      "explanationEn": "We never say Accept $H_0$, because not finding evidence of a difference does not prove 100% equality ($n$ may simply be too small)."
     },
     {
       "id": "M3-Q032",
@@ -2379,7 +2655,15 @@
         "D": "ไม่เปลี่ยนแปลง"
       },
       "correct": "B",
-      "explanation": "เมื่อ $n$ คงที่ $\\alpha$ และ $\\beta$ จะแลกกัน (Trade-off): ลด False Alarm ย่อมเสี่ยงหลุด (Escape) มากขึ้น"
+      "explanation": "เมื่อ $n$ คงที่ $\\alpha$ และ $\\beta$ จะแลกกัน (Trade-off): ลด False Alarm ย่อมเสี่ยงหลุด (Escape) มากขึ้น",
+      "questionEn": "Holding sample size $n$ fixed, if an engineer lowers $\\alpha$ from `0.05` to `0.01` to prevent False Alarms, what happens to **$\\beta$ Risk and Power**?",
+      "choicesEn": {
+        "A": "$\\beta$ decreases, Power increases",
+        "B": "**$\\beta$ increases, Power decreases**",
+        "C": "Both $\\alpha$ and $\\beta$ decrease together",
+        "D": "No change"
+      },
+      "explanationEn": "With $n$ fixed, $\\alpha$ and $\\beta$ trade off: reducing False Alarms increases the risk of missed defects (Escape)."
     },
     {
       "id": "M3-Q033",
@@ -2395,7 +2679,15 @@
         "D": "ปรับ $\\alpha = 0.50$"
       },
       "correct": "B",
-      "explanation": "การเพิ่มขนาดตัวอย่าง ($n$) หรือลดความคลาดเคลื่อนจากการวัด ทำให้ $\\beta$ ลดลง แต่ $\\alpha$ ยังเป็นค่าที่เรากำหนดเอง"
+      "explanation": "การเพิ่มขนาดตัวอย่าง ($n$) หรือลดความคลาดเคลื่อนจากการวัด ทำให้ $\\beta$ ลดลง แต่ $\\alpha$ ยังเป็นค่าที่เรากำหนดเอง",
+      "questionEn": "Which method reduces $\\beta$ (increases Power) while keeping $\\alpha$ unchanged?",
+      "choicesEn": {
+        "A": "Reduce Sample Size $n$ to 3 parts",
+        "B": "**Increase Sample Size ($n$) or reduce gage Measurement Error**",
+        "C": "Switch to Convenience Sampling",
+        "D": "Set $\\alpha = 0.50$"
+      },
+      "explanationEn": "Increasing sample size ($n$) or reducing measurement error lowers $\\beta$ while $\\alpha$ remains at the chosen level."
     },
     {
       "id": "M3-Q034",
@@ -2411,7 +2703,15 @@
         "D": "Rational Subgroup"
       },
       "correct": "B",
-      "explanation": "Producer's Risk ($\\alpha$) คือความเสี่ยงที่ผู้ผลิตทิ้ง/หยุดงานดีโดยเข้าใจผิดว่าเป็นของเสีย"
+      "explanation": "Producer's Risk ($\\alpha$) คือความเสี่ยงที่ผู้ผลิตทิ้ง/หยุดงานดีโดยเข้าใจผิดว่าเป็นของเสีย",
+      "questionEn": "What term in quality inspection and SPC corresponds to **Type I Error ($\\alpha$)**?",
+      "choicesEn": {
+        "A": "Consumer's Risk (Escape)",
+        "B": "**Producer's Risk (False Alarm)**",
+        "C": "Process Capability",
+        "D": "Rational Subgroup"
+      },
+      "explanationEn": "Producer's Risk ($\\alpha$) is the risk of rejecting or stopping a good process by mistake."
     },
     {
       "id": "M3-Q035",
@@ -2427,7 +2727,15 @@
         "D": "ใช้ Convenience Sampling"
       },
       "correct": "B",
-      "explanation": "ชิ้นส่วนความปลอดภัยห้ามหลุดของเสียไปหาลูกค้าเด็ดขาด จึงต้องควบคุม $\\beta$ Risk ให้ต่ำสุดด้วยการเพิ่ม Power"
+      "explanation": "ชิ้นส่วนความปลอดภัยห้ามหลุดของเสียไปหาลูกค้าเด็ดขาด จึงต้องควบคุม $\\beta$ Risk ให้ต่ำสุดด้วยการเพิ่ม Power",
+      "questionEn": "For a Safety Critical automotive brake part, between False Alarm and Escape, which is more dangerous and which metric must be minimized?",
+      "choicesEn": {
+        "A": "Allow Escape to happen",
+        "B": "**Escape (Type II / $\\beta$) is far more dangerous; maximize Power ($1-\\beta$) and minimize $\\beta$**",
+        "C": "Allow $\\beta = 0.50$",
+        "D": "Use Convenience Sampling"
+      },
+      "explanationEn": "Safety-critical parts must never escape defective to customers, so $\\beta$ Risk must be minimized by raising Power."
     },
     {
       "id": "M3-Q036",
@@ -2443,7 +2751,15 @@
         "D": "ต้องแก้ข้อมูล 3%"
       },
       "correct": "B",
-      "explanation": "นิยามที่แท้จริงของ p-value คือ $P(\\text{Data as extreme or more} \\mid H_0 \\text{ is true})$"
+      "explanation": "นิยามที่แท้จริงของ p-value คือ $P(\\text{Data as extreme or more} \\mid H_0 \\text{ is true})$",
+      "questionEn": "What does **`p-value = 0.03`** mean?",
+      "choicesEn": {
+        "A": "There is a 3% chance $H_0$ is true",
+        "B": "**Assuming $H_0$ is true, there is only a 3% chance of getting sample data this extreme or more extreme**",
+        "C": "There is a 97% chance of defects occurring",
+        "D": "3% of the data must be edited"
+      },
+      "explanationEn": "The true definition of p-value is $P(\\text{Data as extreme or more} \\mid H_0 \\text{ is true})$."
     },
     {
       "id": "M3-Q037",
@@ -2459,7 +2775,15 @@
         "D": "Non-normal Error"
       },
       "correct": "B",
-      "explanation": "ด้วย $n$ มหาศาล ความต่างจิ๋วหลิวจึงได้ `p < 0.05` แต่ผลต่าง `0.003 g` ไม่มีนัยสำคัญต่อ Spec ±0.50 g เลย"
+      "explanation": "ด้วย $n$ มหาศาล ความต่างจิ๋วหลิวจึงได้ `p < 0.05` แต่ผลต่าง `0.003 g` ไม่มีนัยสำคัญต่อ Spec ±0.50 g เลย",
+      "questionEn": "Comparing 2 nozzle designs with a huge sample (`n = 20,000` per group) finds a `0.003 g` weight difference with `p-value = 0.0001`, while the allowable Spec is `±0.50 g`. What is this situation called?",
+      "choicesEn": {
+        "A": "Very Practically Significant",
+        "B": "**Statistically Significant but Not Practically Significant**",
+        "C": "Type II Error",
+        "D": "Non-normal Error"
+      },
+      "explanationEn": "With a massive $n$, a tiny difference yields `p < 0.05`, yet `0.003 g` has no practical impact on a ±0.50 g Spec."
     },
     {
       "id": "M3-Q038",
@@ -2475,7 +2799,15 @@
         "D": "= 5%"
       },
       "correct": "C",
-      "explanation": "อุตสาหกรรมส่วนใหญ่ตั้งเป้า Power อย่างน้อย 80% ($\\beta \\le 0.20$) ในการตรวจจับ Effect Size ที่สนใจ"
+      "explanation": "อุตสาหกรรมส่วนใหญ่ตั้งเป้า Power อย่างน้อย 80% ($\\beta \\le 0.20$) ในการตรวจจับ Effect Size ที่สนใจ",
+      "questionEn": "What is the standard minimum **Statistical Power ($1-\\beta$)** commonly used in factory experiment and sample size design?",
+      "choicesEn": {
+        "A": "≥ 20%",
+        "B": "≥ 50%",
+        "C": "**≥ 80%**",
+        "D": "= 5%"
+      },
+      "explanationEn": "Most industries target at least 80% Power ($\\beta \\le 0.20$) to detect the Effect Size of interest."
     },
     {
       "id": "M3-Q039",
@@ -2491,7 +2823,15 @@
         "D": "ลดจำนวนตัวอย่าง"
       },
       "correct": "A",
-      "explanation": "ความต่างที่ใหญ่ขึ้นแยกออกจาก Noise ได้ง่ายกว่า จึงมี Power สูงขึ้นทันที"
+      "explanation": "ความต่างที่ใหญ่ขึ้นแยกออกจาก Noise ได้ง่ายกว่า จึงมี Power สูงขึ้นทันที",
+      "questionEn": "Which factor makes **Statistical Power higher** more easily when $n$ stays the same?",
+      "choicesEn": {
+        "A": "A larger Effect Size (true difference to detect), e.g., `2σ` instead of `0.3σ`",
+        "B": "Lowering $\\alpha$ to `0.0001`",
+        "C": "Increasing gage $\\sigma$",
+        "D": "Reducing sample size"
+      },
+      "explanationEn": "A larger true difference stands out more clearly from Noise, immediately increasing Power."
     },
     {
       "id": "M3-Q040",
@@ -2507,7 +2847,15 @@
         "D": "-"
       },
       "correct": "A",
-      "explanation": "เป็นหลักจำสั้นๆ ที่ถูกต้องในการเทียบ p-value กับ $\\alpha$"
+      "explanation": "เป็นหลักจำสั้นๆ ที่ถูกต้องในการเทียบ p-value กับ $\\alpha$",
+      "questionEn": "The phrase *\"If the p is low, the Null must go\"* means reject $H_0$ when `p-value < α`.",
+      "choicesEn": {
+        "A": "True",
+        "B": "False",
+        "C": "-",
+        "D": "-"
+      },
+      "explanationEn": "A correct quick mnemonic for comparing p-value against $\\alpha$."
     },
     {
       "id": "M3-Q041",
@@ -2523,7 +2871,15 @@
         "D": "บอกไม่ได้"
       },
       "correct": "B",
-      "explanation": "ค่าสถิติที่ตกเลยจุดวิกฤตย่อมมีพื้นที่หาง (p-value) น้อยกว่า $\\alpha$ เสมอ"
+      "explanation": "ค่าสถิติที่ตกเลยจุดวิกฤตย่อมมีพื้นที่หาง (p-value) น้อยกว่า $\\alpha$ เสมอ",
+      "questionEn": "If the calculated Test Statistic ($\\lvert t \\rvert$) is greater than the critical value ($t_{\\text{crit}}$), how does `p-value` compare to $\\alpha$?",
+      "choicesEn": {
+        "A": "`p-value > α`",
+        "B": "**`p-value < α`** (in the rejection region for $H_0$)",
+        "C": "`p-value = 1.0`",
+        "D": "Cannot be determined"
+      },
+      "explanationEn": "A test statistic beyond the critical point always has a tail area (p-value) smaller than $\\alpha$."
     },
     {
       "id": "M3-Q042",
@@ -2539,7 +2895,15 @@
         "D": "เพราะต้องใช้ Normal เท่านั้น"
       },
       "correct": "B",
-      "explanation": "ความไวของแบบทดสอบ (Power) จะหายไปจนเครื่องเพี้ยนแล้วก็ยังตรวจไม่เจอ"
+      "explanation": "ความไวของแบบทดสอบ (Power) จะหายไปจนเครื่องเพี้ยนแล้วก็ยังตรวจไม่เจอ",
+      "questionEn": "Why should you not set $\\alpha = 0.0001$ for every shop-floor check even though it nearly eliminates False Alarms?",
+      "choicesEn": {
+        "A": "Software does not support it",
+        "B": "It causes **$\\beta$ Risk to surge**, failing to detect real line problems",
+        "C": "The Mean will change",
+        "D": "Only Normal data could be used"
+      },
+      "explanationEn": "Test sensitivity (Power) drops so much that the machine can drift without being detected."
     },
     {
       "id": "M3-Q043",
@@ -2555,7 +2919,15 @@
         "D": "One-Way ANOVA"
       },
       "correct": "A",
-      "explanation": "เทียบค่าเฉลี่ยของ 1 กลุ่มตัวอย่างกับค่าเป้าหมายเดียวใช้ 1-Sample T-Test"
+      "explanation": "เทียบค่าเฉลี่ยของ 1 กลุ่มตัวอย่างกับค่าเป้าหมายเดียวใช้ 1-Sample T-Test",
+      "questionEn": "To compare whether the **mean torque of 1 nutrunner** matches the `25.0 N·m` target (20 parts sampled), which tool should be used?",
+      "choicesEn": {
+        "A": "**1-Sample T-Test**",
+        "B": "2-Sample T-Test",
+        "C": "Paired T-Test",
+        "D": "One-Way ANOVA"
+      },
+      "explanationEn": "Comparing the mean of 1 sample group against a single target uses a 1-Sample T-Test."
     },
     {
       "id": "M3-Q044",
@@ -2571,7 +2943,15 @@
         "D": "Chi-Square"
       },
       "correct": "B",
-      "explanation": "เปรียบเทียบค่าเฉลี่ยของ 2 กลุ่มตัวอย่างที่เป็นอิสระต่อกันใช้ 2-Sample T-Test"
+      "explanation": "เปรียบเทียบค่าเฉลี่ยของ 2 กลุ่มตัวอย่างที่เป็นอิสระต่อกันใช้ 2-Sample T-Test",
+      "questionEn": "To compare the mean strength of **welding wire Lot A (25 parts)** vs **Lot B (25 parts)** that are independent, which tool should be used?",
+      "choicesEn": {
+        "A": "1-Sample T-Test",
+        "B": "**2-Sample T-Test**",
+        "C": "Paired T-Test",
+        "D": "Chi-Square"
+      },
+      "explanationEn": "Comparing the means of 2 independent sample groups uses a 2-Sample T-Test."
     },
     {
       "id": "M3-Q045",
@@ -2587,7 +2967,15 @@
         "D": "ANOVA 3 กลุ่ม"
       },
       "correct": "B",
-      "explanation": "ข้อมูลจับคู่กันบนชิ้นงานเดียวกัน (Before-After) ต้องใช้ Paired T-Test เพื่อตัดความต่างระหว่างชิ้นงานออก"
+      "explanation": "ข้อมูลจับคู่กันบนชิ้นงานเดียวกัน (Before-After) ต้องใช้ Paired T-Test เพื่อตัดความต่างระหว่างชิ้นงานออก",
+      "questionEn": "An engineer marks 15 parts, measures surface smoothness **before baking**, and measures the **same 15 parts** again **after baking**. Which test should be used?",
+      "choicesEn": {
+        "A": "Independent 2-Sample T-Test",
+        "B": "**Paired T-Test**",
+        "C": "1-Sample T-Test against zero without subtracting",
+        "D": "3-group ANOVA"
+      },
+      "explanationEn": "Paired measurements on the same parts (Before-After) require a Paired T-Test to remove part-to-part variation."
     },
     {
       "id": "M3-Q046",
@@ -2603,7 +2991,15 @@
         "D": "Correlation"
       },
       "correct": "B",
-      "explanation": "เทียบค่าเฉลี่ยตั้งแต่ 3 กลุ่มขึ้นไปพร้อมกันต้องใช้ ANOVA เพื่อควบคุม Type I error รวม"
+      "explanation": "เทียบค่าเฉลี่ยตั้งแต่ 3 กลุ่มขึ้นไปพร้อมกันต้องใช้ ANOVA เพื่อควบคุม Type I error รวม",
+      "questionEn": "To compare mean part dimensions across **4 mold cavities (C1, C2, C3, C4)** simultaneously, which tool should be chosen?",
+      "choicesEn": {
+        "A": "Loop 2-Sample T-Test 6 times",
+        "B": "**One-Way ANOVA**",
+        "C": "1-Sample T-Test",
+        "D": "Correlation"
+      },
+      "explanationEn": "Comparing 3 or more group means simultaneously requires ANOVA to control overall Type I error."
     },
     {
       "id": "M3-Q047",
@@ -2619,7 +3015,15 @@
         "D": "0.5%"
       },
       "correct": "C",
-      "explanation": "Family-wise Error Rate = $1 - (1 - 0.05)^6 \\approx 0.2649 = 26.5\\%$"
+      "explanation": "Family-wise Error Rate = $1 - (1 - 0.05)^6 \\approx 0.2649 = 26.5\\%$",
+      "questionEn": "If you force pairwise 2-Sample T-Tests across all 6 pairs of 4 Cavities (each at $\\alpha = 0.05$), what does the overall False Alarm risk jump to (`1 - 0.95⁶`)?",
+      "choicesEn": {
+        "A": "Still 5.0%",
+        "B": "10.0%",
+        "C": "**26.5%**",
+        "D": "0.5%"
+      },
+      "explanationEn": "Family-wise Error Rate = $1 - (1 - 0.05)^6 \\approx 0.2649 = 26.5\\%$."
     },
     {
       "id": "M3-Q048",
@@ -2635,7 +3039,15 @@
         "D": "Binomial และ Poisson"
       },
       "correct": "B",
-      "explanation": "T-test มาตรฐานสมมติว่าข้อมูลใกล้ Normal และ (สำหรับ Pooled) ความแปรปรวนใกล้เคียงกัน"
+      "explanation": "T-test มาตรฐานสมมติว่าข้อมูลใกล้ Normal และ (สำหรับ Pooled) ความแปรปรวนใกล้เคียงกัน",
+      "questionEn": "Before running a Pooled-Variance 2-Sample T-Test, which 2 assumptions should an engineer always verify first?",
+      "choicesEn": {
+        "A": "Pareto and Scatter",
+        "B": "**Normality Test (for each group) and Equal Variance Test (Levene/F-test)**",
+        "C": "Histogram Cliff and CV",
+        "D": "Binomial and Poisson"
+      },
+      "explanationEn": "Standard T-tests assume approximate normality and (for Pooled) comparable variances."
     },
     {
       "id": "M3-Q049",
@@ -2651,7 +3063,15 @@
         "D": "เพิ่ม Target ขึ้น"
       },
       "correct": "B",
-      "explanation": "Welch's T-Test ออกแบบมาสำหรับกรณีความแปรปรวน 2 กลุ่มไม่เท่ากันโดยเฉพาะ"
+      "explanation": "Welch's T-Test ออกแบบมาสำหรับกรณีความแปรปรวน 2 กลุ่มไม่เท่ากันโดยเฉพาะ",
+      "questionEn": "When running an **Equal Variance Test** between Machine X and Machine Y gives `p-value = 0.008` (`< 0.05`), what should you do next?",
+      "choicesEn": {
+        "A": "Never compare these two machines",
+        "B": "Use **Welch's 2-Sample T-Test** (which does not assume equal variances)",
+        "C": "Proceed with Pooled T-Test anyway",
+        "D": "Raise the Target"
+      },
+      "explanationEn": "Welch's T-Test is specifically designed for comparing 2 groups with unequal variances."
     },
     {
       "id": "M3-Q050",
@@ -2667,7 +3087,15 @@
         "D": "$\\text{USL} - \\text{LSL}$"
       },
       "correct": "B",
-      "explanation": "ยิ่งค่าเฉลี่ยระหว่างกลุ่มห่างกันมากเมื่อเทียบกับความแปรปรวนภายในกลุ่ม ค่า $F$ ยิ่งสูงและ `p-value` ยิ่งต่ำ"
+      "explanation": "ยิ่งค่าเฉลี่ยระหว่างกลุ่มห่างกันมากเมื่อเทียบกับความแปรปรวนภายในกลุ่ม ค่า $F$ ยิ่งสูงและ `p-value` ยิ่งต่ำ",
+      "questionEn": "What is the **$F$ statistic ratio in One-Way ANOVA**?",
+      "choicesEn": {
+        "A": "$\\text{Within Variance} / \\text{Between Variance}$",
+        "B": "**$\\text{Between-Group Variance (MS}_{\\text{between}}\\text{)} / \\text{Within-Group Variance (MS}_{\\text{within}}\\text{)}$**",
+        "C": "$\\text{Mean} / \\text{SD}$",
+        "D": "$\\text{USL} - \\text{LSL}$"
+      },
+      "explanationEn": "The farther apart group means are relative to within-group variance, the larger $F$ is and the smaller `p-value` becomes."
     },
     {
       "id": "M3-Q051",
@@ -2683,7 +3111,15 @@
         "D": "ความแปรปรวนทุกเครื่องเป็นศูนย์"
       },
       "correct": "B",
-      "explanation": "ANOVA บอกเพียงว่ามีความต่างโดยรวม ต้องทำ Post-hoc comparison ต่อเพื่อดูรายคู่"
+      "explanation": "ANOVA บอกเพียงว่ามีความต่างโดยรวม ต้องทำ Post-hoc comparison ต่อเพื่อดูรายคู่",
+      "questionEn": "Running **One-Way ANOVA** across 4 machines yields **`p-value = 0.002`**. What is the immediate conclusion?",
+      "choicesEn": {
+        "A": "Every machine differs from every other machine",
+        "B": "**At least 1 pair has different means** (use a Post-hoc test like Tukey to identify which pair)",
+        "C": "Machine 1 is definitely best",
+        "D": "All machines have zero variance"
+      },
+      "explanationEn": "ANOVA only indicates an overall difference; Post-hoc comparisons are needed to test individual pairs."
     },
     {
       "id": "M3-Q052",
@@ -2699,7 +3135,15 @@
         "D": "`+5.650`"
       },
       "correct": "B",
-      "explanation": "$t = (119.50 - 120.00) / 0.353 = -0.50 / 0.353 \\approx -1.415$"
+      "explanation": "$t = (119.50 - 120.00) / 0.353 = -0.50 / 0.353 \\approx -1.415$",
+      "questionEn": "From the 1-Sample T-Test formula: `Mean = 119.50`, `Target = 120.00`, `SE = 0.353`. What is the **$t$** statistic?",
+      "choicesEn": {
+        "A": "`+1.415`",
+        "B": "**`-1.415`**",
+        "C": "`-0.500`",
+        "D": "`+5.650`"
+      },
+      "explanationEn": "$t = (119.50 - 120.00) / 0.353 = -0.50 / 0.353 \\approx -1.415$"
     },
     {
       "id": "M3-Q053",
@@ -2715,7 +3159,15 @@
         "D": "ต้องลด Target ลง"
       },
       "correct": "B",
-      "explanation": "`p = 0.173 >= 0.05` จึงไม่ปฏิเสธสมมติฐานที่ว่าค่าเฉลี่ยเท่ากับ 120.0 N"
+      "explanation": "`p = 0.173 >= 0.05` จึงไม่ปฏิเสธสมมติฐานที่ว่าค่าเฉลี่ยเท่ากับ 120.0 N",
+      "questionEn": "From Workshop `MC-A` (`t = -1.415, p = 0.173`) against Target `120.0 N`, what is the correct conclusion?",
+      "choicesEn": {
+        "A": "Reject $H_0$ — MC-A is clearly below target",
+        "B": "**Fail to Reject $H_0$ — no statistically significant difference from the 120.0 N target**",
+        "C": "Scrap all MC-A parts",
+        "D": "Lower the Target"
+      },
+      "explanationEn": "`p = 0.173 >= 0.05`, so we do not reject the hypothesis that the mean equals 120.0 N."
     },
     {
       "id": "M3-Q054",
@@ -2731,7 +3183,15 @@
         "D": "ต้องเปลี่ยนไปใช้ ANOVA"
       },
       "correct": "B",
-      "explanation": "`p = 0.382 >= 0.05` ไม่ปฏิเสธ $H_0$ ที่ว่าความแปรปรวนเท่ากัน"
+      "explanation": "`p = 0.382 >= 0.05` ไม่ปฏิเสธ $H_0$ ที่ว่าความแปรปรวนเท่ากัน",
+      "questionEn": "From Workshop `MC-A` (`SD = 1.581`) vs `MC-B` (`SD = 1.290`), the Equal Variance test gives `F = 1.501, p = 0.382`. What is the conclusion?",
+      "choicesEn": {
+        "A": "Variances are definitely unequal",
+        "B": "**Variances of both machines are comparable (`p >= 0.05`)**",
+        "C": "MC-A is better than MC-B",
+        "D": "Must switch to ANOVA"
+      },
+      "explanationEn": "`p = 0.382 >= 0.05`, failing to reject $H_0$ of equal variances."
     },
     {
       "id": "M3-Q055",
@@ -2747,7 +3207,15 @@
         "D": "CI คร่อม 0 จึงไม่ต่าง"
       },
       "correct": "B",
-      "explanation": "ค่า p < 0.0001 และ CI เป็นบวกล้วนไม่คร่อม 0 ยืนยันว่า MC-B แข็งแรงกว่าจริง"
+      "explanation": "ค่า p < 0.0001 และ CI เป็นบวกล้วนไม่คร่อม 0 ยืนยันว่า MC-B แข็งแรงกว่าจริง",
+      "questionEn": "From the Workshop 2-Sample T-Test (`MC-B - MC-A`), the difference is `+5.65 N`, `t = 12.383`, `p < 0.0001`, `95% CI = [4.73, 6.57] N`. What does this mean?",
+      "choicesEn": {
+        "A": "Both machines are identical",
+        "B": "**MC-B has significantly higher mean pull force than MC-A (`p < 0.0001`), with a difference between 4.73 and 6.57 N**",
+        "C": "MC-A is higher than MC-B",
+        "D": "The CI includes 0 so they do not differ"
+      },
+      "explanationEn": "p < 0.0001 and a strictly positive CI excluding 0 confirm MC-B is genuinely stronger."
     },
     {
       "id": "M3-Q056",
@@ -2763,7 +3231,15 @@
         "D": "เพิ่ม Sample Size ลดลงเหลือ 3"
       },
       "correct": "A",
-      "explanation": "เมื่อข้อมูลเบ้มากและตัวอย่างเล็ก Non-parametric test (เทียบ Median/Rank) อย่าง Mann-Whitney จะแม่นยำกว่า T-Test"
+      "explanation": "เมื่อข้อมูลเบ้มากและตัวอย่างเล็ก Non-parametric test (เทียบ Median/Rank) อย่าง Mann-Whitney จะแม่นยำกว่า T-Test",
+      "questionEn": "If 2 small groups (`n = 8` per group) are **severely right-skewed (Normality `p < 0.001`)**, which alternative test is appropriate instead of a 2-Sample T-Test?",
+      "choicesEn": {
+        "A": "**Mann-Whitney U Test (Non-parametric)**",
+        "B": "1-Sample Z-Test",
+        "C": "P Chart",
+        "D": "Reduce Sample Size to 3"
+      },
+      "explanationEn": "When data is heavily skewed and samples are small, a Non-parametric test (comparing Medians/Ranks) like Mann-Whitney is more accurate than a T-Test."
     },
     {
       "id": "M3-Q057",
@@ -2779,7 +3255,15 @@
         "D": "เปลี่ยน Attribute เป็น Variable"
       },
       "correct": "B",
-      "explanation": "การจับคู่ชิ้นเดียวกันวัดผลต่างภายในชิ้น ลด Noise จากความแตกต่างระหว่างชิ้นส่วน"
+      "explanation": "การจับคู่ชิ้นเดียวกันวัดผลต่างภายในชิ้น ลด Noise จากความแตกต่างระหว่างชิ้นส่วน",
+      "questionEn": "What is the advantage of using a **Paired T-Test** when the same parts can be measured before and after?",
+      "choicesEn": {
+        "A": "Only 1 part is needed",
+        "B": "**Removes part-to-part variation**, making it faster and more accurate at detecting differences",
+        "C": "No need to check independence of pairs",
+        "D": "Converts Attribute to Variable data"
+      },
+      "explanationEn": "Pairing on the same part measures within-part differences, reducing noise from part-to-part variation."
     },
     {
       "id": "M3-Q058",
@@ -2795,7 +3279,15 @@
         "D": "ไม่มีความเสี่ยงใดๆ"
       },
       "correct": "A",
-      "explanation": "กราฟและ CI ช่วยเผย Outlier, การเบ้, และขนาดผลต่างจริงเทียบกับ Tolerance"
+      "explanation": "กราฟและ CI ช่วยเผย Outlier, การเบ้, และขนาดผลต่างจริงเทียบกับ Tolerance",
+      "questionEn": "An engineer runs a T-test, gets `p = 0.04`, and stops without **checking a Box Plot or 95% CI**. What is the biggest risk of missing?",
+      "choicesEn": {
+        "A": "Missing a single Outlier pulling the mean, or a real difference too small to matter in engineering",
+        "B": "Missing character counts",
+        "C": "Missing mm-to-inch conversion",
+        "D": "No risk at all"
+      },
+      "explanationEn": "Plots and CIs reveal Outliers, skewness, and the actual effect size relative to Tolerance."
     },
     {
       "id": "M3-Q059",
@@ -2811,7 +3303,15 @@
         "D": "`p-value = 0` เสมอ"
       },
       "correct": "B",
-      "explanation": "เมื่อตัวหาร ($\\text{MS}_{\\text{within}}$) ใหญ่ ค่า $F$ จะเล็ก ทำให้แยกความต่างระหว่างกลุ่มได้ยาก"
+      "explanation": "เมื่อตัวหาร ($\\text{MS}_{\\text{within}}$) ใหญ่ ค่า $F$ จะเล็ก ทำให้แยกความต่างระหว่างกลุ่มได้ยาก",
+      "questionEn": "In One-Way ANOVA, if *within-group* variance (Noise) is very high compared to between-group differences, what usually happens to $F$ and p-value?",
+      "choicesEn": {
+        "A": "Very high $F$, very low `p`",
+        "B": "**Low $F$, high `p-value` (fails to detect between-group differences)**",
+        "C": "Negative $F$",
+        "D": "`p-value = 0` always"
+      },
+      "explanationEn": "When the denominator ($\\text{MS}_{\\text{within}}$) is large, $F$ is small, making between-group differences hard to detect."
     },
     {
       "id": "M3-Q060",
@@ -2827,7 +3327,15 @@
         "D": "ต้องเพิ่ม Type I error หรือไม่"
       },
       "correct": "B",
-      "explanation": "T-test ดูแค่ค่าเฉลี่ย แต่ Capability ($C_p/C_{pk}$) ดูทั้งตำแหน่งและความกว้างเทียบ USL/LSL ของลูกค้า"
+      "explanation": "T-test ดูแค่ค่าเฉลี่ย แต่ Capability ($C_p/C_{pk}$) ดูทั้งตำแหน่งและความกว้างเทียบ USL/LSL ของลูกค้า",
+      "questionEn": "After Module 3 confirms Machine B has a higher mean pull force of `125.15 N` than Machine A, what is the key next question in **Module 4 (Process Capability)**?",
+      "choicesEn": {
+        "A": "What color is Machine B?",
+        "B": "**Is Machine B's variation narrow enough for customer Spec (`Cp / Cpk`) and stable enough for SPC?**",
+        "C": "Should we switch to Convenience sampling?",
+        "D": "Should we increase Type I error?"
+      },
+      "explanationEn": "T-tests only check the mean, whereas Capability ($C_p/C_{pk}$) evaluates both centering and spread against customer USL/LSL."
     },
     {
       "id": "M3-Q061",
@@ -2843,7 +3351,15 @@
         "D": "สุ่ม 10 ชิ้นจากแต่ละเครื่องแล้วเก็บเพิ่มเฉพาะเครื่องที่มีปัญหา"
       },
       "correct": "B",
-      "explanation": "Stratified Sampling แบ่งตามเครื่องก่อนแล้วสุ่มตามสัดส่วน (40×0.5 = 20, 40×0.3 = 12, 40×0.2 = 8) ทำให้ไม่มีเครื่องใดถูกกลบและเทียบราย Strata ได้"
+      "explanation": "Stratified Sampling แบ่งตามเครื่องก่อนแล้วสุ่มตามสัดส่วน (40×0.5 = 20, 40×0.3 = 12, 40×0.2 = 8) ทำให้ไม่มีเครื่องใดถูกกลบและเทียบราย Strata ได้",
+      "questionEn": "The same part is produced on 3 machines with production shares of **50% / 30% / 20%**. You need 40 parts that represent all machines and allow per-machine comparison. What should you do?",
+      "choicesEn": {
+        "A": "Pick 40 parts from the machine with the highest output",
+        "B": "Stratify by machine and sample proportionally: **20 / 12 / 8 parts**",
+        "C": "Grab 40 nearby parts together without recording machine",
+        "D": "Sample 10 parts per machine and add more only from the problem machine"
+      },
+      "explanationEn": "Stratified Sampling by machine in proportion (40×0.5 = 20, 40×0.3 = 12, 40×0.2 = 8) prevents masking any machine and enables per-stratum comparison."
     },
     {
       "id": "M3-Q062",
@@ -2859,7 +3375,15 @@
         "D": "เพราะจำนวนตัวอย่างจะน้อยกว่าเสมอ"
       },
       "correct": "C",
-      "explanation": "หากไม่รู้โอกาสในการถูกเลือก ตัวอย่างอาจไม่เป็นตัวแทนของล็อต ผลที่ได้จึงเอนเอียง (AIAG SPC 2nd p.172: haphazard/convenience sampling ทำให้ผล biased)"
+      "explanation": "หากไม่รู้โอกาสในการถูกเลือก ตัวอย่างอาจไม่เป็นตัวแทนของล็อต ผลที่ได้จึงเอนเอียง (AIAG SPC 2nd p.172: haphazard/convenience sampling ทำให้ผล biased)",
+      "questionEn": "Why can results from **Non-probability Sampling** (such as Convenience) not be used for lot-wide SPC statistics?",
+      "choicesEn": {
+        "A": "Because it takes too long to collect data",
+        "B": "Because it requires more expensive gages",
+        "C": "Because each part's selection probability is unknown, making results biased and error unquantifiable",
+        "D": "Because the sample size is always smaller"
+      },
+      "explanationEn": "Without known selection probabilities, the sample may not represent the lot, leading to biased results (AIAG SPC 2nd p.172: haphazard/convenience sampling causes biased results)."
     }
   ],
   "workshops": {
@@ -3186,5 +3710,6 @@
       }
     ]
   },
-  "resourcesMarkdown": "# Module 3 Quick Reference: Formula Cheat Sheet & Glossary\n\nเอกสารสรุปสำหรับปุ่ม **`Resources`** ประจำ Module 3 (Confidence & Hypothesis Testing)\n\n---\n\n## 1. เลือกกลยุทธ์การสุ่มให้ถูกงาน (Sampling Strategy)\n\n- **Simple Random:** ตรวจรับล็อต (IQC) เพื่อให้ทุกชิ้นมีโอกาสเท่ากัน\n- **Stratified:** แบ่งกลุ่มย่อย (Cavity / Shift / Supplier) ก่อนสุ่มเพื่อไม่ให้ปัญหาถูกกลบ\n- **Rational Subgroup:** เก็บชิ้นงานต่อเนื่องในเวลาสั้น (`n = 4–5`) สำหรับ SPC Control Chart\n\n---\n\n## 2. สูตรช่วงความเชื่อมั่นและการวางแผนตัวอย่าง\n\n| หัวข้อ | สูตร | จุดจำสำคัญ |\n|---|---|---|\n| **Confidence Interval ($\\bar{x}$)** | $\\bar{x} \\pm t_{\\alpha/2, \\, n-1}\\left(\\dfrac{s}{\\sqrt{n}}\\right)$ | ใช้ $t$ เมื่อไม่ทราบ $\\sigma$ ประชากร |\n| **Sample Size ($n$)** | $n = \\left(\\dfrac{Z_{\\alpha/2} \\cdot \\sigma}{E}\\right)^2$ | ลด Error ครึ่งหนึ่ง ต้องเพิ่ม $n$ **4 เท่า** |\n\n---\n\n## 3. ตารางความเสี่ยงในการทดสอบสมมติฐาน ($\\alpha, \\beta, \\text{Power}$)\n\n| ความจริง | Fail to Reject $H_0$ | Reject $H_0$ (`p < α`) |\n|---|---|---|\n| **$H_0$ จริง (ไม่ต่าง)** | ถูก ($1 - \\alpha$) | **Type I Error ($\\alpha$): False Alarm** |\n| **$H_0$ เท็จ (ต่างจริง)** | **Type II Error ($\\beta$): Escape / Missed** | **Power ($1 - \\beta \\ge 80\\%$)** |\n\n---\n\n## 4. เลือก Practical Test ให้ถูกโจทย์ (เช็ค Normality `p ≥ 0.05` ก่อนเสมอ!)\n\n| โจทย์หน้างาน | เครื่องมือที่เลือกใช้ | หมายเหตุสำคัญ |\n|---|---|---|\n| เทียบ 1 เครื่อง กับ Target ($\\mu_0$) | **1-Sample T-Test** | $t = (\\bar{x} - \\mu_0) / (s/\\sqrt{n})$ |\n| เทียบ 2 กลุ่มอิสระ (เช่น MC-A vs MC-B) | **2-Sample T-Test** | ถ้า Variance ไม่เท่ากัน (`p < 0.05`) ใช้ **Welch's** |\n| วัดชิ้นงานชุดเดิมซ้ำ (Before vs After / 2 Gage) | **Paired T-Test** | วิเคราะห์ผลต่างรายคู่ $d_i$ |\n| เทียบ $\\ge 3$ กลุ่ม (เช่น 4 Cavities) | **One-Way ANOVA** | ป้องกัน $\\alpha$ Inflation + ตามด้วย Tukey |\n| ข้อมูลเบ้รุนแรง (`Normality p < 0.05`, $n$ เล็ก) | **Non-parametric** | Mann-Whitney (2 กลุ่ม) / Kruskal-Wallis ($\\ge 3$ กลุ่ม) |\n\n---\n\n## 5. อภิธานศัพท์ (Bilingual Glossary)\n\n| Term (EN) | คำศัพท์ / ความหมาย (TH) |\n|---|---|\n| **Rational Subgroup** | กลุ่มตัวอย่างขนาดเล็กที่ผลิตต่อเนื่องในสภาวะเดียวกันเพื่อแยก Special Cause |\n| **Confidence Interval (CI)** | ช่วงประมาณค่าพารามิเตอร์ประชากรที่ระดับความเชื่อมั่นกำหนด (เช่น 95%) |\n| **Margin of Error (ME)** | ครึ่งหนึ่งของความกว้างช่วงความเชื่อมั่น |\n| **Null / Alternative ($H_0 / H_1$)** | สมมติฐานตั้งต้น (ไม่มีผลต่าง) / สมมติฐานแย้ง (มีความต่าง) |\n| **Alpha ($\\alpha$) / Type I Error** | ความเสี่ยงเตือนผิดพลาด (Reject $H_0$ ทั้งที่ $H_0$ เป็นจริง) |\n| **Beta ($\\beta$) / Type II Error** | ความเสี่ยงพลาดไม่เจอปัญหา (Fail to Reject $H_0$ ทั้งที่ $H_0$ เท็จ) |\n| **Statistical Power ($1 - \\beta$)** | ความสามารถในการจับความต่างที่เกิดขึ้นจริง (ตั้งเป้า $\\ge 80\\%$) |\n| **p-value** | ความน่าจะเป็นที่จะพบข้อมูลสุดโต่งเท่านี้หรือมากกว่า หาก $H_0$ เป็นจริง |\n| **ANOVA ($F$-ratio)** | การวิเคราะห์ความแปรปรวนเทียบความต่างระหว่างกลุ่มต่อความแปรปรวนภายในกลุ่ม |\n"
+  "resourcesMarkdown": "# Module 3 Quick Reference: Formula Cheat Sheet & Glossary\n\nเอกสารสรุปสำหรับปุ่ม **`Resources`** ประจำ Module 3 (Confidence & Hypothesis Testing)\n\n---\n\n## 1. เลือกกลยุทธ์การสุ่มให้ถูกงาน (Sampling Strategy)\n\n- **Simple Random:** ตรวจรับล็อต (IQC) เพื่อให้ทุกชิ้นมีโอกาสเท่ากัน\n- **Stratified:** แบ่งกลุ่มย่อย (Cavity / Shift / Supplier) ก่อนสุ่มเพื่อไม่ให้ปัญหาถูกกลบ\n- **Rational Subgroup:** เก็บชิ้นงานต่อเนื่องในเวลาสั้น (`n = 4–5`) สำหรับ SPC Control Chart\n\n---\n\n## 2. สูตรช่วงความเชื่อมั่นและการวางแผนตัวอย่าง\n\n| หัวข้อ | สูตร | จุดจำสำคัญ |\n|---|---|---|\n| **Confidence Interval ($\\bar{x}$)** | $\\bar{x} \\pm t_{\\alpha/2, \\, n-1}\\left(\\dfrac{s}{\\sqrt{n}}\\right)$ | ใช้ $t$ เมื่อไม่ทราบ $\\sigma$ ประชากร |\n| **Sample Size ($n$)** | $n = \\left(\\dfrac{Z_{\\alpha/2} \\cdot \\sigma}{E}\\right)^2$ | ลด Error ครึ่งหนึ่ง ต้องเพิ่ม $n$ **4 เท่า** |\n\n---\n\n## 3. ตารางความเสี่ยงในการทดสอบสมมติฐาน ($\\alpha, \\beta, \\text{Power}$)\n\n| ความจริง | Fail to Reject $H_0$ | Reject $H_0$ (`p < α`) |\n|---|---|---|\n| **$H_0$ จริง (ไม่ต่าง)** | ถูก ($1 - \\alpha$) | **Type I Error ($\\alpha$): False Alarm** |\n| **$H_0$ เท็จ (ต่างจริง)** | **Type II Error ($\\beta$): Escape / Missed** | **Power ($1 - \\beta \\ge 80\\%$)** |\n\n---\n\n## 4. เลือก Practical Test ให้ถูกโจทย์ (เช็ค Normality `p ≥ 0.05` ก่อนเสมอ!)\n\n| โจทย์หน้างาน | เครื่องมือที่เลือกใช้ | หมายเหตุสำคัญ |\n|---|---|---|\n| เทียบ 1 เครื่อง กับ Target ($\\mu_0$) | **1-Sample T-Test** | $t = (\\bar{x} - \\mu_0) / (s/\\sqrt{n})$ |\n| เทียบ 2 กลุ่มอิสระ (เช่น MC-A vs MC-B) | **2-Sample T-Test** | ถ้า Variance ไม่เท่ากัน (`p < 0.05`) ใช้ **Welch's** |\n| วัดชิ้นงานชุดเดิมซ้ำ (Before vs After / 2 Gage) | **Paired T-Test** | วิเคราะห์ผลต่างรายคู่ $d_i$ |\n| เทียบ $\\ge 3$ กลุ่ม (เช่น 4 Cavities) | **One-Way ANOVA** | ป้องกัน $\\alpha$ Inflation + ตามด้วย Tukey |\n| ข้อมูลเบ้รุนแรง (`Normality p < 0.05`, $n$ เล็ก) | **Non-parametric** | Mann-Whitney (2 กลุ่ม) / Kruskal-Wallis ($\\ge 3$ กลุ่ม) |\n\n---\n\n## 5. อภิธานศัพท์ (Bilingual Glossary)\n\n| Term (EN) | คำศัพท์ / ความหมาย (TH) |\n|---|---|\n| **Rational Subgroup** | กลุ่มตัวอย่างขนาดเล็กที่ผลิตต่อเนื่องในสภาวะเดียวกันเพื่อแยก Special Cause |\n| **Confidence Interval (CI)** | ช่วงประมาณค่าพารามิเตอร์ประชากรที่ระดับความเชื่อมั่นกำหนด (เช่น 95%) |\n| **Margin of Error (ME)** | ครึ่งหนึ่งของความกว้างช่วงความเชื่อมั่น |\n| **Null / Alternative ($H_0 / H_1$)** | สมมติฐานตั้งต้น (ไม่มีผลต่าง) / สมมติฐานแย้ง (มีความต่าง) |\n| **Alpha ($\\alpha$) / Type I Error** | ความเสี่ยงเตือนผิดพลาด (Reject $H_0$ ทั้งที่ $H_0$ เป็นจริง) |\n| **Beta ($\\beta$) / Type II Error** | ความเสี่ยงพลาดไม่เจอปัญหา (Fail to Reject $H_0$ ทั้งที่ $H_0$ เท็จ) |\n| **Statistical Power ($1 - \\beta$)** | ความสามารถในการจับความต่างที่เกิดขึ้นจริง (ตั้งเป้า $\\ge 80\\%$) |\n| **p-value** | ความน่าจะเป็นที่จะพบข้อมูลสุดโต่งเท่านี้หรือมากกว่า หาก $H_0$ เป็นจริง |\n| **ANOVA ($F$-ratio)** | การวิเคราะห์ความแปรปรวนเทียบความต่างระหว่างกลุ่มต่อความแปรปรวนภายในกลุ่ม |\n",
+  "resourcesMarkdownEn": "# Module 3 Quick Reference: Formula Cheat Sheet & Glossary\n\nSummary reference for the **`Resources`** button in Module 3 (Confidence & Hypothesis Testing)\n\n---\n\n## 1. Choosing the Right Sampling Strategy\n\n- **Simple Random:** Incoming lot inspection (IQC) so every part has an equal chance.\n- **Stratified:** Divide into subgroups (Cavity / Shift / Supplier) before sampling so issues are not masked.\n- **Rational Subgroup:** Collect consecutive parts in a short time window (`n = 4–5`) for SPC Control Charts.\n\n---\n\n## 2. Confidence Interval & Sample Size Planning Formulas\n\n| Topic | Formula | Key Takeaway |\n|---|---|---|\n| **Confidence Interval ($\\bar{x}$)** | $\\bar{x} \\pm t_{\\alpha/2, \\, n-1}\\left(\\dfrac{s}{\\sqrt{n}}\\right)$ | Use $t$ when population $\\sigma$ is unknown |\n| **Sample Size ($n$)** | $n = \\left(\\dfrac{Z_{\\alpha/2} \\cdot \\sigma}{E}\\right)^2$ | Cutting Error in half requires **4x** $n$ |\n\n---\n\n## 3. Hypothesis Testing Risk Matrix ($\\alpha, \\beta, \\text{Power}$)\n\n| Reality | Fail to Reject $H_0$ | Reject $H_0$ (`p < α`) |\n|---|---|---|\n| **$H_0$ True (No diff)** | Correct ($1 - \\alpha$) | **Type I Error ($\\alpha$): False Alarm** |\n| **$H_0$ False (Real diff)** | **Type II Error ($\\beta$): Escape / Missed** | **Power ($1 - \\beta \\ge 80\\%$)** |\n\n---\n\n## 4. Choosing the Right Practical Test (Always check Normality `p ≥ 0.05` first!)\n\n| Shop-Floor Scenario | Tool to Use | Key Note |\n|---|---|---|\n| Compare 1 machine vs Target ($\\mu_0$) | **1-Sample T-Test** | $t = (\\bar{x} - \\mu_0) / (s/\\sqrt{n})$ |\n| Compare 2 independent groups (e.g., MC-A vs MC-B) | **2-Sample T-Test** | If variances differ (`p < 0.05`), use **Welch's** |\n| Repeat measure on same parts (Before vs After / 2 Gages) | **Paired T-Test** | Analyzes pairwise differences $d_i$ |\n| Compare $\\ge 3$ groups (e.g., 4 Cavities) | **One-Way ANOVA** | Prevents $\\alpha$ inflation + follow with Tukey |\n| Severely skewed data (`Normality p < 0.05`, small $n$) | **Non-parametric** | Mann-Whitney (2 groups) / Kruskal-Wallis ($\\ge 3$ groups) |\n\n---\n\n## 5. Glossary\n\n| Term | Definition |\n|---|---|\n| **Rational Subgroup** | Small sample produced consecutively under uniform conditions to isolate Special Cause variation |\n| **Confidence Interval (CI)** | Estimated range for a population parameter at a specified confidence level (e.g., 95%) |\n| **Margin of Error (ME)** | Half-width of the confidence interval |\n| **Null / Alternative ($H_0 / H_1$)** | Default assumption (no difference) / competing claim (a difference exists) |\n| **Alpha ($\\alpha$) / Type I Error** | False alarm risk (rejecting $H_0$ when $H_0$ is actually true) |\n| **Beta ($\\beta$) / Type II Error** | Escape risk (failing to reject $H_0$ when $H_0$ is actually false) |\n| **Statistical Power ($1 - \\beta$)** | Ability to detect a real difference when it exists (target $\\ge 80\\%$) |\n| **p-value** | Probability of observing data this extreme or more extreme if $H_0$ is true |\n| **ANOVA ($F$-ratio)** | Analysis of variance comparing between-group variation to within-group variation |\n"
 }

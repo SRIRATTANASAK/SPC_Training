@@ -304,6 +304,10 @@ export const ScreenStage: React.FC<Props> = ({ screen, moduleData }) => {
   const [audioLang, setAudioLang] = useState<'th' | 'en'>('th');
   const [captionLang, setCaptionLang] = useState<'th' | 'en'>('th');
   setUiLang(captionLang);
+  useEffect(() => {
+    const activeTitle = captionLang === 'en' ? (screen.titleEn ?? screen.title) : screen.title;
+    document.title = `${screen.screenId} — ${plainTitle(activeTitle)} | SPC Training`;
+  }, [captionLang, screen.screenId, screen.title, screen.titleEn]);
   const L = (th: string, en: string) => (captionLang === 'en' ? en : th);
   const [thaiDuration, setThaiDuration] = useState<number>(() => {
     const m = (screen.voiceover?.duration ?? '').match(/(\d+(?:\.\d+)?)/);
