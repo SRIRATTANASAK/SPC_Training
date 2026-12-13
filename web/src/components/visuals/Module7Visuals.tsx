@@ -5,6 +5,7 @@ import { COLUMN, FONT, NARROW, ResponsiveSvg, STACKED, STACKED_MID, SvgShell } f
 import { AttributeChart } from './kit/AttributeChart';
 import { seeded } from './kit/stats';
 import type { VisualProps } from './Module5Visuals';
+import { uiT } from '../../lib/uiI18n';
 
 // ===========================================================================
 // Module 7 static visuals (M7-VISUALS-2026-12-05, V1–V17), step-ready.
@@ -186,12 +187,12 @@ export const AstM7001LineOverview: React.FC<VisualProps> = ({ caption, step }) =
   const show = (k: number) => step === undefined || step >= k;
   return (
     <SvgFigure caption={caption} teachingData={false} stepCount={3}>
-      <A11yTitle title="สายการผลิต 4 กระบวนการ มีจุดควบคุม SPC และระบบตรวจ LPA ครอบอยู่" />
+      <A11yTitle title={uiT('สายการผลิต 4 กระบวนการ มีจุดควบคุม SPC และระบบตรวจ LPA ครอบอยู่')} />
       {show(1) && (
         <div className="grid grid-cols-2 gap-1.5 sm:grid-cols-4" data-processes="">
           {['Machining', 'Assembly', 'Injection Molding', 'Stamping'].map((p, i) => (
             <div key={p} className="rounded-lg border-2 border-sky-400 bg-sky-50 px-2 py-1.5 text-center text-sm font-bold text-sky-950">
-              <span className="block text-xs font-normal text-sky-800">กระบวนการ {i + 1}</span>
+              <span className="block text-xs font-normal text-sky-800">{uiT('กระบวนการ {0}', i + 1)}</span>
               {p}
             </div>
           ))}
@@ -202,13 +203,13 @@ export const AstM7001LineOverview: React.FC<VisualProps> = ({ caption, step }) =
           <span className="text-lg font-bold text-slate-500" aria-hidden="true">
             ↓
           </span>
-          <div className="rounded-full border-2 border-emerald-500 bg-emerald-50 px-4 py-1 text-sm font-bold text-emerald-950">SPC หน้าไลน์: วัด → พล็อต → ตอบสนอง</div>
+          <div className="rounded-full border-2 border-emerald-500 bg-emerald-50 px-4 py-1 text-sm font-bold text-emerald-950">{uiT('SPC หน้าไลน์: วัด → พล็อต → ตอบสนอง')}</div>
         </div>
       )}
       {show(3) && (
         <div data-lpa="" className="rounded-xl border-2 border-violet-500 bg-violet-50 px-3 py-1.5 text-center text-sm text-violet-950">
           <span aria-hidden="true">🛡 </span>
-          <b>LPA</b> ตรวจซ้ำหลายชั้น ให้ระบบไม่เสื่อม
+          <b>LPA</b> {uiT('ตรวจซ้ำหลายชั้น ให้ระบบไม่เสื่อม')}
         </div>
       )}
     </SvgFigure>
@@ -224,7 +225,7 @@ export const V2_PHASES = [
 ];
 export const AstM7002Roadmap: React.FC<VisualProps> = ({ caption, step }) => (
   <SvgFigure caption={caption} teachingData={false} stepCount={4}>
-    <A11yTitle title="แผนวางระบบ SPC 4 เฟส พร้อมด่านเครื่องมือวัด Gage R&R" />
+    <A11yTitle title={uiT('แผนวางระบบ SPC 4 เฟส พร้อมด่านเครื่องมือวัด Gage R&R')} />
     <div className="space-y-1">
       {V2_PHASES.map(
         (p, i) =>
@@ -237,16 +238,16 @@ export const AstM7002Roadmap: React.FC<VisualProps> = ({ caption, step }) => (
               )}
               <div data-phase={i + 1} className="rounded-lg border-2 border-sky-400 bg-sky-50 px-3 py-1.5 text-sky-950">
                 <div className="text-sm font-bold">{p.title}</div>
-                <div className="text-xs sm:text-sm">{p.line}</div>
+                <div className="text-xs sm:text-sm">{uiT(p.line)}</div>
                 {i === 1 && (
                   <div data-grr-gate="" className="mt-1 space-y-1 rounded border border-slate-300 bg-white px-2 py-1">
-                    <div className="text-xs font-bold text-slate-800 sm:text-sm">ด่านเครื่องมือวัด (%GRR) — ไม่ใช่เกณฑ์ Cp/Cpk</div>
+                    <div className="text-xs font-bold text-slate-800 sm:text-sm">{uiT('ด่านเครื่องมือวัด (%GRR) — ไม่ใช่เกณฑ์ Cp/Cpk')}</div>
                     <div className="flex flex-wrap gap-1 text-xs sm:text-sm">
-                      <span className="rounded bg-slate-100 px-1.5 py-0.5">&lt; 10% ใช้ได้</span>
-                      <span className="rounded bg-slate-100 px-1.5 py-0.5">10–30% ใช้ได้ตามเงื่อนไข</span>
-                      <span className="rounded bg-slate-100 px-1.5 py-0.5">&gt; 30% ยังไม่ควรใช้ตัดสิน</span>
+                      <span className="rounded bg-slate-100 px-1.5 py-0.5">{uiT('< 10% ใช้ได้')}</span>
+                      <span className="rounded bg-slate-100 px-1.5 py-0.5">{uiT('10–30% ใช้ได้ตามเงื่อนไข')}</span>
+                      <span className="rounded bg-slate-100 px-1.5 py-0.5">{uiT('> 30% ยังไม่ควรใช้ตัดสิน')}</span>
                     </div>
-                    <div className="text-xs font-bold text-amber-800 sm:text-sm">เสถียรก่อน แล้วจึง Cp/Cpk</div>
+                    <div className="text-xs font-bold text-amber-800 sm:text-sm">{uiT('เสถียรก่อน แล้วจึง Cp/Cpk')}</div>
                   </div>
                 )}
               </div>
@@ -271,11 +272,13 @@ export const AstM7003CtqFunnel: React.FC<VisualProps> = ({ caption, step }) => {
           const narrow = w < 340;
           const bannerH = narrow ? 40 : 24;
           const yTop = bannerH + 10;
-          const lines = rows.map((i) => wrap(V3_FILTERS[i], Math.floor((w - 2 * (14 + i * 16) - 44) / 6.4)));
+          const lines = rows.map((i) => wrap(uiT(V3_FILTERS[i]), Math.floor((w - 2 * (14 + i * 16) - 44) / 6.4)));
           const rowH = Math.max(44, 18 + 14 * Math.max(...lines.map((l) => l.length)));
-          const banner = narrow ? ['กับดัก: เปิด SPC 40 จุดในเครื่องเดียว', '→ Pencil-Whipping'] : ['กับดัก: เปิด SPC 40 จุดในเครื่องเดียว → Pencil-Whipping'];
+          const banner = narrow
+            ? [uiT('กับดัก: เปิด SPC 40 จุดในเครื่องเดียว'), '→ Pencil-Whipping']
+            : [uiT('กับดัก: เปิด SPC 40 จุดในเครื่องเดียว → Pencil-Whipping')];
           return (
-            <SvgShell w={w} h={yTop + 3 * rowH + 70} title="กรวยคัด CTQ จาก 40 จุดบนแบบเหลือเฉพาะจุดสำคัญ Critical Few ด้วยเกณฑ์ CC SC PFMEA และ Cpk">
+            <SvgShell w={w} h={yTop + 3 * rowH + 70} title={uiT('กรวยคัด CTQ จาก 40 จุดบนแบบเหลือเฉพาะจุดสำคัญ Critical Few ด้วยเกณฑ์ CC SC PFMEA และ Cpk')}>
               {show(1) && (
                 <g data-top="">
                   <rect x={8} y={4} width={w - 16} height={bannerH} rx={4} fill="#fee2e2" stroke="#e11d48" />
@@ -308,7 +311,7 @@ export const AstM7003CtqFunnel: React.FC<VisualProps> = ({ caption, step }) => {
                     Critical Few → SPC
                   </text>
                   <text x={cx} y={yTop + 3 * rowH + 52} textAnchor="middle" fontSize={FONT} fill="#334155">
-                    คัดให้งานวัดคุมได้จริง
+                    {uiT('คัดให้งานวัดคุมได้จริง')}
                   </text>
                 </g>
               )}
@@ -367,12 +370,12 @@ export const AstM7004Sampling: React.FC<VisualProps> = ({ caption, step }) => {
           const pick = (parts: number[], color: string, key: string) =>
             parts.map((p) => <circle key={`${key}${p}`} data-pick={key} data-part={p} cx={sx(p - V4_PART0)} cy={sy(V4_STREAM[p - V4_PART0])} r={4.2} fill={color} stroke="#fff" strokeWidth="1" />);
           return (
-            <SvgShell w={w} h={top + plotH + 70} title="ข้อมูลกระบวนการชุดเดียว 2 วิธีหยิบ หยิบต่อเนื่องชิ้น 101 ถึง 105 เทียบหยิบกระจายทั้งชั่วโมง" data={{ 'r-consecutive': round(v.rCons, 4), 'r-scattered': round(v.rScat, 4) }}>
+            <SvgShell w={w} h={top + plotH + 70} title={uiT('ข้อมูลกระบวนการชุดเดียว 2 วิธีหยิบ หยิบต่อเนื่องชิ้น 101 ถึง 105 เทียบหยิบกระจายทั้งชั่วโมง')} data={{ 'r-consecutive': round(v.rCons, 4), 'r-scattered': round(v.rScat, 4) }}>
               <text x={PAD} y={14} fontSize={FONT} fontWeight={700} fill="#0f172a">
-                ชิ้นงานชุดเดียว 08:00–09:00 (ชิ้น {V4_PART0}–{V4_PART0 + V4_STREAM.length - 1})
+                {uiT('ชิ้นงานชุดเดียว 08:00–09:00 (ชิ้น {0}–{1})', V4_PART0, V4_PART0 + V4_STREAM.length - 1)}
               </text>
               <text x={PAD} y={30} fontSize={FONT} fill="#475569">
-                มีดสึก → ค่าไหลขึ้นช้า ๆ
+                {uiT('มีดสึก → ค่าไหลขึ้นช้า ๆ')}
               </text>
               {show(1) && V4_STREAM.map((val, i) => <circle key={i} cx={sx(i)} cy={sy(val)} r={1.6} fill="#94a3b8" />)}
               {show(2) && pick(V4_CONSEC_PARTS, '#059669', 'c')}
@@ -387,10 +390,10 @@ export const AstM7004Sampling: React.FC<VisualProps> = ({ caption, step }) => {
               {show(2) && (
                 <g data-ranges="">
                   <text x={PAD} y={top + plotH + 38} fontSize={FONT} fontWeight={700} fill="#047857">
-                    ● ต่อเนื่อง 08:00 ชิ้น 101–105: R = {v.rCons.toFixed(4)}
+                    {uiT('● ต่อเนื่อง 08:00 ชิ้น 101–105: R = {0}', v.rCons.toFixed(4))}
                   </text>
                   <text x={PAD} y={top + plotH + 56} fontSize={FONT} fontWeight={700} fill="#be123c">
-                    ● กระจาย 08:10…08:59: R = {v.rScat.toFixed(4)}
+                    {uiT('● กระจาย 08:10…08:59: R = {0}', v.rScat.toFixed(4))}
                   </text>
                 </g>
               )}
@@ -400,12 +403,12 @@ export const AstM7004Sampling: React.FC<VisualProps> = ({ caption, step }) => {
       />
       {show(3) && (
         <div data-containment="" className="space-y-1 rounded-lg border border-slate-300 bg-white px-2 py-1.5">
-          <div className="text-xs font-bold text-slate-900 sm:text-sm">Parts at Risk = Line Speed × Interval / 60 (STN-40 จาก CSV: {v.rate} pcs/hr)</div>
+          <div className="text-xs font-bold text-slate-900 sm:text-sm">{uiT('Parts at Risk = Line Speed × Interval / 60 (STN-40 จาก CSV: {0} pcs/hr)', v.rate)}</div>
           {[
-            { label: 'ทุก 120 นาที', val: v.before, color: 'bg-rose-500' },
-            { label: `ทุก ${STAMPING_NEW_INTERVAL} นาที`, val: v.after, color: 'bg-emerald-600' },
+            { key: '120', label: uiT('ทุก 120 นาที'), val: v.before, color: 'bg-rose-500' },
+            { key: '30', label: uiT('ทุก {0} นาที', STAMPING_NEW_INTERVAL), val: v.after, color: 'bg-emerald-600' },
           ].map((b) => (
-            <div key={b.label} className="flex items-center gap-2 text-xs sm:text-sm">
+            <div key={b.key} className="flex items-center gap-2 text-xs sm:text-sm">
               <span className="w-20 shrink-0">{b.label}</span>
               <div className="h-4 min-w-0 flex-1 rounded bg-slate-100">
                 <div className={`h-4 rounded ${b.color}`} style={{ width: `${(b.val / v.before) * 100}%` }} />
@@ -453,11 +456,13 @@ export const AstM7005Machining: React.FC<VisualProps> = ({ caption, step }) => {
       notes={
         <>
           <p>
-            Shaft OD (n = 5): X̿ = {f3(v.od.xbb)} · R̄ = {f3(v.od.rbar)} · UCL/LCL = X̿ ± A₂R̄ · Trend ขึ้นต่อเนื่อง {v.trend.len} จุด ก่อนเปลี่ยน Insert
+            {uiT('Shaft OD (n = 5): X̿ = {0} · R̄ = {1} · UCL/LCL = X̿ ± A₂R̄ · Trend ขึ้นต่อเนื่อง {2} จุด ก่อนเปลี่ยน Insert', f3(v.od.xbb), f3(v.od.rbar), v.trend.len)}
           </p>
           {show(3) && (
             <p>
-              Ra (n = 5): X̿ = {f3(v.ra.xbb)} · R̄ = {f3(v.ra.rbar)} · LCL ดิบ = X̿ − A₂R̄ = <b>{sgn(v.ra.lclRaw, 3)}</b> &lt; 0 → <b>LCL ไม่ถูกวาด / ไม่ตั้งกฎ &lt; LCL</b> คุมเฉพาะ UCL
+              {uiT('Ra (n = 5): X̿ = {0} · R̄ = {1} · LCL ดิบ = X̿ − A₂R̄ = ', f3(v.ra.xbb), f3(v.ra.rbar))}
+              <b>{sgn(v.ra.lclRaw, 3)}</b> &lt; 0 → <b>{uiT('LCL ไม่ถูกวาด / ไม่ตั้งกฎ < LCL')}</b>
+              {uiT(' คุมเฉพาะ UCL')}
             </p>
           )}
         </>
@@ -468,14 +473,14 @@ export const AstM7005Machining: React.FC<VisualProps> = ({ caption, step }) => {
         render={(w) => (
           <MiniChart
             w={w}
-            title="X bar chart เส้นผ่านศูนย์กลางเพลา ค่าไหลขึ้นตามมีดสึก และหมุดเปลี่ยน Insert"
+            title={uiT('X bar chart เส้นผ่านศูนย์กลางเพลา ค่าไหลขึ้นตามมีดสึก และหมุดเปลี่ยน Insert')}
             points={v.od.xbars}
             cl={v.od.xbb}
             ucl={v.od.ucl}
             lcl={v.od.lclRaw}
             head={['X̄ Chart — Shaft OD (mm)']}
-            markers={show(2) ? [{ slot: V5_INSERT_AT, label: 'เปลี่ยน Insert' }] : []}
-            run={{ from: v.trend.from, to: v.trend.to, label: `Trend ${v.trend.len} จุด` }}
+            markers={show(2) ? [{ slot: V5_INSERT_AT, label: uiT('เปลี่ยน Insert') }] : []}
+            run={{ from: v.trend.from, to: v.trend.to, label: uiT('Trend {0} จุด', v.trend.len) }}
             step={step === undefined ? undefined : step >= 2 ? 3 : 2}
             data={{ chart: 'od-xbar' }}
           />
@@ -486,7 +491,7 @@ export const AstM7005Machining: React.FC<VisualProps> = ({ caption, step }) => {
         render={(w) => (
           <MiniChart
             w={w}
-            title="R chart เส้นผ่านศูนย์กลางเพลา"
+            title={uiT('R chart เส้นผ่านศูนย์กลางเพลา')}
             points={v.od.ranges}
             cl={v.od.rbar}
             ucl={v.od.uclR}
@@ -503,11 +508,11 @@ export const AstM7005Machining: React.FC<VisualProps> = ({ caption, step }) => {
           render={(w) => (
             <MiniChart
               w={w}
-              title="X bar chart ความหยาบผิว Ra คุมเฉพาะ UCL เพราะ LCL ดิบติดลบ"
+              title={uiT('X bar chart ความหยาบผิว Ra คุมเฉพาะ UCL เพราะ LCL ดิบติดลบ')}
               points={v.ra.xbars}
               cl={v.ra.xbb}
               ucl={v.ra.ucl}
-              head={['X̄ Chart — Ra (µm) · UCL เท่านั้น']}
+              head={[uiT('X̄ Chart — Ra (µm) · UCL เท่านั้น')]}
               plotH={80}
               step={sub(step, 3)}
               data={{ chart: 'ra-xbar', 'lcl-raw': round(v.ra.lclRaw, 5) }}
@@ -536,20 +541,20 @@ export const AstM7006Assembly: React.FC<VisualProps> = ({ caption, step }) => {
   const v = v6Numbers();
   const show = (k: number) => step === undefined || step >= k;
   return (
-    <SvgFigure caption={caption} stepCount={3} notes={show(3) && <p>นับจุดบัดกรีเสียเมื่อยอดแผงเปลี่ยน → u Chart (ลิมิตขั้นบันได)</p>}>
+    <SvgFigure caption={caption} stepCount={3} notes={show(3) && <p>{uiT('นับจุดบัดกรีเสียเมื่อยอดแผงเปลี่ยน → u Chart (ลิมิตขั้นบันได)')}</p>}>
       <ResponsiveSvg
         wide={COLUMN}
         render={(w) => (
           <MiniChart
             w={w}
-            title="I chart แรงบิดจาก PLC ทุกชิ้น จุดหลุดหนึ่งจุด interlock หยุดหนึ่งชิ้น"
+            title={uiT('I chart แรงบิดจาก PLC ทุกชิ้น จุดหลุดหนึ่งจุด interlock หยุดหนึ่งชิ้น')}
             points={V6_TORQUE}
             cl={v.xbar}
             ucl={v.ucl}
             lcl={v.lcl}
             decimals={2}
-            head={['I Chart — Torque (N·m) อ่าน 100% จาก PLC']}
-            markers={v.ooc.map((i) => ({ slot: i + 1, label: `interlock กักกัน ${v.containment} ชิ้น` }))}
+            head={[uiT('I Chart — Torque (N·m) อ่าน 100% จาก PLC')]}
+            markers={v.ooc.map((i) => ({ slot: i + 1, label: uiT('interlock กักกัน {0} ชิ้น', v.containment) }))}
             step={step === undefined ? undefined : step >= 1 ? 3 : 0}
             data={{ chart: 'torque-i', ooc: JSON.stringify(v.ooc) }}
           />
@@ -558,15 +563,19 @@ export const AstM7006Assembly: React.FC<VisualProps> = ({ caption, step }) => {
       {show(2) && (
         <div data-smt="" className="flex items-center gap-2 rounded-lg border border-sky-300 bg-sky-50 px-2 py-1.5">
           <svg viewBox="0 0 60 40" className="h-10 w-16 shrink-0" role="img">
-            <title>แผงวงจร 1 แผ่น วัด 16 จุด</title>
+            <title>{uiT('แผงวงจร 1 แผ่น วัด 16 จุด')}</title>
             <rect x="1" y="1" width="58" height="38" rx="3" fill="#166534" />
             {Array.from({ length: 16 }, (_, i) => (
               <circle key={i} cx={8 + (i % 4) * 14} cy={7 + Math.floor(i / 4) * 9} r="2" fill="#fde047" />
             ))}
           </svg>
           <div className="min-w-0 text-xs leading-snug text-sky-950 sm:text-sm">
-            SMT 16 จุด/แผ่น: ① ค่าเฉลี่ยต่อแผ่น → <b>I-MR</b>
-            <br />② ความแปรปรวนภายในแผ่น → <b>chart แยก</b> (ไม่ใช่ subgroup ของ X̄-S)
+            {uiT('SMT 16 จุด/แผ่น: ① ค่าเฉลี่ยต่อแผ่น → ')}
+            <b>I-MR</b>
+            <br />
+            {uiT('② ความแปรปรวนภายในแผ่น → ')}
+            <b>{uiT('chart แยก')}</b>
+            {uiT(' (ไม่ใช่ subgroup ของ X̄-S)')}
           </div>
         </div>
       )}
@@ -596,7 +605,7 @@ export const AstM7007Injection: React.FC<VisualProps> = ({ caption, step }) => {
       stepCount={2}
       notes={
         <p>
-          ข้อมูลชุดเดียวกัน (8 ชม. × 4 cavity × 4 ช็อต): ผสม 1 ช็อต/cavity → R̄ = {f3(mix.rbar)} ลิมิตกว้าง ±{f3(A2[4] * mix.rbar)} · แยก cavity → R̄ = {per.map((p) => f3(p.rbar)).join(' / ')}
+          {uiT('ข้อมูลชุดเดียวกัน (8 ชม. × 4 cavity × 4 ช็อต): ผสม 1 ช็อต/cavity → R̄ = {0} ลิมิตกว้าง ±{1} · แยก cavity → R̄ = {2}', f3(mix.rbar), f3(A2[4] * mix.rbar), per.map((p) => f3(p.rbar)).join(' / '))}
         </p>
       }
     >
@@ -607,13 +616,13 @@ export const AstM7007Injection: React.FC<VisualProps> = ({ caption, step }) => {
           render={(w) => (
             <MiniChart
               w={w}
-              title="ผิด หยิบ cavity 1 ถึง 4 อย่างละชิ้นรวมเป็นกลุ่มเดียว ลิมิตถ่างกว้าง จุดเกาะเส้นกลาง"
+              title={uiT('ผิด หยิบ cavity 1 ถึง 4 อย่างละชิ้นรวมเป็นกลุ่มเดียว ลิมิตถ่างกว้าง จุดเกาะเส้นกลาง')}
               points={mix.xbars}
               cl={mix.xbb}
               ucl={mix.ucl}
               lcl={mix.lclRaw}
-              head={['ผสม Cavity 1–4 เป็น 1 Subgroup (n = 4)']}
-              wrong="ผิด ✕"
+              head={[uiT('ผสม Cavity 1–4 เป็น 1 Subgroup (n = 4)')]}
+              wrong={uiT('ผิด ✕')}
               plotH={80}
               data={{ chart: 'mixed' }}
             />
@@ -630,12 +639,12 @@ export const AstM7007Injection: React.FC<VisualProps> = ({ caption, step }) => {
               render={(w) => (
                 <MiniChart
                   w={w}
-                  title={`ถูก กราฟแยก cavity ${c + 1} กลุ่มละ 4 ช็อตต่อเนื่อง`}
+                  title={uiT('ถูก กราฟแยก cavity {0} กลุ่มละ 4 ช็อตต่อเนื่อง', c + 1)}
                   points={p.xbars}
                   cl={p.xbb}
                   ucl={p.ucl}
                   lcl={p.lclRaw}
-                  head={[`Cavity ${c + 1} — แยกกราฟ (n = 4)`]}
+                  head={[uiT('Cavity {0} — แยกกราฟ (n = 4)', c + 1)]}
                   plotH={70}
                   data={{ chart: `cavity-${c + 1}` }}
                 />
@@ -675,7 +684,10 @@ export const AstM7008Stamping: React.FC<VisualProps> = ({ caption, step }) => {
       notes={
         show(3) && (
           <p>
-            np (n = {V8_NP.n} คงที่): np̄ = {f2(v.npbar)} · UCL = {f2(v.uclNp)} · LCL ดิบ = np̄ − 3√(np̄(1 − p̄)) = <b>{sgn(v.lclNpRaw, 2)}</b> &lt; 0 → ปัดเป็น <b>LCL = 0</b>
+            {uiT('np (n = {0} คงที่): np̄ = {1} · UCL = {2} · LCL ดิบ = np̄ − 3√(np̄(1 − p̄)) = ', V8_NP.n, f2(v.npbar), f2(v.uclNp))}
+            <b>{sgn(v.lclNpRaw, 2)}</b>
+            {uiT(' < 0 → ปัดเป็น ')}
+            <b>LCL = 0</b>
           </p>
         )
       }
@@ -685,15 +697,15 @@ export const AstM7008Stamping: React.FC<VisualProps> = ({ caption, step }) => {
         render={(w) => (
           <MiniChart
             w={w}
-            title="X bar chart มุมพับ หมุดเปลี่ยน coil และค่าอยู่ด้านเดียวของเส้นกลางต่อเนื่อง"
+            title={uiT('X bar chart มุมพับ หมุดเปลี่ยน coil และค่าอยู่ด้านเดียวของเส้นกลางต่อเนื่อง')}
             points={v.bend.xbars}
             cl={v.bend.xbb}
             ucl={v.bend.ucl}
             lcl={v.bend.lclRaw}
             decimals={2}
             head={['X̄ Chart — Bend Angle (°)']}
-            markers={show(2) ? [{ slot: V8_COIL_AT, label: 'เปลี่ยน Coil' }] : []}
-            run={shiftOk && show(2) ? { from: v.run.from, to: v.run.to, label: `Shift ${v.run.len} จุด (กฎ ${V8_SHIFT_RULE})` } : undefined}
+            markers={show(2) ? [{ slot: V8_COIL_AT, label: uiT('เปลี่ยน Coil') }] : []}
+            run={shiftOk && show(2) ? { from: v.run.from, to: v.run.to, label: uiT('Shift {0} จุด (กฎ {1})', v.run.len, V8_SHIFT_RULE) } : undefined}
             step={step === undefined ? undefined : step >= 2 ? 3 : 2}
             data={{ chart: 'bend-xbar', run: v.run.len }}
           />
@@ -705,13 +717,13 @@ export const AstM7008Stamping: React.FC<VisualProps> = ({ caption, step }) => {
           render={(w) => (
             <AttributeChart
               w={w}
-              title={`np chart ครีบคม ตรวจคงที่ ${V8_NP.n} ชิ้น LCL ดิบติดลบจึงปัดเป็นศูนย์`}
+              title={uiT('np chart ครีบคม ตรวจคงที่ {0} ชิ้น LCL ดิบติดลบจึงปัดเป็นศูนย์', V8_NP.n)}
               points={V8_NP.d}
               cl={v.npbar}
               ucl={v.uclNp}
               lclRaw={v.lclNpRaw}
               decimals={2}
-              headLines={[`np Chart — Burr Go/No-Go (n = ${V8_NP.n} คงที่)`]}
+              headLines={[uiT('np Chart — Burr Go/No-Go (n = {0} คงที่)', V8_NP.n)]}
               xLabels={{ 0: '1', 19: '20' }}
               data={{ chart: 'np' }}
             />
@@ -746,7 +758,7 @@ export const AstM7009Wallpaper: React.FC<VisualProps> = ({ caption, step }) => {
         render={(w) => {
           const half = w / 2;
           return (
-            <SvgShell w={w} h={196} title="นาฬิกาเทียบ Wallpaper SPC พล็อตตอน 16:45 กับ Real-time วัดแล้วพล็อตภายใน 1 นาที">
+            <SvgShell w={w} h={196} title={uiT('นาฬิกาเทียบ Wallpaper SPC พล็อตตอน 16:45 กับ Real-time วัดแล้วพล็อตภายใน 1 นาที')}>
               {show(1) && (
                 <g data-wallpaper="">
                   <text x={half / 2} y={16} textAnchor="middle" fontSize={FONT} fontWeight={700} fill="#9f1239">
@@ -754,17 +766,17 @@ export const AstM7009Wallpaper: React.FC<VisualProps> = ({ caption, step }) => {
                   </text>
                   <Clock cx={half / 2} cy={62} r={34} h={16} m={45} color="#e11d48" />
                   <text x={half / 2} y={114} textAnchor="middle" fontSize={FONT} fill="#0f172a">
-                    พล็อตทีเดียว 16:45
+                    {uiT('พล็อตทีเดียว 16:45')}
                   </text>
                 </g>
               )}
               {show(2) && (
                 <g data-drift="">
                   <text x={half / 2} y={134} textAnchor="middle" fontSize={FONT} fill="#9f1239">
-                    เครื่องเพี้ยน 09:00
+                    {uiT('เครื่องเพี้ยน 09:00')}
                   </text>
                   <text x={half / 2} y={150} textAnchor="middle" fontSize={FONT} fill="#9f1239">
-                    → ของเสียทั้งวัน
+                    {uiT('→ ของเสียทั้งวัน')}
                   </text>
                 </g>
               )}
@@ -775,19 +787,19 @@ export const AstM7009Wallpaper: React.FC<VisualProps> = ({ caption, step }) => {
                   </text>
                   <Clock cx={half + half / 2} cy={62} r={34} h={9} m={0} color="#059669" />
                   <text x={half + half / 2} y={114} textAnchor="middle" fontSize={FONT} fill="#0f172a">
-                    09:00 วัดเสร็จ
+                    {uiT('09:00 วัดเสร็จ')}
                   </text>
                   <text x={half + half / 2} y={134} textAnchor="middle" fontSize={FONT} fill="#047857">
-                    พล็อตทันที
+                    {uiT('พล็อตทันที')}
                   </text>
                   <text x={half + half / 2} y={150} textAnchor="middle" fontSize={FONT} fill="#047857">
-                    ภายใน 1 นาที
+                    {uiT('ภายใน 1 นาที')}
                   </text>
                 </g>
               )}
               <line x1={half} x2={half} y1={6} y2={160} stroke="#cbd5e1" />
               <text x={w / 2} y={184} textAnchor="middle" fontSize={FONT} fontWeight={700} fill="#0f172a">
-                วัดเสร็จ → พล็อต → อ่านกฎ ก่อนเดินเครื่องต่อ
+                {uiT('วัดเสร็จ → พล็อต → อ่านกฎ ก่อนเดินเครื่องต่อ')}
               </text>
             </SvgShell>
           );
@@ -803,22 +815,22 @@ export const AstM7010ReactionPlan: React.FC<VisualProps> = ({ caption, step }) =
   const show = (k: number) => step === undefined || step >= k;
   return (
     <SvgFigure caption={caption} teachingData={false} stepCount={2}>
-      <A11yTitle title="เทียบ Reaction Plan แบบแจ้งหัวหน้างาน กับแบบมืออาชีพ 4 ขั้นที่มีเวลาและจำนวนชิ้นชัด" />
+      <A11yTitle title={uiT('เทียบ Reaction Plan แบบแจ้งหัวหน้างาน กับแบบมืออาชีพ 4 ขั้นที่มีเวลาและจำนวนชิ้นชัด')} />
       {show(1) && (
         <div data-card="vague" className="rounded-lg border-2 border-rose-400 bg-rose-50 px-3 py-1.5 text-rose-950">
-          <div className="text-sm font-bold">✕ ใช้ไม่ได้จริง (Vague)</div>
-          <div className="text-xs sm:text-sm">"แจ้งหัวหน้างาน (Notify Supervisor)" · ไม่ระบุจำนวนชิ้น · ปรับ Offset มั่วแม้อยู่ในลิมิต</div>
+          <div className="text-sm font-bold">{uiT('✕ ใช้ไม่ได้จริง (Vague)')}</div>
+          <div className="text-xs sm:text-sm">{uiT('"แจ้งหัวหน้างาน (Notify Supervisor)" · ไม่ระบุจำนวนชิ้น · ปรับ Offset มั่วแม้อยู่ในลิมิต')}</div>
         </div>
       )}
       {show(2) && (
         <div data-card="actionable" className="rounded-lg border-2 border-emerald-500 bg-emerald-50 px-3 py-1.5 text-emerald-950">
-          <div className="text-sm font-bold">✓ ชัดเจน (Actionable & Time-Bound)</div>
+          <div className="text-sm font-bold">{uiT('✓ ชัดเจน (Actionable & Time-Bound)')}</div>
           <ol className="mt-0.5 list-decimal space-y-0.5 pl-5 text-xs sm:text-sm">
             {V10_STEPS.map((s) => (
-              <li key={s}>{s}</li>
+              <li key={s}>{uiT(s)}</li>
             ))}
           </ol>
-          <div className="mt-1 rounded bg-white px-2 py-0.5 text-xs font-bold text-amber-900 sm:text-sm">ห้ามปรับ Offset ใน Common Cause — ปรับเฉพาะเมื่อ OOC พร้อมบันทึก Log</div>
+          <div className="mt-1 rounded bg-white px-2 py-0.5 text-xs font-bold text-amber-900 sm:text-sm">{uiT('ห้ามปรับ Offset ใน Common Cause — ปรับเฉพาะเมื่อ OOC พร้อมบันทึก Log')}</div>
         </div>
       )}
     </SvgFigure>
@@ -832,8 +844,8 @@ export const V11_TIERS = [
   { tier: 'Tier 3 — Quality / Process Engineer', time: '> 60 นาที', act: 'Hold Lot (แนวปฏิบัติ OCAP ไม่ใช่ข้อกำหนดมาตรฐาน) · MRB / 8D' },
 ];
 export const AstM7011Escalation: React.FC<VisualProps> = ({ caption, step }) => (
-  <SvgFigure caption={caption} teachingData={false} stepCount={3} notes={<p>เวลาแต่ละ Tier เป็นตัวอย่างนโยบายโรงงาน ปรับตามกำลังคนได้</p>}>
-    <A11yTitle title="บันไดยกระดับปัญหา 3 ชั้น 0 ถึง 15 นาที 15 ถึง 60 นาที และเกิน 60 นาที" />
+  <SvgFigure caption={caption} teachingData={false} stepCount={3} notes={<p>{uiT('เวลาแต่ละ Tier เป็นตัวอย่างนโยบายโรงงาน ปรับตามกำลังคนได้')}</p>}>
+    <A11yTitle title={uiT('บันไดยกระดับปัญหา 3 ชั้น 0 ถึง 15 นาที 15 ถึง 60 นาที และเกิน 60 นาที')} />
     <div className="flex flex-col-reverse gap-1">
       {V11_TIERS.map(
         (t, i) =>
@@ -841,9 +853,9 @@ export const AstM7011Escalation: React.FC<VisualProps> = ({ caption, step }) => 
             <div key={t.tier} data-tier={i + 1} className={`rounded-lg border-2 px-3 py-1.5 ${['border-sky-400 bg-sky-50 text-sky-950', 'border-amber-400 bg-amber-50 text-amber-950', 'border-rose-400 bg-rose-50 text-rose-950'][i]}`} style={{ marginLeft: `${i * 8}%` }}>
               <div className="flex flex-wrap items-baseline justify-between gap-1">
                 <span className="text-sm font-bold">{t.tier}</span>
-                <span className="rounded bg-white px-1.5 text-xs font-bold sm:text-sm">{t.time}</span>
+                <span className="rounded bg-white px-1.5 text-xs font-bold sm:text-sm">{uiT(t.time)}</span>
               </div>
-              <div className="text-xs sm:text-sm">{t.act}</div>
+              <div className="text-xs sm:text-sm">{uiT(t.act)}</div>
             </div>
           ),
       )}
@@ -867,7 +879,7 @@ export const AstM7012LpaPyramid: React.FC<VisualProps> = ({ caption, step }) => 
           const rowH = 46;
           const cx = w / 2;
           return (
-            <SvgShell w={w} h={3 * rowH + 34} title="ปิรามิด LPA 3 ชั้น หัวหน้างานทุกวัน ผู้จัดการรายสัปดาห์ ผู้บริหารรายเดือน ตรวจจุดละ 5 ถึง 10 นาทีที่ Gemba">
+            <SvgShell w={w} h={3 * rowH + 34} title={uiT('ปิรามิด LPA 3 ชั้น หัวหน้างานทุกวัน ผู้จัดการรายสัปดาห์ ผู้บริหารรายเดือน ตรวจจุดละ 5 ถึง 10 นาทีที่ Gemba')}>
               {V12_LAYERS.map((l, i) => {
                 const k = 3 - i; // reveal from the base (Layer 1) up
                 if (!show(k)) return null;
@@ -880,7 +892,7 @@ export const AstM7012LpaPyramid: React.FC<VisualProps> = ({ caption, step }) => 
                   <g key={l.who} data-layer={3 - i}>
                     <polygon points={`${cx - wT},${yT} ${cx + wT},${yT} ${cx + wB},${yT + rowH - 3} ${cx - wB},${yT + rowH - 3}`} fill={['#ede9fe', '#ddd6fe', '#c4b5fd'][i]} stroke="#6d28d9" />
                     <text x={cx} y={yT + 19} textAnchor="middle" fontSize={FONT} fontWeight={700} fill="#2e1065">
-                      {l.who.split(' — ')[0]} · {l.freq}
+                      {l.who.split(' — ')[0]} · {uiT(l.freq)}
                     </text>
                     <text x={cx} y={yT + 35} textAnchor="middle" fontSize={FONT} fill="#4c1d95">
                       {l.who.split(' — ')[1]}
@@ -889,7 +901,7 @@ export const AstM7012LpaPyramid: React.FC<VisualProps> = ({ caption, step }) => 
                 );
               })}
               <text x={cx} y={3 * rowH + 26} textAnchor="middle" fontSize={FONT} fontWeight={700} fill="#0f172a">
-                ตรวจจุดละ 5–10 นาที ที่หน้างานจริง (Gemba)
+                {uiT('ตรวจจุดละ 5–10 นาที ที่หน้างานจริง (Gemba)')}
               </text>
             </SvgShell>
           );
@@ -910,7 +922,7 @@ export const V13_ITEMS = [
 ];
 export const AstM7013LpaChecklist: React.FC<VisualProps> = ({ caption, step }) => (
   <SvgFigure caption={caption} teachingData={false} stepCount={6}>
-    <A11yTitle title="คลิปบอร์ด 6 ข้อตรวจ LPA สำหรับ SPC" />
+    <A11yTitle title={uiT('คลิปบอร์ด 6 ข้อตรวจ LPA สำหรับ SPC')} />
     <div className="rounded-xl border-4 border-amber-300 bg-amber-50 px-2 pb-2 pt-1">
       <div className="mx-auto mb-1 h-2 w-16 rounded-b bg-slate-500" aria-hidden="true" />
       <ol className="space-y-1">
@@ -925,7 +937,7 @@ export const AstM7013LpaChecklist: React.FC<VisualProps> = ({ caption, step }) =
                   <b>
                     {i + 1}. {t}
                   </b>{' '}
-                  — {q}
+                  — {uiT(q)}
                 </span>
               </li>
             ),
@@ -947,7 +959,7 @@ export const AstM7014ClosedLoop: React.FC<VisualProps> = ({ caption, step }) => 
     const y = (i: number) => 6 + i * (bh + gap);
     const h = y(4) + 6;
     return (
-      <SvgShell w={w} h={h} title="วงจรปิด PFMEA ไป Control Plan ไป SPC ไป LPA และลูกศรป้อนกลับจาก LPA ไป PFMEA และ Control Plan รายไตรมาส" data={{ forward: 3, feedback: show(2) ? 1 : 0 }}>
+      <SvgShell w={w} h={h} title={uiT('วงจรปิด PFMEA ไป Control Plan ไป SPC ไป LPA และลูกศรป้อนกลับจาก LPA ไป PFMEA และ Control Plan รายไตรมาส')} data={{ forward: 3, feedback: show(2) ? 1 : 0 }}>
         <defs>
           <marker id={`m7a-${w}`} markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
             <path d="M0,0 L8,4 L0,8 z" fill="#0369a1" />
@@ -970,10 +982,10 @@ export const AstM7014ClosedLoop: React.FC<VisualProps> = ({ caption, step }) => 
             <path d={`M${x + bw},${y(3) + bh / 2} H${x + bw + 30} V${y(0) + bh / 2 + 6} H${x + bw + 4}`} fill="none" stroke="#7c3aed" strokeWidth="2" strokeDasharray="5 3" markerEnd={`url(#m7b-${w})`} />
             <line x1={x + bw + 30} x2={x + bw + 4} y1={y(1) + bh / 2} y2={y(1) + bh / 2} stroke="#7c3aed" strokeWidth="2" strokeDasharray="5 3" markerEnd={`url(#m7b-${w})`} />
             <text x={x + bw + 36} y={y(2) + 4} fontSize={FONT} fontWeight={700} fill="#6d28d9">
-              ป้อนกลับ
+              {uiT('ป้อนกลับ')}
             </text>
             <text x={x + bw + 36} y={y(2) + 20} fontSize={FONT} fontWeight={700} fill="#6d28d9">
-              รายไตรมาส
+              {uiT('รายไตรมาส')}
             </text>
           </g>
         )}
@@ -981,7 +993,7 @@ export const AstM7014ClosedLoop: React.FC<VisualProps> = ({ caption, step }) => 
     );
   };
   return (
-    <SvgFigure caption={caption} teachingData={false} stepCount={2} notes={<p>ลูกศรป้อนกลับมีเส้นเดียว: LPA ส่งความถี่ OOC กลับไปปรับ PFMEA / Control Plan ทุกไตรมาส</p>}>
+    <SvgFigure caption={caption} teachingData={false} stepCount={2} notes={<p>{uiT('ลูกศรป้อนกลับมีเส้นเดียว: LPA ส่งความถี่ OOC กลับไปปรับ PFMEA / Control Plan ทุกไตรมาส')}</p>}>
       <ResponsiveSvg wide={COLUMN} render={vertical} />
     </SvgFigure>
   );
@@ -1001,9 +1013,9 @@ const nText = (s: Station) => (s.n === 'Varying' ? '20–50 แผง (เปล
 export const AstM7015Dashboard: React.FC<VisualProps> = ({ caption, step }) => {
   const show = (k: number) => step === undefined || step >= k;
   const hl = (id: string) => (show(2) && id === 'STN-20' ? 'ring-2 ring-amber-500' : show(3) && id === 'STN-30' ? 'ring-2 ring-amber-500' : '');
-  const label = 'แดชบอร์ดแผนควบคุม 6 สถานี กราฟ ขนาดตัวอย่าง ช่วงตรวจ ปริมาณกักกัน และธงเตือน';
+  const label = uiT('แดชบอร์ดแผนควบคุม 6 สถานี กราฟ ขนาดตัวอย่าง ช่วงตรวจ ปริมาณกักกัน และธงเตือน');
   return (
-    <SvgFigure caption={caption} mode="stacked" teachingData={false} stepCount={3} notes={<p>Containment = Line_Rate × Interval / 60 คำนวณจาก CSV ตรงกับคอลัมน์ Containment_Max_Pcs ทุกแถว</p>}>
+    <SvgFigure caption={caption} mode="stacked" teachingData={false} stepCount={3} notes={<p>{uiT('Containment = Line_Rate × Interval / 60 คำนวณจาก CSV ตรงกับคอลัมน์ Containment_Max_Pcs ทุกแถว')}</p>}>
       {show(1) && (
         <>
           <div data-mode="table" role="img" aria-label={label} className="hidden md:block">
@@ -1012,7 +1024,7 @@ export const AstM7015Dashboard: React.FC<VisualProps> = ({ caption, step }) => {
                 <tr className="bg-slate-100 text-slate-900">
                   {['Station + CTQ', 'Chart', 'n / ช่วงตรวจ', 'Containment', 'ธง'].map((h) => (
                     <th key={h} className="px-2 py-1.5">
-                      {h}
+                      {uiT(h)}
                     </th>
                   ))}
                 </tr>
@@ -1025,18 +1037,18 @@ export const AstM7015Dashboard: React.FC<VisualProps> = ({ caption, step }) => {
                     </td>
                     <td className="px-2 py-1">{s.chart}</td>
                     <td className="px-2 py-1">
-                      {nText(s)} / {s.interval} นาที
+                      {uiT('{0} / {1} นาที', uiT(nText(s)), s.interval)}
                     </td>
                     <td className="px-2 py-1" data-containment={partsAtRisk(s.rate, s.interval)}>
                       <b>
-                        {fmtInt(partsAtRisk(s.rate, s.interval))} {unitOf(s)}
+                        {fmtInt(partsAtRisk(s.rate, s.interval))} {uiT(unitOf(s))}
                       </b>{' '}
                       <span className="text-slate-600">
                         ({s.rate}×{s.interval}/60)
                       </span>
                     </td>
                     <td className="px-2 py-1">
-                      <span className="rounded bg-amber-100 px-1.5 py-0.5 text-amber-900">{V15_FLAGS[s.id]}</span>
+                      <span className="rounded bg-amber-100 px-1.5 py-0.5 text-amber-900">{uiT(V15_FLAGS[s.id])}</span>
                     </td>
                   </tr>
                 ))}
@@ -1050,13 +1062,13 @@ export const AstM7015Dashboard: React.FC<VisualProps> = ({ caption, step }) => {
                   {s.id} {s.ctq}
                 </div>
                 <div className="text-xs text-slate-800">
-                  {s.chart} · {nText(s)}
+                  {s.chart} · {uiT(nText(s))}
                 </div>
-                <div className="text-xs text-slate-800">ช่วงตรวจ {s.interval} นาที</div>
+                <div className="text-xs text-slate-800">{uiT('ช่วงตรวจ {0} นาที', s.interval)}</div>
                 <div className="text-xs text-slate-800">
-                  Containment <b>{fmtInt(partsAtRisk(s.rate, s.interval))} {unitOf(s)}</b> ({s.rate}×{s.interval}/60)
+                  Containment <b>{fmtInt(partsAtRisk(s.rate, s.interval))} {uiT(unitOf(s))}</b> ({s.rate}×{s.interval}/60)
                 </div>
-                <span className="mt-0.5 inline-block rounded bg-amber-100 px-1.5 py-0.5 text-xs text-amber-900">{V15_FLAGS[s.id]}</span>
+                <span className="mt-0.5 inline-block rounded bg-amber-100 px-1.5 py-0.5 text-xs text-amber-900">{uiT(V15_FLAGS[s.id])}</span>
               </div>
             ))}
           </div>
@@ -1073,10 +1085,10 @@ export const AstM7016Sustain: React.FC<VisualProps> = ({ caption, step }) => {
   const s = stampingReduction();
   return (
     <SvgFigure caption={caption} mode="stacked" teachingData={false} stepCount={2}>
-      <A11yTitle title="สรุปแผนควบคุม 5 ด้าน ครบ 6 จาก 6 สถานีตามบท และตัวอย่างลดปริมาณกักกันจาก 1200 เหลือ 300 ชิ้น" />
+      <A11yTitle title={uiT('สรุปแผนควบคุม 5 ด้าน ครบ 6 จาก 6 สถานีตามบท และตัวอย่างลดปริมาณกักกันจาก 1200 เหลือ 300 ชิ้น')} />
       {show(1) && (
         <div data-checks="" className="space-y-1">
-          <div className="text-sm font-bold text-slate-900">ด้านที่ตรวจในบท — บทระบุว่าครบ 6/6 สถานี (ข้อความในบท ไม่ใช่ผลที่วัด)</div>
+          <div className="text-sm font-bold text-slate-900">{uiT('ด้านที่ตรวจในบท — บทระบุว่าครบ 6/6 สถานี (ข้อความในบท ไม่ใช่ผลที่วัด)')}</div>
           <div className="flex flex-wrap gap-1.5">
             {V16_CHECKS.map((c) => (
               <span key={c} className="rounded-full border border-emerald-500 bg-emerald-50 px-2.5 py-0.5 text-xs font-bold text-emerald-900 sm:text-sm">
@@ -1088,13 +1100,18 @@ export const AstM7016Sustain: React.FC<VisualProps> = ({ caption, step }) => {
       )}
       {show(2) && (
         <div data-reduction={s.cut} className="space-y-1 rounded-lg border border-slate-300 bg-white px-3 py-2">
-          <div className="inline-block rounded bg-amber-100 px-2 py-0.5 text-xs font-bold text-amber-900">ตัวอย่างที่คำนวณจากโจทย์ Workshop Part B</div>
+          <div className="inline-block rounded bg-amber-100 px-2 py-0.5 text-xs font-bold text-amber-900">{uiT('ตัวอย่างที่คำนวณจากโจทย์ Workshop Part B')}</div>
           <div className="text-sm text-slate-900">
-            STN-40 Stamping {s.rate} pcs/hr: ตรวจทุก 120 นาที = <b>{fmtInt(s.before)}</b> ชิ้น → ทุก {STAMPING_NEW_INTERVAL} นาที = <b>{fmtInt(s.after)}</b> ชิ้น (ลด <b>{Math.round(s.cut * 100)}%</b>)
+            {uiT('STN-40 Stamping {0} pcs/hr: ตรวจทุก 120 นาที = ', s.rate)}
+            <b>{fmtInt(s.before)}</b>
+            {uiT(' ชิ้น → ทุก {0} นาที = ', STAMPING_NEW_INTERVAL)}
+            <b>{fmtInt(s.after)}</b>
+            {uiT(' ชิ้น (ลด ')}
+            <b>{Math.round(s.cut * 100)}%</b>)
           </div>
           {[
-            { label: 'ทุก 120 นาที', val: s.before, color: 'bg-rose-500', key: 'before' },
-            { label: `ทุก ${STAMPING_NEW_INTERVAL} นาที`, val: s.after, color: 'bg-emerald-600', key: 'after' },
+            { label: uiT('ทุก 120 นาที'), val: s.before, color: 'bg-rose-500', key: 'before' },
+            { label: uiT('ทุก {0} นาที', STAMPING_NEW_INTERVAL), val: s.after, color: 'bg-emerald-600', key: 'after' },
           ].map((b) => (
             <div key={b.key} className="flex items-center gap-2 text-xs sm:text-sm">
               <span className="w-20 shrink-0">{b.label}</span>
@@ -1116,10 +1133,11 @@ export const AstM7017Bridge: React.FC<VisualProps> = ({ caption, step }) => {
   const show = (k: number) => step === undefined || step >= k;
   return (
     <SvgFigure caption={caption} teachingData={false} stepCount={2}>
-      <A11yTitle title="สะพานจาก Module 7 สู่ Module 8 แก้ปัญหาด้วย OCAP 7 QC Tools 5 Why Fishbone Fault Tree และ PDCA Kaizen DMAIC" />
+      <A11yTitle title={uiT('สะพานจาก Module 7 สู่ Module 8 แก้ปัญหาด้วย OCAP 7 QC Tools 5 Why Fishbone Fault Tree และ PDCA Kaizen DMAIC')} />
       {show(1) && (
         <div data-m7="" className="rounded-lg border-2 border-sky-400 bg-sky-50 px-3 py-1.5 text-sm text-sky-950">
-          <b>Module 7:</b> ระบบ SPC บนสายการผลิตจับสัญญาณ OOC ได้แล้ว
+          <b>Module 7:</b>
+          {uiT(' ระบบ SPC บนสายการผลิตจับสัญญาณ OOC ได้แล้ว')}
         </div>
       )}
       {show(2) && (
@@ -1132,7 +1150,7 @@ export const AstM7017Bridge: React.FC<VisualProps> = ({ caption, step }) => {
             <div className="mt-1 grid grid-cols-1 gap-1 sm:grid-cols-2">
               {V17_TOOLS.map((t) => (
                 <span key={t} className="rounded bg-white px-2 py-0.5 text-xs font-bold sm:text-sm">
-                  {t}
+                  {uiT(t)}
                 </span>
               ))}
             </div>
