@@ -620,8 +620,8 @@
         "audioId": "AUD-M9L4-S05",
         "audioFile": "/audio/module-09/AUD-M9L4-S05.mp3",
         "duration": "12 sec",
-        "displayScriptTh": "สำหรับงานตรวจด้วยสายตา Pass/Fail เราใช้ Attribute MSA (`Kappa`) โดยต้องได้ `Kappa >= 0.75` และมี Visual Boundary Samples เป็นตัวเทียบมาตรฐาน",
-        "ttsCleanTh": "สำหรับงานตรวจด้วยสายตา พาส เฟล เราใช้ แอตทริบิวต์ เอ็มเอสเอ แคปป้า โดยต้องได้ แคปป้า มากกว่าหรือเท่ากับ 0.75 และมี วิชวล บาวน์ดารี แซมเพิลส์ เป็นตัวเทียบมาตรฐาน",
+        "displayScriptTh": "สำหรับงานตรวจด้วยสายตา Pass/Fail เราใช้ Attribute MSA (`Kappa`) โดยต้องได้ `Kappa >= 0.75` เตรียมชิ้นงาน `50` ชิ้น พร้อมคำตัดสินอ้างอิง และให้ตรวจโดยไม่รู้คำตัดสินนั้น และมี Visual Boundary Samples เป็นตัวเทียบมาตรฐาน",
+        "ttsCleanTh": "สำหรับงานตรวจด้วยสายตา พาส เฟล เราใช้ แอตทริบิวต์ เอ็มเอสเอ แคปป้า โดยต้องได้ แคปป้า มากกว่าหรือเท่ากับ 0.75 เตรียมชิ้นงาน ห้าสิบชิ้น พร้อมคำตัดสินอ้างอิง และให้ตรวจโดยไม่รู้คำตัดสินนั้น และมี วิชวล บาวน์ดารี แซมเพิลส์ เป็นตัวเทียบมาตรฐาน",
         "enReference": "For visual pass/fail inspections, use Attribute MSA Kappa, targeting at least 0.75 supported by visual boundary samples."
       },
       "prevScreenId": "M9L4-S04",
