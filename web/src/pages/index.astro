@@ -166,7 +166,7 @@ const totalCurriculumScreens = CURRICULUM_MODULES.reduce((sum, m) => sum + m.scr
               Curriculum Hub • 10 Modules ({totalCurriculumScreens} Screens)
             </span>
             <span class="inline-block rounded-full bg-emerald-900/60 px-3 py-1 text-xs font-bold text-emerald-700 border border-emerald-700/70">
-              Module 1–10 พร้อมเรียน
+              Module 1–10 พร้อมเรียน · Ready
             </span>
           </div>
           <h1 class="text-2xl sm:text-3xl font-extrabold leading-tight">
@@ -181,14 +181,14 @@ const totalCurriculumScreens = CURRICULUM_MODULES.reduce((sum, m) => sum + m.scr
               href={withBase('/module-01/M1L1-S01')}
               class="rounded-xl bg-sky-600 px-4 py-2.5 text-xs sm:text-sm font-extrabold text-white hover:bg-sky-500 transition shadow-lg"
             >
-              เข้าเรียน Module 1 (M1L1-S01)
+              เข้าเรียน · Start Module 1 (M1L1-S01)
             </a>
             <a
               id="hero-m2-btn"
               href={withBase('/module-02/M2L1-S01')}
               class="rounded-xl bg-amber-500 px-4 py-2.5 text-xs sm:text-sm font-extrabold text-slate-950 hover:bg-amber-400 transition shadow-lg"
             >
-              เข้าเรียน Module 2 (M2L1-S01)
+              เข้าเรียน · Start Module 2 (M2L1-S01)
             </a>
           </div>
         </div>
@@ -207,9 +207,11 @@ const totalCurriculumScreens = CURRICULUM_MODULES.reduce((sum, m) => sum + m.scr
         <div class="flex flex-wrap items-center justify-between gap-2">
           <h2 class="text-base sm:text-lg font-extrabold text-slate-900">
             โครงสร้างหลักสูตรทั้งหมด (10 Modules • {totalCurriculumScreens} Screens)
+            <span class="block text-sm font-normal text-slate-500">Full Course Structure (10 Modules • {totalCurriculumScreens} Screens)</span>
           </h2>
           <span class="text-xs text-slate-500">
             คลิกที่การ์ดโมดูลเพื่อเริ่มเรียนหรือทำแบบทดสอบท้ายโมดูล
+            <span class="block text-xs text-slate-500">Click a module card to start learning or take the end-of-module exam</span>
           </span>
         </div>
 
@@ -268,7 +270,7 @@ const totalCurriculumScreens = CURRICULUM_MODULES.reduce((sum, m) => sum + m.scr
                   <div class="mt-4 space-y-2.5 pt-3 border-t border-slate-200">
                     <div class="space-y-1">
                       <div class="flex items-center justify-between text-[11px] text-slate-700">
-                        <span data-progress-label={mod.id}>ความคืบหน้า: 0/{mod.screens} หน้าจอ</span>
+                        <span data-progress-label={mod.id}>ความคืบหน้า: 0/{mod.screens} หน้าจอ</span><span class="text-slate-400"> · Progress</span>
                         <span data-exam-label={mod.id} class="font-semibold text-amber-700"></span>
                       </div>
                       <div class="h-1.5 w-full overflow-hidden rounded-full bg-slate-100">
@@ -288,17 +290,18 @@ const totalCurriculumScreens = CURRICULUM_MODULES.reduce((sum, m) => sum + m.scr
                       >
                         เริ่มเรียน ({mod.startScreen})
                       </a>
+                      <span class="self-center text-[11px] text-slate-500">Start</span>
                       <a
                         href={withBase(`/${mod.slug}/${mod.examScreen}`)}
                         class="rounded-lg border border-slate-300 bg-slate-100 px-3 py-2 text-center text-xs font-bold text-slate-800 hover:bg-slate-200 transition"
                       >
-                        สอบ EXAM-{mod.id}
+                        สอบ · Exam EXAM-{mod.id}
                       </a>
                     </div>
                   </div>
                 ) : (
                   <div class="mt-4 pt-3 border-t border-slate-200/70 flex items-center justify-between text-[11px] text-slate-500">
-                    <span>เนื้อหาและคลังข้อสอบ 60 ข้อพร้อมแล้ว</span>
+                    <span>เนื้อหาและคลังข้อสอบ 60 ข้อพร้อมแล้ว · Content &amp; 60-question bank ready</span>
                     <span class="font-semibold text-slate-500">Phase B2 Roadmap</span>
                   </div>
                 )}
