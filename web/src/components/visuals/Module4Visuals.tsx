@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useId } from 'react';
+import { uiT } from '../../lib/uiI18n';
 import { FONT, SvgShell } from './kit/ResponsiveSvg';
 import { withBars } from './kit/SvgFigure';
 import { WorkshopAnimation, type WorkshopRow } from './WorkshopAnimation';
@@ -8,7 +9,7 @@ export const AstM4001StableVsCapable: React.FC = () => (
   <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
     <div className="rounded-xl border border-amber-500/40 bg-amber-50/60 dark:bg-amber-950/20 p-4">
       <div className="text-xs font-semibold uppercase tracking-wide text-amber-700 dark:text-amber-700 mb-2">
-        Stable แต่ Not Capable
+        {uiT('Stable แต่ Not Capable')}
       </div>
       <svg viewBox="0 0 280 140" className="w-full h-36">
         <line x1="20" y1="20" x2="260" y2="20" stroke="#ef4444" strokeWidth="1.5" strokeDasharray="4 3" />
@@ -17,15 +18,15 @@ export const AstM4001StableVsCapable: React.FC = () => (
         <text x="24" y="132" fontSize="9" fill="#ef4444">LSL</text>
         <path d="M 30 70 Q 80 5 140 5 T 250 70" fill="none" stroke="#f59e0b" strokeWidth="2.5" />
         <path d="M 30 70 Q 80 135 140 135 T 250 70" fill="none" stroke="#f59e0b" strokeWidth="2.5" />
-        <text x="140" y="74" textAnchor="middle" fontSize="11" fontWeight="bold" fill="#b45309">VOP กว้างเกิน VOC</text>
+        <text x="140" y="74" textAnchor="middle" fontSize="11" fontWeight="bold" fill="#b45309">{uiT('VOP กว้างเกิน VOC')}</text>
       </svg>
       <p className="text-xs text-slate-600 dark:text-slate-700 mt-1">
-        กระบวนการนิ่ง (In Control) แต่ความแปรปรวนกว้างเกินสเปก จึงยังมีของเสียหลุดออกนอก USL/LSL
+        {uiT('กระบวนการนิ่ง (In Control) แต่ความแปรปรวนกว้างเกินสเปก จึงยังมีของเสียหลุดออกนอก USL/LSL')}
       </p>
     </div>
     <div className="rounded-xl border border-emerald-500/40 bg-emerald-50/60 dark:bg-emerald-950/20 p-4">
       <div className="text-xs font-semibold uppercase tracking-wide text-emerald-700 dark:text-emerald-700 mb-2">
-        Stable และ Capable
+        {uiT('Stable และ Capable')}
       </div>
       <svg viewBox="0 0 280 140" className="w-full h-36">
         <line x1="20" y1="20" x2="260" y2="20" stroke="#ef4444" strokeWidth="1.5" strokeDasharray="4 3" />
@@ -34,10 +35,10 @@ export const AstM4001StableVsCapable: React.FC = () => (
         <text x="24" y="132" fontSize="9" fill="#ef4444">LSL</text>
         <path d="M 70 70 Q 105 32 140 32 T 210 70" fill="none" stroke="#10b981" strokeWidth="2.5" />
         <path d="M 70 70 Q 105 108 140 108 T 210 70" fill="none" stroke="#10b981" strokeWidth="2.5" />
-        <text x="140" y="74" textAnchor="middle" fontSize="11" fontWeight="bold" fill="#047857">VOP อยู่สบายใน VOC</text>
+        <text x="140" y="74" textAnchor="middle" fontSize="11" fontWeight="bold" fill="#047857">{uiT('VOP อยู่สบายใน VOC')}</text>
       </svg>
       <p className="text-xs text-slate-600 dark:text-slate-700 mt-1">
-        กระบวนการนิ่งและแคบพอ ชิ้นงานทั้งหมดอยู่ภายในขอบเขตสเปกอย่างปลอดภัย
+        {uiT('กระบวนการนิ่งและแคบพอ ชิ้นงานทั้งหมดอยู่ภายในขอบเขตสเปกอย่างปลอดภัย')}
       </p>
     </div>
   </div>
@@ -47,7 +48,7 @@ export const AstM4001StableVsCapable: React.FC = () => (
 export const AstM4003VopCurve: React.FC = () => (
   <div className="rounded-xl border border-sky-500/30 bg-slate-50 dark:bg-slate-900/60 p-4">
     <div className="text-sm font-semibold text-sky-700 dark:text-sky-700 mb-2">
-      Voice of Process (VOP): เสียงจากกระบวนการจริง (±3σ = 6σ)
+      {uiT('Voice of Process (VOP): เสียงจากกระบวนการจริง (±3σ = 6σ)')}
     </div>
     <svg viewBox="0 0 360 130" className="w-full h-36">
       <line x1="30" y1="105" x2="330" y2="105" stroke="#64748b" strokeWidth="1.5" />
@@ -59,7 +60,7 @@ export const AstM4003VopCurve: React.FC = () => (
       <line x1="295" y1="100" x2="295" y2="110" stroke="#0f172a" strokeWidth="1.5" />
       <text x="295" y="122" textAnchor="middle" fontSize="9" fill="#475569">+3σ</text>
       <line x1="65" y1="90" x2="295" y2="90" stroke="#0369a1" strokeWidth="1.5" />
-      <text x="180" y="85" textAnchor="middle" fontSize="10" fontWeight="bold" fill="#0369a1">ความกว้างธรรมชาติ = 6σ (99.73%)</text>
+      <text x="180" y="85" textAnchor="middle" fontSize="10" fontWeight="bold" fill="#0369a1">{uiT('ความกว้างธรรมชาติ = 6σ (99.73%)')}</text>
     </svg>
   </div>
 );
@@ -68,7 +69,7 @@ export const AstM4003VopCurve: React.FC = () => (
 export const AstM4004VocSpec: React.FC = () => (
   <div className="rounded-xl border border-rose-500/30 bg-slate-50 dark:bg-slate-900/60 p-4">
     <div className="text-sm font-semibold text-rose-700 dark:text-rose-700 mb-2">
-      Voice of Customer (VOC): ขอบเขตที่ลูกค้ายอมรับได้ (LSL – Target – USL)
+      {uiT('Voice of Customer (VOC): ขอบเขตที่ลูกค้ายอมรับได้ (LSL – Target – USL)')}
     </div>
     <svg viewBox="0 0 360 110" className="w-full h-28">
       <rect x="70" y="25" width="220" height="50" rx="6" fill="rgba(16,185,129,0.12)" stroke="#10b981" strokeWidth="1.5" />
@@ -87,20 +88,20 @@ export const AstM4004VocSpec: React.FC = () => (
 export const AstM4005QuadrantMatrix: React.FC = () => (
   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
     <div className="rounded-xl border border-emerald-500/40 bg-emerald-50/70 dark:bg-emerald-950/30 p-3">
-      <div className="font-bold text-emerald-700 dark:text-emerald-700 text-sm">1. Stable + Capable (เป้าหมาย)</div>
-      <p className="text-xs text-slate-600 dark:text-slate-700 mt-1">นิ่งและเข้าสเปก — คุมด้วย SPC ปกติ</p>
+      <div className="font-bold text-emerald-700 dark:text-emerald-700 text-sm">{uiT('1. Stable + Capable (เป้าหมาย)')}</div>
+      <p className="text-xs text-slate-600 dark:text-slate-700 mt-1">{uiT('นิ่งและเข้าสเปก — คุมด้วย SPC ปกติ')}</p>
     </div>
     <div className="rounded-xl border border-amber-500/40 bg-amber-50/70 dark:bg-amber-950/30 p-3">
       <div className="font-bold text-amber-700 dark:text-amber-700 text-sm">2. Stable + Incapable</div>
-      <p className="text-xs text-slate-600 dark:text-slate-700 mt-1">นิ่งแต่สเปกแคบกว่า 6σ — ต้องลด Variation หรือปรับ Center</p>
+      <p className="text-xs text-slate-600 dark:text-slate-700 mt-1">{uiT('นิ่งแต่สเปกแคบกว่า 6σ — ต้องลด Variation หรือปรับ Center')}</p>
     </div>
     <div className="rounded-xl border border-orange-500/40 bg-orange-50/70 dark:bg-orange-950/30 p-3">
       <div className="font-bold text-orange-700 dark:text-orange-700 text-sm">3. Unstable + Capable</div>
-      <p className="text-xs text-slate-600 dark:text-slate-700 mt-1">ยังเข้าสเปกแต่แกว่งไม่นิ่ง — ต้องกำจัด Special Cause ก่อน</p>
+      <p className="text-xs text-slate-600 dark:text-slate-700 mt-1">{uiT('ยังเข้าสเปกแต่แกว่งไม่นิ่ง — ต้องกำจัด Special Cause ก่อน')}</p>
     </div>
     <div className="rounded-xl border border-rose-500/40 bg-rose-50/70 dark:bg-rose-950/30 p-3">
-      <div className="font-bold text-rose-700 dark:text-rose-700 text-sm">4. Unstable + Incapable (วิกฤต)</div>
-      <p className="text-xs text-slate-600 dark:text-slate-700 mt-1">ทั้งไม่นิ่งและหลุดสเปก — หยุดและ Containment ทันที</p>
+      <div className="font-bold text-rose-700 dark:text-rose-700 text-sm">{uiT('4. Unstable + Incapable (วิกฤต)')}</div>
+      <p className="text-xs text-slate-600 dark:text-slate-700 mt-1">{uiT('ทั้งไม่นิ่งและหลุดสเปก — หยุดและ Containment ทันที')}</p>
     </div>
   </div>
 );
@@ -111,15 +112,15 @@ export const AstM4008CpGraphic: React.FC = () => {
   return (
     <div className="rounded-xl border border-indigo-500/30 bg-slate-50 dark:bg-slate-900/60 p-4">
       <div className="text-sm font-semibold text-indigo-700 dark:text-indigo-700 mb-2">
-        Cp = (USL − LSL) / 6σ̂ — วัดเฉพาะ "ความกว้าง" (ไม่สนจุดกึ่งกลาง)
+        {uiT('Cp = (USL − LSL) / 6σ̂ — วัดเฉพาะ "ความกว้าง" (ไม่สนจุดกึ่งกลาง)')}
       </div>
       <svg
         viewBox="0 0 360 160"
         className="w-full h-auto"
         role="img"
-        aria-label="กราฟ Cp: ความกว้างสเปก VOC (USL − LSL) เทียบความกว้างกระบวนการ VOP (6σ̂)"
+        aria-label={uiT('กราฟ Cp: ความกว้างสเปก VOC (USL − LSL) เทียบความกว้างกระบวนการ VOP (6σ̂)')}
       >
-        <title>กราฟ Cp: ความกว้างสเปก VOC (USL − LSL) เทียบความกว้างกระบวนการ VOP (6σ̂)</title>
+        <title>{uiT('กราฟ Cp: ความกว้างสเปก VOC (USL − LSL) เทียบความกว้างกระบวนการ VOP (6σ̂)')}</title>
         <defs>
           <marker id={`arrowRed-${uid}`} markerWidth="6" markerHeight="6" refX="3" refY="3" orient="auto">
             <path d="M 0 0 L 6 3 L 0 6 z" fill="#ef4444" />
@@ -143,7 +144,7 @@ export const AstM4008CpGraphic: React.FC = () => {
           markerStart={`url(#arrowRed-${uid})`}
           markerEnd={`url(#arrowRed-${uid})`}
         />
-        <text x="180" y="22" textAnchor="middle" fontSize="15" fill="#ef4444">VOC = USL − LSL (ความกว้างสเปก · ตัวตั้ง)</text>
+        <text x="180" y="22" textAnchor="middle" fontSize="15" fill="#ef4444">{uiT('VOC = USL − LSL (ความกว้างสเปก · ตัวตั้ง)')}</text>
         <line
           x1="70"
           y1="100"
@@ -155,22 +156,22 @@ export const AstM4008CpGraphic: React.FC = () => {
           markerEnd={`url(#arrowPurple-${uid})`}
         />
         <text x="180" y="118" textAnchor="middle" fontSize="15" fill="#4f46e5">VOP = 6σ̂</text>
-        <text x="180" y="145" textAnchor="middle" fontSize="15" fill="#4f46e5">(ความกว้างกระบวนการ · ตัวหาร)</text>
+        <text x="180" y="145" textAnchor="middle" fontSize="15" fill="#4f46e5">{uiT('(ความกว้างกระบวนการ · ตัวหาร)')}</text>
       </svg>
       <ul className="mt-3 space-y-1.5 text-[13px] leading-snug text-slate-700 dark:text-slate-700">
         <li>
-          <span className="inline-block h-0.5 w-5 align-middle bg-[#ef4444] mr-1.5" aria-hidden="true" /> เส้นแดงตั้ง = ขอบสเปก LSL / USL (ขอบเขตที่ลูกค้ายอมรับ)
+          <span className="inline-block h-0.5 w-5 align-middle bg-[#ef4444] mr-1.5" aria-hidden="true" /> {uiT('เส้นแดงตั้ง = ขอบสเปก LSL / USL (ขอบเขตที่ลูกค้ายอมรับ)')}
         </li>
         <li>
-          <span className="inline-block h-0.5 w-5 align-middle bg-[#ef4444] mr-1.5" aria-hidden="true" /> เส้นแดงนอน = VOC = USL − LSL → ความกว้างสเปก (ตัวตั้ง)
+          <span className="inline-block h-0.5 w-5 align-middle bg-[#ef4444] mr-1.5" aria-hidden="true" /> {uiT('เส้นแดงนอน = VOC = USL − LSL → ความกว้างสเปก (ตัวตั้ง)')}
         </li>
         <li>
-          <span className="inline-block h-0.5 w-5 align-middle bg-[#4f46e5] mr-1.5" aria-hidden="true" /> เส้นโค้งม่วง = การกระจายตัวจริงของข้อมูลจากกระบวนการ
+          <span className="inline-block h-0.5 w-5 align-middle bg-[#4f46e5] mr-1.5" aria-hidden="true" /> {uiT('เส้นโค้งม่วง = การกระจายตัวจริงของข้อมูลจากกระบวนการ')}
         </li>
         <li>
-          <span className="inline-block h-0.5 w-5 align-middle bg-[#4f46e5] mr-1.5" aria-hidden="true" /> เส้นม่วงนอน = VOP = 6σ̂ → ความกว้างกระบวนการ (ตัวหาร)
+          <span className="inline-block h-0.5 w-5 align-middle bg-[#4f46e5] mr-1.5" aria-hidden="true" /> {uiT('เส้นม่วงนอน = VOP = 6σ̂ → ความกว้างกระบวนการ (ตัวหาร)')}
         </li>
-        <li className="pt-0.5 font-semibold text-indigo-700 dark:text-indigo-700">Cp = แดง ÷ ม่วง — ถ้าสเปกกว้างกว่ากระบวนการ Cp จะมากกว่า 1</li>
+        <li className="pt-0.5 font-semibold text-indigo-700 dark:text-indigo-700">{uiT('Cp = แดง ÷ ม่วง — ถ้าสเปกกว้างกว่ากระบวนการ Cp จะมากกว่า 1')}</li>
       </ul>
     </div>
   );
@@ -191,7 +192,7 @@ export const AstM4009CpkInteractive: React.FC = () => {
     <div className="rounded-xl border border-sky-500/40 bg-slate-50 dark:bg-slate-900/70 p-4 space-y-3">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div className="text-sm font-bold text-sky-700 dark:text-sky-700">
-          จำลองผลของการเลื่อนจุดกึ่งกลาง (Off-Center) ต่อค่า Cpk
+          {uiT('จำลองผลของการเลื่อนจุดกึ่งกลาง (Off-Center) ต่อค่า Cpk')}
         </div>
         <span className={`px-2.5 py-0.5 rounded-full text-xs font-bold ${cpk >= 1.67 ? 'bg-emerald-100 text-emerald-800' : cpk >= 1.0 ? 'bg-amber-100 text-amber-800' : 'bg-rose-100 text-rose-800'}`}>
           Cpk = {cpk.toFixed(2)}
@@ -210,7 +211,7 @@ export const AstM4009CpkInteractive: React.FC = () => {
       </svg>
       <div className="flex items-center gap-3">
         <label className="text-xs font-medium text-slate-700 dark:text-slate-700 whitespace-nowrap">
-          ค่าเฉลี่ย X̄ = {mean.toFixed(2)}
+          {uiT('ค่าเฉลี่ย X̄ = {0}', mean.toFixed(2))}
         </label>
         <input
           type="range"
@@ -224,11 +225,11 @@ export const AstM4009CpkInteractive: React.FC = () => {
       </div>
       <div className="grid grid-cols-3 gap-2 text-center text-xs">
         <div className="p-2 rounded bg-white dark:bg-slate-100 border border-slate-200 dark:border-slate-300">
-          <div className="text-slate-500">Cpl (ฝั่งซ้าย)</div>
+          <div className="text-slate-500">{uiT('Cpl (ฝั่งซ้าย)')}</div>
           <div className="font-bold text-slate-800 dark:text-slate-900">{cpl.toFixed(2)}</div>
         </div>
         <div className="p-2 rounded bg-white dark:bg-slate-100 border border-slate-200 dark:border-slate-300">
-          <div className="text-slate-500">Cpu (ฝั่งขวา)</div>
+          <div className="text-slate-500">{uiT('Cpu (ฝั่งขวา)')}</div>
           <div className="font-bold text-slate-800 dark:text-slate-900">{cpu.toFixed(2)}</div>
         </div>
         <div className="p-2 rounded bg-sky-50 dark:bg-sky-950/50 border border-sky-300 dark:border-sky-300">
@@ -253,10 +254,10 @@ const SigmaExample: React.FC<{ kind: 'within' | 'overall'; shift: boolean }> = (
   const bottom = Math.max(...ys);
   return (
     <svg viewBox="0 0 300 158" className="block h-auto w-full" role="img" data-example={kind}>
-      <title>{kind === 'within' ? 'ตัวอย่าง σ within: วัดความกว้างภายในแต่ละกลุ่มย่อย แล้วเฉลี่ย' : 'ตัวอย่าง s overall: วัดความกว้างของข้อมูลทุกจุดรวมกัน รวมการเลื่อนระหว่างกลุ่ม'}</title>
+      <title>{uiT(kind === 'within' ? 'ตัวอย่าง σ within: วัดความกว้างภายในแต่ละกลุ่มย่อย แล้วเฉลี่ย' : 'ตัวอย่าง s overall: วัดความกว้างของข้อมูลทุกจุดรวมกัน รวมการเลื่อนระหว่างกลุ่ม')}</title>
       <line x1="14" y1="132" x2="286" y2="132" stroke="#94a3b8" />
       {xs.map((x, i) => (
-        <text key={x} x={x} y="146" textAnchor="middle" fontSize="12" fill="#475569">กลุ่ม {i + 1}</text>
+        <text key={x} x={x} y="146" textAnchor="middle" fontSize="12" fill="#475569">{uiT('กลุ่ม {0}', i + 1)}</text>
       ))}
       {kind === 'within'
         ? xs.map((x, gi) => {
@@ -284,7 +285,7 @@ const SigmaExample: React.FC<{ kind: 'within' | 'overall'; shift: boolean }> = (
         <circle key={i} cx={d.x} cy={d.y} r="4" fill={kind === 'within' ? '#0ea5e9' : '#f43f5e'} stroke="#fff" strokeWidth="1" />
       ))}
       <text x="150" y="14" textAnchor="middle" fontSize="12" fontWeight="700" fill={kind === 'within' ? '#0369a1' : '#be123c'}>
-        {kind === 'within' ? 'วัดความกว้างภายในแต่ละกลุ่ม แล้วเฉลี่ย' : 'วัดความกว้างของทุกจุดรวมกัน'}
+        {uiT(kind === 'within' ? 'วัดความกว้างภายในแต่ละกลุ่ม แล้วเฉลี่ย' : 'วัดความกว้างของทุกจุดรวมกัน')}
       </text>
     </svg>
   );
@@ -296,35 +297,35 @@ export const AstM4010SigmaWithinVsOverall: React.FC<{ notes?: [React.ReactNode, 
     <div className="space-y-3 rounded-xl border-2 border-amber-500/60 bg-amber-50/40 p-3 dark:bg-amber-950/20" data-asset-m4-010>
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div className="text-sm font-bold text-amber-800 dark:text-amber-700">
-          จุดที่ Engineer มักงง: σ̂_within (R̄/d2) vs s_overall (รวมทุกจุด)
+          {uiT('จุดที่ Engineer มักงง: σ̂_within (R̄/d2) vs s_overall (รวมทุกจุด)')}
         </div>
         <button
           type="button"
-          aria-label="สลับตัวอย่างข้อมูล: มีหรือไม่มี Shift ระหว่างกลุ่มย่อย"
+          aria-label={uiT('สลับตัวอย่างข้อมูล: มีหรือไม่มี Shift ระหว่างกลุ่มย่อย')}
           onClick={() => setHasShift(!hasShift)}
           className="rounded-lg bg-amber-600 px-3 py-1 text-xs font-semibold text-white transition hover:bg-amber-700"
         >
-          {hasShift ? 'จำลอง: มี Shift ระหว่างกลุ่ม' : 'จำลอง: ไม่มี Shift (นิ่ง)'}
+          {uiT(hasShift ? 'จำลอง: มี Shift ระหว่างกลุ่ม' : 'จำลอง: ไม่มี Shift (นิ่ง)')}
         </button>
       </div>
       <div className="grid grid-cols-1 gap-3 text-xs md:grid-cols-2 sm:text-sm">
         <div className="min-w-0 rounded-lg border border-sky-300 bg-white p-3 dark:border-sky-300 dark:bg-white">
-          <div className="mb-1 font-bold text-sky-700 dark:text-sky-700">1. σ̂_within = R̄ / d₂ (ใช้คำนวณ Cp, Cpk)</div>
+          <div className="mb-1 font-bold text-sky-700 dark:text-sky-700">{uiT('1. σ̂_within = R̄ / d₂ (ใช้คำนวณ Cp, Cpk)')}</div>
           <div className="mx-auto max-w-sm"><SigmaExample kind="within" shift={hasShift} /></div>
           <p className="text-slate-600 dark:text-slate-700">
-            วัดความแปรปรวน <strong>"ภายในแต่ละกลุ่มย่อย"</strong> เท่านั้น จึงสะท้อนศักยภาพที่ดีที่สุดของเครื่องจักร
+            {uiT('วัดความแปรปรวน')} <strong>{uiT('"ภายในแต่ละกลุ่มย่อย"')}</strong> {uiT('เท่านั้น จึงสะท้อนศักยภาพที่ดีที่สุดของเครื่องจักร')}
           </p>
-          <div className="mt-2 font-mono font-bold text-sky-700 dark:text-sky-700">σ̂_within ≈ 0.050 (คงที่แม้กลุ่มย่อยจะเลื่อน)</div>
+          <div className="mt-2 font-mono font-bold text-sky-700 dark:text-sky-700">{uiT('σ̂_within ≈ 0.050 (คงที่แม้กลุ่มย่อยจะเลื่อน)')}</div>
           {notes?.[0] && <div className="mt-2 rounded-md border border-sky-200 bg-sky-50 p-2 text-slate-700" data-note="within">{notes[0]}</div>}
         </div>
         <div className="min-w-0 rounded-lg border border-rose-300 bg-white p-3 dark:border-rose-300 dark:bg-white">
-          <div className="mb-1 font-bold text-rose-700 dark:text-rose-700">2. s_overall = SD ของข้อมูลดิบทั้งหมด (ใช้คำนวณ Pp, Ppk)</div>
+          <div className="mb-1 font-bold text-rose-700 dark:text-rose-700">{uiT('2. s_overall = SD ของข้อมูลดิบทั้งหมด (ใช้คำนวณ Pp, Ppk)')}</div>
           <div className="mx-auto max-w-sm"><SigmaExample kind="overall" shift={hasShift} /></div>
           <p className="text-slate-600 dark:text-slate-700">
-            รวมความแปรปรวน <strong>"ภายในกลุ่ม + ระหว่างกลุ่ม (Shift/Drift)"</strong> ที่ลูกค้าได้รับจริง
+            {uiT('รวมความแปรปรวน')} <strong>{uiT('"ภายในกลุ่ม + ระหว่างกลุ่ม (Shift/Drift)"')}</strong> {uiT('ที่ลูกค้าได้รับจริง')}
           </p>
           <div className="mt-2 font-mono font-bold text-rose-700 dark:text-rose-700">
-            {hasShift ? 's_overall ≈ 0.095 (ใหญ่ขึ้นเพราะมี Shift!)' : 's_overall ≈ 0.052 (ใกล้เคียง σ̂_within)'}
+            {uiT(hasShift ? 's_overall ≈ 0.095 (ใหญ่ขึ้นเพราะมี Shift!)' : 's_overall ≈ 0.052 (ใกล้เคียง σ̂_within)')}
           </div>
           {notes?.[1] && <div className="mt-2 rounded-md border border-rose-200 bg-rose-50 p-2 text-slate-700" data-note="overall">{notes[1]}</div>}
         </div>
@@ -342,7 +343,7 @@ const bell = (cx: number, sd: number, h: number, base: number, x0 = 6, x1 = 294)
 const CaseSvg: React.FC<{ kind: 'same' | 'drift' | 'offcenter' }> = ({ kind }) => (
   <svg viewBox="0 0 300 150" className="block h-auto w-full" role="img" data-case={kind}>
     <title>
-      {kind === 'same' ? 'ตัวอย่าง Cpk ใกล้เคียง Ppk: เส้นโค้งภายในกลุ่มและรวมทุกจุดกว้างเท่ากัน' : kind === 'drift' ? 'ตัวอย่าง Cpk มากกว่า Ppk: ค่าเฉลี่ยของกลุ่มเลื่อนไปมา ทำให้โค้งรวมกว้างกว่าโค้งภายในกลุ่ม' : 'ตัวอย่าง Cp มากกว่า Cpk: โค้งแคบแต่ค่าเฉลี่ยเบี้ยวเข้าใกล้ USL'}
+      {uiT(kind === 'same' ? 'ตัวอย่าง Cpk ใกล้เคียง Ppk: เส้นโค้งภายในกลุ่มและรวมทุกจุดกว้างเท่ากัน' : kind === 'drift' ? 'ตัวอย่าง Cpk มากกว่า Ppk: ค่าเฉลี่ยของกลุ่มเลื่อนไปมา ทำให้โค้งรวมกว้างกว่าโค้งภายในกลุ่ม' : 'ตัวอย่าง Cp มากกว่า Cpk: โค้งแคบแต่ค่าเฉลี่ยเบี้ยวเข้าใกล้ USL')}
     </title>
     <line x1="6" y1="104" x2="294" y2="104" stroke="#94a3b8" />
     <line x1="30" y1="14" x2="30" y2="104" stroke="#ef4444" strokeWidth="2" />
@@ -363,18 +364,18 @@ const CaseSvg: React.FC<{ kind: 'same' | 'drift' | 'offcenter' }> = ({ kind }) =
           <polyline key={c} points={bell(c, 22, 66, 104)} fill="none" stroke="#0284c7" strokeWidth="2" opacity="0.75" />
         ))}
         <polyline points={bell(150, 52, 54, 104)} fill="rgba(244,63,94,0.12)" stroke="#e11d48" strokeWidth="2.5" strokeDasharray="5 3" />
-        <text x="150" y="30" textAnchor="middle" fontSize="12" fontWeight="700" fill="#0369a1">within แคบ (กลุ่มเลื่อน)</text>
-        <text x="150" y="136" textAnchor="middle" fontSize="12" fill="#be123c">overall กว้าง → Ppk ต่ำ</text>
+        <text x="150" y="30" textAnchor="middle" fontSize="12" fontWeight="700" fill="#0369a1">{uiT('within แคบ (กลุ่มเลื่อน)')}</text>
+        <text x="150" y="136" textAnchor="middle" fontSize="12" fill="#be123c">{uiT('overall กว้าง → Ppk ต่ำ')}</text>
       </>
     )}
     {kind === 'offcenter' && (
       <>
         <polyline points={bell(228, 18, 72, 104)} fill="rgba(245,158,11,0.22)" stroke="#d97706" strokeWidth="2.5" />
         <line x1="150" x2="150" y1="22" y2="104" stroke="#64748b" strokeDasharray="3 3" />
-        <text x="150" y="18" textAnchor="middle" fontSize="12" fill="#475569">กึ่งกลางสเปก</text>
+        <text x="150" y="18" textAnchor="middle" fontSize="12" fill="#475569">{uiT('กึ่งกลางสเปก')}</text>
         <line x1="150" x2="228" y1="86" y2="86" stroke="#d97706" strokeWidth="2" />
-        <text x="172" y="78" textAnchor="middle" fontSize="12" fontWeight="700" fill="#b45309">เบี้ยว</text>
-        <text x="150" y="136" textAnchor="middle" fontSize="12" fill="#b45309">Cp 2.00 แต่ Cpk 0.67</text>
+        <text x="172" y="78" textAnchor="middle" fontSize="12" fontWeight="700" fill="#b45309">{uiT('เบี้ยว')}</text>
+        <text x="150" y="136" textAnchor="middle" fontSize="12" fill="#b45309">{uiT('Cp 2.00 แต่ Cpk 0.67')}</text>
       </>
     )}
   </svg>
@@ -382,28 +383,28 @@ const CaseSvg: React.FC<{ kind: 'same' | 'drift' | 'offcenter' }> = ({ kind }) =
 export const AstM4011PpPpkDiagnosis: React.FC = () => (
   <div className="space-y-3 rounded-xl border border-indigo-500/40 bg-slate-50 p-3 dark:bg-slate-900/70" data-asset-m4-011>
     <div className="rounded-lg bg-indigo-600 px-3 py-2 text-xs font-semibold text-white sm:text-sm">
-      ข้อกำหนดโรงงาน: Cpk หมายถึง Cpk(AIAG) [ใช้ σ̂_within] ส่วน Ppk หมายถึง Cpk(JEDEC) [ใช้ s_overall]
+      {uiT('ข้อกำหนดโรงงาน: Cpk หมายถึง Cpk(AIAG) [ใช้ σ̂_within] ส่วน Ppk หมายถึง Cpk(JEDEC) [ใช้ s_overall]')}
     </div>
     <div className="grid grid-cols-1 gap-3 text-xs sm:grid-cols-2 lg:grid-cols-3 sm:text-sm">
       <div className="min-w-0 rounded-lg border-2 border-emerald-400 bg-white p-3 dark:bg-slate-100">
-        <div className="font-bold text-emerald-700 dark:text-emerald-700">กรณี Cpk ≈ Ppk</div>
+        <div className="font-bold text-emerald-700 dark:text-emerald-700">{uiT('กรณี Cpk ≈ Ppk')}</div>
         <CaseSvg kind="same" />
         <p className="mt-1 text-slate-600 dark:text-slate-700">
-          กระบวนการเสถียร ไม่มี Shift/Drift ระหว่างกลุ่มย่อย — ใช้ Cpk(AIAG) รายงานได้มั่นใจ
+          {uiT('กระบวนการเสถียร ไม่มี Shift/Drift ระหว่างกลุ่มย่อย — ใช้ Cpk(AIAG) รายงานได้มั่นใจ')}
         </p>
       </div>
       <div className="min-w-0 rounded-lg border-2 border-rose-400 bg-white p-3 dark:bg-slate-100">
-        <div className="font-bold text-rose-700 dark:text-rose-700">กรณี Cpk &gt;&gt; Ppk</div>
+        <div className="font-bold text-rose-700 dark:text-rose-700">{uiT('กรณี Cpk >> Ppk')}</div>
         <CaseSvg kind="drift" />
         <p className="mt-1 text-slate-600 dark:text-slate-700">
-          เครื่องจักรดี (Cpk สูง) แต่มี Shift/Drift ระหว่างล็อตหรือกะ (Ppk ต่ำ) — ต้องแก้ Special Cause ก่อน!
+          {uiT('เครื่องจักรดี (Cpk สูง) แต่มี Shift/Drift ระหว่างล็อตหรือกะ (Ppk ต่ำ) — ต้องแก้ Special Cause ก่อน!')}
         </p>
       </div>
       <div className="min-w-0 rounded-lg border-2 border-amber-400 bg-white p-3 sm:col-span-2 lg:col-span-1 dark:bg-slate-100">
-        <div className="font-bold text-amber-700 dark:text-amber-700">กรณี Cp &gt;&gt; Cpk</div>
+        <div className="font-bold text-amber-700 dark:text-amber-700">{uiT('กรณี Cp >> Cpk')}</div>
         <CaseSvg kind="offcenter" />
         <p className="mt-1 text-slate-600 dark:text-slate-700">
-          Cp 2.00 แต่ Cpk 0.67 — ความกว้างผ่าน แต่จุดกึ่งกลางเบี้ยว ต้องจัด Center กระบวนการก่อน
+          {uiT('Cp 2.00 แต่ Cpk 0.67 — ความกว้างผ่าน แต่จุดกึ่งกลางเบี้ยว ต้องจัด Center กระบวนการก่อน')}
         </p>
       </div>
     </div>
@@ -442,7 +443,7 @@ export const AstM4013WorkedAnimation: React.FC = () => {
     <div className="rounded-xl border border-emerald-500/40 bg-slate-50 dark:bg-slate-900/70 p-4 space-y-3">
       <div className="flex items-center justify-between">
         <span className="text-sm font-bold text-emerald-700 dark:text-emerald-700">
-          แอนิเมชันการคำนวณทีละขั้นตอน (n = 5, d₂ = 2.326)
+          {uiT('แอนิเมชันการคำนวณทีละขั้นตอน (n = 5, d₂ = 2.326)')}
         </span>
         <div className="flex gap-1">
           {steps.map((_, i) => (
@@ -458,8 +459,8 @@ export const AstM4013WorkedAnimation: React.FC = () => {
         </div>
       </div>
       <div className="p-3 rounded-lg bg-white dark:bg-slate-100 border border-emerald-300 dark:border-emerald-300 transition-all">
-        <div className="font-bold text-sm text-emerald-700 dark:text-emerald-700">{steps[step].title}</div>
-        <div className="font-mono text-xs text-slate-700 dark:text-slate-800 mt-1">{steps[step].detail}</div>
+        <div className="font-bold text-sm text-emerald-700 dark:text-emerald-700">{uiT(steps[step].title)}</div>
+        <div className="font-mono text-xs text-slate-700 dark:text-slate-800 mt-1">{uiT(steps[step].detail)}</div>
       </div>
     </div>
   );
@@ -470,19 +471,19 @@ export const AstM4016JedecKeyPoints: React.FC = () => (
   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
     <div className="p-3 rounded-xl border border-sky-400/50 bg-sky-50/60 dark:bg-sky-950/20">
       <div className="font-bold text-sky-700 dark:text-sky-700">1. Cpk Target</div>
-      <p className="text-slate-600 dark:text-slate-700 mt-1">ผู้ผลิตกำหนด Target เองตามระดับความสำคัญ (โรงงานกำหนด ≥ 1.50)</p>
+      <p className="text-slate-600 dark:text-slate-700 mt-1">{uiT('ผู้ผลิตกำหนด Target เองตามระดับความสำคัญ (โรงงานกำหนด ≥ 1.50)')}</p>
     </div>
     <div className="p-3 rounded-xl border border-indigo-400/50 bg-indigo-50/60 dark:bg-indigo-950/20">
       <div className="font-bold text-indigo-700 dark:text-indigo-700">2. Mean Chart</div>
-      <p className="text-slate-600 dark:text-slate-700 mt-1">คำนวณเส้นควบคุมจาก SD ของค่าเฉลี่ยกลุ่มย่อย</p>
+      <p className="text-slate-600 dark:text-slate-700 mt-1">{uiT('คำนวณเส้นควบคุมจาก SD ของค่าเฉลี่ยกลุ่มย่อย')}</p>
     </div>
     <div className="p-3 rounded-xl border border-amber-400/50 bg-amber-50/60 dark:bg-amber-950/20">
-      <div className="font-bold text-amber-700 dark:text-amber-700">3. นิยาม σ ของ Cp/Cpk</div>
-      <p className="text-slate-600 dark:text-slate-700 mt-1">ใช้ ST = SD ของข้อมูลดิบทั้งหมด (ในโรงงานนี้เรียกว่า Ppk)</p>
+      <div className="font-bold text-amber-700 dark:text-amber-700">{uiT('3. นิยาม σ ของ Cp/Cpk')}</div>
+      <p className="text-slate-600 dark:text-slate-700 mt-1">{uiT('ใช้ ST = SD ของข้อมูลดิบทั้งหมด (ในโรงงานนี้เรียกว่า Ppk)')}</p>
     </div>
     <div className="p-3 rounded-xl border border-rose-400/50 bg-rose-50/60 dark:bg-rose-950/20">
-      <div className="font-bold text-rose-700 dark:text-rose-700">4. OCAP เมื่อออกนอกควบคุม</div>
-      <p className="text-slate-600 dark:text-slate-700 mt-1">ต้องมี Out-of-Control Action Plan สืบสาเหตุและแก้ไขทันที</p>
+      <div className="font-bold text-rose-700 dark:text-rose-700">{uiT('4. OCAP เมื่อออกนอกควบคุม')}</div>
+      <p className="text-slate-600 dark:text-slate-700 mt-1">{uiT('ต้องมี Out-of-Control Action Plan สืบสาเหตุและแก้ไขทันที')}</p>
     </div>
   </div>
 );
@@ -508,24 +509,24 @@ export const AstM4005GoalpostTaguchi: React.FC = () => (
     <div className="text-sm font-bold text-amber-800 dark:text-amber-700">Goalpost vs Taguchi Loss Function</div>
     <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
       <section className="min-w-0 rounded-lg border border-amber-300 bg-white p-2.5" data-panel="goalpost">
-        <h4 className="text-xs font-bold text-amber-800 sm:text-sm">แบบ Goalpost (ขั้นบันได 0/1)</h4>
+        <h4 className="text-xs font-bold text-amber-800 sm:text-sm">{uiT('แบบ Goalpost (ขั้นบันได 0/1)')}</h4>
         <svg viewBox="0 0 360 150" className="block h-auto w-full" role="img">
-          <title>กราฟ Goalpost: ในสเปกไม่มีความสูญเสีย นอกสเปกสูญเสียเต็มที่</title>
+          <title>{uiT('กราฟ Goalpost: ในสเปกไม่มีความสูญเสีย นอกสเปกสูญเสียเต็มที่')}</title>
           <LossAxis />
           <path d="M 14 28 L 70 28 L 70 112 L 290 112 L 290 28 L 348 28" fill="none" stroke="#f59e0b" strokeWidth="3" />
-          <text x="180" y="98" textAnchor="middle" fontSize="14" fontWeight="700" fill="#b45309" stroke="#fff" strokeWidth="4" paintOrder="stroke">ในสเปก = ดีเท่ากันหมด (0 Loss)</text>
+          <text x="180" y="98" textAnchor="middle" fontSize="14" fontWeight="700" fill="#b45309" stroke="#fff" strokeWidth="4" paintOrder="stroke">{uiT('ในสเปก = ดีเท่ากันหมด (0 Loss)')}</text>
         </svg>
-        <p className="text-xs leading-relaxed text-slate-600">แบบ Goalpost: ขอแค่ไม่หลุด LSL/USL ถือว่าเท่ากันทั้งหมด แต่ไม่สะท้อนคุณภาพจริงเมื่อเข้าใกล้ขอบสเปก</p>
+        <p className="text-xs leading-relaxed text-slate-600">{uiT('แบบ Goalpost: ขอแค่ไม่หลุด LSL/USL ถือว่าเท่ากันทั้งหมด แต่ไม่สะท้อนคุณภาพจริงเมื่อเข้าใกล้ขอบสเปก')}</p>
       </section>
       <section className="min-w-0 rounded-lg border border-sky-300 bg-white p-2.5" data-panel="taguchi">
-        <h4 className="text-xs font-bold text-sky-800 sm:text-sm">แบบ Taguchi (พาราโบลาขาดทุน)</h4>
+        <h4 className="text-xs font-bold text-sky-800 sm:text-sm">{uiT('แบบ Taguchi (พาราโบลาขาดทุน)')}</h4>
         <svg viewBox="0 0 360 150" className="block h-auto w-full" role="img">
-          <title>กราฟ Taguchi: ความสูญเสียเพิ่มขึ้นแบบกำลังสองเมื่อห่างจาก Target</title>
+          <title>{uiT('กราฟ Taguchi: ความสูญเสียเพิ่มขึ้นแบบกำลังสองเมื่อห่างจาก Target')}</title>
           <LossAxis />
           <path d="M 14 28 Q 180 196 348 28" fill="none" stroke="#0284c7" strokeWidth="3" />
-          <text x="180" y="56" textAnchor="middle" fontSize="14" fontWeight="700" fill="#0369a1" stroke="#fff" strokeWidth="4" paintOrder="stroke">ยิ่งห่าง Target ยิ่งสูญเสีย</text>
+          <text x="180" y="56" textAnchor="middle" fontSize="14" fontWeight="700" fill="#0369a1" stroke="#fff" strokeWidth="4" paintOrder="stroke">{uiT('ยิ่งห่าง Target ยิ่งสูญเสีย')}</text>
         </svg>
-        <p className="text-xs leading-relaxed text-slate-600">แบบ Taguchi: ความสูญเสียเพิ่มขึ้นแบบกำลังสองเมื่อห่างจาก Target เป้าหมายจึงคือ On-Target with Minimum Variance</p>
+        <p className="text-xs leading-relaxed text-slate-600">{uiT('แบบ Taguchi: ความสูญเสียเพิ่มขึ้นแบบกำลังสองเมื่อห่างจาก Target เป้าหมายจึงคือ On-Target with Minimum Variance')}</p>
       </section>
     </div>
   </div>
@@ -563,9 +564,9 @@ export const AstM4006BilateralUnilateral: React.FC<{ notes?: React.ReactNode[] }
     <div className="grid grid-cols-1 gap-3 text-xs sm:text-sm md:grid-cols-3" data-asset-m4-006>
       {cards.map((c, i) => (
         <div key={c.title} className={`flex min-w-0 flex-col gap-2 rounded-xl border-2 p-3 ${c.tone}`} data-card={i}>
-          <div className="text-sm font-extrabold text-slate-900 sm:text-base">{c.title}</div>
+          <div className="text-sm font-extrabold text-slate-900 sm:text-base">{uiT(c.title)}</div>
           <svg viewBox="0 0 200 60" className="block h-auto w-full" role="img">
-            <title>{`ภาพสเปก ${c.title}`}</title>
+            <title>{uiT('ภาพสเปก {0}', uiT(c.title))}</title>
             <line x1="10" y1="40" x2="190" y2="40" stroke="#94a3b8" />
             {(i === 0 || i === 1) && <line x1="45" y1="10" x2="45" y2="40" stroke="#ef4444" strokeWidth="3" />}
             {(i === 0 || i === 2) && <line x1="155" y1="10" x2="155" y2="40" stroke="#ef4444" strokeWidth="3" />}
@@ -575,15 +576,15 @@ export const AstM4006BilateralUnilateral: React.FC<{ notes?: React.ReactNode[] }
             {(i === 0 || i === 1) && <text x="45" y="52" textAnchor="middle" fontSize="12" fontWeight="700" fill="#b91c1c">LSL</text>}
             {(i === 0 || i === 2) && <text x="155" y="52" textAnchor="middle" fontSize="12" fontWeight="700" fill="#b91c1c">USL</text>}
           </svg>
-          <div className="font-mono text-xs font-bold text-slate-800">{c.example}</div>
-          <div className="text-slate-600">{c.limits}</div>
-          <div className={`font-semibold ${c.cpDim ? 'text-slate-500' : 'text-emerald-700'}`}>{c.use}</div>
+          <div className="font-mono text-xs font-bold text-slate-800">{uiT(c.example)}</div>
+          <div className="text-slate-600">{uiT(c.limits)}</div>
+          <div className={`font-semibold ${c.cpDim ? 'text-slate-500' : 'text-emerald-700'}`}>{uiT(c.use)}</div>
           <div
             className={`inline-flex w-fit items-center rounded-md border px-2 py-0.5 text-xs font-bold ${
               c.cpDim ? 'border-slate-300 text-slate-500 line-through' : 'border-emerald-300 bg-emerald-50 text-emerald-800'
             }`}
           >
-            Cp {c.cpDim ? 'ใช้ไม่ได้ (ไม่มีขอบ 2 ด้าน)' : 'คำนวณได้'}
+            Cp {uiT(c.cpDim ? 'ใช้ไม่ได้ (ไม่มีขอบ 2 ด้าน)' : 'คำนวณได้')}
           </div>
           {notes?.[i] && (
             <div className="mt-auto rounded-lg border border-slate-200 bg-white p-2 text-xs leading-relaxed text-slate-700 sm:text-sm" data-note={i}>
@@ -617,7 +618,7 @@ const VocVopSvg: React.FC<{ w: number }> = ({ w }) => {
   ];
   const h = 236;
   return (
-    <SvgShell w={w} h={h} title="กราฟ Normal เส้นเดียว: VOC คือ USL/LSL, VOP คือ μ±3σ, เส้น ±6σ และ UCL/LCL ของค่าเฉลี่ยกลุ่มที่แคบกว่า √n เท่า" data={{ voc: 1, vop: 1, six: 1 }}>
+    <SvgShell w={w} h={h} title={uiT('กราฟ Normal เส้นเดียว: VOC คือ USL/LSL, VOP คือ μ±3σ, เส้น ±6σ และ UCL/LCL ของค่าเฉลี่ยกลุ่มที่แคบกว่า √n เท่า')} data={{ voc: 1, vop: 1, six: 1 }}>
       <polyline points={pts} fill="none" stroke="#0f172a" strokeWidth="2" />
       <line x1="4" y1={base} x2={w - 4} y2={base} stroke="#94a3b8" />
       <line x1={cx} y1="24" x2={cx} y2={base} stroke="#047857" strokeWidth="1.2" strokeDasharray="3 3" />
@@ -634,24 +635,24 @@ const VocVopSvg: React.FC<{ w: number }> = ({ w }) => {
         <text key={z} x={X(z)} y={base + 14} textAnchor="middle" fontSize={11} fill="#334155">{z === 0 ? 'μ' : `${z > 0 ? '+' : '−'}${Math.abs(z)}σ`}</text>
       ))}
       <line x1={X(-lim)} x2={X(lim)} y1={base + 28} y2={base + 28} stroke="#059669" strokeWidth="5" strokeLinecap="round" data-line="control-limits-mean" />
-      <text x={cx} y={base + 48} textAnchor="middle" fontSize={FONT} fontWeight={700} fill="#047857">UCL/LCL ของค่าเฉลี่ยกลุ่ม x̄ (n = {n})</text>
-      <text x={cx} y={base + 64} textAnchor="middle" fontSize={FONT} fill="#047857">= ±3σ/√n = ±{lim}σ (แคบกว่า √n เท่า)</text>
-      <text x={cx} y={base + 80} textAnchor="middle" fontSize={FONT} fill="#334155">ใช้กับ x̄ เท่านั้น ไม่ใช่ชิ้นงานเดี่ยว</text>
+      <text x={cx} y={base + 48} textAnchor="middle" fontSize={FONT} fontWeight={700} fill="#047857">{uiT('UCL/LCL ของค่าเฉลี่ยกลุ่ม x̄ (n = {0})', n)}</text>
+      <text x={cx} y={base + 64} textAnchor="middle" fontSize={FONT} fill="#047857">{uiT('= ±3σ/√n = ±{0}σ (แคบกว่า √n เท่า)', lim)}</text>
+      <text x={cx} y={base + 80} textAnchor="middle" fontSize={FONT} fill="#334155">{uiT('ใช้กับ x̄ เท่านั้น ไม่ใช่ชิ้นงานเดี่ยว')}</text>
     </SvgShell>
   );
 };
 
 export const AstM4007ThreeLimitsStack: React.FC = () => (
   <div className="rounded-xl border border-slate-300 dark:border-slate-300 bg-slate-50 dark:bg-slate-900/60 p-3 space-y-2" data-asset-m4-007>
-    <div className="text-xs font-bold text-slate-800 dark:text-slate-900">Normal Distribution เส้นเดียว: VOC · VOP · ±6σ</div>
+    <div className="text-xs font-bold text-slate-800 dark:text-slate-900">{uiT('Normal Distribution เส้นเดียว: VOC · VOP · ±6σ')}</div>
     <div className="mx-auto w-full max-w-xl">
       <div className="sm:hidden"><VocVopSvg w={260} /></div>
       <div className="hidden sm:block"><VocVopSvg w={360} /></div>
     </div>
     <ul className="space-y-0.5 text-[12px] text-slate-700 dark:text-slate-800">
-      <li><b className="text-rose-600">VOC (เสียงลูกค้า)</b> = USL/LSL ใช้ตัดสินชิ้นงานรายชิ้น · ตำแหน่งในภาพเป็นตัวอย่าง</li>
-      <li><b className="text-sky-700">VOP (เสียงกระบวนการ)</b> = μ ± 3σ ช่วงธรรมชาติของชิ้นงานเดี่ยว</li>
-      <li><b className="text-violet-700">±6σ</b> = ถ้า USL/LSL อยู่ที่ ±6σ จะได้ Cp = (USL−LSL)/6σ = 2.00</li>
+      <li><b className="text-rose-600">{uiT('VOC (เสียงลูกค้า)')}</b> {uiT('= USL/LSL ใช้ตัดสินชิ้นงานรายชิ้น · ตำแหน่งในภาพเป็นตัวอย่าง')}</li>
+      <li><b className="text-sky-700">{uiT('VOP (เสียงกระบวนการ)')}</b> {uiT('= μ ± 3σ ช่วงธรรมชาติของชิ้นงานเดี่ยว')}</li>
+      <li><b className="text-violet-700">±6σ</b> {uiT('= ถ้า USL/LSL อยู่ที่ ±6σ จะได้ Cp = (USL−LSL)/6σ = 2.00')}</li>
     </ul>
   </div>
 );
@@ -670,7 +671,7 @@ export const AstM4012PpmLadder: React.FC = () => {
   return (
     <div className="rounded-xl border border-indigo-500/40 bg-slate-50 dark:bg-slate-900/60 p-3 space-y-2">
       <div className="text-xs font-bold text-indigo-700 dark:text-indigo-700">
-        บันได Capability → PPM (กดดูทีละขั้น)
+        {uiT('บันได Capability → PPM (กดดูทีละขั้น)')}
       </div>
       <div className="grid grid-cols-6 gap-1">
         {steps.map((s, i) => (
@@ -697,8 +698,8 @@ export const AstM4012PpmLadder: React.FC = () => {
         </div>
       </div>
       <div className="space-y-0.5 text-[11px] text-slate-600 dark:text-slate-700">
-        <div>1.50 (6.8 PPM) = เกณฑ์ของโรงงาน เซมิคอนดักเตอร์/อิเล็กทรอนิกส์</div>
-        <div>1.67 (0.57 PPM) = เกณฑ์ของโรงงาน ยานยนต์/งานทั่วไป</div>
+        <div>{uiT('1.50 (6.8 PPM) = เกณฑ์ของโรงงาน เซมิคอนดักเตอร์/อิเล็กทรอนิกส์')}</div>
+        <div>{uiT('1.67 (0.57 PPM) = เกณฑ์ของโรงงาน ยานยนต์/งานทั่วไป')}</div>
       </div>
     </div>
   );
@@ -707,7 +708,7 @@ export const AstM4012PpmLadder: React.FC = () => {
 /* 16. M4L4-S01: 3 Prerequisite Gates — larger cards with an example picture each (REVIEW-2026-12-06 batch 2 #25) */
 const GateIcon: React.FC<{ kind: 'msa' | 'stable' | 'normal' }> = ({ kind }) => (
   <svg viewBox="0 0 200 120" className="block h-auto w-full" role="img" data-gate-icon={kind}>
-    <title>{kind === 'msa' ? 'ภาพตัวอย่างระบบวัด: ความคลาดเคลื่อนจากการวัดต้องต่ำกว่า 10 เปอร์เซ็นต์' : kind === 'stable' ? 'ภาพตัวอย่าง Control Chart ที่เสถียร จุดอยู่ภายในเส้น UCL และ LCL' : 'ภาพตัวอย่างข้อมูลปกติ รูประฆังสมมาตร'}</title>
+    <title>{uiT(kind === 'msa' ? 'ภาพตัวอย่างระบบวัด: ความคลาดเคลื่อนจากการวัดต้องต่ำกว่า 10 เปอร์เซ็นต์' : kind === 'stable' ? 'ภาพตัวอย่าง Control Chart ที่เสถียร จุดอยู่ภายในเส้น UCL และ LCL' : 'ภาพตัวอย่างข้อมูลปกติ รูประฆังสมมาตร')}</title>
     {kind === 'msa' && (
       <>
         <path d="M 30 86 A 70 70 0 0 1 170 86" fill="none" stroke="#cbd5e1" strokeWidth="14" />
@@ -757,14 +758,14 @@ export const AstM4014PrerequisiteGates: React.FC = () => {
   return (
     <div className="space-y-3 rounded-xl border-2 border-emerald-500/50 bg-slate-50 p-3 sm:p-4 dark:bg-slate-900/60" data-asset-m4-014>
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <div className="text-sm font-bold text-emerald-700 dark:text-emerald-700 sm:text-base">3 ด่านก่อนอ้าง Capability</div>
+        <div className="text-sm font-bold text-emerald-700 dark:text-emerald-700 sm:text-base">{uiT('3 ด่านก่อนอ้าง Capability')}</div>
         <button
           type="button"
-          aria-label="ปลดล็อกด่านถัดไป หรือเริ่มปลดล็อกใหม่"
+          aria-label={uiT('ปลดล็อกด่านถัดไป หรือเริ่มปลดล็อกใหม่')}
           onClick={() => setUnlocked((u) => (u + 1) % 4)}
           className="rounded-lg bg-emerald-600 px-3 py-1.5 text-xs font-semibold text-white transition hover:bg-emerald-700"
         >
-          {unlocked === 3 ? 'เริ่มปลดล็อกใหม่' : 'ปลดล็อกด่านถัดไป'}
+          {uiT(unlocked === 3 ? 'เริ่มปลดล็อกใหม่' : 'ปลดล็อกด่านถัดไป')}
         </button>
       </div>
       <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
@@ -783,13 +784,13 @@ export const AstM4014PrerequisiteGates: React.FC = () => {
                 {g.title}
               </div>
               <div className={open ? '' : 'grayscale'}><GateIcon kind={g.kind} /></div>
-              <div className="text-xs text-slate-700 sm:text-sm">{g.detail}</div>
+              <div className="text-xs text-slate-700 sm:text-sm">{uiT(g.detail)}</div>
             </div>
           );
         })}
       </div>
       <p className={`rounded-lg px-3 py-1.5 text-xs font-semibold sm:text-sm ${unlocked < 3 ? 'bg-amber-100 text-amber-900' : 'bg-emerald-100 text-emerald-900'}`}>
-        {unlocked < 3 ? 'ยังไม่ครบทุกด่าน — ห้ามรายงาน Cp/Cpk' : 'ครบทั้ง 3 ด่าน — รายงาน Capability ได้'}
+        {uiT(unlocked < 3 ? 'ยังไม่ครบทุกด่าน — ห้ามรายงาน Cp/Cpk' : 'ครบทั้ง 3 ด่าน — รายงาน Capability ได้')}
       </p>
     </div>
   );
@@ -798,16 +799,16 @@ export const AstM4014PrerequisiteGates: React.FC = () => {
 /* 17. M4L4-S02: Factory Cpk Criteria (REVIEW-2026-12-06 batch 2 #26: notes under the cards moved to the narration) */
 export const AstM4015FactoryCriteria: React.FC = () => (
   <div className="space-y-2 rounded-xl border border-slate-300 bg-slate-50 p-3 sm:p-4 dark:border-slate-300 dark:bg-slate-900/60" data-asset-m4-015>
-    <div className="text-sm font-bold text-slate-800 dark:text-slate-900 sm:text-base">เกณฑ์ของโรงงานตามอุตสาหกรรม</div>
+    <div className="text-sm font-bold text-slate-800 dark:text-slate-900 sm:text-base">{uiT('เกณฑ์ของโรงงานตามอุตสาหกรรม')}</div>
     <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
       <div className="rounded-xl border-2 border-sky-400 bg-white p-4 dark:border-sky-300 dark:bg-slate-800/70">
-        <div className="text-sm font-bold text-sky-700 dark:text-sky-700 sm:text-base">ยานยนต์ / งานทั่วไป · AIAG</div>
-        <div className="mt-2 font-mono text-xs text-slate-700 dark:text-slate-800 sm:text-sm">σ = R̄/d₂ (ภายในกลุ่ม)</div>
+        <div className="text-sm font-bold text-sky-700 dark:text-sky-700 sm:text-base">{uiT('ยานยนต์ / งานทั่วไป · AIAG')}</div>
+        <div className="mt-2 font-mono text-xs text-slate-700 dark:text-slate-800 sm:text-sm">{uiT('σ = R̄/d₂ (ภายในกลุ่ม)')}</div>
         <div className="mt-3 text-4xl font-extrabold text-sky-700 dark:text-sky-700">Cpk ≥ 1.67</div>
       </div>
       <div className="rounded-xl border-2 border-indigo-400 bg-white p-4 dark:border-indigo-300 dark:bg-slate-800/70">
-        <div className="text-sm font-bold text-indigo-700 dark:text-indigo-700 sm:text-base">เซมิคอนดักเตอร์ · JEDEC</div>
-        <div className="mt-2 font-mono text-xs text-slate-700 dark:text-slate-800 sm:text-sm">σ = SD ข้อมูลดิบทั้งชุด</div>
+        <div className="text-sm font-bold text-indigo-700 dark:text-indigo-700 sm:text-base">{uiT('เซมิคอนดักเตอร์ · JEDEC')}</div>
+        <div className="mt-2 font-mono text-xs text-slate-700 dark:text-slate-800 sm:text-sm">{uiT('σ = SD ข้อมูลดิบทั้งชุด')}</div>
         <div className="mt-3 text-4xl font-extrabold text-indigo-700 dark:text-indigo-700">Cpk ≥ 1.50</div>
       </div>
     </div>
@@ -820,13 +821,13 @@ export const AstM4017AiagVsJedec: React.FC = () => (
     <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
       <div className="rounded-xl border-2 border-sky-400 bg-white p-4 dark:border-sky-300 dark:bg-slate-800/70">
         <div className="text-base font-bold text-sky-700 dark:text-sky-700">AIAG</div>
-        <div className="mt-2 font-mono text-xs text-slate-700 dark:text-slate-800 sm:text-sm">Cp/Cpk ใช้ σ̂_within = R̄/d₂</div>
-        <div className="mt-2 text-xs text-slate-600 dark:text-slate-700 sm:text-sm">วัดความแปรปรวนภายในกลุ่มย่อย</div>
+        <div className="mt-2 font-mono text-xs text-slate-700 dark:text-slate-800 sm:text-sm">{uiT('Cp/Cpk ใช้ σ̂_within = R̄/d₂')}</div>
+        <div className="mt-2 text-xs text-slate-600 dark:text-slate-700 sm:text-sm">{uiT('วัดความแปรปรวนภายในกลุ่มย่อย')}</div>
       </div>
       <div className="rounded-xl border-2 border-indigo-400 bg-white p-4 dark:border-indigo-300 dark:bg-slate-800/70">
         <div className="text-base font-bold text-indigo-700 dark:text-indigo-700">JEDEC JESD557C</div>
-        <div className="mt-2 font-mono text-xs text-slate-700 dark:text-slate-800 sm:text-sm">Cp/Cpk ใช้ ST = SD ข้อมูลดิบ</div>
-        <div className="mt-2 text-xs text-slate-600 dark:text-slate-700 sm:text-sm">ใกล้ Pp/Ppk ของ AIAG — ต้องระบุนิยาม</div>
+        <div className="mt-2 font-mono text-xs text-slate-700 dark:text-slate-800 sm:text-sm">{uiT('Cp/Cpk ใช้ ST = SD ข้อมูลดิบ')}</div>
+        <div className="mt-2 text-xs text-slate-600 dark:text-slate-700 sm:text-sm">{uiT('ใกล้ Pp/Ppk ของ AIAG — ต้องระบุนิยาม')}</div>
       </div>
     </div>
   </div>
@@ -845,45 +846,45 @@ const SigX: React.FC<{ bar?: boolean }> = ({ bar }) => (
     <sub>{bar ? 'x̄' : 'x'}</sub>
   </span>
 );
-interface IdxRow { id: string; name: string; basis: string; formula: React.ReactNode; sigma: React.ReactNode; avg: React.ReactNode }
+interface IdxRow { id: string; name: string; basis: string; formula: React.ReactNode; sigma: (t: typeof uiT) => React.ReactNode; avg: (t: typeof uiT) => React.ReactNode }
 const IDX_ROWS: IdxRow[] = [
   {
     id: 'Cpk', name: 'Process Capability', basis: 'ใช้ within-sample variation · ข้อมูลระยะสั้น',
     formula: <>min[(USL − X̄)/3<SigX />, (X̄ − LSL)/3<SigX />]</>,
-    sigma: <><SigX /> = R̄/d2 หรือ s̄/c4</>,
-    avg: <><SigX bar /> = R̄/(d2√n) หรือ s̄/(c4√n)</>,
+    sigma: (t) => <><SigX /> = R̄/d2 {t('หรือ')} s̄/c4</>,
+    avg: (t) => <><SigX bar /> = R̄/(d2√n) {t('หรือ')} s̄/(c4√n)</>,
   },
   {
     id: 'Ppk', name: 'Process Performance', basis: 'ใช้ total variation · ข้อมูลระยะยาว',
     formula: <>min[(USL − X̄)/3<SigX />, (X̄ − LSL)/3<SigX />]</>,
-    sigma: <><SigX /> = s (SD ของข้อมูลดิบทั้งหมด)</>,
-    avg: <><SigX bar /> = s<sub>x̄</sub></>,
+    sigma: (t) => <><SigX /> = s ({t('SD ของข้อมูลดิบทั้งหมด')})</>,
+    avg: () => <><SigX bar /> = s<sub>x̄</sub></>,
   },
   {
     id: 'Cp', name: 'Potential Capability', basis: 'ใช้ within-sample variation',
     formula: <>(USL − LSL)/6<SigX /></>,
-    sigma: <><SigX /> = R̄/d2 หรือ s̄/c4 (within)</>,
-    avg: <><SigX bar /> = R̄/(d2√n) หรือ s̄/(c4√n)</>,
+    sigma: (t) => <><SigX /> = R̄/d2 {t('หรือ')} s̄/c4 (within)</>,
+    avg: (t) => <><SigX bar /> = R̄/(d2√n) {t('หรือ')} s̄/(c4√n)</>,
   },
   {
     id: 'Pp', name: 'Potential Performance', basis: 'ใช้ total variation',
     formula: <>(USL − LSL)/6<SigX /></>,
-    sigma: <><SigX /> = s (SD ของข้อมูลดิบทั้งหมด)</>,
-    avg: <><SigX bar /> = s<sub>x̄</sub></>,
+    sigma: (t) => <><SigX /> = s ({t('SD ของข้อมูลดิบทั้งหมด')})</>,
+    avg: () => <><SigX bar /> = s<sub>x̄</sub></>,
   },
 ];
 export const AstM4019CapabilityIndices: React.FC = () => (
   <div className="space-y-2 rounded-xl border border-slate-300 bg-slate-50 p-3 text-slate-900 dark:border-slate-300 dark:bg-slate-900/60 dark:text-slate-900" data-asset-m4-019>
-    <div className="text-xs font-bold sm:text-sm">นิยามดัชนีความสามารถ Cp / Cpk / Pp / Ppk</div>
+    <div className="text-xs font-bold sm:text-sm">{uiT('นิยามดัชนีความสามารถ Cp / Cpk / Pp / Ppk')}</div>
     {/* phone: one card per index */}
     <div className="space-y-2 md:hidden">
       {IDX_ROWS.map((r) => (
         <div key={r.id} className="rounded-lg border border-slate-300 bg-white p-2 text-xs leading-6 text-slate-900" data-idx={r.id}>
           <div className="font-bold text-sky-800">{r.id} <span className="font-normal text-slate-600">— {r.name}</span></div>
-          <div className="text-slate-600">{r.basis}</div>
-          <div className="mt-1"><b>สูตร (raw data):</b> {r.id} = {withBars(r.formula)}</div>
-          <div><b>Sigma ที่ใช้:</b> {withBars(r.sigma)}</div>
-          <div><b>เมื่อใช้ sample averages:</b> {withBars(r.avg)}</div>
+          <div className="text-slate-600">{uiT(r.basis)}</div>
+          <div className="mt-1"><b>{uiT('สูตร (raw data):')}</b> {r.id} = {withBars(r.formula)}</div>
+          <div><b>{uiT('Sigma ที่ใช้:')}</b> {withBars(r.sigma(uiT))}</div>
+          <div><b>{uiT('เมื่อใช้ sample averages:')}</b> {withBars(r.avg(uiT))}</div>
         </div>
       ))}
     </div>
@@ -892,7 +893,7 @@ export const AstM4019CapabilityIndices: React.FC = () => (
       <table className="w-full border-collapse bg-white text-sm leading-7 text-slate-900" data-table="indices">
         <thead>
           <tr className="bg-slate-100 text-slate-900">
-            {['Index', 'Definition', 'สูตร (raw data)', 'Sigma ที่ใช้', 'สูตรเมื่อใช้ sample averages'].map((h) => (
+            {['Index', 'Definition', uiT('สูตร (raw data)'), uiT('Sigma ที่ใช้'), uiT('สูตรเมื่อใช้ sample averages')].map((h) => (
               <th key={h} className="border border-slate-300 px-2 py-1 text-left">{h}</th>
             ))}
           </tr>
@@ -901,22 +902,22 @@ export const AstM4019CapabilityIndices: React.FC = () => (
           {IDX_ROWS.map((r) => (
             <tr key={r.id} data-idx={r.id}>
               <td className="border border-slate-300 px-2 py-1 font-bold text-sky-800">{r.id}</td>
-              <td className="border border-slate-300 px-2 py-1"><b>{r.name}</b><br />{r.basis}</td>
+              <td className="border border-slate-300 px-2 py-1"><b>{r.name}</b><br />{uiT(r.basis)}</td>
               <td className="border border-slate-300 px-2 py-1">{r.id} = {withBars(r.formula)}</td>
-              <td className="border border-slate-300 px-2 py-1">{withBars(r.sigma)}</td>
-              <td className="border border-slate-300 px-2 py-1">{withBars(r.avg)}</td>
+              <td className="border border-slate-300 px-2 py-1">{withBars(r.sigma(uiT))}</td>
+              <td className="border border-slate-300 px-2 py-1">{withBars(r.avg(uiT))}</td>
             </tr>
           ))}
         </tbody>
       </table>
     </div>
     <div className="rounded-lg border border-violet-300 bg-violet-50 p-2 text-xs text-violet-950 sm:text-sm" data-nonnormal>
-      <b>Ppk / Pp สำหรับข้อมูลไม่ปกติ (ใช้เปอร์เซ็นไทล์):</b>
+      <b>{uiT('Ppk / Pp สำหรับข้อมูลไม่ปกติ (ใช้เปอร์เซ็นไทล์):')}</b>
       <div>Ppk% = min[(USL − P50)/(P99.865 − P50), (P50 − LSL)/(P50 − P0.135)]</div>
       <div>Pp% = (USL − LSL)/(P99.865 − P0.135)</div>
     </div>
     <div className="text-[11px] text-slate-700 dark:text-slate-700 sm:text-xs">
-      n = ขนาดตัวอย่าง · {withBars('X̄')} = ค่าเฉลี่ย · {withBars('X̿')} = grand average · {withBars('R̄')} = ค่าเฉลี่ยพิสัย · {withBars('s̄')} = ค่าเฉลี่ย SD · <Hat c="σ" /><sub>x</sub> = sigma ประมาณของกระบวนการ · <Hat c="σ" /><sub>x̄</sub> = sigma ประมาณของค่าเฉลี่ยตัวอย่าง
+      n = {uiT('ขนาดตัวอย่าง')} · {withBars('X̄')} = {uiT('ค่าเฉลี่ย')} · {withBars('X̿')} = grand average · {withBars('R̄')} = {uiT('ค่าเฉลี่ยพิสัย')} · {withBars('s̄')} = {uiT('ค่าเฉลี่ย SD')} · <Hat c="σ" /><sub>x</sub> = {uiT('sigma ประมาณของกระบวนการ')} · <Hat c="σ" /><sub>x̄</sub> = {uiT('sigma ประมาณของค่าเฉลี่ยตัวอย่าง')}
     </div>
   </div>
 );

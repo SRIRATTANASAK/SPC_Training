@@ -196,7 +196,7 @@ const VoiceDefinition: React.FC<{ screen: ScreenItem; md: string; tone: 'sky' | 
       <Asset screen={screen} className="mx-auto w-full max-w-2xl" />
       <div className={`divide-y divide-slate-200 overflow-hidden rounded-xl border-2 bg-white ${border}`} data-definition-rows>
         {rows.map((r, i) => {
-          const rule = r.label.includes('กฎเหล็ก');
+          const rule = r.label.includes('กฎเหล็ก') || r.label.includes('Golden Rule');
           return (
             <div key={r.label} data-row={i} className={`grid grid-cols-1 gap-1 px-3 py-2.5 sm:grid-cols-[11rem_1fr] sm:gap-3 sm:px-4 ${rule ? 'bg-amber-50' : ''}`}>
               <div>
@@ -250,17 +250,17 @@ const QuadrantMatrix: React.FC<{ md: string }> = ({ md }) => {
               const m = cell.match(/^\*\*(.+?):\*\*\s*(.*)$/);
               return (
                 <section key={ci} data-quadrant={q + 1} className={`min-w-0 rounded-xl border-2 p-3 ${QUAD_TONE[q]}`}>
-                  <div className="text-xs font-extrabold text-slate-700 sm:text-sm">{QUADRANT_EXTRA[q].name}</div>
+                  <div className="text-xs font-extrabold text-slate-700 sm:text-sm">{uiT(QUADRANT_EXTRA[q].name)}</div>
                   <div className="mt-0.5 text-sm font-extrabold text-slate-900 sm:text-base"><Md text={m ? m[1] : cell} /></div>
                   {m && <p className="mt-1 text-xs leading-relaxed text-slate-800 sm:text-sm"><Md text={m[2]} /></p>}
-                  <p className="mt-1.5 rounded-md bg-white/70 px-2 py-1 text-xs text-slate-700 sm:text-sm">{QUADRANT_EXTRA[q].tip}</p>
+                  <p className="mt-1.5 rounded-md bg-white/70 px-2 py-1 text-xs text-slate-700 sm:text-sm">{uiT(QUADRANT_EXTRA[q].tip)}</p>
                 </section>
               );
             })}
           </React.Fragment>
         ))}
       </div>
-      <p className="mt-2 text-center text-xs font-semibold text-slate-600">VOP vs VOC 4-Quadrant Matrix: สถานะเสถียร × ความสามารถ</p>
+      <p className="mt-2 text-center text-xs font-semibold text-slate-600">{uiT('VOP vs VOC 4-Quadrant Matrix: สถานะเสถียร × ความสามารถ')}</p>
     </div>
   );
 };
@@ -353,7 +353,7 @@ const CpkPage: React.FC<{ screen: ScreenItem; md: string }> = ({ screen, md }) =
     <div className="mx-auto w-full max-w-5xl space-y-3">
       <Asset screen={screen} ids={[first]} className="mx-auto w-full max-w-3xl" />
       {(head || quote) && (
-        <Callout tone="amber" label={head ? undefined : 'หมายเหตุ'}>
+        <Callout tone="amber" label={head ? undefined : uiT('หมายเหตุ')}>
           {head && <div className="text-base font-extrabold"><Md text={head} /></div>}
           {quote && <p className="mt-0.5"><Md text={quote} /></p>}
         </Callout>
@@ -376,7 +376,7 @@ const SigmaPage: React.FC<{ md: string }> = ({ md }) => {
         <MarkdownContent markdown={displayBlock(md)} />
       </div>
       <AstM4010SigmaWithinVsOverall notes={notes} />
-      <p className="text-center text-xs font-semibold text-slate-600">เปรียบเทียบ σ̂_within (R̄/d₂) กับ s_overall (SD รวมทุกจุด)</p>
+      <p className="text-center text-xs font-semibold text-slate-600">{uiT('เปรียบเทียบ σ̂_within (R̄/d₂) กับ s_overall (SD รวมทุกจุด)')}</p>
     </div>
   );
 };

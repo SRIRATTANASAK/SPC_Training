@@ -1,4 +1,5 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
+import { uiT } from '../../lib/uiI18n';
 
 /* REVIEW-2026-12-06 batch 3 #30 — M4L4-S06 (AST-M4-018): 7-step walkthrough
    X̄ → R̄ → s → Cp → Cpk → Pp → Ppk. Every number is computed here from the workshop CSV rows
@@ -111,7 +112,7 @@ export const WorkshopAnimation: React.FC<{ rows?: WorkshopRow[] }> = ({ rows = [
   }, [playing, reduced]);
 
   if (!st) {
-    return <div className="rounded-xl border border-slate-300 p-3 text-sm">ไม่พบข้อมูล CSV ของ Workshop</div>;
+    return <div className="rounded-xl border border-slate-300 p-3 text-sm">{uiT('ไม่พบข้อมูล CSV ของ Workshop')}</div>;
   }
 
   const cur = STEPS[step];
@@ -170,11 +171,11 @@ export const WorkshopAnimation: React.FC<{ rows?: WorkshopRow[] }> = ({ rows = [
       case 3:
         return `Cp = (USL − LSL) / (6 × σ̂) = ${f2(USL - LSL)} / (6 × ${f4(st.sw)}) = ${f2(st.cp)}`;
       case 4:
-        return `Cpk = min(USL − X̿, X̿ − LSL) / (3 × σ̂) = ${f4(st.near)} / (3 × ${f4(st.sw)}) = ${f2(st.cpk)}  (ด้าน ${st.side})`;
+        return `Cpk = min(USL − X̿, X̿ − LSL) / (3 × σ̂) = ${f4(st.near)} / (3 × ${f4(st.sw)}) = ${f2(st.cpk)}  (${uiT('ด้าน {0}', st.side)})`;
       case 5:
         return `Pp = (USL − LSL) / (6 × s) = ${f2(USL - LSL)} / (6 × ${f4(st.s)}) = ${f2(st.pp)}`;
       default:
-        return `Ppk = min(USL − X̿, X̿ − LSL) / (3 × s) = ${f4(st.near)} / (3 × ${f4(st.s)}) = ${f2(st.ppk)}  (ด้าน ${st.side})`;
+        return `Ppk = min(USL − X̿, X̿ − LSL) / (3 × s) = ${f4(st.near)} / (3 × ${f4(st.s)}) = ${f2(st.ppk)}  (${uiT('ด้าน {0}', st.side)})`;
     }
   })();
 
@@ -204,38 +205,38 @@ export const WorkshopAnimation: React.FC<{ rows?: WorkshopRow[] }> = ({ rows = [
 
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div className="text-sm font-bold text-teal-700 dark:text-teal-700">
-          Workshop: คำนวณทีละขั้นจากข้อมูลจริง ({st.n} กลุ่มย่อย × 5 ชิ้น)
+          {uiT('Workshop: คำนวณทีละขั้นจากข้อมูลจริง ({0} กลุ่มย่อย × 5 ชิ้น)', st.n)}
         </div>
-        <div className="flex gap-2" role="group" aria-label="เลือกชุดข้อมูลที่ใช้คำนวณ">
+        <div className="flex gap-2" role="group" aria-label={uiT('เลือกชุดข้อมูลที่ใช้คำนวณ')}>
           <button
             type="button"
-            aria-label="ใช้ข้อมูลดิบทั้ง 20 กลุ่ม"
+            aria-label={uiT('ใช้ข้อมูลดิบทั้ง 20 กลุ่ม')}
             aria-pressed={!cleaned}
             onClick={() => setCleaned(false)}
             className={`${btn} ${!cleaned ? 'bg-rose-600 text-white' : 'bg-slate-200 text-slate-700'}`}
           >
-            ข้อมูลดิบ (20 กลุ่ม)
+            {uiT('ข้อมูลดิบ (20 กลุ่ม)')}
           </button>
           <button
             type="button"
-            aria-label="ใช้ข้อมูลหลังตัด 6 กลุ่มที่หลุดเส้นควบคุม เหลือ 14 กลุ่ม"
+            aria-label={uiT('ใช้ข้อมูลหลังตัด 6 กลุ่มที่หลุดเส้นควบคุม เหลือ 14 กลุ่ม')}
             aria-pressed={cleaned}
             onClick={() => setCleaned(true)}
             className={`${btn} ${cleaned ? 'bg-emerald-600 text-white' : 'bg-slate-200 text-slate-700'}`}
           >
-            หลังตัด 6 กลุ่ม (เหลือ 14)
+            {uiT('หลังตัด 6 กลุ่ม (เหลือ 14)')}
           </button>
         </div>
       </div>
 
       {/* step chips */}
-      <ol className="grid grid-cols-7 gap-1" aria-label="ลำดับ 7 ขั้นตอนการคำนวณ">
+      <ol className="grid grid-cols-7 gap-1" aria-label={uiT('ลำดับ 7 ขั้นตอนการคำนวณ')}>
         {STEPS.map((s, i) => (
           <li key={s.cue}>
             <button
               type="button"
               data-chip={i + 1}
-              aria-label={`ไปขั้นที่ ${i + 1}: ${s.sym}`}
+              aria-label={uiT('ไปขั้นที่ {0}: {1}', i + 1, s.sym)}
               aria-current={i === step ? 'step' : undefined}
               onClick={() => setStep(i)}
               className={`w-full rounded-md border px-0.5 py-1 text-xs font-bold sm:text-sm ${
@@ -253,8 +254,8 @@ export const WorkshopAnimation: React.FC<{ rows?: WorkshopRow[] }> = ({ rows = [
       </ol>
 
       <div className="mx-auto w-full max-w-[560px] rounded-lg border border-slate-200 bg-white p-2">
-        <svg viewBox={`0 0 ${W} 176`} className="block h-auto w-full" role="img" aria-label={`ภาพประกอบขั้นที่ ${step + 1}: ${cur.title}`}>
-          <title>{`ขั้นที่ ${step + 1}: ${cur.title}`}</title>
+        <svg viewBox={`0 0 ${W} 176`} className="block h-auto w-full" role="img" aria-label={uiT('ภาพประกอบขั้นที่ {0}: {1}', step + 1, uiT(cur.title))}>
+          <title>{uiT('ขั้นที่ {0}: {1}', step + 1, uiT(cur.title))}</title>
           <g key={`${step}-${cleaned}`} className="ws-fade">
             {isData ? (
               <>
@@ -288,11 +289,11 @@ export const WorkshopAnimation: React.FC<{ rows?: WorkshopRow[] }> = ({ rows = [
                       ))
                     )}
                     <line x1={X0} y1={vy(st.xbb)} x2={X1} y2={vy(st.xbb)} stroke="#0284c7" strokeWidth="1.5" strokeDasharray="4 3" />
-                    <text x={X0 + 2} y="18" fontSize="14" fontWeight="700" fill="#b45309">{`แถบสีเหลือง = X̿ ± s  (s = ${f4(st.s)})`}</text>
+                    <text x={X0 + 2} y="18" fontSize="14" fontWeight="700" fill="#b45309">{uiT('แถบสีเหลือง = X̿ ± s  (s = {0})', f4(st.s))}</text>
                   </>
                 )}
                 <text x={W / 2} y="166" textAnchor="middle" fontSize="14" fill="#475569">
-                  {step === 1 ? 'พิสัยของแต่ละกลุ่มย่อย (SG-01 → SG-20)' : 'กลุ่มย่อย SG-01 → SG-20 (สีจาง = ถูกตัดออก)'}
+                  {uiT(step === 1 ? 'พิสัยของแต่ละกลุ่มย่อย (SG-01 → SG-20)' : 'กลุ่มย่อย SG-01 → SG-20 (สีจาง = ถูกตัดออก)')}
                 </text>
               </>
             ) : (
@@ -317,13 +318,13 @@ export const WorkshopAnimation: React.FC<{ rows?: WorkshopRow[] }> = ({ rows = [
                       strokeWidth="3"
                     />
                     <text x={(px(st.xbb) + (st.side === 'USL' ? px(USL) : px(LSL))) / 2} y="114" textAnchor="middle" fontSize="14" fontWeight="700" fill="#b45309">
-                      {`ใกล้สุด ${f4(st.near)}`}
+                      {uiT('ใกล้สุด {0}', f4(st.near))}
                     </text>
                   </>
                 ) : (
                   <>
                     <line x1={px(LSL)} y1="128" x2={px(USL)} y2="128" stroke="#b45309" strokeWidth="3" />
-                    <text x={W / 2} y="122" textAnchor="middle" fontSize="14" fontWeight="700" fill="#b45309">{`กว้างสเปก ${f2(USL - LSL)}`}</text>
+                    <text x={W / 2} y="122" textAnchor="middle" fontSize="14" fontWeight="700" fill="#b45309">{uiT('กว้างสเปก {0}', f2(USL - LSL))}</text>
                     <text x={W / 2} y="143" textAnchor="middle" fontSize="14" fontWeight="700" fill="#0369a1">{`6σ = ${f4(6 * sigma)}`}</text>
                   </>
                 )}
@@ -334,12 +335,12 @@ export const WorkshopAnimation: React.FC<{ rows?: WorkshopRow[] }> = ({ rows = [
       </div>
 
       <div className="rounded-lg border border-teal-300 bg-teal-50 p-2.5 text-xs sm:text-sm" aria-live="polite" data-step-panel>
-        <div className="font-bold text-teal-800">{`ขั้นที่ ${step + 1} / 7 — ${cur.title}`}</div>
-        <div className="text-slate-600">{cur.say}</div>
+        <div className="font-bold text-teal-800">{uiT('ขั้นที่ {0} / 7 — {1}', step + 1, uiT(cur.title))}</div>
+        <div className="text-slate-600">{uiT(cur.say)}</div>
         <div className="mt-1 break-words font-mono font-bold text-slate-900" data-formula>{formula}</div>
       </div>
 
-      <div className="grid grid-cols-4 gap-1 text-center sm:grid-cols-7" aria-label="ค่าที่คำนวณได้ตามลำดับ">
+      <div className="grid grid-cols-4 gap-1 text-center sm:grid-cols-7" aria-label={uiT('ค่าที่คำนวณได้ตามลำดับ')}>
         {summary.map(([k, v, at]) => (
           <div
             key={k}
@@ -357,36 +358,36 @@ export const WorkshopAnimation: React.FC<{ rows?: WorkshopRow[] }> = ({ rows = [
         <button
           type="button"
           data-ctl="play"
-          aria-label={playing ? 'หยุดเล่นอัตโนมัติ' : 'เล่นอัตโนมัติทีละขั้น'}
+          aria-label={uiT(playing ? 'หยุดเล่นอัตโนมัติ' : 'เล่นอัตโนมัติทีละขั้น')}
           disabled={reduced}
           onClick={play}
           className={`${btn} bg-teal-600 text-white`}
         >
-          {playing ? '⏸ หยุด' : '▶ เล่น'}
+          {uiT(playing ? '⏸ หยุด' : '▶ เล่น')}
         </button>
-        <button type="button" data-ctl="back" aria-label="ย้อนกลับไปขั้นก่อนหน้า" disabled={step === 0} onClick={back} className={`${btn} bg-slate-200 text-slate-800`}>
-          ◀ ย้อนกลับ
+        <button type="button" data-ctl="back" aria-label={uiT('ย้อนกลับไปขั้นก่อนหน้า')} disabled={step === 0} onClick={back} className={`${btn} bg-slate-200 text-slate-800`}>
+          {uiT('◀ ย้อนกลับ')}
         </button>
-        <button type="button" data-ctl="next" aria-label="ไปขั้นถัดไป" disabled={step === STEPS.length - 1} onClick={next} className={`${btn} bg-slate-200 text-slate-800`}>
-          ขั้นถัดไป ▶
+        <button type="button" data-ctl="next" aria-label={uiT('ไปขั้นถัดไป')} disabled={step === STEPS.length - 1} onClick={next} className={`${btn} bg-slate-200 text-slate-800`}>
+          {uiT('ขั้นถัดไป ▶')}
         </button>
-        <button type="button" data-ctl="reset" aria-label="รีเซ็ตกลับไปขั้นที่ 1" onClick={reset} className={`${btn} bg-slate-200 text-slate-800`}>
-          ↺ รีเซ็ต
+        <button type="button" data-ctl="reset" aria-label={uiT('รีเซ็ตกลับไปขั้นที่ 1')} onClick={reset} className={`${btn} bg-slate-200 text-slate-800`}>
+          {uiT('↺ รีเซ็ต')}
         </button>
         {reduced && (
           <span className="text-xs text-slate-600" data-reduced-note>
-            ตั้งค่าลดการเคลื่อนไหวเปิดอยู่: ปิดการเล่นอัตโนมัติ ใช้ปุ่ม "ขั้นถัดไป" แทน
+            {uiT('ตั้งค่าลดการเคลื่อนไหวเปิดอยู่: ปิดการเล่นอัตโนมัติ ใช้ปุ่ม "ขั้นถัดไป" แทน')}
           </span>
         )}
       </div>
 
       {!cleaned ? (
         <p className="text-xs text-rose-700 sm:text-sm">
-          ข้อมูลดิบมี 6 กลุ่มที่หลุดเส้นควบคุม ({OUT_OF_CONTROL.join(', ')}) จึงยังสรุปความสามารถถาวรไม่ได้
+          {uiT('ข้อมูลดิบมี 6 กลุ่มที่หลุดเส้นควบคุม ({0}) จึงยังสรุปความสามารถถาวรไม่ได้', OUT_OF_CONTROL.join(', '))}
         </p>
       ) : (
         <p className="text-xs text-emerald-700 sm:text-sm">
-          หลังตัด 6 กลุ่มเหลือ 14 กลุ่ม (น้อยกว่า 25) จึงเป็นค่าเบื้องต้น (Preliminary) เท่านั้น
+          {uiT('หลังตัด 6 กลุ่มเหลือ 14 กลุ่ม (น้อยกว่า 25) จึงเป็นค่าเบื้องต้น (Preliminary) เท่านั้น')}
         </p>
       )}
     </div>

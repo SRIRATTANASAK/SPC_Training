@@ -1,4 +1,5 @@
 import React, { useId, useState } from 'react';
+import { uiT } from '../../lib/uiI18n';
 
 /* shared normal-curve helpers (no external chart library) */
 const erf = (x: number) => {
@@ -41,7 +42,7 @@ export const VopInsideVocExplorer: React.FC = () => {
     return `${X(v).toFixed(1)},${(base - (base - top) * pdf(v)).toFixed(1)}`;
   });
   const areaPath = `M ${X(x0)},${base} L ${pts.join(' L ')} L ${X(x1)},${base} Z`;
-  const verdict = fits ? `VOP อยู่ใน VOC (Cpk = ${cpk.toFixed(2)})` : `VOP ล้น VOC! (Cpk = ${cpk.toFixed(2)})`;
+  const verdict = fits ? uiT('VOP อยู่ใน VOC (Cpk = {0})', cpk.toFixed(2)) : uiT('VOP ล้น VOC! (Cpk = {0})', cpk.toFixed(2));
   const verdictTone = fits && cpk >= 1.67 ? 'bg-emerald-100 text-emerald-800' : fits ? 'bg-amber-100 text-amber-800' : 'bg-rose-100 text-rose-800';
 
   return (
@@ -53,7 +54,7 @@ export const VopInsideVocExplorer: React.FC = () => {
       <div className="grid grid-cols-1 gap-3 lg:grid-cols-12">
         <div className="min-w-0 rounded-lg border border-slate-200 bg-white p-2 lg:col-span-7">
           <svg viewBox={`0 0 ${W} 216`} className="mx-auto block h-auto w-full max-w-md" role="img" data-normal-graph>
-            <title>กราฟ Normal Distribution ของกระบวนการเทียบกับขอบเขต LSL และ USL แสดงพื้นที่ที่หลุดสเปกเป็นสีแดง</title>
+            <title>{uiT('กราฟ Normal Distribution ของกระบวนการเทียบกับขอบเขต LSL และ USL แสดงพื้นที่ที่หลุดสเปกเป็นสีแดง')}</title>
             <defs>
               <clipPath id={`${uid}-lo`}><rect x="0" y="0" width={X(lsl)} height="216" /></clipPath>
               <clipPath id={`${uid}-mid`}><rect x={X(lsl)} y="0" width={X(usl) - X(lsl)} height="216" /></clipPath>
@@ -81,17 +82,17 @@ export const VopInsideVocExplorer: React.FC = () => {
             <line x1={X(mean - 3 * sigma)} x2={X(mean + 3 * sigma)} y1={base + 40} y2={base + 40} stroke="#0369a1" strokeWidth="3" />
             <text x={X(mean)} y={base + 56} textAnchor="middle" fontSize="14" fontWeight="700" fill="#0369a1">VOP = 6σ = {vopWidth.toFixed(3)}</text>
           </svg>
-          <p className="px-1 text-[11px] leading-relaxed text-slate-600 sm:text-xs">พื้นที่สีแดง = ชิ้นงานที่หลุด LSL/USL · สีฟ้า = อยู่ในสเปก (ปรับสเกลแนวตั้งให้เห็นรูปร่าง พื้นที่รวมใต้กราฟเท่ากับ 100% เสมอ)</p>
+          <p className="px-1 text-[11px] leading-relaxed text-slate-600 sm:text-xs">{uiT('พื้นที่สีแดง = ชิ้นงานที่หลุด LSL/USL · สีฟ้า = อยู่ในสเปก (ปรับสเกลแนวตั้งให้เห็นรูปร่าง พื้นที่รวมใต้กราฟเท่ากับ 100% เสมอ)')}</p>
         </div>
         <div className="min-w-0 space-y-3 lg:col-span-5">
           <div className="space-y-2.5 text-xs">
             <label className="block">
-              <span className="font-medium text-slate-700">ค่าเฉลี่ย X̄ = {mean.toFixed(2)}</span>
-              <input type="range" min="9.75" max="10.25" step="0.01" value={mean} aria-label="ปรับค่าเฉลี่ย X̄ ของกระบวนการ" onChange={(e) => setMean(parseFloat(e.target.value))} className="w-full accent-sky-600" />
+              <span className="font-medium text-slate-700">{uiT('ค่าเฉลี่ย X̄ = {0}', mean.toFixed(2))}</span>
+              <input type="range" min="9.75" max="10.25" step="0.01" value={mean} aria-label={uiT('ปรับค่าเฉลี่ย X̄ ของกระบวนการ')} onChange={(e) => setMean(parseFloat(e.target.value))} className="w-full accent-sky-600" />
             </label>
             <label className="block">
-              <span className="font-medium text-slate-700">ความแปรปรวน σ = {sigma.toFixed(3)} (6σ = {vopWidth.toFixed(3)})</span>
-              <input type="range" min="0.02" max="0.14" step="0.005" value={sigma} aria-label="ปรับค่าเบี่ยงเบนมาตรฐาน σ ของกระบวนการ" onChange={(e) => setSigma(parseFloat(e.target.value))} className="w-full accent-indigo-600" />
+              <span className="font-medium text-slate-700">{uiT('ความแปรปรวน σ = {0} (6σ = {1})', sigma.toFixed(3), vopWidth.toFixed(3))}</span>
+              <input type="range" min="0.02" max="0.14" step="0.005" value={sigma} aria-label={uiT('ปรับค่าเบี่ยงเบนมาตรฐาน σ ของกระบวนการ')} onChange={(e) => setSigma(parseFloat(e.target.value))} className="w-full accent-indigo-600" />
             </label>
           </div>
           <div className="grid grid-cols-2 gap-2 text-center text-xs" data-results>
@@ -103,22 +104,22 @@ export const VopInsideVocExplorer: React.FC = () => {
             <div className="rounded-lg border border-slate-200 bg-white p-2">
               <div className="text-slate-500">Cpk</div>
               <div className="text-lg font-extrabold text-indigo-700">{cpk.toFixed(2)}</div>
-              <div className="text-[11px] text-slate-500">เกณฑ์โรงงาน 1.67 / 1.50</div>
+              <div className="text-[11px] text-slate-500">{uiT('เกณฑ์โรงงาน 1.67 / 1.50')}</div>
             </div>
             <div className="rounded-lg border border-slate-200 bg-white p-2">
-              <div className="text-slate-500">อยู่ในสเปก</div>
+              <div className="text-slate-500">{uiT('อยู่ในสเปก')}</div>
               <div className="text-lg font-extrabold text-emerald-700">{within.toFixed(2)}%</div>
             </div>
             <div className="rounded-lg border border-rose-200 bg-rose-50 p-2">
-              <div className="text-rose-700">หลุดสเปก (PPM)</div>
+              <div className="text-rose-700">{uiT('หลุดสเปก (PPM)')}</div>
               <div className="text-lg font-extrabold text-rose-700">{fmtPpm(outPpm)}</div>
-              <div className="text-[11px] text-rose-700">ต่ำกว่า LSL {fmtPpm(below * 1e6)} · เกิน USL {fmtPpm(above * 1e6)}</div>
+              <div className="text-[11px] text-rose-700">{uiT('ต่ำกว่า LSL {0} · เกิน USL {1}', fmtPpm(below * 1e6), fmtPpm(above * 1e6))}</div>
             </div>
           </div>
         </div>
       </div>
       <div className="rounded-lg border border-slate-200 bg-white p-2.5 text-xs text-slate-600">
-        VOC Width = <strong>{vocWidth.toFixed(2)}</strong> | VOP Width (6σ) = <strong>{vopWidth.toFixed(3)}</strong> | ช่วงกระบวนการ: [{(mean - 3 * sigma).toFixed(2)}, {(mean + 3 * sigma).toFixed(2)}]
+        VOC Width = <strong>{vocWidth.toFixed(2)}</strong> | VOP Width (6σ) = <strong>{vopWidth.toFixed(3)}</strong> | {uiT('ช่วงกระบวนการ')}: [{(mean - 3 * sigma).toFixed(2)}, {(mean + 3 * sigma).toFixed(2)}]
       </div>
     </div>
   );
@@ -141,14 +142,16 @@ export const CpVsCpkPlayground: React.FC = () => {
   const jedec = cpkRounded >= 1.5;
   const gap = cp - cpk;
   const needCenter = cp >= 1.5 && cpkRounded < 1.5;
-  const reading = cpkRounded < 1.5
-    ? needCenter
-      ? 'Cp สูงแต่ Cpk ต่ำ — ความกว้างผ่าน แต่ค่าเฉลี่ยเบี่ยงจากกึ่งกลาง ต้องจัด Center'
-      : 'ทั้ง Cp และ Cpk ต่ำ — ต้องลดความแปรปรวน (σ) ก่อน'
-    : gap > 0.005
-      ? 'Cpk ผ่านเกณฑ์ แต่ยังต่ำกว่า Cp — จัด Center ให้ใกล้กึ่งกลางจะได้ค่าเพิ่ม'
-      : 'Cp = Cpk — ค่าเฉลี่ยอยู่กึ่งกลางพอดี';
-  const side = cpu < cpl ? 'ฝั่ง USL (Cpu)' : cpl < cpu ? 'ฝั่ง LSL (Cpl)' : 'สมดุลทั้งสองฝั่ง';
+  const reading = uiT(
+    cpkRounded < 1.5
+      ? needCenter
+        ? 'Cp สูงแต่ Cpk ต่ำ — ความกว้างผ่าน แต่ค่าเฉลี่ยเบี่ยงจากกึ่งกลาง ต้องจัด Center'
+        : 'ทั้ง Cp และ Cpk ต่ำ — ต้องลดความแปรปรวน (σ) ก่อน'
+      : gap > 0.005
+        ? 'Cpk ผ่านเกณฑ์ แต่ยังต่ำกว่า Cp — จัด Center ให้ใกล้กึ่งกลางจะได้ค่าเพิ่ม'
+        : 'Cp = Cpk — ค่าเฉลี่ยอยู่กึ่งกลางพอดี'
+  );
+  const side = uiT(cpu < cpl ? 'ฝั่ง USL (Cpu)' : cpl < cpu ? 'ฝั่ง LSL (Cpl)' : 'สมดุลทั้งสองฝั่ง');
 
   // sketch of the curve between the limits (viewBox 360 × 120)
   const W = 360;
@@ -176,25 +179,25 @@ export const CpVsCpkPlayground: React.FC = () => {
       <div className="grid grid-cols-2 gap-2 text-xs sm:grid-cols-4">
         <label className="block">
           <span className="text-slate-600">LSL</span>
-          <input type="number" step="0.05" value={lsl} aria-label="ขอบล่างของสเปก LSL" onChange={(e) => setLsl(parseFloat(e.target.value) || 0)} className="mt-1 w-full rounded border bg-white px-2 py-1" />
+          <input type="number" step="0.05" value={lsl} aria-label={uiT('ขอบล่างของสเปก LSL')} onChange={(e) => setLsl(parseFloat(e.target.value) || 0)} className="mt-1 w-full rounded border bg-white px-2 py-1" />
         </label>
         <label className="block">
           <span className="text-slate-600">USL</span>
-          <input type="number" step="0.05" value={usl} aria-label="ขอบบนของสเปก USL" onChange={(e) => setUsl(parseFloat(e.target.value) || 0)} className="mt-1 w-full rounded border bg-white px-2 py-1" />
+          <input type="number" step="0.05" value={usl} aria-label={uiT('ขอบบนของสเปก USL')} onChange={(e) => setUsl(parseFloat(e.target.value) || 0)} className="mt-1 w-full rounded border bg-white px-2 py-1" />
         </label>
         <label className="block">
           <span className="text-slate-600">Mean (X̄)</span>
-          <input type="number" step="0.01" value={mean} aria-label="ค่าเฉลี่ยของกระบวนการ X̄" onChange={(e) => setMean(parseFloat(e.target.value) || 0)} className="mt-1 w-full rounded border bg-white px-2 py-1" />
+          <input type="number" step="0.01" value={mean} aria-label={uiT('ค่าเฉลี่ยของกระบวนการ X̄')} onChange={(e) => setMean(parseFloat(e.target.value) || 0)} className="mt-1 w-full rounded border bg-white px-2 py-1" />
         </label>
         <label className="block">
           <span className="text-slate-600">σ̂_within</span>
-          <input type="number" step="0.005" min="0.005" value={sigma} aria-label="ค่าเบี่ยงเบนมาตรฐานภายในกลุ่ม σ̂ within" onChange={(e) => setSigma(Math.max(0.005, parseFloat(e.target.value) || 0.01))} className="mt-1 w-full rounded border bg-white px-2 py-1" />
+          <input type="number" step="0.005" min="0.005" value={sigma} aria-label={uiT('ค่าเบี่ยงเบนมาตรฐานภายในกลุ่ม σ̂ within')} onChange={(e) => setSigma(Math.max(0.005, parseFloat(e.target.value) || 0.01))} className="mt-1 w-full rounded border bg-white px-2 py-1" />
         </label>
       </div>
       <div className="grid grid-cols-1 gap-3 lg:grid-cols-12">
         <div className="min-w-0 rounded-lg border border-slate-200 bg-white p-2 lg:col-span-6">
           <svg viewBox={`0 0 ${W} 128`} className="mx-auto block h-auto w-full max-w-md" role="img" data-normal-graph>
-            <title>ภาพร่างโค้ง Normal ของกระบวนการระหว่างเส้น LSL และ USL</title>
+            <title>{uiT('ภาพร่างโค้ง Normal ของกระบวนการระหว่างเส้น LSL และ USL')}</title>
             <line x1="6" x2={W - 6} y1="98" y2="98" stroke="#94a3b8" />
             <polyline points={pts} fill="rgba(99,102,241,0.18)" stroke="#4338ca" strokeWidth="2" />
             {[{ v: lsl, t: 'LSL' }, { v: usl, t: 'USL' }].map((l) => (
@@ -207,26 +210,26 @@ export const CpVsCpkPlayground: React.FC = () => {
             <text x={X(mean)} y="16" textAnchor="middle" fontSize="14" fontWeight="700" fill="#047857">X̄ = {mean.toFixed(2)}</text>
           </svg>
           <p className="px-1 text-[11px] text-slate-600 sm:text-xs" data-looking>
-            กำลังดู: Cp วัดความกว้างสเปกเทียบ 6σ̂ (ไม่สนตำแหน่ง Mean) · Cpk = min(Cpu, Cpl) วัดฝั่งที่ใกล้ขอบสเปกที่สุด — ตอนนี้ฝั่งที่จำกัดคือ <strong>{side}</strong>
+            {uiT('กำลังดู: Cp วัดความกว้างสเปกเทียบ 6σ̂ (ไม่สนตำแหน่ง Mean) · Cpk = min(Cpu, Cpl) วัดฝั่งที่ใกล้ขอบสเปกที่สุด — ตอนนี้ฝั่งที่จำกัดคือ')} <strong>{side}</strong>
           </p>
         </div>
         <div className="min-w-0 space-y-2 lg:col-span-6">
           <div className="grid grid-cols-2 gap-2 sm:grid-cols-4" data-metrics>
-            {tile('Cp', cp, 'border-indigo-300 bg-white text-indigo-700', 'ศักยภาพ (ไม่ดู Mean)')}
+            {tile('Cp', cp, 'border-indigo-300 bg-white text-indigo-700', uiT('ศักยภาพ (ไม่ดู Mean)'))}
             {tile('Cpk', cpk, 'border-sky-400 bg-sky-50 text-sky-700', '= min(Cpu, Cpl)')}
             {tile('Cpu', cpu, 'border-slate-200 bg-white text-slate-800', '(USL − X̄) / 3σ')}
             {tile('Cpl', cpl, 'border-slate-200 bg-white text-slate-800', '(X̄ − LSL) / 3σ')}
           </div>
           <div className="grid grid-cols-1 gap-2 sm:grid-cols-2" data-badges>
             <div className={`rounded-lg border px-2.5 py-1.5 text-xs font-bold ${aiag ? 'border-emerald-400 bg-emerald-50 text-emerald-800' : 'border-rose-400 bg-rose-50 text-rose-800'}`} data-badge="aiag">
-              AIAG ≥ 1.67 (ยานยนต์/ทั่วไป): {aiag ? 'ใช้ได้' : 'ต้องจัด Center / ลด σ'}
+              {uiT('AIAG ≥ 1.67 (ยานยนต์/ทั่วไป): {0}', uiT(aiag ? 'ใช้ได้' : 'ต้องจัด Center / ลด σ'))}
             </div>
             <div className={`rounded-lg border px-2.5 py-1.5 text-xs font-bold ${jedec ? 'border-emerald-400 bg-emerald-50 text-emerald-800' : 'border-rose-400 bg-rose-50 text-rose-800'}`} data-badge="jedec">
-              JEDEC ≥ 1.50 (เซมิฯ/อิเล็กทรอนิกส์): {jedec ? 'ใช้ได้' : 'ต้องจัด Center / ลด σ'}
+              {uiT('JEDEC ≥ 1.50 (เซมิฯ/อิเล็กทรอนิกส์): {0}', uiT(jedec ? 'ใช้ได้' : 'ต้องจัด Center / ลด σ'))}
             </div>
           </div>
           <p className="rounded-lg border border-amber-300 bg-amber-50 px-2.5 py-1.5 text-xs text-amber-900" data-reading>{reading}</p>
-          <p className="text-[11px] text-slate-500">เทียบ Cpk ที่ปัด 2 ตำแหน่ง ({cpkRounded.toFixed(2)}) กับเกณฑ์ของโรงงาน · ตัวเลขทั้งหมดคำนวณด้วยสูตรเดิมของหน้านี้</p>
+          <p className="text-[11px] text-slate-500">{uiT('เทียบ Cpk ที่ปัด 2 ตำแหน่ง ({0}) กับเกณฑ์ของโรงงาน · ตัวเลขทั้งหมดคำนวณด้วยสูตรเดิมของหน้านี้', cpkRounded.toFixed(2))}</p>
         </div>
       </div>
     </div>
@@ -278,8 +281,8 @@ const DiagGraph: React.FC<{ clue: string }> = ({ clue }) => {
     return pts.join(' ');
   };
   return (
-    <svg viewBox="0 0 360 158" className="block h-auto w-full rounded-lg border bg-white" role="img" aria-label={`กราฟ Normal และเส้นสเปก LSL USL ของเคส ${clue}`}>
-      <title>{`กราฟ Normal เทียบสเปก: ${clue}`}</title>
+    <svg viewBox="0 0 360 158" className="block h-auto w-full rounded-lg border bg-white" role="img" aria-label={uiT('กราฟ Normal และเส้นสเปก LSL USL ของเคส {0}', clue)}>
+      <title>{uiT('กราฟ Normal เทียบสเปก: {0}', clue)}</title>
       <line x1="10" y1="118" x2="350" y2="118" stroke="#94a3b8" />
       <line x1={X(-1)} y1="20" x2={X(-1)} y2="118" stroke="#dc2626" strokeWidth="2" />
       <line x1={X(1)} y1="20" x2={X(1)} y2="118" stroke="#dc2626" strokeWidth="2" />
@@ -289,8 +292,8 @@ const DiagGraph: React.FC<{ clue: string }> = ({ clue }) => {
       <text x={X(0)} y="132" textAnchor="middle" fontSize="14" fill="#0284c7">Target</text>
       {pp < cp * 0.9 && <path d={path(so)} fill="none" stroke="#d97706" strokeWidth="2.5" strokeDasharray="5 3" />}
       <path d={path(sw)} fill="none" stroke="#0d9488" strokeWidth="2.5" />
-      <text x="8" y="152" fontSize="14" fill="#0f766e">— σ ภายในกลุ่ม</text>
-      {pp < cp * 0.9 && <text x="160" y="152" fontSize="14" fill="#b45309">- - σ รวมทุกกลุ่ม (กว้างกว่า)</text>}
+      <text x="8" y="152" fontSize="14" fill="#0f766e">{uiT('— σ ภายในกลุ่ม')}</text>
+      {pp < cp * 0.9 && <text x="160" y="152" fontSize="14" fill="#b45309">{uiT('- - σ รวมทุกกลุ่ม (กว้างกว่า)')}</text>}
     </svg>
   );
 };
@@ -304,7 +307,7 @@ export const CapabilityDiagnosticMatch: React.FC = () => {
     <div className="rounded-xl border border-amber-500/40 bg-slate-50 dark:bg-slate-900/70 p-4 space-y-3">
       <div className="flex items-center justify-between">
         <h4 className="text-sm font-bold text-amber-700 dark:text-amber-700">
-          วินิจฉัยอาการกระบวนการจาก Cp / Cpk / Pp / Ppk (ข้อ {idx + 1}/{DIAG_CASES.length})
+          {uiT('วินิจฉัยอาการกระบวนการจาก Cp / Cpk / Pp / Ppk (ข้อ {0}/{1})', idx + 1, DIAG_CASES.length)}
         </h4>
         <button
           type="button"
@@ -314,7 +317,7 @@ export const CapabilityDiagnosticMatch: React.FC = () => {
           }}
           className="px-2.5 py-1 rounded bg-amber-600 text-white text-xs font-semibold"
         >
-          ข้อถัดไป
+          {uiT('ข้อถัดไป')}
         </button>
       </div>
       <div className="p-3 rounded-lg bg-white dark:bg-slate-100 border font-mono text-xs font-bold text-slate-800 dark:text-slate-900">
@@ -337,14 +340,14 @@ export const CapabilityDiagnosticMatch: React.FC = () => {
                 : 'bg-white dark:bg-slate-100 border-slate-200 dark:border-slate-300'
             }`}
           >
-            {opt}
+            {uiT(opt)}
           </button>
         ))}
       </div>
       {selected !== null && (
         <div className="text-xs p-2.5 rounded-lg bg-slate-100 dark:bg-slate-100 text-slate-700 dark:text-slate-800">
-          {selected === item.answer ? 'ถูกต้องค่ะ! ' : 'ยังไม่ตรงค่ะ — '}
-          {item.explain}
+          {uiT(selected === item.answer ? 'ถูกต้องค่ะ! ' : 'ยังไม่ตรงค่ะ — ')}
+          {uiT(item.explain)}
         </div>
       )}
     </div>
@@ -371,7 +374,7 @@ export const ReleaseGateSimulator: React.FC = () => {
   const reasons: string[] = [];
   if (!stable) {
     verdict = 'hold';
-    reasons.push('Control Chart ยังไม่เสถียร (มีจุดหลุดเส้น) จึงยังสรุปความสามารถไม่ได้ ต้องหา Special Cause ก่อน');
+    reasons.push(uiT('Control Chart ยังไม่เสถียร (มีจุดหลุดเส้น) จึงยังสรุปความสามารถไม่ได้ ต้องหา Special Cause ก่อน'));
   } else if (!okCap) {
     verdict = 'reject';
   } else if (!okN) {
@@ -379,20 +382,21 @@ export const ReleaseGateSimulator: React.FC = () => {
   }
   reasons.push(
     okCap
-      ? `${idx} = ${cpkRounded.toFixed(2)} ≥ เกณฑ์ ${industry} ${target.toFixed(2)} (เกินเกณฑ์ ${margin.toFixed(2)})`
-      : `${idx} = ${cpkRounded.toFixed(2)} < เกณฑ์ ${industry} ${target.toFixed(2)} (ขาดอีก ${Math.abs(margin).toFixed(2)})`
+      ? uiT('{0} = {1} ≥ เกณฑ์ {2} {3} (เกินเกณฑ์ {4})', idx, cpkRounded.toFixed(2), industry, target.toFixed(2), margin.toFixed(2))
+      : uiT('{0} = {1} < เกณฑ์ {2} {3} (ขาดอีก {4})', idx, cpkRounded.toFixed(2), industry, target.toFixed(2), Math.abs(margin).toFixed(2))
   );
   reasons.push(
     okN
-      ? `กลุ่มย่อย ${subgroups} ≥ 25 เพียงพอสำหรับสรุปผลถาวร`
-      : `กลุ่มย่อย ${subgroups} < 25 เป็นได้เพียงค่าเบื้องต้น (Preliminary) ต้องเก็บข้อมูลเพิ่ม`
+      ? uiT('กลุ่มย่อย {0} ≥ 25 เพียงพอสำหรับสรุปผลถาวร', subgroups)
+      : uiT('กลุ่มย่อย {0} < 25 เป็นได้เพียงค่าเบื้องต้น (Preliminary) ต้องเก็บข้อมูลเพิ่ม', subgroups)
   );
-  const next =
+  const next = uiT(
     verdict === 'pass'
       ? 'ลงนามปล่อยงานได้'
       : verdict === 'hold'
         ? 'กักล็อตไว้ก่อน: แก้สาเหตุ/เก็บข้อมูลเพิ่มแล้วตัดสินใหม่'
-        : 'ไม่ปล่อยงาน: ทำ Containment และปรับปรุงกระบวนการก่อนศึกษาใหม่';
+        : 'ไม่ปล่อยงาน: ทำ Containment และปรับปรุงกระบวนการก่อนศึกษาใหม่'
+  );
   const tone = {
     pass: ['ผ่าน', 'border-emerald-500 bg-emerald-50 text-emerald-900', '✅'],
     hold: ['กัก', 'border-amber-500 bg-amber-50 text-amber-900', '⏸'],
@@ -403,50 +407,50 @@ export const ReleaseGateSimulator: React.FC = () => {
     <div className="min-w-0 space-y-3 rounded-xl border border-teal-500/40 bg-slate-50 p-3 sm:p-4 dark:bg-slate-900/70" data-release-gate>
       <div className="flex flex-wrap items-center gap-2 text-xs" data-release-nav>
         <span className="rounded-full border border-slate-300 bg-white px-2.5 py-1 text-slate-700">
-          ← ต่อจากหน้า M4L4-S04: Cpk ของ JEDEC เทียบ AIAG
+          {uiT('← ต่อจากหน้า M4L4-S04: Cpk ของ JEDEC เทียบ AIAG')}
         </span>
         <span className="rounded-full border border-slate-300 bg-white px-2.5 py-1 text-slate-700">
-          หน้าถัดไป → M4L4-S06: Workshop คำนวณจากข้อมูลจริง
+          {uiT('หน้าถัดไป → M4L4-S06: Workshop คำนวณจากข้อมูลจริง')}
         </span>
       </div>
-      <h4 className="text-sm font-bold text-teal-700 dark:text-teal-700">Release Gate: ตัดสินใจปล่อยงานจริงตามเกณฑ์โรงงาน</h4>
+      <h4 className="text-sm font-bold text-teal-700 dark:text-teal-700">{uiT('Release Gate: ตัดสินใจปล่อยงานจริงตามเกณฑ์โรงงาน')}</h4>
       <p className="text-xs leading-relaxed text-slate-700 dark:text-slate-800">
-        สถานการณ์: คุณเป็นวิศวกรปล่อยงาน ล็อตรอ sign-off อยู่ ใช้ผล Process Study ที่ได้ตัดสินว่าจะ <strong>ผ่าน</strong> ปล่อยงาน, <strong>กัก</strong> ไว้ก่อน หรือ <strong>ปฏิเสธ</strong> ปรับค่าด้านล่างแล้วดูเหตุผลที่คำนวณได้
+        {uiT('สถานการณ์: คุณเป็นวิศวกรปล่อยงาน ล็อตรอ sign-off อยู่ ใช้ผล Process Study ที่ได้ตัดสินว่าจะ')} <strong>{uiT('ผ่าน')}</strong> {uiT('ปล่อยงาน,')} <strong>{uiT('กัก')}</strong> {uiT('ไว้ก่อน หรือ')} <strong>{uiT('ปฏิเสธ')}</strong> {uiT('ปรับค่าด้านล่างแล้วดูเหตุผลที่คำนวณได้')}
       </p>
       <div className="grid grid-cols-2 gap-2 text-xs sm:grid-cols-4">
         <label className="block">
-          <span>อุตสาหกรรม</span>
-          <select aria-label="เลือกเกณฑ์อุตสาหกรรม" value={industry} onChange={(e) => setIndustry(e.target.value as 'AIAG' | 'JEDEC')} className="mt-1 w-full rounded border bg-white px-2 py-1.5 dark:bg-slate-100">
+          <span>{uiT('อุตสาหกรรม')}</span>
+          <select aria-label={uiT('เลือกเกณฑ์อุตสาหกรรม')} value={industry} onChange={(e) => setIndustry(e.target.value as 'AIAG' | 'JEDEC')} className="mt-1 w-full rounded border bg-white px-2 py-1.5 dark:bg-slate-100">
             <option value="AIAG">AIAG (≥ 1.67)</option>
             <option value="JEDEC">JEDEC (≥ 1.50)</option>
           </select>
         </label>
         <label className="block">
           <span>Control Chart</span>
-          <select aria-label="สถานะ Control Chart" value={stable ? 'yes' : 'no'} onChange={(e) => setStable(e.target.value === 'yes')} className="mt-1 w-full rounded border bg-white px-2 py-1.5 dark:bg-slate-100">
-            <option value="yes">Stable (นิ่ง)</option>
-            <option value="no">Unstable (หลุด)</option>
+          <select aria-label={uiT('สถานะ Control Chart')} value={stable ? 'yes' : 'no'} onChange={(e) => setStable(e.target.value === 'yes')} className="mt-1 w-full rounded border bg-white px-2 py-1.5 dark:bg-slate-100">
+            <option value="yes">{uiT('Stable (นิ่ง)')}</option>
+            <option value="no">{uiT('Unstable (หลุด)')}</option>
           </select>
         </label>
         <label className="block">
-          <span>จำนวนกลุ่มย่อย</span>
-          <input aria-label="จำนวนกลุ่มย่อย" type="number" min="1" max="100" value={subgroups} onChange={(e) => setSubgroups(parseInt(e.target.value, 10) || 1)} className="mt-1 w-full rounded border bg-white px-2 py-1.5 dark:bg-slate-100" />
+          <span>{uiT('จำนวนกลุ่มย่อย')}</span>
+          <input aria-label={uiT('จำนวนกลุ่มย่อย')} type="number" min="1" max="100" value={subgroups} onChange={(e) => setSubgroups(parseInt(e.target.value, 10) || 1)} className="mt-1 w-full rounded border bg-white px-2 py-1.5 dark:bg-slate-100" />
         </label>
         <label className="block">
-          <span>ค่า {idx}</span>
-          <input aria-label={`ค่า ${idx}`} type="number" step="0.01" value={cpk} onChange={(e) => setCpk(parseFloat(e.target.value) || 0)} className="mt-1 w-full rounded border bg-white px-2 py-1.5 dark:bg-slate-100" />
+          <span>{uiT('ค่า {0}', idx)}</span>
+          <input aria-label={uiT('ค่า {0}', idx)} type="number" step="0.01" value={cpk} onChange={(e) => setCpk(parseFloat(e.target.value) || 0)} className="mt-1 w-full rounded border bg-white px-2 py-1.5 dark:bg-slate-100" />
         </label>
       </div>
       <div className={`rounded-lg border-2 p-3 ${tone[1]}`} data-verdict={verdict} aria-live="polite">
         <div className="text-base font-extrabold">
-          {tone[2]} ผลการตัดสิน: {tone[0]}
+          {tone[2]} {uiT('ผลการตัดสิน: {0}', uiT(tone[0]))}
         </div>
         <ul className="mt-1.5 list-disc space-y-0.5 pl-5 text-xs leading-relaxed sm:text-sm">
           {reasons.map((r) => (
             <li key={r}>{r}</li>
           ))}
         </ul>
-        <div className="mt-1.5 text-xs font-bold sm:text-sm">ขั้นต่อไป: {next}</div>
+        <div className="mt-1.5 text-xs font-bold sm:text-sm">{uiT('ขั้นต่อไป: {0}', next)}</div>
       </div>
     </div>
   );
