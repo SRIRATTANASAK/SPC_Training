@@ -328,7 +328,7 @@
       "voiceover": {
         "audioId": "AUD-M10L3-S02",
         "audioFile": "/audio/module-10/AUD-M10L3-S02.mp3",
-        "duration": "15 sec",
+        "duration": "27 sec",
         "displayScriptTh": "กราฟมียี่สิบ Lot เส้นกลาง `p̄ = 0.0282` และ `ū = 0.0519` เส้นควบคุมจะหยักเป็น ขั้นบันได ตามขนาด Lot ผลคือ `LOT-13` ค่า `p = 0.0875` ทะลุ `UCL_p = 0.0675` ส่วน `LOT-17` ค่า `u = 0.1500` ทะลุ `UCL_u = 0.1142`",
         "ttsCleanTh": "กราฟมียี่สิบ ล็อต เส้นกลาง พี บาร์ ศูนย์จุดศูนย์สองแปดสอง และ ยู บาร์ ศูนย์จุดศูนย์ห้าหนึ่งเก้า เส้นควบคุมจะหยักเป็น ขั้นบันได ตามขนาด ล็อต ผลคือ ล็อต สิบสาม ค่า พี ศูนย์จุดศูนย์แปดเจ็ดห้า ทะลุ ยูซีแอล ศูนย์จุดศูนย์หกเจ็ดห้า ส่วน ล็อต สิบเจ็ด ค่า ยู ศูนย์จุดหนึ่งห้าศูนย์ศูนย์ ทะลุ ยูซีแอล ศูนย์จุดหนึ่งหนึ่งสี่สอง",
         "enReference": "With staircase control limits adjusting to each lot size, LOT-13 triggers an OOC signal on the p chart while LOT-17 triggers an OOC signal on the u chart."
@@ -458,7 +458,7 @@
       "voiceover": {
         "audioId": "AUD-M10L4-S03",
         "audioFile": "/audio/module-10/AUD-M10L4-S03.mp3",
-        "duration": "21 sec",
+        "duration": "27 sec",
         "displayScriptTh": "จากข้อมูล 100 ชิ้น ได้ค่าเฉลี่ย `50.0019 mm`, ซิกม่าภายในกลุ่ม `0.01338` ฝั่งบนได้ `Cpu = 2.44` ฝั่งล่างได้ `Cpl = 2.54` เราใช้ค่าที่ต่ำกว่า คำนวณได้ `Cpk = 2.44` ผ่านเกณฑ์งานยานยนต์ที่ `1.67` ขึ้นไป → เสนอขออนุมัติ PPAP Release ได้",
         "ttsCleanTh": "จากข้อมูล 100 ชิ้น ได้ค่าเฉลี่ย 50.0019 มิลลิเมตร ซิกม่า ภายในกลุ่ม 0.01338 ฝั่งบนได้ ซีพียู สองจุดสี่สี่ ฝั่งล่างได้ ซีพีแอล สองจุดห้าสี่ เราใช้ค่าที่ต่ำกว่า คำนวณได้ ซีพีเค เท่ากับ 2.44 ผ่านเกณฑ์งานยานยนต์ที่ 1.67 ขึ้นไป จึงเสนอขออนุมัติ พีแพป รีลีส ได้",
         "enReference": "With a mean of 50.0019 and a within-subgroup sigma of 0.01338, Cpk equals 2.44, meeting the automotive limit of at least 1.67, so the study can be submitted for PPAP approval."
