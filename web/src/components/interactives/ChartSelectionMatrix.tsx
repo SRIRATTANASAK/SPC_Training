@@ -147,7 +147,7 @@ export const ChartSelectionMatrix: React.FC = () => {
       </div>
 
       {/* Review R3-3: the how-to box was removed; one short line keeps the only usage hint */}
-      <p className="text-xs sm:text-sm text-slate-700">{uiT('เลือกชนิดกราฟให้ตรงกับแต่ละสถานการณ์ แล้วกด "{uiT('ตรวจคำตอบ')}"')}</p>
+      <p className="text-xs sm:text-sm text-slate-700">{uiT('เลือกชนิดกราฟให้ตรงกับแต่ละสถานการณ์ แล้วกด "{0}"', uiT('ตรวจคำตอบ'))}</p>
 
       <div className="space-y-4">
         {selectedQuestions.map((q, idx) => {

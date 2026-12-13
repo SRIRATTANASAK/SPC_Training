@@ -45,8 +45,8 @@ export const UI_DICT_M01: Record<string, string> = {
   'แบบทดสอบเลือกใช้กราฟแสดงผลข้อมูล (5 สถานการณ์พร้อมภาพประกอบ)':
     'Chart Selection Quiz (5 scenarios with illustrations)',
   'คะแนน: {0} / 10': 'Score: {0} / 10',
-  'เลือกชนิดกราฟให้ตรงกับแต่ละสถานการณ์ แล้วกด "ตรวจคำตอบ"':
-    'Select the matching chart type for each scenario, then click "Check Answers"',
+  'เลือกชนิดกราฟให้ตรงกับแต่ละสถานการณ์ แล้วกด "{0}"':
+    'Select the matching chart type for each scenario, then click "{0}"',
   'ข้อ {0}. {1}': 'Q{0}. {1}',
   '✓ ถูกต้อง! เป็นการประยุกต์ใช้ {0}': '✓ Correct! This applies {0}',
   '✕ เฉลย: {0} ({1})': '✕ Answer: {0} ({1})',
