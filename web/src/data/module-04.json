@@ -138,7 +138,8 @@
           "displayScriptTh": "เสถียร ไม่ได้แปลว่า เก่งพอ\nThe truth is that stable does not mean capable, so we learn to measure process capability against the customer specification.",
           "enReference": "The truth is that stable does not mean capable, so we learn to measure process capability against the customer specification."
         }
-      ]
+      ],
+      "markdownEn": "- **Bridge Before Entering SPC:** A process that is \"stable\" does not always mean it is \"capable\" of meeting customer specifications!\n- **Module 4 Learning Objectives:**\n  1. Distinguish **Voice of Process (VOP)** from **Voice of Customer (VOC)**\n  2. Understand **USL, LSL, Target** for both 2-sided (Bilateral) and 1-sided (Unilateral) specifications\n  3. Calculate and interpret **$C_p, C_{pk}, P_p, P_{pk}$** and diagnose the difference between $\\hat{\\sigma}_{\\text{within}}$ and $s_{\\text{overall}}$\n  4. Apply factory acceptance criteria by industry (Automotive/General: AIAG Cpk ≥ 1.67 · Semiconductor/Electronics: JEDEC Cpk ≥ 1.50) for process qualification and release, and understand the σ definition in **JEDEC `JESD557C`**"
     },
     {
       "index": 2,
@@ -227,7 +228,8 @@
           "displayScriptTh": "6 ซิกม่า ครอบคลุม 99.73% ของชิ้นงาน\nWe normally use the six sigma spread, which covers 99.73 percent of the parts, as the true capability of the machine.",
           "enReference": "We normally use the six sigma spread, which covers 99.73 percent of the parts, as the true capability of the machine."
         }
-      ]
+      ],
+      "markdownEn": "- **Definition:** The true voice of the manufacturing process — what the machine **actually achieves** on the shop floor\n- **Mathematical Representation:** Center ($\\mu$) and natural spread ($\\pm 3\\sigma$ or **`6σ`**, covering `99.73%` of output)\n- **Source:** Driven by 5M1E (Machine, Tooling, Material, Man/Operator, Method, Measurement system, Environment)"
     },
     {
       "index": 3,
@@ -317,7 +319,8 @@
           "displayScriptTh": "ห้ามเอาเส้นสเปกไปตั้งเป็น Control Limit\nNever put the customer specification lines on an SPC chart as control limits.",
           "enReference": "Never put the customer specification lines on an SPC chart as control limits."
         }
-      ]
+      ],
+      "markdownEn": "- **Definition:** The voice of customer requirements — the boundaries that the engineering drawing and customer **accept**\n- **Representation:** **Target (Nominal)**, **USL** (upper limit), and **LSL** (lower limit) → Tolerance Width = `USL − LSL`\n- **Golden Rule:** VOP is \"machine behavior,\" while VOC is \"customer requirement.\" The two are completely separate (never use customer Spec limits as Control Limits!)"
     },
     {
       "index": 4,
@@ -466,7 +469,8 @@
           "displayScriptTh": "เสถียรแต่อว้าง → แก้ระบบ · ไม่เสถียร → แก้เสถียรก่อน\nIf it is stable but too wide it makes scrap consistently and the system needs fixing. If it is unstable, even a lucky day inside spec can fail tomorrow, so fix stability first.",
           "enReference": "If it is stable but too wide it makes scrap consistently and the system needs fixing. If it is unstable, even a lucky day inside spec can fail tomorrow, so fix stability first."
         }
-      ]
+      ],
+      "markdownEn": "| Production Status | Stable (Common Cause Only) | Unstable (Special Cause Present) |\n|---|---|---|\n| **Capable (VOP narrower than VOC)** | **1. Ideal State:** Consistently ships good parts, ready to reduce inspection | **3. Brink of Chaos:** May pass by luck today, but can go out of Spec any time tomorrow |\n| **Incapable (VOP wider / off-center)** | **2. Predictable Scrap:** Consistently produces defects! Must improve the system / reduce $\\sigma$ | **4. Firefighting:** Worst case! Both unstable and out of Spec — must extinguish the fire and find the Special Cause immediately |"
     },
     {
       "index": 5,
@@ -486,7 +490,8 @@
         "enReference": "Complete these two check questions on Voice of Process versus Voice of Customer."
       },
       "prevScreenId": "M4L1-S04",
-      "nextScreenId": "M4L2-S01"
+      "nextScreenId": "M4L2-S01",
+      "markdownEn": "- Review 2 questions (`M4-Q001`, `M4-Q006`) from [06_assessment_bank.md](06_assessment_bank.md)"
     },
     {
       "index": 6,
@@ -578,7 +583,8 @@
           "displayScriptTh": "เป้าใหม่: เกาะ Target + บีบการกระจาย\nSo modern engineering aims to sit on the target and squeeze the spread as narrow as possible.",
           "enReference": "So modern engineering aims to sit on the target and squeeze the spread as narrow as possible."
         }
-      ]
+      ],
+      "markdownEn": "- **Target (Nominal):** The ideal target value where the part performs best (e.g., `10.00 mm`)\n- **LSL (Lower Specification Limit):** The lowest value accepted by the customer (e.g., `9.85 mm`)\n- **USL (Upper Specification Limit):** The highest value accepted by the customer (e.g., `10.15 mm`)\n- **Taguchi Loss Function Insight:** Even though a part at `10.14 mm` is not out of Spec, it already creates more quality loss than a part at `10.00 mm` — modern goals therefore focus on **On-Target with Minimum Variance**, not just \"staying inside Spec\""
     },
     {
       "index": 7,
@@ -660,7 +666,8 @@
           "displayScriptTh": "ด้านเดียว → ไม่มี Cp ดู Cpl หรือ Cpu\nRemember that a one sided spec has no Cp, only Cpl or Cpu.",
           "enReference": "Remember that a one sided spec has no Cp, only Cpl or Cpu."
         }
-      ]
+      ],
+      "markdownEn": "- **Two-Sided Spec (both LSL and USL):** e.g., pin length `10.00 ± 0.15 mm`, shaft diameter → both $C_p$ and $C_{pk}$ can be calculated\n- **One-Sided Spec (single limit):**\n  - *`LSL` only (higher is better):* Wire Bond Pull Force ($\\ge 5.0\\text{ gf}$), Die Shear → only **$C_{pl}$ (`Cpk = Cpl`)** exists, no $C_p$!\n  - *`USL` only (lower is better):* Surface Flatness ($\\le 0.05\\text{ mm}$), Leakage Current → only **$C_{pu}$ (`Cpk = Cpu`)** exists, no $C_p$!"
     },
     {
       "index": 8,
@@ -765,7 +772,8 @@
           "displayScriptTh": "Control limits: ตัดสินค่าเฉลี่ยซับกรุ๊ป\nThird, the control limits, which we learn next, judge the subgroup mean on a control chart.",
           "enReference": "Third, the control limits, which we learn next, judge the subgroup mean on a control chart."
         }
-      ]
+      ],
+      "markdownEn": "- **Specification Limits (`USL/LSL`):** Customer lines (VOC) used to judge individual parts (Pass / Fail)\n- **Natural Process Limits (`μ ± 3σ`):** Individual-part process lines (VOP)\n- **Control Limits (`UCL/LCL`):** Statistical lines for the **Subgroup Mean ($\\bar{X}$)** on a Control Chart, which are $\\sqrt{n}$ times narrower than individual parts (connecting to Module 5!)"
     },
     {
       "index": 9,
@@ -787,7 +795,8 @@
         "enReference": "Adjust process mean and sigma below to observe tolerance utilization—with a centered mean, automotive and general work targeting Cpk 1.67 should use no more than 60%, and semiconductor work targeting 1.50 no more than about 66.7%."
       },
       "prevScreenId": "M4L2-S03",
-      "nextScreenId": "M4L2-S05"
+      "nextScreenId": "M4L2-S05",
+      "markdownEn": "- Adjust the machine Mean ($\\mu$) and SD ($\\sigma$) within `LSL = 9.85, Target = 10.00, USL = 10.15` to observe `% Tolerance Used = (6σ / (USL - LSL)) × 100%` and the out-of-Spec area"
     },
     {
       "index": 10,
@@ -807,7 +816,8 @@
         "enReference": "Answer two quick questions on specification types and process limits."
       },
       "prevScreenId": "M4L2-S04",
-      "nextScreenId": "M4L3-S01"
+      "nextScreenId": "M4L3-S01",
+      "markdownEn": "- Review 2 questions (`M4-Q013`, `M4-Q018`)"
     },
     {
       "index": 11,
@@ -889,7 +899,8 @@
           "displayScriptTh": "Cp สูง = หลอกตาได้ ถ้าไม่ได้ดูตำแหน่ง\nA high Cp can still fool you when the process is not centred.",
           "enReference": "A high Cp can still fool you when the process is not centred."
         }
-      ]
+      ],
+      "markdownEn": "$$C_p = \\frac{\\text{VOC}}{\\text{VOP}} = \\frac{\\text{USL} - \\text{LSL}}{6\\hat{\\sigma}_{\\text{within}}}$$\n\n- **Meaning:** Measures **\"maximum potential capability\"** by comparing the Spec width to the natural spread `6σ`\n- **Danger Warning:** **$C_p$ ignores the Mean position!** If $C_p = 2.00$ but the machine is mis-set with an offset right on the `USL` line, **50%** of parts will fail even though $C_p$ still looks great at `2.00`!"
     },
     {
       "index": 12,
@@ -971,7 +982,8 @@
           "displayScriptTh": "หลุดนอกสเปก → Cpk ติดลบ\nAnd if the mean leaves the spec, Cpk turns negative immediately.",
           "enReference": "And if the mean leaves the spec, Cpk turns negative immediately."
         }
-      ]
+      ],
+      "markdownEn": "$$C_{pu} = \\frac{\\text{USL} - \\bar{\\bar{x}}}{3\\hat{\\sigma}_{\\text{within}}}, \\quad C_{pl} = \\frac{\\bar{\\bar{x}} - \\text{LSL}}{3\\hat{\\sigma}_{\\text{within}}}, \\quad C_{pk} = \\min(C_{pu}, C_{pl})$$\n\n- **Meaning:** Measures **actual** capability by calculating the distance from the Mean to the **nearest** Spec limit\n- **Golden Rules:**\n  - $C_{pk} \\le C_p$ always ($C_{pk} = C_p$ only when the Mean is at the exact center `(USL+LSL)/2`)\n  - If the Mean falls outside Spec → $C_{pk}$ becomes **negative**!\n  - For a one-sided Spec, use $C_{pk} = C_{pu}$ or $C_{pl}$ according to the specified limit"
     },
     {
       "index": 13,
@@ -1052,7 +1064,9 @@
           "displayScriptTh": "s overall รวมการไหล/เปลี่ยนกะข้ามชั่วโมง\nS overall is computed from all parts at once, so it includes variation from drift or shift changes across hours.",
           "enReference": "S overall is computed from all parts at once, so it includes variation from drift or shift changes across hours."
         }
-      ]
+      ],
+      "titleEn": "$\\hat{\\sigma}_{\\text{within}}$ vs $s_{\\text{overall}}$ (The Core Distinction Engineers Often Mix Up!)",
+      "markdownEn": "$$\\hat{\\sigma}_{\\text{within}} = \\frac{\\bar{R}}{d_2} \\;\\; \\text{or} \\;\\; \\frac{\\bar{s}}{c_4}, \\qquad s_{\\text{overall}} = \\sqrt{\\frac{\\sum_{i=1}^{N} (x_i - \\bar{\\bar{x}})^2}{N - 1}}$$\n\n- **$\\hat{\\sigma}_{\\text{within}}$ (Short-term / Potential Spread):** Calculated from **within-subgroup variation** (`Rbar / d2`, at `n=5` use `d2 = 2.326`), so it excludes drift across hours\n- **$s_{\\text{overall}}$ (Long-term / Overall Spread):** Calculated from all data combined, **including drift and Special Causes across hours/shifts**"
     },
     {
       "index": 14,
@@ -1141,7 +1155,9 @@
           "displayScriptTh": "Cpk สูง แต่ Ppk ต่ำ → มี Special Cause\nBut if Cpk is high while Ppk is low, the machine is good at short term yet not under control, drifting or changing between hours or shifts, so catch the special cause quickly.",
           "enReference": "But if Cpk is high while Ppk is low, the machine is good at short term yet not under control, drifting or changing between hours or shifts, so catch the special cause quickly."
         }
-      ]
+      ],
+      "titleEn": "$P_p$ & $P_{pk}$ (Process Performance) and Gap Diagnosis",
+      "markdownEn": "$$P_p = \\frac{\\text{USL} - \\text{LSL}}{6 s_{\\text{overall}}}, \\qquad P_{pk} = \\min\\left(\\frac{\\text{USL} - \\bar{\\bar{x}}}{3 s_{\\text{overall}}}, \\frac{\\bar{\\bar{x}} - \\text{LSL}}{3 s_{\\text{overall}}}\\right)$$\n\n| Comparing $C_{pk}$ vs $P_{pk}$ | Engineering Meaning | Corrective Action |\n|---|---|---|\n| **$C_{pk} \\approx P_{pk}$** (difference $< 10\\%$) | Process is **stable** with no Shift/Drift between subgroups | If values are low, reduce Common Cause variation or re-center |\n| **$C_{pk} \\gg P_{pk}$** (e.g., `1.64` vs `1.15`) | Process is **unstable!** Machine is good within the hour, but **drifts/jumps across hours or shifts** | Identify the Special Cause between subgroups (e.g., temperature control / tool wear)! |\n| **$C_p \\gg C_{pk}$** | Machine spread is already narrow, but **centering is off** from Target | Adjust centering (offset) toward Target |"
     },
     {
       "index": 15,
@@ -1218,7 +1234,8 @@
           "displayScriptTh": "Cpk 1.67 < 1 ppm · เพิ่ม 0.33 ลด 10 เท่า\nAt Cpk 1.67 it falls below one PPM, and every extra 0.33 cuts defects by roughly ten times.",
           "enReference": "At Cpk 1.67 it falls below one PPM, and every extra 0.33 cuts defects by roughly ten times."
         }
-      ]
+      ],
+      "markdownEn": "| Capability ($C_{pk}$ Centered) | Spread vs Spec | % Parts In-Spec | Expected Defects (PPM — Parts Per Million) |\n|---|---|---|---|\n| `0.67` | `±2σ` | `95.45%` | `45,500 PPM` |\n| `1.00` | `±3σ` | `99.73%` | `2,700 PPM` |\n| **`1.33`** | **`±4σ`** | **`99.9937%`** | **`63 PPM`** |\n| **`1.50`** | **`±4.5σ`** | **`99.9993%`** | **`6.8 PPM`** *(Factory criterion: Semiconductor/Electronics)* |\n| **`1.67`** | **`±5σ`** | **`99.99994%`** | **`0.57 PPM`** *(Factory criterion: Automotive/General)* |\n| `2.00` | `±6σ` | `99.9999998%` | `0.002 PPM` *(or `3.4 PPM` with a `1.5σ` shift)* |"
     },
     {
       "index": 16,
@@ -1317,7 +1334,8 @@
           "displayScriptTh": "แต่ Ppk เหลือ 1.15 → มีการไหลระยะยาว\nBut dividing by s overall shows Ppk of only 1.15, so there is long term drift to investigate.",
           "enReference": "But dividing by s overall shows Ppk of only 1.15, so there is long term drift to investigate."
         }
-      ]
+      ],
+      "markdownEn": "- **Worked Example (from Workshop Dataset):** Pin length Spec `10.00 ± 0.15 mm` (`LSL = 9.85, USL = 10.15`), `20 Subgroups × 5 parts`:\n  - $\\bar{\\bar{x}} = 10.0182\\text{ mm}$, $\\bar{R} = 0.0623\\text{ mm}$, $s_{\\text{overall}} = 0.0383\\text{ mm}$\n  1. $\\hat{\\sigma}_{\\text{within}} = 0.0623 / 2.326 = 0.0268\\text{ mm}$\n  2. $C_p = (10.15 - 9.85) / (6 \\times 0.0268) = \\mathbf{1.87}$\n  3. $C_{pu} = (10.15 - 10.0182) / (3 \\times 0.0268) = \\mathbf{1.64}$, $C_{pl} = (10.0182 - 9.85) / (3 \\times 0.0268) = 2.09 \\implies C_{pk} = \\mathbf{1.64}$\n  4. $P_p = 0.30 / (6 \\times 0.0383) = \\mathbf{1.31}$, $P_{pk} = (10.15 - 10.0182) / (3 \\times 0.0383) = \\mathbf{1.15}$"
     },
     {
       "index": 17,
@@ -1339,7 +1357,8 @@
         "enReference": "Move the mean and sigma sliders in the playground to see why Cp stays blind to centering while Cpk and PPM respond immediately."
       },
       "prevScreenId": "M4L3-S06",
-      "nextScreenId": "M4L3-S08"
+      "nextScreenId": "M4L3-S08",
+      "markdownEn": "- Drag the sliders to adjust `Mean` and `SD` within `LSL = 9.85 .. USL = 10.15` and watch `Cp, Cpk, Cpu, Cpl, PPM, Yield %` update in real time"
     },
     {
       "index": 18,
@@ -1361,7 +1380,8 @@
         "enReference": "Diagnose these four capability profiles by matching their Cp, Cpk, Pp, and Ppk patterns to the right engineering action."
       },
       "prevScreenId": "M4L3-S07",
-      "nextScreenId": "M4L3-S09"
+      "nextScreenId": "M4L3-S09",
+      "markdownEn": "- Diagnose 4 real factory scenarios from the `Cp, Cpk, Pp, Ppk` value sets"
     },
     {
       "index": 19,
@@ -1381,7 +1401,8 @@
         "enReference": "Answer three check questions on capability indices before reviewing AIAG/VDA requirements and JEDEC JESD557C."
       },
       "prevScreenId": "M4L3-S08",
-      "nextScreenId": "M4L4-S01"
+      "nextScreenId": "M4L4-S01",
+      "markdownEn": "- Review 3 questions (`M4-Q025`, `M4-Q033`, `M4-Q040`)"
     },
     {
       "index": 20,
@@ -1471,7 +1492,8 @@
           "displayScriptTh": "ลูกค้าบังคับ → ติดป้าย Performance\nSo with an unstable process the number is performance, not capability.",
           "enReference": "So with an unstable process the number is performance, not capability."
         }
-      ]
+      ],
+      "markdownEn": "- **3 Mandatory Gates Before Reporting $C_p/C_{pk}$:**\n  1. **MSA Ready:** Measurement system passes Gage R&R (`%GRR < 10%` or per AIAG criteria) — otherwise measurement error artificially depresses $C_{pk}$!\n  2. **Statistical Stability:** Check the Control Chart first! If still **Unstable**, do not report capability ($C_p/C_{pk}$) and eliminate the Special Cause promptly — if the customer insists, label it as performance of that specific dataset only, not predictive of the future (AIAG p.132, p.127; ISQC p.363)\n  3. **Normality Check:** If the data are skewed (`p-value < 0.05`), do not apply $\\bar{x} \\pm 3\\sigma$ directly (use Box-Cox/Johnson Transformation or Percentile Non-normal Capability)"
     },
     {
       "index": 21,
@@ -1556,7 +1578,9 @@
           "displayScriptTh": "ปัด 2 ตำแหน่งก่อนเทียบ · ต่ำกว่า = ไม่ผ่าน\nRound to two decimals before comparing. Anything below the threshold fails, which means contain and screen the parts, then write a corrective action plan.",
           "enReference": "Round to two decimals before comparing. Anything below the threshold fails, which means contain and screen the parts, then write a corrective action plan."
         }
-      ]
+      ],
+      "titleEn": "Factory Cpk Acceptance Criteria by Industry (AIAG / JEDEC)",
+      "markdownEn": "| Industry · Standard | σ Used to Calculate Cpk | Factory Acceptance Criterion | Action When Failed |\n|---|---|---|---|\n| **Automotive / General · AIAG** | Within-subgroup σ $\\bar{R}/d_2$ | **$C_{pk} \\ge 1.67$** Pass · `< 1.67` Fail | Containment + Corrective Action Plan |\n| **Semiconductor / Electronics · JEDEC** | Overall raw-data SD (`JESD557C` p.8) | **$C_{pk} \\ge 1.50$** Pass · `< 1.50` Fail | Containment + Corrective Action Plan |\n\n- **Select Criterion by Industry:** Automotive and general manufacturing use AIAG Cpk (within-subgroup σ R̄/d2) ≥ 1.67, while semiconductor and electronics use JEDEC Cpk (overall raw-data SD) ≥ 1.50, applying the single standard for that industry. Round Cpk to 2 decimal places before comparing; if below the threshold, it fails and requires Containment and a Corrective Action Plan · The numbers `1.67` and `1.50` are **factory criteria**, not statements from AIAG SPC or `JESD557C`\n- Before using $C_{pk}$ for decisions, gather at least 25 subgroups totaling roughly 100 or more values (AIAG p.57), and ensure the Control Chart is stable first (AIAG p.132)"
     },
     {
       "index": 22,
@@ -1637,7 +1661,9 @@
           "displayScriptTh": "เส้นควบคุมใช้ SD ของค่าเฉลี่ยกลุ่ม + ต้องมี OCAP\nThe control limits of the mean chart use the standard deviation of the group means, and any out of control signal needs an OCAP and a root cause search.",
           "enReference": "The control limits of the mean chart use the standard deviation of the group means, and any out of control signal needs an OCAP and a root cause search."
         }
-      ]
+      ],
+      "titleEn": "JEDEC `JESD557C`: What the Standard Specifies",
+      "markdownEn": "- **JEDEC `JESD557C` (*Statistical Process Control Systems*):** Key points used in this course\n- **p.8 — σ definition for $C_p/C_{pk}$:** Uses `ST` = SD of all raw data (close to AIAG's $P_p/P_{pk}$), not $\\bar{R}/d_2$, and requires stating the definition used when reporting\n- **p.6 — $C_{pk}$ target:** Manufacturers set their own target based on characteristic criticality · The factory sets `≥ 1.50` for semiconductor/electronics (a factory number, not specified in the standard)\n- **p.7 — Mean chart control limits:** Uses the SD of subgroup means (p.14 gives an alternative method)\n- **p.9 — When out of control:** Requires an **OCAP (Out-of-Control Action Plan)**, root-cause investigation, and appropriate corrective action\n- **Non-normal data (p.8):** The standard specifies log-normal and quantile approaches — always check Normality before calculating\n- **One-sided specs:** e.g., Wire Bond Pull (`LSL only → Cpl`), Leakage Current (`USL only → Cpu`)"
     },
     {
       "index": 23,
@@ -1743,7 +1769,9 @@
           "displayScriptTh": "ต้องระบุนิยามทุกครั้ง · เกณฑ์ 1.67 / 1.50\nSo state the definition every time. The plant criteria stay: automotive and general pass at 1.67 or more in the AIAG sense, semiconductor and electronics pass at 1.50 or more in the JEDEC sense, and below that it fails, so contain, screen and write the fix plan.",
           "enReference": "So state the definition every time. The plant criteria stay: automotive and general pass at 1.67 or more in the AIAG sense, semiconductor and electronics pass at 1.50 or more in the JEDEC sense, and below that it fails, so contain, screen and write the fix plan."
         }
-      ]
+      ],
+      "titleEn": "JEDEC vs AIAG $C_{pk}$: Same Name, Different σ Definition",
+      "markdownEn": "- **Popular Engineer Question: \"How does JEDEC $C_{pk}$ differ from AIAG $C_{pk}$?\"**\n  - **Same index name, different σ definition:** AIAG uses $\\hat{\\sigma}_{\\text{within}} = \\bar{R}/d_2$ for $C_p/C_{pk}$, whereas **JESD557C p.8** uses `ST` = SD of all raw data (close to AIAG's $P_p/P_{pk}$)\n  - **When reporting:** Always state the σ definition used (p.8), because the same dataset can yield different $C_{pk}$ values depending on the definition\n\n| Comparison Dimension | AIAG (Automotive) | JEDEC `JESD557C` |\n|---|---|---|\n| **σ for $C_p / C_{pk}$** | $\\hat{\\sigma}_{\\text{within}} = \\bar{R}/d_2$ | `ST` = SD of all raw data (p.8) |\n| **Factory $C_{pk}$ pass criterion** | Automotive/General `≥ 1.67` | Semiconductor/Electronics `≥ 1.50` (standard lets manufacturer set target p.6) |\n| **Mean chart control limits** | From within-subgroup $\\bar{R}$ or $\\bar{S}$ | SD of subgroup means (p.7; p.14 alternative) |\n| **Non-normal data** | Check Normality / Transform before calculating | log-normal and quantile (p.8) |\n| **Out of control / Failed criterion** | Containment + Corrective Action Plan | OCAP + root-cause investigation + appropriate action (p.9) |\n\n- **Two-state decision:** Pass (green) when Cpk rounded to 2 decimal places meets the industry criterion (`≥ 1.67` or `≥ 1.50`) · Fail (red) when below → Containment + Corrective Action Plan"
     },
     {
       "index": 24,
@@ -1765,7 +1793,8 @@
         "enReference": "Act as the release engineer and evaluate five capability study reports against the factory acceptance criteria."
       },
       "prevScreenId": "M4L4-S04",
-      "nextScreenId": "M4L4-S06"
+      "nextScreenId": "M4L4-S06",
+      "markdownEn": "- Step into the role of Supplier Quality / Process Release Engineer and decide 5 real Process Study cases against the factory acceptance criteria"
     },
     {
       "index": 25,
@@ -1838,7 +1867,9 @@
           "displayScriptTh": "โจทย์: หาสาเหตุที่แท้จริงในข้อมูลชุดนี้\nAnd find the real root cause hidden in this data set.",
           "enReference": "And find the real root cause hidden in this data set."
         }
-      ]
+      ],
+      "titleEn": "Workshop: Calculate $C_p / C_{pk} / P_p / P_{pk}$ from Real Data",
+      "markdownEn": "- **Data File:** [data/workshop_m4_capability_subgroups.csv](data/workshop_m4_capability_subgroups.csv) (`100` parts, `20 Subgroups × 5 parts`, Spec `10.00 ± 0.15 mm`)\n- **Mission:** Calculate $\\bar{\\bar{x}}, \\bar{R}, \\hat{\\sigma}_{\\text{within}}, s_{\\text{overall}}, C_p, C_{pk}, P_p, P_{pk}$ and evaluate against the general manufacturing factory criterion (Stamping: AIAG Cpk `≥ 1.67`), while comparing Day/Early (`SG-01..14`) vs Night Drift (`SG-15..20`)"
     },
     {
       "index": 26,
@@ -1937,7 +1968,8 @@
           "displayScriptTh": "ช่วงเสถียร Cpk 1.83 (14 กลุ่ม, เบื้องต้น)\nLooking only at the stable stretch, Cpk is 1.83, and that is still a preliminary figure because it covers only 14 groups.",
           "enReference": "Looking only at the stable stretch, Cpk is 1.83, and that is still a preliminary figure because it covers only 14 groups."
         }
-      ]
+      ],
+      "markdownEn": "- **All 20 Subgroups:** `Cp = 1.87`, `Cpk = 1.64` vs `Pp = 1.31`, **`Ppk = 1.15`** (used to diagnose Drift, not as the pass criterion) · Decision by Cpk: `1.64 < 1.67` **Fail** *(data are not yet stable — reflects performance of this dataset only, cannot predict the future)*\n- **Diagnosis:** The machine has very strong within-subgroup capability (`Cp = 1.87`), but during `SG-15..20` the mean drifted up by `+0.060 mm`, pushing `s_overall` from `0.0268` to `0.0383` and dropping `Ppk` to `1.15`!\n- **After fixing Drift (looking only at stable `SG-01..14`):** `Cp = 1.83`, `Cpk = 1.83`, `Ppk = 1.93` → Cpk `1.83 ≥ 1.67`, but this is a **preliminary value** and cannot yet be used for final pass/fail — see full solution in [07_workshop_guide.md](07_workshop_guide.md)\n- **$\\bar{X}$ Chart (limits from 20 subgroups: `LCL 9.9822` – `UCL 10.0542`):** `SG-07` (`9.9696`) falls below LCL and `SG-15, 16, 18, 19, 20` exceed UCL\n- **Limits from 14 subgroups (`SG-01..14`):** `SG-07` stays inside the limits, but 14 subgroups is fewer than 25 subgroups (AIAG p.57) → `Cpk 1.83` / `Ppk 1.93` are **preliminary values**"
     },
     {
       "index": 27,
@@ -1957,7 +1989,8 @@
         "enReference": "Congratulations! Complete the 20-question final exam with 80% or higher to advance into Module 5: SPC Concept and Methodology."
       },
       "prevScreenId": "M4L4-S07",
-      "nextScreenId": null
+      "nextScreenId": null,
+      "markdownEn": "- Comprehensive randomized exam of **20 questions** from [06_assessment_bank.md](06_assessment_bank.md) (`M4-Q001`–`M4-Q060`) | Pass threshold **80% (`16/20`)**"
     }
   ],
   "questions": [
@@ -1975,7 +2008,15 @@
         "D": "ค่า VOP กับ VOC เป็นตัวเลขเดียวกันเสมอ"
       },
       "correct": "B",
-      "explanation": "Stability วัดจาก Control Chart (Common Cause only) ส่วน Capability เทียบกับ Spec ลูกค้า ดังนั้นนิ่งแต่อยู่นอก Spec ย่อมเกิดได้"
+      "explanation": "Stability วัดจาก Control Chart (Common Cause only) ส่วน Capability เทียบกับ Spec ลูกค้า ดังนั้นนิ่งแต่อยู่นอก Spec ย่อมเกิดได้",
+      "questionEn": "What does the phrase *\"Stable ≠ Capable\"* mean in quality engineering?",
+      "choicesEn": {
+        "A": "A stable process will have 100% zero defects",
+        "B": "**A statistically stable process can still produce parts outside customer specifications if variation is too wide or the center is off-target**",
+        "C": "Control Charts must not be used on stable machines",
+        "D": "VOP and VOC are always the exact same number"
+      },
+      "explanationEn": "Stability is measured by a Control Chart (Common Cause only), while Capability compares against customer Spec. Therefore, being stable yet out of Spec is possible."
     },
     {
       "id": "M4-Q002",
@@ -1991,7 +2032,15 @@
         "D": "`±6σ` (`12σ`)"
       },
       "correct": "C",
-      "explanation": "ตามมาตรฐานสากล Natural Process Spread หรือ VOP คือ $\\mu \\pm 3\\sigma$ รวมความกว้าง `6σ`"
+      "explanation": "ตามมาตรฐานสากล Natural Process Spread หรือ VOP คือ $\\mu \\pm 3\\sigma$ รวมความกว้าง `6σ`",
+      "questionEn": "How many sigma wide is **Voice of Process (VOP)** as the representation of a machine's natural capability (covering `99.73%`)?",
+      "choicesEn": {
+        "A": "`±1σ` (`2σ`)",
+        "B": "`±2σ` (`4σ`)",
+        "C": "**`±3σ` (`6σ`)**",
+        "D": "`±6σ` (`12σ`)"
+      },
+      "explanationEn": "By international standard, Natural Process Spread or VOP is $\\mu \\pm 3\\sigma$, giving a total width of `6σ`."
     },
     {
       "id": "M4-Q003",
@@ -2007,7 +2056,15 @@
         "D": "อัตราการป้อนวัตถุดิบ"
       },
       "correct": "B",
-      "explanation": "VOC สะท้อนข้อกำหนดและ Tolerance ที่ลูกค้าและแบบวิศวกรรมยอมรับได้"
+      "explanation": "VOC สะท้อนข้อกำหนดและ Tolerance ที่ลูกค้าและแบบวิศวกรรมยอมรับได้",
+      "questionEn": "What defines **Voice of Customer (VOC)** in manufacturing?",
+      "choicesEn": {
+        "A": "Control Limits on an $\\bar{X}$-$R$ Chart",
+        "B": "**Engineering Drawing specifications such as `Target, LSL, USL`**",
+        "C": "Cutting tool wear",
+        "D": "Raw material feed rate"
+      },
+      "explanationEn": "VOC reflects the requirements and tolerances accepted by the customer and the engineering drawing."
     },
     {
       "id": "M4-Q004",
@@ -2023,7 +2080,15 @@
         "D": "เพราะ Excel วาดเส้นประไม่ได้"
       },
       "correct": "B",
-      "explanation": "Control Limits คำนวณจาก VOP ($\\bar{X}, \\bar{R}$) เพื่อดักจับ Special Cause ขณะที่ Spec ใช้ตรวจชิ้นงาน Pass/Fail"
+      "explanation": "Control Limits คำนวณจาก VOP ($\\bar{X}, \\bar{R}$) เพื่อดักจับ Special Cause ขณะที่ Spec ใช้ตรวจชิ้นงาน Pass/Fail",
+      "questionEn": "Why must **customer Specification Limits (`USL/LSL`) NEVER be used as Control Limits** on a Control Chart?",
+      "choicesEn": {
+        "A": "Because customers do not allow sharing the Drawing",
+        "B": "**Because Spec is the customer's voice for individual parts, not calculated from actual process behavior and subgroup $\\sqrt{n}$**",
+        "C": "Because Spec limits are always narrower than Control Limits",
+        "D": "Because Excel cannot draw dashed lines"
+      },
+      "explanationEn": "Control Limits are calculated from VOP ($\\bar{X}, \\bar{R}$) to detect Special Causes, whereas Spec is used to judge individual parts Pass/Fail."
     },
     {
       "id": "M4-Q005",
@@ -2039,7 +2104,15 @@
         "D": "Unstable & Incapable"
       },
       "correct": "C",
-      "explanation": "กระบวนการที่มีเฉพาะ Common Cause (Stable) และ VOP แคบกว่า VOC อย่างเหมาะสมคือสถานะอุดมคติ"
+      "explanation": "กระบวนการที่มีเฉพาะ Common Cause (Stable) และ VOP แคบกว่า VOC อย่างเหมาะสมคือสถานะอุดมคติ",
+      "questionEn": "In the 4-Quadrant Matrix, which state is called the **Ideal State**?",
+      "choicesEn": {
+        "A": "Unstable & Capable",
+        "B": "Stable & Incapable",
+        "C": "**Stable & Capable**",
+        "D": "Unstable & Incapable"
+      },
+      "explanationEn": "A process with only Common Causes (Stable) and VOP appropriately narrower than VOC is the ideal state."
     },
     {
       "id": "M4-Q006",
@@ -2055,7 +2128,15 @@
         "D": "Firefighting — รอให้พังก่อน"
       },
       "correct": "B",
-      "explanation": "เครื่องเสถียรแล้ว จึงเป็นปัญหา Common Cause ที่ระบบหรือการตั้งค่า Offset ไม่ใช่การไล่ดับไฟรายจุด"
+      "explanation": "เครื่องเสถียรแล้ว จึงเป็นปัญหา Common Cause ที่ระบบหรือการตั้งค่า Offset ไม่ใช่การไล่ดับไฟรายจุด",
+      "questionEn": "A CNC lathe runs very steadily with zero Out-of-Control points all month, yet **consistently produces 15% out-of-Spec parts every day**. Which quadrant is it in and how should it be fixed?",
+      "choicesEn": {
+        "A": "Ideal State — let it keep running",
+        "B": "**Predictable Scrap (Stable & Incapable) — adjust centering or improve the 5M1E system to reduce $\\sigma$**",
+        "C": "Brink of Chaos — just reduce sample size",
+        "D": "Firefighting — wait until it breaks down"
+      },
+      "explanationEn": "The machine is already stable, so this is a Common Cause system or offset issue rather than chasing individual points."
     },
     {
       "id": "M4-Q007",
@@ -2071,7 +2152,15 @@
         "D": "World-Class Six Sigma"
       },
       "correct": "C",
-      "explanation": "เมื่อกระบวนการไม่เสถียร เราไม่สามารถคาดเดาอนาคตได้ วันพรุ่งนี้ Special Cause อาจดันชิ้นงานหลุด Spec ได้ทุกเมื่อ"
+      "explanation": "เมื่อกระบวนการไม่เสถียร เราไม่สามารถคาดเดาอนาคตได้ วันพรุ่งนี้ Special Cause อาจดันชิ้นงานหลุด Spec ได้ทุกเมื่อ",
+      "questionEn": "A process achieves 100% in-Spec parts this week, but the Control Chart shows **Out-of-Control points jumping up and down across shifts**. Which quadrant is this?",
+      "choicesEn": {
+        "A": "Ideal State",
+        "B": "Predictable Scrap",
+        "C": "**Brink of Chaos (Unstable & Temporarily In-Spec) — never trust it, find the Special Cause immediately**",
+        "D": "World-Class Six Sigma"
+      },
+      "explanationEn": "When a process is unstable, we cannot predict the future; tomorrow a Special Cause can push parts out of Spec at any time."
     },
     {
       "id": "M4-Q008",
@@ -2087,7 +2176,15 @@
         "D": "**Firefighting (Unstable & Incapable)**"
       },
       "correct": "D",
-      "explanation": "สถานะ Firefighting ต้องหยุดควบคุมสถานการณ์ คัดแยก Containment และหา Special Cause ก่อนเป็นอันดับแรก"
+      "explanation": "สถานะ Firefighting ต้องหยุดควบคุมสถานการณ์ คัดแยก Containment และหา Special Cause ก่อนเป็นอันดับแรก",
+      "questionEn": "What is the most dangerous state in the 4-Quadrant Matrix (\"both unstable and producing out-of-Spec scrap\") called?",
+      "choicesEn": {
+        "A": "Ideal State",
+        "B": "Predictable Scrap",
+        "C": "Brink of Chaos",
+        "D": "**Firefighting (Unstable & Incapable)**"
+      },
+      "explanationEn": "In Firefighting, you must first contain the situation, sort parts (Containment), and find the Special Cause."
     },
     {
       "id": "M4-Q009",
@@ -2103,7 +2200,15 @@
         "D": "ซื้อเครื่องวัดใหม่ที่มีทศนิยม 10 ตำแหน่ง"
       },
       "correct": "C",
-      "explanation": "กฎหลักของ Deming & Shewhart คือ Stabilize Before Improving Capability เพราะข้อมูลที่ไม่นิ่งทำนายอนาคตไม่ได้"
+      "explanation": "กฎหลักของ Deming & Shewhart คือ Stabilize Before Improving Capability เพราะข้อมูลที่ไม่นิ่งทำนายอนาคตไม่ได้",
+      "questionEn": "If a machine is **Unstable and Incapable**, what is the correct engineering sequence?",
+      "choicesEn": {
+        "A": "Widen the customer's Tolerance first",
+        "B": "Calculate $C_{pk}$ and send it to the customer immediately",
+        "C": "**Stabilize the process (eliminate Special Causes) first, then reduce variation to become Capable**",
+        "D": "Buy a new gauge with 10 decimal places"
+      },
+      "explanationEn": "Deming & Shewhart's core rule is Stabilize Before Improving Capability because unstable data cannot predict the future."
     },
     {
       "id": "M4-Q010",
@@ -2119,7 +2224,15 @@
         "D": "`Mean / SD`"
       },
       "correct": "B",
-      "explanation": "Tolerance Width คือระยะห่างทั้งหมดระหว่างขอบบนและขอบล่าง (`USL − LSL`)"
+      "explanation": "Tolerance Width คือระยะห่างทั้งหมดระหว่างขอบบนและขอบล่าง (`USL − LSL`)",
+      "questionEn": "Which formula represents the width of Voice of Customer (Tolerance Width)?",
+      "choicesEn": {
+        "A": "`USL + LSL`",
+        "B": "**`USL − LSL`**",
+        "C": "`3 × σ`",
+        "D": "`Mean / SD`"
+      },
+      "explanationEn": "Tolerance Width is the total distance between the upper and lower limits (`USL − LSL`)."
     },
     {
       "id": "M4-Q011",
@@ -2135,7 +2248,15 @@
         "D": "`0.40 mm`"
       },
       "correct": "C",
-      "explanation": "VOP = $6\\sigma = 6 \\times 0.04 = 0.24\\text{ mm}$"
+      "explanation": "VOP = $6\\sigma = 6 \\times 0.04 = 0.24\\text{ mm}$",
+      "questionEn": "A stamping press has $\\mu = 10.00\\text{ mm}$ and $\\sigma = 0.04\\text{ mm}$. What is its natural spread (**VOP = `6σ`**)?",
+      "choicesEn": {
+        "A": "`0.04 mm`",
+        "B": "`0.12 mm`",
+        "C": "**`0.24 mm`**",
+        "D": "`0.40 mm`"
+      },
+      "explanationEn": "VOP = $6\\sigma = 6 \\times 0.04 = 0.24\\text{ mm}$."
     },
     {
       "id": "M4-Q012",
@@ -2151,7 +2272,15 @@
         "D": "-"
       },
       "correct": "A",
-      "explanation": "การเลื่อน Offset เปลี่ยนแค่ตำแหน่ง Center ($\\mu$) ไม่ได้ทำให้ส่วนเบี่ยงเบนมาตรฐาน ($\\sigma$) แคบลง"
+      "explanation": "การเลื่อน Offset เปลี่ยนแค่ตำแหน่ง Center ($\\mu$) ไม่ได้ทำให้ส่วนเบี่ยงเบนมาตรฐาน ($\\sigma$) แคบลง",
+      "questionEn": "When you adjust a machine's Offset 1 time and the machine spread stays the same, the VOP width (`6σ`) will not decrease until Common Cause Variation is reduced.",
+      "choicesEn": {
+        "A": "**True**",
+        "B": "False",
+        "C": "-",
+        "D": "-"
+      },
+      "explanationEn": "Shifting the Offset only changes the center ($\\mu$); it does not narrow the standard deviation ($\\sigma$)."
     },
     {
       "id": "M4-Q013",
@@ -2167,7 +2296,15 @@
         "D": "Taguchi ใช้ได้เฉพาะงานซอฟต์แวร์"
       },
       "correct": "B",
-      "explanation": "ชิ้นงานที่ขอบสเปก (เช่น `10.149 mm` vs `10.00 mm`) ยังสร้างปัญหาในการประกอบ/ความทนทานจึงต้องมุ่ง On-Target"
+      "explanation": "ชิ้นงานที่ขอบสเปก (เช่น `10.149 mm` vs `10.00 mm`) ยังสร้างปัญหาในการประกอบ/ความทนทานจึงต้องมุ่ง On-Target",
+      "questionEn": "How does the **Taguchi Loss Function** differ from the Goalpost (Traditional View) mindset?",
+      "choicesEn": {
+        "A": "Goalpost is better because it is cheapest",
+        "B": "**Taguchi states that even while parts remain inside USL/LSL, quality loss increases quadratically as they deviate from Target**",
+        "C": "Taguchi says there is zero loss as long as parts stay inside USL",
+        "D": "Taguchi applies only to software"
+      },
+      "explanationEn": "Parts near the Spec edge (e.g., `10.149 mm` vs `10.00 mm`) still cause assembly/durability issues, so we must aim On-Target."
     },
     {
       "id": "M4-Q014",
@@ -2183,7 +2320,15 @@
         "D": "ความหนาผิวเคลือบอย่างน้อย `5 µm`"
       },
       "correct": "C",
-      "explanation": "Bilateral spec มีทั้งขอบล่าง (LSL) และขอบบน (USL) ชัดเจน"
+      "explanation": "Bilateral spec มีทั้งขอบล่าง (LSL) และขอบบน (USL) ชัดเจน",
+      "questionEn": "Which specification is a **Two-Sided (Bilateral) Specification**?",
+      "choicesEn": {
+        "A": "Wire Bond Pull Force $\\ge 5.0\\text{ gf}$",
+        "B": "Leakage Current $\\le 100\\text{ nA}$",
+        "C": "**Pin Length `10.00 ± 0.15 mm` (`LSL = 9.85, USL = 10.15`)**",
+        "D": "Plating thickness at least `5 µm`"
+      },
+      "explanationEn": "A bilateral spec has both a clear lower limit (LSL) and upper limit (USL)."
     },
     {
       "id": "M4-Q015",
@@ -2199,7 +2344,15 @@
         "D": "หาค่า Capability ไม่ได้เลย"
       },
       "correct": "B",
-      "explanation": "เมื่อมีขอบล่างเพียงด้านเดียว จึงหาความกว้าง `USL - LSL` สำหรับ $C_p$ ไม่ได้ ต้องใช้ $C_{pl}$"
+      "explanation": "เมื่อมีขอบล่างเพียงด้านเดียว จึงหาความกว้าง `USL - LSL` สำหรับ $C_p$ ไม่ได้ ต้องใช้ $C_{pl}$",
+      "questionEn": "What type of Spec is **Wire Bond Pull Force minimum `5.0 gf` ($\\ge 5.0\\text{ gf}$)** and which index can be calculated?",
+      "choicesEn": {
+        "A": "2-Sided — both $C_p$ and $C_{pk}$ can be calculated",
+        "B": "**Unilateral (LSL Only) — no $C_p$, use only $C_{pl}$ (`Cpk = Cpl`)**",
+        "C": "Unilateral (USL Only) — use $C_{pu}$",
+        "D": "Capability cannot be calculated at all"
+      },
+      "explanationEn": "With only a lower limit, there is no `USL - LSL` width for $C_p$, so $C_{pl}$ must be used."
     },
     {
       "id": "M4-Q016",
@@ -2215,7 +2368,15 @@
         "D": "$P_p$ เท่านั้น"
       },
       "correct": "C",
-      "explanation": "Spec ที่มีเฉพาะขอบบน (ยิ่งน้อยยิ่งดี) วัดระยะห่างถึง USL ด้วย $C_{pu}$"
+      "explanation": "Spec ที่มีเฉพาะขอบบน (ยิ่งน้อยยิ่งดี) วัดระยะห่างถึง USL ด้วย $C_{pu}$",
+      "questionEn": "For **Leakage Current max `100 nA` ($\\le 100\\text{ nA}$)** or **Flatness $\\le 0.05\\text{ mm}$**, which index measures Capability?",
+      "choicesEn": {
+        "A": "$C_p$ only",
+        "B": "$C_{pl}$",
+        "C": "**$C_{pu}$ (`Cpk = Cpu`)**",
+        "D": "$P_p$ only"
+      },
+      "explanationEn": "A Spec with only an upper limit (lower is better) measures distance to USL using $C_{pu}$."
     },
     {
       "id": "M4-Q017",
@@ -2231,7 +2392,15 @@
         "D": "เพราะข้อมูลมีจำนวนน้อย"
       },
       "correct": "B",
-      "explanation": "สเปกนี้มีขอบเดียวคือ `LSL` จึงไม่มีช่วง `USL − LSL` ให้คำนวณ และ AIAG SPC ระบุว่าดัชนี $C_p$ ไม่มีความหมายกับสเปกด้านเดียว จึงรายงาน $C_{pl}$ ($C_{pk} = C_{pl}$)"
+      "explanation": "สเปกนี้มีขอบเดียวคือ `LSL` จึงไม่มีช่วง `USL − LSL` ให้คำนวณ และ AIAG SPC ระบุว่าดัชนี $C_p$ ไม่มีความหมายกับสเปกด้านเดียว จึงรายงาน $C_{pl}$ ($C_{pk} = C_{pl}$)",
+      "questionEn": "If a wire-pull tester reports $C_{pk} = C_{pl} = 1.85$ for a $\\ge 5.0\\text{ gf}$ spec and a new engineer asks *\"Why does the $C_p$ field say N/A?\"*, what is the correct answer?",
+      "choicesEn": {
+        "A": "The software is broken",
+        "B": "**Because this spec has only an LSL and no USL, so `(USL - LSL)/6σ` cannot be calculated**",
+        "C": "Because $C_p$ is always zero",
+        "D": "Because the sample size is small"
+      },
+      "explanationEn": "This spec has only `LSL`, so there is no `USL − LSL` range to compute, and AIAG SPC states $C_p$ is meaningless for one-sided specs; thus $C_{pl}$ ($C_{pk} = C_{pl}$) is reported."
     },
     {
       "id": "M4-Q018",
@@ -2247,7 +2416,15 @@
         "D": "ทั้งสามเส้นกว้างเท่ากันเสมอ"
       },
       "correct": "B",
-      "explanation": "Control limit ของ $\\bar{X}$ แคบกว่า Natural spread $\\sqrt{n}$ เท่า ส่วนกระบวนการที่ Capable ย่อมมี Natural spread แคบกว่า Spec ลูกค้า"
+      "explanation": "Control limit ของ $\\bar{X}$ แคบกว่า Natural spread $\\sqrt{n}$ เท่า ส่วนกระบวนการที่ Capable ย่อมมี Natural spread แคบกว่า Spec ลูกค้า",
+      "questionEn": "Which option correctly orders the widths statistically (at `n = 5`) from **narrowest to widest** for a stable and Capable process?",
+      "choicesEn": {
+        "A": "Spec Limit < Natural Spread < Control Limit ($\\bar{X}$)",
+        "B": "**Control Limit ($\\bar{X}$) < Natural Spread (`6σ`) < Spec Limit (`USL - LSL`)**",
+        "C": "Natural Spread < Control Limit < Spec Limit",
+        "D": "All three limits are always equal in width"
+      },
+      "explanationEn": "Control limits for $\\bar{X}$ are $\\sqrt{n}$ times narrower than the Natural spread, and a Capable process has a Natural spread narrower than the customer Spec."
     },
     {
       "id": "M4-Q019",
@@ -2263,7 +2440,15 @@
         "D": "`133%`"
       },
       "correct": "B",
-      "explanation": "`% Tolerance Used = (0.30 / 0.40) × 100% = 75%` (สอดคล้องกับ $C_p = 1.33$)"
+      "explanation": "`% Tolerance Used = (0.30 / 0.40) × 100% = 75%` (สอดคล้องกับ $C_p = 1.33$)",
+      "questionEn": "Customer Tolerance is `0.40 mm` (`10.00 ± 0.20 mm`) and the machine has `6σ = 0.30 mm`. What percentage of Tolerance does the machine use (`% Tolerance Used`)?",
+      "choicesEn": {
+        "A": "`50%`",
+        "B": "**`75%`**",
+        "C": "`100%`",
+        "D": "`133%`"
+      },
+      "explanationEn": "`% Tolerance Used = (0.30 / 0.40) × 100% = 75%` (corresponding to $C_p = 1.33$)."
     },
     {
       "id": "M4-Q020",
@@ -2279,7 +2464,15 @@
         "D": "`50%`"
       },
       "correct": "C",
-      "explanation": "เมื่ออยู่ตรงกลาง $C_{pk} = C_p$ และ `% Tol Used = 1 / Cp = 1 / 1.50 ≈ 66.7%`"
+      "explanation": "เมื่ออยู่ตรงกลาง $C_{pk} = C_p$ และ `% Tol Used = 1 / Cp = 1 / 1.50 ≈ 66.7%`",
+      "questionEn": "If a centered process needs **$C_{pk} \\ge 1.50$**, the machine's `6σ` spread should consume **at most approximately what percent** of the customer Tolerance?",
+      "choicesEn": {
+        "A": "`100%`",
+        "B": "`90%`",
+        "C": "**`66.7%`**",
+        "D": "`50%`"
+      },
+      "explanationEn": "When centered, $C_{pk} = C_p$ and `% Tol Used = 1 / Cp = 1 / 1.50 ≈ 66.7%`."
     },
     {
       "id": "M4-Q021",
@@ -2295,7 +2488,15 @@
         "D": "`25%`"
       },
       "correct": "C",
-      "explanation": "`% Tol Used = 1 / 2.00 = 50%` (เหลือ Safety margin ข้างละ 25%)"
+      "explanation": "`% Tol Used = 1 / 2.00 = 50%` (เหลือ Safety margin ข้างละ 25%)",
+      "questionEn": "If targeting World-Class Capability **$C_p = 2.00$**, what percentage of the customer Tolerance does the machine use?",
+      "choicesEn": {
+        "A": "`75%`",
+        "B": "`60%`",
+        "C": "**`50%`**",
+        "D": "`25%`"
+      },
+      "explanationEn": "`% Tol Used = 1 / 2.00 = 50%` (leaving a 25% safety margin on each side)."
     },
     {
       "id": "M4-Q022",
@@ -2311,7 +2512,15 @@
         "D": "`LSL=8.00, USL=8.10, Tol=0.10`"
       },
       "correct": "B",
-      "explanation": "`LSL = 8.00 - 0.02 = 7.98`, `USL = 8.00 + 0.10 = 8.10`, Tolerance = `0.12 mm` (Asymmetric Tolerance!)"
+      "explanation": "`LSL = 8.00 - 0.02 = 7.98`, `USL = 8.00 + 0.10 = 8.10`, Tolerance = `0.12 mm` (Asymmetric Tolerance!)",
+      "questionEn": "An engineering drawing specifies a drilled hole as `8.00 +0.10 / -0.02 mm`. What are `LSL`, `USL`, and Tolerance Width?",
+      "choicesEn": {
+        "A": "`LSL=7.90, USL=8.10, Tol=0.20`",
+        "B": "**`LSL=7.98, USL=8.10, Tol=0.12`**",
+        "C": "`LSL=7.98, USL=8.00, Tol=0.02`",
+        "D": "`LSL=8.00, USL=8.10, Tol=0.10`"
+      },
+      "explanationEn": "`LSL = 8.00 - 0.02 = 7.98`, `USL = 8.00 + 0.10 = 8.10`, Tolerance = `0.12 mm` (Asymmetric Tolerance!)."
     },
     {
       "id": "M4-Q023",
@@ -2327,7 +2536,15 @@
         "D": "ลดความถี่การตรวจสอบทั้งหมด"
       },
       "correct": "B",
-      "explanation": "ยิ่งค่าเฉลี่ยใกล้ Nominal และ $\\sigma$ เล็กเท่าใด ความสูญเสียทางคุณภาพยิ่งต่ำสุด"
+      "explanation": "ยิ่งค่าเฉลี่ยใกล้ Nominal และ $\\sigma$ เล็กเท่าใด ความสูญเสียทางคุณภาพยิ่งต่ำสุด",
+      "questionEn": "What is the primary goal of design and manufacturing under the Taguchi philosophy?",
+      "choicesEn": {
+        "A": "Widen USL/LSL as much as possible",
+        "B": "**On-Target with Minimum Variance**",
+        "C": "Let parts sit close to USL first",
+        "D": "Eliminate all inspection frequency"
+      },
+      "explanationEn": "The closer the mean is to Nominal and the smaller $\\sigma$ is, the lower the quality loss."
     },
     {
       "id": "M4-Q024",
@@ -2343,7 +2560,15 @@
         "D": "-"
       },
       "correct": "B",
-      "explanation": "Control Limit ใช้ตรวจเสถียรภาพของ *ค่าเฉลี่ย Subgroup* ส่วน Spec Limit ใช้ตัดสิน *ชิ้นงานรายชิ้น*"
+      "explanation": "Control Limit ใช้ตรวจเสถียรภาพของ *ค่าเฉลี่ย Subgroup* ส่วน Spec Limit ใช้ตัดสิน *ชิ้นงานรายชิ้น*",
+      "questionEn": "Control Limits (`UCL/LCL` of $\\bar{X}$) are used to decide whether each individual part passes Spec just like `USL/LSL`.",
+      "choicesEn": {
+        "A": "True",
+        "B": "**False**",
+        "C": "-",
+        "D": "-"
+      },
+      "explanationEn": "Control Limits monitor the stability of *subgroup means*, whereas Spec Limits judge *individual parts*."
     },
     {
       "id": "M4-Q025",
@@ -2359,7 +2584,15 @@
         "D": "$C_p$ ใช้ได้เฉพาะข้อมูล Attribute"
       },
       "correct": "B",
-      "explanation": "สูตร $C_p = (\\text{USL}-\\text{LSL})/(6\\hat{\\sigma})$ ไม่มีตัวแปร $\\bar{\\bar{x}}$ อยู่ในสูตรเลย"
+      "explanation": "สูตร $C_p = (\\text{USL}-\\text{LSL})/(6\\hat{\\sigma})$ ไม่มีตัวแปร $\\bar{\\bar{x}}$ อยู่ในสูตรเลย",
+      "questionEn": "What is the most dangerous limitation of the **$C_p$** index?",
+      "choicesEn": {
+        "A": "It is harder to calculate than $C_{pk}$",
+        "B": "**$C_p$ completely ignores the mean position ($\\bar{\\bar{x}}$); even if the machine shifts to USL with 50% scrap, $C_p$ can still look misleadingly high**",
+        "C": "$C_p$ requires at least 5,000 parts",
+        "D": "$C_p$ works only on Attribute data"
+      },
+      "explanationEn": "The formula $C_p = (\\text{USL}-\\text{LSL})/(6\\hat{\\sigma})$ does not contain $\\bar{\\bar{x}}$ at all."
     },
     {
       "id": "M4-Q026",
@@ -2375,7 +2608,15 @@
         "D": "**`2.00`**"
       },
       "correct": "D",
-      "explanation": "$C_p = 0.30 / (6 \\times 0.025) = 0.30 / 0.15 = 2.00$"
+      "explanation": "$C_p = 0.30 / (6 \\times 0.025) = 0.30 / 0.15 = 2.00$",
+      "questionEn": "Length Spec `LSL = 9.85 mm, USL = 10.15 mm` ($\\text{Tol} = 0.30\\text{ mm}$), machine has $\\hat{\\sigma}_{\\text{within}} = 0.025\\text{ mm}$. What is **$C_p$**?",
+      "choicesEn": {
+        "A": "`1.00`",
+        "B": "`1.33`",
+        "C": "`1.67`",
+        "D": "**`2.00`**"
+      },
+      "explanationEn": "$C_p = 0.30 / (6 \\times 0.025) = 0.30 / 0.15 = 2.00$."
     },
     {
       "id": "M4-Q027",
@@ -2391,7 +2632,15 @@
         "D": "`0.50`"
       },
       "correct": "C",
-      "explanation": "$C_{pu} = (10.15 - 10.075)/(3 \\times 0.025) = 0.075/0.075 = 1.00$; $C_{pl} = (10.075 - 9.85)/0.075 = 3.00 \\implies C_{pk} = 1.00$"
+      "explanation": "$C_{pu} = (10.15 - 10.075)/(3 \\times 0.025) = 0.075/0.075 = 1.00$; $C_{pl} = (10.075 - 9.85)/0.075 = 3.00 \\implies C_{pk} = 1.00$",
+      "questionEn": "From the previous question (`LSL = 9.85, USL = 10.15`, $\\hat{\\sigma} = 0.025$), if the machine mean shifts to **$\\bar{\\bar{x}} = 10.075\\text{ mm}$**, what does **$C_{pk}$** drop to?",
+      "choicesEn": {
+        "A": "`2.00`",
+        "B": "`1.50`",
+        "C": "**`1.00`**",
+        "D": "`0.50`"
+      },
+      "explanationEn": "$C_{pu} = (10.15 - 10.075)/(3 \\times 0.025) = 0.075/0.075 = 1.00$; $C_{pl} = (10.075 - 9.85)/0.075 = 3.00 \\implies C_{pk} = 1.00$."
     },
     {
       "id": "M4-Q028",
@@ -2407,7 +2656,15 @@
         "D": "$C_{pk} < 0$"
       },
       "correct": "B",
-      "explanation": "$C_{pu}$ และ $C_{pl}$ จะเท่ากันพอดีกับ $C_p$ นอกนั้น $C_{pk} < C_p$ เสมอ"
+      "explanation": "$C_{pu}$ และ $C_{pl}$ จะเท่ากันพอดีกับ $C_p$ นอกนั้น $C_{pk} < C_p$ เสมอ",
+      "questionEn": "When the process mean is **at the exact midpoint of Spec** ($\\bar{\\bar{x}} = (\\text{USL}+\\text{LSL})/2$), what is the relationship between $C_p$ and $C_{pk}$?",
+      "choicesEn": {
+        "A": "$C_{pk} > C_p$",
+        "B": "**$C_{pk} = C_p$**",
+        "C": "$C_{pk} = 0$",
+        "D": "$C_{pk} < 0$"
+      },
+      "explanationEn": "$C_{pu}$ and $C_{pl}$ will be exactly equal to $C_p$; otherwise $C_{pk} < C_p$ always."
     },
     {
       "id": "M4-Q029",
@@ -2423,7 +2680,15 @@
         "D": "คำนวณ $d_2$ ผิดฝั่ง"
       },
       "correct": "C",
-      "explanation": "$\\sigma$ ไม่มีวันติดลบ ดังนั้น $C_{pk}$ ติดลบได้กรณีเดียวคือ $\\bar{\\bar{x}} > \\text{USL}$ หรือ $\\bar{\\bar{x}} < \\text{LSL}$"
+      "explanation": "$\\sigma$ ไม่มีวันติดลบ ดังนั้น $C_{pk}$ ติดลบได้กรณีเดียวคือ $\\bar{\\bar{x}} > \\text{USL}$ หรือ $\\bar{\\bar{x}} < \\text{LSL}$",
+      "questionEn": "If a report shows **$C_{pk} = -0.40$** (negative!), what happened in the manufacturing process?",
+      "choicesEn": {
+        "A": "The machine is extremely stable",
+        "B": "The variation $\\sigma$ is negative",
+        "C": "**The process mean ($\\bar{\\bar{x}}$) has moved outside the customer Spec limits (producing over 50% scrap!)**",
+        "D": "$d_2$ was calculated on the wrong side"
+      },
+      "explanationEn": "$\\sigma$ can never be negative, so the only way $C_{pk}$ is negative is when $\\bar{\\bar{x}} > \\text{USL}$ or $\\bar{\\bar{x}} < \\text{LSL}$."
     },
     {
       "id": "M4-Q030",
@@ -2439,7 +2704,15 @@
         "D": "$C_p \\le 1.00$ เสมอ"
       },
       "correct": "B",
-      "explanation": "$C_{pk}$ ไม่มีทางมากกว่า $C_p$ ได้เด็ดขาด หากโปรแกรมแสดง $C_{pk} > C_p$ แสดงว่าสูตรผิด"
+      "explanation": "$C_{pk}$ ไม่มีทางมากกว่า $C_p$ ได้เด็ดขาด หากโปรแกรมแสดง $C_{pk} > C_p$ แสดงว่าสูตรผิด",
+      "questionEn": "Which mathematical relationship is always true for a 2-sided Spec?",
+      "choicesEn": {
+        "A": "$C_{pk} > C_p$",
+        "B": "**$C_{pk} \\le C_p$**",
+        "C": "$P_{pk} > C_p$ always",
+        "D": "$C_p \\le 1.00$ always"
+      },
+      "explanationEn": "$C_{pk}$ can never exceed $C_p$; if software shows $C_{pk} > C_p$, the formula is wrong."
     },
     {
       "id": "M4-Q031",
@@ -2455,7 +2728,15 @@
         "D": "`0.1082 mm`"
       },
       "correct": "B",
-      "explanation": "$\\hat{\\sigma}_{\\text{within}} = \\bar{R} / d_2 = 0.0465 / 2.326 \\approx 0.0200\\text{ mm}$"
+      "explanation": "$\\hat{\\sigma}_{\\text{within}} = \\bar{R} / d_2 = 0.0465 / 2.326 \\approx 0.0200\\text{ mm}$",
+      "questionEn": "$\\bar{X}$-$R$ Chart data with subgroup size `n = 5` (`d2 = 2.326`) has average Range **$\\bar{R} = 0.0465\\text{ mm}$**. Approximately what is **$\\hat{\\sigma}_{\\text{within}}$**?",
+      "choicesEn": {
+        "A": "`0.0465 mm`",
+        "B": "**`0.0200 mm`**",
+        "C": "`0.0100 mm`",
+        "D": "`0.1082 mm`"
+      },
+      "explanationEn": "$\\hat{\\sigma}_{\\text{within}} = \\bar{R} / d_2 = 0.0465 / 2.326 \\approx 0.0200\\text{ mm}$."
     },
     {
       "id": "M4-Q032",
@@ -2471,7 +2752,15 @@
         "D": "หาไม่ได้เพราะไม่มี USL"
       },
       "correct": "B",
-      "explanation": "$C_{pl} = (6.20 - 5.00) / (3 \\times 0.25) = 1.20 / 0.75 = 1.60$"
+      "explanation": "$C_{pl} = (6.20 - 5.00) / (3 \\times 0.25) = 1.20 / 0.75 = 1.60$",
+      "questionEn": "Gold **Wire Bond Pull** has only `LSL = 5.00 gf`. Measured samples give $\\bar{\\bar{x}} = 6.20\\text{ gf}$ and $\\hat{\\sigma}_{\\text{within}} = 0.25\\text{ gf}$. What is **$C_{pk}$ (`Cpl`)**?",
+      "choicesEn": {
+        "A": "`1.20`",
+        "B": "**`1.60`**",
+        "C": "`2.40`",
+        "D": "Cannot be calculated without USL"
+      },
+      "explanationEn": "$C_{pl} = (6.20 - 5.00) / (3 \\times 0.25) = 1.20 / 0.75 = 1.60$."
     },
     {
       "id": "M4-Q033",
@@ -2487,7 +2776,15 @@
         "D": "`Pp` ใช้เฉพาะ Attribute"
       },
       "correct": "B",
-      "explanation": "`C` = Within-subgroup (Short-term/Potential), `P` = Overall (Long-term/Actual performance across subgroups)"
+      "explanation": "`C` = Within-subgroup (Short-term/Potential), `P` = Overall (Long-term/Actual performance across subgroups)",
+      "questionEn": "What is the main calculation difference between **`Cp / Cpk`** and **`Pp / Ppk`**?",
+      "choicesEn": {
+        "A": "USL and LSL values",
+        "B": "**The $\\sigma$ denominator: `Cp/Cpk` uses $\\hat{\\sigma}_{\\text{within}}$ (within-subgroup variation), while `Pp/Ppk` uses $s_{\\text{overall}}$ (all parts across time)**",
+        "C": "Different formulas for the Mean",
+        "D": "`Pp` is used only for Attribute data"
+      },
+      "explanationEn": "`C` = Within-subgroup (Short-term/Potential), `P` = Overall (Long-term/Actual performance across subgroups)."
     },
     {
       "id": "M4-Q034",
@@ -2503,7 +2800,15 @@
         "D": "ต้องขยาย USL/LSL ทันที"
       },
       "correct": "B",
-      "explanation": "ช่องว่างใหญ่ระหว่าง `Cpk (1.85)` กับ `Ppk (1.05)` เป็นสัญญาณชัดเจนว่า $s_{\\text{overall}} \\gg \\hat{\\sigma}_{\\text{within}}$ จากความไม่เสถียรระหว่างกลุ่ม"
+      "explanation": "ช่องว่างใหญ่ระหว่าง `Cpk (1.85)` กับ `Ppk (1.05)` เป็นสัญญาณชัดเจนว่า $s_{\\text{overall}} \\gg \\hat{\\sigma}_{\\text{within}}$ จากความไม่เสถียรระหว่างกลุ่ม",
+      "questionEn": "A machine report shows **`Cp = 1.90, Cpk = 1.85`** but **`Pp = 1.10, Ppk = 1.05`**. What is the most accurate diagnosis?",
+      "choicesEn": {
+        "A": "Centering is wrong; adjust Offset only",
+        "B": "**The process is steady within each subgroup, but shifts/drifts between subgroups (Unstable!) — find the Special Cause over time**",
+        "C": "This machine is ready for PPAP release",
+        "D": "Must widen USL/LSL immediately"
+      },
+      "explanationEn": "A large gap between `Cpk (1.85)` and `Ppk (1.05)` is a clear signal that $s_{\\text{overall}} \\gg \\hat{\\sigma}_{\\text{within}}$ due to instability between subgroups."
     },
     {
       "id": "M4-Q035",
@@ -2519,7 +2824,15 @@
         "D": "ยกเลิก Control Chart"
       },
       "correct": "B",
-      "explanation": "`Cpk ≈ Ppk` แปลว่าเสถียรดี แต่ `Cp >> Cpk` แปลว่า Centering เบี้ยวหนัก ปรับ Offset ครั้งเดียว $C_{pk}$ พุ่งขึ้นเกือบ `2.1` ได้ทันที"
+      "explanation": "`Cpk ≈ Ppk` แปลว่าเสถียรดี แต่ `Cp >> Cpk` แปลว่า Centering เบี้ยวหนัก ปรับ Offset ครั้งเดียว $C_{pk}$ พุ่งขึ้นเกือบ `2.1` ได้ทันที",
+      "questionEn": "A machine report shows **`Cp = 2.10, Cpk = 0.75`** and **`Pp = 2.05, Ppk = 0.72`**. What should be fixed first?",
+      "choicesEn": {
+        "A": "Reduce $\\sigma$ variation because the machine is very wide",
+        "B": "**The process is stable (`Cp ≈ Pp`) and already very narrow, just off-center! — Adjust Tool Offset toward Target**",
+        "C": "Reboot the tester",
+        "D": "Cancel the Control Chart"
+      },
+      "explanationEn": "`Cpk ≈ Ppk` means good stability, while `Cp >> Cpk` means severe off-centering; one Offset adjustment can raise $C_{pk}$ up near `2.1` immediately."
     },
     {
       "id": "M4-Q036",
@@ -2535,7 +2848,15 @@
         "D": "ข้อมูลไม่เป็น Normal"
       },
       "correct": "B",
-      "explanation": "เมื่อทั้ง 4 ดัชนีเท่ากันหมดราว `0.83` ปรับ Offset ไม่ช่วยแล้ว ต้องแก้ที่ระบบเพื่อลด $\\sigma$"
+      "explanation": "เมื่อทั้ง 4 ดัชนีเท่ากันหมดราว `0.83` ปรับ Offset ไม่ช่วยแล้ว ต้องแก้ที่ระบบเพื่อลด $\\sigma$",
+      "questionEn": "A report shows **`Cp = 0.85, Cpk = 0.84, Pp = 0.83, Ppk = 0.82`**. Which statement is correct?",
+      "choicesEn": {
+        "A": "Just adjusting Offset will raise Cpk to 1.67",
+        "B": "**The machine is stable and centered, but Common Cause Variation is wider than customer Spec — requires Engineering Redesign / 5M1E Improvement**",
+        "C": "Only a night-shift Shift occurred",
+        "D": "Data are non-normal"
+      },
+      "explanationEn": "When all 4 indices are roughly equal around `0.83`, Offset adjustment will not help; the system must be improved to reduce $\\sigma$."
     },
     {
       "id": "M4-Q037",
@@ -2551,7 +2872,15 @@
         "D": "`45,500 PPM`"
       },
       "correct": "B",
-      "explanation": "$C_{pk} = 1.33$ คือระดับ $\\pm 4\\sigma$ ซึ่งมีพื้นที่ 2 หางรวม $\\approx 0.0063\\% = 63\\text{ PPM}$"
+      "explanation": "$C_{pk} = 1.33$ คือระดับ $\\pm 4\\sigma$ ซึ่งมีพื้นที่ 2 หางรวม $\\approx 0.0063\\% = 63\\text{ PPM}$",
+      "questionEn": "**$C_{pk} = 1.33$** (centered and Normal) corresponds to `±4σ` Spec width. Approximately how many **PPM** defects are expected?",
+      "choicesEn": {
+        "A": "`2,700 PPM`",
+        "B": "**`63 PPM`**",
+        "C": "`3.4 PPM`",
+        "D": "`45,500 PPM`"
+      },
+      "explanationEn": "$C_{pk} = 1.33$ is the $\\pm 4\\sigma$ level, whose 2 tails total $\\approx 0.0063\\% = 63\\text{ PPM}$."
     },
     {
       "id": "M4-Q038",
@@ -2567,7 +2896,15 @@
         "D": "`50,000 PPM`"
       },
       "correct": "C",
-      "explanation": "ภายใต้โค้งปกติ $\\pm 3\\sigma$ ครอบคลุม `99.73%` เหลือหลุดขอบ `0.27%` หรือ `2,700 PPM`"
+      "explanation": "ภายใต้โค้งปกติ $\\pm 3\\sigma$ ครอบคลุม `99.73%` เหลือหลุดขอบ `0.27%` หรือ `2,700 PPM`",
+      "questionEn": "**$C_{pk} = 1.00$** (Normal & Centered, `±3σ`) corresponds to approximately how many **PPM** defects?",
+      "choicesEn": {
+        "A": "`63 PPM`",
+        "B": "`0.6 PPM`",
+        "C": "**`2,700 PPM`**",
+        "D": "`50,000 PPM`"
+      },
+      "explanationEn": "Under a normal curve, $\\pm 3\\sigma$ covers `99.73%`, leaving `0.27%` or `2,700 PPM` outside."
     },
     {
       "id": "M4-Q039",
@@ -2583,7 +2920,15 @@
         "D": "`30 PPM`"
       },
       "correct": "C",
-      "explanation": "`1.67` คือ `±5σ` ซึ่งหาง 2 ข้างรวมกันไม่ถึง `1 ชิ้นในล้านชิ้น`"
+      "explanation": "`1.67` คือ `±5σ` ซึ่งหาง 2 ข้างรวมกันไม่ถึง `1 ชิ้นในล้านชิ้น`",
+      "questionEn": "When a process improves from $C_{pk} = 1.33$ up to **$C_{pk} = 1.67$**, the expected defect rate drops to approximately what level?",
+      "choicesEn": {
+        "A": "`1,000 PPM`",
+        "B": "`100 PPM`",
+        "C": "**`< 1 PPM` (approx. `0.57 PPM`)**",
+        "D": "`30 PPM`"
+      },
+      "explanationEn": "`1.67` corresponds to `±5σ`, where the 2 tails combined are less than `1 part per million`."
     },
     {
       "id": "M4-Q040",
@@ -2599,7 +2944,15 @@
         "D": "`4.00`"
       },
       "correct": "C",
-      "explanation": "$C_{pu} = (100 - 40) / (3 \\times 10) = 60 / 30 = 2.00$"
+      "explanation": "$C_{pu} = (100 - 40) / (3 \\times 10) = 60 / 30 = 2.00$",
+      "questionEn": "One-sided Leak Current Spec `USL = 100 nA`, measured Mean `= 40 nA`, $\\hat{\\sigma}_{\\text{within}} = 10\\text{ nA}$. What is **$C_{pu}$ (`Cpk`)**?",
+      "choicesEn": {
+        "A": "`1.33`",
+        "B": "`1.67`",
+        "C": "**`2.00`**",
+        "D": "`4.00`"
+      },
+      "explanationEn": "$C_{pu} = (100 - 40) / (3 \\times 10) = 60 / 30 = 2.00$."
     },
     {
       "id": "M4-Q041",
@@ -2615,7 +2968,15 @@
         "D": "เพราะไม่ใช้ Control Chart"
       },
       "correct": "B",
-      "explanation": "ความต่าง `0.002 PPM` (Short-term 6σ) vs `3.4 PPM` (Long-term w/ 1.5σ drift) เป็นหลักสำคัญของ Six Sigma"
+      "explanation": "ความต่าง `0.002 PPM` (Short-term 6σ) vs `3.4 PPM` (Long-term w/ 1.5σ drift) เป็นหลักสำคัญของ Six Sigma",
+      "questionEn": "Why does the **`1.5σ` Shift** in Six Sigma cause a $\\pm 6\\sigma$ (`Cp = 2.00`) process to yield `3.4 PPM` defects instead of `0.002 PPM`?",
+      "choicesEn": {
+        "A": "Because the formula is wrong",
+        "B": "**Because over the long term, real processes typically experience Mean drift of about `1.5σ` from Target (leaving `4.5σ` on one side)**",
+        "C": "Because the sample size is small",
+        "D": "Because Control Charts are not used"
+      },
+      "explanationEn": "The difference between `0.002 PPM` (Short-term 6σ) and `3.4 PPM` (Long-term w/ 1.5σ drift) is a core Six Sigma principle."
     },
     {
       "id": "M4-Q042",
@@ -2631,7 +2992,15 @@
         "D": "-"
       },
       "correct": "A",
-      "explanation": "$P_p, P_{pk}$ ใช้ส่วนเบี่ยงเบนมาตรฐานรวม $s_{\\text{overall}}$ ส่วน $C_p, C_{pk}$ ต้องมีโครงสร้าง Subgroup (หรือ MR สำหรับ I-MR) เพื่อหา Within Sigma"
+      "explanation": "$P_p, P_{pk}$ ใช้ส่วนเบี่ยงเบนมาตรฐานรวม $s_{\\text{overall}}$ ส่วน $C_p, C_{pk}$ ต้องมีโครงสร้าง Subgroup (หรือ MR สำหรับ I-MR) เพื่อหา Within Sigma",
+      "questionEn": "If 100 parts are sampled **without forming Subgroups** (e.g., individual or pooled collection), statistical software can directly compute $P_p, P_{pk}$ using $s_{\\text{overall}}$.",
+      "choicesEn": {
+        "A": "**True**",
+        "B": "False",
+        "C": "-",
+        "D": "-"
+      },
+      "explanationEn": "$P_p, P_{pk}$ use the overall standard deviation $s_{\\text{overall}}$, whereas $C_p, C_{pk}$ require a subgroup structure (or MR for I-MR) to estimate Within Sigma."
     },
     {
       "id": "M4-Q043",
@@ -2647,7 +3016,15 @@
         "D": "ข้อมูลน้อยกว่า 5 ชิ้น"
       },
       "correct": "B",
-      "explanation": "ขาดข้อใดข้อหนึ่งจะทำให้ตัวเลข Capability ที่รายงานหลอกตาหรือเชื่อถือไม่ได้"
+      "explanation": "ขาดข้อใดข้อหนึ่งจะทำให้ตัวเลข Capability ที่รายงานหลอกตาหรือเชื่อถือไม่ได้",
+      "questionEn": "What are the 3 Prerequisite Gates that must be checked **before** formally reporting $C_p/C_{pk}$?",
+      "choicesEn": {
+        "A": "Price, weight, color",
+        "B": "**1) MSA passes criteria, 2) Process is stable on Control Chart, 3) Normality check**",
+        "C": "Color printer, fast computer, stickers",
+        "D": "Fewer than 5 parts"
+      },
+      "explanationEn": "Missing any one of these three makes the reported Capability numbers misleading or unreliable."
     },
     {
       "id": "M4-Q044",
@@ -2663,7 +3040,15 @@
         "D": "ทำให้นิยาม Target เปลี่ยน"
       },
       "correct": "B",
-      "explanation": "เครื่องวัดที่แกว่งทำให้ภาพรวมข้อมูลดูกว้างเกินจริง จนเข้าใจผิดว่าเครื่องผลิตแย่ทั้งที่เกจวัดพัง"
+      "explanation": "เครื่องวัดที่แกว่งทำให้ภาพรวมข้อมูลดูกว้างเกินจริง จนเข้าใจผิดว่าเครื่องผลิตแย่ทั้งที่เกจวัดพัง",
+      "questionEn": "If a gauge has a Gage R&R as high as **`%GRR = 45%`** (very poor), what is the impact on the measured $C_{pk}$?",
+      "choicesEn": {
+        "A": "$C_{pk}$ will appear artificially high",
+        "B": "**Measurement Error adds into $\\sigma_{\\text{obs}}^2 = \\sigma_{\\text{part}}^2 + \\sigma_{\\text{gage}}^2$, artificially depressing $C_{pk}$ below the true value!**",
+        "C": "No effect at all",
+        "D": "It changes the Target definition"
+      },
+      "explanationEn": "A noisy gauge makes the observed data spread look wider than reality, misleading you into thinking the machine is bad when the gauge is faulty."
     },
     {
       "id": "M4-Q045",
@@ -2679,7 +3064,15 @@
         "D": "SD ของค่าเฉลี่ยกลุ่ม"
       },
       "correct": "B",
-      "explanation": "Cpk แบบ AIAG ใช้ σ ภายในกลุ่ม ส่วนแบบ JEDEC ใช้ SD ของข้อมูลดิบทั้งชุด"
+      "explanation": "Cpk แบบ AIAG ใช้ σ ภายในกลุ่ม ส่วนแบบ JEDEC ใช้ SD ของข้อมูลดิบทั้งชุด",
+      "questionEn": "Automotive manufacturing uses the AIAG factory criterion $C_{pk} \\ge 1.67$. Which σ must be used to calculate this $C_{pk}$?",
+      "choicesEn": {
+        "A": "$s_{\\text{overall}}$ of all raw data",
+        "B": "**$\\hat{\\sigma}_{\\text{within}} = \\bar{R}/d_2$**",
+        "C": "Tolerance width divided by 6",
+        "D": "SD of subgroup means"
+      },
+      "explanationEn": "AIAG Cpk uses within-subgroup σ, while JEDEC uses the SD of all raw data."
     },
     {
       "id": "M4-Q046",
@@ -2695,7 +3088,15 @@
         "D": "เปลี่ยนไปรายงาน `Cp` แทน"
       },
       "correct": "B",
-      "explanation": "เกณฑ์คือ `Cpk ≥ 1.67` ค่าที่ต่ำกว่าไม่ผ่าน ต้อง Containment และทำแผนแก้ไข"
+      "explanation": "เกณฑ์คือ `Cpk ≥ 1.67` ค่าที่ต่ำกว่าไม่ผ่าน ต้อง Containment และทำแผนแก้ไข",
+      "questionEn": "In automotive (AIAG factory criterion), a stable process achieves **`Cpk = 1.48`**. What action is required?",
+      "choicesEn": {
+        "A": "Approve immediately with no further action",
+        "B": "**Fail (`1.48 < 1.67`) — execute Containment and a Corrective Action Plan**",
+        "C": "Scrap the machine immediately",
+        "D": "Report `Cp` instead"
+      },
+      "explanationEn": "The criterion is `Cpk ≥ 1.67`; anything below fails and requires Containment and a Corrective Action Plan."
     },
     {
       "id": "M4-Q047",
@@ -2711,7 +3112,15 @@
         "D": "ตัดสินไม่ได้ เพราะต้องใช้ `Cp` เท่านั้น"
       },
       "correct": "B",
-      "explanation": "โรงงานปัด Cpk เป็น 2 ตำแหน่งก่อนเทียบ และค่าเท่าเกณฑ์ถือว่าผ่าน"
+      "explanation": "โรงงานปัด Cpk เป็น 2 ตำแหน่งก่อนเทียบ และค่าเท่าเกณฑ์ถือว่าผ่าน",
+      "questionEn": "In semiconductor (JEDEC factory criterion), a stable process with verified normality achieves **`Cpk = 1.496`** (calculated with overall raw-data SD). What is the decision?",
+      "choicesEn": {
+        "A": "Fail because `1.496` is less than `1.50`",
+        "B": "**Pass because rounding to 2 decimal places gives `1.50`, meeting the criterion**",
+        "C": "Fail because it is below `1.67`",
+        "D": "Cannot decide because only `Cp` can be used"
+      },
+      "explanationEn": "The factory rounds Cpk to 2 decimal places before comparing, and meeting the threshold counts as a pass."
     },
     {
       "id": "M4-Q048",
@@ -2727,7 +3136,15 @@
         "D": "ทุกอุตสาหกรรม $\\ge 2.00$"
       },
       "correct": "B",
-      "explanation": "เกณฑ์โรงงานเลือกตามอุตสาหกรรม · AIAG ใช้ σ ภายในกลุ่ม · JEDEC ใช้ SD ของข้อมูลดิบทั้งชุด · ปัด 2 ตำแหน่งก่อนเทียบ"
+      "explanation": "เกณฑ์โรงงานเลือกตามอุตสาหกรรม · AIAG ใช้ σ ภายในกลุ่ม · JEDEC ใช้ SD ของข้อมูลดิบทั้งชุด · ปัด 2 ตำแหน่งก่อนเทียบ",
+      "questionEn": "Which of the following states the **Factory Cpk Acceptance Criteria**?",
+      "choicesEn": {
+        "A": "Automotive $\\ge 1.00$ · Semiconductor $\\ge 0.90$",
+        "B": "**Automotive/General: AIAG $C_{pk} \\ge 1.67$ · Semiconductor/Electronics: JEDEC $C_{pk} \\ge 1.50$**",
+        "C": "Automotive $\\ge 1.50$ · Semiconductor $\\ge 1.67$",
+        "D": "All industries $\\ge 2.00$"
+      },
+      "explanationEn": "Factory criteria are chosen by industry · AIAG uses within-subgroup σ · JEDEC uses overall raw-data SD · Round to 2 decimals before comparing."
     },
     {
       "id": "M4-Q049",
@@ -2743,7 +3160,15 @@
         "D": "AIAG ใช้เฉพาะอุตสาหกรรมอาหาร"
       },
       "correct": "B",
-      "explanation": "`JESD557C` p.8: `Cp/Cpk` ใช้ `ST` = SD ของข้อมูลดิบทั้งหมด (ใกล้ `Pp/Ppk` ของ AIAG) และให้ระบุนิยามที่ใช้"
+      "explanation": "`JESD557C` p.8: `Cp/Cpk` ใช้ `ST` = SD ของข้อมูลดิบทั้งหมด (ใกล้ `Pp/Ppk` ของ AIAG) และให้ระบุนิยามที่ใช้",
+      "questionEn": "Which statement best explains the relationship between **JEDEC (`JESD557C`) $C_{pk}$ and AIAG $C_{pk}$**?",
+      "choicesEn": {
+        "A": "They use the exact same formula and σ definition",
+        "B": "**Same index name, different σ definition: AIAG uses $\\bar{R}/d_2$ for `Cp/Cpk`, whereas `JESD557C` uses overall raw-data SD, so the definition must be stated when reporting**",
+        "C": "JEDEC has no `Cpk` index",
+        "D": "AIAG is used only in the food industry"
+      },
+      "explanationEn": "`JESD557C` p.8: `Cp/Cpk` uses `ST` = SD of all raw data (close to AIAG's `Pp/Ppk`) and requires stating the definition used."
     },
     {
       "id": "M4-Q050",
@@ -2759,7 +3184,15 @@
         "D": "ให้เลิกใช้ Control Chart"
       },
       "correct": "B",
-      "explanation": "`JESD557C` p.6 ให้ผู้ผลิตกำหนด `Cpk` target เอง และ p.9 กำหนดให้มี OCAP และสืบสาเหตุ"
+      "explanation": "`JESD557C` p.6 ให้ผู้ผลิตกำหนด `Cpk` target เอง และ p.9 กำหนดให้มี OCAP และสืบสาเหตุ",
+      "questionEn": "Which statement is specified by **JEDEC (`JESD557C`)**?",
+      "choicesEn": {
+        "A": "Mandates a single `Cpk` value of `0.50` for every characteristic",
+        "B": "**Manufacturers set their own `Cpk` target by characteristic criticality, and must have an OCAP when out of control**",
+        "C": "No need to state the SD definition when reporting",
+        "D": "Discontinue using Control Charts"
+      },
+      "explanationEn": "`JESD557C` p.6 lets manufacturers set their own `Cpk` target, and p.9 requires an OCAP and root-cause investigation."
     },
     {
       "id": "M4-Q051",
@@ -2775,7 +3208,15 @@
         "D": "ไม่ผ่าน เพราะต้องผ่านทั้งเกณฑ์ AIAG และ JEDEC"
       },
       "correct": "B",
-      "explanation": "งานเซมิคอนดักเตอร์ใช้มาตรฐานเดียวคือ JEDEC: คำนวณด้วย SD ข้อมูลดิบทั้งชุด เกณฑ์ `≥ 1.50`"
+      "explanation": "งานเซมิคอนดักเตอร์ใช้มาตรฐานเดียวคือ JEDEC: คำนวณด้วย SD ข้อมูลดิบทั้งชุด เกณฑ์ `≥ 1.50`",
+      "questionEn": "In semiconductor manufacturing, a stable process gets JEDEC `Cpk` (overall SD) `= 1.55`, and within-subgroup σ gives `1.60`. Which is correct?",
+      "choicesEn": {
+        "A": "Fail because `1.55 < 1.67`",
+        "B": "**Pass because JEDEC Cpk `1.55 ≥ 1.50`**",
+        "C": "Pass because the within-subgroup σ value `1.60 ≥ 1.50`",
+        "D": "Fail because it must pass both AIAG and JEDEC criteria"
+      },
+      "explanationEn": "Semiconductor manufacturing uses a single standard, JEDEC: calculated with overall raw-data SD, criterion `≥ 1.50`."
     },
     {
       "id": "M4-Q052",
@@ -2791,7 +3232,15 @@
         "D": "เปลี่ยนเป็น Cpl แทน"
       },
       "correct": "B",
-      "explanation": "ข้อมูลที่เบ้มีหางยาวด้านขวา ทำให้ $C_{pu}$ แบบ Normal ให้ผลหลอกตา ทั้งสูงเกินหรือต่ำเกินความจริง"
+      "explanation": "ข้อมูลที่เบ้มีหางยาวด้านขวา ทำให้ $C_{pu}$ แบบ Normal ให้ผลหลอกตา ทั้งสูงเกินหรือต่ำเกินความจริง",
+      "questionEn": "Leakage Current measured on 200 ICs shows **Normality Test `p = 0.002` (heavily right-skewed)**. What problem occurs if you apply the Normal $C_{pu}$ formula directly, and what should you do?",
+      "choicesEn": {
+        "A": "No problem, use it immediately",
+        "B": "**Values from $\\bar{x} \\pm 3\\sigma$ severely misestimate the tail; perform Data Transformation (e.g., Log/Box-Cox) or use Non-normal Percentile Capability instead**",
+        "C": "Delete all high values",
+        "D": "Switch to Cpl instead"
+      },
+      "explanationEn": "Skewed data have a long right tail, causing Normal $C_{pu}$ to give misleading results—either overstated or understated."
     },
     {
       "id": "M4-Q053",
@@ -2807,7 +3256,15 @@
         "D": "`σ = 0.0150, Cp = 3.33`"
       },
       "correct": "B",
-      "explanation": "$\\hat{\\sigma}_{\\text{within}} = 0.0623 / 2.326 = 0.0268\\text{ mm}$; $C_p = 0.30 / (6 \\times 0.0268) = 1.87$ · เป็นการฝึกคำนวณ ยังรายงานเป็นความสามารถกระบวนการไม่ได้จนกว่ากระบวนการจะเสถียร"
+      "explanation": "$\\hat{\\sigma}_{\\text{within}} = 0.0623 / 2.326 = 0.0268\\text{ mm}$; $C_p = 0.30 / (6 \\times 0.0268) = 1.87$ · เป็นการฝึกคำนวณ ยังรายงานเป็นความสามารถกระบวนการไม่ได้จนกว่ากระบวนการจะเสถียร",
+      "questionEn": "From the Module 4 Workshop dataset (`Pin_Length_mm`, 20 Subgroups, Spec `10.00 ± 0.15 mm`): $\\bar{\\bar{x}} = 10.0182\\text{ mm}, \\bar{R} = 0.0623\\text{ mm}$ (`d2 = 2.326`). Used for calculation practice only because the X̄ chart still has out-of-control points, what are **$\\hat{\\sigma}_{\\text{within}}$** and **$C_p$**?",
+      "choicesEn": {
+        "A": "`σ = 0.0383, Cp = 1.31`",
+        "B": "**`σ = 0.0268, Cp = 1.87`**",
+        "C": "`σ = 0.0623, Cp = 0.80`",
+        "D": "`σ = 0.0150, Cp = 3.33`"
+      },
+      "explanationEn": "$\\hat{\\sigma}_{\\text{within}} = 0.0623 / 2.326 = 0.0268\\text{ mm}$; $C_p = 0.30 / (6 \\times 0.0268) = 1.87$ · This is calculation practice; it cannot be reported as process capability until the process is stable."
     },
     {
       "id": "M4-Q054",
@@ -2823,7 +3280,15 @@
         "D": "`Cpk = 2.09, Ppk = 1.46`"
       },
       "correct": "B",
-      "explanation": "$C_{pk} = C_{pu} = (10.15 - 10.0182)/(3 \\times 0.02678) = 1.64$; $P_{pk} = P_{pu} = (10.15 - 10.0182)/(3 \\times 0.03828) = 1.15$ · ค่าทั้งสองยังใช้ตัดสินความสามารถหรือทำนายอนาคตไม่ได้ ส่วนต่างที่มากชี้ว่ามีสาเหตุพิเศษระหว่างกลุ่ม"
+      "explanation": "$C_{pk} = C_{pu} = (10.15 - 10.0182)/(3 \\times 0.02678) = 1.64$; $P_{pk} = P_{pu} = (10.15 - 10.0182)/(3 \\times 0.03828) = 1.15$ · ค่าทั้งสองยังใช้ตัดสินความสามารถหรือทำนายอนาคตไม่ได้ ส่วนต่างที่มากชี้ว่ามีสาเหตุพิเศษระหว่างกลุ่ม",
+      "questionEn": "From the same Workshop dataset ($s_{\\text{overall}} = 0.0383\\text{ mm}$, `USL = 10.15`, $\\bar{\\bar{x}} = 10.0182\\text{ mm}$), what are **$C_{pk}$** and **$P_{pk}$** across all 20 Subgroups (unstable data, for comparison practice only)?",
+      "choicesEn": {
+        "A": "`Cpk = 1.87, Ppk = 1.87`",
+        "B": "**`Cpk = 1.64, Ppk = 1.15`**",
+        "C": "`Cpk = 1.15, Ppk = 1.64`",
+        "D": "`Cpk = 2.09, Ppk = 1.46`"
+      },
+      "explanationEn": "$C_{pk} = C_{pu} = (10.15 - 10.0182)/(3 \\times 0.02678) = 1.64$; $P_{pk} = P_{pu} = (10.15 - 10.0182)/(3 \\times 0.03828) = 1.15$ · Both values cannot yet judge capability or predict the future; the large gap indicates a Special Cause between subgroups."
     },
     {
       "id": "M4-Q055",
@@ -2839,7 +3304,15 @@
         "D": "ขยาย `USL` เป็น `10.25` เองเพื่อให้ค่าดัชนีสูงขึ้น"
       },
       "correct": "B",
-      "explanation": "Control Chart มีจุดนอกเส้น ดัชนีจึงยังใช้ทำนายไม่ได้ และ `Cpk 1.64 < 1.67` ต้อง Containment และทำแผนแก้ไข"
+      "explanation": "Control Chart มีจุดนอกเส้น ดัชนีจึงยังใช้ทำนายไม่ได้ และ `Cpk 1.64 < 1.67` ต้อง Containment และทำแผนแก้ไข",
+      "questionEn": "From the Workshop results (Stamping under general manufacturing criteria): the X̄ chart has out-of-control points (`SG-07` below `LCL`; `SG-15, 16, 18, 19, 20` above `UCL`) and `Cpk = 1.64` against factory criterion `Cpk ≥ 1.67`. What is the correct decision?",
+      "choicesEn": {
+        "A": "Approve Release immediately because `Cpk = 1.64` is close to `1.67`",
+        "B": "**Hold Release — the process is unstable on the Control Chart and current results do not meet the factory criterion; find and fix the root cause, then collect new data to re-evaluate**",
+        "C": "Remove the out-of-control points from the report without investigating and ship to the customer",
+        "D": "Widen `USL` to `10.25` yourself to raise the index"
+      },
+      "explanationEn": "The Control Chart has out-of-control points so the index is not predictive, and `Cpk 1.64 < 1.67`, requiring Containment and a Corrective Action Plan."
     },
     {
       "id": "M4-Q056",
@@ -2855,7 +3328,15 @@
         "D": "Gage Linearity Error"
       },
       "correct": "B",
-      "explanation": "ความกว้างภายในกลุ่ม (`R̄ = 0.0597`) ยังแคบดี แต่ระดับค่าเฉลี่ยกระโดดขึ้น `+0.060 mm`"
+      "explanation": "ความกว้างภายในกลุ่ม (`R̄ = 0.0597`) ยังแคบดี แต่ระดับค่าเฉลี่ยกระโดดขึ้น `+0.060 mm`",
+      "questionEn": "In the Workshop file, `SG-01..14` have a mean of `10.0001 mm`, but from `SG-15..20` (`22:00` night shift) the mean jumps to **`10.0604 mm`** while `R̄` stays constant. What is this event called?",
+      "choicesEn": {
+        "A": "Tool Wear where Range widens",
+        "B": "**Mean Shift / Level Shift across shifts (Special Cause Between-Subgroup)**",
+        "C": "Normal Common Cause",
+        "D": "Gage Linearity Error"
+      },
+      "explanationEn": "Within-subgroup spread (`R̄ = 0.0597`) remains narrow, but the mean level jumped by `+0.060 mm`."
     },
     {
       "id": "M4-Q057",
@@ -2871,7 +3352,15 @@
         "D": "สเปกลูกค้าแคบเกินไป"
       },
       "correct": "B",
-      "explanation": "AIAG p.57: จำนวนกลุ่มควรไม่น้อยกว่า 25 ค่าจาก 14 กลุ่มจึงเป็นค่าเบื้องต้น"
+      "explanation": "AIAG p.57: จำนวนกลุ่มควรไม่น้อยกว่า 25 ค่าจาก 14 กลุ่มจึงเป็นค่าเบื้องต้น",
+      "questionEn": "When evaluating only `SG-01..14` of the Workshop (general manufacturing), the **preliminary** `Cpk = 1.83`. Which conclusion is most appropriate?",
+      "choicesEn": {
+        "A": "Must buy a new 10-million-baht machine",
+        "B": "**The preliminary value meets `1.67`, but 14 subgroups is fewer than 25, so stability across shifts must be controlled with SPC and more data collected before confirmation**",
+        "C": "`d2` was used incorrectly",
+        "D": "Customer Spec is too tight"
+      },
+      "explanationEn": "AIAG p.57: the number of subgroups should be at least 25, so a value from 14 subgroups is only preliminary."
     },
     {
       "id": "M4-Q058",
@@ -2887,7 +3376,15 @@
         "D": "เพราะ `Cpk` ต้องไม่เกิน `1.67`"
       },
       "correct": "B",
-      "explanation": "ต้องมีข้อมูลหลายกลุ่มย่อยกระจายตามเวลา (25 กลุ่มขึ้นไป) และ Control Chart เสถียรก่อน จึงใช้ `Cpk` ตัดสินได้"
+      "explanation": "ต้องมีข้อมูลหลายกลุ่มย่อยกระจายตามเวลา (25 กลุ่มขึ้นไป) และ Control Chart เสถียรก่อน จึงใช้ `Cpk` ตัดสินได้",
+      "questionEn": "A supplier submits a PPAP report by measuring **100 consecutive parts from the very first hour only** and gets `Cpk = 1.75`. Why should the Supplier Quality Engineer (SQE) reject this report?",
+      "choicesEn": {
+        "A": "Because the sample size is too large",
+        "B": "**Because the data do not cover variation across time/shifts/lots, so stability cannot be confirmed and `Cpk` does not reflect real production risk**",
+        "C": "Because only `Cp` must be used",
+        "D": "Because `Cpk` must not exceed `1.67`"
+      },
+      "explanationEn": "Data must span multiple subgroups distributed over time (25+ subgroups) with a stable Control Chart before `Cpk` can be used for decisions."
     },
     {
       "id": "M4-Q059",
@@ -2903,7 +3400,15 @@
         "D": "หยุดจดข้อมูล"
       },
       "correct": "B",
-      "explanation": "ความสามารถ (`Cpk`) มีความหมายก็ต่อเมื่อกระบวนการยังคงความเสถียร (`Stability`)"
+      "explanation": "ความสามารถ (`Cpk`) มีความหมายก็ต่อเมื่อกระบวนการยังคงความเสถียร (`Stability`)",
+      "questionEn": "If a process previously passed the AIAG factory criterion (`Cpk = 1.67`) in routine production, but the Control Chart begins showing an **Out of Control** signal in Module 5, what is the first thing to do?",
+      "choicesEn": {
+        "A": "Recalculate $C_{pk}$ 10 more times",
+        "B": "**Follow the Out-of-Control Action Plan (OCAP) immediately to contain and find the Special Cause**",
+        "C": "Tighten USL",
+        "D": "Stop recording data"
+      },
+      "explanationEn": "Capability (`Cpk`) is meaningful only as long as the process maintains stability (`Stability`)."
     },
     {
       "id": "M4-Q060",
@@ -2919,7 +3424,15 @@
         "D": "เพราะ Module 5 ไม่มีการคำนวณเลย"
       },
       "correct": "B",
-      "explanation": "Capability (`Cpk/Ppk`) ตอบคำถาม \"ดีพอสำหรับลูกค้าไหม\" ส่วน SPC (Module 5) คือเครื่องมือเฝ้าระวังไม่ให้เกิด Drift อย่าง `SG-15..20` ในหน้างานจริง"
+      "explanation": "Capability (`Cpk/Ppk`) ตอบคำถาม \"ดีพอสำหรับลูกค้าไหม\" ส่วน SPC (Module 5) คือเครื่องมือเฝ้าระวังไม่ให้เกิด Drift อย่าง `SG-15..20` ในหน้างานจริง",
+      "questionEn": "Why does Module 4 serve as the **\"Bridge Before Entering SPC (Module 5)\"**?",
+      "choicesEn": {
+        "A": "Because Module 4 teaches how to draw a Pareto Chart",
+        "B": "**Because you must understand VOP vs VOC and $\\hat{\\sigma}_{\\text{within}}$ vs $s_{\\text{overall}}$ first to see why Module 5 needs Control Charts to preserve stability**",
+        "C": "Because Control Limits equal `USL/LSL`",
+        "D": "Because Module 5 has no calculations at all"
+      },
+      "explanationEn": "Capability (`Cpk/Ppk`) answers \"is it good enough for the customer?\", while SPC (Module 5) is the monitoring tool that prevents drifts like `SG-15..20` on the actual shop floor."
     }
   ],
   "workshops": {
@@ -3626,5 +4139,6 @@
       }
     ]
   },
-  "resourcesMarkdown": "# Module 4 Quick Reference: Formula Cheat Sheet & Glossary\n\nเอกสารสรุปสำหรับปุ่ม **`Resources`** ประจำ Module 4 (Process Variation, Capability Indices, AIAG/VDA & JEDEC JESD557C) (เกณฑ์ผ่าน Cpk: เกณฑ์ของโรงงาน)\n\n---\n\n## 1. ความแตกต่างหลัก: VOP vs VOC & 3 เส้นควบคุม\n\n| แนวคิด | ใครเป็นผู้กำหนด | สูตร / ความหมาย | ใช้ตัดสินอะไร |\n|---|---|---|---|\n| **VOC (Specification Limits)** | ลูกค้า / แบบ Drawing | `LSL, Target, USL` (Tolerance = `USL − LSL`) | **ชิ้นงานรายชิ้น** (Pass / Fail) |\n| **VOP (Natural Spread)** | เครื่องจักร / 5M1E | $\\mu \\pm 3\\sigma = 6\\sigma$ (`99.73%`) | สมรรถนะจริงของเครื่อง |\n| **Control Limits (`UCL/LCL`)** | สถิติจาก Subgroup บน SPC Chart | $\\bar{\\bar{x}} \\pm A_2\\bar{R}$ (แคบกว่า `6σ` ชิ้นเดี่ยว) | **ความเสถียรของค่าเฉลี่ย $\\bar{X}$** |\n\n> **กฎทอง:** ห้ามนำ `USL/LSL` ของลูกค้ามาตั้งเป็น Control Limits บน Control Chart เด็ดขาด!\n\n---\n\n## 2. สรุปสูตร $C_p, C_{pk}, P_p, P_{pk}$ (และ Spec 1 ด้าน vs 2 ด้าน)\n\n| ดัชนี | สูตร (Two-Sided Spec) | ตัวหาร $\\sigma$ | วัดอะไร | Spec 1 ด้าน |\n|---|---|---|---|---|\n| **$C_p$** | $\\dfrac{\\text{USL} - \\text{LSL}}{6\\hat{\\sigma}_{\\text{within}}}$ | $\\hat{\\sigma}_{\\text{within}} = \\dfrac{\\bar{R}}{d_2}$ | **ศักยภาพสูงสุด** (ไม่สน Center!) | **ไม่มีค่า $C_p$** (`N/A`) |\n| **$C_{pk}$** | $\\min\\left(\\dfrac{\\text{USL} - \\bar{\\bar{x}}}{3\\hat{\\sigma}_{\\text{within}}},\\; \\dfrac{\\bar{\\bar{x}} - \\text{LSL}}{3\\hat{\\sigma}_{\\text{within}}}\\right)$ | $\\hat{\\sigma}_{\\text{within}} = \\dfrac{\\bar{R}}{d_2}$ | **ความสามารถจริงระยะสั้น** (ต้อง $\\le C_p$ เสมอ) | ใช้ $C_{pl}$ (มีแค่ LSL) หรือ $C_{pu}$ (มีแค่ USL) |\n| **$P_p$** | $\\dfrac{\\text{USL} - \\text{LSL}}{6 s_{\\text{overall}}}$ | $s_{\\text{overall}} = \\sqrt{\\dfrac{\\sum (x_i - \\bar{\\bar{x}})^2}{N - 1}}$ | **สมรรถนะระยะยาว** (รวม Shift/Drift ทั้งหมด) | **ไม่มีค่า $P_p$** (`N/A`) |\n| **$P_{pk}$** | $\\min\\left(\\dfrac{\\text{USL} - \\bar{\\bar{x}}}{3 s_{\\text{overall}}},\\; \\dfrac{\\bar{\\bar{x}} - \\text{LSL}}{3 s_{\\text{overall}}}\\right)$ | $s_{\\text{overall}}$ | **สมรรถนะจริงระยะยาว** (ใช้ SD รวมทุกชิ้น) | ใช้ $P_{pl}$ หรือ $P_{pu}$ |\n\n**ค่าคงที่ $d_2$ ที่ใช้บ่อย:** `n=2: 1.128` | `n=3: 1.693` | `n=4: 2.059` | **`n=5: 2.326`**\n\n---\n\n## 3. ตารางวินิจฉัย $C_{pk}$ เทียบ $P_{pk}$ และตาราง PPM\n\n| รูปแบบผลลัพธ์ | ความหมายทางวิศวกรรม | วิธีแก้ไข |\n|---|---|---|\n| **$C_{pk} \\approx P_{pk}$ และ $C_{pk}$ ถึงเกณฑ์โรงงาน** (ยานยนต์/ทั่วไป $\\ge 1.67$ · เซมิคอนดักเตอร์/อิเล็กทรอนิกส์ $\\ge 1.50$) | กระบวนการ **เก่งพอ** (ความเสถียรยืนยันด้วย Control Chart) | รักษาเสถียรภาพด้วย SPC |\n| **$C_{pk} \\gg P_{pk}$** | เครื่องดีในชั่วโมง แต่ **ไหล/กระโดดข้ามเวลา (Unstable!)** | จับ Special Cause ระหว่าง Subgroup ก่อน |\n| **$C_p \\gg C_{pk}$** | การกระจายแคบดีแล้ว แต่ **Center เบี้ยวจาก Target** | ปรับ Offset เข้าหา Target |\n| **$C_p \\approx C_{pk} < 1.00$** | อยู่ตรงกลางและเสถียรแล้ว แต่เครื่องกว้างเกินสเปก | ลด Variation ที่ 5M1E (ห้ามแค่ปรับ Offset) |\n\n- **Capability ↔ PPM (Centered):** `1.00 ≈ 2,700 PPM` | `1.33 ≈ 63 PPM` | **`1.50 ≈ 6.8 PPM`** | **`1.67 ≈ 0.57 PPM`** | `2.00 ≈ 0.002 PPM (3.4 PPM w/ 1.5σ shift)`\n\n---\n\n## 4. เกณฑ์ผ่าน Cpk ของโรงงาน (ตามอุตสาหกรรม) และ 3 Gates\n\n**3 ด่านบังคับก่อนรายงาน $C_{pk}$:** `1) MSA ผ่าน (%GRR < 10%)` → `2) Control Chart เสถียร` → `3) Normality ผ่าน (p ≥ 0.05)`\n\n| อุตสาหกรรม · มาตรฐาน | σ ที่ใช้ | ผ่าน (เขียว) | ไม่ผ่าน (แดง) |\n|---|---|---|---|\n| **ยานยนต์ / งานทั่วไป · AIAG** | $\\bar{R}/d_2$ (ภายในกลุ่ม) | **$C_{pk} \\ge 1.67$** | **`< 1.67`** → Containment + แผนแก้ไข |\n| **เซมิคอนดักเตอร์ / อิเล็กทรอนิกส์ · JEDEC** | SD ของข้อมูลดิบทั้งชุด (`JESD557C` p.8) | **$C_{pk} \\ge 1.50$** | **`< 1.50`** → Containment + แผนแก้ไข |\n\n> **$C_{pk}$ ของ JEDEC เทียบ AIAG:** ชื่อดัชนีเหมือนกันแต่นิยาม σ ต่างกัน — **JESD557C p.8:** `Cp/Cpk` ใช้ `ST` = SD ของข้อมูลดิบทั้งหมด (ใกล้ `Pp/Ppk` ของ AIAG) ต้องระบุนิยามเวลารายงาน\n> p.6 ผู้ผลิตกำหนด `Cpk` target เองตามความสำคัญ · p.7 mean chart ใช้ SD ของค่าเฉลี่ยกลุ่ม (p.14 วิธีทางเลือก) · p.9 ต้องมี OCAP และสืบสาเหตุ\n> **เลือกเกณฑ์ตามอุตสาหกรรม:** ยานยนต์และงานทั่วไปใช้ Cpk แบบ AIAG (σ ภายในกลุ่ม R̄/d2) ≥ 1.67 ส่วนเซมิคอนดักเตอร์และอิเล็กทรอนิกส์ใช้ Cpk แบบ JEDEC (SD ของข้อมูลดิบทั้งชุด) ≥ 1.50 โดยใช้มาตรฐานเดียวตามอุตสาหกรรมของงาน ปัด Cpk เป็นทศนิยม 2 ตำแหน่งก่อนเทียบ ถ้าต่ำกว่าเกณฑ์คือไม่ผ่าน ต้องทำ Containment และแผนแก้ไข · ตัวเลขเป็นเกณฑ์ของโรงงาน ไม่ใช่ข้อความจาก AIAG SPC หรือ `JESD557C`\n\n---\n\n## 5. อภิธานศัพท์ (Bilingual Glossary)\n\n| Term (EN) | คำศัพท์ / ความหมาย (TH) |\n|---|---|\n| **Voice of Process (VOP)** | สมรรถนะธรรมชาติที่กระบวนการผลิตทำได้จริง ($\\mu \\pm 3\\sigma = 6\\sigma$) |\n| **Voice of Customer (VOC)** | ขอบเขตสเปกที่ลูกค้าและแบบวิศวกรรมกำหนด (`USL, LSL, Target`) |\n| **Taguchi Loss Function** | แนวคิดที่ว่าความสูญเสียทางคุณภาพเพิ่มขึ้นแบบกำลังสองเมื่อค่าเบี่ยงออกจาก Target แม้ยังไม่ตก Spec |\n| **Unilateral Specification** | สเปกด้านเดียว (มีเฉพาะ LSL เช่น Pull Force หรือเฉพาะ USL เช่น Leakage) — ไม่สามารถคำนวณ $C_p$ ได้ |\n| **Within-Subgroup Sigma ($\\hat{\\sigma}_{\\text{within}}$)** | ความแปรปรวนระยะสั้นภายใน Subgroup ($\\bar{R}/d_2$ หรือ $\\bar{s}/c_4$) |\n| **Overall SD ($s_{\\text{overall}}$)** | ส่วนเบี่ยงเบนมาตรฐานรวมทุกชิ้นงาน ซึ่งรวมความแปรปรวนจาก Shift/Drift ข้ามเวลาไว้ด้วย |\n| **Potential Capability ($C_p$)** | ศักยภาพความกว้างของกระบวนการเทียบ Spec โดยยังไม่คิดตำแหน่ง Center |\n| **Actual Capability ($C_{pk}$)** | ความสามารถจริงระยะสั้นที่คิดทั้งความกว้างและระยะใกล้ขอบ Spec ฝั่งที่แย่ที่สุด |\n| **Process Performance ($P_p, P_{pk}$)** | สมรรถนะรวมระยะยาวของกระบวนการที่ใช้ $s_{\\text{overall}}$ เป็นตัวหาร |\n| **PPM / DPPM** | จำนวนชิ้นงานบกพร่องที่คาดว่าจะเกิดขึ้นต่อหนึ่งล้านชิ้น (Parts / Defects Per Million) |\n| **PPAP Initial Process Study** | การศึกษาสมรรถนะเบื้องต้นก่อนอนุมัติผลิตจริงในอุตสาหกรรมยานยนต์ · หลักสูตรนี้ตัดสินด้วย $C_{pk}$ ตามเกณฑ์โรงงานของอุตสาหกรรมนั้น |\n| **Factory Cpk Criteria (เกณฑ์ผ่านของโรงงาน)** | ยานยนต์/งานทั่วไป: Cpk แบบ AIAG $\\ge 1.67$ · เซมิคอนดักเตอร์/อิเล็กทรอนิกส์: Cpk แบบ JEDEC $\\ge 1.50$ · ปัด 2 ตำแหน่งก่อนเทียบ |\n| **JEDEC `JESD557C` / `AEC-Q`** | มาตรฐานระบบ SPC (`JESD557C`) และคุณสมบัติชิ้นส่วนอิเล็กทรอนิกส์เกรดยานยนต์ (`AEC-Q`) |\n| **OCAP / PAT / SBL / SYL** | แผนจัดการเมื่อหลุดควบคุมอัตโนมัติ (OCAP) และการคัดกรองทางสถิติในสายผลิตเซมิคอนดักเตอร์ (PAT, Bin/Yield Limits) |\n"
+  "resourcesMarkdown": "# Module 4 Quick Reference: Formula Cheat Sheet & Glossary\n\nเอกสารสรุปสำหรับปุ่ม **`Resources`** ประจำ Module 4 (Process Variation, Capability Indices, AIAG/VDA & JEDEC JESD557C) (เกณฑ์ผ่าน Cpk: เกณฑ์ของโรงงาน)\n\n---\n\n## 1. ความแตกต่างหลัก: VOP vs VOC & 3 เส้นควบคุม\n\n| แนวคิด | ใครเป็นผู้กำหนด | สูตร / ความหมาย | ใช้ตัดสินอะไร |\n|---|---|---|---|\n| **VOC (Specification Limits)** | ลูกค้า / แบบ Drawing | `LSL, Target, USL` (Tolerance = `USL − LSL`) | **ชิ้นงานรายชิ้น** (Pass / Fail) |\n| **VOP (Natural Spread)** | เครื่องจักร / 5M1E | $\\mu \\pm 3\\sigma = 6\\sigma$ (`99.73%`) | สมรรถนะจริงของเครื่อง |\n| **Control Limits (`UCL/LCL`)** | สถิติจาก Subgroup บน SPC Chart | $\\bar{\\bar{x}} \\pm A_2\\bar{R}$ (แคบกว่า `6σ` ชิ้นเดี่ยว) | **ความเสถียรของค่าเฉลี่ย $\\bar{X}$** |\n\n> **กฎทอง:** ห้ามนำ `USL/LSL` ของลูกค้ามาตั้งเป็น Control Limits บน Control Chart เด็ดขาด!\n\n---\n\n## 2. สรุปสูตร $C_p, C_{pk}, P_p, P_{pk}$ (และ Spec 1 ด้าน vs 2 ด้าน)\n\n| ดัชนี | สูตร (Two-Sided Spec) | ตัวหาร $\\sigma$ | วัดอะไร | Spec 1 ด้าน |\n|---|---|---|---|---|\n| **$C_p$** | $\\dfrac{\\text{USL} - \\text{LSL}}{6\\hat{\\sigma}_{\\text{within}}}$ | $\\hat{\\sigma}_{\\text{within}} = \\dfrac{\\bar{R}}{d_2}$ | **ศักยภาพสูงสุด** (ไม่สน Center!) | **ไม่มีค่า $C_p$** (`N/A`) |\n| **$C_{pk}$** | $\\min\\left(\\dfrac{\\text{USL} - \\bar{\\bar{x}}}{3\\hat{\\sigma}_{\\text{within}}},\\; \\dfrac{\\bar{\\bar{x}} - \\text{LSL}}{3\\hat{\\sigma}_{\\text{within}}}\\right)$ | $\\hat{\\sigma}_{\\text{within}} = \\dfrac{\\bar{R}}{d_2}$ | **ความสามารถจริงระยะสั้น** (ต้อง $\\le C_p$ เสมอ) | ใช้ $C_{pl}$ (มีแค่ LSL) หรือ $C_{pu}$ (มีแค่ USL) |\n| **$P_p$** | $\\dfrac{\\text{USL} - \\text{LSL}}{6 s_{\\text{overall}}}$ | $s_{\\text{overall}} = \\sqrt{\\dfrac{\\sum (x_i - \\bar{\\bar{x}})^2}{N - 1}}$ | **สมรรถนะระยะยาว** (รวม Shift/Drift ทั้งหมด) | **ไม่มีค่า $P_p$** (`N/A`) |\n| **$P_{pk}$** | $\\min\\left(\\dfrac{\\text{USL} - \\bar{\\bar{x}}}{3 s_{\\text{overall}}},\\; \\dfrac{\\bar{\\bar{x}} - \\text{LSL}}{3 s_{\\text{overall}}}\\right)$ | $s_{\\text{overall}}$ | **สมรรถนะจริงระยะยาว** (ใช้ SD รวมทุกชิ้น) | ใช้ $P_{pl}$ หรือ $P_{pu}$ |\n\n**ค่าคงที่ $d_2$ ที่ใช้บ่อย:** `n=2: 1.128` | `n=3: 1.693` | `n=4: 2.059` | **`n=5: 2.326`**\n\n---\n\n## 3. ตารางวินิจฉัย $C_{pk}$ เทียบ $P_{pk}$ และตาราง PPM\n\n| รูปแบบผลลัพธ์ | ความหมายทางวิศวกรรม | วิธีแก้ไข |\n|---|---|---|\n| **$C_{pk} \\approx P_{pk}$ และ $C_{pk}$ ถึงเกณฑ์โรงงาน** (ยานยนต์/ทั่วไป $\\ge 1.67$ · เซมิคอนดักเตอร์/อิเล็กทรอนิกส์ $\\ge 1.50$) | กระบวนการ **เก่งพอ** (ความเสถียรยืนยันด้วย Control Chart) | รักษาเสถียรภาพด้วย SPC |\n| **$C_{pk} \\gg P_{pk}$** | เครื่องดีในชั่วโมง แต่ **ไหล/กระโดดข้ามเวลา (Unstable!)** | จับ Special Cause ระหว่าง Subgroup ก่อน |\n| **$C_p \\gg C_{pk}$** | การกระจายแคบดีแล้ว แต่ **Center เบี้ยวจาก Target** | ปรับ Offset เข้าหา Target |\n| **$C_p \\approx C_{pk} < 1.00$** | อยู่ตรงกลางและเสถียรแล้ว แต่เครื่องกว้างเกินสเปก | ลด Variation ที่ 5M1E (ห้ามแค่ปรับ Offset) |\n\n- **Capability ↔ PPM (Centered):** `1.00 ≈ 2,700 PPM` | `1.33 ≈ 63 PPM` | **`1.50 ≈ 6.8 PPM`** | **`1.67 ≈ 0.57 PPM`** | `2.00 ≈ 0.002 PPM (3.4 PPM w/ 1.5σ shift)`\n\n---\n\n## 4. เกณฑ์ผ่าน Cpk ของโรงงาน (ตามอุตสาหกรรม) และ 3 Gates\n\n**3 ด่านบังคับก่อนรายงาน $C_{pk}$:** `1) MSA ผ่าน (%GRR < 10%)` → `2) Control Chart เสถียร` → `3) Normality ผ่าน (p ≥ 0.05)`\n\n| อุตสาหกรรม · มาตรฐาน | σ ที่ใช้ | ผ่าน (เขียว) | ไม่ผ่าน (แดง) |\n|---|---|---|---|\n| **ยานยนต์ / งานทั่วไป · AIAG** | $\\bar{R}/d_2$ (ภายในกลุ่ม) | **$C_{pk} \\ge 1.67$** | **`< 1.67`** → Containment + แผนแก้ไข |\n| **เซมิคอนดักเตอร์ / อิเล็กทรอนิกส์ · JEDEC** | SD ของข้อมูลดิบทั้งชุด (`JESD557C` p.8) | **$C_{pk} \\ge 1.50$** | **`< 1.50`** → Containment + แผนแก้ไข |\n\n> **$C_{pk}$ ของ JEDEC เทียบ AIAG:** ชื่อดัชนีเหมือนกันแต่นิยาม σ ต่างกัน — **JESD557C p.8:** `Cp/Cpk` ใช้ `ST` = SD ของข้อมูลดิบทั้งหมด (ใกล้ `Pp/Ppk` ของ AIAG) ต้องระบุนิยามเวลารายงาน\n> p.6 ผู้ผลิตกำหนด `Cpk` target เองตามความสำคัญ · p.7 mean chart ใช้ SD ของค่าเฉลี่ยกลุ่ม (p.14 วิธีทางเลือก) · p.9 ต้องมี OCAP และสืบสาเหตุ\n> **เลือกเกณฑ์ตามอุตสาหกรรม:** ยานยนต์และงานทั่วไปใช้ Cpk แบบ AIAG (σ ภายในกลุ่ม R̄/d2) ≥ 1.67 ส่วนเซมิคอนดักเตอร์และอิเล็กทรอนิกส์ใช้ Cpk แบบ JEDEC (SD ของข้อมูลดิบทั้งชุด) ≥ 1.50 โดยใช้มาตรฐานเดียวตามอุตสาหกรรมของงาน ปัด Cpk เป็นทศนิยม 2 ตำแหน่งก่อนเทียบ ถ้าต่ำกว่าเกณฑ์คือไม่ผ่าน ต้องทำ Containment และแผนแก้ไข · ตัวเลขเป็นเกณฑ์ของโรงงาน ไม่ใช่ข้อความจาก AIAG SPC หรือ `JESD557C`\n\n---\n\n## 5. อภิธานศัพท์ (Bilingual Glossary)\n\n| Term (EN) | คำศัพท์ / ความหมาย (TH) |\n|---|---|\n| **Voice of Process (VOP)** | สมรรถนะธรรมชาติที่กระบวนการผลิตทำได้จริง ($\\mu \\pm 3\\sigma = 6\\sigma$) |\n| **Voice of Customer (VOC)** | ขอบเขตสเปกที่ลูกค้าและแบบวิศวกรรมกำหนด (`USL, LSL, Target`) |\n| **Taguchi Loss Function** | แนวคิดที่ว่าความสูญเสียทางคุณภาพเพิ่มขึ้นแบบกำลังสองเมื่อค่าเบี่ยงออกจาก Target แม้ยังไม่ตก Spec |\n| **Unilateral Specification** | สเปกด้านเดียว (มีเฉพาะ LSL เช่น Pull Force หรือเฉพาะ USL เช่น Leakage) — ไม่สามารถคำนวณ $C_p$ ได้ |\n| **Within-Subgroup Sigma ($\\hat{\\sigma}_{\\text{within}}$)** | ความแปรปรวนระยะสั้นภายใน Subgroup ($\\bar{R}/d_2$ หรือ $\\bar{s}/c_4$) |\n| **Overall SD ($s_{\\text{overall}}$)** | ส่วนเบี่ยงเบนมาตรฐานรวมทุกชิ้นงาน ซึ่งรวมความแปรปรวนจาก Shift/Drift ข้ามเวลาไว้ด้วย |\n| **Potential Capability ($C_p$)** | ศักยภาพความกว้างของกระบวนการเทียบ Spec โดยยังไม่คิดตำแหน่ง Center |\n| **Actual Capability ($C_{pk}$)** | ความสามารถจริงระยะสั้นที่คิดทั้งความกว้างและระยะใกล้ขอบ Spec ฝั่งที่แย่ที่สุด |\n| **Process Performance ($P_p, P_{pk}$)** | สมรรถนะรวมระยะยาวของกระบวนการที่ใช้ $s_{\\text{overall}}$ เป็นตัวหาร |\n| **PPM / DPPM** | จำนวนชิ้นงานบกพร่องที่คาดว่าจะเกิดขึ้นต่อหนึ่งล้านชิ้น (Parts / Defects Per Million) |\n| **PPAP Initial Process Study** | การศึกษาสมรรถนะเบื้องต้นก่อนอนุมัติผลิตจริงในอุตสาหกรรมยานยนต์ · หลักสูตรนี้ตัดสินด้วย $C_{pk}$ ตามเกณฑ์โรงงานของอุตสาหกรรมนั้น |\n| **Factory Cpk Criteria (เกณฑ์ผ่านของโรงงาน)** | ยานยนต์/งานทั่วไป: Cpk แบบ AIAG $\\ge 1.67$ · เซมิคอนดักเตอร์/อิเล็กทรอนิกส์: Cpk แบบ JEDEC $\\ge 1.50$ · ปัด 2 ตำแหน่งก่อนเทียบ |\n| **JEDEC `JESD557C` / `AEC-Q`** | มาตรฐานระบบ SPC (`JESD557C`) และคุณสมบัติชิ้นส่วนอิเล็กทรอนิกส์เกรดยานยนต์ (`AEC-Q`) |\n| **OCAP / PAT / SBL / SYL** | แผนจัดการเมื่อหลุดควบคุมอัตโนมัติ (OCAP) และการคัดกรองทางสถิติในสายผลิตเซมิคอนดักเตอร์ (PAT, Bin/Yield Limits) |\n",
+  "resourcesMarkdownEn": "# Module 4 Quick Reference: Formula Cheat Sheet & Glossary\n\nSummary document for the **`Resources`** button in Module 4 (Process Variation, Capability Indices, AIAG/VDA & JEDEC JESD557C) (Cpk pass criterion: factory criteria)\n\n---\n\n## 1. Key Difference: VOP vs VOC & 3 Control/Limit Lines\n\n| Concept | Defined By | Formula / Meaning | Used to Judge |\n|---|---|---|---|\n| **VOC (Specification Limits)** | Customer / Engineering Drawing | `LSL, Target, USL` (Tolerance = `USL − LSL`) | **Individual parts** (Pass / Fail) |\n| **VOP (Natural Spread)** | Machine / 5M1E | $\\mu \\pm 3\\sigma = 6\\sigma$ (`99.73%`) | True machine capability |\n| **Control Limits (`UCL/LCL`)** | Subgroup statistics on SPC Chart | $\\bar{\\bar{x}} \\pm A_2\\bar{R}$ (narrower than individual `6σ`) | **Stability of the mean $\\bar{X}$** |\n\n> **Golden Rule:** Never use customer `USL/LSL` as Control Limits on a Control Chart!\n\n---\n\n## 2. Formula Summary: $C_p, C_{pk}, P_p, P_{pk}$ (1-Sided vs 2-Sided Spec)\n\n| Index | Formula (Two-Sided Spec) | $\\sigma$ Denominator | What It Measures | 1-Sided Spec |\n|---|---|---|---|---|\n| **$C_p$** | $\\dfrac{\\text{USL} - \\text{LSL}}{6\\hat{\\sigma}_{\\text{within}}}$ | $\\hat{\\sigma}_{\\text{within}} = \\dfrac{\\bar{R}}{d_2}$ | **Maximum potential** (ignores center!) | **No $C_p$** (`N/A`) |\n| **$C_{pk}$** | $\\min\\left(\\dfrac{\\text{USL} - \\bar{\\bar{x}}}{3\\hat{\\sigma}_{\\text{within}}},\\; \\dfrac{\\bar{\\bar{x}} - \\text{LSL}}{3\\hat{\\sigma}_{\\text{within}}}\\right)$ | $\\hat{\\sigma}_{\\text{within}} = \\dfrac{\\bar{R}}{d_2}$ | **Actual short-term capability** (always $\\le C_p$) | Use $C_{pl}$ (LSL only) or $C_{pu}$ (USL only) |\n| **$P_p$** | $\\dfrac{\\text{USL} - \\text{LSL}}{6 s_{\\text{overall}}}$ | $s_{\\text{overall}} = \\sqrt{\\dfrac{\\sum (x_i - \\bar{\\bar{x}})^2}{N - 1}}$ | **Long-term performance** (includes all Shift/Drift) | **No $P_p$** (`N/A`) |\n| **$P_{pk}$** | $\\min\\left(\\dfrac{\\text{USL} - \\bar{\\bar{x}}}{3 s_{\\text{overall}}},\\; \\dfrac{\\bar{\\bar{x}} - \\text{LSL}}{3 s_{\\text{overall}}}\\right)$ | $s_{\\text{overall}}$ | **Actual long-term performance** (uses overall SD) | Use $P_{pl}$ or $P_{pu}$ |\n\n**Common $d_2$ constants:** `n=2: 1.128` | `n=3: 1.693` | `n=4: 2.059` | **`n=5: 2.326`**\n\n---\n\n## 3. Diagnostic Table ($C_{pk}$ vs $P_{pk}$) & PPM Conversion\n\n| Result Pattern | Engineering Meaning | Corrective Action |\n|---|---|---|\n| **$C_{pk} \\approx P_{pk}$ and $C_{pk}$ meets factory criterion** (Automotive/General $\\ge 1.67$ · Semiconductor/Electronics $\\ge 1.50$) | Process is **capable** (stability confirmed by Control Chart) | Maintain stability with SPC |\n| **$C_{pk} \\gg P_{pk}$** | Machine is good within the hour, but **drifts/jumps over time (Unstable!)** | Find and eliminate Special Causes between subgroups first |\n| **$C_p \\gg C_{pk}$** | Spread is already narrow, but **center is off from Target** | Adjust offset toward Target |\n| **$C_p \\approx C_{pk} < 1.00$** | Centered and stable, but machine spread is wider than Spec | Reduce 5M1E variation (adjusting offset alone will not help) |\n\n- **Capability ↔ PPM (Centered):** `1.00 ≈ 2,700 PPM` | `1.33 ≈ 63 PPM` | **`1.50 ≈ 6.8 PPM`** | **`1.67 ≈ 0.57 PPM`** | `2.00 ≈ 0.002 PPM (3.4 PPM w/ 1.5σ shift)`\n\n---\n\n## 4. Factory Cpk Acceptance Criteria (by Industry) & 3 Gates\n\n**3 Mandatory Gates Before Reporting $C_{pk}$:** `1) MSA Pass (%GRR < 10%)` → `2) Control Chart Stable` → `3) Normality Pass (p ≥ 0.05)`\n\n| Industry · Standard | σ Used | Pass (Green) | Fail (Red) |\n|---|---|---|---|\n| **Automotive / General · AIAG** | $\\bar{R}/d_2$ (within-subgroup) | **$C_{pk} \\ge 1.67$** | **`< 1.67`** → Containment + Corrective Action Plan |\n| **Semiconductor / Electronics · JEDEC** | Overall raw-data SD (`JESD557C` p.8) | **$C_{pk} \\ge 1.50$** | **`< 1.50`** → Containment + Corrective Action Plan |\n\n> **JEDEC vs AIAG $C_{pk}$:** Same index name, different σ definition — **JESD557C p.8:** `Cp/Cpk` uses `ST` = SD of all raw data (close to AIAG's `Pp/Ppk`); must state the definition when reporting\n> p.6 Manufacturer sets `Cpk` target by criticality · p.7 Mean chart uses SD of subgroup means (p.14 alternative) · p.9 Requires OCAP and root-cause investigation\n> **Select Criterion by Industry:** Automotive and general manufacturing use AIAG Cpk (within-subgroup σ R̄/d2) ≥ 1.67, while semiconductor and electronics use JEDEC Cpk (overall raw-data SD) ≥ 1.50, applying the single standard for that industry. Round Cpk to 2 decimal places before comparing; if below the threshold, it fails and requires Containment and a Corrective Action Plan · These numbers are factory criteria, not statements from AIAG SPC or `JESD557C`\n\n---\n\n## 5. Bilingual Glossary\n\n| Term (EN) | Term / Meaning (EN) |\n|---|---|\n| **Voice of Process (VOP)** | Natural capability that the manufacturing process actually achieves ($\\mu \\pm 3\\sigma = 6\\sigma$) |\n| **Voice of Customer (VOC)** | Specification boundaries defined by the customer and engineering drawing (`USL, LSL, Target`) |\n| **Taguchi Loss Function** | Concept that quality loss increases quadratically as a value deviates from Target, even before leaving Spec |\n| **Unilateral Specification** | One-sided spec (LSL only such as Pull Force, or USL only such as Leakage) — $C_p$ cannot be calculated |\n| **Within-Subgroup Sigma ($\\hat{\\sigma}_{\\text{within}}$)** | Short-term within-subgroup variation ($\\bar{R}/d_2$ or $\\bar{s}/c_4$) |\n| **Overall SD ($s_{\\text{overall}}$)** | Overall standard deviation across all parts, including Shift/Drift variation over time |\n| **Potential Capability ($C_p$)** | Process spread potential relative to Spec without considering center position |\n| **Actual Capability ($C_{pk}$)** | Actual short-term capability accounting for both spread and distance to the worst-case Spec limit |\n| **Process Performance ($P_p, P_{pk}$)** | Overall long-term process performance using $s_{\\text{overall}}$ as the denominator |\n| **PPM / DPPM** | Expected number of defective parts per million parts (Parts / Defects Per Million) |\n| **PPAP Initial Process Study** | Initial capability study before production approval in automotive · This course decides using $C_{pk}$ per the industry's factory criterion |\n| **Factory Cpk Criteria** | Automotive/General: AIAG Cpk $\\ge 1.67$ · Semiconductor/Electronics: JEDEC Cpk $\\ge 1.50$ · Round to 2 decimals before comparing |\n| **JEDEC `JESD557C` / `AEC-Q`** | SPC system standard (`JESD557C`) and automotive-grade electronics qualification (`AEC-Q`) |\n| **OCAP / PAT / SBL / SYL** | Out-of-Control Action Plan (OCAP) and statistical screening in semiconductor lines (PAT, Bin/Yield Limits) |\n"
 }
