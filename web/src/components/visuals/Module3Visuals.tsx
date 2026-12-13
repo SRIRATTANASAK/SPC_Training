@@ -1,4 +1,5 @@
 import React from 'react';
+import { uiT } from '../../lib/uiI18n';
 import { mean, round, sd } from './kit/SpcChart';
 import { SvgFigure } from './kit/SvgFigure';
 import { COLUMN, FONT, ResponsiveSvg, STACKED, STACKED_MID, SvgShell } from './kit/ResponsiveSvg';
@@ -57,11 +58,11 @@ export const AstM3001PopulationSample: React.FC<VisualProps> = ({ caption, step 
         render={(w) => (
           <SamplingDiagram
             w={w}
-            title={`ประชากร ${V1_POP.length} ชิ้น และตัวอย่าง ${V1_PICK.length} ชิ้นที่สุ่มได้ ค่าเฉลี่ยต่างกันเพราะ sampling error`}
+            title={uiT('ประชากร {0} ชิ้น และตัวอย่าง {1} ชิ้นที่สุ่มได้ ค่าเฉลี่ยต่างกันเพราะ sampling error', V1_POP.length, V1_PICK.length)}
             units={units}
             cols={12}
-            headLines={[`ประชากร ${V1_POP.length} ชิ้น → สุ่ม ${V1_PICK.length} ชิ้น (สีเข้ม)`]}
-            footLines={[`μ ประชากร = ${f2(v.mu)} N`, `ค่าเฉลี่ยตัวอย่าง = ${f2(v.xbar)} N`, `ต่างกัน ${f2(v.error)} N = sampling error`]}
+            headLines={[uiT('ประชากร {0} ชิ้น → สุ่ม {1} ชิ้น (สีเข้ม)', V1_POP.length, V1_PICK.length)]}
+            footLines={[uiT('μ ประชากร = {0} N', f2(v.mu)), uiT('ค่าเฉลี่ยตัวอย่าง = {0} N', f2(v.xbar)), uiT('ต่างกัน {0} N = sampling error', f2(v.error))]}
             step={step}
           />
         )}
@@ -83,13 +84,13 @@ const FamilyMapSvg: React.FC<{ w: number }> = ({ w }) => {
   const top = 44;
   const h = top + PROB_METHODS.length * rh + 62;
   return (
-    <SvgShell w={w} h={h} title="ผังการสุ่ม 2 ตระกูล: Probability 5 วิธี และ Non-probability 4 วิธี โดย Simple Random กับ Systematic อยู่ในตระกูล Probability" data={{ families: 2, prob: PROB_METHODS.length, nonprob: NONPROB_METHODS.length }}>
+    <SvgShell w={w} h={h} title={uiT('ผังการสุ่ม 2 ตระกูล: Probability 5 วิธี และ Non-probability 4 วิธี โดย Simple Random กับ Systematic อยู่ในตระกูล Probability')} data={{ families: 2, prob: PROB_METHODS.length, nonprob: NONPROB_METHODS.length }}>
       <rect x={x0} y={4} width={bw} height={34} rx={6} fill="#0369a1" />
       <text x={x0 + bw / 2} y={19} textAnchor="middle" fontSize={FONT} fontWeight={700} fill="#fff">Probability (5)</text>
-      <text x={x0 + bw / 2} y={33} textAnchor="middle" fontSize={FONT} fill="#e0f2fe">ใช้กับ SPC ได้</text>
+      <text x={x0 + bw / 2} y={33} textAnchor="middle" fontSize={FONT} fill="#e0f2fe">{uiT('ใช้กับ SPC ได้')}</text>
       <rect x={x1} y={4} width={bw} height={34} rx={6} fill="#b45309" />
       <text x={x1 + bw / 2} y={19} textAnchor="middle" fontSize={FONT} fontWeight={700} fill="#fff">Non-probability (4)</text>
-      <text x={x1 + bw / 2} y={33} textAnchor="middle" fontSize={FONT} fill="#fef3c7">ใช้กับ SPC ไม่ได้</text>
+      <text x={x1 + bw / 2} y={33} textAnchor="middle" fontSize={FONT} fill="#fef3c7">{uiT('ใช้กับ SPC ไม่ได้')}</text>
       {PROB_METHODS.map((m, i) => {
         const here = i < 2;
         return (
@@ -105,9 +106,9 @@ const FamilyMapSvg: React.FC<{ w: number }> = ({ w }) => {
           <text x={x1 + 6} y={top + i * rh + 15} fontSize={FONT} fill="#0f172a">{m}</text>
         </g>
       ))}
-      <text x={x0} y={top + PROB_METHODS.length * rh + 14} fontSize={FONT} fontWeight={700} fill="#0369a1">★ = วิธีที่อธิบายในหน้านี้ (SRS + Systematic)</text>
-      <text x={x0} y={top + PROB_METHODS.length * rh + 32} fontSize={FONT} fill="#92400e">ฝั่งขวา: หลักการทั่วไป (เสริม) ความมั่นใจต่ำ</text>
-      <text x={x0} y={top + PROB_METHODS.length * rh + 48} fontSize={FONT} fill="#92400e">อคติสูง จึงไม่ใช้สรุปผล SPC</text>
+      <text x={x0} y={top + PROB_METHODS.length * rh + 14} fontSize={FONT} fontWeight={700} fill="#0369a1">{uiT('★ = วิธีที่อธิบายในหน้านี้ (SRS + Systematic)')}</text>
+      <text x={x0} y={top + PROB_METHODS.length * rh + 32} fontSize={FONT} fill="#92400e">{uiT('ฝั่งขวา: หลักการทั่วไป (เสริม) ความมั่นใจต่ำ')}</text>
+      <text x={x0} y={top + PROB_METHODS.length * rh + 48} fontSize={FONT} fill="#92400e">{uiT('อคติสูง จึงไม่ใช้สรุปผล SPC')}</text>
     </SvgShell>
   );
 };
@@ -121,8 +122,8 @@ const ClusterSvg: React.FC<{ w: number; multi: boolean }> = ({ w, multi }) => {
   const chosen = multi ? [0, 3, 5] : [1, 4];
   const innerPick = [0, 3]; // two units inside each chosen cluster (multi-stage)
   return (
-    <SvgShell w={w} h={h} title={multi ? 'Multi-stage: สุ่มเลือกกลุ่มก่อน แล้วสุ่มบางชิ้นภายในกลุ่มที่ได้' : 'Cluster: สุ่มเลือกทั้งกลุ่ม แล้วตรวจทุกชิ้นในกลุ่มนั้น'} data={{ panel: multi ? 'multistage' : 'cluster' }}>
-      <text x={6} y={14} fontSize={FONT} fontWeight={700} fill="#0f172a">{multi ? 'Multi-stage: เลือกกลุ่ม → สุ่มบางชิ้นในกลุ่ม' : 'Cluster: เลือกทั้งกลุ่ม → ตรวจทุกชิ้น'}</text>
+    <SvgShell w={w} h={h} title={uiT(multi ? 'Multi-stage: สุ่มเลือกกลุ่มก่อน แล้วสุ่มบางชิ้นภายในกลุ่มที่ได้' : 'Cluster: สุ่มเลือกทั้งกลุ่ม แล้วตรวจทุกชิ้นในกลุ่มนั้น')} data={{ panel: multi ? 'multistage' : 'cluster' }}>
+      <text x={6} y={14} fontSize={FONT} fontWeight={700} fill="#0f172a">{uiT(multi ? 'Multi-stage: เลือกกลุ่ม → สุ่มบางชิ้นในกลุ่ม' : 'Cluster: เลือกทั้งกลุ่ม → ตรวจทุกชิ้น')}</text>
       {Array.from({ length: 6 }, (_, c) => {
         const gx = 6 + (c % cols) * cw;
         const gy = 22 + Math.floor(c / cols) * cellH;
@@ -139,7 +140,7 @@ const ClusterSvg: React.FC<{ w: number; multi: boolean }> = ({ w, multi }) => {
           </g>
         );
       })}
-      <text x={6} y={h - 8} fontSize={FONT} fill="#334155">{multi ? 'เช่น สุ่มพาเลท 3 จาก 6 → หยิบ 2 ชิ้นจากแต่ละพาเลท' : 'เช่น สุ่มพาเลท 2 จาก 6 → วัดทุกชิ้นในพาเลทนั้น'}</text>
+      <text x={6} y={h - 8} fontSize={FONT} fill="#334155">{uiT(multi ? 'เช่น สุ่มพาเลท 3 จาก 6 → หยิบ 2 ชิ้นจากแต่ละพาเลท' : 'เช่น สุ่มพาเลท 2 จาก 6 → วัดทุกชิ้นในพาเลทนั้น')}</text>
     </SvgShell>
   );
 };
@@ -152,7 +153,7 @@ export const AstM3002RandomSystematic: React.FC<VisualProps> = ({ caption, step 
   <SvgFigure
     caption={caption}
     stepCount={3}
-    notes={<p>ภาพย่อ 30 ชิ้น: สุ่มอย่างง่าย {V2_RANDOM.length} ชิ้น · Systematic ทุก ๆ k = {V2_K} ชิ้น (บทยกตัวอย่าง k = {PAGE.systematicK})</p>}
+    notes={<p>{uiT('ภาพย่อ 30 ชิ้น: สุ่มอย่างง่าย {0} ชิ้น · Systematic ทุก ๆ k = {1} ชิ้น (บทยกตัวอย่าง k = {2})', V2_RANDOM.length, V2_K, PAGE.systematicK)}</p>}
   >
     <ResponsiveSvg wide={COLUMN} render={(w) => <FamilyMapSvg w={w} />} />
     <ResponsiveSvg
@@ -160,10 +161,10 @@ export const AstM3002RandomSystematic: React.FC<VisualProps> = ({ caption, step 
       render={(w) => (
         <SamplingDiagram
           w={w}
-          title="แผง ก สุ่มอย่างง่าย ทุกชิ้นมีโอกาสถูกเลือกเท่ากัน"
+          title={uiT('แผง ก สุ่มอย่างง่าย ทุกชิ้นมีโอกาสถูกเลือกเท่ากัน')}
           units={Array.from({ length: 30 }, (_, i) => ({ picked: V2_RANDOM.includes(i) }))}
           cols={10}
-          headLines={['(ก) Simple Random — โอกาสเท่ากันทุกชิ้น']}
+          headLines={[uiT('(ก) Simple Random — โอกาสเท่ากันทุกชิ้น')]}
           step={step}
         />
       )}
@@ -173,11 +174,11 @@ export const AstM3002RandomSystematic: React.FC<VisualProps> = ({ caption, step 
       render={(w) => (
         <SamplingDiagram
           w={w}
-          title={`แผง ข สุ่มแบบมีระบบ หยิบทุก ๆ ${V2_K} ชิ้น`}
+          title={uiT('แผง ข สุ่มแบบมีระบบ หยิบทุก ๆ {0} ชิ้น', V2_K)}
           units={Array.from({ length: 30 }, (_, i) => ({ picked: V2_SYSTEMATIC.includes(i) }))}
           cols={10}
-          headLines={[`(ข) Systematic — ทุก ๆ k = ${V2_K} ชิ้น`]}
-          footLines={['ระวัง: รอบสุ่มตรงกับรอบแกว่งของเครื่อง']}
+          headLines={[uiT('(ข) Systematic — ทุก ๆ k = {0} ชิ้น', V2_K)]}
+          footLines={[uiT('ระวัง: รอบสุ่มตรงกับรอบแกว่งของเครื่อง')]}
           step={step}
         />
       )}
@@ -207,12 +208,12 @@ export const AstM3003Stratified: React.FC<VisualProps> = ({ caption, step }) => 
         render={(w) => (
           <SamplingDiagram
             w={w}
-            title={`แบ่งประชากร ${N} ชิ้นเป็น 3 ชั้น แล้วสุ่มตามสัดส่วนรวม ${V3_N} ชิ้น`}
+            title={uiT('แบ่งประชากร {0} ชิ้นเป็น 3 ชั้น แล้วสุ่มตามสัดส่วนรวม {1} ชิ้น', N, V3_N)}
             units={units}
             cols={8}
-            groupLabels={V3_STRATA.map((Ni, g) => `ชั้น ${'ABC'[g]} (${Ni})`)}
-            headLines={[`แบ่งชั้นก่อน แล้วสุ่มตามสัดส่วน n = ${V3_N}`]}
-            footLines={V3_STRATA.map((Ni, g) => `ชั้น ${'ABC'[g]}: ${V3_N} × ${Ni}/${N} = ${alloc[g]} ชิ้น`)}
+            groupLabels={V3_STRATA.map((Ni, g) => uiT('ชั้น {0} ({1})', 'ABC'[g], Ni))}
+            headLines={[uiT('แบ่งชั้นก่อน แล้วสุ่มตามสัดส่วน n = {0}', V3_N)]}
+            footLines={V3_STRATA.map((Ni, g) => uiT('ชั้น {0}: {1} × {2}/{3} = {4} ชิ้น', 'ABC'[g], V3_N, Ni, N, alloc[g]))}
             step={step}
           />
         )}
@@ -240,7 +241,7 @@ export const AstM3005PointInterval: React.FC<VisualProps> = ({ caption, step }) 
       stepCount={3}
       notes={
         <p>
-          ME = t × s/√n = {f3(v.t)} × {PAGE.mcA.s}/√{PAGE.mcA.n} = ±{f2(v.me)} N — บอกระดับความไม่แน่นอนของการประมาณ ไม่ใช่การรับประกันว่าค่าจริงอยู่ในช่วงแน่นอน
+          {uiT('ME = t × s/√n = {0} × {1}/√{2} = ±{3} N — บอกระดับความไม่แน่นอนของการประมาณ ไม่ใช่การรับประกันว่าค่าจริงอยู่ในช่วงแน่นอน', f3(v.t), PAGE.mcA.s, PAGE.mcA.n, f2(v.me))}
         </p>
       }
     >
@@ -251,7 +252,7 @@ export const AstM3005PointInterval: React.FC<VisualProps> = ({ caption, step }) 
           const sx = (x: number) => 14 + ((x - x0) / (x1 - x0)) * (w - 28);
           const y = 78;
           return (
-            <SvgShell w={w} h={120} title="ค่าประมาณจุดเดียวเทียบกับช่วงความเชื่อมั่น 95 เปอร์เซ็นต์ ของแรงดึงเครื่อง A" data={{ lo: v.lo, hi: v.hi }}>
+            <SvgShell w={w} h={120} title={uiT('ค่าประมาณจุดเดียวเทียบกับช่วงความเชื่อมั่น 95 เปอร์เซ็นต์ ของแรงดึงเครื่อง A')} data={{ lo: v.lo, hi: v.hi }}>
               <line x1={14} x2={w - 14} y1={y} y2={y} stroke="#64748b" />
               {[118.5, 119, 119.5, 120, 120.5].map((t) => (
                 <g key={t}>
@@ -265,7 +266,7 @@ export const AstM3005PointInterval: React.FC<VisualProps> = ({ caption, step }) 
                 <g data-point={PAGE.mcA.mean}>
                   <circle cx={sx(PAGE.mcA.mean)} cy={y} r="5" fill="#0369a1" />
                   <text x={sx(PAGE.mcA.mean)} y={16} textAnchor="middle" fontSize={FONT} fontWeight={700} fill="#0369a1">
-                    Point: ค่าเฉลี่ย {f2(PAGE.mcA.mean)} N
+                    {uiT('Point: ค่าเฉลี่ย {0} N', f2(PAGE.mcA.mean))}
                   </text>
                 </g>
               )}
@@ -314,8 +315,7 @@ export const AstM3006CiCoverage: React.FC<VisualProps> = ({ caption, step }) => 
       stepCount={3}
       notes={
         <p>
-          ตัวอย่างการจำลอง 1 รอบ: สุ่ม {V5.runs} ชุด ชุดละ n = {V5.n} จากกระบวนการ μ = {V5.mu}, σ = {V5.sigma} · CI แต่ละแถบ = x̄ ± t(0.975, {V5.n - 1}) ×
-          s/√n · พลาด {miss} จาก {V5.runs} แถบ (ระยะยาวคาดว่าพลาดราว 5%)
+          {uiT('ตัวอย่างการจำลอง 1 รอบ: สุ่ม {0} ชุด ชุดละ n = {1} จากกระบวนการ μ = {2}, σ = {3} · CI แต่ละแถบ = x̄ ± t(0.975, {4}) × s/√n · พลาด {5} จาก {0} แถบ (ระยะยาวคาดว่าพลาดราว 5%)', V5.runs, V5.n, V5.mu, V5.sigma, V5.n - 1, miss)}
         </p>
       }
     >
@@ -324,12 +324,12 @@ export const AstM3006CiCoverage: React.FC<VisualProps> = ({ caption, step }) => 
         render={(w) => (
           <IntervalBars
             w={w}
-            title={`ช่วงความเชื่อมั่น 95 เปอร์เซ็นต์ ${V5.runs} แถบจากการจำลอง พลาดค่าจริง ${miss} แถบ`}
+            title={uiT('ช่วงความเชื่อมั่น 95 เปอร์เซ็นต์ {0} แถบจากการจำลอง พลาดค่าจริง {1} แถบ', V5.runs, miss)}
             intervals={ivs}
             mu={V5.mu}
             xDomain={[118.4, 121.6]}
             ticks={[118.5, 119.5, 120.5, 121.5]}
-            headLines={['ตัวอย่างการจำลอง 1 รอบ', `พลาด μ ${miss} จาก ${V5.runs} แถบ${miss > 0 ? ' (สีแดง)' : ' (ไม่มีแถบแดง)'}`]}
+            headLines={[uiT('ตัวอย่างการจำลอง 1 รอบ'), miss > 0 ? uiT('พลาด μ {0} จาก {1} แถบ (สีแดง)', miss, V5.runs) : uiT('พลาด μ {0} จาก {1} แถบ (ไม่มีแถบแดง)', miss, V5.runs)]}
             step={step}
             data={{ misses: miss, runs: V5.runs }}
           />
@@ -353,7 +353,7 @@ export const AstM3007MeVsN: React.FC<VisualProps> = ({ caption, step }) => {
       stepCount={3}
       notes={
         <p>
-          s ตรึงไว้ {V6.s} N · เส้นทึบใช้ z = 1.96 (ME ∝ 1/√n) · เส้นประใช้ t(n−1) · n {V6.nA} → {V6.nB} (×4): ME {f3(a)} → {f3(b)} = ครึ่งหนึ่งพอดี
+          {uiT('s ตรึงไว้ {0} N · เส้นทึบใช้ z = 1.96 (ME ∝ 1/√n) · เส้นประใช้ t(n−1) · n {1} → {2} (×4): ME {3} → {4} = ครึ่งหนึ่งพอดี', V6.s, V6.nA, V6.nB, f3(a), f3(b))}
         </p>
       }
     >
@@ -374,9 +374,9 @@ export const AstM3007MeVsN: React.FC<VisualProps> = ({ caption, step }) => {
               .map((n) => `${sx(n).toFixed(1)},${sy(f(n)).toFixed(1)}`)
               .join(' ');
           return (
-            <SvgShell w={w} h={200} title="กราฟ Margin of Error ลดลงตามขนาดตัวอย่าง n เพิ่ม 4 เท่า ME ลดลงครึ่งหนึ่ง" data={{ meA: a, meB: b }}>
+            <SvgShell w={w} h={200} title={uiT('กราฟ Margin of Error ลดลงตามขนาดตัวอย่าง n เพิ่ม 4 เท่า ME ลดลงครึ่งหนึ่ง')} data={{ meA: a, meB: b }}>
               <text x={4} y={14} fontSize={FONT} fontWeight={700} fill="#0f172a">
-                ME (N) เทียบ n
+                {uiT('ME (N) เทียบ n')}
               </text>
               <line x1={L} x2={w - R} y1={base} y2={base} stroke="#64748b" />
               <line x1={L} x2={L} y1={top} y2={base} stroke="#64748b" />
@@ -391,7 +391,7 @@ export const AstM3007MeVsN: React.FC<VisualProps> = ({ caption, step }) => {
                 </text>
               ))}
               <text x={w - R} y={base + 32} textAnchor="end" fontSize={FONT} fill="#475569">
-                ขนาดตัวอย่าง n
+                {uiT('ขนาดตัวอย่าง n')}
               </text>
               {show(1) && <polyline points={line(meZ)} fill="none" stroke="#0369a1" strokeWidth="2.4" />}
               {show(1) && <polyline points={line(meT)} fill="none" stroke="#64748b" strokeWidth="1.6" strokeDasharray="5 4" />}
@@ -407,7 +407,7 @@ export const AstM3007MeVsN: React.FC<VisualProps> = ({ caption, step }) => {
                 <g>
                   <circle cx={sx(V6.nB)} cy={sy(b)} r="5" fill="#e11d48" />
                   <text x={sx(V6.nB)} y={sy(b) - 10} textAnchor="middle" fontSize={FONT} fontWeight={700} fill="#be123c">
-                    n×4={V6.nB}: ±{f2(b)} (ครึ่ง)
+                    {uiT('n×4={0}: ±{1} (ครึ่ง)', V6.nB, f2(b))}
                   </text>
                 </g>
               )}
@@ -427,22 +427,22 @@ export const AstM3008H0H1: React.FC<VisualProps> = ({ caption, step }) => {
     <SvgFigure
       caption={caption}
       stepCount={3}
-      notes={<p>สองโค้ง σ เท่ากัน (สเกล z) · ค่าวิกฤต = Φ⁻¹(1 − α/2) = {f3(c)} เมื่อ α = {PAGE.alpha} แบบสองด้าน · H₁ เลื่อนไป {V7.shift}σ เป็นตัวอย่าง</p>}
+      notes={<p>{uiT('สองโค้ง σ เท่ากัน (สเกล z) · ค่าวิกฤต = Φ⁻¹(1 − α/2) = {0} เมื่อ α = {1} แบบสองด้าน · H₁ เลื่อนไป {2}σ เป็นตัวอย่าง', f3(c), PAGE.alpha, V7.shift)}</p>}
     >
       <ResponsiveSvg
         wide={COLUMN}
         render={(w) => (
           <DistributionCurve
             w={w}
-            title="โค้ง H0 ไม่มีความต่าง เทียบโค้ง H1 มีความต่าง พร้อมค่าวิกฤต"
+            title={uiT('โค้ง H0 ไม่มีความต่าง เทียบโค้ง H1 มีความต่าง พร้อมค่าวิกฤต')}
             xDomain={[-3.6, 6.6]}
             curves={[
               { kind: 'normal', mu: 0, color: '#0369a1', label: 'H₀', step: 1 },
               { kind: 'normal', mu: V7.shift, color: '#be123c', label: 'H₁', dashed: true, step: 2 },
             ]}
-            markers={[{ x: c, label: `ค่าวิกฤต ${f2(c)}`, color: '#0f172a', dashed: true, step: 3 }]}
+            markers={[{ x: c, label: uiT('ค่าวิกฤต {0}', f2(c)), color: '#0f172a', dashed: true, step: 3 }]}
             ticks={[-3, 0, 3, 6]}
-            axisLabel="ค่าสถิติ (z)"
+            axisLabel={uiT('ค่าสถิติ (z)')}
             step={step}
             data={{ critical: c }}
           />
@@ -464,16 +464,16 @@ export const AstM3009AlphaTails: React.FC<VisualProps> = ({ caption, step }) => 
       caption={caption}
       teachingData={false}
       stepCount={3}
-      notes={<p>α รวม = {PAGE.alpha} แบบสองด้าน → หางละ α/2 = {f3(v.tailLeft)} นอก ±{f2(v.c)} ใต้โค้ง H₀ = โอกาสเตือนผิด (False Alarm)</p>}
+      notes={<p>{uiT('α รวม = {0} แบบสองด้าน → หางละ α/2 = {1} นอก ±{2} ใต้โค้ง H₀ = โอกาสเตือนผิด (False Alarm)', PAGE.alpha, f3(v.tailLeft), f2(v.c))}</p>}
     >
       <ResponsiveSvg
         wide={COLUMN}
         render={(w) => (
           <DistributionCurve
             w={w}
-            title="หางทั้งสองของโค้ง H0 รวมพื้นที่อัลฟ่า 0.05 หางละ 0.025"
+            title={uiT('หางทั้งสองของโค้ง H0 รวมพื้นที่อัลฟ่า 0.05 หางละ 0.025')}
             xDomain={[-4, 4]}
-            curves={[{ kind: 'normal', mu: 0, color: '#0369a1', label: 'H₀ จริง', step: 1 }]}
+            curves={[{ kind: 'normal', mu: 0, color: '#0369a1', label: uiT('H₀ จริง'), step: 1 }]}
             shades={[
               { curve: 0, from: -6, to: -v.c, color: '#e11d48', label: 'α/2', labelX: -3.1, step: 2, area: v.tailLeft, id: 'alpha-left' },
               { curve: 0, from: v.c, to: 6, color: '#e11d48', label: 'α/2', labelX: 3.1, step: 2, area: v.tailRight, id: 'alpha-right' },
@@ -482,9 +482,9 @@ export const AstM3009AlphaTails: React.FC<VisualProps> = ({ caption, step }) => 
               { x: -v.c, label: `−${f2(v.c)}`, color: '#be123c', dashed: true, step: 3 },
               { x: v.c, label: `+${f2(v.c)}`, color: '#be123c', dashed: true, step: 3 },
             ]}
-            headLines={[`α/2 = ${f3(v.tailLeft)} ต่อหาง`]}
+            headLines={[uiT('α/2 = {0} ต่อหาง', f3(v.tailLeft))]}
             ticks={[-3, -1, 0, 1, 3]}
-            axisLabel="ค่าสถิติ (z)"
+            axisLabel={uiT('ค่าสถิติ (z)')}
             step={step}
             data={{ alphaTotal: v.tailLeft + v.tailRight }}
           />
@@ -511,8 +511,7 @@ export const AstM3010BetaPower: React.FC<VisualProps> = ({ caption, step }) => {
       stepCount={4}
       notes={
         <p>
-          ตัวอย่าง: ทดสอบด้านเดียว α = {PAGE.alpha} → ค่าวิกฤต {f3(v.c)} · H₁ เลื่อน {f3(v.shift)}σ (เลือกให้ Power = {f2(v.power)}) · β = พื้นที่ใต้ H₁ ทางซ้ายของค่าวิกฤต ={' '}
-          {f3(v.beta)} · Power = พื้นที่ใต้ H₁ ทางขวา = {f3(v.power)} · β + Power = {f3(v.sum)}
+          {uiT('ตัวอย่าง: ทดสอบด้านเดียว α = {0} → ค่าวิกฤต {1} · H₁ เลื่อน {2}σ (เลือกให้ Power = {3}) · β = พื้นที่ใต้ H₁ ทางซ้ายของค่าวิกฤต = {4} · Power = พื้นที่ใต้ H₁ ทางขวา = {3} · β + Power = {5}', PAGE.alpha, f3(v.c), f3(v.shift), f2(v.power), f3(v.beta), f3(v.sum))}
         </p>
       }
     >
@@ -522,7 +521,7 @@ export const AstM3010BetaPower: React.FC<VisualProps> = ({ caption, step }) => {
         render={(w) => (
           <DistributionCurve
             w={w}
-            title="เบต้าคือพื้นที่ใต้โค้ง H1 ด้านซ้ายของค่าวิกฤต พาวเวอร์คือพื้นที่ใต้โค้ง H1 ด้านขวา"
+            title={uiT('เบต้าคือพื้นที่ใต้โค้ง H1 ด้านซ้ายของค่าวิกฤต พาวเวอร์คือพื้นที่ใต้โค้ง H1 ด้านขวา')}
             xDomain={[-3.5, 6]}
             curves={[
               { kind: 'normal', mu: 0, color: '#0369a1', label: 'H₀', step: 1 },
@@ -532,9 +531,9 @@ export const AstM3010BetaPower: React.FC<VisualProps> = ({ caption, step }) => {
               { curve: 1, from: -6, to: v.c, color: '#f59e0b', label: `β = ${f2(v.beta)}`, labelX: v.c - 0.75, step: 3, area: v.beta, id: 'beta' },
               { curve: 1, from: v.c, to: 12, color: '#10b981', label: `Power = ${f2(v.power)}`, labelX: v.shift + 0.6, step: 4, area: v.power, id: 'power' },
             ]}
-            markers={[{ x: v.c, label: `ค่าวิกฤต ${f3(v.c)}`, color: '#0f172a', dashed: true, step: 2 }]}
+            markers={[{ x: v.c, label: uiT('ค่าวิกฤต {0}', f3(v.c)), color: '#0f172a', dashed: true, step: 2 }]}
             ticks={[-3, -2, -1, 0, 1, 2, 3, 4, 5, 6]}
-            axisLabel="ค่าสถิติ (z) · ทดสอบด้านเดียว"
+            axisLabel={uiT('ค่าสถิติ (z) · ทดสอบด้านเดียว')}
             plotH={150}
             step={step}
             data={{ critical: v.c, shift: v.shift, beta: v.beta, power: v.power }}
@@ -561,7 +560,7 @@ export const AstM3011PValue: React.FC<VisualProps> = ({ caption, step }) => {
       stepCount={3}
       notes={
         <p>
-          ค่าจาก M3L4-S02: t = {v.t}, df = {v.df} · p-value สองด้าน = พื้นที่สองหาง = 2 × {f4(v.tail)} = {f3(v.p)} ≥ 0.05 → Fail to Reject H₀
+          {uiT('ค่าจาก M3L4-S02: t = {0}, df = {1} · p-value สองด้าน = พื้นที่สองหาง = 2 × {2} = {3} ≥ 0.05 → Fail to Reject H₀', v.t, v.df, f4(v.tail), f3(v.p))}
         </p>
       }
     >
@@ -570,7 +569,7 @@ export const AstM3011PValue: React.FC<VisualProps> = ({ caption, step }) => {
         render={(w) => (
           <DistributionCurve
             w={w}
-            title={`พีแวลูสองด้าน คือพื้นที่สองหางของโค้ง t ที่ไกลกว่าค่า t ${v.t}`}
+            title={uiT('พีแวลูสองด้าน คือพื้นที่สองหางของโค้ง t ที่ไกลกว่าค่า t {0}', v.t)}
             xDomain={[-4, 4]}
             curves={[{ kind: 't', df: v.df, color: '#0369a1', label: '', step: 1 }]}
             shades={[
@@ -581,7 +580,7 @@ export const AstM3011PValue: React.FC<VisualProps> = ({ caption, step }) => {
               { x: v.t, label: `t = ${v.t}`, color: '#6d28d9', step: 3 },
               { x: -v.t, label: `+${Math.abs(v.t)}`, color: '#6d28d9', dashed: true, step: 3 },
             ]}
-            headLines={[`p = ${f3(v.p)} (สองหางรวมกัน)`]}
+            headLines={[uiT('p = {0} (สองหางรวมกัน)', f3(v.p))]}
             ticks={[-3, -1, 0, 1, 3]}
             step={step}
             data={{ p: v.p }}
@@ -611,12 +610,10 @@ export const AstM3012StatVsPractical: React.FC<VisualProps> = ({ caption, step }
       notes={
         <>
           <p>
-            โค้งคือการกระจายของค่าเฉลี่ย (σ/√n) ภายใต้ H₀ · A (ค่าจากบท): n = 10,000, σ ≈ 0.06 → σ/√n = {f4(v.seA)} mm, ต่าง 0.002 → z = {f2(v.zA)}, p ≈{' '}
-            {f3(v.pA)}
+            {uiT('โค้งคือการกระจายของค่าเฉลี่ย (σ/√n) ภายใต้ H₀ · A (ค่าจากบท): n = 10,000, σ ≈ 0.06 → σ/√n = {0} mm, ต่าง 0.002 → z = {1}, p ≈ {2}', f4(v.seA), f2(v.zA), f3(v.pA))}
           </p>
           <p>
-            B (ข้อมูลตัวอย่างเพื่อการสอน): n = {V11B.n}, ต่าง {V11B.diff} mm → σ/√n = {f4(v.seB)}, z = {f2(v.zB)}, p = {f3(v.pB)} — ต่างมากแต่ไม่มีนัยสำคัญ ·
-            ต้องดู CI ของความต่างเทียบสเปกเสมอ
+            {uiT('B (ข้อมูลตัวอย่างเพื่อการสอน): n = {0}, ต่าง {1} mm → σ/√n = {2}, z = {3}, p = {4} — ต่างมากแต่ไม่มีนัยสำคัญ · ต้องดู CI ของความต่างเทียบสเปกเสมอ', V11B.n, V11B.diff, f4(v.seB), f2(v.zB), f3(v.pB))}
           </p>
         </>
       }
@@ -626,14 +623,14 @@ export const AstM3012StatVsPractical: React.FC<VisualProps> = ({ caption, step }
         render={(w) => (
           <DistributionCurve
             w={w}
-            title="แผง A n หนึ่งหมื่น ความต่างเล็กมากแต่มีนัยสำคัญทางสถิติ"
+            title={uiT('แผง A n หนึ่งหมื่น ความต่างเล็กมากแต่มีนัยสำคัญทางสถิติ')}
             xDomain={[-0.0026, 0.0026]}
             curves={[{ kind: 'normal', mu: 0, sd: v.seA, color: '#0369a1', label: '', step: 1 }]}
-            markers={[{ x: PAGE.practical.diff, label: `ต่าง 0.002 · z ${f2(v.zA)}`, color: '#be123c', step: 2 }]}
-            headLines={['A: n = 10,000 → p ≈ 0.001 (มีนัยสำคัญ)']}
+            markers={[{ x: PAGE.practical.diff, label: uiT('ต่าง 0.002 · z {0}', f2(v.zA)), color: '#be123c', step: 2 }]}
+            headLines={[uiT('A: n = 10,000 → p ≈ 0.001 (มีนัยสำคัญ)')]}
             ticks={[-0.002, 0, 0.002]}
             tickFmt={(t) => t.toFixed(3)}
-            axisLabel="ค่าเฉลี่ยของความต่าง (mm)"
+            axisLabel={uiT('ค่าเฉลี่ยของความต่าง (mm)')}
             plotH={90}
             step={step}
             data={{ z: v.zA, p: v.pA }}
@@ -645,14 +642,14 @@ export const AstM3012StatVsPractical: React.FC<VisualProps> = ({ caption, step }
         render={(w) => (
           <DistributionCurve
             w={w}
-            title="แผง B n ห้าชิ้น ความต่างใหญ่แต่ไม่มีนัยสำคัญทางสถิติ"
+            title={uiT('แผง B n ห้าชิ้น ความต่างใหญ่แต่ไม่มีนัยสำคัญทางสถิติ')}
             xDomain={[-0.09, 0.09]}
             curves={[{ kind: 'normal', mu: 0, sd: v.seB, color: '#0369a1', label: '', step: 1 }]}
-            markers={[{ x: V11B.diff, label: `ต่าง ${V11B.diff} · z ${f2(v.zB)}`, color: '#b45309', step: 3 }]}
-            headLines={[`B: n = ${V11B.n} → p = ${f3(v.pB)} (ไม่มีนัยสำคัญ)`]}
+            markers={[{ x: V11B.diff, label: uiT('ต่าง {0} · z {1}', V11B.diff, f2(v.zB)), color: '#b45309', step: 3 }]}
+            headLines={[uiT('B: n = {0} → p = {1} (ไม่มีนัยสำคัญ)', V11B.n, f3(v.pB))]}
             ticks={[-0.08, 0, 0.08]}
             tickFmt={(t) => t.toFixed(2)}
-            axisLabel="ค่าเฉลี่ยของความต่าง (mm)"
+            axisLabel={uiT('ค่าเฉลี่ยของความต่าง (mm)')}
             plotH={90}
             step={step}
             data={{ z: v.zB, p: v.pB }}
@@ -667,19 +664,19 @@ export const AstM3012StatVsPractical: React.FC<VisualProps> = ({ caption, step }
 export const AstM3013TestRoadmap: React.FC<VisualProps> = ({ caption, step }) => (
   <SvgFigure caption={caption} mode="stacked" teachingData={false} stepCount={4}>
     <FlowDiagram
-      title="แผนผังเลือกการทดสอบ ตรวจ 3 ด่าน assumption ก่อนเลือก t test หรือ ANOVA"
+      title={uiT('แผนผังเลือกการทดสอบ ตรวจ 3 ด่าน assumption ก่อนเลือก t test หรือ ANOVA')}
       step={step}
       nodes={[
-        { title: '① Independence', lines: ['ข้อมูลสุ่มอิสระ ไม่ปนกัน'], tone: 'sky', step: 1 },
-        { title: '② Normality', lines: ['Anderson-Darling p ≥ 0.05', 'n ใหญ่ CLT ช่วยได้'], tone: 'sky', step: 2 },
-        { title: '③ Equal Variance', lines: ["Levene's / F-test p ≥ 0.05", 'ไม่เท่า → Welch'], tone: 'sky', step: 3 },
+        { title: '① Independence', lines: [uiT('ข้อมูลสุ่มอิสระ ไม่ปนกัน')], tone: 'sky', step: 1 },
+        { title: '② Normality', lines: [uiT('Anderson-Darling p ≥ 0.05'), uiT('n ใหญ่ CLT ช่วยได้')], tone: 'sky', step: 2 },
+        { title: '③ Equal Variance', lines: [uiT("Levene's / F-test p ≥ 0.05"), uiT('ไม่เท่า → Welch')], tone: 'sky', step: 3 },
       ]}
-      branchTitle="ผ่านด่านแล้วเลือกการทดสอบ"
+      branchTitle={uiT('ผ่านด่านแล้วเลือกการทดสอบ')}
       branches={[
-        { title: '1 กลุ่ม vs เป้า', lines: ['1-Sample T-Test'], tone: 'emerald', step: 4 },
-        { title: '2 กลุ่มอิสระ', lines: ['2-Sample T-Test', '(Welch ถ้าความแปรปรวนไม่เท่า)'], tone: 'emerald', step: 4 },
-        { title: '3 กลุ่มขึ้นไป', lines: ['ANOVA → Tukey'], tone: 'emerald', step: 4 },
-        { title: 'เบ้มาก (ไม่ Normal)', lines: ['Mann-Whitney / Kruskal-Wallis'], tone: 'amber', step: 4 },
+        { title: uiT('1 กลุ่ม vs เป้า'), lines: ['1-Sample T-Test'], tone: 'emerald', step: 4 },
+        { title: uiT('2 กลุ่มอิสระ'), lines: ['2-Sample T-Test', uiT('(Welch ถ้าความแปรปรวนไม่เท่า)')], tone: 'emerald', step: 4 },
+        { title: uiT('3 กลุ่มขึ้นไป'), lines: ['ANOVA → Tukey'], tone: 'emerald', step: 4 },
+        { title: uiT('เบ้มาก (ไม่ Normal)'), lines: ['Mann-Whitney / Kruskal-Wallis'], tone: 'amber', step: 4 },
       ]}
     />
   </SvgFigure>
@@ -702,8 +699,7 @@ export const AstM3014OneSampleT: React.FC<VisualProps> = ({ caption, step }) => 
       stepCount={3}
       notes={
         <p>
-          โค้ง t (df = {v.df}) · ค่าวิกฤต ±t(0.975, {v.df}) = ±{f3(v.crit)} · t = {v.t} อยู่ในช่วงยอมรับ → Fail to Reject H₀ · หมายเหตุ: คำนวณจากค่าที่ปัดแล้ว
-          (119.50, 1.581) ได้ {f3(v.tFromRounded)} บทใช้ {v.t} จากข้อมูลดิบ
+          {uiT('โค้ง t (df = {0}) · ค่าวิกฤต ±t(0.975, {0}) = ±{1} · t = {2} อยู่ในช่วงยอมรับ → Fail to Reject H₀ · หมายเหตุ: คำนวณจากค่าที่ปัดแล้ว (119.50, 1.581) ได้ {3} บทใช้ {2} จากข้อมูลดิบ', v.df, f3(v.crit), v.t, f3(v.tFromRounded))}
         </p>
       }
     >
@@ -712,19 +708,19 @@ export const AstM3014OneSampleT: React.FC<VisualProps> = ({ caption, step }) => 
         render={(w) => (
           <DistributionCurve
             w={w}
-            title={`โค้ง t องศาอิสระ ${v.df} ค่าวิกฤตบวกลบ ${f3(v.crit)} และค่าสถิติ ${v.t}`}
+            title={uiT('โค้ง t องศาอิสระ {0} ค่าวิกฤตบวกลบ {1} และค่าสถิติ {2}', v.df, f3(v.crit), v.t)}
             xDomain={[-4, 4]}
             curves={[{ kind: 't', df: v.df, color: '#0369a1', label: '', step: 1 }]}
             shades={[
-              { curve: 0, from: -6, to: -v.crit, color: '#e11d48', label: 'ปฏิเสธ', labelX: -3.2, step: 2, id: 'reject-left' },
-              { curve: 0, from: v.crit, to: 6, color: '#e11d48', label: 'ปฏิเสธ', labelX: 3.2, step: 2, id: 'reject-right' },
+              { curve: 0, from: -6, to: -v.crit, color: '#e11d48', label: uiT('ปฏิเสธ'), labelX: -3.2, step: 2, id: 'reject-left' },
+              { curve: 0, from: v.crit, to: 6, color: '#e11d48', label: uiT('ปฏิเสธ'), labelX: 3.2, step: 2, id: 'reject-right' },
             ]}
             markers={[
               { x: -v.crit, label: `−${f3(v.crit)}`, color: '#be123c', dashed: true, step: 2 },
               { x: v.crit, label: `+${f3(v.crit)}`, color: '#be123c', dashed: true, step: 2 },
               { x: v.t, label: `t = ${v.t}`, color: '#047857', step: 3, row: 1 },
             ]}
-            headLines={[`โค้ง t (df = ${v.df})`]}
+            headLines={[uiT('โค้ง t (df = {0})', v.df)]}
             ticks={[-3, -1, 0, 1, 3]}
             step={step}
             data={{ critical: v.crit, t: v.t }}
@@ -749,7 +745,7 @@ export const AstM3015IndependentPaired: React.FC<VisualProps> = ({ caption, step
       stepCount={3}
       notes={
         <p>
-          (ก) ชิ้นงานคนละชุด เทียบค่าเฉลี่ย 2 กลุ่ม: {f2(mean(V14_A))} vs {f2(mean(V14_B))} · (ข) ชิ้นเดิมวัดก่อน/หลัง ใช้ผลต่างรายคู่ dᵢ: d̄ = {f2(mean(d))} — ตัดความต่างระหว่างชิ้นออก
+          {uiT('(ก) ชิ้นงานคนละชุด เทียบค่าเฉลี่ย 2 กลุ่ม: {0} vs {1} · (ข) ชิ้นเดิมวัดก่อน/หลัง ใช้ผลต่างรายคู่ dᵢ: d̄ = {2} — ตัดความต่างระหว่างชิ้นออก', f2(mean(V14_A)), f2(mean(V14_B)), f2(mean(d)))}
         </p>
       }
     >
@@ -762,12 +758,12 @@ export const AstM3015IndependentPaired: React.FC<VisualProps> = ({ caption, step
           const sy = (v: number) => base - ((v - y0) / (y1 - y0)) * (base - top);
           const half = w / 2;
           return (
-            <SvgShell w={w} h={186} title="แผงซ้าย สองกลุ่มอิสระ แผงขวา วัดชิ้นเดิมก่อนและหลังเป็นคู่">
+            <SvgShell w={w} h={186} title={uiT('แผงซ้าย สองกลุ่มอิสระ แผงขวา วัดชิ้นเดิมก่อนและหลังเป็นคู่')}>
               <text x={4} y={14} fontSize={FONT} fontWeight={700} fill="#0f172a">
-                (ก) Independent
+                {uiT('(ก) Independent')}
               </text>
               <text x={half + 4} y={14} fontSize={FONT} fontWeight={700} fill="#0f172a">
-                (ข) Paired
+                {uiT('(ข) Paired')}
               </text>
               <line x1={half} x2={half} y1={top} y2={base + 26} stroke="#cbd5e1" />
               {show(1) &&
@@ -780,7 +776,7 @@ export const AstM3015IndependentPaired: React.FC<VisualProps> = ({ caption, step
                       ))}
                       <line x1={cx - 16} x2={cx + 16} y1={sy(mean(g))} y2={sy(mean(g))} stroke="#0f172a" strokeWidth="2" />
                       <text x={cx} y={base + 18} textAnchor="middle" fontSize={FONT} fill="#334155">
-                        {gi ? 'เครื่อง B' : 'เครื่อง A'}
+                        {uiT(gi ? 'เครื่อง B' : 'เครื่อง A')}
                       </text>
                     </g>
                   );
@@ -800,16 +796,16 @@ export const AstM3015IndependentPaired: React.FC<VisualProps> = ({ caption, step
               {show(2) && (
                 <>
                   <text x={half + half * 0.28} y={base + 18} textAnchor="middle" fontSize={FONT} fill="#334155">
-                    ก่อน
+                    {uiT('ก่อน')}
                   </text>
                   <text x={half + half * 0.74} y={base + 18} textAnchor="middle" fontSize={FONT} fill="#334155">
-                    หลัง
+                    {uiT('หลัง')}
                   </text>
                 </>
               )}
               {show(3) && (
                 <text x={w - 4} y={base + 34} textAnchor="end" fontSize={FONT} fontWeight={700} fill="#b45309">
-                  ผลต่างเฉลี่ย {f2(mean(d))}
+                  {uiT('ผลต่างเฉลี่ย {0}', f2(mean(d)))}
                 </text>
               )}
             </SvgShell>
@@ -858,9 +854,9 @@ export const AstM3016Anova: React.FC<VisualProps> = ({ caption, step }) => {
               const sy = (v: number) => base - ((v - y0) / (y1 - y0)) * (base - top);
               const gx = (i: number) => L + ((i + 0.5) / 4) * (w - L - 10);
               return (
-                <SvgShell w={w} h={214} title="ข้อมูล 4 คาวิตี้ ความแปรปรวนระหว่างกลุ่มเทียบภายในกลุ่ม" data={{ F: a.F }}>
+                <SvgShell w={w} h={214} title={uiT('ข้อมูล 4 คาวิตี้ ความแปรปรวนระหว่างกลุ่มเทียบภายในกลุ่ม')} data={{ F: a.F }}>
                   <text x={4} y={14} fontSize={FONT} fontWeight={700} fill="#0f172a">
-                    ค่าที่วัดได้ (mm) แยก Cavity
+                    {uiT('ค่าที่วัดได้ (mm) แยก Cavity')}
                   </text>
                   {[9.96, 10.0, 10.04, 10.08].map((v) => (
                     <text key={v} x={L - 4} y={sy(v) + 4} textAnchor="end" fontSize={FONT} fill="#334155">
@@ -871,7 +867,7 @@ export const AstM3016Anova: React.FC<VisualProps> = ({ caption, step }) => {
                     <g>
                       <line x1={L} x2={w - 10} y1={sy(a.grand)} y2={sy(a.grand)} stroke="#059669" strokeWidth="1.8" strokeDasharray="6 3" />
                       <text x={w - 4} y={base + 36} textAnchor="end" fontSize={FONT} fontWeight={700} fill="#047857">
-                        - - ค่าเฉลี่ยรวม {f3(a.grand)}
+                        {uiT('- - ค่าเฉลี่ยรวม {0}', f3(a.grand))}
                       </text>
                     </g>
                   )}
@@ -897,11 +893,11 @@ export const AstM3016Anova: React.FC<VisualProps> = ({ caption, step }) => {
         </div>
         {show(4) && (
           <div className="rounded-lg border border-slate-200 bg-slate-50 p-3 text-xs sm:text-sm lg:col-span-4">
-            <div className="mb-1 font-bold text-slate-800">ตาราง ANOVA (คำนวณจากข้อมูลตัวอย่าง)</div>
+            <div className="mb-1 font-bold text-slate-800">{uiT('ตาราง ANOVA (คำนวณจากข้อมูลตัวอย่าง)')}</div>
             <table className="w-full text-center font-mono">
               <thead>
                 <tr className="border-b border-slate-300">
-                  <th className="py-1 text-left">ที่มา</th>
+                  <th className="py-1 text-left">{uiT('ที่มา')}</th>
                   <th>df</th>
                   <th>MS</th>
                 </tr>
@@ -922,9 +918,9 @@ export const AstM3016Anova: React.FC<VisualProps> = ({ caption, step }) => {
             <div className="mt-2 leading-relaxed">
               F = MS<sub>between</sub> / MS<sub>within</sub> = <b>{f2(a.F)}</b>
               <br />
-              p = {f4(a.p)} (ตัวอย่าง) {a.p < 0.05 ? '< 0.05 → มีอย่างน้อย 1 คู่ต่าง' : '≥ 0.05'}
+              {a.p < 0.05 ? uiT('p = {0} (ตัวอย่าง) < 0.05 → มีอย่างน้อย 1 คู่ต่าง', f4(a.p)) : uiT('p = {0} (ตัวอย่าง) ≥ 0.05', f4(a.p))}
               <br />
-              ถ้าทำ t-test 6 คู่: 1 − 0.95⁶ = {(a.familywise * 100).toFixed(1)}%
+              {uiT('ถ้าทำ t-test 6 คู่: 1 − 0.95⁶ = {0}%', (a.familywise * 100).toFixed(1))}
             </div>
           </div>
         )}
@@ -965,9 +961,9 @@ export const AstM3017WorkshopSolution: React.FC<VisualProps> = ({ caption, step 
           const sx = (x: number) => 14 + ((x - x0) / (x1 - x0)) * (w - 28);
           const y = 92;
           return (
-            <SvgShell w={w} h={140} title="ช่วงความเชื่อมั่น 95 เปอร์เซ็นต์ ของผลต่างแรงดึงเครื่อง B ลบ A ไม่คร่อมศูนย์" data={{ lo: v.lo, hi: v.hi, t: v.t }}>
+            <SvgShell w={w} h={140} title={uiT('ช่วงความเชื่อมั่น 95 เปอร์เซ็นต์ ของผลต่างแรงดึงเครื่อง B ลบ A ไม่คร่อมศูนย์')} data={{ lo: v.lo, hi: v.hi, t: v.t }}>
               <text x={4} y={14} fontSize={FONT} fontWeight={700} fill="#0f172a">
-                ผลต่าง MC-B − MC-A (N)
+                {uiT('ผลต่าง MC-B − MC-A (N)')}
               </text>
               <line x1={14} x2={w - 14} y1={y} y2={y} stroke="#64748b" />
               {[0, 2, 4, 6].map((t) => (
@@ -979,7 +975,7 @@ export const AstM3017WorkshopSolution: React.FC<VisualProps> = ({ caption, step 
                 <g>
                   <line x1={sx(0)} x2={sx(0)} y1={26} y2={y} stroke="#64748b" strokeDasharray="4 3" />
                   <text x={sx(0) + 4} y={36} fontSize={FONT} fill="#475569">
-                    0 = ไม่ต่าง
+                    {uiT('0 = ไม่ต่าง')}
                   </text>
                 </g>
               )}
@@ -1010,13 +1006,13 @@ export const AstM3018Bridge: React.FC<VisualProps> = ({ caption, step }) => (
   <SvgFigure caption={caption} teachingData={false} stepCount={5} mode="stacked">
     <div className="[&_svg]:!h-3">
     <FlowDiagram
-      title="แผนที่สรุป Module 3 สี่ขั้นตอน เชื่อมต่อไป Module 4 Process Capability"
+      title={uiT('แผนที่สรุป Module 3 สี่ขั้นตอน เชื่อมต่อไป Module 4 Process Capability')}
       step={step}
       nodes={[
         { title: '1. Sample Strategy', lines: ['Random · Stratified'], tone: 'sky', step: 1 },
-        { title: '2. CI / ME', lines: ['ช่วงความเชื่อมั่น'], tone: 'sky', step: 2 },
+        { title: '2. CI / ME', lines: [uiT('ช่วงความเชื่อมั่น')], tone: 'sky', step: 2 },
         { title: '3. Assumptions + Test', lines: ['H₀/H₁ · p-value'], tone: 'sky', step: 3 },
-        { title: '4. Practical Action', lines: ['เทียบสเปก แล้วลงมือ'], tone: 'amber', step: 4 },
+        { title: '4. Practical Action', lines: [uiT('เทียบสเปก แล้วลงมือ')], tone: 'amber', step: 4 },
         { title: 'Module 4: Process Capability', lines: ['Cp · Cpk · Pp · Ppk'], tone: 'emerald', step: 5 },
       ]}
     />
@@ -1061,35 +1057,35 @@ export const M3019_NONPARAMETRIC: [string, string][] = [
 ];
 const RmRow: React.FC<{ when: string; test: string; tone: 'p' | 'n' }> = ({ when, test, tone }) => (
   <li className="flex items-baseline justify-between gap-2 rounded-md border px-2 py-1 text-xs sm:text-sm" style={{ borderColor: tone === 'p' ? '#7dd3fc' : '#fcd34d', background: tone === 'p' ? '#f0f9ff' : '#fffbeb' }}>
-    <span className="text-slate-700">{when}</span>
+    <span className="text-slate-700">{uiT(when)}</span>
     <span className="shrink-0 font-bold text-slate-900">→ {test}</span>
   </li>
 );
 export const AstM3019TestRoadmap: React.FC<VisualProps> = ({ caption }) => (
   <SvgFigure caption={caption} teachingData={false} mode="stacked">
-    <div role="group" aria-label="แผนผังเลือกการทดสอบทางสถิติ: กิ่งเปรียบเทียบความแตกต่าง และกิ่งหาความสัมพันธ์" data-roadmap="m3-019" className="space-y-2">
-      <div className="rounded-lg bg-white px-3 py-1.5 text-center text-sm font-bold text-slate-900">1. วัตถุประสงค์การวิเคราะห์</div>
+    <div role="group" aria-label={uiT('แผนผังเลือกการทดสอบทางสถิติ: กิ่งเปรียบเทียบความแตกต่าง และกิ่งหาความสัมพันธ์')} data-roadmap="m3-019" className="space-y-2">
+      <div className="rounded-lg bg-white px-3 py-1.5 text-center text-sm font-bold text-slate-900">{uiT('1. วัตถุประสงค์การวิเคราะห์')}</div>
       <div className="grid gap-3 md:grid-cols-2">
         <section className="space-y-2 rounded-lg border border-sky-300 bg-white p-2.5" data-branch="compare">
-          <h4 className="text-sm font-bold text-sky-800">เปรียบเทียบความแตกต่าง / ค่าเฉลี่ย</h4>
-          <div className="text-xs font-bold text-slate-700 sm:text-sm">2. ชนิดข้อมูล</div>
+          <h4 className="text-sm font-bold text-sky-800">{uiT('เปรียบเทียบความแตกต่าง / ค่าเฉลี่ย')}</h4>
+          <div className="text-xs font-bold text-slate-700 sm:text-sm">{uiT('2. ชนิดข้อมูล')}</div>
           <div className="rounded-md border border-violet-300 bg-violet-50 px-2 py-1 text-xs sm:text-sm">
-            <b>Categorical</b> → <b>Chi-square Test</b> <span className="text-slate-600">(ตัวอย่างน้อย → Fisher&apos;s Exact)</span>
+            <b>Categorical</b> → <b>Chi-square Test</b> <span className="text-slate-600">{uiT("(ตัวอย่างน้อย → Fisher's Exact)")}</span>
           </div>
           <div className="rounded-md border border-emerald-300 bg-emerald-50 px-2 py-1 text-xs sm:text-sm">
-            <b>Continuous</b> → 3. แจกแจงปกติไหม? <span className="text-slate-600">(Shapiro-Wilk / KS)</span>
+            <b>Continuous</b> {uiT('→ 3. แจกแจงปกติไหม?')} <span className="text-slate-600">(Shapiro-Wilk / KS)</span>
           </div>
           <div>
-            <div className="mb-1 text-xs font-bold text-sky-800 sm:text-sm">ปกติ → Parametric</div>
+            <div className="mb-1 text-xs font-bold text-sky-800 sm:text-sm">{uiT('ปกติ → Parametric')}</div>
             <ul className="space-y-1">{M3019_PARAMETRIC.map(([w, t]) => <RmRow key={t} when={w} test={t} tone="p" />)}</ul>
           </div>
           <div>
-            <div className="mb-1 text-xs font-bold text-amber-800 sm:text-sm">ไม่ปกติ → Non-parametric</div>
+            <div className="mb-1 text-xs font-bold text-amber-800 sm:text-sm">{uiT('ไม่ปกติ → Non-parametric')}</div>
             <ul className="space-y-1">{M3019_NONPARAMETRIC.map(([w, t]) => <RmRow key={t} when={w} test={t} tone="n" />)}</ul>
           </div>
         </section>
         <section className="space-y-2 rounded-lg border border-emerald-300 bg-white p-2.5" data-branch="relate">
-          <h4 className="text-sm font-bold text-emerald-800">หาความสัมพันธ์ / ทำนายผล</h4>
+          <h4 className="text-sm font-bold text-emerald-800">{uiT('หาความสัมพันธ์ / ทำนายผล')}</h4>
           <ul className="space-y-1">
             <RmRow when="ข้อมูลแจกแจงปกติ" test="Pearson Correlation (r)" tone="p" />
             <RmRow when="ไม่ปกติ / เชิงอันดับ" test="Spearman's Rank Correlation" tone="n" />
@@ -1098,8 +1094,8 @@ export const AstM3019TestRoadmap: React.FC<VisualProps> = ({ caption }) => (
           </ul>
         </section>
       </div>
-      <p className="rounded-md bg-amber-50 px-2 py-1 text-xs text-amber-900 sm:text-sm">2 กลุ่มที่ความแปรปรวนต่างกัน ใช้ Welch t-test (ตรวจด้วย Levene&apos;s Test)</p>
-      <p className="text-xs font-semibold text-slate-600 sm:text-sm" data-source>ที่มา: statistical_roadmap.png (Statistical_Handbook)</p>
+      <p className="rounded-md bg-amber-50 px-2 py-1 text-xs text-amber-900 sm:text-sm">{uiT("2 กลุ่มที่ความแปรปรวนต่างกัน ใช้ Welch t-test (ตรวจด้วย Levene's Test)")}</p>
+      <p className="text-xs font-semibold text-slate-600 sm:text-sm" data-source>{uiT('ที่มา: statistical_roadmap.png (Statistical_Handbook)')}</p>
     </div>
   </SvgFigure>
 );

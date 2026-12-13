@@ -1,4 +1,5 @@
 import React, { useMemo, useState } from 'react';
+import { uiT } from '../../lib/uiI18n';
 import abCsv from '../../../../modules/module-03/data/workshop_m3_machine_a_vs_b.csv?raw';
 import { fCdf, normCdf, normInv, normPdf, seeded, tCdf, tInv } from '../visuals/kit/stats';
 import { ChoiceDrill, PassBadge, SimFrame, SimPair, fx, mean, parseCsvRows, quantile, sampleSd, saveLessonScore } from '../visuals/kit/simCore';
@@ -100,18 +101,18 @@ const STRATEGY_ITEMS: ChoiceItem[] = [
 export const StrategyMatcher: React.FC = () => {
   const [done, setDone] = useState(false);
   return (
-    <SimFrame name="M3L1-S04" title="Strategy Matcher — เลือกวิธีสุ่มให้ตรงสถานการณ์หน้างาน">
-      <p className="text-sm text-slate-700">จับคู่ 5 สถานการณ์กับวิธีสุ่ม 1 ใน 5 แบบ · ผ่านเกณฑ์ 4/5 ข้อ</p>
+    <SimFrame name="M3L1-S04" title={uiT('Strategy Matcher — เลือกวิธีสุ่มให้ตรงสถานการณ์หน้างาน')}>
+      <p className="text-sm text-slate-700">{uiT('จับคู่ 5 สถานการณ์กับวิธีสุ่ม 1 ใน 5 แบบ · ผ่านเกณฑ์ 4/5 ข้อ')}</p>
       <ChoiceDrill
         name="strategy"
-        items={STRATEGY_ITEMS}
+        items={STRATEGY_ITEMS.map((it) => ({ ...it, prompt: uiT(String(it.prompt)), rationale: uiT(String(it.rationale)) }))}
         passAt={4}
         onPass={() => {
           saveLessonScore('M3', 'L1', 10);
           setDone(true);
         }}
       />
-      <PassBadge done={done} text="ตอบถูก ≥ 4/5 เพื่อบันทึกคะแนนบทที่ 1" />
+      <PassBadge done={done} text={uiT('ตอบถูก ≥ 4/5 เพื่อบันทึกคะแนนบทที่ 1')} />
     </SimFrame>
   );
 };
@@ -129,7 +130,7 @@ const CiBars: React.FC<{ w: number; rows: ReturnType<typeof ciRound> }> = ({ w, 
   const h = top + rows.length * RH + 24;
   return (
     <svg viewBox={`0 0 ${w} ${h}`} className="block h-auto w-full" role="img" data-hits={rows.filter((r) => r.hit).length}>
-      <title>ช่วงความเชื่อมั่น 20 ช่วงจากการสุ่มซ้ำ เทียบกับค่า μ จริง 100.000</title>
+      <title>{uiT('ช่วงความเชื่อมั่น 20 ช่วงจากการสุ่มซ้ำ เทียบกับค่า μ จริง 100.000')}</title>
       <line x1={sx(CI_MU)} x2={sx(CI_MU)} y1={top - 6} y2={h - 22} stroke="#0f172a" strokeWidth="1.2" strokeDasharray="4 3" />
       <text x={sx(CI_MU)} y={15} textAnchor="middle" fontSize={11} fontWeight={700} fill="#0f172a">
         μ = {fx(CI_MU, 3)}
@@ -181,51 +182,51 @@ export const CiCaptureExplorer: React.FC = () => {
   };
   const hits = run ? run.rows.filter((r) => r.hit).length : 0;
   return (
-    <SimFrame name="M3L2-S04" title="CI Capture Explorer — ช่วงความเชื่อมั่นจับ μ จริงได้กี่ครั้ง">
+    <SimFrame name="M3L2-S04" title={uiT('CI Capture Explorer — ช่วงความเชื่อมั่นจับ μ จริงได้กี่ครั้ง')}>
       <p className="text-sm text-slate-700">
-        ค่าเฉลี่ยจริงของกระบวนการ (ตั้งไว้คงที่): <b>μ = {fx(CI_MU, 3)}</b> · ช่วงแต่ละเส้น = x̄ ± t(α/2, n−1)·s/√n
+        {uiT('ค่าเฉลี่ยจริงของกระบวนการ (ตั้งไว้คงที่):')} <b>μ = {fx(CI_MU, 3)}</b> · {uiT('ช่วงแต่ละเส้น = x̄ ± t(α/2, n−1)·s/√n')}
       </p>
       <div className="grid gap-3 sm:grid-cols-3">
         <fieldset className="rounded-lg border border-slate-200 bg-white p-2.5">
-          <legend className="px-1 text-xs font-bold text-slate-700">ระดับความเชื่อมั่น</legend>
-          <div role="radiogroup" aria-label="เลือกระดับความเชื่อมั่น" className="flex gap-1.5">
+          <legend className="px-1 text-xs font-bold text-slate-700">{uiT('ระดับความเชื่อมั่น')}</legend>
+          <div role="radiogroup" aria-label={uiT('เลือกระดับความเชื่อมั่น')} className="flex gap-1.5">
             {[0.9, 0.95, 0.99].map((c) => (
-              <button key={c} type="button" role="radio" aria-checked={conf === c} aria-label={`ความเชื่อมั่น ${c * 100}%`} onClick={() => setConf(c)} className={`flex-1 rounded-md border px-2 py-1 text-sm font-bold ${conf === c ? 'border-sky-300 bg-sky-700 text-white' : 'border-slate-300 bg-slate-50 text-slate-800'}`}>
+              <button key={c} type="button" role="radio" aria-checked={conf === c} aria-label={uiT('ความเชื่อมั่น {0}%', c * 100)} onClick={() => setConf(c)} className={`flex-1 rounded-md border px-2 py-1 text-sm font-bold ${conf === c ? 'border-sky-300 bg-sky-700 text-white' : 'border-slate-300 bg-slate-50 text-slate-800'}`}>
                 {Math.round(c * 100)}%
               </button>
             ))}
           </div>
         </fieldset>
         <label className="rounded-lg border border-slate-200 bg-white p-2.5 text-xs font-bold text-slate-700">
-          ขนาดตัวอย่าง n = <span className="text-sky-800">{n}</span>
-          <input type="range" min={5} max={100} step={1} value={n} onChange={(e) => setN(Number(e.target.value))} aria-label="ขนาดตัวอย่าง n ตั้งแต่ 5 ถึง 100" className="mt-1 w-full" />
+          {uiT('ขนาดตัวอย่าง n =')} <span className="text-sky-800">{n}</span>
+          <input type="range" min={5} max={100} step={1} value={n} onChange={(e) => setN(Number(e.target.value))} aria-label={uiT('ขนาดตัวอย่าง n ตั้งแต่ 5 ถึง 100')} className="mt-1 w-full" />
         </label>
         <label className="rounded-lg border border-slate-200 bg-white p-2.5 text-xs font-bold text-slate-700">
-          ส่วนเบี่ยงเบนมาตรฐาน s = <span className="text-sky-800">{fx(s, 1)}</span>
-          <input type="range" min={0.5} max={5} step={0.1} value={s} onChange={(e) => setS(Number(e.target.value))} aria-label="ส่วนเบี่ยงเบนมาตรฐาน s ตั้งแต่ 0.5 ถึง 5.0" className="mt-1 w-full" />
+          {uiT('ส่วนเบี่ยงเบนมาตรฐาน s =')} <span className="text-sky-800">{fx(s, 1)}</span>
+          <input type="range" min={0.5} max={5} step={0.1} value={s} onChange={(e) => setS(Number(e.target.value))} aria-label={uiT('ส่วนเบี่ยงเบนมาตรฐาน s ตั้งแต่ 0.5 ถึง 5.0')} className="mt-1 w-full" />
         </label>
       </div>
       <div className="flex flex-wrap items-center gap-2 text-sm">
-        <button type="button" onClick={simulate} aria-label="จำลองการสุ่มซ้ำ 20 ชุด" className="rounded-lg bg-sky-700 px-3.5 py-1.5 font-bold text-white shadow-sm hover:bg-sky-700">
+        <button type="button" onClick={simulate} aria-label={uiT('จำลองการสุ่มซ้ำ 20 ชุด')} className="rounded-lg bg-sky-700 px-3.5 py-1.5 font-bold text-white shadow-sm hover:bg-sky-700">
           Simulate 20 Repeated Samples
         </button>
         <span className="text-slate-700" data-tcrit={t}>
-          t({fx(1 - (1 - conf) / 2, 3)}, df {n - 1}) = <b>{fx(t, 3)}</b> · ครึ่งความกว้างโดยประมาณ ±{fx((t * s) / Math.sqrt(n), 3)}
+          {uiT('t({0}, df {1}) = {2} · ครึ่งความกว้างโดยประมาณ ±{3}', fx(1 - (1 - conf) / 2, 3), n - 1, fx(t, 3), fx((t * s) / Math.sqrt(n), 3))}
         </span>
       </div>
       {run && (
         <div className="rounded-lg border border-slate-200 bg-white p-2.5">
           <div className="mb-1 flex flex-wrap items-center justify-between gap-2 text-sm">
-            <span className="rounded bg-amber-100 px-2 py-0.5 text-xs font-bold text-amber-900">ตัวอย่างการจำลอง 1 รอบ (รอบที่ {round}, seed {run.seed})</span>
+            <span className="rounded bg-amber-100 px-2 py-0.5 text-xs font-bold text-amber-900">{uiT('ตัวอย่างการจำลอง 1 รอบ (รอบที่ {0}, seed {1})', round, run.seed)}</span>
             <span aria-live="polite" data-hits={hits} className="font-bold text-slate-900">
-              ครอบ {hits}/20 · ความเชื่อมั่น {Math.round(run.conf * 100)}% · n = {run.n} · s = {fx(run.s, 1)}
+              {uiT('ครอบ {0}/20 · ความเชื่อมั่น {1}% · n = {2} · s = {3}', hits, Math.round(run.conf * 100), run.n, fx(run.s, 1))}
             </span>
           </div>
           <SimPair render={(w) => <CiBars w={w} rows={run.rows} />} />
-          <p className="mt-1 text-xs text-slate-600">✓ สีเขียว = ช่วงครอบ μ · ✕ สีแดง = ช่วงพลาด μ · จำนวนครอบในแต่ละรอบเปลี่ยนได้ตามโชค แต่เฉลี่ยระยะยาวใกล้ระดับความเชื่อมั่น</p>
+          <p className="mt-1 text-xs text-slate-600">{uiT('✓ สีเขียว = ช่วงครอบ μ · ✕ สีแดง = ช่วงพลาด μ · จำนวนครอบในแต่ละรอบเปลี่ยนได้ตามโชค แต่เฉลี่ยระยะยาวใกล้ระดับความเชื่อมั่น')}</p>
         </div>
       )}
-      <PassBadge done={done} text={`กดจำลองอย่างน้อย 1 ครั้ง และลอง ≥ 2 ระดับความเชื่อมั่น (ลองแล้ว ${tried.length} ระดับ)`} />
+      <PassBadge done={done} text={uiT('กดจำลองอย่างน้อย 1 ครั้ง และลอง ≥ 2 ระดับความเชื่อมั่น (ลองแล้ว {0} ระดับ)', tried.length)} />
     </SimFrame>
   );
 };
@@ -250,7 +251,7 @@ const PowerPlot: React.FC<{ w: number; alpha: number; delta: number; n: number }
   };
   return (
     <svg viewBox={`0 0 ${w} ${h}`} className="block h-auto w-full" role="img">
-      <title>โค้ง H₀ และ H₁ พร้อมพื้นที่ α β และ Power</title>
+      <title>{uiT('โค้ง H₀ และ H₁ พร้อมพื้นที่ α β และ Power')}</title>
       <path d={path(delta, -crit, crit, true)} fill="#f97316" fillOpacity={0.45} data-area="beta" />
       <path d={path(delta, crit, hi, true)} fill="#10b981" fillOpacity={0.35} data-area="power" />
       <path d={path(delta, lo, -crit, true)} fill="#10b981" fillOpacity={0.35} />
@@ -297,70 +298,70 @@ export const PowerVisualizer: React.FC = () => {
     }
   };
   return (
-    <SimFrame name="M3L3-S06" title="Alpha–Beta–Power Visualizer (การทดสอบสองทาง)">
+    <SimFrame name="M3L3-S06" title={uiT('Alpha–Beta–Power Visualizer (การทดสอบสองทาง)')}>
       <p className="min-w-0 border-l-4 border-sky-600 bg-sky-50 px-3 py-1.5 text-xs text-sky-900 sm:text-sm" data-howto>
-        เลื่อนสไลเดอร์ 3 ตัวข้างล่าง แล้วดูพื้นที่สีขยับทันที: แดง = α · ส้ม = β · เขียว = Power
+        {uiT('เลื่อนสไลเดอร์ 3 ตัวข้างล่าง แล้วดูพื้นที่สีขยับทันที: แดง = α · ส้ม = β · เขียว = Power')}
       </p>
       <div className="grid gap-3 sm:grid-cols-3">
         <label className="rounded-lg border border-slate-200 bg-white p-2.5 text-xs font-bold text-slate-700">
           α = <span className="text-rose-700">{fx(alpha, 2)}</span>
-          <input type="range" min={0.01} max={0.1} step={0.01} value={alpha} onChange={(e) => setAlpha(Number(e.target.value))} aria-label="ระดับนัยสำคัญ α ตั้งแต่ 0.01 ถึง 0.10" className="mt-1 w-full" />
+          <input type="range" min={0.01} max={0.1} step={0.01} value={alpha} onChange={(e) => setAlpha(Number(e.target.value))} aria-label={uiT('ระดับนัยสำคัญ α ตั้งแต่ 0.01 ถึง 0.10')} className="mt-1 w-full" />
         </label>
         <label className="rounded-lg border border-slate-200 bg-white p-2.5 text-xs font-bold text-slate-700">
-          Δ (หน่วย σ) = <span className="text-sky-800">{fx(delta, 1)}</span>
-          <input type="range" min={0.2} max={2} step={0.1} value={delta} onChange={(e) => setDelta(Number(e.target.value))} aria-label="ขนาดผลต่าง Δ ในหน่วย σ ตั้งแต่ 0.2 ถึง 2.0" className="mt-1 w-full" />
+          {uiT('Δ (หน่วย σ) =')} <span className="text-sky-800">{fx(delta, 1)}</span>
+          <input type="range" min={0.2} max={2} step={0.1} value={delta} onChange={(e) => setDelta(Number(e.target.value))} aria-label={uiT('ขนาดผลต่าง Δ ในหน่วย σ ตั้งแต่ 0.2 ถึง 2.0')} className="mt-1 w-full" />
         </label>
         <label className="rounded-lg border border-slate-200 bg-white p-2.5 text-xs font-bold text-slate-700">
           n = <span className="text-sky-800">{n}</span>
-          <input type="range" min={5} max={100} step={1} value={n} onChange={(e) => onN(Number(e.target.value))} aria-label="ขนาดตัวอย่าง n ตั้งแต่ 5 ถึง 100" className="mt-1 w-full" />
+          <input type="range" min={5} max={100} step={1} value={n} onChange={(e) => onN(Number(e.target.value))} aria-label={uiT('ขนาดตัวอย่าง n ตั้งแต่ 5 ถึง 100')} className="mt-1 w-full" />
         </label>
       </div>
       <div className="rounded-lg border border-slate-200 bg-white p-2.5">
         <SimPair render={(w) => <PowerPlot w={w} alpha={alpha} delta={delta} n={n} />} />
         <div aria-live="polite" className="mt-1 grid grid-cols-3 gap-2 text-center text-xs sm:text-sm" data-power={r.power} data-beta={r.beta}>
           <div className="rounded bg-rose-50 px-1 py-1 text-rose-900">
-            α (แดง) <b>{fx(alpha * 100, 0)}%</b>
+            {uiT('α (แดง)')} <b>{fx(alpha * 100, 0)}%</b>
           </div>
           <div className="rounded bg-orange-50 px-1 py-1 text-orange-900">
-            β (ส้ม) <b>{fx(r.beta * 100, 1)}%</b>
+            {uiT('β (ส้ม)')} <b>{fx(r.beta * 100, 1)}%</b>
           </div>
           <div className="rounded bg-emerald-50 px-1 py-1 text-emerald-900">
-            Power (เขียว) <b>{fx(r.power * 100, 1)}%</b>
+            {uiT('Power (เขียว)')} <b>{fx(r.power * 100, 1)}%</b>
           </div>
         </div>
         <p className="mt-1 text-xs text-slate-600">
-          แกนนอน = ค่าเฉลี่ยตัวอย่างในหน่วย σ · ค่าวิกฤต ±z(1−α/2)/√n = ±{fx(r.crit, 3)} · ใช้ z (ประมาณแบบรู้ σ) · β = พื้นที่ใต้ H₁ ระหว่างค่าวิกฤต
+          {uiT('แกนนอน = ค่าเฉลี่ยตัวอย่างในหน่วย σ · ค่าวิกฤต ±z(1−α/2)/√n = ±{0} · ใช้ z (ประมาณแบบรู้ σ) · β = พื้นที่ใต้ H₁ ระหว่างค่าวิกฤต', fx(r.crit, 3))}
         </p>
       </div>
       <section className="min-w-0 space-y-2 rounded-lg border border-sky-200 bg-white p-3 text-xs leading-relaxed text-slate-800 sm:text-sm" data-explainer>
-        <h5 className="text-sm font-bold text-sky-900 sm:text-base">อ่านกราฟนี้อย่างไร (สำหรับผู้เริ่มต้น)</h5>
-        <p>เรามีข้อมูลตัวอย่างชุดหนึ่ง แล้วต้องตัดสินว่า "ความต่างที่สงสัยมีจริง หรือเป็นแค่ความผันแปรปกติ" — นี่คือหัวใจของ Hypothesis Test</p>
+        <h5 className="text-sm font-bold text-sky-900 sm:text-base">{uiT('อ่านกราฟนี้อย่างไร (สำหรับผู้เริ่มต้น)')}</h5>
+        <p>{uiT('เรามีข้อมูลตัวอย่างชุดหนึ่ง แล้วต้องตัดสินว่า "ความต่างที่สงสัยมีจริง หรือเป็นแค่ความผันแปรปกติ" — นี่คือหัวใจของ Hypothesis Test')}</p>
         <ol className="list-decimal space-y-1 pl-5" data-explainer-list>
-          <li>เส้นโค้งซ้าย (H₀: 0) = สมมติฐานว่า "ยังไม่มีอะไรเปลี่ยน" · เส้นโค้งขวา (H₁: Δ) = สมมติฐานว่า "มีความต่างจริง Δ หน่วย σ"</li>
-          <li>เส้นประแดง = ค่าวิกฤต — ถ้าค่าเฉลี่ยตัวอย่างตกนอกเส้นนี้ เราฟันธงว่า "มีนัยสำคัญ"</li>
-          <li>แดง (α) = ระดับนัยสำคัญที่ยอมรับได้: โอกาสฟันธงว่า "มีของ" ทั้งที่จริงไม่มี = เตือนผิด (False Alarm)</li>
-          <li>ส้ม (β) = มีของจริงแต่ตรวจไม่เจอ = พลาดของจริง (พื้นที่ใต้ H₁ ระหว่างค่าวิกฤต)</li>
-          <li>เขียว (Power = 1−β) = พื้นที่ใต้ H₁ ที่ตกนอกค่าวิกฤตทั้งสองข้าง = จับของจริงได้ — เป้า ≥ 80%</li>
+          <li>{uiT('เส้นโค้งซ้าย (H₀: 0) = สมมติฐานว่า "ยังไม่มีอะไรเปลี่ยน" · เส้นโค้งขวา (H₁: Δ) = สมมติฐานว่า "มีความต่างจริง Δ หน่วย σ"')}</li>
+          <li>{uiT('เส้นประแดง = ค่าวิกฤต — ถ้าค่าเฉลี่ยตัวอย่างตกนอกเส้นนี้ เราฟันธงว่า "มีนัยสำคัญ"')}</li>
+          <li>{uiT('แดง (α) = ระดับนัยสำคัญที่ยอมรับได้: โอกาสฟันธงว่า "มีของ" ทั้งที่จริงไม่มี = เตือนผิด (False Alarm)')}</li>
+          <li>{uiT('ส้ม (β) = มีของจริงแต่ตรวจไม่เจอ = พลาดของจริง (พื้นที่ใต้ H₁ ระหว่างค่าวิกฤต)')}</li>
+          <li>{uiT('เขียว (Power = 1−β) = พื้นที่ใต้ H₁ ที่ตกนอกค่าวิกฤตทั้งสองข้าง = จับของจริงได้ — เป้า ≥ 80%')}</li>
         </ol>
         <div className="min-w-0 space-y-1 rounded-md bg-amber-50 p-2 text-amber-950" aria-live="polite" data-live-example>
           <p>
-            ตอนนี้ α = {fx(alpha * 100, 0)}%, Δ = {fx(delta, 1)}σ, n = {n} → β = {fx(r.beta * 100, 1)}%, Power = {fx(r.power * 100, 1)}%
+            {uiT('ตอนนี้ α = {0}%, Δ = {1}σ, n = {2} → β = {3}%, Power = {4}%', fx(alpha * 100, 0), fx(delta, 1), n, fx(r.beta * 100, 1), fx(r.power * 100, 1))}
           </p>
           <p>
-            ถ้ามีของจริงขนาด {fx(delta, 1)}σ และตรวจซ้ำ 100 ครั้ง → จับได้ประมาณ {Math.round(r.power * 100)} ครั้ง พลาดประมาณ {Math.round(r.beta * 100)} ครั้ง · ถ้าไม่มีของจริงเลย → ฟันธงผิด (เตือนผิด) ประมาณ {Math.round(alpha * 100)} ครั้ง จาก 100
+            {uiT('ถ้ามีของจริงขนาด {0}σ และตรวจซ้ำ 100 ครั้ง → จับได้ประมาณ {1} ครั้ง พลาดประมาณ {2} ครั้ง · ถ้าไม่มีของจริงเลย → ฟันธงผิด (เตือนผิด) ประมาณ {3} ครั้ง จาก 100', fx(delta, 1), Math.round(r.power * 100), Math.round(r.beta * 100), Math.round(alpha * 100))}
           </p>
         </div>
-        <div className="font-bold text-sky-900">ลองทำ 3 อย่าง</div>
+        <div className="font-bold text-sky-900">{uiT('ลองทำ 3 อย่าง')}</div>
         <ol className="list-decimal space-y-1 pl-5" data-try-list>
-          <li>ลาก α ลงเป็น 0.01 → แดงเล็กลง แต่ส้มใหญ่ขึ้น = พลาดของจริงมากขึ้น</li>
-          <li>ลาก Δ ขึ้น → โค้งขวาถอยห่างจาก H₀ → Power สูงขึ้น (ของต่างกันชัด = จับง่าย)</li>
-          <li>ลาก n ขึ้น → โค้งแคบลงทั้งสอง → β ลด และ Power เพิ่ม โดย α คงเดิม</li>
+          <li>{uiT('ลาก α ลงเป็น 0.01 → แดงเล็กลง แต่ส้มใหญ่ขึ้น = พลาดของจริงมากขึ้น')}</li>
+          <li>{uiT('ลาก Δ ขึ้น → โค้งขวาถอยห่างจาก H₀ → Power สูงขึ้น (ของต่างกันชัด = จับง่าย)')}</li>
+          <li>{uiT('ลาก n ขึ้น → โค้งแคบลงทั้งสอง → β ลด และ Power เพิ่ม โดย α คงเดิม')}</li>
         </ol>
-        <p className="text-slate-700">ตัวอย่างจากสูตร: α = 0.05, Δ = 0.5σ → n = 10 ได้ Power 35.3% · n = 30 ได้ 78.2% · n = 64 ได้ 97.9%</p>
+        <p className="text-slate-700">{uiT('ตัวอย่างจากสูตร: α = 0.05, Δ = 0.5σ → n = 10 ได้ Power 35.3% · n = 30 ได้ 78.2% · n = 64 ได้ 97.9%')}</p>
       </section>
       <PassBadge
         done={done}
-        text="ภารกิจบทนี้: เพิ่ม n จนได้ Power ≥ 80% → รับ 10 คะแนนกิจกรรม (ไม่ใช่ข้อสอบ)"
+        text={uiT('ภารกิจบทนี้: เพิ่ม n จนได้ Power ≥ 80% → รับ 10 คะแนนกิจกรรม (ไม่ใช่ข้อสอบ)')}
         doneText="✓ ภารกิจบทนี้สำเร็จ — ได้ 10 คะแนนกิจกรรมแล้ว"
       />
     </SimFrame>
@@ -383,18 +384,18 @@ const TEST_ITEMS: ChoiceItem[] = [
 export const TestSelectionWizard: React.FC = () => {
   const [done, setDone] = useState(false);
   return (
-    <SimFrame name="M3L4-S05" title="Test Selection Wizard — เลือกการทดสอบให้ตรงโจทย์">
-      <p className="text-sm text-slate-700">6 สถานการณ์จากโรงงาน · ผ่านเกณฑ์ 5/6 ข้อ</p>
+    <SimFrame name="M3L4-S05" title={uiT('Test Selection Wizard — เลือกการทดสอบให้ตรงโจทย์')}>
+      <p className="text-sm text-slate-700">{uiT('6 สถานการณ์จากโรงงาน · ผ่านเกณฑ์ 5/6 ข้อ')}</p>
       <ChoiceDrill
         name="tests"
-        items={TEST_ITEMS}
+        items={TEST_ITEMS.map((it) => ({ ...it, prompt: uiT(String(it.prompt)), rationale: uiT(String(it.rationale)) }))}
         passAt={5}
         onPass={() => {
           saveLessonScore('M3', 'L4', 10);
           setDone(true);
         }}
       />
-      <PassBadge done={done} text="ตอบถูก ≥ 5/6 เพื่อบันทึกคะแนนบทที่ 4" />
+      <PassBadge done={done} text={uiT('ตอบถูก ≥ 5/6 เพื่อบันทึกคะแนนบทที่ 4')} />
     </SimFrame>
   );
 };
@@ -415,10 +416,10 @@ const AbPlot: React.FC<{ w: number; st: Ab }> = ({ w, st }) => {
   const ticks = Array.from({ length: hi - lo + 1 }, (_, i) => lo + i).filter((v) => v % 2 === 0);
   return (
     <svg viewBox={`0 0 ${w} ${h}`} className="block h-auto w-full" role="img">
-      <title>Box plot และ 95% CI ของแรงดึง MC-A เทียบ MC-B พร้อมเส้นเป้า 120 N</title>
+      <title>{uiT('Box plot และ 95% CI ของแรงดึง MC-A เทียบ MC-B พร้อมเส้นเป้า 120 N')}</title>
       <line x1={sx(st.TARGET)} x2={sx(st.TARGET)} y1={18} y2={h - 22} stroke="#7c3aed" strokeDasharray="4 3" strokeWidth="1.3" />
       <text x={sx(st.TARGET)} y={14} textAnchor="middle" fontSize={11} fontWeight={700} fill="#6d28d9">
-        เป้า {fx(st.TARGET, 1)}
+        {uiT('เป้า {0}', fx(st.TARGET, 1))}
       </text>
       {groups.map((g, k) => {
         const y = 24 + k * rowH;
@@ -466,51 +467,51 @@ export const HypothesisTestLab: React.FC = () => {
   const items: ChoiceItem[] = [
     {
       id: 'q1',
-      prompt: `${fx(st.TARGET, 1)} N อยู่ใน 95% CI ของ MC-A ไหม และสรุป 1-Sample t อย่างไร`,
-      options: ['อยู่ใน CI → ไม่ปฏิเสธ H₀ (fail to reject)', 'อยู่นอก CI → ปฏิเสธ H₀'],
-      answer: inCi ? 'อยู่ใน CI → ไม่ปฏิเสธ H₀ (fail to reject)' : 'อยู่นอก CI → ปฏิเสธ H₀',
-      rationale: `CI ของ MC-A = [${fx(st.A.ci.lo, 3)}, ${fx(st.A.ci.hi, 3)}] · t = ${fx(st.t1, 3)}, p = ${pText(st.p1)}`,
+      prompt: uiT('{0} N อยู่ใน 95% CI ของ MC-A ไหม และสรุป 1-Sample t อย่างไร', fx(st.TARGET, 1)),
+      options: [uiT('อยู่ใน CI → ไม่ปฏิเสธ H₀ (fail to reject)'), uiT('อยู่นอก CI → ปฏิเสธ H₀')],
+      answer: uiT(inCi ? 'อยู่ใน CI → ไม่ปฏิเสธ H₀ (fail to reject)' : 'อยู่นอก CI → ปฏิเสธ H₀'),
+      rationale: uiT('CI ของ MC-A = [{0}, {1}] · t = {2}, p = {3}', fx(st.A.ci.lo, 3), fx(st.A.ci.hi, 3), fx(st.t1, 3), pText(st.p1)),
     },
     {
       id: 'q2',
-      prompt: 'F-test สรุปเรื่องความแปรปรวนของสองเครื่องว่าอย่างไร',
-      options: ['ความแปรปรวนไม่ต่างกัน (ใช้ pooled SD ได้)', 'ความแปรปรวนต่างกันชัดเจน'],
-      answer: varsDiffer ? 'ความแปรปรวนต่างกันชัดเจน' : 'ความแปรปรวนไม่ต่างกัน (ใช้ pooled SD ได้)',
+      prompt: uiT('F-test สรุปเรื่องความแปรปรวนของสองเครื่องว่าอย่างไร'),
+      options: [uiT('ความแปรปรวนไม่ต่างกัน (ใช้ pooled SD ได้)'), uiT('ความแปรปรวนต่างกันชัดเจน')],
+      answer: uiT(varsDiffer ? 'ความแปรปรวนต่างกันชัดเจน' : 'ความแปรปรวนไม่ต่างกัน (ใช้ pooled SD ได้)'),
       rationale: `F = ${fx(st.F, 3)}, p = ${pText(st.pF)} (df ${st.A.n - 1}, ${st.B.n - 1}) ${varsDiffer ? '< 0.05' : '> 0.05'}`,
     },
     {
       id: 'q3',
-      prompt: `2-Sample t ได้ p ${pText(st.p2)} หมายความว่าอะไร`,
-      options: ['ค่าเฉลี่ยสองเครื่องต่างกันจริงทางสถิติ', 'ค่าเฉลี่ยสองเครื่องไม่ต่างกัน'],
-      answer: meansDiffer ? 'ค่าเฉลี่ยสองเครื่องต่างกันจริงทางสถิติ' : 'ค่าเฉลี่ยสองเครื่องไม่ต่างกัน',
-      rationale: `t = ${fx(st.t2, 3)} (df ${st.df}) · 95% CI ของผลต่าง [${fx(st.ciDiff[0], 3)}, ${fx(st.ciDiff[1], 3)}] ${st.ciDiff[0] > 0 || st.ciDiff[1] < 0 ? 'ไม่ครอบ 0' : 'ครอบ 0'}`,
+      prompt: uiT('2-Sample t ได้ p {0} หมายความว่าอะไร', pText(st.p2)),
+      options: [uiT('ค่าเฉลี่ยสองเครื่องต่างกันจริงทางสถิติ'), uiT('ค่าเฉลี่ยสองเครื่องไม่ต่างกัน')],
+      answer: uiT(meansDiffer ? 'ค่าเฉลี่ยสองเครื่องต่างกันจริงทางสถิติ' : 'ค่าเฉลี่ยสองเครื่องไม่ต่างกัน'),
+      rationale: uiT('t = {0} (df {1}) · 95% CI ของผลต่าง [{2}, {3}] {4}', fx(st.t2, 3), st.df, fx(st.ciDiff[0], 3), fx(st.ciDiff[1], 3), uiT(st.ciDiff[0] > 0 || st.ciDiff[1] < 0 ? 'ไม่ครอบ 0' : 'ครอบ 0')),
     },
     {
       id: 'q4',
-      prompt: 'ควรเปลี่ยนไปใช้ MC-B เป็นหลักไหม',
-      options: ['ควร — แรงดึงสูงกว่า SD ต่ำกว่า และรอบเร็วกว่า', 'ไม่ควร — ต่างแค่ทางสถิติ ไม่มีผลหน้างาน'],
-      answer: bBetter ? 'ควร — แรงดึงสูงกว่า SD ต่ำกว่า และรอบเร็วกว่า' : 'ไม่ควร — ต่างแค่ทางสถิติ ไม่มีผลหน้างาน',
-      rationale: `ต่าง +${fx(st.diff, 2)} N · SD ${fx(st.A.sd, 4)} → ${fx(st.B.sd, 4)} · Cycle time เฉลี่ยจาก CSV ${fx(st.A.cycle, 3)} → ${fx(st.B.cycle, 3)} s`,
+      prompt: uiT('ควรเปลี่ยนไปใช้ MC-B เป็นหลักไหม'),
+      options: [uiT('ควร — แรงดึงสูงกว่า SD ต่ำกว่า และรอบเร็วกว่า'), uiT('ไม่ควร — ต่างแค่ทางสถิติ ไม่มีผลหน้างาน')],
+      answer: uiT(bBetter ? 'ควร — แรงดึงสูงกว่า SD ต่ำกว่า และรอบเร็วกว่า' : 'ไม่ควร — ต่างแค่ทางสถิติ ไม่มีผลหน้างาน'),
+      rationale: uiT('ต่าง +{0} N · SD {1} → {2} · Cycle time เฉลี่ยจาก CSV {3} → {4} s', fx(st.diff, 2), fx(st.A.sd, 4), fx(st.B.sd, 4), fx(st.A.cycle, 3), fx(st.B.cycle, 3)),
     },
   ];
   const rowsT: [string, (g: Ab['A']) => string][] = [
     ['n', (g) => String(g.n)],
-    ['ค่าเฉลี่ย (N)', (g) => fx(g.mean, 3)],
+    [uiT('ค่าเฉลี่ย (N)'), (g) => fx(g.mean, 3)],
     ['SD', (g) => fx(g.sd, 4)],
     ['SE = SD/√n', (g) => fx(g.se, 4)],
     ['95% CI', (g) => `[${fx(g.ci.lo, 3)}, ${fx(g.ci.hi, 3)}]`],
-    ['Cycle time เฉลี่ย (s)', (g) => fx(g.cycle, 3)],
+    [uiT('Cycle time เฉลี่ย (s)'), (g) => fx(g.cycle, 3)],
   ];
   return (
-    <SimFrame name="M3L4-S06" title="Hypothesis Test Lab — Machine A vs Machine B (ข้อมูลจริงจาก CSV)">
+    <SimFrame name="M3L4-S06" title={uiT('Hypothesis Test Lab — Machine A vs Machine B (ข้อมูลจริงจาก CSV)')}>
       <p className="text-xs text-slate-600">
-        ไฟล์ workshop_m3_machine_a_vs_b.csv · Pull_Force_N · MC-A {st.A.n} ชิ้น / MC-B {st.B.n} ชิ้น · เป้า {fx(st.TARGET, 1)} N · LSL {fx(st.LSL, 1)} N
+        {uiT('ไฟล์ workshop_m3_machine_a_vs_b.csv · Pull_Force_N · MC-A {0} ชิ้น / MC-B {1} ชิ้น · เป้า {2} N · LSL {3} N', st.A.n, st.B.n, fx(st.TARGET, 1), fx(st.LSL, 1))}
       </p>
       <div className="overflow-x-auto rounded-lg border border-slate-200 bg-white">
         <table className="w-full text-xs sm:text-sm" data-table="ab">
           <thead className="bg-slate-100 text-slate-800">
             <tr>
-              <th className="px-2 py-1 text-left">ค่าสถิติ</th>
+              <th className="px-2 py-1 text-left">{uiT('ค่าสถิติ')}</th>
               <th className="px-2 py-1 text-right">MC-A</th>
               <th className="px-2 py-1 text-right">MC-B</th>
             </tr>
@@ -528,10 +529,10 @@ export const HypothesisTestLab: React.FC = () => {
       </div>
       <div className="rounded-lg border border-slate-200 bg-white p-2.5">
         <SimPair render={(w) => <AbPlot w={w} st={st} />} />
-        <p className="text-xs text-slate-600">กล่อง = Q1–Q3 · เส้นในกล่อง = มัธยฐาน · หนวด = ค่าต่ำสุด–สูงสุด · แถบดำ = 95% CI ของค่าเฉลี่ย</p>
+        <p className="text-xs text-slate-600">{uiT('กล่อง = Q1–Q3 · เส้นในกล่อง = มัธยฐาน · หนวด = ค่าต่ำสุด–สูงสุด · แถบดำ = 95% CI ของค่าเฉลี่ย')}</p>
       </div>
-      <button type="button" onClick={() => setCalc(true)} aria-label="คำนวณการทดสอบสมมติฐาน" className="rounded-lg bg-sky-700 px-3.5 py-1.5 text-sm font-bold text-white shadow-sm hover:bg-sky-700">
-        คำนวณ
+      <button type="button" onClick={() => setCalc(true)} aria-label={uiT('คำนวณการทดสอบสมมติฐาน')} className="rounded-lg bg-sky-700 px-3.5 py-1.5 text-sm font-bold text-white shadow-sm hover:bg-sky-700">
+        {uiT('คำนวณ')}
       </button>
       {calc && (
         <div aria-live="polite" className="grid gap-2 text-xs sm:grid-cols-3 sm:text-sm" data-results="ab">
@@ -541,13 +542,13 @@ export const HypothesisTestLab: React.FC = () => {
             <div>p = {pText(st.p1)}</div>
           </div>
           <div className="rounded-lg border border-slate-200 bg-white p-2">
-            <b>2) F-test ความแปรปรวน</b>
+            <b>{uiT('2) F-test ความแปรปรวน')}</b>
             <div>F = s²A/s²B = {fx(st.F, 3)}</div>
-            <div>p (สองทาง) = {pText(st.pF)}</div>
+            <div>{uiT('p (สองทาง) = {0}', pText(st.pF))}</div>
           </div>
           <div className="rounded-lg border border-slate-200 bg-white p-2">
             <b>3) 2-Sample t (B − A, pooled)</b>
-            <div>ผลต่าง +{fx(st.diff, 3)} N · Sp {fx(st.sp, 4)} · SE {fx(st.seDiff, 4)}</div>
+            <div>{uiT('ผลต่าง +{0} N · Sp {1} · SE {2}', fx(st.diff, 3), fx(st.sp, 4), fx(st.seDiff, 4))}</div>
             <div>
               t = {fx(st.t2, 3)} (df {st.df}) · p {pText(st.p2)}
             </div>
@@ -569,11 +570,11 @@ export const HypothesisTestLab: React.FC = () => {
             }}
           />
           <p className="text-xs text-slate-600">
-            หมายเหตุ: Cycle time คำนวณจาก CSV ได้ {fx(st.A.cycle, 3)} → {fx(st.B.cycle, 3)} s
+            {uiT('หมายเหตุ: Cycle time คำนวณจาก CSV ได้ {0} → {1} s', fx(st.A.cycle, 3), fx(st.B.cycle, 3))}
           </p>
         </>
       )}
-      <PassBadge done={done} text={calc ? 'ตอบคำถามวิเคราะห์ถูก ≥ 3/4 เพื่อบันทึกคะแนนบทที่ 4' : 'กด "คำนวณ" แล้วตอบคำถามวิเคราะห์ 4 ข้อ'} />
+      <PassBadge done={done} text={uiT(calc ? 'ตอบคำถามวิเคราะห์ถูก ≥ 3/4 เพื่อบันทึกคะแนนบทที่ 4' : 'กด "คำนวณ" แล้วตอบคำถามวิเคราะห์ 4 ข้อ')} />
     </SimFrame>
   );
 };

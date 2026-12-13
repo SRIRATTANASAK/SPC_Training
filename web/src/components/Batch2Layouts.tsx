@@ -1,5 +1,6 @@
 import React from 'react';
 import type { ScreenItem } from '../lib/types';
+import { uiT } from '../lib/uiI18n';
 import { InlineMarkdown, MarkdownContent } from './MarkdownContent';
 import { AssetViewer } from './visuals/AssetViewer';
 import { AstM4006BilateralUnilateral, AstM4010SigmaWithinVsOverall } from './visuals/Module4Visuals';
@@ -164,7 +165,7 @@ const BridgeSummary: React.FC<{ screen: ScreenItem; md: string }> = ({ screen, m
     <div className="mx-auto w-full max-w-6xl space-y-3">
       <Asset screen={screen} />
       {m && (
-        <section className="rounded-xl border-2 border-slate-200 bg-slate-50 p-3 sm:p-4" aria-label="แถว Workflow ทบทวน" data-workflow>
+        <section className="rounded-xl border-2 border-slate-200 bg-slate-50 p-3 sm:p-4" aria-label={uiT('แถว Workflow ทบทวน')} data-workflow>
           <div className="mb-2 text-sm font-extrabold text-slate-900">{m[1].replace(/\s*$/, '')}</div>
           <ol className="flex flex-col gap-2 md:flex-row md:items-stretch">
             {flow.map((f, i) => (
