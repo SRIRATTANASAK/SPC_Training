@@ -1,4 +1,5 @@
 import React, { useMemo, useState } from 'react';
+import { useLang } from '../../lib/langContext';
 import { InlineMarkdown } from '../MarkdownContent';
 
 const DEFAULT_VALUES = [50.00, 50.01, 49.99, 50.02, 50.00];
@@ -9,9 +10,12 @@ interface Props {
 }
 
 export const OutlierMeanMedianLab: React.FC<Props> = ({
-  title = 'แบบจำลองผลกระทบของ Outlier ต่อค่าเฉลี่ย',
+  title,
   showMedian = false,
 }) => {
+  const lang = useLang();
+  const L = (th: string, en: string) => (lang === 'en' ? en : th);
+  const resolvedTitle = title ?? L('แบบจำลองผลกระทบของ Outlier ต่อค่าเฉลี่ย', 'Outlier Impact Simulator on Mean');
   const [values, setValues] = useState<number[]>([...DEFAULT_VALUES]);
   const [selectedIndices, setSelectedIndices] = useState<number[]>([4]); // Default select item #5
 
@@ -112,7 +116,7 @@ export const OutlierMeanMedianLab: React.FC<Props> = ({
               </span>
             </div>
             <h3 className="text-sm sm:text-base font-extrabold text-slate-900">
-              {title}
+              {resolvedTitle}
             </h3>
           </div>
           <div className="flex flex-wrap items-center gap-1">
@@ -121,21 +125,21 @@ export const OutlierMeanMedianLab: React.FC<Props> = ({
               onClick={() => setPreset('normal')}
               className="rounded-md border border-slate-300 bg-slate-50 px-2 py-0.5 text-[10px] sm:text-[11px] font-bold text-slate-700 hover:bg-slate-100 transition shadow-2xs"
             >
-              รีเซ็ต (~50 mm)
+              {L('รีเซ็ต (~50 mm)', 'Reset (~50 mm)')}
             </button>
             <button
               type="button"
               onClick={() => setPreset('low')}
               className="rounded-md border border-amber-300 bg-amber-50 px-2 py-0.5 text-[10px] sm:text-[11px] font-bold text-amber-900 hover:bg-amber-100 transition shadow-2xs"
             >
-              Outlier ต่ำ (30 mm)
+              {L('Outlier ต่ำ (30 mm)', 'Low Outlier (30 mm)')}
             </button>
             <button
               type="button"
               onClick={() => setPreset('high')}
               className="rounded-md border border-rose-300 bg-rose-50 px-2 py-0.5 text-[10px] sm:text-[11px] font-bold text-rose-900 hover:bg-rose-100 transition shadow-2xs"
             >
-              Outlier สูง (80 mm)
+              {L('Outlier สูง (80 mm)', 'High Outlier (80 mm)')}
             </button>
           </div>
         </div>
@@ -143,10 +147,12 @@ export const OutlierMeanMedianLab: React.FC<Props> = ({
         {/* Section 2 & 3: Selection & Slider (Range 30 to 80 mm) (Compact) */}
         <div className="mb-2 rounded-xl bg-slate-50 p-2 sm:p-2.5 border border-slate-200">
           <div className="flex justify-between items-center text-xs font-bold text-slate-800 mb-1">
-            <span className="text-sky-950 font-bold text-[11px] sm:text-xs">ลองเลือกชิ้นงานและปรับค่า:</span>
+            <span className="text-sky-950 font-bold text-[11px] sm:text-xs">
+              {L('ลองเลือกชิ้นงานและปรับค่า:', 'Select parts and adjust value:')}
+            </span>
             <div className="flex items-center gap-1.5">
               <span className="text-[10px] text-slate-500 font-normal">
-                กำลังปรับ {selectedLabels}:
+                {L(`กำลังปรับ ${selectedLabels}:`, `Adjusting ${selectedLabels}:`)}
               </span>
               <span
                 className={`font-mono text-xs px-1.5 py-0.5 rounded font-extrabold ${
@@ -158,8 +164,8 @@ export const OutlierMeanMedianLab: React.FC<Props> = ({
                 }`}
               >
                 {activeSliderValue.toFixed(2)} mm
-                {activeSliderValue <= 40 && ' ⚠️ ต่ำ!'}
-                {activeSliderValue >= 60 && ' ⚠️ สูง!'}
+                {activeSliderValue <= 40 && L(' ⚠️ ต่ำ!', ' ⚠️ Low!')}
+                {activeSliderValue >= 60 && L(' ⚠️ สูง!', ' ⚠️ High!')}
               </span>
             </div>
           </div>
@@ -182,14 +188,16 @@ export const OutlierMeanMedianLab: React.FC<Props> = ({
           <div className="mt-2 pt-1.5 border-t border-slate-200/80">
             <div className="flex items-center justify-between mb-1">
               <span className="text-[10px] font-bold text-slate-600">
-                คลิกเลือกชิ้นงานเพื่อปรับค่า (เลือกได้หลายชิ้น):
+                {L('คลิกเลือกชิ้นงานเพื่อปรับค่า (เลือกได้หลายชิ้น):', 'Click parts to adjust (multi-select):')}
               </span>
               <button
                 type="button"
                 onClick={selectAll}
                 className="text-[10px] font-bold text-sky-700 hover:text-sky-900 underline"
               >
-                {selectedIndices.length === values.length ? 'ยกเลิก' : 'เลือกทั้งหมด (5 ชิ้น)'}
+                {selectedIndices.length === values.length
+                  ? L('ยกเลิก', 'Deselect')
+                  : L('เลือกทั้งหมด (5 ชิ้น)', 'Select All (5 parts)')}
               </button>
             </div>
 
@@ -228,7 +236,7 @@ export const OutlierMeanMedianLab: React.FC<Props> = ({
                           : 'bg-slate-100 text-slate-600'
                       }`}
                     >
-                      {v <= 40 ? 'ต่ำ' : v >= 60 ? 'สูง' : 'ปกติ'}
+                      {v <= 40 ? L('ต่ำ', 'Low') : v >= 60 ? L('สูง', 'High') : L('ปกติ', 'Normal')}
                     </span>
                   </button>
                 );
@@ -252,11 +260,11 @@ export const OutlierMeanMedianLab: React.FC<Props> = ({
             }`}
           >
             <div className="flex items-center justify-center gap-1 text-[11px] font-bold text-slate-700">
-              <span>ค่าเฉลี่ย Mean</span>
+              <span>{L('ค่าเฉลี่ย Mean', 'Mean')}</span>
               <span className="inline-block bg-white px-1.5 py-0.5 rounded border border-slate-200 shadow-2xs">
                 <InlineMarkdown text="$\bar{X}$" />
               </span>
-              <span>{stats.isOutlierPresent ? '(ถูกดึง!)' : '(ปกติ)'}</span>
+              <span>{stats.isOutlierPresent ? L('(ถูกดึง!)', '(Pulled!)') : L('(ปกติ)', '(Normal)')}</span>
             </div>
             <div
               className={`text-xl sm:text-2xl font-black font-mono mt-0.5 ${
@@ -267,7 +275,9 @@ export const OutlierMeanMedianLab: React.FC<Props> = ({
               <span className="text-[11px] font-normal text-slate-500 ml-1">mm</span>
             </div>
             <div className="mt-0.5 text-[10px] font-semibold text-slate-600 truncate">
-              {stats.isOutlierPresent ? '⚠️ โดน Outlier ดึงศูนย์กลาง' : '✓ จุดกึ่งกลางตามเป้า (~50 mm)'}
+              {stats.isOutlierPresent
+                ? L('⚠️ โดน Outlier ดึงศูนย์กลาง', '⚠️ Center pulled by Outlier')
+                : L('✓ จุดกึ่งกลางตามเป้า (~50 mm)', '✓ Centered near target (~50 mm)')}
             </div>
           </div>
 
@@ -275,11 +285,15 @@ export const OutlierMeanMedianLab: React.FC<Props> = ({
           {showMedian && (
             <div className="rounded-xl border border-emerald-300 bg-emerald-50/80 p-2 sm:p-2.5 shadow-2xs transition-all">
               <div className="flex items-center justify-center gap-1 text-[11px] font-bold text-emerald-900">
-                <span>มัธยฐาน Median</span>
+                <span>{L('มัธยฐาน Median', 'Median')}</span>
                 <span className="inline-block bg-white px-1.5 py-0.5 rounded border border-emerald-200 shadow-2xs">
                   <InlineMarkdown text="$\tilde{X}$" />
                 </span>
-                <span>{stats.isOutlierPresent && Math.abs(stats.median - 50) <= 0.05 ? '(นิ่ง!)' : '(ปกติ)'}</span>
+                <span>
+                  {stats.isOutlierPresent && Math.abs(stats.median - 50) <= 0.05
+                    ? L('(นิ่ง!)', '(Stable!)')
+                    : L('(ปกติ)', '(Normal)')}
+                </span>
               </div>
               <div className="text-xl sm:text-2xl font-black font-mono mt-0.5 text-emerald-900">
                 {stats.median.toFixed(3)}
@@ -287,8 +301,8 @@ export const OutlierMeanMedianLab: React.FC<Props> = ({
               </div>
               <div className="mt-0.5 text-[10px] font-semibold text-emerald-800 truncate">
                 {Math.abs(stats.median - 50) <= 0.05
-                  ? '✓ ทนทานต่อ Outlier'
-                  : '⚠️ ค่ากลางขยับตามหลายชิ้น'}
+                  ? L('✓ ทนทานต่อ Outlier', '✓ Robust against Outliers')
+                  : L('⚠️ ค่ากลางขยับตามหลายชิ้น', '⚠️ Median shifted by multiple parts')}
               </div>
             </div>
           )}
@@ -302,7 +316,7 @@ export const OutlierMeanMedianLab: React.FC<Props> = ({
             }`}
           >
             <div className="flex items-center justify-center gap-1 text-[11px] font-bold text-slate-700">
-              <span>พิสัย Range</span>
+              <span>{L('พิสัย Range', 'Range')}</span>
               <span className="inline-block bg-white px-1.5 py-0.5 rounded border border-slate-200 shadow-2xs">
                 <InlineMarkdown text="$R$" />
               </span>
@@ -317,7 +331,9 @@ export const OutlierMeanMedianLab: React.FC<Props> = ({
               <span className="text-[11px] font-normal text-slate-500 ml-1">mm</span>
             </div>
             <div className="mt-0.5 text-[10px] font-semibold text-slate-600 truncate">
-              {stats.range > 5 ? '⚠️ แกว่งกว้างจาก Outlier' : '✓ การกระจายตัวแคบ สม่ำเสมอ'}
+              {stats.range > 5
+                ? L('⚠️ แกว่งกว้างจาก Outlier', '⚠️ Widened by Outlier')
+                : L('✓ การกระจายตัวแคบ สม่ำเสมอ', '✓ Narrow, consistent spread')}
             </div>
           </div>
         </div>
@@ -329,40 +345,49 @@ export const OutlierMeanMedianLab: React.FC<Props> = ({
           <div className="rounded-lg border border-rose-300 bg-rose-50/90 p-2 text-[11px] text-rose-900 leading-snug shadow-2xs flex items-start gap-1.5">
             <span className="text-sm shrink-0">⚠️</span>
             <div>
-              <span className="font-bold">ข้อสังเกต:</span> ข้อมูลหลุดไปที่{' '}
+              <span className="font-bold">{L('ข้อสังเกต:', 'Observation:')}</span> {L('ข้อมูลหลุดไปที่', 'Data shifted to')}{' '}
               <strong className="font-mono text-rose-800">
-                {stats.minVal <= 40 && `ต่ำสุด ${stats.minVal.toFixed(2)} mm`}
-                {stats.minVal <= 40 && stats.maxVal >= 60 && ' และ '}
-                {stats.maxVal >= 60 && `สูงสุด ${stats.maxVal.toFixed(2)} mm`}
+                {stats.minVal <= 40 && `${L('ต่ำสุด', 'min')} ${stats.minVal.toFixed(2)} mm`}
+                {stats.minVal <= 40 && stats.maxVal >= 60 && L(' และ ', ' and ')}
+                {stats.maxVal >= 60 && `${L('สูงสุด', 'max')} ${stats.maxVal.toFixed(2)} mm`}
               </strong>{' '}
-              ส่งผลให้ <strong className="font-bold">Mean (<InlineMarkdown text="$\bar{X}$" />)</strong> ถูกดึงไปเป็น{' '}
+              {L('ส่งผลให้', ', pulling')} <strong className="font-bold">Mean (<InlineMarkdown text="$\bar{X}$" />)</strong>{' '}
+              {L('ถูกดึงไปเป็น', 'to')}{' '}
               <strong className="font-mono text-rose-800">{stats.mean.toFixed(3)} mm</strong>{' '}
               {showMedian && (
                 <>
-                  ขณะที่ <strong className="font-bold text-emerald-900">Median (<InlineMarkdown text="$\tilde{X}$" />)</strong> อยู่ที่{' '}
+                  {L('ขณะที่', 'while')} <strong className="font-bold text-emerald-900">Median (<InlineMarkdown text="$\tilde{X}$" />)</strong>{' '}
+                  {L('อยู่ที่', 'stays at')}{' '}
                   <strong className="font-mono text-emerald-900">{stats.median.toFixed(3)} mm</strong>{' '}
                 </>
               )}
-              และ <strong className="font-bold">Range (<InlineMarkdown text="$R$" />)</strong> ถ่างกว้างเป็น{' '}
-              <strong className="font-mono text-rose-800">{stats.range.toFixed(3)} mm</strong> ทันที!
+              {L('และ', 'and')} <strong className="font-bold">Range (<InlineMarkdown text="$R$" />)</strong>{' '}
+              {L('ถ่างกว้างเป็น', 'widens to')}{' '}
+              <strong className="font-mono text-rose-800">{stats.range.toFixed(3)} mm</strong>{' '}
+              {L('ทันที!', 'immediately!')}
             </div>
           </div>
         ) : (
           <div className="rounded-lg border border-sky-200 bg-sky-50/70 p-2 text-[11px] text-sky-900 leading-snug shadow-2xs flex items-start gap-1.5">
             <span className="text-sm shrink-0">💡</span>
             <div>
-              <span className="font-bold">สภาวะปกติ (ไม่มี Outlier):</span> ข้อมูลทั้ง 5 ชิ้นเกาะกลุ่มชิดกันที่ ~50 mm ค่าเฉลี่ย{' '}
-              <strong className="font-bold">Mean (<InlineMarkdown text="$\bar{X}$" />)</strong> อยู่ที่{' '}
+              <span className="font-bold">{L('สภาวะปกติ (ไม่มี Outlier):', 'Normal State (No Outliers):')}</span>{' '}
+              {L('ข้อมูลทั้ง 5 ชิ้นเกาะกลุ่มชิดกันที่ ~50 mm ค่าเฉลี่ย', 'All 5 parts cluster tightly around ~50 mm.')}{' '}
+              <strong className="font-bold">Mean (<InlineMarkdown text="$\bar{X}$" />)</strong>{' '}
+              {L('อยู่ที่', 'is')}{' '}
               <strong className="font-mono text-sky-900">{stats.mean.toFixed(3)} mm</strong>
               {showMedian && (
                 <>
                   {', '}
-                  <strong className="font-bold text-emerald-900">Median (<InlineMarkdown text="$\tilde{X}$" />)</strong> อยู่ที่{' '}
+                  <strong className="font-bold text-emerald-900">Median (<InlineMarkdown text="$\tilde{X}$" />)</strong>{' '}
+                  {L('อยู่ที่', 'is')}{' '}
                   <strong className="font-mono text-emerald-900">{stats.median.toFixed(3)} mm</strong>
                 </>
               )}{' '}
-              และค่า <strong className="font-bold">Range (<InlineMarkdown text="$R$" />)</strong> แคบเพียง{' '}
-              <strong className="font-mono text-sky-900">{stats.range.toFixed(3)} mm</strong> กระบวนการนิ่งสม่ำเสมอดี
+              {L('และค่า', 'and')} <strong className="font-bold">Range (<InlineMarkdown text="$R$" />)</strong>{' '}
+              {L('แคบเพียง', 'is only')}{' '}
+              <strong className="font-mono text-sky-900">{stats.range.toFixed(3)} mm</strong>{' '}
+              {L('กระบวนการนิ่งสม่ำเสมอดี', '— process is stable and consistent.')}
             </div>
           </div>
         )}
