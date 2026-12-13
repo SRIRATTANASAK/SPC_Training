@@ -463,6 +463,7 @@ export const UI_DICT_M02: Record<string, string> = {
   '0.0099 mm (SG-09 ห่างถึง +9.4σ_x̄)': '0.0099 mm (SG-09 is +9.4σ_x̄ away)',
   'กราฟ Subgroup Mean (X̄: SG-01 ถึง SG-10)': 'Subgroup Mean Chart (X̄: SG-01 to SG-10)',
   'จุด': 'Point',
+  'SG-09 (16:00 น.)': 'SG-09 (16:00)',
   'พุ่งขึ้นไปที่': 'spikes to',
   'ขณะที่กลุ่มอื่นเกาะอยู่ที่ 19.994–20.004 mm': 'while other subgroups cluster at 19.994–20.004 mm',
 

@@ -2047,7 +2047,7 @@ export const AstM2019WorkshopSolutionDashboard: React.FC = () => {
           </svg>
 
           <div className="text-[11px] text-slate-700 leading-snug">
-            {uiT('จุด')} <strong className="text-rose-600 font-mono">SG-09 (16:00 น.)</strong> {uiT('พุ่งขึ้นไปที่')}{' '}
+            {uiT('จุด')} <strong className="text-rose-600 font-mono">{uiT('SG-09 (16:00 น.)')}</strong> {uiT('พุ่งขึ้นไปที่')}{' '}
             <strong className="text-slate-900 font-mono">20.094 mm</strong> {uiT('ขณะที่กลุ่มอื่นเกาะอยู่ที่ 19.994–20.004 mm')}
           </div>
         </div>
