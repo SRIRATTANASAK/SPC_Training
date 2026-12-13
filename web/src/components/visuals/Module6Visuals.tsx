@@ -1,4 +1,5 @@
 import React from 'react';
+import { uiT } from '../../lib/uiI18n';
 import { SpcChartResponsive, makeSubgroups, mean, range, round, sd } from './kit/SpcChart';
 import { SvgFigure } from './kit/SvgFigure';
 import { COLUMN, FONT, ResponsiveSvg, STACKED, STACKED_MID, SvgShell } from './kit/ResponsiveSvg';
@@ -48,23 +49,23 @@ export const AstM6003IMR: React.FC<VisualProps> = ({ caption, step }) => {
       notes={
         <>
           <p>
-            X̄ = <b>{f2(xbar)}</b>, MR̄ = <b>{f2(mrbar)}</b> (MRᵢ = |Xᵢ − Xᵢ₋₁|, {mr.length} ค่า) · σ̂ = MR̄ / d₂ = {f2(mrbar)} / {D2_N2.toFixed(3)} ={' '}
+            X̄ = <b>{f2(xbar)}</b>, MR̄ = <b>{f2(mrbar)}</b> {uiT('(MRᵢ = |Xᵢ − Xᵢ₋₁|, {0} ค่า)', mr.length)} · σ̂ = MR̄ / d₂ = {f2(mrbar)} / {D2_N2.toFixed(3)} ={' '}
             {f2(mrbar / D2_N2)}
           </p>
           <p>
             I: UCL/LCL = X̄ ± E₂·MR̄ = {f2(xbar)} ± {E2.toFixed(3)} × {f2(mrbar)} → <b>{f2(uclI)}</b> / <b>{f2(lclI)}</b> · MR: UCL = D₄·MR̄ ={' '}
-            {D4_N2.toFixed(3)} × {f2(mrbar)} = <b>{f2(uclMr)}</b>, LCL = D₃·MR̄ = <b>0</b> (ไม่ติดลบ)
+            {D4_N2.toFixed(3)} × {f2(mrbar)} = <b>{f2(uclMr)}</b>, LCL = D₃·MR̄ = <b>0</b> {uiT('(ไม่ติดลบ)')}
           </p>
         </>
       }
     >
       <SpcChartResponsive
-        title={`I chart ค่าเดี่ยว ${x.length} จุด พร้อม CL UCL LCL จาก E2 คูณ MR bar`}
+        title={uiT('I chart ค่าเดี่ยว {0} จุด พร้อม CL UCL LCL จาก E2 คูณ MR bar', x.length)}
         points={x}
         cl={xbar}
         ucl={uclI}
         lcl={lclI}
-        captionLines={['I chart — ค่าเดี่ยวทีละจุด']}
+        captionLines={[uiT('I chart — ค่าเดี่ยวทีละจุด')]}
         plotHeight={120}
         wideWidth={STACKED_WIDE}
         midWidth={560}
@@ -74,7 +75,7 @@ export const AstM6003IMR: React.FC<VisualProps> = ({ caption, step }) => {
         rawData={x}
       />
       <SpcChartResponsive
-        title="MR chart ผลต่างของจุดติดกัน LCL เท่ากับศูนย์"
+        title={uiT('MR chart ผลต่างของจุดติดกัน LCL เท่ากับศูนย์')}
         points={mr}
         cl={mrbar}
         ucl={uclMr}
@@ -82,7 +83,7 @@ export const AstM6003IMR: React.FC<VisualProps> = ({ caption, step }) => {
         yDomain={[0, mrTop]}
         slots={x.length}
         firstSlot={1}
-        captionLines={['MR chart — ผลต่างจุดติดกัน (แกน x เดียวกัน)']}
+        captionLines={[uiT('MR chart — ผลต่างจุดติดกัน (แกน x เดียวกัน)')]}
         plotHeight={100}
         wideWidth={STACKED_WIDE}
         midWidth={560}
@@ -116,23 +117,23 @@ export const AstM6004XbarR: React.FC<VisualProps> = ({ caption, step }) => {
       notes={
         <>
           <p>
-            {V8_SUBGROUPS.length} กลุ่มย่อย (n = 5): X̿ = <b>{f3(xbb)}</b>, R̄ = <b>{f3(rbar)}</b> · X̄: UCL/LCL = X̿ ± A₂R̄ = {f3(xbb)} ±{' '}
+            {uiT('{0} กลุ่มย่อย (n = 5):', V8_SUBGROUPS.length)} X̿ = <b>{f3(xbb)}</b>, R̄ = <b>{f3(rbar)}</b> · X̄: UCL/LCL = X̿ ± A₂R̄ = {f3(xbb)} ±{' '}
             {A2_N5.toFixed(3)} × {f3(rbar)} → <b>{f3(uclX)}</b> / <b>{f3(lclX)}</b>
           </p>
           <p>
-            R: UCL = D₄R̄ = {D4_N5.toFixed(3)} × {f3(rbar)} = <b>{f3(uclR)}</b>, LCL = D₃R̄ = <b>0</b> (D₃ = 0 เมื่อ n ≤ 6 → เส้นไม่สมมาตรรอบ R̄)
+            R: UCL = D₄R̄ = {D4_N5.toFixed(3)} × {f3(rbar)} = <b>{f3(uclR)}</b>, LCL = D₃R̄ = <b>0</b> {uiT('(D₃ = 0 เมื่อ n ≤ 6 → เส้นไม่สมมาตรรอบ R̄)')}
           </p>
         </>
       }
     >
       <SpcChartResponsive
-        title={`กราฟ X bar ของ ${V8_SUBGROUPS.length} กลุ่มย่อย ขนาด 5 ชิ้น`}
+        title={uiT('กราฟ X bar ของ {0} กลุ่มย่อย ขนาด 5 ชิ้น', V8_SUBGROUPS.length)}
         points={xbars}
         cl={xbb}
         ucl={uclX}
         lcl={lclX}
         decimals={3}
-        captionLines={['X̄ chart — ค่าเฉลี่ยกลุ่มย่อย (n = 5)']}
+        captionLines={[uiT('X̄ chart — ค่าเฉลี่ยกลุ่มย่อย (n = 5)')]}
         plotHeight={120}
         wideWidth={STACKED_WIDE}
         midWidth={560}
@@ -142,14 +143,14 @@ export const AstM6004XbarR: React.FC<VisualProps> = ({ caption, step }) => {
         rawData={V8_SUBGROUPS}
       />
       <SpcChartResponsive
-        title="R chart ช่วงกว้างในกลุ่มย่อย LCL เท่ากับศูนย์"
+        title={uiT('R chart ช่วงกว้างในกลุ่มย่อย LCL เท่ากับศูนย์')}
         points={ranges}
         cl={rbar}
         ucl={uclR}
         lcl={lclR}
         decimals={3}
         yDomain={[0, rTop]}
-        captionLines={['R chart — ช่วงกว้างในกลุ่ม (แกน x เดียวกัน)']}
+        captionLines={[uiT('R chart — ช่วงกว้างในกลุ่ม (แกน x เดียวกัน)')]}
         plotHeight={100}
         wideWidth={STACKED_WIDE}
         midWidth={560}
@@ -331,12 +332,12 @@ export const AstM6001WrongChart: React.FC<VisualProps> = ({ caption, step }) => 
             </p>
             {v.falseAlarm && (
               <p>
-                วันที่ {v.big + 1} (n = {n[v.big]}): np = {d[v.big]} &gt; {f2(v.NP.ucl)} → np เตือนหลอก ทั้งที่ p = {f3(v.P.p[v.big])} ยังต่ำกว่า UCL ของวันนั้น {f3(v.P.ucl[v.big])}
+                {uiT('วันที่ {0} (n = {1}): np = {2} > {3} → np เตือนหลอก ทั้งที่ p = {4} ยังต่ำกว่า UCL ของวันนั้น {5}', v.big + 1, n[v.big], d[v.big], f2(v.NP.ucl), f3(v.P.p[v.big]), f3(v.P.ucl[v.big]))}
               </p>
             )}
             {v.hidden && (
               <p>
-                วันที่ {v.small + 1} (n = {n[v.small]}): p = {f3(v.P.p[v.small])} &gt; UCL {f3(v.P.ucl[v.small])} แต่ np = {d[v.small]} ยังต่ำกว่า {f2(v.NP.ucl)} → np ซ่อนของเสีย
+                {uiT('วันที่ {0} (n = {1}): p = {2} > UCL {3} แต่ np = {4} ยังต่ำกว่า {5} → np ซ่อนของเสีย', v.small + 1, n[v.small], f3(v.P.p[v.small]), f3(v.P.ucl[v.small]), d[v.small], f2(v.NP.ucl))}
               </p>
             )}
           </>
@@ -348,14 +349,14 @@ export const AstM6001WrongChart: React.FC<VisualProps> = ({ caption, step }) => 
         render={(w) => (
           <AttributeChart
             w={w}
-            title="แผง ก p chart ของข้อมูลตัวอย่าง 10 วัน ขนาดตรวจเปลี่ยนทุกวัน ลิมิตเป็นขั้นบันได"
+            title={uiT('แผง ก p chart ของข้อมูลตัวอย่าง 10 วัน ขนาดตรวจเปลี่ยนทุกวัน ลิมิตเป็นขั้นบันได')}
             points={v.P.p}
             cl={v.P.pbar}
             ucl={v.P.ucl}
             lclRaw={v.P.lclRaw}
-            headLines={['(ก) p Chart — n เปลี่ยน ลิมิตขั้นบันได', 'สัดส่วนของเสีย ราย วันที่ 1–10']}
+            headLines={[uiT('(ก) p Chart — n เปลี่ยน ลิมิตขั้นบันได'), uiT('สัดส่วนของเสีย ราย วันที่ 1–10')]}
             xLabels={dayLabels(n.length)}
-            oocLabel={(i) => `n=${n[i]} เกิน UCL`}
+            oocLabel={(i) => uiT('n={0} เกิน UCL', n[i])}
             step={step}
             data={{ chart: 'p' }}
           />
@@ -366,17 +367,17 @@ export const AstM6001WrongChart: React.FC<VisualProps> = ({ caption, step }) => 
         render={(w) => (
           <AttributeChart
             w={w}
-            title="แผง ข np chart บนข้อมูลชุดเดียวกันที่ขนาดตรวจเปลี่ยน ใช้ผิด วันที่ตรวจมากเตือนหลอก วันที่ตรวจน้อยซ่อนของเสีย"
+            title={uiT('แผง ข np chart บนข้อมูลชุดเดียวกันที่ขนาดตรวจเปลี่ยน ใช้ผิด วันที่ตรวจมากเตือนหลอก วันที่ตรวจน้อยซ่อนของเสีย')}
             points={d}
             cl={v.NP.npbar}
             ucl={v.NP.ucl}
             lclRaw={v.NP.lclRaw}
             decimals={2}
-            headLines={['(ข) np Chart บน n เปลี่ยน', 'จำนวนชิ้นเสีย ราย วันที่ 1–10']}
-            wrongBadge="ใช้ผิด ✕"
+            headLines={[uiT('(ข) np Chart บน n เปลี่ยน'), uiT('จำนวนชิ้นเสีย ราย วันที่ 1–10')]}
+            wrongBadge={uiT('ใช้ผิด ✕')}
             xLabels={dayLabels(n.length)}
-            oocLabel={(i) => `n=${n[i]} เตือนหลอก`}
-            marks={v.hidden ? [{ i: v.small, label: `n=${n[v.small]} ซ่อนอยู่`, color: '#b45309' }] : []}
+            oocLabel={(i) => uiT('n={0} เตือนหลอก', n[i])}
+            marks={v.hidden ? [{ i: v.small, label: uiT('n={0} ซ่อนอยู่', n[v.small]), color: '#b45309' }] : []}
             step={step}
             data={{ chart: 'np-wrong' }}
           />
@@ -392,7 +393,7 @@ export const AstM6002VariableBranches: React.FC<VisualProps> = ({ caption, step 
   return (
     <SvgFigure caption={caption} teachingData={false} stepCount={4}>
       <div data-panel="a" className="space-y-1.5">
-        <div className="text-sm font-bold text-slate-900">(ก) Variable Data — วัดค่าต่อเนื่องได้</div>
+        <div className="text-sm font-bold text-slate-900">{uiT('(ก) Variable Data — วัดค่าต่อเนื่องได้')}</div>
         {show(1) && (
           <div className="grid grid-cols-2 gap-1.5 sm:grid-cols-3">
             {[
@@ -403,22 +404,22 @@ export const AstM6002VariableBranches: React.FC<VisualProps> = ({ caption, step 
               ['ความหยาบผิว', 'Ra'],
             ].map(([a, b]) => (
               <div key={a} className="rounded-md border border-sky-300 bg-sky-50 px-2 py-1 text-xs text-sky-950 sm:text-sm">
-                {a} <b>({b})</b>
+                {uiT(a)} <b>({b})</b>
               </div>
             ))}
           </div>
         )}
       </div>
       <div data-panel="b">
-        <div className="mb-1 text-sm font-bold text-slate-900">(ข) คำถามเดียว: Rational Subgroup Size (n) = ?</div>
+        <div className="mb-1 text-sm font-bold text-slate-900">{uiT('(ข) คำถามเดียว: Rational Subgroup Size (n) = ?')}</div>
         <FlowDiagram
-          title="แผนผังแยกสาย n เท่ากับ 1 ใช้ I-MR n 2 ถึง 10 ใช้ X bar R n มากกว่า 10 ใช้ X bar S"
+          title={uiT('แผนผังแยกสาย n เท่ากับ 1 ใช้ I-MR n 2 ถึง 10 ใช้ X bar R n มากกว่า 10 ใช้ X bar S')}
           step={step}
           nodes={[]}
           branches={[
-            { title: 'n = 1', lines: ['วัดทีละ 1 ค่าต่อช่วงเวลา/Batch', '→ I-MR Chart'], tone: 'sky', step: 2 },
-            { title: 'n = 2–10', lines: ['มักใช้ n = 3–5 (ไม่ใช่ข้อบังคับ)', '→ X̄-R Chart'], tone: 'emerald', step: 3 },
-            { title: 'n > 10', lines: ['กลุ่มใหญ่ / Automated Inspection', '→ X̄-S Chart'], tone: 'amber', step: 4 },
+            { title: 'n = 1', lines: [uiT('วัดทีละ 1 ค่าต่อช่วงเวลา/Batch'), '→ I-MR Chart'], tone: 'sky', step: 2 },
+            { title: 'n = 2–10', lines: [uiT('มักใช้ n = 3–5 (ไม่ใช่ข้อบังคับ)'), '→ X̄-R Chart'], tone: 'emerald', step: 3 },
+            { title: 'n > 10', lines: [uiT('กลุ่มใหญ่ / Automated Inspection'), '→ X̄-S Chart'], tone: 'amber', step: 4 },
           ]}
         />
       </div>
@@ -451,11 +452,11 @@ const DotPanel: React.FC<{ w: number; mode: 'R' | 'S'; step?: number }> = ({ w, 
     <SvgShell
       w={w}
       h={h}
-      title={mode === 'R' ? 'แผง R ใช้แค่ค่ามากสุดและน้อยสุด 2 จุดจาก 15 จุด' : 'แผง S ใช้ทุกจุดทั้ง 15 จุดคำนวณส่วนเบี่ยงเบนมาตรฐาน'}
+      title={uiT(mode === 'R' ? 'แผง R ใช้แค่ค่ามากสุดและน้อยสุด 2 จุดจาก 15 จุด' : 'แผง S ใช้ทุกจุดทั้ง 15 จุดคำนวณส่วนเบี่ยงเบนมาตรฐาน')}
       data={{ mode, n: x.length, value: mode === 'R' ? range(x) : sd(x) }}
     >
       <text x={4} y={14} fontSize={FONT} fontWeight={700} fill="#0f172a">
-        {mode === 'R' ? 'R ใช้ 2 จุด (มากสุด − น้อยสุด)' : 'S ใช้ทุกจุด (ทั้ง 15 จุด)'}
+        {uiT(mode === 'R' ? 'R ใช้ 2 จุด (มากสุด − น้อยสุด)' : 'S ใช้ทุกจุด (ทั้ง 15 จุด)')}
       </text>
       {active && mode === 'R' && (
         <g data-range="">
@@ -517,10 +518,10 @@ export const AstM6005XbarS: React.FC<VisualProps> = ({ caption, step }) => {
         show(3) && (
           <>
             <p>
-              n = 15 (คำนวณจากสูตร c₄): A₃ = <b>{f3(k.A3)}</b> · B₃ = <b>{f3(k.B3)}</b> · B₄ = <b>{f3(k.B4)}</b> · c₄ = <b>{f4(k.c4)}</b>
+              {uiT('n = 15 (คำนวณจากสูตร c₄):')} A₃ = <b>{f3(k.A3)}</b> · B₃ = <b>{f3(k.B3)}</b> · B₄ = <b>{f3(k.B4)}</b> · c₄ = <b>{f4(k.c4)}</b>
             </p>
             <p>
-              B₃ &gt; 0 ครั้งแรกที่ n = {firstPositiveB3()} · ที่ n ≤ 5 B₃ ดิบติดลบ (n = 5: {sgn(k5.B3raw, 3)}) จึงปัดเป็น 0 · ไม่วาดลิมิต R-chart ของ n = 15 (ตารางในบท: ไม่แนะนำ)
+              {uiT('B₃ > 0 ครั้งแรกที่ n = {0} · ที่ n ≤ 5 B₃ ดิบติดลบ (n = 5: {1}) จึงปัดเป็น 0 · ไม่วาดลิมิต R-chart ของ n = 15 (ตารางในบท: ไม่แนะนำ)', firstPositiveB3(), sgn(k5.B3raw, 3))}
             </p>
           </>
         )
@@ -548,9 +549,9 @@ const B3Chart: React.FC<{ w: number; step?: number }> = ({ w, step }) => {
   const sy = (v: number) => top + plotH - ((v - y0) / (y1 - y0)) * plotH;
   const h = top + plotH + 40;
   return (
-    <SvgShell w={w} h={h} title="กราฟ B3 ตาม n ค่าดิบจากสูตรติดลบเมื่อ n ไม่เกิน 5 เส้นที่ใช้จริงปัดเป็นศูนย์" data={{ 'b3-raw': JSON.stringify(raw.map((v) => round(v, 4))), 'first-positive': first }}>
+    <SvgShell w={w} h={h} title={uiT('กราฟ B3 ตาม n ค่าดิบจากสูตรติดลบเมื่อ n ไม่เกิน 5 เส้นที่ใช้จริงปัดเป็นศูนย์')} data={{ 'b3-raw': JSON.stringify(raw.map((v) => round(v, 4))), 'first-positive': first }}>
       <text x={4} y={14} fontSize={FONT} fontWeight={700} fill="#0f172a">
-        B₃ ตาม n: ค่าดิบ (- - -) กับค่าที่ใช้ (—)
+        {uiT('B₃ ตาม n: ค่าดิบ (- - -) กับค่าที่ใช้ (—)')}
       </text>
       <rect x={PAD_L} y={top} width={w - PAD_L - 12} height={plotH} fill="#f8fafc" stroke="#cbd5e1" />
       {[-1, 0, 0.5].map((t) => (
@@ -568,7 +569,7 @@ const B3Chart: React.FC<{ w: number; step?: number }> = ({ w, step }) => {
           ))}
           <circle cx={sx(first)} cy={sy(raw[first - 2])} r={6} fill="none" stroke="#b45309" strokeWidth="2" />
           <text x={Math.min(sx(first) + 8, w - 130)} y={sy(0) + 24} fontSize={FONT} fontWeight={700} fill="#b45309">
-            n = {first}: B₃ &gt; 0 ครั้งแรก
+            {uiT('n = {0}: B₃ > 0 ครั้งแรก', first)}
           </text>
         </g>
       )}
@@ -578,7 +579,7 @@ const B3Chart: React.FC<{ w: number; step?: number }> = ({ w, step }) => {
         </text>
       ))}
       <text x={(PAD_L + w) / 2} y={top + plotH + 30} textAnchor="middle" fontSize={FONT} fill="#475569">
-        ขนาดกลุ่ม n
+        {uiT('ขนาดกลุ่ม n')}
       </text>
     </SvgShell>
   );
@@ -615,11 +616,11 @@ export const AstM6006Constants: React.FC<VisualProps> = ({ caption, step }) => {
       stepCount={3}
       notes={
         <p>
-          ค่าในตาราง = ค่าคงที่มาตรฐานตามตารางในบท · ตรวจไขว้กับค่าที่คำนวณจากสูตร (d₂, d₃ อินทิเกรตเชิงตัวเลข · c₄ จากฟังก์ชันแกมมา) ต่างไม่เกิน 0.001 · เส้น B₃ ในกราฟคำนวณจากสูตร · n = 2 (MR): E₂ = 3/d₂ = <b>{f3(E2_FROM_TABLE())}</b> ใช้กับ I-MR · n = 15: ไม่แนะนำ X̄-R
+          {uiT('ค่าในตาราง = ค่าคงที่มาตรฐานตามตารางในบท · ตรวจไขว้กับค่าที่คำนวณจากสูตร (d₂, d₃ อินทิเกรตเชิงตัวเลข · c₄ จากฟังก์ชันแกมมา) ต่างไม่เกิน 0.001 · เส้น B₃ ในกราฟคำนวณจากสูตร · n = 2 (MR): E₂ = 3/d₂ =')} <b>{f3(E2_FROM_TABLE())}</b> {uiT('ใช้กับ I-MR · n = 15: ไม่แนะนำ X̄-R')}
         </p>
       }
     >
-      <A11yTitle title="ตารางค่าคงที่ของกราฟแวริเอเบิล n เท่ากับ 2 4 5 10 15 เน้น n เท่ากับ 5" />
+      <A11yTitle title={uiT('ตารางค่าคงที่ของกราฟแวริเอเบิล n เท่ากับ 2 4 5 10 15 เน้น n เท่ากับ 5')} />
       <div className="grid grid-cols-1 items-start gap-3 lg:grid-cols-2">
       <table data-constants="" className="w-full table-fixed border-collapse text-center font-mono text-xs sm:text-sm">
         <thead>
@@ -655,13 +656,13 @@ export const AstM6006Constants: React.FC<VisualProps> = ({ caption, step }) => {
 export const AstM6007AttributeWhy: React.FC<VisualProps> = ({ caption, step }) => {
   const show = (k: number) => step === undefined || step >= k;
   return (
-    <SvgFigure caption={caption} stepCount={3} notes={<p>จากบท: Attribute มักต้องใช้ Sample Size ใหญ่กว่า Variable มาก (หลายสิบถึงหลายร้อยชิ้นต่อจุด) — แท่งด้านบนเป็นภาพเชิงคุณภาพ ไม่ใช่ตัวเลขจริง</p>}>
+    <SvgFigure caption={caption} stepCount={3} notes={<p>{uiT('จากบท: Attribute มักต้องใช้ Sample Size ใหญ่กว่า Variable มาก (หลายสิบถึงหลายร้อยชิ้นต่อจุด) — แท่งด้านบนเป็นภาพเชิงคุณภาพ ไม่ใช่ตัวเลขจริง')}</p>}>
       <ResponsiveSvg
         wide={COLUMN}
         render={(w) => (
-          <SvgShell w={w} h={196} title="แผง ก เวอร์เนียร์ให้ตัวเลข เกจ Go No-Go ให้แค่ผ่านหรือไม่ผ่าน แผง ข attribute ต้องใช้ตัวอย่างมากกว่า เชิงคุณภาพ">
+          <SvgShell w={w} h={196} title={uiT('แผง ก เวอร์เนียร์ให้ตัวเลข เกจ Go No-Go ให้แค่ผ่านหรือไม่ผ่าน แผง ข attribute ต้องใช้ตัวอย่างมากกว่า เชิงคุณภาพ')}>
             <text x={4} y={14} fontSize={FONT} fontWeight={700} fill="#0f172a">
-              (ก) ชนิดการวัด
+              {uiT('(ก) ชนิดการวัด')}
             </text>
             {show(1) && (
               <g data-row="variable">
@@ -670,7 +671,7 @@ export const AstM6007AttributeWhy: React.FC<VisualProps> = ({ caption, step }) =
                   <line key={i} x1={12 + i * 8} x2={12 + i * 8} y1={24} y2={30} stroke="#475569" />
                 ))}
                 <text x={84} y={36} fontSize={FONT} fill="#0f172a">
-                  Vernier → ตัวเลข เช่น 25.03 mm
+                  {uiT('Vernier → ตัวเลข เช่น 25.03 mm')}
                 </text>
               </g>
             )}
@@ -679,12 +680,12 @@ export const AstM6007AttributeWhy: React.FC<VisualProps> = ({ caption, step }) =
                 <rect x={6} y={50} width={30} height={14} rx={2} fill="#059669" />
                 <rect x={44} y={50} width={30} height={14} rx={2} fill="#e11d48" />
                 <text x={84} y={62} fontSize={FONT} fill="#0f172a">
-                  Go/No-Go → Pass / Fail เท่านั้น
+                  {uiT('Go/No-Go → Pass / Fail เท่านั้น')}
                 </text>
               </g>
             )}
             <text x={4} y={92} fontSize={FONT} fontWeight={700} fill="#0f172a">
-              (ข) จำนวนตัวอย่างต่อจุด (เชิงคุณภาพ)
+              {uiT('(ข) จำนวนตัวอย่างต่อจุด (เชิงคุณภาพ)')}
             </text>
             {show(3) && (
               <g data-bars="">
@@ -697,10 +698,10 @@ export const AstM6007AttributeWhy: React.FC<VisualProps> = ({ caption, step }) =
                 </text>
                 <rect x={70} y={132} width={(w - 80) * 0.95} height={14} fill="#b45309" />
                 <text x={4} y={170} fontSize={FONT} fill="#475569">
-                  น้อย → เห็น Drift ได้เร็ว
+                  {uiT('น้อย → เห็น Drift ได้เร็ว')}
                 </text>
                 <text x={4} y={188} fontSize={FONT} fill="#475569">
-                  มากกว่าหลายเท่า → ถึงจะจับความผิดปกติได้
+                  {uiT('มากกว่าหลายเท่า → ถึงจะจับความผิดปกติได้')}
                 </text>
               </g>
             )}
@@ -724,7 +725,7 @@ export const AstM6008DefectiveVsDefect: React.FC<VisualProps> = ({ caption, step
         render={(w) => {
           const half = (w - 12) / 2;
           return (
-            <SvgShell w={w} h={272} title="แผ่น PCB 1 แผ่นมีรอยตำหนิ 5 จุด นับเป็นชิ้นเสีย 1 ชิ้น หรือจุดตำหนิ 5 จุด" data={{ defective, defects }}>
+            <SvgShell w={w} h={272} title={uiT('แผ่น PCB 1 แผ่นมีรอยตำหนิ 5 จุด นับเป็นชิ้นเสีย 1 ชิ้น หรือจุดตำหนิ 5 จุด')} data={{ defective, defects }}>
               {show(1) && (
                 <g data-pcb="">
                   <rect x={w / 2 - 70} y={6} width={140} height={64} rx={4} fill="#166534" />
@@ -742,7 +743,7 @@ export const AstM6008DefectiveVsDefect: React.FC<VisualProps> = ({ caption, step
                       </text>
                     ))}
                   <text x={w / 2} y={88} textAnchor="middle" fontSize={FONT} fill="#0f172a">
-                    PCB 1 แผ่น · ตำหนิ {V6_MARKS} จุด
+                    {uiT('PCB 1 แผ่น · ตำหนิ {0} จุด', V6_MARKS)}
                   </text>
                 </g>
               )}
@@ -771,7 +772,7 @@ export const AstM6008DefectiveVsDefect: React.FC<VisualProps> = ({ caption, step
               {show(4) && (
                 <g data-dist="">
                   <text x={4} y={170} fontSize={FONT} fontWeight={700} fill="#0c4a6e">
-                    Binomial: ต่อชิ้นนับได้
+                    {uiT('Binomial: ต่อชิ้นนับได้')}
                   </text>
                   {[0, 1].map((v, i) => (
                     <g key={v}>
@@ -782,10 +783,10 @@ export const AstM6008DefectiveVsDefect: React.FC<VisualProps> = ({ caption, step
                     </g>
                   ))}
                   <text x={86} y={190} fontSize={FONT} fill="#0c4a6e">
-                    สูงสุด 1
+                    {uiT('สูงสุด 1')}
                   </text>
                   <text x={4} y={214} fontSize={FONT} fontWeight={700} fill="#78350f">
-                    Poisson: ต่อชิ้นนับได้
+                    {uiT('Poisson: ต่อชิ้นนับได้')}
                   </text>
                   {[0, 1, 2, 3, 4, 5].map((v, i) => (
                     <g key={v}>
@@ -800,7 +801,7 @@ export const AstM6008DefectiveVsDefect: React.FC<VisualProps> = ({ caption, step
                   </text>
                   <rect x={4} y={248} width={w - 8} height={20} rx={4} fill="#e11d48" />
                   <text x={w / 2} y={262} textAnchor="middle" fontSize={FONT} fontWeight={700} fill="#fff">
-                    {V6_MARKS} จุดบน 1 ชิ้น ≠ เสีย {V6_MARKS * 100}%
+                    {uiT('{0} จุดบน 1 ชิ้น ≠ เสีย {1}%', V6_MARKS, V6_MARKS * 100)}
                   </text>
                 </g>
               )}
@@ -832,10 +833,10 @@ export const AstM6009PvsNp: React.FC<VisualProps> = ({ caption, step }) => {
       notes={
         <>
           <p>
-            p (CSV 20 lot): p̄ = {W.sumD}/{W.sumN} = {f4(W.P.pbar)} · UCLᵢ = p̄ + 3√(p̄(1 − p̄)/nᵢ) เปลี่ยนตาม nᵢ · LOT-12 p = {f4(W.P.p[W.i12])} &gt; UCL {f4(W.P.ucl[W.i12])}
+            p (CSV 20 lot): p̄ = {W.sumD}/{W.sumN} = {f4(W.P.pbar)} · UCLᵢ = p̄ + 3√(p̄(1 − p̄)/nᵢ) {uiT('เปลี่ยนตาม nᵢ')} · LOT-12 p = {f4(W.P.p[W.i12])} &gt; UCL {f4(W.P.ucl[W.i12])}
           </p>
           <p>
-            np (ชุดแยก n = {V7_NP.n} คงที่ {V7_NP.d.length} กะ): np̄ = {f2(NP.npbar)} · UCL = np̄ + 3√(np̄(1 − p̄)) = {f2(NP.ucl)} · LCL ดิบ {sgn(NP.lclRaw, 2)} → 0
+            {uiT('np (ชุดแยก n = {0} คงที่ {1} กะ):', V7_NP.n, V7_NP.d.length)} np̄ = {f2(NP.npbar)} · UCL = np̄ + 3√(np̄(1 − p̄)) = {f2(NP.ucl)} · {uiT('LCL ดิบ')} {sgn(NP.lclRaw, 2)} → 0
           </p>
         </>
       }
@@ -845,12 +846,12 @@ export const AstM6009PvsNp: React.FC<VisualProps> = ({ caption, step }) => {
         render={(w) => (
           <AttributeChart
             w={w}
-            title="p chart จากข้อมูลเวิร์กช็อป 20 lot ขนาดตรวจไม่เท่ากัน ลิมิตขั้นบันได LOT-12 เกิน UCL"
+            title={uiT('p chart จากข้อมูลเวิร์กช็อป 20 lot ขนาดตรวจไม่เท่ากัน ลิมิตขั้นบันได LOT-12 เกิน UCL')}
             points={W.P.p}
             cl={W.P.pbar}
             ucl={W.P.ucl}
             lclRaw={W.P.lclRaw}
-            headLines={['p Chart — n เปลี่ยน (ไฟล์ CSV เวิร์กช็อป)', 'สัดส่วนชิ้นเสีย ราย lot 1–20']}
+            headLines={[uiT('p Chart — n เปลี่ยน (ไฟล์ CSV เวิร์กช็อป)'), uiT('สัดส่วนชิ้นเสีย ราย lot 1–20')]}
             xLabels={lotLabels}
             oocLabel={(i) => M6_CSV[i].lot}
             step={sub(step, 1)}
@@ -863,13 +864,13 @@ export const AstM6009PvsNp: React.FC<VisualProps> = ({ caption, step }) => {
         render={(w) => (
           <AttributeChart
             w={w}
-            title={`np chart ชุดข้อมูลแยกที่ตรวจคงที่ ${V7_NP.n} ชิ้นทุกกะ ลิมิตเป็นเส้นตรง`}
+            title={uiT('np chart ชุดข้อมูลแยกที่ตรวจคงที่ {0} ชิ้นทุกกะ ลิมิตเป็นเส้นตรง', V7_NP.n)}
             points={V7_NP.d}
             cl={NP.npbar}
             ucl={NP.ucl}
             lclRaw={NP.lclRaw}
             decimals={2}
-            headLines={[`np Chart — n = ${V7_NP.n} คงที่ (ชุดแยก)`, `จำนวนชิ้นเสีย ราย กะ 1–${V7_NP.d.length}`]}
+            headLines={[uiT('np Chart — n = {0} คงที่ (ชุดแยก)', V7_NP.n), uiT('จำนวนชิ้นเสีย ราย กะ 1–{0}', V7_NP.d.length)]}
             xLabels={{ 0: '1', 19: '20' }}
             step={sub(step, 3)}
             data={{ chart: 'np', n: V7_NP.n }}
@@ -893,7 +894,7 @@ export const AstM6010CvsU: React.FC<VisualProps> = ({ caption, step }) => {
       notes={
         <>
           <p>
-            c (ชุดแยก รถ 1 คันรุ่นเดิม {V8_C.length} คัน): c̄ = {f2(C.cbar)} · UCL = c̄ + 3√c̄ = {f2(C.ucl)} · LCL ดิบ = {sgn(C.lclRaw, 2)}
+            {uiT('c (ชุดแยก รถ 1 คันรุ่นเดิม {0} คัน):', V8_C.length)} c̄ = {f2(C.cbar)} · UCL = c̄ + 3√c̄ = {f2(C.ucl)} · {uiT('LCL ดิบ')} = {sgn(C.lclRaw, 2)}
             {C.lclRaw < 0 ? ' → 0' : ''}
           </p>
           <p>
@@ -907,13 +908,13 @@ export const AstM6010CvsU: React.FC<VisualProps> = ({ caption, step }) => {
         render={(w) => (
           <AttributeChart
             w={w}
-            title="c chart ชุดข้อมูลแยก หน่วยตรวจคงที่ รถ 1 คันรุ่นเดิม ลิมิตเป็นเส้นตรง"
+            title={uiT('c chart ชุดข้อมูลแยก หน่วยตรวจคงที่ รถ 1 คันรุ่นเดิม ลิมิตเป็นเส้นตรง')}
             points={V8_C}
             cl={C.cbar}
             ucl={C.ucl}
             lclRaw={C.lclRaw}
             decimals={2}
-            headLines={['c Chart — หน่วยตรวจคงที่ (ชุดแยก)', 'จุดตำหนิต่อรถ 1 คัน ราย คัน 1–20']}
+            headLines={[uiT('c Chart — หน่วยตรวจคงที่ (ชุดแยก)'), uiT('จุดตำหนิต่อรถ 1 คัน ราย คัน 1–20')]}
             xLabels={{ 0: '1', 19: '20' }}
             step={sub(step, 1)}
             data={{ chart: 'c' }}
@@ -925,12 +926,12 @@ export const AstM6010CvsU: React.FC<VisualProps> = ({ caption, step }) => {
         render={(w) => (
           <AttributeChart
             w={w}
-            title="u chart จากข้อมูลเวิร์กช็อป หน่วยตรวจไม่เท่ากัน ลิมิตขั้นบันได LOT-17 เกิน UCL"
+            title={uiT('u chart จากข้อมูลเวิร์กช็อป หน่วยตรวจไม่เท่ากัน ลิมิตขั้นบันได LOT-17 เกิน UCL')}
             points={W.U.u}
             cl={W.U.ubar}
             ucl={W.U.ucl}
             lclRaw={W.U.lclRaw}
-            headLines={['u Chart — หน่วยเปลี่ยน (ไฟล์ CSV เวิร์กช็อป)', 'จุดตำหนิต่อชิ้น ราย lot 1–20']}
+            headLines={[uiT('u Chart — หน่วยเปลี่ยน (ไฟล์ CSV เวิร์กช็อป)'), uiT('จุดตำหนิต่อชิ้น ราย lot 1–20')]}
             xLabels={lotLabels}
             oocLabel={(i) => M6_CSV[i].lot}
             step={sub(step, 3)}
@@ -986,21 +987,21 @@ export const AstM6011ZeroBound: React.FC<VisualProps> = ({ caption, step }) => {
         <>
           {show(1) && (
             <p>
-              LCL_p ดิบ (CSV): ติดลบ <b>{W.lclPNeg}/20</b> lot ({sgn(W.lclPMin, 4)} ถึง {sgn(W.lclPMax, 4)}) → บนกราฟใช้ <b>LCL = 0</b>
+              {uiT('LCL_p ดิบ (CSV): ติดลบ')} <b>{W.lclPNeg}/20</b> lot ({sgn(W.lclPMin, 4)} {uiT('ถึง')} {sgn(W.lclPMax, 4)}) → {uiT('บนกราฟใช้')} <b>LCL = 0</b>
             </p>
           )}
           {show(2) && (
             <p>
-              LCL_u ดิบ (CSV): ติดลบเพียง <b>{W.lclUNeg}/20</b> lot ({sgn(W.lclUNegMin, 4)} ถึง {sgn(W.lclUNegMax, 4)}) → lot เหล่านั้นใช้ 0 · อีก {20 - W.lclUNeg} lot LCL &gt; 0 จริง
+              {uiT('LCL_u ดิบ (CSV): ติดลบเพียง')} <b>{W.lclUNeg}/20</b> lot ({sgn(W.lclUNegMin, 4)} {uiT('ถึง')} {sgn(W.lclUNegMax, 4)}) → {uiT('lot เหล่านั้นใช้ 0 · อีก {0} lot LCL > 0 จริง', 20 - W.lclUNeg)}
             </p>
           )}
           {show(3) && (
             <>
               <p>
-                LCL = 0 → <b>ไม่ตั้งกฎ &lt; LCL</b> คุมเฉพาะ &gt; UCL · ถ้า LCL &gt; 0 จริงแล้วจุดต่ำกว่า = อาจเป็น Improvement หรือคนตรวจหลุดเกณฑ์
+                LCL = 0 → <b>{uiT('ไม่ตั้งกฎ < LCL')}</b> {uiT('คุมเฉพาะ > UCL · ถ้า LCL > 0 จริงแล้วจุดต่ำกว่า = อาจเป็น Improvement หรือคนตรวจหลุดเกณฑ์')}
               </p>
               <p className="rounded border border-violet-300 bg-violet-50 px-2 py-1">
-                Laney p′ / u′ Chart: ใช้เมื่อ n ใหญ่มาก (หลายหมื่นชิ้นต่อวัน) จนลิมิตแคบเกินจริงเพราะ Overdispersion — ปรับ Scaling ความแปรปรวนตามข้อมูลจริง (ภาพนี้ไม่คำนวณลิมิต Laney)
+                {uiT('Laney p′ / u′ Chart: ใช้เมื่อ n ใหญ่มาก (หลายหมื่นชิ้นต่อวัน) จนลิมิตแคบเกินจริงเพราะ Overdispersion — ปรับ Scaling ความแปรปรวนตามข้อมูลจริง (ภาพนี้ไม่คำนวณลิมิต Laney)')}
               </p>
             </>
           )}
@@ -1010,13 +1011,13 @@ export const AstM6011ZeroBound: React.FC<VisualProps> = ({ caption, step }) => {
       {show(1) && (
         <ResponsiveSvg
           wide={COLUMN}
-          render={(w) => <LclBars w={w} title="แท่ง LCL ของ p ดิบราย lot ติดลบทั้ง 20 lot" head="LCL_p ดิบ ราย lot (แดง = ติดลบ)" raw={W.P.lclRaw} data={{ chart: 'p' }} />}
+          render={(w) => <LclBars w={w} title={uiT('แท่ง LCL ของ p ดิบราย lot ติดลบทั้ง 20 lot')} head={uiT('LCL_p ดิบ ราย lot (แดง = ติดลบ)')} raw={W.P.lclRaw} data={{ chart: 'p' }} />}
         />
       )}
       {show(2) && (
         <ResponsiveSvg
           wide={COLUMN}
-          render={(w) => <LclBars w={w} title="แท่ง LCL ของ u ดิบราย lot ติดลบ 8 จาก 20 lot" head="LCL_u ดิบ ราย lot (แดง = ติดลบ)" raw={W.U.lclRaw} data={{ chart: 'u' }} />}
+          render={(w) => <LclBars w={w} title={uiT('แท่ง LCL ของ u ดิบราย lot ติดลบ 8 จาก 20 lot')} head={uiT('LCL_u ดิบ ราย lot (แดง = ติดลบ)')} raw={W.U.lclRaw} data={{ chart: 'u' }} />}
         />
       )}
     </SvgFigure>
@@ -1032,42 +1033,42 @@ export const AstM6012DecisionTree: React.FC<VisualProps> = ({ caption, step }) =
   const q = 'rounded-lg bg-slate-100 px-3 py-1.5 text-sm font-bold text-slate-900';
   return (
     <SvgFigure caption={caption} mode="stacked" teachingData={false} stepCount={3}>
-      <A11yTitle title="แผนผังตัดสินใจ 3 ขั้น ชนิดข้อมูล โครงสร้างหรือขนาด n และ n คงที่หรือไม่ จบที่ 7 กราฟ" />
-      <div className={q}>Step 1 — ข้อมูลเป็นแบบใด?</div>
+      <A11yTitle title={uiT('แผนผังตัดสินใจ 3 ขั้น ชนิดข้อมูล โครงสร้างหรือขนาด n และ n คงที่หรือไม่ จบที่ 7 กราฟ')} />
+      <div className={q}>{uiT('Step 1 — ข้อมูลเป็นแบบใด?')}</div>
       {show(1) && (
         <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
           <div data-branch="variable" className="space-y-2 rounded-lg border-2 border-sky-400 bg-sky-50/50 p-2">
-            <div className="text-sm font-bold text-sky-900">Variable — วัดค่าต่อเนื่องมีหน่วย (mm, °C, g, N·m, Ω)</div>
+            <div className="text-sm font-bold text-sky-900">{uiT('Variable — วัดค่าต่อเนื่องมีหน่วย (mm, °C, g, N·m, Ω)')}</div>
             {show(2) && (
               <>
-                <div className={q}>Step 2 — Subgroup Size n เท่าไร?</div>
+                <div className={q}>{uiT('Step 2 — Subgroup Size n เท่าไร?')}</div>
                 <div className="grid grid-cols-1 gap-1.5 sm:grid-cols-3">
                   <Chip>n = 1 → I-MR</Chip>
                   <Chip>n = 2–10 → X̄-R</Chip>
                   <Chip>n &gt; 10 → X̄-S</Chip>
                 </div>
                 <div className="rounded border border-amber-400 bg-amber-50 px-2 py-1 text-xs text-amber-950 sm:text-sm">
-                  ข้อยกเว้น: n &gt; 10 แต่มาจากคนละจุด/คนละ stream (16 จุดบนแผ่นเดียว, 12 หัวเครื่อง) → I-MR แยกราย stream
+                  {uiT('ข้อยกเว้น: n > 10 แต่มาจากคนละจุด/คนละ stream (16 จุดบนแผ่นเดียว, 12 หัวเครื่อง) → I-MR แยกราย stream')}
                 </div>
               </>
             )}
           </div>
           <div data-branch="attribute" className="space-y-2 rounded-lg border-2 border-amber-400 bg-amber-50/50 p-2">
-            <div className="text-sm font-bold text-amber-900">Attribute — นับ Pass/Fail หรือจำนวนตำหนิ</div>
-            {show(2) && <div className={q}>Step 2 — นับชิ้นเสีย (Defective) หรือจุดตำหนิ (Defect)?</div>}
+            <div className="text-sm font-bold text-amber-900">{uiT('Attribute — นับ Pass/Fail หรือจำนวนตำหนิ')}</div>
+            {show(2) && <div className={q}>{uiT('Step 2 — นับชิ้นเสีย (Defective) หรือจุดตำหนิ (Defect)?')}</div>}
             {show(3) && (
               <>
-                <div className={q}>Step 3 — ขนาดกลุ่มตัวอย่างคงที่หรือไม่?</div>
+                <div className={q}>{uiT('Step 3 — ขนาดกลุ่มตัวอย่างคงที่หรือไม่?')}</div>
                 <div className="grid grid-cols-1 gap-1.5 sm:grid-cols-2">
                   <div className="space-y-1">
                     <div className="text-xs font-bold text-slate-700 sm:text-sm">Defective</div>
-                    <Chip>n คงที่ → np หรือ p</Chip>
-                    <Chip>n ไม่คงที่ → p เท่านั้น</Chip>
+                    <Chip>{uiT('n คงที่ → np หรือ p')}</Chip>
+                    <Chip>{uiT('n ไม่คงที่ → p เท่านั้น')}</Chip>
                   </div>
                   <div className="space-y-1">
                     <div className="text-xs font-bold text-slate-700 sm:text-sm">Defect</div>
-                    <Chip>หน่วยคงที่ → c หรือ u</Chip>
-                    <Chip>ไม่คงที่ → u เท่านั้น</Chip>
+                    <Chip>{uiT('หน่วยคงที่ → c หรือ u')}</Chip>
+                    <Chip>{uiT('ไม่คงที่ → u เท่านั้น')}</Chip>
                   </div>
                 </div>
               </>
@@ -1077,7 +1078,7 @@ export const AstM6012DecisionTree: React.FC<VisualProps> = ({ caption, step }) =
       )}
       {show(3) && (
         <div data-endpoints="" className="flex flex-wrap items-center gap-1.5">
-          <span className="text-sm font-bold text-slate-800">จบที่ 7 กราฟ:</span>
+          <span className="text-sm font-bold text-slate-800">{uiT('จบที่ 7 กราฟ:')}</span>
           {['I-MR', 'X̄-R', 'X̄-S', 'p', 'np', 'c', 'u'].map((c) => (
             <span key={c} className="rounded-full bg-slate-100 px-2.5 py-0.5 text-xs font-bold text-slate-900 sm:text-sm">
               {c}
@@ -1104,13 +1105,13 @@ export const AstM6013Matrix: React.FC<VisualProps> = ({ caption, step }) => {
   const label = 'ตารางเลือกคอนโทรลชาร์ท 7 ชนิด ชนิดข้อมูล สิ่งที่พล็อต ขนาดตัวอย่าง สูตรเส้นควบคุม';
   return (
     <SvgFigure caption={caption} mode="stacked" teachingData={false} stepCount={2}>
-      <div data-mode="table" role="img" aria-label={label} className="hidden md:block">
+      <div data-mode="table" role="img" aria-label={uiT(label)} className="hidden md:block">
         <table className="w-full table-fixed border-collapse text-left text-sm">
           <thead>
             <tr className="bg-slate-100 text-slate-900">
               {['Control Chart', 'ชนิดข้อมูล', 'สิ่งที่พล็อต', 'ขนาด n', 'สูตรเส้นควบคุมหลัก', 'ตัวอย่างหน้างาน'].map((h) => (
                 <th key={h} className="px-2 py-1.5">
-                  {h}
+                  {uiT(h)}
                 </th>
               ))}
             </tr>
@@ -1122,17 +1123,17 @@ export const AstM6013Matrix: React.FC<VisualProps> = ({ caption, step }) => {
                   <tr key={r.chart} data-row={i} className={`border-b border-slate-200 ${i < 3 ? 'bg-sky-50' : 'bg-amber-50'}`}>
                     <td className="px-2 py-1 font-bold">{r.chart}</td>
                     <td className="px-2 py-1">{r.type}</td>
-                    <td className="px-2 py-1">{r.plot}</td>
-                    <td className="px-2 py-1 font-bold">{r.n}</td>
+                    <td className="px-2 py-1">{uiT(r.plot)}</td>
+                    <td className="px-2 py-1 font-bold">{uiT(r.n)}</td>
                     <td className="px-2 py-1 font-mono">{r.formula}</td>
-                    <td className="px-2 py-1">{r.example}</td>
+                    <td className="px-2 py-1">{uiT(r.example)}</td>
                   </tr>
                 ),
             )}
           </tbody>
         </table>
       </div>
-      <div data-mode="cards" role="img" aria-label={label} className="space-y-1.5 md:hidden">
+      <div data-mode="cards" role="img" aria-label={uiT(label)} className="space-y-1.5 md:hidden">
         {V11_ROWS.map(
           (r, i) =>
             rowShown(i) && (
@@ -1141,13 +1142,13 @@ export const AstM6013Matrix: React.FC<VisualProps> = ({ caption, step }) => {
                   {r.chart} <span className="font-normal text-slate-700">· {r.type}</span>
                 </div>
                 <div className="text-xs text-slate-800">
-                  n: <b>{r.n}</b>
+                  n: <b>{uiT(r.n)}</b>
                 </div>
                 <div className="font-mono text-xs text-slate-800">{r.formula}</div>
               </div>
             ),
         )}
-        <p className="text-xs text-slate-600">ตัวอย่างหน้างานของแต่ละกราฟดูได้ในตารางของบทด้านล่าง</p>
+        <p className="text-xs text-slate-600">{uiT('ตัวอย่างหน้างานของแต่ละกราฟดูได้ในตารางของบทด้านล่าง')}</p>
       </div>
     </SvgFigure>
   );
@@ -1190,19 +1191,19 @@ export const V12_MISTAKES: { wrong: string; right: string; glyph: Glyph }[] = [
   { wrong: 'วัดด้วย Vernier ได้ตัวเลข แต่บันทึกแค่ Pass/Fail ลง p Chart', right: 'เสียความไวเตือนล่วงหน้า → เก็บเป็น Variable', glyph: 'loss' },
 ];
 export const AstM6014Mistakes: React.FC<VisualProps> = ({ caption, step }) => (
-  <SvgFigure caption={caption} teachingData={false} stepCount={5} notes={<p>กราฟจิ๋วเป็นภาพเชิงสัญลักษณ์ (illustrative) ไม่ใช่ข้อมูลจริง</p>}>
+  <SvgFigure caption={caption} teachingData={false} stepCount={5} notes={<p>{uiT('กราฟจิ๋วเป็นภาพเชิงสัญลักษณ์ (illustrative) ไม่ใช่ข้อมูลจริง')}</p>}>
     <div className="space-y-1.5">
       {V12_MISTAKES.map(
         (m, i) =>
           (step === undefined || step >= i + 1) && (
             <div key={i} data-mistake={i + 1} className="flex items-start gap-2 rounded-lg border border-slate-300 bg-white px-2 py-1.5">
-              <MiniGlyph kind={m.glyph} title={`ภาพเชิงสัญลักษณ์ ความผิดพลาดข้อ ${i + 1}`} />
+              <MiniGlyph kind={m.glyph} title={uiT('ภาพเชิงสัญลักษณ์ ความผิดพลาดข้อ {0}', i + 1)} />
               <div className="min-w-0 text-xs leading-snug sm:text-sm">
                 <div className="text-rose-800">
-                  <b>{i + 1}. ทำผิด:</b> {m.wrong}
+                  <b>{uiT('{0}. ทำผิด:', i + 1)}</b> {uiT(m.wrong)}
                 </div>
                 <div className="text-emerald-800">
-                  <b>ควรเป็น:</b> {m.right}
+                  <b>{uiT('ควรเป็น:')}</b> {uiT(m.right)}
                 </div>
               </div>
             </div>
@@ -1236,7 +1237,7 @@ export const SCENARIOS: Scen[] = [
 const WaferExtra: React.FC = () => (
   <div data-wafer="" className="mt-1 flex items-center gap-2 rounded border border-sky-300 bg-sky-50 px-2 py-1">
     <svg viewBox="0 0 44 44" className="h-11 w-11 shrink-0" role="img">
-      <title>เวเฟอร์ 1 แผ่นมี 16 จุดวัด</title>
+      <title>{uiT('เวเฟอร์ 1 แผ่นมี 16 จุดวัด')}</title>
       <circle cx="22" cy="22" r="20" fill="#e0f2fe" stroke="#0369a1" />
       {Array.from({ length: 16 }, (_, i) => {
         const r = i < 8 ? 14 : 7;
@@ -1245,29 +1246,29 @@ const WaferExtra: React.FC = () => (
       })}
     </svg>
     <div className="min-w-0 text-xs leading-snug text-sky-950 sm:text-sm">
-      ① ค่าเฉลี่ย 16 จุด → 1 ค่าต่อ wafer → <b>I-MR</b>
-      <br />② ความแปรปรวนภายใน wafer → <b>chart แยกอีกอัน</b>
+      {uiT('① ค่าเฉลี่ย 16 จุด → 1 ค่าต่อ wafer →')} <b>I-MR</b>
+      <br />{uiT('② ความแปรปรวนภายใน wafer →')} <b>{uiT('chart แยกอีกอัน')}</b>
     </div>
   </div>
 );
 const ScenarioRows: React.FC<{ from: number; step?: number; title: string }> = ({ from, step, title }) => (
   <div className="space-y-1.5">
-    <A11yTitle title={title} />
+    <A11yTitle title={uiT(title)} />
     {SCENARIOS.slice(from, from + 5).map(
       (s, i) =>
         (step === undefined || step >= i + 1) && (
           <div key={s.id} data-scen={s.id} className="rounded-lg border border-slate-300 bg-white px-2 py-1.5">
             <div className="text-xs font-bold text-slate-900 sm:text-sm">
-              {s.id} · {s.what}
+              {s.id} · {uiT(s.what)}
             </div>
             <div className="mt-0.5 flex flex-wrap items-center gap-1 text-xs sm:text-sm">
               <span className="rounded bg-slate-100 px-1.5 py-0.5">{s.data}</span>
               <span aria-hidden="true">→</span>
-              <span className="rounded bg-slate-100 px-1.5 py-0.5">{s.n}</span>
+              <span className="rounded bg-slate-100 px-1.5 py-0.5">{uiT(s.n)}</span>
               <span aria-hidden="true">→</span>
-              <span className="rounded bg-emerald-600 px-1.5 py-0.5 font-bold text-white">{s.chart}</span>
+              <span className="rounded bg-emerald-600 px-1.5 py-0.5 font-bold text-white">{uiT(s.chart)}</span>
             </div>
-            <div className="text-xs text-slate-600 sm:text-sm">เหตุผล: {s.why}</div>
+            <div className="text-xs text-slate-600 sm:text-sm">{uiT('เหตุผล:')} {uiT(s.why)}</div>
             {s.id === 'SCEN-03' && <WaferExtra />}
           </div>
         ),
@@ -1300,13 +1301,13 @@ export const AstM6017WorkshopB: React.FC<VisualProps> = ({ caption, step }) => {
         <>
           {show(2) && (
             <p>
-              p: p̄ = {W.sumD}/{W.sumN} = <b>{f4(W.P.pbar)}</b> · LOT-12 p = {f4(W.P.p[W.i12])} &gt; UCL {f4(W.P.ucl[W.i12])} → ตัด LOT-12 แล้ว p̄ revised ={' '}
-              <b>{(W.pRevised).toFixed(5)}</b> · เหลือจุดหลุด {W.revisedOoc} จุด
+              p: p̄ = {W.sumD}/{W.sumN} = <b>{f4(W.P.pbar)}</b> · LOT-12 p = {f4(W.P.p[W.i12])} &gt; UCL {f4(W.P.ucl[W.i12])} → {uiT('ตัด LOT-12 แล้ว p̄ revised =')}{' '}
+              <b>{(W.pRevised).toFixed(5)}</b> · {uiT('เหลือจุดหลุด {0} จุด', W.revisedOoc)}
             </p>
           )}
           {show(4) && (
             <p>
-              u: ū = {W.sumC}/{W.sumN} = <b>{(W.U.ubar).toFixed(5)}</b> · LOT-17 u = {f4(W.U.u[W.i17])} &gt; UCL {f4(W.U.ucl[W.i17])} · แต่ LOT-17 p = {f4(W.P.p[W.i17])} อยู่ในการควบคุมของ p chart
+              u: ū = {W.sumC}/{W.sumN} = <b>{(W.U.ubar).toFixed(5)}</b> · LOT-17 u = {f4(W.U.u[W.i17])} &gt; UCL {f4(W.U.ucl[W.i17])} · {uiT('แต่ LOT-17 p = {0} อยู่ในการควบคุมของ p chart', f4(W.P.p[W.i17]))}
             </p>
           )}
         </>
@@ -1318,12 +1319,12 @@ export const AstM6017WorkshopB: React.FC<VisualProps> = ({ caption, step }) => {
         render={(w) => (
           <AttributeChart
             w={w}
-            title="p chart เวิร์กช็อป 20 lot ลิมิตขั้นบันได LOT-12 เกิน UCL"
+            title={uiT('p chart เวิร์กช็อป 20 lot ลิมิตขั้นบันได LOT-12 เกิน UCL')}
             points={W.P.p}
             cl={W.P.pbar}
             ucl={W.P.ucl}
             lclRaw={W.P.lclRaw}
-            headLines={['p Chart — ลิมิตขั้นบันได, LCL ปัดเป็น 0']}
+            headLines={[uiT('p Chart — ลิมิตขั้นบันได, LCL ปัดเป็น 0')]}
             xLabels={lotLabels}
             oocLabel={(i) => M6_CSV[i].lot}
             step={sub(step, 1)}
@@ -1339,12 +1340,12 @@ export const AstM6017WorkshopB: React.FC<VisualProps> = ({ caption, step }) => {
           render={(w) => (
             <AttributeChart
               w={w}
-              title="u chart เวิร์กช็อป 20 lot ลิมิตขั้นบันได LOT-17 เกิน UCL"
+              title={uiT('u chart เวิร์กช็อป 20 lot ลิมิตขั้นบันได LOT-17 เกิน UCL')}
               points={W.U.u}
               cl={W.U.ubar}
               ucl={W.U.ucl}
               lclRaw={W.U.lclRaw}
-              headLines={['u Chart — ลิมิตขั้นบันได']}
+              headLines={[uiT('u Chart — ลิมิตขั้นบันได')]}
               xLabels={lotLabels}
               oocLabel={(i) => M6_CSV[i].lot}
               step={sub(step, 3)}
@@ -1360,13 +1361,13 @@ export const AstM6017WorkshopB: React.FC<VisualProps> = ({ caption, step }) => {
             <thead>
               <tr className="bg-slate-100 text-slate-900">
                 <th className="px-2 py-1">Zero-Bound</th>
-                <th className="px-2 py-1">LCL_p ดิบ</th>
-                <th className="px-2 py-1">LCL_u ดิบ</th>
+                <th className="px-2 py-1">{uiT('LCL_p ดิบ')}</th>
+                <th className="px-2 py-1">{uiT('LCL_u ดิบ')}</th>
               </tr>
             </thead>
             <tbody>
               <tr>
-                <td className={cell}>lot ที่ติดลบ</td>
+                <td className={cell}>{uiT('lot ที่ติดลบ')}</td>
                 <td className={`${cell} font-bold`} data-lcl-p-neg={W.lclPNeg}>
                   {W.lclPNeg}/20
                 </td>
@@ -1375,7 +1376,7 @@ export const AstM6017WorkshopB: React.FC<VisualProps> = ({ caption, step }) => {
                 </td>
               </tr>
               <tr>
-                <td className={cell}>ช่วงค่าติดลบ</td>
+                <td className={cell}>{uiT('ช่วงค่าติดลบ')}</td>
                 <td className={cell}>
                   {sgn(W.lclPMin, 4)} … {sgn(W.lclPMax, 4)}
                 </td>
@@ -1384,14 +1385,14 @@ export const AstM6017WorkshopB: React.FC<VisualProps> = ({ caption, step }) => {
                 </td>
               </tr>
               <tr>
-                <td className={cell}>บนกราฟ</td>
-                <td className={cell}>ปัดเป็น 0 ทุก lot</td>
-                <td className={cell}>ปัดเป็น 0 เฉพาะ {W.lclUNeg} lot</td>
+                <td className={cell}>{uiT('บนกราฟ')}</td>
+                <td className={cell}>{uiT('ปัดเป็น 0 ทุก lot')}</td>
+                <td className={cell}>{uiT('ปัดเป็น 0 เฉพาะ {0} lot', W.lclUNeg)}</td>
               </tr>
             </tbody>
           </table>
           <p className="text-xs text-slate-700 sm:text-sm">
-            เงื่อนไข n·p̄ ≥ 5: ข้อมูลชุดนี้ n·p̄ ≈ {W.npMin.toFixed(1)}–{W.npMax.toFixed(1)} ผ่านเพียง <b>{W.npPass}/20</b> lot → เส้น p Chart เป็นค่าประมาณหยาบ
+            {uiT('เงื่อนไข n·p̄ ≥ 5: ข้อมูลชุดนี้ n·p̄ ≈ {0}–{1} ผ่านเพียง', W.npMin.toFixed(1), W.npMax.toFixed(1))} <b>{W.npPass}/20</b> {uiT('lot → เส้น p Chart เป็นค่าประมาณหยาบ')}
           </p>
         </div>
       )}
@@ -1403,7 +1404,7 @@ export const AstM6017WorkshopB: React.FC<VisualProps> = ({ caption, step }) => {
 export const V16_FIELDS = ['CTQ', 'เครื่องมือวัด', 'Chart Type', 'Subgroup n', 'ความถี่ (Sampling Frequency)', 'กฎ Mandatory + Optional Rules', 'Reaction Plan'];
 export const AstM6018ControlPlan: React.FC<VisualProps> = ({ caption, step }) => (
   <SvgFigure caption={caption} teachingData={false} stepCount={7}>
-    <A11yTitle title="ผังลูกศร 7 ช่องของ Control Plan จาก CTQ ถึง Reaction Plan" />
+    <A11yTitle title={uiT('ผังลูกศร 7 ช่องของ Control Plan จาก CTQ ถึง Reaction Plan')} />
     <div className="space-y-0.5">
       {V16_FIELDS.map(
         (f, i) =>
@@ -1415,7 +1416,7 @@ export const AstM6018ControlPlan: React.FC<VisualProps> = ({ caption, step }) =>
                 </div>
               )}
               <div data-field={i + 1} className={`rounded-lg border-2 px-3 py-1 text-sm font-bold ${i === 6 ? 'border-rose-400 bg-rose-50 text-rose-950' : 'border-sky-400 bg-sky-50 text-sky-950'}`}>
-                {i + 1}. {f}
+                {i + 1}. {uiT(f)}
               </div>
             </React.Fragment>
           ),
@@ -1429,7 +1430,7 @@ export const AstM6019Summary: React.FC<VisualProps> = ({ caption, step }) => {
   const show = (k: number) => step === undefined || step >= k;
   return (
     <SvgFigure caption={caption} teachingData={false} stepCount={2}>
-      <A11yTitle title="สรุป Module 6 กราฟ 7 ชนิด และลูกศรไป Module 7" />
+      <A11yTitle title={uiT('สรุป Module 6 กราฟ 7 ชนิด และลูกศรไป Module 7')} />
       {show(1) && (
         <div className="grid grid-cols-2 gap-1.5 sm:grid-cols-4">
           {[
