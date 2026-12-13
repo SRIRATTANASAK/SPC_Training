@@ -5,6 +5,7 @@ import { SvgFigure } from './kit/SvgFigure';
 import { COLUMN, FONT, ResponsiveSvg, SvgShell } from './kit/ResponsiveSvg';
 import { BullseyeSvg, type TargetDot } from './kit/Bullseye';
 import type { VisualProps } from './Module5Visuals';
+import { uiT } from '../../lib/uiI18n';
 
 // ===========================================================================
 // Module 9 static visuals (M9-VISUALS-2026-12-05, V1–V21), step-ready.
@@ -115,7 +116,7 @@ export const AstM9001Hero: React.FC<VisualProps> = ({ caption, step }) => {
           const c0 = w * 0.46;
           const sx = (i: number) => c0 + 10 + (i / (pts.length - 1)) * (w - c0 - 24);
           return (
-            <SvgShell w={w} h={126} title="ไมโครมิเตอร์ส่งค่าที่แกว่งเข้าสู่กราฟควบคุม โดยมีโล่การวิเคราะห์ระบบการวัดกั้นอยู่ด้านหน้า">
+            <SvgShell w={w} h={126} title={uiT('ไมโครมิเตอร์ส่งค่าที่แกว่งเข้าสู่กราฟควบคุม โดยมีโล่การวิเคราะห์ระบบการวัดกั้นอยู่ด้านหน้า')}>
               {/* micrometer (decorative shapes) */}
               <g aria-hidden="true">
                 <path d={`M14,30 h30 a14,14 0 0 1 14,14 v22 a14,14 0 0 1 -14,14 h-30`} fill="none" stroke="#475569" strokeWidth="5" />
@@ -124,7 +125,7 @@ export const AstM9001Hero: React.FC<VisualProps> = ({ caption, step }) => {
                 <rect x={58 + w * 0.1} y={46} width={14} height={18} rx={3} fill="#334155" />
               </g>
               <text x={8} y={104} fontSize={FONT} fill="#334155">
-                เครื่องวัด
+                {uiT('เครื่องวัด')}
               </text>
               {/* noisy readings travelling to the chart */}
               {[0, 1, 2, 3].map((k) => (
@@ -140,7 +141,7 @@ export const AstM9001Hero: React.FC<VisualProps> = ({ caption, step }) => {
                 <circle key={i} cx={sx(i)} cy={p + 8} r={3} fill={p + 8 < 28 || p + 8 > 78 ? '#e11d48' : '#0369a1'} stroke="#fff" />
               ))}
               <text x={(c0 + w - 6) / 2} y={118} textAnchor="middle" fontSize={FONT} fill="#334155">
-                Control Chart เตือนมั่ว?
+                {uiT('Control Chart เตือนมั่ว?')}
               </text>
               {show(2) && (
                 <g data-shield="">
@@ -161,7 +162,7 @@ export const AstM9001Hero: React.FC<VisualProps> = ({ caption, step }) => {
       />
       {show(2) && (
         <div data-rule="" className="rounded-lg border-2 border-violet-500 bg-violet-50 px-3 py-1.5 text-sm font-bold text-violet-950">
-          กฎเหล็ก: ตรวจ MSA ให้ผ่านก่อน แล้วจึงเชื่อถือ Control Chart และ Cpk / Ppk
+          {uiT('กฎเหล็ก: ตรวจ MSA ให้ผ่านก่อน แล้วจึงเชื่อถือ Control Chart และ Cpk / Ppk')}
         </div>
       )}
     </SvgFigure>
@@ -186,24 +187,24 @@ export const AstM9002VarianceStack: React.FC<VisualProps> = ({ caption, step }) 
             const bw = w - 2 * P;
             const split = P + bw * 0.62;
             return (
-              <SvgShell w={w} h={112} title="แท่งความแปรปรวนที่สังเกตได้ เท่ากับส่วนของชิ้นงานจริงซ้อนกับส่วนของเครื่องวัด" data={{ proportion: 'concept' }}>
+              <SvgShell w={w} h={112} title={uiT('แท่งความแปรปรวนที่สังเกตได้ เท่ากับส่วนของชิ้นงานจริงซ้อนกับส่วนของเครื่องวัด')} data={{ proportion: 'concept' }}>
                 <text x={w / 2} y={16} textAnchor="middle" fontSize={FONT} fontWeight={700} fill="#0f172a">
                   σ²obs = σ²part + σ²gage
                 </text>
                 <rect x={P} y={26} width={bw} height={24} rx={4} fill="#64748b" />
                 <text x={w / 2} y={43} textAnchor="middle" fontSize={FONT} fontWeight={700} fill="#fff">
-                  σ²obs (ค่าที่อ่านได้)
+                  {uiT('σ²obs (ค่าที่อ่านได้)')}
                 </text>
                 <rect x={P} y={60} width={split - P} height={24} fill="#38bdf8" />
                 <rect x={split} y={60} width={P + bw - split} height={24} fill="#f59e0b" />
                 <text x={P + 6} y={77} fontSize={FONT} fontWeight={700} fill="#0c4a6e">
-                  σ²part (จริง)
+                  {uiT('σ²part (จริง)')}
                 </text>
                 <text x={P + bw - 6} y={77} textAnchor="end" fontSize={FONT} fontWeight={700} fill="#78350f">
                   σ²gage
                 </text>
                 <text x={w / 2} y={104} textAnchor="middle" fontSize={FONT} fill="#475569">
-                  ภาพเชิงแนวคิด — สัดส่วนในแท่งไม่ใช่ค่าจริง
+                  {uiT('ภาพเชิงแนวคิด — สัดส่วนในแท่งไม่ใช่ค่าจริง')}
                 </text>
               </SvgShell>
             );
@@ -216,9 +217,9 @@ export const AstM9002VarianceStack: React.FC<VisualProps> = ({ caption, step }) 
             show(i + 2) && (
               <div key={c.k} data-impact={i + 1} className="rounded-lg border-2 border-rose-300 bg-rose-50 px-3 py-1 text-rose-950">
                 <div className="text-sm font-bold">
-                  {i + 1}. {c.k}
+                  {i + 1}. {uiT(c.k)}
                 </div>
-                <div className="text-xs leading-snug sm:text-sm">{c.t}</div>
+                <div className="text-xs leading-snug sm:text-sm">{uiT(c.t)}</div>
               </div>
             ),
         )}
@@ -232,16 +233,16 @@ export const V3_PAGE = { s8: 0.01003, s50: 0.01155 };
 export const AstM9003CpkTenToOne: React.FC<VisualProps> = ({ caption, step }) => {
   const show = (k: number) => step === undefined || step >= k;
   return (
-    <SvgFigure caption={caption} teachingData={false} stepCount={3} notes={<p>σpart = 0.010 mm ตามตัวอย่างในบท · ความยาวแท่ง Cpk คำนวณจาก σobs = σpart / √(1 − %GRR²) · ข้อความบนแท่งเป็นค่าตามบท</p>}>
+    <SvgFigure caption={caption} teachingData={false} stepCount={3} notes={<p>{uiT('σpart = 0.010 mm ตามตัวอย่างในบท · ความยาวแท่ง Cpk คำนวณจาก σobs = σpart / √(1 − %GRR²) · ข้อความบนแท่งเป็นค่าตามบท')}</p>}>
       {show(1) && (
         <div data-sigma="" className="grid grid-cols-2 gap-1.5 text-sm">
           <div className="rounded-lg border-2 border-emerald-400 bg-emerald-50 px-2 py-1 text-emerald-950">
-            <div className="font-bold">%GRR = 8% (เกจดี)</div>
-            <div className="text-xs sm:text-sm">σobs ≈ {V3_PAGE.s8.toFixed(5)} → แทบไม่เพี้ยน</div>
+            <div className="font-bold">{uiT('%GRR = 8% (เกจดี)')}</div>
+            <div className="text-xs sm:text-sm">{uiT('σobs ≈ {0} → แทบไม่เพี้ยน', V3_PAGE.s8.toFixed(5))}</div>
           </div>
           <div className="rounded-lg border-2 border-rose-400 bg-rose-50 px-2 py-1 text-rose-950">
-            <div className="font-bold">%GRR = 50% (เกจแย่)</div>
-            <div className="text-xs sm:text-sm">σobs พองเป็น {V3_PAGE.s50.toFixed(5)}</div>
+            <div className="font-bold">{uiT('%GRR = 50% (เกจแย่)')}</div>
+            <div className="text-xs sm:text-sm">{uiT('σobs พองเป็น {0}', V3_PAGE.s50.toFixed(5))}</div>
           </div>
         </div>
       )}
@@ -256,9 +257,9 @@ export const AstM9003CpkTenToOne: React.FC<VisualProps> = ({ caption, step }) =>
               { g: 70, label: '%GRR 70% → Cpk หดเกือบ 30%', fill: '#e11d48' },
             ];
             return (
-              <SvgShell w={w} h={112} title="แท่ง Cpk ที่วัดได้ เมื่อเปอร์เซ็นต์จีอาร์อาร์ 8 เปอร์เซ็นต์แทบเท่าเดิม แต่ 70 เปอร์เซ็นต์หดลงเกือบ 30 เปอร์เซ็นต์" data={{ chart: 'cpk-shrink', share8: cpkShare(8).toFixed(4), share70: cpkShare(70).toFixed(4) }}>
+              <SvgShell w={w} h={112} title={uiT('แท่ง Cpk ที่วัดได้ เมื่อเปอร์เซ็นต์จีอาร์อาร์ 8 เปอร์เซ็นต์แทบเท่าเดิม แต่ 70 เปอร์เซ็นต์หดลงเกือบ 30 เปอร์เซ็นต์')} data={{ chart: 'cpk-shrink', share8: cpkShare(8).toFixed(4), share70: cpkShare(70).toFixed(4) }}>
                 <text x={P} y={14} fontSize={FONT} fontWeight={700} fill="#0f172a">
-                  Cpk ที่วัดได้ เทียบ Cpk จริง (เต็มแท่ง)
+                  {uiT('Cpk ที่วัดได้ เทียบ Cpk จริง (เต็มแท่ง)')}
                 </text>
                 {bars.map((b, i) => {
                   const y = 26 + i * 42;
@@ -267,7 +268,7 @@ export const AstM9003CpkTenToOne: React.FC<VisualProps> = ({ caption, step }) =>
                       <rect x={P} y={y} width={full} height={14} rx={3} fill="#e2e8f0" />
                       <rect x={P} y={y} width={full * cpkShare(b.g)} height={14} rx={3} fill={b.fill} />
                       <text x={P} y={y + 30} fontSize={FONT} fontWeight={700} fill={b.fill}>
-                        {b.label}
+                        {uiT(b.label)}
                       </text>
                     </g>
                   );
@@ -279,13 +280,13 @@ export const AstM9003CpkTenToOne: React.FC<VisualProps> = ({ caption, step }) =>
       )}
       {show(3) && (
         <div data-ten-to-one="" className="rounded-lg border border-slate-300 bg-white px-2 py-1.5">
-          <div className="text-sm font-bold text-slate-900">กฎ 10-to-1: Spec ±0.05 mm (Tol 0.10) → ความละเอียดอย่างน้อย 1 ใน 10</div>
+          <div className="text-sm font-bold text-slate-900">{uiT('กฎ 10-to-1: Spec ±0.05 mm (Tol 0.10) → ความละเอียดอย่างน้อย 1 ใน 10')}</div>
           <div className="mt-1 grid grid-cols-2 gap-1.5 text-xs font-bold sm:text-sm">
             <div data-tool="vernier" className="rounded bg-rose-100 px-2 py-1 text-rose-900">
-              เวอร์เนียร์ 0.05 mm ✕ ห้ามใช้
+              {uiT('เวอร์เนียร์ 0.05 mm ✕ ห้ามใช้')}
             </div>
             <div data-tool="micrometer" className="rounded bg-emerald-100 px-2 py-1 text-emerald-900">
-              ไมโครมิเตอร์ 0.001–0.01 mm ✓
+              {uiT('ไมโครมิเตอร์ 0.001–0.01 mm ✓')}
             </div>
           </div>
         </div>
@@ -327,9 +328,9 @@ export const AstM9004EvAv: React.FC<VisualProps> = ({ caption, step }) => {
           <div data-target="ev" className="rounded-lg border-2 border-sky-400 bg-sky-50 px-2 py-1.5 text-sky-950">
             <div className="text-sm font-bold">EV — Repeatability</div>
             <div className="mx-auto max-w-[180px]">
-              <BullseyeSvg size={112} title="เป้าของรีพีททะบิลิตี้ คนเดิมเครื่องเดิมชิ้นเดิมวัดซ้ำ จุดกระจายรอบตำแหน่งเดิม" dots={EV_DOTS} />
+              <BullseyeSvg size={112} title={uiT('เป้าของรีพีททะบิลิตี้ คนเดิมเครื่องเดิมชิ้นเดิมวัดซ้ำ จุดกระจายรอบตำแหน่งเดิม')} dots={EV_DOTS} />
             </div>
-            <div className="text-xs leading-snug sm:text-sm">คนเดิม + เครื่องเดิม + ชิ้นเดิม วัดซ้ำแล้วค่าแกว่ง → สะท้อนตัวเครื่องวัด / Fixture</div>
+            <div className="text-xs leading-snug sm:text-sm">{uiT('คนเดิม + เครื่องเดิม + ชิ้นเดิม วัดซ้ำแล้วค่าแกว่ง → สะท้อนตัวเครื่องวัด / Fixture')}</div>
           </div>
         )}
         {show(2) && (
@@ -338,12 +339,12 @@ export const AstM9004EvAv: React.FC<VisualProps> = ({ caption, step }) => {
             <div className="mx-auto max-w-[180px]">
             <BullseyeSvg
               size={112}
-              title="เป้าของรีโพรดิวซิบิลิตี้ คนวัดเอบีซีได้กลุ่มจุดคนละตำแหน่ง ค่าเฉลี่ยต่างกัน"
+              title={uiT('เป้าของรีโพรดิวซิบิลิตี้ คนวัดเอบีซีได้กลุ่มจุดคนละตำแหน่ง ค่าเฉลี่ยต่างกัน')}
               dots={AV_DOTS}
               tags={AV_CLUSTERS.map((k) => ({ x: k.cx, y: k.cy - 0.17, text: k.tag, c: k.c }))}
             />
             </div>
-            <div className="text-xs leading-snug sm:text-sm">คนละคน (A / B / C) วัดชิ้นเดียวกัน ค่าเฉลี่ยต่างกัน → สะท้อนวิธีจับ / แรงกด</div>
+            <div className="text-xs leading-snug sm:text-sm">{uiT('คนละคน (A / B / C) วัดชิ้นเดียวกัน ค่าเฉลี่ยต่างกัน → สะท้อนวิธีจับ / แรงกด')}</div>
           </div>
         )}
       </div>
@@ -373,21 +374,21 @@ export const AstM9005StudyMatrix: React.FC<VisualProps> = ({ caption, step }) =>
     stepCount={3}
     notes={
       <p>
-        {V5_PARTS} ชิ้น × {V5_APPRAISERS.length} ผู้วัด × {V5_TRIALS} รอบ = {V5_PARTS * V5_APPRAISERS.length * V5_TRIALS} การวัด · เลขในช่อง = ลำดับที่สุ่มวัดในรอบนั้น (ตัวอย่างการสุ่ม) · คนวัดเห็นเพียงรหัสสุ่ม ไม่เห็นเบอร์ชิ้น
+        {uiT('{0} ชิ้น × {1} ผู้วัด × {2} รอบ = {3} การวัด · เลขในช่อง = ลำดับที่สุ่มวัดในรอบนั้น (ตัวอย่างการสุ่ม) · คนวัดเห็นเพียงรหัสสุ่ม ไม่เห็นเบอร์ชิ้น', V5_PARTS, V5_APPRAISERS.length, V5_TRIALS, V5_PARTS * V5_APPRAISERS.length * V5_TRIALS)}
       </p>
     }
   >
-    <A11yTitle title="ตารางแผนการทดลอง 10 ชิ้น 3 ผู้วัด 3 รอบ รวม 90 ช่อง ปิดเบอร์และสุ่มลำดับการวัด" />
-    <div className="text-sm font-bold text-slate-900">Blind & Randomized: ปิดเบอร์ชิ้นงาน + สุ่มลำดับวัด</div>
+    <A11yTitle title={uiT('ตารางแผนการทดลอง 10 ชิ้น 3 ผู้วัด 3 รอบ รวม 90 ช่อง ปิดเบอร์และสุ่มลำดับการวัด')} />
+    <div className="text-sm font-bold text-slate-900">{uiT('Blind & Randomized: ปิดเบอร์ชิ้นงาน + สุ่มลำดับวัด')}</div>
     <div className="grid grid-cols-1 gap-2 sm:grid-cols-3">
       {V5_APPRAISERS.map(
         (a, ai) =>
           (step === undefined || step >= ai + 1) && (
             <table key={a} data-appraiser={a} className="w-full table-fixed border-collapse rounded-lg text-center text-xs">
-              <caption className="pb-0.5 text-left text-sm font-bold text-slate-900">ผู้วัด {a}</caption>
+              <caption className="pb-0.5 text-left text-sm font-bold text-slate-900">{uiT('ผู้วัด {0}', a)}</caption>
               <thead>
                 <tr className="bg-slate-100 text-slate-900">
-                  <th className="px-0.5 py-0.5 font-bold">ชิ้น</th>
+                  <th className="px-0.5 py-0.5 font-bold">{uiT('ชิ้น')}</th>
                   {Array.from({ length: V5_TRIALS }, (_, t) => (
                     <th key={t} className="px-0.5 py-0.5 font-bold">
                       T{t + 1}
@@ -429,7 +430,7 @@ export const AstM9006Formulas: React.FC<VisualProps> = ({ caption, step }) => {
   const show = (k: number) => step === undefined || step >= k;
   return (
     <SvgFigure caption={caption} teachingData={false} stepCount={2}>
-      <A11yTitle title="การ์ดสูตรเกจอาร์แอนด์อาร์ อีวี เอวี จีอาร์อาร์ พีวี ทีวี และตัวชี้วัดสามตัว" />
+      <A11yTitle title={uiT('การ์ดสูตรเกจอาร์แอนด์อาร์ อีวี เอวี จีอาร์อาร์ พีวี ทีวี และตัวชี้วัดสามตัว')} />
       {show(1) && (
         <div data-formulas="" className="space-y-1">
           {V6_FORMULAS.map((c) => (
@@ -447,7 +448,7 @@ export const AstM9006Formulas: React.FC<VisualProps> = ({ caption, step }) => {
               <div className="text-sm font-bold">
                 {i + 1}. {c.k} <span className="font-mono font-normal">{c.f}</span>
               </div>
-              <div className="text-xs font-bold sm:text-sm">→ {c.use}</div>
+              <div className="text-xs font-bold sm:text-sm">→ {uiT(c.use)}</div>
             </div>
           ))}
         </div>
@@ -466,8 +467,8 @@ export const AstM9007TrafficLight: React.FC<VisualProps> = ({ caption, step }) =
   const show = (k: number) => step === undefined || step >= k;
   return (
     <SvgFigure caption={caption} teachingData={false} stepCount={4}>
-      <A11yTitle title="ไฟจราจรเกณฑ์ AIAG น้อยกว่า 10 เปอร์เซ็นต์เขียว 10 ถึง 30 เหลือง มากกว่า 30 แดง และ ndc อย่างน้อย 5" />
-      <div className="text-sm font-bold text-slate-900">%GRR และ %Tolerance</div>
+      <A11yTitle title={uiT('ไฟจราจรเกณฑ์ AIAG น้อยกว่า 10 เปอร์เซ็นต์เขียว 10 ถึง 30 เหลือง มากกว่า 30 แดง และ ndc อย่างน้อย 5')} />
+      <div className="text-sm font-bold text-slate-900">{uiT('%GRR และ %Tolerance')}</div>
       <ul className="space-y-1">
         {V7_LIGHTS.map(
           (l, i) =>
@@ -475,7 +476,7 @@ export const AstM9007TrafficLight: React.FC<VisualProps> = ({ caption, step }) =
               <li key={l.key} data-light={l.key} className={`flex items-center gap-2 rounded-lg border-2 px-2 py-1 ${l.box}`}>
                 <span className={`h-6 w-6 shrink-0 rounded-full ${l.tone}`} aria-hidden="true" />
                 <span className={`min-w-0 text-sm ${l.ink}`}>
-                  <b>{l.range}</b> {l.label}
+                  <b>{l.range}</b> {uiT(l.label)}
                 </span>
               </li>
             ),
@@ -484,12 +485,12 @@ export const AstM9007TrafficLight: React.FC<VisualProps> = ({ caption, step }) =
       {show(4) && (
         <>
           <div data-ndc="" className="rounded-lg border-2 border-emerald-500 bg-white px-2 py-1 text-sm text-slate-900">
-            <b>ndc ≥ 5</b> ผ่าน · <b>ndc &lt; 5</b> ใช้คุม SPC ไม่ได้ <span className="text-xs text-slate-600 sm:text-sm">(เกณฑ์ AIAG ใช้ ≥ 5 อย่างเดียว)</span>
+            <b>ndc ≥ 5</b> {uiT('ผ่าน ·')} <b>ndc &lt; 5</b> {uiT('ใช้คุม SPC ไม่ได้')} <span className="text-xs text-slate-600 sm:text-sm">{uiT('(เกณฑ์ AIAG ใช้ ≥ 5 อย่างเดียว)')}</span>
           </div>
           <div data-warning="" className="rounded-lg border-2 border-amber-500 bg-amber-50 px-2 py-1 text-amber-950">
-            <div className="text-sm font-bold">⚠ ข้อควรระวัง</div>
+            <div className="text-sm font-bold">{uiT('⚠ ข้อควรระวัง')}</div>
             <div className="text-xs leading-snug sm:text-sm">
-              %Tolerance &lt; 10% แต่ %GRR (%SV) &gt; 30% = เกจพอใช้คัด Spec ได้ แต่ <b>ใช้ทำ SPC Control Chart ไม่ได้</b> เพราะความแปรปรวนเกจกลบความแปรปรวนชิ้นงาน
+              {uiT('%Tolerance < 10% แต่ %GRR (%SV) > 30% = เกจพอใช้คัด Spec ได้ แต่')} <b>{uiT('ใช้ทำ SPC Control Chart ไม่ได้')}</b> {uiT('เพราะความแปรปรวนเกจกลบความแปรปรวนชิ้นงาน')}
             </div>
           </div>
         </>
@@ -509,23 +510,23 @@ export const AstM9008FixRouter: React.FC<VisualProps> = ({ caption, step }) => {
   const caseRoute = n.av > n.ev ? 'av' : 'ev';
   return (
     <SvgFigure caption={caption} teachingData={false} stepCount={3}>
-      <A11yTitle title="ตัวแยกทาง ถ้าอีวีมากกว่าเอวีให้ซ่อมเกจหรือฟิกซ์เจอร์ ถ้าเอวีมากกว่าอีวีให้ปรับวิธีจับและใช้แรตเชตสต็อป" />
-      {show(1) && <div className="text-center text-sm font-bold text-slate-900">ผลไม่ผ่าน → ดูว่า EV หรือ AV ใหญ่กว่ากัน</div>}
+      <A11yTitle title={uiT('ตัวแยกทาง ถ้าอีวีมากกว่าเอวีให้ซ่อมเกจหรือฟิกซ์เจอร์ ถ้าเอวีมากกว่าอีวีให้ปรับวิธีจับและใช้แรตเชตสต็อป')} />
+      {show(1) && <div className="text-center text-sm font-bold text-slate-900">{uiT('ผลไม่ผ่าน → ดูว่า EV หรือ AV ใหญ่กว่ากัน')}</div>}
       <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
         {V8_ROUTES.map(
           (r, i) =>
             show(i + 2) && (
               <div key={r.key} data-route={r.key} className={`rounded-lg border-2 px-2 py-1.5 ${r.tone}`}>
-                <div className="text-sm font-bold">ถ้า {r.when}</div>
-                <div className="text-xs leading-snug sm:text-sm">{r.what}</div>
+                <div className="text-sm font-bold">{uiT('ถ้า {0}', r.when)}</div>
+                <div className="text-xs leading-snug sm:text-sm">{uiT(r.what)}</div>
                 <ul className="mt-0.5 list-disc pl-4 text-xs font-bold leading-snug sm:text-sm">
                   {r.fixes.map((f) => (
-                    <li key={f}>{f}</li>
+                    <li key={f}>{uiT(f)}</li>
                   ))}
                 </ul>
                 {r.key === caseRoute && (
                   <div data-case-route="" className="mt-1 rounded bg-white px-1.5 py-0.5 text-xs font-bold text-slate-800 sm:text-sm">
-                    เคส Pin OD ใน Workshop (บทที่ 4) ตกฝั่งนี้
+                    {uiT('เคส Pin OD ใน Workshop (บทที่ 4) ตกฝั่งนี้')}
                   </div>
                 )}
               </div>
@@ -558,7 +559,7 @@ export const AstM9019XrVsAnova: React.FC<VisualProps> = ({ caption, step }) => {
   const show = (k: number) => step === undefined || step >= k;
   return (
     <SvgFigure caption={caption} teachingData={false} stepCount={3}>
-      <A11yTitle title="เทียบวิธีเอ็กซ์บาร์อาร์กับอะโนวา อะโนวาแยกปฏิสัมพันธ์ระหว่างชิ้นงานกับผู้วัดได้ เอ็กซ์บาร์อาร์แยกไม่ได้" />
+      <A11yTitle title={uiT('เทียบวิธีเอ็กซ์บาร์อาร์กับอะโนวา อะโนวาแยกปฏิสัมพันธ์ระหว่างชิ้นงานกับผู้วัดได้ เอ็กซ์บาร์อาร์แยกไม่ได้')} />
       <div className="grid grid-cols-1 gap-2 md:grid-cols-2">
         {V9_METHODS.map(
           (m, i) =>
@@ -568,8 +569,8 @@ export const AstM9019XrVsAnova: React.FC<VisualProps> = ({ caption, step }) => {
                 <dl className="mt-0.5 space-y-0.5 text-xs leading-snug sm:text-sm">
                   {m.cells.map((c, k) => (
                     <div key={V9_ROWS[k]} className={show(3) && k === m.hot ? 'rounded bg-white px-1 font-bold ring-2 ring-rose-400' : ''}>
-                      <dt className="inline font-bold">{V9_ROWS[k]}: </dt>
-                      <dd className="inline">{c}</dd>
+                      <dt className="inline font-bold">{uiT(V9_ROWS[k])}: </dt>
+                      <dd className="inline">{uiT(c)}</dd>
                     </div>
                   ))}
                 </dl>
@@ -577,7 +578,7 @@ export const AstM9019XrVsAnova: React.FC<VisualProps> = ({ caption, step }) => {
             ),
         )}
       </div>
-      {show(3) && <div data-interaction="" className="text-center text-sm font-bold text-rose-800">จุดตัดสิน: Part × Appraiser Interaction — ANOVA แยกได้ · X̄-R แยกไม่ได้</div>}
+      {show(3) && <div data-interaction="" className="text-center text-sm font-bold text-rose-800">{uiT('จุดตัดสิน: Part × Appraiser Interaction — ANOVA แยกได้ · X̄-R แยกไม่ได้')}</div>}
     </SvgFigure>
   );
 };
@@ -588,12 +589,12 @@ export const AstM9020DestructiveSplit: React.FC<VisualProps> = ({ caption, step 
   const chip = 'rounded px-1.5 py-0.5 text-xs font-bold sm:text-sm';
   return (
     <SvgFigure caption={caption} teachingData={false} stepCount={2}>
-      <A11yTitle title="เทียบการศึกษาแบบไม่ทำลายชิ้นงานใช้ครอสสตัดดี้ กับแบบทำลายชิ้นงานใช้เนสเต็ดสตัดดี้จากแบตช์เดียวกัน" />
+      <A11yTitle title={uiT('เทียบการศึกษาแบบไม่ทำลายชิ้นงานใช้ครอสสตัดดี้ กับแบบทำลายชิ้นงานใช้เนสเต็ดสตัดดี้จากแบตช์เดียวกัน')} />
       <div className="grid grid-cols-1 gap-2 md:grid-cols-2">
         {show(1) && (
           <div data-study="crossed" className="rounded-lg border-2 border-sky-400 bg-sky-50 px-2 py-1.5 text-sky-950">
             <div className="text-sm font-bold">Non-Destructive → Crossed Study</div>
-            <div className="text-xs leading-snug sm:text-sm">ไมโครมิเตอร์ · CMM · เวอร์เนียร์ — ชิ้นเดิมวัดซ้ำได้</div>
+            <div className="text-xs leading-snug sm:text-sm">{uiT('ไมโครมิเตอร์ · CMM · เวอร์เนียร์ — ชิ้นเดิมวัดซ้ำได้')}</div>
             <div className="mt-1 space-y-0.5">
               {['A', 'B', 'C'].map((a) => (
                 <div key={a} className="flex flex-wrap items-center gap-1">
@@ -606,13 +607,13 @@ export const AstM9020DestructiveSplit: React.FC<VisualProps> = ({ caption, step 
                 </div>
               ))}
             </div>
-            <div className="mt-1 text-xs font-bold sm:text-sm">ชิ้นเดียวกันวนให้ทุกคน · 10 × 3 × 3 = 90 การวัด</div>
+            <div className="mt-1 text-xs font-bold sm:text-sm">{uiT('ชิ้นเดียวกันวนให้ทุกคน · 10 × 3 × 3 = 90 การวัด')}</div>
           </div>
         )}
         {show(2) && (
           <div data-study="nested" className="rounded-lg border-2 border-amber-400 bg-amber-50 px-2 py-1.5 text-amber-950">
             <div className="text-sm font-bold">Destructive → Nested Study</div>
-            <div className="text-xs leading-snug sm:text-sm">Pull Test · Weld Strength · Burst Test · Cross-Section — วัดซ้ำชิ้นเดิมไม่ได้</div>
+            <div className="text-xs leading-snug sm:text-sm">{uiT('Pull Test · Weld Strength · Burst Test · Cross-Section — วัดซ้ำชิ้นเดิมไม่ได้')}</div>
             <div className="mt-1 space-y-0.5">
               {['A', 'B', 'C'].map((a, ai) => (
                 <div key={a} className="flex flex-wrap items-center gap-1">
@@ -625,7 +626,7 @@ export const AstM9020DestructiveSplit: React.FC<VisualProps> = ({ caption, step 
                 </div>
               ))}
             </div>
-            <div className="mt-1 text-xs font-bold sm:text-sm">S1–S9 จาก Batch เดียวกันที่ผลิตต่อเนื่องในสภาวะนิ่ง · เช่น 10 Batches × 3 Appraisers × 3 Samples</div>
+            <div className="mt-1 text-xs font-bold sm:text-sm">{uiT('S1–S9 จาก Batch เดียวกันที่ผลิตต่อเนื่องในสภาวะนิ่ง · เช่น 10 Batches × 3 Appraisers × 3 Samples')}</div>
           </div>
         )}
       </div>
@@ -638,26 +639,26 @@ export const AstM9021SpecialCases: React.FC<VisualProps> = ({ caption, step }) =
   const show = (k: number) => step === undefined || step >= k;
   return (
     <SvgFigure caption={caption} teachingData={false} stepCount={2}>
-      <A11yTitle title="กรณีพิเศษ ผู้วัดคนเดียวทำเกจอาร์แอนด์อาร์ไม่ได้ให้ทำไทป์วัน และเครื่องวัดอัตโนมัติให้ประเมินอีวีและสลับคนโหลดงาน" />
+      <A11yTitle title={uiT('กรณีพิเศษ ผู้วัดคนเดียวทำเกจอาร์แอนด์อาร์ไม่ได้ให้ทำไทป์วัน และเครื่องวัดอัตโนมัติให้ประเมินอีวีและสลับคนโหลดงาน')} />
       <div className="grid grid-cols-1 gap-2 md:grid-cols-2">
         {show(1) && (
           <div data-case="one-appraiser" className="rounded-lg border-2 border-rose-400 bg-rose-50 px-2 py-1.5 text-rose-950">
-            <div className="text-sm font-bold">① Appraiser = 1 → Gage R&R มาตรฐาน ✕</div>
-            <div className="text-xs leading-snug sm:text-sm">ไม่มีคนเทียบ → หา AV ไม่ได้ (ได้แค่ EV)</div>
+            <div className="text-sm font-bold">{uiT('① Appraiser = 1 → Gage R&R มาตรฐาน ✕')}</div>
+            <div className="text-xs leading-snug sm:text-sm">{uiT('ไม่มีคนเทียบ → หา AV ไม่ได้ (ได้แค่ EV)')}</div>
             <ul className="mt-0.5 list-disc pl-4 text-xs font-bold leading-snug sm:text-sm">
-              <li>มีคนวัดจริงหลายคน → เพิ่มเป็น 2–3 คน</li>
-              <li>คนเดียวจริง ๆ → Type 1 Gage Study (วัด Master ซ้ำ 50 ครั้ง หา Cg, Cgk)</li>
-              <li>หรือ Repeatability Study (EV + Bias + Stability) + หมายเหตุในรายงาน</li>
+              <li>{uiT('มีคนวัดจริงหลายคน → เพิ่มเป็น 2–3 คน')}</li>
+              <li>{uiT('คนเดียวจริง ๆ → Type 1 Gage Study (วัด Master ซ้ำ 50 ครั้ง หา Cg, Cgk)')}</li>
+              <li>{uiT('หรือ Repeatability Study (EV + Bias + Stability) + หมายเหตุในรายงาน')}</li>
             </ul>
           </div>
         )}
         {show(2) && (
           <div data-case="automated" className="rounded-lg border-2 border-sky-400 bg-sky-50 px-2 py-1.5 text-sky-950">
-            <div className="text-sm font-bold">② เครื่องวัดอัตโนมัติ (CMM / Vision / Auto Tester)</div>
-            <div className="text-xs leading-snug sm:text-sm">คนแค่ Load งานแล้วกดปุ่ม</div>
+            <div className="text-sm font-bold">{uiT('② เครื่องวัดอัตโนมัติ (CMM / Vision / Auto Tester)')}</div>
+            <div className="text-xs leading-snug sm:text-sm">{uiT('คนแค่ Load งานแล้วกดปุ่ม')}</div>
             <ul className="mt-0.5 list-disc pl-4 text-xs font-bold leading-snug sm:text-sm">
-              <li>Automated Gage / Type 1 Study: 1 Appraiser × 10 Parts × 3–5 Trials → ประเมิน EV</li>
-              <li>Pro Tip: สลับ 2–3 คนมา Load ชิ้นงาน เพื่อพิสูจน์ว่า AV ≈ 0</li>
+              <li>{uiT('Automated Gage / Type 1 Study: 1 Appraiser × 10 Parts × 3–5 Trials → ประเมิน EV')}</li>
+              <li>{uiT('Pro Tip: สลับ 2–3 คนมา Load ชิ้นงาน เพื่อพิสูจน์ว่า AV ≈ 0')}</li>
             </ul>
           </div>
         )}
@@ -692,9 +693,9 @@ export const AstM9009AccPrec: React.FC<VisualProps> = ({ caption, step }) => {
         <div className="grid grid-cols-2 gap-1.5">
           {V12_TARGETS.map((t) => (
             <div key={t.key} data-quad={t.key} className="rounded-lg border border-slate-300 bg-white px-1.5 py-1 text-center">
-              <div className="text-xs font-bold text-slate-900 sm:text-sm">{t.label}</div>
+              <div className="text-xs font-bold text-slate-900 sm:text-sm">{uiT(t.label)}</div>
               <div className="mx-auto max-w-[150px]">
-                <BullseyeSvg size={120} title={`เป้า${t.label}`} dots={t.dots} />
+                <BullseyeSvg size={120} title={uiT('เป้า{0}', uiT(t.label))} dots={t.dots} />
               </div>
               <div className="text-xs sm:text-sm">
                 <span className={t.acc ? 'text-emerald-700' : 'text-rose-700'}>Accuracy {mark(t.acc)}</span> · <span className={t.prec ? 'text-emerald-700' : 'text-rose-700'}>Precision {mark(t.prec)}</span>
@@ -705,8 +706,8 @@ export const AstM9009AccPrec: React.FC<VisualProps> = ({ caption, step }) => {
       )}
       {show(2) && (
         <div data-legend="" className="grid grid-cols-1 gap-1 text-xs font-bold sm:grid-cols-2 sm:text-sm">
-          <div className="rounded bg-violet-100 px-2 py-1 text-violet-950">Precision (เกาะกลุ่ม) = Gage R&R: EV & AV</div>
-          <div className="rounded bg-sky-100 px-2 py-1 text-sky-950">Accuracy (ตรงเป้า) = Bias · Linearity · Stability</div>
+          <div className="rounded bg-violet-100 px-2 py-1 text-violet-950">{uiT('Precision (เกาะกลุ่ม) = Gage R&R: EV & AV')}</div>
+          <div className="rounded bg-sky-100 px-2 py-1 text-sky-950">{uiT('Accuracy (ตรงเป้า) = Bias · Linearity · Stability')}</div>
         </div>
       )}
       {show(3) && (
@@ -732,7 +733,7 @@ const bellPath = (cx: number, s: number, base: number, H: number) =>
 export const AstM9010Bias: React.FC<VisualProps> = ({ caption, step }) => {
   const show = (k: number) => step === undefined || step >= k;
   return (
-    <SvgFigure caption={caption} teachingData={false} stepCount={3} notes={<p>วิธีตรวจ: วัด Master ชิ้นเดียวซ้ำ 10–15 ครั้ง แล้วดูว่า 0 อยู่ในช่วง 95% CI ของ Bias หรือไม่ (ภาพเชิงแนวคิด ไม่มีสเกลตัวเลข)</p>}>
+    <SvgFigure caption={caption} teachingData={false} stepCount={3} notes={<p>{uiT('วิธีตรวจ: วัด Master ชิ้นเดียวซ้ำ 10–15 ครั้ง แล้วดูว่า 0 อยู่ในช่วง 95% CI ของ Bias หรือไม่ (ภาพเชิงแนวคิด ไม่มีสเกลตัวเลข)')}</p>}>
       <ResponsiveSvg
         wide={COLUMN}
         render={(w) => {
@@ -741,7 +742,7 @@ export const AstM9010Bias: React.FC<VisualProps> = ({ caption, step }) => {
           const s = w * 0.07;
           const base = 112;
           return (
-            <SvgShell w={w} h={186} title="การกระจายของค่าที่วัดเลื่อนออกจากค่าอ้างอิงมาสเตอร์ ระยะห่างคือไบแอส ช่วงความเชื่อมั่นไม่คร่อมศูนย์ ต้องซีโร่หรือคาลิเบรต">
+            <SvgShell w={w} h={186} title={uiT('การกระจายของค่าที่วัดเลื่อนออกจากค่าอ้างอิงมาสเตอร์ ระยะห่างคือไบแอส ช่วงความเชื่อมั่นไม่คร่อมศูนย์ ต้องซีโร่หรือคาลิเบรต')}>
               <line x1={ref} x2={ref} y1={20} y2={base} stroke="#334155" strokeWidth="2" strokeDasharray="5 3" />
               <text x={ref} y={14} textAnchor="middle" fontSize={FONT} fontWeight={700} fill="#334155">
                 Master Ref
@@ -766,7 +767,7 @@ export const AstM9010Bias: React.FC<VisualProps> = ({ caption, step }) => {
                   <line x1={obs - s * 0.9} x2={obs - s * 0.9} y1={base + 40} y2={base + 52} stroke="#7c3aed" strokeWidth="2" />
                   <line x1={obs + s * 0.9} x2={obs + s * 0.9} y1={base + 40} y2={base + 52} stroke="#7c3aed" strokeWidth="2" />
                   <text x={8} y={base + 62} fontSize={FONT} fontWeight={700} fill="#6d28d9">
-                    95% CI ไม่คร่อม 0 → มี Bias
+                    {uiT('95% CI ไม่คร่อม 0 → มี Bias')}
                   </text>
                 </g>
               )}
@@ -800,7 +801,7 @@ const V14_BAD = [0.02, 0.2, 0.4, 0.62, 0.85];
 export const AstM9011Linearity: React.FC<VisualProps> = ({ caption, step }) => {
   const show = (k: number) => step === undefined || step >= k;
   return (
-    <SvgFigure caption={caption} stepCount={2} notes={<p>Master อย่างน้อย 5 ขนาด (แนวปฏิบัติทั่วไป) ครอบคลุมช่วงใช้งานจริง · รูปแบบเส้นเป็นภาพตัวอย่าง ไม่ใช่ค่าวัดจริง</p>}>
+    <SvgFigure caption={caption} stepCount={2} notes={<p>{uiT('Master อย่างน้อย 5 ขนาด (แนวปฏิบัติทั่วไป) ครอบคลุมช่วงใช้งานจริง · รูปแบบเส้นเป็นภาพตัวอย่าง ไม่ใช่ค่าวัดจริง')}</p>}>
       <ResponsiveSvg
         wide={COLUMN}
         render={(w) => {
@@ -812,7 +813,7 @@ export const AstM9011Linearity: React.FC<VisualProps> = ({ caption, step }) => {
           const sy = (v: number) => top + ph / 2 - v * (ph / 2 - 6);
           const line = (vs: number[]) => vs.map((v, i) => `${sx(i).toFixed(1)},${sy(v).toFixed(1)}`).join(' ');
           return (
-            <SvgShell w={w} h={top + ph + 44} title="กราฟไบแอสเทียบค่าอ้างอิงห้าขนาด เส้นแบนความชันใกล้ศูนย์ดี เส้นเอียงชันแย่" data={{ sizes: V14_SIZES.join(',') }}>
+            <SvgShell w={w} h={top + ph + 44} title={uiT('กราฟไบแอสเทียบค่าอ้างอิงห้าขนาด เส้นแบนความชันใกล้ศูนย์ดี เส้นเอียงชันแย่')} data={{ sizes: V14_SIZES.join(',') }}>
               <text x={4} y={14} fontSize={FONT} fontWeight={700} fill="#0f172a">
                 Bias vs Reference Value
               </text>
@@ -836,7 +837,7 @@ export const AstM9011Linearity: React.FC<VisualProps> = ({ caption, step }) => {
                     <circle key={i} cx={sx(i)} cy={sy(v)} r={3.5} fill="#059669" />
                   ))}
                   <text x={w - Rr - 4} y={sy(0) + 20} textAnchor="end" fontSize={FONT} fontWeight={700} fill="#047857">
-                    Slope ≈ 0 ✓ Linearity ดี
+                    {uiT('Slope ≈ 0 ✓ Linearity ดี')}
                   </text>
                 </g>
               )}
@@ -847,7 +848,7 @@ export const AstM9011Linearity: React.FC<VisualProps> = ({ caption, step }) => {
                     <circle key={i} cx={sx(i)} cy={sy(v)} r={3.5} fill="#e11d48" />
                   ))}
                   <text x={L + 6} y={top + 16} fontSize={FONT} fontWeight={700} fill="#be123c">
-                    เอียงชัน ✕ ชิ้นใหญ่เพี้ยน → สอบเทียบ/ซ่อม
+                    {uiT('เอียงชัน ✕ ชิ้นใหญ่เพี้ยน → สอบเทียบ/ซ่อม')}
                   </text>
                 </g>
               )}
@@ -867,7 +868,7 @@ export const AstM9012Stability: React.FC<VisualProps> = ({ caption, step }) => {
   const show = (k: number) => step === undefined || step >= k;
   const nShow = show(2) ? V15_X.length : 8;
   return (
-    <SvgFigure caption={caption} stepCount={3} notes={<p>นำ Master Check Standard มาวัดซ้ำทุกกะ / ทุกวัน (ตัวอย่างการตั้งค่า n = 3–5 ครั้ง) แล้วพล็อตบน X̄-R Chart · รูปแบบจุดเป็นภาพตัวอย่าง</p>}>
+    <SvgFigure caption={caption} stepCount={3} notes={<p>{uiT('นำ Master Check Standard มาวัดซ้ำทุกกะ / ทุกวัน (ตัวอย่างการตั้งค่า n = 3–5 ครั้ง) แล้วพล็อตบน X̄-R Chart · รูปแบบจุดเป็นภาพตัวอย่าง')}</p>}>
       {show(1) && (
         <ResponsiveSvg
           wide={COLUMN}
@@ -883,9 +884,9 @@ export const AstM9012Stability: React.FC<VisualProps> = ({ caption, step }) => {
             const y2 = (v: number) => t2 + h2 - v * (h2 - 10);
             const ooc = (i: number) => Math.abs(V15_X[i]) > 1;
             return (
-              <SvgShell w={w} h={t2 + h2 + 22} title="กราฟเอ็กซ์บาร์อาร์ของมาสเตอร์เช็กสแตนดาร์ดรายวัน ช่วงแรกนิ่ง แล้วลอยออกนอกเส้นควบคุม เครื่องวัดเริ่มดริฟต์" data={{ chart: 'stability', ooc: V15_X.filter((_, i) => i < nShow && ooc(i)).length }}>
+              <SvgShell w={w} h={t2 + h2 + 22} title={uiT('กราฟเอ็กซ์บาร์อาร์ของมาสเตอร์เช็กสแตนดาร์ดรายวัน ช่วงแรกนิ่ง แล้วลอยออกนอกเส้นควบคุม เครื่องวัดเริ่มดริฟต์')} data={{ chart: 'stability', ooc: V15_X.filter((_, i) => i < nShow && ooc(i)).length }}>
                 <text x={L} y={14} fontSize={FONT} fontWeight={700} fill="#0f172a">
-                  X̄ Chart (Master Check Standard รายวัน)
+                  {uiT('X̄ Chart (Master Check Standard รายวัน)')}
                 </text>
                 {[1, -1].map((v) => (
                   <line key={v} x1={L} x2={w - Rr} y1={y1(v)} y2={y1(v)} stroke="#e11d48" strokeDasharray="5 3" />
@@ -918,7 +919,7 @@ export const AstM9012Stability: React.FC<VisualProps> = ({ caption, step }) => {
                   <circle key={i} cx={sx(i)} cy={y2(v)} r={3} fill="#0369a1" stroke="#fff" />
                 ))}
                 <text x={(L + w - Rr) / 2} y={t2 + h2 + 16} textAnchor="middle" fontSize={FONT} fill="#475569">
-                  วัน / กะ →
+                  {uiT('วัน / กะ →')}
                 </text>
               </SvgShell>
             );
@@ -927,7 +928,7 @@ export const AstM9012Stability: React.FC<VisualProps> = ({ caption, step }) => {
       )}
       {show(3) && (
         <div data-alert="" className="rounded-lg border-2 border-rose-500 bg-rose-50 px-2 py-1 text-sm font-bold text-rose-900">
-          จุด OOC = เครื่องวัดเริ่ม Drift → หยุดใช้งานและ Calibrate ทันที
+          {uiT('จุด OOC = เครื่องวัดเริ่ม Drift → หยุดใช้งานและ Calibrate ทันที')}
         </div>
       )}
     </SvgFigure>
@@ -966,7 +967,7 @@ export const AstM9013ReportPanels: React.FC<VisualProps> = ({ caption, step }) =
   );
   const appraiserColor = ['#0369a1', '#b45309', '#6d28d9'];
   const panels = [
-    <PanelSvg key={1} head="① Components of Variation" title="แผงองค์ประกอบความแปรปรวน เทียบรีพีททะบิลิตี้ รีโพรดิวซิบิลิตี้ และชิ้นงานต่อชิ้นงาน" data={{ panel: 1 }}>
+    <PanelSvg key={1} head="① Components of Variation" title={uiT('แผงองค์ประกอบความแปรปรวน เทียบรีพีททะบิลิตี้ รีโพรดิวซิบิลิตี้ และชิ้นงานต่อชิ้นงาน')} data={{ panel: 1 }}>
       {box}
       {[
         { k: 'Repeat', v: 0.18 },
@@ -984,9 +985,9 @@ export const AstM9013ReportPanels: React.FC<VisualProps> = ({ caption, step }) =
           </g>
         );
       })}
-      {verdict(P_H - 8, 'Part-to-Part ควรสูงสุด')}
+      {verdict(P_H - 8, uiT('Part-to-Part ควรสูงสุด'))}
     </PanelSvg>,
-    <PanelSvg key={2} head="② R Chart by Appraiser" title="แผงอาร์ชาร์ทแยกผู้วัด ทุกจุดต้องอยู่ในลิมิต แปลว่าคนวัดสม่ำเสมอ" data={{ panel: 2, want: 'in-control' }}>
+    <PanelSvg key={2} head="② R Chart by Appraiser" title={uiT('แผงอาร์ชาร์ทแยกผู้วัด ทุกจุดต้องอยู่ในลิมิต แปลว่าคนวัดสม่ำเสมอ')} data={{ panel: 2, want: 'in-control' }}>
       {box}
       <line x1={x0} x2={x0 + pw} y1={top + 10} y2={top + 10} stroke="#e11d48" strokeDasharray="5 3" />
       <text x={x0 + pw - 2} y={top + 24} textAnchor="end" fontSize={FONT} fill="#be123c">
@@ -995,10 +996,10 @@ export const AstM9013ReportPanels: React.FC<VisualProps> = ({ caption, step }) =
       {[0, 1, 2].map((a) =>
         V16_RVALS.slice(0, 8).map((v, k) => <circle key={`${a}-${k}`} cx={x0 + 8 + a * (pw / 3) + k * ((pw / 3 - 14) / 7)} cy={top + ph - 4 - v * (ph - 22)} r={2.6} fill={appraiserColor[a]} />),
       )}
-      {verdict(P_H - 25, '✓ ต้องอยู่ในลิมิตทุกจุด')}
-      {verdict(P_H - 8, '= คนวัดสม่ำเสมอ (จุดเกิน = คนนั้นวัดไม่นิ่ง)', '#334155')}
+      {verdict(P_H - 25, uiT('✓ ต้องอยู่ในลิมิตทุกจุด'))}
+      {verdict(P_H - 8, uiT('= คนวัดสม่ำเสมอ (จุดเกิน = คนนั้นวัดไม่นิ่ง)'), '#334155')}
     </PanelSvg>,
-    <PanelSvg key={3} head="③ Xbar Chart by Appraiser" title="แผงเอ็กซ์บาร์ชาร์ทแยกผู้วัด จุดควรออกนอกลิมิตให้มากที่สุด แปลว่าเครื่องวัดแยกชิ้นงานได้" data={{ panel: 3, want: 'out-of-control' }}>
+    <PanelSvg key={3} head="③ Xbar Chart by Appraiser" title={uiT('แผงเอ็กซ์บาร์ชาร์ทแยกผู้วัด จุดควรออกนอกลิมิตให้มากที่สุด แปลว่าเครื่องวัดแยกชิ้นงานได้')} data={{ panel: 3, want: 'out-of-control' }}>
       {box}
       <line x1={x0} x2={x0 + pw} y1={top + ph / 2 - 8} y2={top + ph / 2 - 8} stroke="#e11d48" strokeDasharray="5 3" />
       <line x1={x0} x2={x0 + pw} y1={top + ph / 2 + 8} y2={top + ph / 2 + 8} stroke="#e11d48" strokeDasharray="5 3" />
@@ -1008,18 +1009,18 @@ export const AstM9013ReportPanels: React.FC<VisualProps> = ({ caption, step }) =
           return <circle key={`${a}-${k}`} cx={x0 + 8 + a * (pw / 3) + k * ((pw / 3 - 14) / 7)} cy={yy} r={2.6} fill={appraiserColor[a]} />;
         }),
       )}
-      {verdict(P_H - 25, '✓ ต้องออกนอกลิมิตให้มากที่สุด')}
-      {verdict(P_H - 8, '= เครื่องวัดแยกความต่างระหว่าง Part ได้', '#334155')}
+      {verdict(P_H - 25, uiT('✓ ต้องออกนอกลิมิตให้มากที่สุด'))}
+      {verdict(P_H - 8, uiT('= เครื่องวัดแยกความต่างระหว่าง Part ได้'), '#334155')}
     </PanelSvg>,
-    <PanelSvg key={4} head="④ By Part" title="แผงค่าเฉลี่ยรายชิ้นงาน ชิ้นงานต่างกันชัดเจน" data={{ panel: 4 }}>
+    <PanelSvg key={4} head="④ By Part" title={uiT('แผงค่าเฉลี่ยรายชิ้นงาน ชิ้นงานต่างกันชัดเจน')} data={{ panel: 4 }}>
       {box}
       <polyline points={V16_PART.map((v, k) => `${sxN(k, 10).toFixed(1)},${(top + ph - 6 - v * (ph - 12)).toFixed(1)}`).join(' ')} fill="none" stroke="#0369a1" strokeWidth="1.8" />
       {V16_PART.map((v, k) => (
         <circle key={k} cx={sxN(k, 10)} cy={top + ph - 6 - v * (ph - 12)} r={3} fill="#0369a1" />
       ))}
-      {verdict(P_H - 12, 'ชิ้นงานแต่ละชิ้นต่างกันชัด', '#334155')}
+      {verdict(P_H - 12, uiT('ชิ้นงานแต่ละชิ้นต่างกันชัด'), '#334155')}
     </PanelSvg>,
-    <PanelSvg key={5} head="⑤ By Appraiser" title="แผงค่าเฉลี่ยรายผู้วัด เอบีซีควรอยู่ระดับใกล้กัน" data={{ panel: 5 }}>
+    <PanelSvg key={5} head="⑤ By Appraiser" title={uiT('แผงค่าเฉลี่ยรายผู้วัด เอบีซีควรอยู่ระดับใกล้กัน')} data={{ panel: 5 }}>
       {box}
       {['A', 'B', 'C'].map((a, i) => {
         const cx = x0 + pw * (0.2 + i * 0.3);
@@ -1034,9 +1035,9 @@ export const AstM9013ReportPanels: React.FC<VisualProps> = ({ caption, step }) =
         );
       })}
       <line x1={x0} x2={x0 + pw} y1={top + 35} y2={top + 35} stroke="#94a3b8" strokeDasharray="3 3" />
-      {verdict(P_H - 8, 'ค่าเฉลี่ย A, B, C ใกล้กัน = ดี')}
+      {verdict(P_H - 8, uiT('ค่าเฉลี่ย A, B, C ใกล้กัน = ดี'))}
     </PanelSvg>,
-    <PanelSvg key={6} head="⑥ Part × Appraiser Interaction" title="แผงปฏิสัมพันธ์ชิ้นงานกับผู้วัด เส้นของเอบีซีขนานกันดี เส้นตัดไขว้แปลว่ามีปฏิสัมพันธ์" data={{ panel: 6 }}>
+    <PanelSvg key={6} head="⑥ Part × Appraiser Interaction" title={uiT('แผงปฏิสัมพันธ์ชิ้นงานกับผู้วัด เส้นของเอบีซีขนานกันดี เส้นตัดไขว้แปลว่ามีปฏิสัมพันธ์')} data={{ panel: 6 }}>
       {box}
       {[0, 1, 2].map((a) => (
         <polyline
@@ -1047,14 +1048,14 @@ export const AstM9013ReportPanels: React.FC<VisualProps> = ({ caption, step }) =
           strokeWidth="1.6"
         />
       ))}
-      {verdict(P_H - 25, 'เส้น A, B, C ขนาน / ทับกัน = ดี')}
-      {verdict(P_H - 8, 'เส้นตัดไขว้ไปมา = มี Interaction ✕', '#be123c')}
+      {verdict(P_H - 25, uiT('เส้น A, B, C ขนาน / ทับกัน = ดี'))}
+      {verdict(P_H - 8, uiT('เส้นตัดไขว้ไปมา = มี Interaction ✕'), '#be123c')}
     </PanelSvg>,
   ];
   return (
-    <SvgFigure caption={caption} teachingData={false} mode="stacked" stepCount={6} notes={<p>เป็นรูปแบบรายงานทั่วไป (ภาพตัวอย่างของรายงานที่ดี) ไม่ใช่ผลของเคส Pin OD</p>}>
+    <SvgFigure caption={caption} teachingData={false} mode="stacked" stepCount={6} notes={<p>{uiT('เป็นรูปแบบรายงานทั่วไป (ภาพตัวอย่างของรายงานที่ดี) ไม่ใช่ผลของเคส Pin OD')}</p>}>
       <div data-rule="" className="rounded-lg border-2 border-violet-500 bg-violet-50 px-2 py-1 text-sm text-violet-950">
-        <b>อ่านกลับด้านกับ SPC ปกติ:</b> R Chart ต้อง <b>อยู่ในลิมิต</b> (คนวัดสม่ำเสมอ) แต่ Xbar Chart ต้องมีจุด <b>ออกนอกลิมิตมาก</b> (แยก Part ได้)
+        <b>{uiT('อ่านกลับด้านกับ SPC ปกติ:')}</b> {uiT('R Chart ต้อง')} <b>{uiT('อยู่ในลิมิต')}</b> {uiT('(คนวัดสม่ำเสมอ) แต่ Xbar Chart ต้องมีจุด')} <b>{uiT('ออกนอกลิมิตมาก')}</b> {uiT('(แยก Part ได้)')}
       </div>
       <div className="grid grid-cols-1 gap-2 md:grid-cols-2 lg:grid-cols-3">
         {panels.map(
@@ -1078,30 +1079,30 @@ export const AstM9014Brief: React.FC<VisualProps> = ({ caption, step }) => {
   const tone = ['bg-sky-100 text-sky-950', 'bg-amber-100 text-amber-950', 'bg-violet-100 text-violet-950'];
   return (
     <SvgFigure caption={caption} stepCount={3}>
-      <A11yTitle title="การ์ดโจทย์เวิร์กช็อป พินโอดี 12.000 บวกลบ 0.100 มิลลิเมตร สิบชิ้น สามผู้วัด สามรอบ รวมเก้าสิบการวัด" />
+      <A11yTitle title={uiT('การ์ดโจทย์เวิร์กช็อป พินโอดี 12.000 บวกลบ 0.100 มิลลิเมตร สิบชิ้น สามผู้วัด สามรอบ รวมเก้าสิบการวัด')} />
       {show(1) && (
         <div data-spec="" className="rounded-lg border-2 border-sky-400 bg-sky-50 px-3 py-1.5 text-sky-950">
           <div className="text-sm font-bold">
             Pin OD — Spec {NOMINAL.toFixed(3)} ± {(TOL / 2).toFixed(3)} mm
           </div>
-          <div className="text-xs sm:text-sm">Tolerance = {TOL.toFixed(3)} mm (ข้อกำหนดสมมติของโจทย์)</div>
+          <div className="text-xs sm:text-sm">{uiT('Tolerance = {0} mm (ข้อกำหนดสมมติของโจทย์)', TOL.toFixed(3))}</div>
         </div>
       )}
       {show(2) && (
         <div data-design="" className="rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-sm text-slate-900">
           <b>
-            {n.parts.length} ชิ้น × {n.appraisers.length} ผู้วัด × {n.trials} รอบ = {n.nMeasurements} การวัด
+            {uiT('{0} ชิ้น × {1} ผู้วัด × {2} รอบ = {3} การวัด', n.parts.length, n.appraisers.length, n.trials, n.nMeasurements)}
           </b>
-          <div className="text-xs text-slate-700 sm:text-sm">workshop_m9_gage_rr_study.csv · {n.nRows} แถว</div>
-          <div className="text-xs font-bold text-slate-700 sm:text-sm">ภารกิจ: อ่าน EV, AV, %GRR, %Tol, ndc → ชี้ตัวการ → เลือกมาตรการแก้</div>
+          <div className="text-xs text-slate-700 sm:text-sm">{uiT('workshop_m9_gage_rr_study.csv · {0} แถว', n.nRows)}</div>
+          <div className="text-xs font-bold text-slate-700 sm:text-sm">{uiT('ภารกิจ: อ่าน EV, AV, %GRR, %Tol, ndc → ชี้ตัวการ → เลือกมาตรการแก้')}</div>
         </div>
       )}
       {show(3) && (
         <table data-preview="" className="w-full table-fixed border-collapse text-center text-xs sm:text-sm">
-          <caption className="pb-0.5 text-left text-xs font-bold text-slate-700 sm:text-sm">ตัวอย่างแถวใน CSV: {n.parts[0]} (mm)</caption>
+          <caption className="pb-0.5 text-left text-xs font-bold text-slate-700 sm:text-sm">{uiT('ตัวอย่างแถวใน CSV: {0} (mm)', n.parts[0])}</caption>
           <thead>
             <tr className="bg-slate-100 text-slate-900">
-              <th className="py-0.5">ผู้วัด</th>
+              <th className="py-0.5">{uiT('ผู้วัด')}</th>
               <th>T1</th>
               <th>T2</th>
               <th>T3</th>
@@ -1177,18 +1178,18 @@ export const AstM9015BeforeAfter: React.FC<VisualProps> = ({ caption, step }) =>
     <SvgFigure caption={caption} teachingData={false} stepCount={2}>
       {show(1) && (
         <div data-panel="before" className="rounded-lg border-2 border-rose-400 bg-rose-50 px-2 py-1.5">
-          <div className="text-sm font-bold text-rose-900">Before — คำนวณจาก CSV Workshop ({n.nMeasurements} การวัด)</div>
+          <div className="text-sm font-bold text-rose-900">{uiT('Before — คำนวณจาก CSV Workshop ({0} การวัด)', n.nMeasurements)}</div>
           <PanelSvgPair
             render={(w) => (
               <MetricBars
                 w={w}
-                title="ก่อนแก้ เปอร์เซ็นต์จีอาร์อาร์ 51.25 เปอร์เซ็นต์ เปอร์เซ็นต์ทอเลอแรนซ์ 37.74 เปอร์เซ็นต์ ndc เท่ากับ 2 คุมเอสพีซีไม่ได้"
+                title={uiT('ก่อนแก้ เปอร์เซ็นต์จีอาร์อาร์ 51.25 เปอร์เซ็นต์ เปอร์เซ็นต์ทอเลอแรนซ์ 37.74 เปอร์เซ็นต์ ndc เท่ากับ 2 คุมเอสพีซีไม่ได้')}
                 tone="#e11d48"
                 rows={[
                   { k: '%GRR', v: n.pctGRR, text: `${f2(n.pctGRR)}%` },
                   { k: '%Tol', v: n.pctTol, text: `${f2(n.pctTol)}%` },
                 ]}
-                foot={`ndc = ${n.ndc} → ใช้คุม SPC ไม่ได้ ✕`}
+                foot={uiT('ndc = {0} → ใช้คุม SPC ไม่ได้ ✕', n.ndc)}
                 data={{ grr: f2(n.pctGRR), tol: f2(n.pctTol), ndc: n.ndc }}
               />
             )}
@@ -1197,21 +1198,21 @@ export const AstM9015BeforeAfter: React.FC<VisualProps> = ({ caption, step }) =>
       )}
       {show(2) && (
         <div data-panel="after" className="rounded-lg border-2 border-emerald-500 bg-emerald-50 px-2 py-1.5">
-          <div className="text-sm font-bold text-emerald-900">After — Standardizing Ratchet Stop (AV ลดลงมาก)</div>
+          <div className="text-sm font-bold text-emerald-900">{uiT('After — Standardizing Ratchet Stop (AV ลดลงมาก)')}</div>
           <div data-hypothetical="" className="my-1 inline-block rounded bg-amber-100 px-2 py-0.5 text-xs font-bold text-amber-900">
-            {V18_HYPO_LABEL}
+            {uiT(V18_HYPO_LABEL)}
           </div>
           <PanelSvgPair
             render={(w) => (
               <MetricBars
                 w={w}
-                title="หลังแก้เป็นข้อมูลสมมติเพื่อการสอน เปอร์เซ็นต์จีอาร์อาร์ต่ำกว่า 8 เปอร์เซ็นต์ ทอเลอแรนซ์ต่ำกว่า 6 เปอร์เซ็นต์ ndc อย่างน้อย 15"
+                title={uiT('หลังแก้เป็นข้อมูลสมมติเพื่อการสอน เปอร์เซ็นต์จีอาร์อาร์ต่ำกว่า 8 เปอร์เซ็นต์ ทอเลอแรนซ์ต่ำกว่า 6 เปอร์เซ็นต์ ndc อย่างน้อย 15')}
                 tone="#059669"
                 rows={[
                   { k: '%GRR', v: V18_AFTER.grr, text: `< ${V18_AFTER.grr}%`, bound: true },
                   { k: '%Tol', v: V18_AFTER.tol, text: `< ${V18_AFTER.tol}%`, bound: true },
                 ]}
-                foot={`ndc ≥ ${V18_AFTER.ndc} → ผ่านทุกเกณฑ์ ✓ (ข้อมูลสมมติ)`}
+                foot={uiT('ndc ≥ {0} → ผ่านทุกเกณฑ์ ✓ (ข้อมูลสมมติ)', V18_AFTER.ndc)}
                 data={{ hypothetical: 'true' }}
               />
             )}
@@ -1226,7 +1227,7 @@ export const AstM9015BeforeAfter: React.FC<VisualProps> = ({ caption, step }) =>
 export const AstM9016Kappa: React.FC<VisualProps> = ({ caption, step }) => {
   const show = (k: number) => step === undefined || step >= k;
   return (
-    <SvgFigure caption={caption} teachingData={false} stepCount={3} notes={<p>κ ≥ 0.75 และ κ &lt; 0.40 เป็นกฎทั่วไป (rule of thumb) · ดู %Agreement ประกอบ (ตัวเองซ้ำกัน · ตรงกับ Master · ตรงกันทุกคน)</p>}>
+    <SvgFigure caption={caption} teachingData={false} stepCount={3} notes={<p>{uiT('κ ≥ 0.75 และ κ < 0.40 เป็นกฎทั่วไป (rule of thumb) · ดู %Agreement ประกอบ (ตัวเองซ้ำกัน · ตรงกับ Master · ตรงกันทุกคน)')}</p>}>
       {show(1) && (
         <ResponsiveSvg
           wide={COLUMN}
@@ -1236,7 +1237,7 @@ export const AstM9016Kappa: React.FC<VisualProps> = ({ caption, step }) => {
             const sx = (v: number) => L + v * (w - L - Rr);
             const y = 34;
             return (
-              <SvgShell w={w} h={96} title="มาตรวัดแคปป้า น้อยกว่า 0.40 แย่ มากกว่าหรือเท่ากับ 0.75 ยอมรับได้ดี" data={{ poor: 0.4, good: 0.75 }}>
+              <SvgShell w={w} h={96} title={uiT('มาตรวัดแคปป้า น้อยกว่า 0.40 แย่ มากกว่าหรือเท่ากับ 0.75 ยอมรับได้ดี')} data={{ poor: 0.4, good: 0.75 }}>
                 <text x={L} y={14} fontSize={FONT} fontWeight={700} fill="#0f172a">
                   Kappa (κ)
                 </text>
@@ -1261,18 +1262,18 @@ export const AstM9016Kappa: React.FC<VisualProps> = ({ caption, step }) => {
       )}
       {show(2) && (
         <div data-prep="" className="rounded-lg border border-slate-300 bg-white px-2 py-1.5 text-slate-900">
-          <div className="text-sm font-bold">เตรียมชิ้นงาน 50 ชิ้น + Master / Expert Reference</div>
+          <div className="text-sm font-bold">{uiT('เตรียมชิ้นงาน 50 ชิ้น + Master / Expert Reference')}</div>
           <div className="mt-1 flex flex-wrap gap-1 text-xs font-bold sm:text-sm">
-            <span className="rounded bg-emerald-100 px-1.5 py-0.5 text-emerald-900">ดีชัดเจน (Good)</span>
-            <span className="rounded bg-rose-100 px-1.5 py-0.5 text-rose-900">เสียชัดเจน (Bad)</span>
-            <span className="rounded bg-amber-100 px-1.5 py-0.5 text-amber-900">ก้ำกึ่ง Marginal ~20–30%</span>
+            <span className="rounded bg-emerald-100 px-1.5 py-0.5 text-emerald-900">{uiT('ดีชัดเจน (Good)')}</span>
+            <span className="rounded bg-rose-100 px-1.5 py-0.5 text-rose-900">{uiT('เสียชัดเจน (Bad)')}</span>
+            <span className="rounded bg-amber-100 px-1.5 py-0.5 text-amber-900">{uiT('ก้ำกึ่ง Marginal ~20–30%')}</span>
           </div>
-          <div className="mt-1 text-xs leading-snug sm:text-sm">2–3 Appraisers ตรวจซ้ำคนละ 2–3 รอบ แบบ Blind & Randomized</div>
+          <div className="mt-1 text-xs leading-snug sm:text-sm">{uiT('2–3 Appraisers ตรวจซ้ำคนละ 2–3 รอบ แบบ Blind & Randomized')}</div>
         </div>
       )}
       {show(3) && (
         <div data-boundary="" className="rounded-lg border-2 border-rose-400 bg-rose-50 px-2 py-1 text-xs font-bold text-rose-900 sm:text-sm">
-          κ &lt; 0.40 → ทำ Visual Boundary Samples วางเทียบหน้าจุดตรวจ + อบรมใหม่
+          {uiT('κ < 0.40 → ทำ Visual Boundary Samples วางเทียบหน้าจุดตรวจ + อบรมใหม่')}
         </div>
       )}
     </SvgFigure>
@@ -1286,13 +1287,13 @@ export const AstM9017Bridge: React.FC<VisualProps> = ({ caption, step }) => {
   const show = (k: number) => step === undefined || step >= k;
   return (
     <SvgFigure caption={caption} teachingData={false} stepCount={3}>
-      <A11yTitle title="สรุปกุญแจของ Module 9 โล่ระบบการวัดล็อกเข้ากับกราฟควบคุม และสี่กรณีศึกษาของ Module 10" />
+      <A11yTitle title={uiT('สรุปกุญแจของ Module 9 โล่ระบบการวัดล็อกเข้ากับกราฟควบคุม และสี่กรณีศึกษาของ Module 10')} />
       {show(1) && (
         <div data-keys="" className="flex flex-wrap items-center gap-1 text-xs font-bold sm:text-sm">
           {V20_KEYS.map((k, i) => (
             <React.Fragment key={k}>
               {i > 0 && <span aria-hidden="true">→</span>}
-              <span className="rounded bg-violet-100 px-2 py-0.5 text-violet-950">{k}</span>
+              <span className="rounded bg-violet-100 px-2 py-0.5 text-violet-950">{uiT(k)}</span>
             </React.Fragment>
           ))}
         </div>
@@ -1307,12 +1308,12 @@ export const AstM9017Bridge: React.FC<VisualProps> = ({ caption, step }) => {
             <line x1="48" x2="116" y1="18" y2="18" stroke="#e11d48" strokeDasharray="4 3" />
             <line x1="48" x2="116" y1="44" y2="44" stroke="#e11d48" strokeDasharray="4 3" />
           </svg>
-          <div className="min-w-0 text-sm font-bold text-violet-950">ระบบวัดผ่าน MSA แล้ว → เชื่อ Control Chart และ Cpk ได้</div>
+          <div className="min-w-0 text-sm font-bold text-violet-950">{uiT('ระบบวัดผ่าน MSA แล้ว → เชื่อ Control Chart และ Cpk ได้')}</div>
         </div>
       )}
       {show(3) && (
         <div data-m10="" className="rounded-lg border-2 border-emerald-500 bg-emerald-50 px-2 py-1.5 text-emerald-950">
-          <div className="text-sm font-bold">Module 10: 4 กรณีศึกษาอุตสาหกรรมมาตรฐาน AIAG</div>
+          <div className="text-sm font-bold">{uiT('Module 10: 4 กรณีศึกษาอุตสาหกรรมมาตรฐาน AIAG')}</div>
           <div className="mt-1 grid grid-cols-2 gap-1">
             {V20_CASES.map((c) => (
               <span key={c} className="rounded bg-white px-2 py-0.5 text-xs font-bold sm:text-sm">
@@ -1337,8 +1338,8 @@ export const V21_ITEMS = [
   { show: 'อ่านรายงาน Gage R&R 6 กราฟ: R ในลิมิต · Xbar นอกลิมิต', tokens: ['6 กราฟ', 'UCL_R', 'Xbar'], src: 'M9L4-S01' },
 ];
 export const AstM9018QuickRef: React.FC<VisualProps> = ({ caption, step }) => (
-  <SvgFigure caption={caption} teachingData={false} stepCount={V21_ITEMS.length} notes={<p>ทุกค่าบนการ์ดมาจากหน้าอื่นใน Module 9 (หน้าที่มาระบุท้ายบรรทัด)</p>}>
-    <A11yTitle title="การ์ดสรุปเกณฑ์ AIAG MSA ฉบับพกพา ก่อนสอบปลายบท" />
+  <SvgFigure caption={caption} teachingData={false} stepCount={V21_ITEMS.length} notes={<p>{uiT('ทุกค่าบนการ์ดมาจากหน้าอื่นใน Module 9 (หน้าที่มาระบุท้ายบรรทัด)')}</p>}>
+    <A11yTitle title={uiT('การ์ดสรุปเกณฑ์ AIAG MSA ฉบับพกพา ก่อนสอบปลายบท')} />
     <ul className="space-y-1">
       {V21_ITEMS.map(
         (it, i) =>
@@ -1348,7 +1349,7 @@ export const AstM9018QuickRef: React.FC<VisualProps> = ({ caption, step }) => (
                 ✓
               </span>
               <span className="min-w-0">
-                <b>{it.show}</b> <span className="text-xs text-slate-600">({it.src})</span>
+                <b>{uiT(it.show)}</b> <span className="text-xs text-slate-600">({it.src})</span>
               </span>
             </li>
           ),

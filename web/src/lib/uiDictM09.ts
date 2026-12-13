@@ -1,0 +1,232 @@
+export const UI_DICT_M09: Record<string, string> = {
+  // AssetViewer.tsx MODULE9_VISUAL_MAP captions (21)
+  'เครื่องวัดส่งค่าที่แกว่งเข้า Control Chart · ต้องผ่านโล่ MSA ก่อนเชื่อกราฟ': 'Gage feeds variation into the Control Chart · must pass the MSA shield before trusting the chart',
+  'σ²obs = σ²part + σ²gage และผลกระทบ 3 ต่อเมื่อ σgage ใหญ่เกินไป': 'σ²obs = σ²part + σ²gage and the 3-fold impact when σgage is too large',
+  '%GRR สูงทำ σobs พองและ Cpk หด · กฎ 10-to-1 เลือกความละเอียดเครื่องวัด': 'High %GRR inflates σobs and shrinks Cpk · 10-to-1 rule for gage resolution',
+  'Repeatability (EV) เทียบ Reproducibility (AV) บนเป้า': 'Repeatability (EV) vs Reproducibility (AV) on bullseye targets',
+  'แผนการทดลอง 10 ชิ้น × 3 ผู้วัด × 3 รอบ = 90 การวัด แบบ Blind & Randomized': 'Experiment plan: 10 parts × 3 appraisers × 3 trials = 90 measurements, Blind & Randomized',
+  'สูตร EV · AV · GRR · PV · TV และตัวชี้วัด %GRR · %Tolerance · ndc': 'Formulas for EV · AV · GRR · PV · TV and metrics %GRR · %Tolerance · ndc',
+  'เกณฑ์ AIAG: < 10% · 10–30% · > 30% และ ndc ≥ 5': 'AIAG criteria: < 10% · 10–30% · > 30% and ndc ≥ 5',
+  'EV > AV ซ่อมเกจ / Fixture · AV > EV ปรับวิธีจับ / Ratchet Stop': 'EV > AV fix gage / fixture · AV > EV standardize grip / Ratchet Stop',
+  'Accuracy × Precision บนเป้า 4 ช่อง และลำดับการทำ MSA 4 ขั้น': 'Accuracy × Precision on 4 bullseye targets and the 4-step MSA sequence',
+  'Bias = X̄obs − ค่าอ้างอิงของ Master → ต้อง Zero / Calibrate ใหม่': 'Bias = X̄obs − Master Reference → must Zero / Recalibrate',
+  'Linearity: Bias เทียบ Reference 5 ขนาด เส้นแบนดี เส้นเอียงแย่': 'Linearity: Bias vs 5 Reference sizes — flat line good, steep line poor',
+  'Stability: X̄-R Chart ของ Master Check Standard รายวัน': 'Stability: daily X̄-R Chart of Master Check Standard',
+  'อ่านรายงาน Gage R&R 6 แผง: R ในลิมิต · Xbar นอกลิมิต': 'Reading the 6-panel Gage R&R report: R in control · Xbar out of limits',
+  'โจทย์ Workshop: Pin OD 12.000 ± 0.100 mm · 10 × 3 × 3 = 90 การวัด': 'Workshop brief: Pin OD 12.000 ± 0.100 mm · 10 × 3 × 3 = 90 measurements',
+  'Before (CSV) เทียบ After (ข้อมูลสมมติเพื่อการสอน) ของ Gage R&R': 'Before (CSV) vs After (hypothetical teaching data) for Gage R&R',
+  'Attribute MSA: Kappa และการเตรียมชิ้นงาน 50 ชิ้น': 'Attribute MSA: Kappa and preparing 50 parts',
+  'สรุป Module 9 และสะพานสู่ 4 กรณีศึกษาของ Module 10': 'Module 9 summary and bridge to 4 Module 10 case studies',
+  'การ์ดสรุปเกณฑ์ AIAG MSA ฉบับพกพา': 'Pocket summary card of AIAG MSA criteria',
+  'วิธีคำนวณ X̄-R เทียบ ANOVA · แยก Part × Appraiser Interaction': 'X̄-R vs ANOVA calculation · separating Part × Appraiser Interaction',
+  'Non-Destructive (Crossed) เทียบ Destructive (Nested)': 'Non-Destructive (Crossed) vs Destructive (Nested)',
+  'กรณีพิเศษ: ผู้วัดคนเดียว และเครื่องวัดอัตโนมัติ': 'Special cases: single appraiser and automated gage',
+
+  // V1 (M9L1-S01)
+  'ไมโครมิเตอร์ส่งค่าที่แกว่งเข้าสู่กราฟควบคุม โดยมีโล่การวิเคราะห์ระบบการวัดกั้นอยู่ด้านหน้า': 'A micrometer feeding variation into a control chart, guarded by the measurement systems analysis shield in front',
+  'เครื่องวัด': 'Gage',
+  'Control Chart เตือนมั่ว?': 'False Control Chart alarms?',
+  'กฎเหล็ก: ตรวจ MSA ให้ผ่านก่อน แล้วจึงเชื่อถือ Control Chart และ Cpk / Ppk': 'Golden rule: pass MSA first, then trust the Control Chart and Cpk / Ppk',
+
+  // V2 (M9L1-S02)
+  'ลิมิตถ่าง / False OOC': 'Widened Limits / False OOC',
+  'UCL / LCL ถูกปนด้วยความแกว่งของคนวัดและเกจ → เส้นถ่างกว้าง หรือเกิดสัญญาณหลอก': 'UCL / LCL are contaminated by appraiser and gage variation → limits widen or trigger false signals',
+  'Cpk ถูกกดให้ดูต่ำลง': 'Artificially Deflated Cpk',
+  'Cpk จริง 1.67 อาจถูกกดเหลือ 1.20 → ไม่ผ่านเกณฑ์โรงงาน AIAG (≥ 1.67)': 'True Cpk 1.67 can be pushed down to 1.20 → fails the factory AIAG target (≥ 1.67)',
+  'ตัดสินใจผิด (Type I / Type II)': 'Decision Errors (Type I / Type II)',
+  "ทิ้งของดี (Producer's Risk) หรือปล่อยของเสียหลุด (Consumer's Risk)": "Rejecting good parts (Producer's Risk) or letting defects escape (Consumer's Risk)",
+  'แท่งความแปรปรวนที่สังเกตได้ เท่ากับส่วนของชิ้นงานจริงซ้อนกับส่วนของเครื่องวัด': 'Observed variance bar equals the true part portion stacked with the gage portion',
+  'σ²obs (ค่าที่อ่านได้)': 'σ²obs (Observed)',
+  'σ²part (จริง)': 'σ²part (True)',
+  'ภาพเชิงแนวคิด — สัดส่วนในแท่งไม่ใช่ค่าจริง': 'Conceptual diagram — bar proportions are not actual values',
+
+  // V3 (M9L1-S03)
+  'σpart = 0.010 mm ตามตัวอย่างในบท · ความยาวแท่ง Cpk คำนวณจาก σobs = σpart / √(1 − %GRR²) · ข้อความบนแท่งเป็นค่าตามบท': 'σpart = 0.010 mm per lesson example · Cpk bar length computed from σobs = σpart / √(1 − %GRR²) · bar labels match lesson values',
+  '%GRR = 8% (เกจดี)': '%GRR = 8% (Good gage)',
+  'σobs ≈ {0} → แทบไม่เพี้ยน': 'σobs ≈ {0} → virtually undistorted',
+  '%GRR = 50% (เกจแย่)': '%GRR = 50% (Poor gage)',
+  'σobs พองเป็น {0}': 'σobs inflates to {0}',
+  '%GRR 8% → Cpk แทบไม่เพี้ยน': '%GRR 8% → Cpk virtually undistorted',
+  '%GRR 70% → Cpk หดเกือบ 30%': '%GRR 70% → Cpk shrinks nearly 30%',
+  'แท่ง Cpk ที่วัดได้ เมื่อเปอร์เซ็นต์จีอาร์อาร์ 8 เปอร์เซ็นต์แทบเท่าเดิม แต่ 70 เปอร์เซ็นต์หดลงเกือบ 30 เปอร์เซ็นต์': 'Measured Cpk bars: at 8% GRR it stays almost unchanged, at 70% it shrinks by nearly 30%',
+  'Cpk ที่วัดได้ เทียบ Cpk จริง (เต็มแท่ง)': 'Measured Cpk vs true Cpk (full bar)',
+  'กฎ 10-to-1: Spec ±0.05 mm (Tol 0.10) → ความละเอียดอย่างน้อย 1 ใน 10': '10-to-1 rule: Spec ±0.05 mm (Tol 0.10) → resolution at least 1/10',
+  'เวอร์เนียร์ 0.05 mm ✕ ห้ามใช้': 'Vernier 0.05 mm ✕ Do not use',
+  'ไมโครมิเตอร์ 0.001–0.01 mm ✓': 'Micrometer 0.001–0.01 mm ✓',
+
+  // V4 (M9L2-S01)
+  'เป้าของรีพีททะบิลิตี้ คนเดิมเครื่องเดิมชิ้นเดิมวัดซ้ำ จุดกระจายรอบตำแหน่งเดิม': 'Repeatability bullseye: same appraiser, same gage, same part measured repeatedly, dots clustered around one spot',
+  'คนเดิม + เครื่องเดิม + ชิ้นเดิม วัดซ้ำแล้วค่าแกว่ง → สะท้อนตัวเครื่องวัด / Fixture': 'Same person + same gage + same part measured repeatedly varies → reflects the gage / fixture',
+  'เป้าของรีโพรดิวซิบิลิตี้ คนวัดเอบีซีได้กลุ่มจุดคนละตำแหน่ง ค่าเฉลี่ยต่างกัน': 'Reproducibility bullseye: appraisers A, B, C get dot clusters at different positions with different averages',
+  'คนละคน (A / B / C) วัดชิ้นเดียวกัน ค่าเฉลี่ยต่างกัน → สะท้อนวิธีจับ / แรงกด': 'Different appraisers (A / B / C) measuring the same part get different averages → reflects grip / force',
+
+  // V5 (M9L2-S02)
+  '{0} ชิ้น × {1} ผู้วัด × {2} รอบ = {3} การวัด · เลขในช่อง = ลำดับที่สุ่มวัดในรอบนั้น (ตัวอย่างการสุ่ม) · คนวัดเห็นเพียงรหัสสุ่ม ไม่เห็นเบอร์ชิ้น': '{0} parts × {1} appraisers × {2} trials = {3} measurements · cell number = randomized order in that trial (sample randomization) · appraisers see only random codes, not part IDs',
+  'ตารางแผนการทดลอง 10 ชิ้น 3 ผู้วัด 3 รอบ รวม 90 ช่อง ปิดเบอร์และสุ่มลำดับการวัด': 'Experiment plan table: 10 parts, 3 appraisers, 3 trials, 90 cells total, blind IDs and randomized order',
+  'Blind & Randomized: ปิดเบอร์ชิ้นงาน + สุ่มลำดับวัด': 'Blind & Randomized: hide part IDs + randomize measurement order',
+  'ผู้วัด {0}': 'Appraiser {0}',
+
+  // V6 (M9L2-S03)
+  'ใช้ดูความเหมาะสมกับ SPC Control Chart': 'Used to judge suitability for SPC Control Charts',
+  'ใช้ดูความเหมาะสมกับการตรวจรับ / คัด Spec': 'Used to judge suitability for Spec acceptance / screening',
+  'จำนวนกลุ่มข้อมูลที่เครื่องวัดแยกแยะได้': 'Number of data categories the gage can distinguish',
+  'การ์ดสูตรเกจอาร์แอนด์อาร์ อีวี เอวี จีอาร์อาร์ พีวี ทีวี และตัวชี้วัดสามตัว': 'Formula card for Gage R&R: EV, AV, GRR, PV, TV, and the three evaluation metrics',
+
+  // V7 (M9L2-S04)
+  'ผ่านสมบูรณ์ (Acceptable)': 'Acceptable',
+  'ยอมรับแบบมีเงื่อนไข (Marginal) — ขึ้นกับความสำคัญ / ต้นทุน': 'Marginal — depends on importance / cost',
+  'ไม่ผ่าน (Unacceptable) — ห้ามใช้ ต้องแก้ไขทันที': 'Unacceptable — do not use, must fix immediately',
+  'ไฟจราจรเกณฑ์ AIAG น้อยกว่า 10 เปอร์เซ็นต์เขียว 10 ถึง 30 เหลือง มากกว่า 30 แดง และ ndc อย่างน้อย 5': 'AIAG traffic light criteria: under 10% green, 10–30% yellow, over 30% red, and ndc at least 5',
+  '%GRR และ %Tolerance': '%GRR and %Tolerance',
+  'ผ่าน ·': 'Pass ·',
+  'ใช้คุม SPC ไม่ได้': 'Cannot use for SPC',
+  '(เกณฑ์ AIAG ใช้ ≥ 5 อย่างเดียว)': '(AIAG uses ≥ 5 only)',
+  '⚠ ข้อควรระวัง': '⚠ Caution',
+  '%Tolerance < 10% แต่ %GRR (%SV) > 30% = เกจพอใช้คัด Spec ได้ แต่': '%Tolerance < 10% but %GRR (%SV) > 30% = gage is adequate for Spec screening, but',
+  'ใช้ทำ SPC Control Chart ไม่ได้': 'cannot be used for SPC Control Charts',
+  'เพราะความแปรปรวนเกจกลบความแปรปรวนชิ้นงาน': 'because gage variation masks part variation',
+
+  // V8 (M9L2-S05)
+  'ปัญหา Repeatability: ตัวเครื่องวัด / Fixture ไม่นิ่ง': 'Repeatability problem: gage / fixture is unstable',
+  'ตรวจความหลวมของเกจ': 'Check gage looseness',
+  'สภาพหัววัด (Probe)': 'Probe condition',
+  'ความสะอาด': 'Cleanliness',
+  'เปลี่ยนเครื่องวัดที่ละเอียดขึ้น': 'Switch to a higher-resolution gage',
+  'ปัญหา Reproducibility: คนวัดแต่ละคนวัดไม่เหมือนกัน': 'Reproducibility problem: appraisers measure differently',
+  'มาตรฐานวิธีจับชิ้นงาน (WI)': 'Standardize holding method (WI)',
+  'อบรม Appraiser ที่ค่าเฉลี่ยเพี้ยน': 'Train the appraiser whose average is off',
+  'ตัวแยกทาง ถ้าอีวีมากกว่าเอวีให้ซ่อมเกจหรือฟิกซ์เจอร์ ถ้าเอวีมากกว่าอีวีให้ปรับวิธีจับและใช้แรตเชตสต็อป': 'Decision router: if EV > AV fix gage or fixture; if AV > EV standardize grip and use Ratchet Stop',
+  'ผลไม่ผ่าน → ดูว่า EV หรือ AV ใหญ่กว่ากัน': 'Result fails → check whether EV or AV is larger',
+  'ถ้า {0}': 'If {0}',
+  'เคส Pin OD ใน Workshop (บทที่ 4) ตกฝั่งนี้': 'The Pin OD Workshop case (Lesson 4) falls on this side',
+
+  // V9 (M9L2-S07)
+  'หลักการ': 'Principle',
+  'จุดเด่น': 'Strengths',
+  'ข้อจำกัด': 'Limitations',
+  'เมื่อไรใช้': 'When to Use',
+  'ค่าเฉลี่ยและพิสัย (R̿, X̄diff, Rp) × K₁, K₂, K₃': 'Averages and ranges (R̿, X̄diff, Rp) × K₁, K₂, K₃',
+  'คำนวณมือ / Excel ง่าย รวดเร็ว': 'Easy by hand / Excel, fast',
+  'แยก Interaction ไม่ได้ · ใช้กับข้อมูลไม่สมดุลไม่ได้': 'Cannot separate Interaction · cannot handle unbalanced data',
+  'Quick Check หน้าไลน์ / สอนพื้นฐาน': 'Shop-floor Quick Check / teaching basics',
+  'วิเคราะห์ความแปรปรวนแยกองค์ประกอบทั้งหมด': 'Statistical variance analysis separating all components',
+  'แม่นยำกว่า · แยก Part × Appraiser Interaction ได้': 'More accurate · separates Part × Appraiser Interaction',
+  'ต้องใช้ซอฟต์แวร์สถิติ (Minitab, JMP, R/Python)': 'Requires statistical software (Minitab, JMP, R/Python)',
+  'รายงานส่งลูกค้า (PPAP) / สงสัย Interaction': 'Customer submissions (PPAP) / suspecting Interaction',
+  'เทียบวิธีเอ็กซ์บาร์อาร์กับอะโนวา อะโนวาแยกปฏิสัมพันธ์ระหว่างชิ้นงานกับผู้วัดได้ เอ็กซ์บาร์อาร์แยกไม่ได้': 'Comparing X̄-R vs ANOVA: ANOVA separates Part × Appraiser Interaction; X̄-R cannot',
+  'จุดตัดสิน: Part × Appraiser Interaction — ANOVA แยกได้ · X̄-R แยกไม่ได้': 'Deciding factor: Part × Appraiser Interaction — ANOVA separates it · X̄-R cannot',
+
+  // V10 (M9L2-S08)
+  'เทียบการศึกษาแบบไม่ทำลายชิ้นงานใช้ครอสสตัดดี้ กับแบบทำลายชิ้นงานใช้เนสเต็ดสตัดดี้จากแบตช์เดียวกัน': 'Comparing Non-Destructive (Crossed Study) vs Destructive (Nested Study from the same batch)',
+  'ไมโครมิเตอร์ · CMM · เวอร์เนียร์ — ชิ้นเดิมวัดซ้ำได้': 'Micrometer · CMM · Vernier — same part can be re-measured',
+  'ชิ้นเดียวกันวนให้ทุกคน · 10 × 3 × 3 = 90 การวัด': 'Same parts rotated across everyone · 10 × 3 × 3 = 90 measurements',
+  'Pull Test · Weld Strength · Burst Test · Cross-Section — วัดซ้ำชิ้นเดิมไม่ได้': 'Pull Test · Weld Strength · Burst Test · Cross-Section — cannot re-measure same part',
+  'S1–S9 จาก Batch เดียวกันที่ผลิตต่อเนื่องในสภาวะนิ่ง · เช่น 10 Batches × 3 Appraisers × 3 Samples': 'S1–S9 from the same consecutively produced stable batch · e.g. 10 Batches × 3 Appraisers × 3 Samples',
+
+  // V11 (M9L2-S09)
+  'กรณีพิเศษ ผู้วัดคนเดียวทำเกจอาร์แอนด์อาร์ไม่ได้ให้ทำไทป์วัน และเครื่องวัดอัตโนมัติให้ประเมินอีวีและสลับคนโหลดงาน': 'Special cases: single appraiser cannot run standard Gage R&R (use Type 1); automated gage evaluates EV and rotates loaders',
+  '① Appraiser = 1 → Gage R&R มาตรฐาน ✕': '① Appraiser = 1 → Standard Gage R&R ✕',
+  'ไม่มีคนเทียบ → หา AV ไม่ได้ (ได้แค่ EV)': 'No second person to compare → cannot find AV (only EV)',
+  'มีคนวัดจริงหลายคน → เพิ่มเป็น 2–3 คน': 'If multiple people actually measure → expand to 2–3 appraisers',
+  'คนเดียวจริง ๆ → Type 1 Gage Study (วัด Master ซ้ำ 50 ครั้ง หา Cg, Cgk)': 'Truly one person → Type 1 Gage Study (measure Master 50 times for Cg, Cgk)',
+  'หรือ Repeatability Study (EV + Bias + Stability) + หมายเหตุในรายงาน': 'Or Repeatability Study (EV + Bias + Stability) + note in the report',
+  '② เครื่องวัดอัตโนมัติ (CMM / Vision / Auto Tester)': '② Automated Gage (CMM / Vision / Auto Tester)',
+  'คนแค่ Load งานแล้วกดปุ่ม': 'Operator just loads the part and presses a button',
+  'Automated Gage / Type 1 Study: 1 Appraiser × 10 Parts × 3–5 Trials → ประเมิน EV': 'Automated Gage / Type 1 Study: 1 Appraiser × 10 Parts × 3–5 Trials → evaluate EV',
+  'Pro Tip: สลับ 2–3 คนมา Load ชิ้นงาน เพื่อพิสูจน์ว่า AV ≈ 0': 'Pro Tip: rotate 2–3 operators loading parts to prove AV ≈ 0',
+
+  // V12 (M9L3-S01)
+  'ตรงเป้า + เกาะกลุ่ม': 'On-Target + Tight Cluster',
+  'ตรงเป้า + กระจาย': 'On-Target + Scattered',
+  'คลาดเป้า + เกาะกลุ่ม': 'Off-Target + Tight Cluster',
+  'คลาดเป้า + กระจาย': 'Off-Target + Scattered',
+  'เป้า{0}': 'Bullseye: {0}',
+  'Precision (เกาะกลุ่ม) = Gage R&R: EV & AV': 'Precision (Clustering) = Gage R&R: EV & AV',
+  'Accuracy (ตรงเป้า) = Bias · Linearity · Stability': 'Accuracy (On-Target) = Bias · Linearity · Stability',
+
+  // V13 (M9L3-S02)
+  'วิธีตรวจ: วัด Master ชิ้นเดียวซ้ำ 10–15 ครั้ง แล้วดูว่า 0 อยู่ในช่วง 95% CI ของ Bias หรือไม่ (ภาพเชิงแนวคิด ไม่มีสเกลตัวเลข)': 'How to check: measure 1 Master 10–15 times and check if 0 lies inside the 95% CI of Bias (conceptual diagram, no numeric scale)',
+  'การกระจายของค่าที่วัดเลื่อนออกจากค่าอ้างอิงมาสเตอร์ ระยะห่างคือไบแอส ช่วงความเชื่อมั่นไม่คร่อมศูนย์ ต้องซีโร่หรือคาลิเบรต': 'Measured distribution shifted from Master Reference; the gap is Bias; CI does not span zero, so must Zero or Calibrate',
+  '95% CI ไม่คร่อม 0 → มี Bias': '95% CI does not span 0 → Bias present',
+
+  // V14 (M9L3-S03)
+  'Master อย่างน้อย 5 ขนาด (แนวปฏิบัติทั่วไป) ครอบคลุมช่วงใช้งานจริง · รูปแบบเส้นเป็นภาพตัวอย่าง ไม่ใช่ค่าวัดจริง': 'At least 5 Master sizes (common practice) covering operating range · lines are illustrative, not real measurements',
+  'กราฟไบแอสเทียบค่าอ้างอิงห้าขนาด เส้นแบนความชันใกล้ศูนย์ดี เส้นเอียงชันแย่': 'Bias vs 5 Reference sizes chart: flat slope near zero is good, steep slope is poor',
+  'Slope ≈ 0 ✓ Linearity ดี': 'Slope ≈ 0 ✓ Good Linearity',
+  'เอียงชัน ✕ ชิ้นใหญ่เพี้ยน → สอบเทียบ/ซ่อม': 'Steep slope ✕ Large parts drift → Calibrate/Repair',
+
+  // V15 (M9L3-S04)
+  'นำ Master Check Standard มาวัดซ้ำทุกกะ / ทุกวัน (ตัวอย่างการตั้งค่า n = 3–5 ครั้ง) แล้วพล็อตบน X̄-R Chart · รูปแบบจุดเป็นภาพตัวอย่าง': 'Measure Master Check Standard every shift / day (example setup n = 3–5) and plot on X̄-R Chart · points are illustrative',
+  'กราฟเอ็กซ์บาร์อาร์ของมาสเตอร์เช็กสแตนดาร์ดรายวัน ช่วงแรกนิ่ง แล้วลอยออกนอกเส้นควบคุม เครื่องวัดเริ่มดริฟต์': 'Daily Master Check Standard X̄-R chart: stable at first, then drifts outside control limits as gage drifts',
+  'X̄ Chart (Master Check Standard รายวัน)': 'X̄ Chart (Daily Master Check Standard)',
+  'วัน / กะ →': 'Day / Shift →',
+  'จุด OOC = เครื่องวัดเริ่ม Drift → หยุดใช้งานและ Calibrate ทันที': 'OOC point = Gage starting to Drift → stop using and Calibrate immediately',
+
+  // V16 (M9L4-S01)
+  'แผงองค์ประกอบความแปรปรวน เทียบรีพีททะบิลิตี้ รีโพรดิวซิบิลิตี้ และชิ้นงานต่อชิ้นงาน': 'Components of Variation panel comparing Repeatability, Reproducibility, and Part-to-Part',
+  'Part-to-Part ควรสูงสุด': 'Part-to-Part should be highest',
+  'แผงอาร์ชาร์ทแยกผู้วัด ทุกจุดต้องอยู่ในลิมิต แปลว่าคนวัดสม่ำเสมอ': 'R Chart by Appraiser panel: all points must stay within limits, meaning consistent measurement',
+  '✓ ต้องอยู่ในลิมิตทุกจุด': '✓ All points must be in control',
+  '= คนวัดสม่ำเสมอ (จุดเกิน = คนนั้นวัดไม่นิ่ง)': '= Consistent appraiser (point over = inconsistent)',
+  'แผงเอ็กซ์บาร์ชาร์ทแยกผู้วัด จุดควรออกนอกลิมิตให้มากที่สุด แปลว่าเครื่องวัดแยกชิ้นงานได้': 'Xbar Chart by Appraiser panel: as many points as possible should fall outside limits, showing part discrimination',
+  '✓ ต้องออกนอกลิมิตให้มากที่สุด': '✓ As many points outside limits as possible',
+  '= เครื่องวัดแยกความต่างระหว่าง Part ได้': '= Gage distinguishes differences between Parts',
+  'แผงค่าเฉลี่ยรายชิ้นงาน ชิ้นงานต่างกันชัดเจน': 'By Part averages panel: parts are clearly distinct',
+  'ชิ้นงานแต่ละชิ้นต่างกันชัด': 'Individual parts clearly differ',
+  'แผงค่าเฉลี่ยรายผู้วัด เอบีซีควรอยู่ระดับใกล้กัน': 'By Appraiser averages panel: A, B, C should be at similar levels',
+  'ค่าเฉลี่ย A, B, C ใกล้กัน = ดี': 'Averages A, B, C close together = Good',
+  'แผงปฏิสัมพันธ์ชิ้นงานกับผู้วัด เส้นของเอบีซีขนานกันดี เส้นตัดไขว้แปลว่ามีปฏิสัมพันธ์': 'Part × Appraiser Interaction panel: parallel lines are good; crossing lines indicate interaction',
+  'เส้น A, B, C ขนาน / ทับกัน = ดี': 'Lines A, B, C parallel / overlapping = Good',
+  'เส้นตัดไขว้ไปมา = มี Interaction ✕': 'Crossing lines = Interaction present ✕',
+  'เป็นรูปแบบรายงานทั่วไป (ภาพตัวอย่างของรายงานที่ดี) ไม่ใช่ผลของเคส Pin OD': 'General report layout (example of a good report), not the Pin OD case results',
+  'อ่านกลับด้านกับ SPC ปกติ:': 'Read opposite to normal SPC:',
+  'R Chart ต้อง': 'R Chart must be',
+  'อยู่ในลิมิต': 'in control',
+  '(คนวัดสม่ำเสมอ) แต่ Xbar Chart ต้องมีจุด': '(consistent appraisers), while Xbar Chart needs many points',
+  'ออกนอกลิมิตมาก': 'outside control limits',
+  '(แยก Part ได้)': '(distinguishes Parts)',
+
+  // V17 (M9L4-S02)
+  'การ์ดโจทย์เวิร์กช็อป พินโอดี 12.000 บวกลบ 0.100 มิลลิเมตร สิบชิ้น สามผู้วัด สามรอบ รวมเก้าสิบการวัด': 'Workshop brief card: Pin OD 12.000 ± 0.100 mm, 10 parts, 3 appraisers, 3 trials, 90 measurements total',
+  'Tolerance = {0} mm (ข้อกำหนดสมมติของโจทย์)': 'Tolerance = {0} mm (illustrative problem spec)',
+  '{0} ชิ้น × {1} ผู้วัด × {2} รอบ = {3} การวัด': '{0} parts × {1} appraisers × {2} trials = {3} measurements',
+  'workshop_m9_gage_rr_study.csv · {0} แถว': 'workshop_m9_gage_rr_study.csv · {0} rows',
+  'ภารกิจ: อ่าน EV, AV, %GRR, %Tol, ndc → ชี้ตัวการ → เลือกมาตรการแก้': 'Mission: read EV, AV, %GRR, %Tol, ndc → pinpoint culprit → pick corrective action',
+  'ตัวอย่างแถวใน CSV: {0} (mm)': 'Sample CSV rows: {0} (mm)',
+  'ผู้วัด': 'Appraiser',
+
+  // V18 (M9L4-S04)
+  'ผลหลังแก้เป็นข้อมูลสมมติเพื่อการสอน (ยังไม่มีชุดข้อมูลจริงในหลักสูตร)': 'Post-fix result is hypothetical teaching data (no actual post-fix dataset in course)',
+  'Before — คำนวณจาก CSV Workshop ({0} การวัด)': 'Before — Computed from Workshop CSV ({0} measurements)',
+  'ก่อนแก้ เปอร์เซ็นต์จีอาร์อาร์ 51.25 เปอร์เซ็นต์ เปอร์เซ็นต์ทอเลอแรนซ์ 37.74 เปอร์เซ็นต์ ndc เท่ากับ 2 คุมเอสพีซีไม่ได้': 'Before fix: %GRR 51.25%, %Tolerance 37.74%, ndc = 2, cannot use for SPC',
+  'ndc = {0} → ใช้คุม SPC ไม่ได้ ✕': 'ndc = {0} → cannot use for SPC ✕',
+  'After — Standardizing Ratchet Stop (AV ลดลงมาก)': 'After — Standardizing Ratchet Stop (AV drops sharply)',
+  'หลังแก้เป็นข้อมูลสมมติเพื่อการสอน เปอร์เซ็นต์จีอาร์อาร์ต่ำกว่า 8 เปอร์เซ็นต์ ทอเลอแรนซ์ต่ำกว่า 6 เปอร์เซ็นต์ ndc อย่างน้อย 15': 'After fix (hypothetical teaching data): %GRR < 8%, %Tolerance < 6%, ndc at least 15',
+  'ndc ≥ {0} → ผ่านทุกเกณฑ์ ✓ (ข้อมูลสมมติ)': 'ndc ≥ {0} → passes all criteria ✓ (hypothetical)',
+
+  // V19 (M9L4-S05)
+  'κ ≥ 0.75 และ κ < 0.40 เป็นกฎทั่วไป (rule of thumb) · ดู %Agreement ประกอบ (ตัวเองซ้ำกัน · ตรงกับ Master · ตรงกันทุกคน)': 'κ ≥ 0.75 and κ < 0.40 are rules of thumb · also check %Agreement (within-appraiser · vs Master · all-appraiser)',
+  'มาตรวัดแคปป้า น้อยกว่า 0.40 แย่ มากกว่าหรือเท่ากับ 0.75 ยอมรับได้ดี': 'Kappa scale: under 0.40 poor, 0.75 or above good agreement',
+  'เตรียมชิ้นงาน 50 ชิ้น + Master / Expert Reference': 'Prepare 50 parts + Master / Expert Reference',
+  'ดีชัดเจน (Good)': 'Clearly Good',
+  'เสียชัดเจน (Bad)': 'Clearly Bad',
+  'ก้ำกึ่ง Marginal ~20–30%': 'Marginal ~20–30%',
+  '2–3 Appraisers ตรวจซ้ำคนละ 2–3 รอบ แบบ Blind & Randomized': '2–3 Appraisers inspect 2–3 rounds each, Blind & Randomized',
+  'κ < 0.40 → ทำ Visual Boundary Samples วางเทียบหน้าจุดตรวจ + อบรมใหม่': 'κ < 0.40 → create Visual Boundary Samples at station + retrain',
+
+  // V20 (M9L4-S06)
+  'Gage R&R: EV vs AV (%GRR < 10%, ndc ≥ 5) + เฝ้า Stability': 'Gage R&R: EV vs AV (%GRR < 10%, ndc ≥ 5) + monitor Stability',
+  'สรุปกุญแจของ Module 9 โล่ระบบการวัดล็อกเข้ากับกราฟควบคุม และสี่กรณีศึกษาของ Module 10': 'Module 9 key takeaways: MSA shield locking onto Control Chart, and 4 Module 10 case studies',
+  'ระบบวัดผ่าน MSA แล้ว → เชื่อ Control Chart และ Cpk ได้': 'Measurement system passed MSA → Control Chart and Cpk can be trusted',
+  'Module 10: 4 กรณีศึกษาอุตสาหกรรมมาตรฐาน AIAG': 'Module 10: 4 AIAG-standard industrial case studies',
+
+  // V21 (M9L4-S08)
+  '%GRR & %Tol < 10% (10–30% มีเงื่อนไข · > 30% ห้ามใช้)': '%GRR & %Tol < 10% (10–30% marginal · > 30% do not use)',
+  'ndc ≥ 5 สำหรับงาน SPC': 'ndc ≥ 5 for SPC',
+  'กฎ 10-to-1: ความละเอียด ≥ 1 ใน 10 ของ Tolerance': '10-to-1 rule: resolution ≥ 1/10 of Tolerance',
+  'Attribute: Kappa ≥ 0.75 ดี · < 0.40 แย่': 'Attribute: Kappa ≥ 0.75 good · < 0.40 poor',
+  'EV > AV → ซ่อมเกจ · AV > EV → WI / Ratchet Stop': 'EV > AV → fix gage · AV > EV → WI / Ratchet Stop',
+  'อ่านรายงาน Gage R&R 6 กราฟ: R ในลิมิต · Xbar นอกลิมิต': 'Read 6-panel Gage R&R report: R in control · Xbar out of limits',
+  'ทุกค่าบนการ์ดมาจากหน้าอื่นใน Module 9 (หน้าที่มาระบุท้ายบรรทัด)': 'All values on this card come from other screens in Module 9 (source screen noted at end of line)',
+  'การ์ดสรุปเกณฑ์ AIAG MSA ฉบับพกพา ก่อนสอบปลายบท': 'Pocket summary card of AIAG MSA criteria before the module final exam',
+};
