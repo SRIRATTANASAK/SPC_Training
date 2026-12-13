@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { Sparkles } from 'lucide-react';
+import { useLang } from '../../lib/langContext';
 
 interface Props {
   audioTime?: number;
@@ -14,6 +15,7 @@ interface BoneDef {
   triggerSec: number;
   endSec: number;
   details: string;
+  detailsEn: string;
   side: 'top' | 'bottom';
   boneStartX: number;
   boneStartY: number;
@@ -40,6 +42,7 @@ const BONES: BoneDef[] = [
     // word_times/AUD-M1L1-S04_words.csv: คำ "เครื่องจักร" เริ่ม 20.46 s
     endSec: 20.5,
     details: 'ความแข็ง Lot ต่างกัน, ขนาดวัตถุดิบคลาดเคลื่อน',
+    detailsEn: 'Lot hardness variation, raw material size tolerance',
     side: 'top',
     boneStartX: 175,
     boneStartY: 65,
@@ -63,6 +66,7 @@ const BONES: BoneDef[] = [
     // word_times/AUD-M1L1-S04_words.csv: คำ "วิธีการทำงาน" เริ่ม 21.32 s
     endSec: 21.3,
     details: 'การสึกหรอของมีดกลึง (Tool Wear), Spindle สั่นสะเทือน',
+    detailsEn: 'Cutting tool wear, spindle vibration',
     side: 'top',
     boneStartX: 375,
     boneStartY: 65,
@@ -86,6 +90,7 @@ const BONES: BoneDef[] = [
     // word_times/AUD-M1L1-S04_words.csv: คำ "พนักงาน" เริ่ม 22.80 s
     endSec: 22.8,
     details: 'ลำดับขั้นตอนการทำงาน, อัตราป้อน (Feed & Speed), แรงจับยึด',
+    detailsEn: 'Work sequence, feed & speed, clamping force',
     side: 'top',
     boneStartX: 575,
     boneStartY: 65,
@@ -110,6 +115,7 @@ const BONES: BoneDef[] = [
     // word_times/AUD-M1L1-S04_words.csv: คำ "ระบบการวัด" เริ่ม 23.88 s
     endSec: 23.9,
     details: 'ทักษะความชำนาญ, ความเมื่อยล้า, การสลับเปลี่ยนกะ',
+    detailsEn: 'Operator skill, fatigue, shift handovers',
     side: 'bottom',
     boneStartX: 175,
     boneStartY: 205,
@@ -133,6 +139,7 @@ const BONES: BoneDef[] = [
     // word_times/AUD-M1L1-S04_words.csv: คำ "สภาพแวดล้อม" เริ่ม 25.10 s (หลังคำว่า "และ")
     endSec: 25.1,
     details: 'เกจวัดขาดการสอบเทียบ, การอ่านค่าซ้ำของคนวัด (Gauge R&R)',
+    detailsEn: 'Uncalibrated gauges, repeatability & reproducibility (Gauge R&R)',
     side: 'bottom',
     boneStartX: 375,
     boneStartY: 205,
@@ -156,6 +163,7 @@ const BONES: BoneDef[] = [
     // word_times/AUD-M1L1-S04_words.csv: คำ "สภาพแวดล้อม" จบ 25.86 s
     endSec: 25.9,
     details: 'อุณหภูมิโรงงานทำให้เหล็กขยายตัว, ความชื้น, แสงสว่าง',
+    detailsEn: 'Shop-floor temperature expansion, humidity, lighting',
     side: 'bottom',
     boneStartX: 575,
     boneStartY: 205,
@@ -172,6 +180,8 @@ const BONES: BoneDef[] = [
 ];
 
 export const FishboneDiagram: React.FC<Props> = ({ audioTime = 0, isPlaying = false }) => {
+  const lang = useLang();
+  const L = (th: string, en: string) => (lang === 'en' ? en : th);
   const [selectedBone, setSelectedBone] = useState<number | null>(null);
 
   // Determine which bones are visible according to voiceover narration
@@ -194,7 +204,10 @@ export const FishboneDiagram: React.FC<Props> = ({ audioTime = 0, isPlaying = fa
       {/* Header Bar */}
       <div className="border-b border-slate-200 bg-slate-50/90 px-3.5 py-1.5">
         <h3 className="text-xs sm:text-sm font-extrabold text-slate-800">
-          แผนภูมิก้างปลา (Ishikawa /Fish bone Diagram)  : แสดงแหล่งที่มาของความแปรปรวน
+          {L(
+            'แผนภูมิก้างปลา (Ishikawa /Fish bone Diagram)  : แสดงแหล่งที่มาของความแปรปรวน',
+            'Fishbone Diagram (Ishikawa): Sources of Variation'
+          )}
         </h3>
       </div>
 
@@ -266,7 +279,7 @@ export const FishboneDiagram: React.FC<Props> = ({ audioTime = 0, isPlaying = fa
 
           {/* Fish Head (Right): Displays "ความแปรปรวน" as requested */}
           <g className="cursor-pointer">
-            <title>หัวปลา: ผลลัพธ์ความแปรปรวน (Variation / Effect)</title>
+            <title>{L('หัวปลา: ผลลัพธ์ความแปรปรวน (Variation / Effect)', 'Fish Head: Variation / Effect')}</title>
             {/* Fish head contour polygon with smooth nose */}
             <path
               d="M 740 75 C 820 75, 915 105, 932 135 C 915 165, 820 195, 740 195 Z"
@@ -298,7 +311,7 @@ export const FishboneDiagram: React.FC<Props> = ({ audioTime = 0, isPlaying = fa
               fontWeight="900"
               letterSpacing="0.5"
             >
-              ความแปรปรวน
+              {L('ความแปรปรวน', 'Variation')}
             </text>
             <text
               x="830"
@@ -390,15 +403,17 @@ export const FishboneDiagram: React.FC<Props> = ({ audioTime = 0, isPlaying = fa
                           } ${isSpeaking ? 'animate-ping' : ''}`}
                         />
                         <span className="font-extrabold text-xs text-slate-900 whitespace-nowrap">
-                          {bone.id}. {bone.nameTh}
+                          {bone.id}. {L(bone.nameTh, bone.nameEn)}
                         </span>
                       </div>
-                      <span className="text-[10px] font-bold text-slate-500 uppercase shrink-0">
-                        {bone.nameEn}
-                      </span>
+                      {lang === 'th' && (
+                        <span className="text-[10px] font-bold text-slate-500 uppercase shrink-0">
+                          {bone.nameEn}
+                        </span>
+                      )}
                     </div>
                     <div className="mt-0.5 text-[10px] leading-tight text-slate-600 line-clamp-2">
-                      {bone.details}
+                      {L(bone.details, bone.detailsEn)}
                     </div>
                   </div>
                 </foreignObject>
@@ -412,7 +427,7 @@ export const FishboneDiagram: React.FC<Props> = ({ audioTime = 0, isPlaying = fa
       <div className="flex flex-wrap items-center justify-between gap-2 border-t border-slate-100 bg-slate-50 px-3.5 py-1.5 text-xs">
         <div className="flex items-center gap-1 text-[11px] text-slate-500">
           <Sparkles className="h-3 w-3 text-sky-600" />
-          <span>คลิกที่ก้างปลาแต่ละปัจจัยเพื่อไฮไลต์ หรือดูตัวอย่างหน้างาน:</span>
+          <span>{L('คลิกที่ก้างปลาแต่ละปัจจัยเพื่อไฮไลต์ หรือดูตัวอย่างหน้างาน:', 'Click any bone to highlight, or view shop-floor examples:')}</span>
         </div>
         <div className="flex flex-wrap gap-1">
           {BONES.map((b) => {
@@ -431,7 +446,7 @@ export const FishboneDiagram: React.FC<Props> = ({ audioTime = 0, isPlaying = fa
                     : 'bg-slate-200/70 text-slate-500 border border-transparent'
                 }`}
               >
-                {b.id}. {b.nameTh}
+                {b.id}. {L(b.nameTh, b.nameEn)}
               </button>
             );
           })}

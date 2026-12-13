@@ -382,13 +382,22 @@ export const ScreenStage: React.FC<Props> = ({ screen, moduleData }) => {
     // Screens with both theory/visuals AND an interactive lab (M1L1-S03, M1L1-S04, M1L3-S01, M1L3-S02)
     if (hasInteractive) {
       return [
-        { id: 'theory', label: 'ส่วนที่ 1: เนื้อหา & แนวคิดหลัก', kind: 'visual-content' },
-        { id: 'lab', label: 'ส่วนที่ 2: ทดลองจำลอง (Interactive Lab)', kind: 'interactive', interactiveStep: 0 },
+        {
+          id: 'theory',
+          label: sid.startsWith('M1') ? L('ส่วนที่ 1: เนื้อหา & แนวคิดหลัก', 'Part 1: Content & Key Concepts') : 'ส่วนที่ 1: เนื้อหา & แนวคิดหลัก',
+          kind: 'visual-content',
+        },
+        {
+          id: 'lab',
+          label: sid.startsWith('M1') ? L('ส่วนที่ 2: ทดลองจำลอง (Interactive Lab)', 'Part 2: Interactive Lab') : 'ส่วนที่ 2: ทดลองจำลอง (Interactive Lab)',
+          kind: 'interactive',
+          interactiveStep: 0,
+        },
       ];
     }
     // Content + Visual screens fit side-by-side or cleanly in one full-screen slide
     return [{ id: 'main', label: 'เนื้อหาหลัก', kind: 'visual-content' }];
-  }, [screen.screenId, hasInteractive]);
+  }, [screen.screenId, hasInteractive, captionLang]);
 
   const validScreenIds = useMemo(
     () => new Set((moduleData.screens ?? []).map((s) => s.screenId)),

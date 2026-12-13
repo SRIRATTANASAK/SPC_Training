@@ -535,10 +535,10 @@ export const AssetViewer: React.FC<Props> = ({ assetIds, screenId, step }) => {
                 )}
               </div>
               <figcaption className="flex flex-wrap items-center justify-between gap-2 rounded-b-xl bg-white px-3 py-1.5 text-xs text-slate-800">
-                <span>{item.caption}</span>
+                <span>{L(item.caption, item.captionEn)}</span>
                 {isHotspotScreen && (
                   <span className="text-[11px] font-semibold text-amber-700">
-                    {currentHs ? `${currentHs.title}` : 'กดหรือชี้ที่จุด 1, 2, 3 บนภาพเพื่อดูคำอธิบาย'}
+                    {currentHs ? `${currentHs.title}` : L('กดหรือชี้ที่จุด 1, 2, 3 บนภาพเพื่อดูคำอธิบาย', 'Click or hover on points 1, 2, 3 to view details')}
                   </span>
                 )}
               </figcaption>

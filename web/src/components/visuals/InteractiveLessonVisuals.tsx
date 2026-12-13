@@ -1,5 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { AUDIO_CUES_SECONDS } from '../../lib/audioCues';
+import { useLang } from '../../lib/langContext';
 import { InlineMarkdown } from '../MarkdownContent';
 import type { DimensionDefectRow } from '../../lib/types';
 
@@ -120,6 +121,8 @@ const ChartCard: React.FC<{
 // 1. M1L3-S03: Mode & Bimodal Explorer Card
 // =============================================================
 export const ModeVisualCard: React.FC = () => {
+  const lang = useLang();
+  const L = (th: string, en: string) => (lang === 'en' ? en : th);
   const [bimodal, setBimodal] = useState(false);
 
   return (
@@ -129,13 +132,14 @@ export const ModeVisualCard: React.FC = () => {
         <div className="flex items-center gap-2">
           <span className="h-2 w-2 rounded-full bg-sky-600 animate-pulse" />
           <span className="text-xs font-bold uppercase tracking-wider text-sky-900">
-            หลักการและวิธีหาค่าฐานนิยม (Mode)
+            {L('หลักการและวิธีหาค่าฐานนิยม (Mode)', 'Principles & Finding the Mode')}
           </span>
         </div>
 
         <div className="rounded-xl border border-sky-200 bg-white p-3 shadow-2xs space-y-2">
           <div className="text-xs text-slate-700">
-            <strong>นิยาม:</strong> ค่าที่มีความถี่เกิดขึ้นซ้ำบ่อยที่สุดในชุดข้อมูล
+            <strong>{L('นิยาม:', 'Definition:')}</strong>{' '}
+            {L('ค่าที่มีความถี่เกิดขึ้นซ้ำบ่อยที่สุดในชุดข้อมูล', 'The most frequently occurring value in a dataset')}
           </div>
           <div className="rounded-lg bg-slate-50 p-2.5 border border-sky-200/70 text-center text-xs font-mono">
             <span>49.99, </span>
@@ -148,15 +152,23 @@ export const ModeVisualCard: React.FC = () => {
             </span>
             <span>, 50.01, 50.02</span>
             <div className="mt-1 font-sans font-bold text-sky-900 text-sm">
-              → Mode = 50.00 mm (ซ้ำ 2 ครั้ง)
+              {L('→ Mode = 50.00 mm (ซ้ำ 2 ครั้ง)', '→ Mode = 50.00 mm (appears 2 times)')}
             </div>
           </div>
         </div>
 
         <div className="rounded-xl border border-slate-200 bg-white p-3 shadow-2xs space-y-1.5 text-xs text-slate-700">
-          <div className="font-bold text-slate-900">จุดเด่นที่สำคัญในงานวิศวกรรม:</div>
-          <p>• ใช้ได้กับข้อมูลทุกระดับรวมถึง <strong>Nominal Data</strong> (เช่น Defect ชนิดไหนพบบ่อยสุด)</p>
-          <p>• เป็นตัวตรวจจับความผิดปกติแบบ <strong>Bimodal (2 ยอด)</strong> ที่ Mean และ Median มองไม่เห็น</p>
+          <div className="font-bold text-slate-900">
+            {L('จุดเด่นที่สำคัญในงานวิศวกรรม:', 'Key Engineering Advantages:')}
+          </div>
+          <p>
+            • {L('ใช้ได้กับข้อมูลทุกระดับรวมถึง', 'Works with all data levels including')} <strong>Nominal Data</strong>{' '}
+            {L('(เช่น Defect ชนิดไหนพบบ่อยสุด)', '(e.g., most frequent defect type)')}
+          </p>
+          <p>
+            • {L('เป็นตัวตรวจจับความผิดปกติแบบ', 'Detects')} <strong>{L('Bimodal (2 ยอด)', 'Bimodal (2-peak)')}</strong>{' '}
+            {L('ที่ Mean และ Median มองไม่เห็น', 'anomalies that Mean and Median miss')}
+          </p>
         </div>
       </div>
 
@@ -164,7 +176,7 @@ export const ModeVisualCard: React.FC = () => {
       <div className="rounded-2xl border border-amber-200 bg-amber-50/50 p-4 shadow-xs space-y-3">
         <div className="flex items-center justify-between">
           <span className="text-xs font-bold uppercase tracking-wider text-amber-900">
-            แบบจำลองตรวจจับ Bimodal (2 ยอด)
+            {L('แบบจำลองตรวจจับ Bimodal (2 ยอด)', 'Bimodal (2-Peak) Detector')}
           </span>
           <button
             type="button"
@@ -173,14 +185,18 @@ export const ModeVisualCard: React.FC = () => {
               bimodal ? 'bg-amber-600 text-white' : 'bg-white border border-slate-300 text-slate-700 hover:bg-slate-100'
             }`}
           >
-            {bimodal ? 'สลับ: 1 เครื่องจักร (ปกติ)' : 'สลับ: 2 เครื่องจักรปนกัน (Bimodal)'}
+            {bimodal
+              ? L('สลับ: 1 เครื่องจักร (ปกติ)', 'Switch: 1 Machine (Normal)')
+              : L('สลับ: 2 เครื่องจักรปนกัน (Bimodal)', 'Switch: 2 Mixed Machines (Bimodal)')}
           </button>
         </div>
 
         {/* Visual Frequency Bars */}
         <div className="rounded-xl border border-amber-200 bg-white p-4 shadow-2xs">
           <div className="text-xs font-semibold text-slate-600 mb-2 text-center">
-            {bimodal ? '⚠️ ตรวจพบข้อมูล 2 ยอด (Peak ที่ 50.00 mm และ 50.08 mm)' : '✓ ข้อมูลกระจายยอดเดี่ยวสม่ำเสมอ (Peak ที่ 50.00 mm)'}
+            {bimodal
+              ? L('⚠️ ตรวจพบข้อมูล 2 ยอด (Peak ที่ 50.00 mm และ 50.08 mm)', '⚠️ Bimodal detected (Peaks at 50.00 mm and 50.08 mm)')
+              : L('✓ ข้อมูลกระจายยอดเดี่ยวสม่ำเสมอ (Peak ที่ 50.00 mm)', '✓ Uniform single-peak distribution (Peak at 50.00 mm)')}
           </div>
           <div className="h-32 flex items-end justify-center gap-3 pt-4 border-b border-slate-300">
             {/* Bar 1 */}
@@ -224,9 +240,16 @@ export const ModeVisualCard: React.FC = () => {
           </div>
 
           <div className="mt-3 p-2.5 rounded-lg bg-amber-50 text-xs text-amber-950 border border-amber-200 leading-relaxed">
-            <strong>คำเตือนโรงงาน:</strong> {bimodal
-              ? 'เมื่อกราฟมี 2 ยอด (Bimodal) ห้ามหาค่าเฉลี่ยเด็ดขาด! ให้สงสัยทันทีว่ามี 2 เครื่องจักร, 2 กะการทำงาน หรือ 2 หลุมแม่พิมพ์ปนกันอยู่ในล็อตเดียวกัน'
-              : 'กระบวนการยอดเดี่ยว (Unimodal) บ่งบอกว่าข้อมูลมาจากแหล่งผลิตแหล่งเดียวที่มีความสม่ำเสมอ'}
+            <strong>{L('คำเตือนโรงงาน:', 'Shop-Floor Warning:')}</strong>{' '}
+            {bimodal
+              ? L(
+                  'เมื่อกราฟมี 2 ยอด (Bimodal) ห้ามหาค่าเฉลี่ยเด็ดขาด! ให้สงสัยทันทีว่ามี 2 เครื่องจักร, 2 กะการทำงาน หรือ 2 หลุมแม่พิมพ์ปนกันอยู่ในล็อตเดียวกัน',
+                  'When bimodal (2 peaks), never rely on the mean! Suspect mixed streams such as 2 machines, 2 shifts, or 2 mold cavities in the same lot.'
+                )
+              : L(
+                  'กระบวนการยอดเดี่ยว (Unimodal) บ่งบอกว่าข้อมูลมาจากแหล่งผลิตแหล่งเดียวที่มีความสม่ำเสมอ',
+                  'A single-peak (Unimodal) distribution indicates data from one consistent production source.'
+                )}
           </div>
         </div>
       </div>
@@ -280,6 +303,8 @@ const sigmaArea = (a: number, b: number) => {
 export const DispersionUnifiedCard: React.FC<{ audioTime?: number }> = ({
   audioTime = 0,
 }) => {
+  const lang = useLang();
+  const L = (th: string, en: string) => (lang === 'en' ? en : th);
   const [activeSigma, setActiveSigma] = useState<1 | 2 | 3>(3);
   // REVIEW #1/#2: the band follows the real narration cues (SIGMA_CUES); without audio it stays on ±3σ.
   const lastCue = useRef<1 | 2 | 3 | null>(null);
@@ -303,55 +328,61 @@ export const DispersionUnifiedCard: React.FC<{ audioTime?: number }> = ({
         {/* Card 1: Range */}
         <div className="rounded-xl border border-sky-200 bg-sky-50/60 p-3.5 shadow-2xs">
           <div className="flex items-center justify-between">
-            <span className="text-xs font-bold text-sky-950">1. พิสัย (Range: R)</span>
+            <span className="text-xs font-bold text-sky-950">{L('1. พิสัย (Range: R)', '1. Range (R)')}</span>
             <span className="rounded bg-sky-200/80 px-2 py-0.5 text-[11px] font-mono font-bold text-sky-900">
               R = Max − Min
             </span>
           </div>
           <div className="mt-2 text-xs text-slate-800 flex items-center justify-between">
-            <span>คำนวณ: {Math.max(...data).toFixed(2)} − {Math.min(...data).toFixed(2)}</span>
+            <span>{L('คำนวณ:', 'Calc:')} {Math.max(...data).toFixed(2)} − {Math.min(...data).toFixed(2)}</span>
             <span className="font-mono font-bold text-sm text-sky-950">R = {range.toFixed(3)} mm</span>
           </div>
           <div className="text-[11px] text-slate-600 mt-1">
-            ⚡ คำนวณเร็วมาก เหมาะกับกลุ่มย่อยเล็กหน้างาน (<InlineMarkdown text="$n \le 10$" /> ใน <InlineMarkdown text="$\bar{X}\text{-}R$" /> Chart)
+            {L('⚡ คำนวณเร็วมาก เหมาะกับกลุ่มย่อยเล็กหน้างาน (', '⚡ Very fast to compute; ideal for small shop-floor subgroups (')}
+            <InlineMarkdown text="$n \le 10$" /> {L('ใน', 'in')} <InlineMarkdown text="$\bar{X}\text{-}R$" /> Chart)
           </div>
         </div>
 
         {/* Card 2: Variance */}
         <div className="rounded-xl border border-indigo-200 bg-indigo-50/60 p-3.5 shadow-2xs">
           <div className="flex items-center justify-between">
-            <span className="text-xs font-bold text-indigo-950">2. ความแปรปรวน (Variance: s²)</span>
+            <span className="text-xs font-bold text-indigo-950">{L('2. ความแปรปรวน (Variance: s²)', '2. Variance (s²)')}</span>
             <span className="rounded bg-indigo-200/80 px-2 py-0.5 text-[11px] font-mono font-bold text-indigo-900">
               s² = Σ(x − x̄)² / (n − 1)
             </span>
           </div>
           <div className="mt-2 text-xs text-slate-800 flex items-center justify-between">
-            <span>ผลรวมกำลังสองหารด้วย n−1:</span>
+            <span>{L('ผลรวมกำลังสองหารด้วย n−1:', 'Sum of squares divided by n−1:')}</span>
             <span className="font-mono font-bold text-sm text-indigo-950">s² = {variance.toFixed(6)} mm²</span>
           </div>
           <div className="text-[11px] text-slate-700 mt-1 leading-relaxed">
-            <strong>ทำไมหารด้วย n−1:</strong> การประมาณค่าเฉลี่ย (x̄) จากข้อมูลตัวอย่างทำให้เสียองศาอิสระ (Degrees of Freedom)
-            ไป 1 ระดับ การหารด้วย n−1 จึงชดเชยส่วนนี้และได้ตัวประมาณค่าความแปรปรวนที่ไม่เอนเอียง (Unbiased Estimator)
+            <strong>{L('ทำไมหารด้วย n−1:', 'Why divide by n−1:')}</strong>{' '}
+            {L(
+              'การประมาณค่าเฉลี่ย (x̄) จากข้อมูลตัวอย่างทำให้เสียองศาอิสระ (Degrees of Freedom) ไป 1 ระดับ การหารด้วย n−1 จึงชดเชยส่วนนี้และได้ตัวประมาณค่าความแปรปรวนที่ไม่เอนเอียง (Unbiased Estimator)',
+              'Estimating the mean (x̄) from sample data uses 1 degree of freedom. Dividing by n−1 compensates for this to produce an unbiased variance estimator.'
+            )}
           </div>
           <div className="text-[11px] text-slate-600 mt-1">
-            📐 นำข้อมูลทุกจุดมาคิด แต่หน่วยเป็นกำลังสอง (<InlineMarkdown text="$\text{mm}^2$" />) ทำให้อ่านเทียบสเปกจริงยาก
+            {L('📐 นำข้อมูลทุกจุดมาคิด แต่หน่วยเป็นกำลังสอง (', '📐 Uses every data point, but units are squared (')}
+            <InlineMarkdown text="$\text{mm}^2$" />
+            {L(') ทำให้อ่านเทียบสเปกจริงยาก', '), making direct spec comparison harder')}
           </div>
         </div>
 
         {/* Card 3: Standard Deviation */}
         <div className="rounded-xl border border-emerald-200 bg-emerald-50/60 p-3.5 shadow-2xs">
           <div className="flex items-center justify-between">
-            <span className="text-xs font-bold text-emerald-950">3. ส่วนเบี่ยงเบนมาตรฐาน (SD: s / σ)</span>
+            <span className="text-xs font-bold text-emerald-950">{L('3. ส่วนเบี่ยงเบนมาตรฐาน (SD: s / σ)', '3. Standard Deviation (SD: s / σ)')}</span>
             <span className="rounded bg-emerald-200/80 px-2 py-0.5 text-[11px] font-mono font-bold text-emerald-900">
               s = √s²
             </span>
           </div>
           <div className="mt-2 text-xs text-slate-800 flex items-center justify-between">
-            <span>ถอดรากที่สองกลับสู่หน่วยจริง:</span>
+            <span>{L('ถอดรากที่สองกลับสู่หน่วยจริง:', 'Square root back to original units:')}</span>
             <span className="font-mono font-bold text-sm text-emerald-950">s = {sd.toFixed(4)} mm</span>
           </div>
           <div className="text-[11px] text-emerald-800 font-semibold mt-1">
-            🎯 หน่วยเดียวกับชิ้นงานจริง เป็นรากฐานของเส้น Control Limit ใน SPC!
+            {L('🎯 หน่วยเดียวกับชิ้นงานจริง เป็นรากฐานของเส้น Control Limit ใน SPC!', '🎯 Same unit as the actual part—the foundation of SPC control limits!')}
           </div>
         </div>
       </div>
@@ -360,8 +391,8 @@ export const DispersionUnifiedCard: React.FC<{ audioTime?: number }> = ({
       <div className="flex flex-col gap-2 rounded-2xl border border-sky-200 bg-white p-3 shadow-sm lg:col-span-7 lg:self-stretch">
         {/* SVG Normal Distribution Curve: only the selected ±kσ band is highlighted */}
         <div className="relative min-h-0 flex-1 overflow-hidden rounded-xl border border-sky-200 bg-sky-50 p-2" data-sigma-active={activeSigma}>
-          <svg viewBox="0 0 320 225" preserveAspectRatio="xMidYMid meet" className="block h-full w-full" role="img" aria-label={`กราฟ Normal ไฮไลต์ช่วงบวกลบ ${activeSigma} ซิกมา ครอบคลุม ${SIGMA_BANDS[activeSigma - 1].pct} เปอร์เซ็นต์`}>
-            <title>{`กราฟ Normal: ช่วง ±${activeSigma}σ = ${SIGMA_BANDS[activeSigma - 1].pct}%`}</title>
+          <svg viewBox="0 0 320 225" preserveAspectRatio="xMidYMid meet" className="block h-full w-full" role="img" aria-label={L(`กราฟ Normal ไฮไลต์ช่วงบวกลบ ${activeSigma} ซิกมา ครอบคลุม ${SIGMA_BANDS[activeSigma - 1].pct} เปอร์เซ็นต์`, `Normal curve highlighting ±${activeSigma} sigma covering ${SIGMA_BANDS[activeSigma - 1].pct}%`)}>
+            <title>{L(`กราฟ Normal: ช่วง ±${activeSigma}σ = ${SIGMA_BANDS[activeSigma - 1].pct}%`, `Normal Curve: ±${activeSigma}σ = ${SIGMA_BANDS[activeSigma - 1].pct}%`)}</title>
             <path d={sigmaArea(-3.4, 3.4)} fill="#e0f2fe" />
             <path d={sigmaArea(-activeSigma, activeSigma)} fill={SIGMA_BANDS[activeSigma - 1].fill} opacity="0.75" data-sigma-band />
             <path d={sigmaCurve()} fill="none" stroke="#0284c7" strokeWidth="2.5" />
@@ -394,14 +425,22 @@ export const DispersionUnifiedCard: React.FC<{ audioTime?: number }> = ({
 
         <div className="text-xs leading-snug text-slate-700" data-sigma-caption>
           {activeSigma === 1 && (
-            <span><strong>ช่วง ±1σ:</strong> ครอบคลุมชิ้นงานประมาณ <strong>68.27%</strong> เกาะกลุ่มแน่นรอบค่าเฉลี่ย</span>
+            <span>
+              <strong>{L('ช่วง ±1σ:', '±1σ Range:')}</strong> {L('ครอบคลุมชิ้นงานประมาณ', 'covers about')} <strong>68.27%</strong>{' '}
+              {L('เกาะกลุ่มแน่นรอบค่าเฉลี่ย', 'clustered tightly around the mean')}
+            </span>
           )}
           {activeSigma === 2 && (
-            <span><strong>ช่วง ±2σ:</strong> ครอบคลุมชิ้นงานประมาณ <strong>95.45%</strong> เป็นขอบเขตเฝ้าระวัง (Warning Limit)</span>
+            <span>
+              <strong>{L('ช่วง ±2σ:', '±2σ Range:')}</strong> {L('ครอบคลุมชิ้นงานประมาณ', 'covers about')} <strong>95.45%</strong>{' '}
+              {L('เป็นขอบเขตเฝ้าระวัง (Warning Limit)', 'acting as the Warning Limit')}
+            </span>
           )}
           {activeSigma === 3 && (
             <span>
-              <strong>ช่วง ±3σ (หัวใจของ SPC):</strong> ครอบคลุมชิ้นงานถึง <strong>99.73%</strong> ในกระบวนการปกติ โอกาสที่ชิ้นงานหลุดออกนอก ±3σ ตามธรรมชาติมีเพียง <strong>0.27%</strong> (3 ใน 1,000 ชิ้น) เท่านั้น!
+              <strong>{L('ช่วง ±3σ (หัวใจของ SPC):', '±3σ Range (Core of SPC):')}</strong> {L('ครอบคลุมชิ้นงานถึง', 'covers')} <strong>99.73%</strong>{' '}
+              {L('ในกระบวนการปกติ โอกาสที่ชิ้นงานหลุดออกนอก ±3σ ตามธรรมชาติมีเพียง', 'In a normal process, natural variation falls outside ±3σ only')} <strong>0.27%</strong>{' '}
+              {L('(3 ใน 1,000 ชิ้น) เท่านั้น!', '(3 in 1,000 parts)!')}
             </span>
           )}
         </div>
@@ -414,6 +453,8 @@ export const DispersionUnifiedCard: React.FC<{ audioTime?: number }> = ({
 // 3. M1L4-S01: Real Data Preview (Shaft Samples Table)
 // =============================================================
 export const Workshop2DataPreview: React.FC<{ rows: CsvRow[] }> = ({ rows }) => {
+  const lang = useLang();
+  const L = (th: string, en: string) => (lang === 'en' ? en : th);
   const samples = toSamples(rows);
   const half = Math.ceil(samples.length / 2);
   const columns = [samples.slice(0, half), samples.slice(half)];
@@ -423,9 +464,9 @@ export const Workshop2DataPreview: React.FC<{ rows: CsvRow[] }> = ({ rows }) => 
   return (
     <div className="w-full overflow-hidden rounded-xl border border-slate-300 bg-white shadow-sm">
       <div className="flex flex-wrap items-center justify-between gap-x-2 bg-white px-3 py-1 text-xs sm:text-sm font-bold text-slate-900">
-        <span>ข้อมูลจริง {samples.length} แถว (ตัวอย่างการวัดชิ้นงาน)</span>
+        <span>{L(`ข้อมูลจริง ${samples.length} แถว (ตัวอย่างการวัดชิ้นงาน)`, `Actual Data: ${samples.length} Rows (Part Measurement Sample)`)}</span>
         <span className="font-mono text-[11px] text-sky-700">
-          Spec: 50.00 ± 0.05 mm · <span className="text-rose-700">แถวสีแดง = เกิน USL</span>
+          Spec: 50.00 ± 0.05 mm · <span className="text-rose-700">{L('แถวสีแดง = เกิน USL', 'Red row = Exceeds USL')}</span>
         </span>
       </div>
       <div className="grid grid-cols-2 divide-x-2 divide-slate-300">
@@ -434,12 +475,12 @@ export const Workshop2DataPreview: React.FC<{ rows: CsvRow[] }> = ({ rows }) => 
             <thead className="border-b border-slate-300 bg-slate-100 font-bold text-slate-800">
               <tr>
                 <th className="px-0.5 py-0.5">#</th>
-                <th className="px-0.5 py-0.5">เวลา</th>
-                <th className="px-0.5 py-0.5">เครื่อง</th>
+                <th className="px-0.5 py-0.5">{L('เวลา', 'Time')}</th>
+                <th className="px-0.5 py-0.5">{L('เครื่อง', 'Machine')}</th>
                 <th className="px-0.5 py-0.5">°C</th>
-                <th className="px-0.5 py-0.5">ขนาด (mm)</th>
-                <th className="px-0.5 py-0.5">จำนวน</th>
-                <th className="px-0.5 py-0.5">ของเสีย</th>
+                <th className="px-0.5 py-0.5">{L('ขนาด (mm)', 'Size (mm)')}</th>
+                <th className="px-0.5 py-0.5">{L('จำนวน', 'Count')}</th>
+                <th className="px-0.5 py-0.5">{L('ของเสีย', 'Defect')}</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-slate-200 font-mono">
@@ -456,7 +497,7 @@ export const Workshop2DataPreview: React.FC<{ rows: CsvRow[] }> = ({ rows }) => 
                   <td className="px-0.5 py-0 font-bold">{row.diam.toFixed(2)}</td>
                   <td className="px-0.5 py-0">{row.defectCount}</td>
                   <td className="px-0.5 py-0 font-sans">
-                    {row.defect === 'None' ? <span className="text-slate-500">ปกติ</span> : row.defect}
+                    {row.defect === 'None' ? <span className="text-slate-500">{L('ปกติ', 'Normal')}</span> : row.defect}
                   </td>
                 </tr>
               ))}
@@ -479,9 +520,12 @@ const HISTOGRAM_SHAPES = [
     // 0 = 0.00 s / 27.49 s · word_times/AUD-M1L4-S02_words.csv: เริ่มแทร็ก AUD-M1L4-S02.mp3
     startAt: 0,
     tab: 'ระฆังคว่ำ (ตรงเป้า)',
+    tabEn: 'Bell (On Target)',
     name: 'Normal / Bell-shaped',
     look: 'ระฆังคว่ำสมมาตร',
+    lookEn: 'Symmetric bell curve',
     cause: 'รูปร่างระฆังบอกได้เพียงว่า "ดูปกติ" — ยังสรุปความเสถียรไม่ได้ ต้องดู Run/Control Chart (AIAG)',
+    causeEn: 'A bell shape only shows it "looks normal" — stability cannot be concluded without a Run/Control Chart (AIAG)',
     bars: [2, 5, 9, 12, 9, 5, 2],
   },
   {
@@ -489,9 +533,12 @@ const HISTOGRAM_SHAPES = [
     // 0.280 = 7.70 s / 27.49 s · word_times/AUD-M1L4-S02_words.csv: คำ "เบ้ซ้าย" เริ่ม 7.70 s
     startAt: 0.280,
     tab: 'เบ้ซ้าย/ขวา',
+    tabEn: 'Left/Right Skewed',
     name: 'Skewed (Right/Left)',
     look: 'หางยาวข้างเดียว',
+    lookEn: 'Long single-sided tail',
     cause: 'มีขีดจำกัดทางกายภาพด้านหนึ่ง หรือเกิด Tool wear ไหลทางเดียว',
+    causeEn: 'Physical boundary on one side, or one-way drift from tool wear',
     bars: [5, 12, 10, 7, 4, 2, 1],
   },
   {
@@ -499,9 +546,12 @@ const HISTOGRAM_SHAPES = [
     // 0.336 = 9.24 s / 27.49 s · word_times/AUD-M1L4-S02_words.csv: วลี "และถ้าเห็น" เริ่ม 9.24 s
     startAt: 0.336,
     tab: 'หน้าผา (Cliff)',
+    tabEn: 'Cliff / Truncated',
     name: 'Cliff / Truncated',
     look: 'ขอบตัดตรงเป็นหน้าผา',
+    lookEn: 'Sharp vertical cutoff',
     cause: 'มีการคัดงานเสีย (100% Sorting) ทิ้งไปก่อนบันทึกข้อมูล!',
+    causeEn: 'Defective parts were sorted out (100% sorting) before recording data!',
     bars: [2, 4, 7, 10, 12, 0, 0],
   },
   {
@@ -509,10 +559,14 @@ const HISTOGRAM_SHAPES = [
     // 0.626 = 17.20 s / 27.49 s · word_times/AUD-M1L4-S02_words.csv: วลี "ส่วนกราฟสองยอด" เริ่ม 17.20 s
     startAt: 0.626,
     tab: 'สองยอด (Bimodal)',
+    tabEn: 'Bimodal (2 Peaks)',
     name: 'Bimodal',
     look: 'สองยอด',
+    lookEn: 'Two distinct peaks',
     cause:
       'มีแท่งสูงสุด 2 แท่งแยกกันชัดเจน และมีร่อง (Valley) ตรงกลางต่ำกว่ายอดที่เตี้ยกว่าอย่างเห็นได้ชัด → สงสัยข้อมูล 2 แหล่งปนกัน (เครื่อง/กะ/Cavity/ผู้วัด) · วิธีตรวจ: แยกข้อมูลตามแหล่ง (Stratify) แล้ววาดใหม่ ถ้าแต่ละกลุ่มกลับเป็นยอดเดียว = ยืนยันว่าเป็นการปนกัน',
+    causeEn:
+      'Two separate tall bars with a clear valley between them lower than the shorter peak → suspect two mixed sources (machines, shifts, cavities, or appraisers). Stratify the data and re-plot; if each group becomes single-peaked, mixing is confirmed.',
     bars: [3, 9, 5, 2, 5, 10, 3],
   },
 ] as const;
@@ -523,6 +577,8 @@ export const HistogramChart: React.FC<{ audioTime?: number; audioDuration?: numb
   audioTime = 0,
   audioDuration = 0,
 }) => {
+  const lang = useLang();
+  const L = (th: string, en: string) => (lang === 'en' ? en : th);
   const progress = audioDuration > 0 ? audioTime / audioDuration : 0;
   const cued = [...HISTOGRAM_SHAPES].reverse().find((s) => progress >= s.startAt) ?? HISTOGRAM_SHAPES[0];
   const [manual, setManual] = useState<ShapeKey | null>(null);
@@ -533,8 +589,12 @@ export const HistogramChart: React.FC<{ audioTime?: number; audioDuration?: numb
   return (
     <div className="rounded-xl border border-sky-300 bg-white p-4 shadow-sm space-y-3">
       <div>
-        <span className="text-xs font-bold uppercase tracking-wider text-sky-700">Histogram (ฮิสโตแกรม)</span>
-        <h4 className="text-sm font-bold text-slate-900">รูปร่างการกระจายตัวของข้อมูล</h4>
+        <span className="text-xs font-bold uppercase tracking-wider text-sky-700">
+          {L('Histogram (ฮิสโตแกรม)', 'Histogram')}
+        </span>
+        <h4 className="text-sm font-bold text-slate-900">
+          {L('รูปร่างการกระจายตัวของข้อมูล', 'Data Distribution Shapes')}
+        </h4>
       </div>
       <div className="grid grid-cols-2 sm:flex gap-1 rounded-lg bg-sky-50 p-1 text-xs">
         {HISTOGRAM_SHAPES.map((s) => (
@@ -547,7 +607,7 @@ export const HistogramChart: React.FC<{ audioTime?: number; audioDuration?: numb
               shape.key === s.key ? 'bg-sky-700 text-white shadow-sm' : 'text-slate-700 hover:bg-sky-100'
             }`}
           >
-            {s.tab}
+            {L(s.tab, s.tabEn)}
           </button>
         ))}
       </div>
@@ -561,10 +621,12 @@ export const HistogramChart: React.FC<{ audioTime?: number; audioDuration?: numb
           />
         ))}
       </div>
-      <div className="text-center text-[11px] text-slate-500">ภาพจำลองเพื่ออธิบายรูปร่าง (ไม่ใช่ข้อมูลวัดจริง)</div>
+      <div className="text-center text-[11px] text-slate-500">
+        {L('ภาพจำลองเพื่ออธิบายรูปร่าง (ไม่ใช่ข้อมูลวัดจริง)', 'Simulated shape for illustration (not actual measurements)')}
+      </div>
 
       <div className="rounded-lg border border-sky-200 bg-sky-50 p-3 text-sm leading-relaxed text-slate-800">
-        <strong className="text-sky-900">{shape.name}</strong> — {shape.look}: {shape.cause}
+        <strong className="text-sky-900">{shape.name}</strong> — {L(shape.look, shape.lookEn)}: {L(shape.cause, shape.causeEn)}
       </div>
     </div>
   );
@@ -574,6 +636,8 @@ export const HistogramChart: React.FC<{ audioTime?: number; audioDuration?: numb
 // 5. M1L4-S03: Interactive Box Plot Chart
 // =============================================================
 export const BoxPlotChart: React.FC<{ rows: CsvRow[] }> = ({ rows }) => {
+  const lang = useLang();
+  const L = (th: string, en: string) => (lang === 'en' ? en : th);
   const samples = toSamples(rows);
   const groups = [
     { mc: 'MC-A', y: 48, color: '#0284c7', dark: '#0369a1', fill: '#e0f2fe' },
@@ -593,17 +657,27 @@ export const BoxPlotChart: React.FC<{ rows: CsvRow[] }> = ({ rows }) => {
 
   return (
     <ChartCard
-      label="Box Plot (แผนภาพกล่อง)"
-      title="เปรียบเทียบ MC-A vs MC-B และตรวจจับ Outlier"
+      label={L('Box Plot (แผนภาพกล่อง)', 'Box Plot')}
+      title={L('เปรียบเทียบ MC-A vs MC-B และตรวจจับ Outlier', 'Compare MC-A vs MC-B & Detect Outliers')}
       badge="5-Point Summary"
       explanation={
-        <>
-          <strong>การอ่านกราฟ:</strong> กล่องคือ Q1 ถึง Q3 เส้นกลางกล่องคือ Median (Q1/Q3 คิดจากมัธยฐานของครึ่งล่าง/ครึ่งบน
-          ไม่รวม Median) ปลาย Whisker คือค่าจริงต่ำสุดและสูงสุดที่อยู่ในช่วง Q1 − 1.5×IQR ถึง Q3 + 1.5×IQR
-          ค่าที่อยู่นอกช่วงนี้คือจุด Outlier <strong>การแปลผล:</strong> MC-A นิ่งและเกาะกลุ่มใกล้เป้าหมาย ส่วน MC-B
-          ค่ากลางเริ่มเลื่อนสูงขึ้น{b ? ` (Median = ${f(b.med)})` : ''} กล่องกว้างขึ้น
-          {b && b.outliers.length > 0 ? ` และมี Outlier หลุดสเปกที่ ${b.outliers.map(f).join(', ')} mm!` : ''}
-        </>
+        lang === 'en' ? (
+          <>
+            <strong>How to Read:</strong> The box spans Q1 to Q3, with the center line at the Median (Q1/Q3 are medians of
+            the lower/upper halves excluding the Median). Whiskers reach the actual min/max within Q1 − 1.5×IQR to
+            Q3 + 1.5×IQR; points beyond are Outliers. <strong>Interpretation:</strong> MC-A is stable and centered near
+            target, while MC-B shifts higher{b ? ` (Median = ${f(b.med)})` : ''}, has a wider box
+            {b && b.outliers.length > 0 ? `, and shows an Outlier beyond USL at ${b.outliers.map(f).join(', ')} mm!` : '.'}
+          </>
+        ) : (
+          <>
+            <strong>การอ่านกราฟ:</strong> กล่องคือ Q1 ถึง Q3 เส้นกลางกล่องคือ Median (Q1/Q3 คิดจากมัธยฐานของครึ่งล่าง/ครึ่งบน
+            ไม่รวม Median) ปลาย Whisker คือค่าจริงต่ำสุดและสูงสุดที่อยู่ในช่วง Q1 − 1.5×IQR ถึง Q3 + 1.5×IQR
+            ค่าที่อยู่นอกช่วงนี้คือจุด Outlier <strong>การแปลผล:</strong> MC-A นิ่งและเกาะกลุ่มใกล้เป้าหมาย ส่วน MC-B
+            ค่ากลางเริ่มเลื่อนสูงขึ้น{b ? ` (Median = ${f(b.med)})` : ''} กล่องกว้างขึ้น
+            {b && b.outliers.length > 0 ? ` และมี Outlier หลุดสเปกที่ ${b.outliers.map(f).join(', ')} mm!` : ''}
+          </>
+        )
       }
     >
       <svg viewBox="0 0 460 180" className="w-full h-full">
@@ -639,7 +713,7 @@ export const BoxPlotChart: React.FC<{ rows: CsvRow[] }> = ({ rows }) => {
             ))}
             {[
               `Q1 ${f(s.q1)} · Median ${f(s.med)} · Q3 ${f(s.q3)} · IQR ${f(s.iqr)}`,
-              `Whisker ${f(s.whiskerLo)}–${f(s.whiskerHi)} · ${s.outliers.length ? `Outlier ${s.outliers.map(f).join(', ')}` : 'ไม่มี Outlier'}`,
+              `Whisker ${f(s.whiskerLo)}–${f(s.whiskerHi)} · ${s.outliers.length ? `Outlier ${s.outliers.map(f).join(', ')}` : L('ไม่มี Outlier', 'No Outliers')}`,
             ].map((line, i) => (
               <text
                 key={i}
@@ -667,6 +741,8 @@ export const BoxPlotChart: React.FC<{ rows: CsvRow[] }> = ({ rows }) => {
 // 6. M1L4-S04: Interactive Pareto Chart
 // =============================================================
 export const ParetoChart: React.FC<{ rows: CsvRow[] }> = ({ rows }) => {
+  const lang = useLang();
+  const L = (th: string, en: string) => (lang === 'en' ? en : th);
   // นับจำนวนจุดเสียจาก CSV (ถ่วงด้วย Defect_Count) เรียงมากไปน้อย แล้วคิดเปอร์เซ็นต์สะสม
   const counts = new Map<string, number>();
   toSamples(rows).forEach((s) => {
@@ -698,8 +774,8 @@ export const ParetoChart: React.FC<{ rows: CsvRow[] }> = ({ rows }) => {
     <div className="rounded-xl border border-sky-300 bg-white p-4 shadow-sm space-y-3">
       <div className="flex items-center justify-between gap-2">
         <div>
-          <span className="text-xs font-bold uppercase tracking-wider text-sky-700">Pareto Chart (พาเรโต)</span>
-          <h4 className="text-sm font-bold text-slate-900">กฎ 80/20 จัดลำดับความสำคัญของเสียหน้างาน</h4>
+          <span className="text-xs font-bold uppercase tracking-wider text-sky-700">{L('Pareto Chart (พาเรโต)', 'Pareto Chart')}</span>
+          <h4 className="text-sm font-bold text-slate-900">{L('กฎ 80/20 จัดลำดับความสำคัญของเสียหน้างาน', '80/20 Rule: Prioritize Shop-Floor Defects')}</h4>
         </div>
         <span className="shrink-0 rounded bg-sky-100 px-2 py-0.5 text-xs font-bold text-sky-900 border border-sky-300">
           Vital Few vs Trivial Many
@@ -707,9 +783,9 @@ export const ParetoChart: React.FC<{ rows: CsvRow[] }> = ({ rows }) => {
       </div>
 
       <div className="rounded-xl border border-sky-200 bg-sky-50/50 p-2">
-        <svg viewBox="0 0 460 210" className="w-full h-60" role="img" aria-label="กราฟพาเรโตของเสียพร้อมเส้นเปอร์เซ็นต์สะสม">
-          <text x={left} y="14" textAnchor="middle" fill="#334155" fontSize="9" fontWeight="bold">จำนวน (จุด)</text>
-          <text x={right} y="14" textAnchor="middle" fill="#b45309" fontSize="9" fontWeight="bold">สะสม (%)</text>
+        <svg viewBox="0 0 460 210" className="w-full h-60" role="img" aria-label={L('กราฟพาเรโตของเสียพร้อมเส้นเปอร์เซ็นต์สะสม', 'Pareto chart of defects with cumulative percentage line')}>
+          <text x={left} y="14" textAnchor="middle" fill="#334155" fontSize="9" fontWeight="bold">{L('จำนวน (จุด)', 'Count (pts)')}</text>
+          <text x={right} y="14" textAnchor="middle" fill="#b45309" fontSize="9" fontWeight="bold">{L('สะสม (%)', 'Cum (%)')}</text>
           <line x1={left} y1={top} x2={left} y2={bottom} stroke="#64748b" strokeWidth="1.2" />
           <line x1={right} y1={top} x2={right} y2={bottom} stroke="#b45309" strokeWidth="1.2" />
           <line x1={left} y1={bottom} x2={right} y2={bottom} stroke="#64748b" strokeWidth="1.2" />
@@ -770,11 +846,23 @@ export const ParetoChart: React.FC<{ rows: CsvRow[] }> = ({ rows }) => {
 
       {topTwo && (
         <p className="rounded-lg border border-sky-200 bg-sky-50 p-3 text-xs sm:text-sm leading-relaxed text-slate-800">
-          <strong>สรุปการจัดการ:</strong> แก้ไขเพียง 2 ปัญหาแรก (
-          <strong>
-            {items[0].defect} + {topTwo.defect}
-          </strong>
-          ) จะลดของเสียในกระบวนการได้ถึง <strong>{topTwo.cum.toFixed(1)}%</strong> ทันที! (จุดเสียรวม {total} จุด)
+          {lang === 'en' ? (
+            <>
+              <strong>Action Summary:</strong> Fixing just the top 2 issues (
+              <strong>
+                {items[0].defect} + {topTwo.defect}
+              </strong>
+              ) eliminates <strong>{topTwo.cum.toFixed(1)}%</strong> of process defects immediately! (Total {total} defects)
+            </>
+          ) : (
+            <>
+              <strong>สรุปการจัดการ:</strong> แก้ไขเพียง 2 ปัญหาแรก (
+              <strong>
+                {items[0].defect} + {topTwo.defect}
+              </strong>
+              ) จะลดของเสียในกระบวนการได้ถึง <strong>{topTwo.cum.toFixed(1)}%</strong> ทันที! (จุดเสียรวม {total} จุด)
+            </>
+          )}
         </p>
       )}
     </div>
@@ -785,6 +873,8 @@ export const ParetoChart: React.FC<{ rows: CsvRow[] }> = ({ rows }) => {
 // 7. M1L4-S05: Scatter Plot
 // =============================================================
 export const ScatterPlotChart: React.FC<{ rows: CsvRow[] }> = ({ rows }) => {
+  const lang = useLang();
+  const L = (th: string, en: string) => (lang === 'en' ? en : th);
   const { ref: svgRef, w: W, h: H } = useSvgBoxSize(400, 190);
   const samples = toSamples(rows);
   const n = samples.length || 1;
@@ -813,17 +903,27 @@ export const ScatterPlotChart: React.FC<{ rows: CsvRow[] }> = ({ rows }) => {
   return (
     <ChartCard
       fill
-      label="Scatter Plot (แผนภาพการกระจาย)"
-      title="ความสัมพันธ์ระหว่าง อุณหภูมิแม่พิมพ์ vs ขนาดเพลา"
+      label={L('Scatter Plot (แผนภาพการกระจาย)', 'Scatter Plot')}
+      title={L('ความสัมพันธ์ระหว่าง อุณหภูมิแม่พิมพ์ vs ขนาดเพลา', 'Relationship: Mold Temp vs Shaft Diameter')}
       badge={`r = ${r >= 0 ? '+' : ''}${r.toFixed(4)}`}
       explanation={
-        <>
-          <strong>การอ่านกราฟ:</strong> พล็อตตัวแปรต้น X (อุณหภูมิแม่พิมพ์, แกนนอน) กับตัวแปรผล Y (ขนาดเพลา, แกนตั้ง)
-          เพื่อประเมินทิศทางและความแรงของสหสัมพันธ์ ข้อมูล Workshop 2 ให้ค่า{' '}
-          <InlineMarkdown text={`$r = +${r.toFixed(4)}$`} /> (สหสัมพันธ์เชิงบวกสูงมาก) <strong>ข้อควรระวัง:</strong>{' '}
-          <strong>Correlation ≠ Causation</strong> — สหสัมพันธ์สูงบอกว่าตัวแปรเปลี่ยนไปพร้อมกัน แต่ต้องพิสูจน์ทางวิศวกรรมเสมอว่า
-          อุณหภูมิที่สูงขึ้นทำให้เนื้อโลหะขยายตัวจริง หรือมีปัจจัยแฝงอื่น!
-        </>
+        lang === 'en' ? (
+          <>
+            <strong>How to Read:</strong> Plots independent variable X (Mold Temp, horizontal) against dependent variable
+            Y (Shaft Diameter, vertical) to assess correlation direction and strength. Workshop 2 data yields{' '}
+            <InlineMarkdown text={`$r = +${r.toFixed(4)}$`} /> (very strong positive correlation). <strong>Caution:</strong>{' '}
+            <strong>Correlation ≠ Causation</strong> — high correlation means variables move together, but engineering
+            proof is still required to confirm whether higher temperature expands the metal or another factor is involved.
+          </>
+        ) : (
+          <>
+            <strong>การอ่านกราฟ:</strong> พล็อตตัวแปรต้น X (อุณหภูมิแม่พิมพ์, แกนนอน) กับตัวแปรผล Y (ขนาดเพลา, แกนตั้ง)
+            เพื่อประเมินทิศทางและความแรงของสหสัมพันธ์ ข้อมูล Workshop 2 ให้ค่า{' '}
+            <InlineMarkdown text={`$r = +${r.toFixed(4)}$`} /> (สหสัมพันธ์เชิงบวกสูงมาก) <strong>ข้อควรระวัง:</strong>{' '}
+            <strong>Correlation ≠ Causation</strong> — สหสัมพันธ์สูงบอกว่าตัวแปรเปลี่ยนไปพร้อมกัน แต่ต้องพิสูจน์ทางวิศวกรรมเสมอว่า
+            อุณหภูมิที่สูงขึ้นทำให้เนื้อโลหะขยายตัวจริง หรือมีปัจจัยแฝงอื่น!
+          </>
+        )
       }
     >
       <svg ref={svgRef} viewBox={`0 0 ${W} ${H}`} className="w-full h-full">
@@ -837,10 +937,10 @@ export const ScatterPlotChart: React.FC<{ rows: CsvRow[] }> = ({ rows }) => {
         <text x={xOf(minT)} y={yAxisBottom + 12} textAnchor="middle" fill="#475569" fontSize="6.8px">{minT}</text>
         <text x={xOf(maxT)} y={yAxisBottom + 12} textAnchor="middle" fill="#475569" fontSize="6.8px">{maxT}</text>
         <text x={Math.round((50 + W - 8) / 2)} y={H - 5} textAnchor="middle" fill="#334155" fontSize="7.5px" fontWeight="bold">
-          อุณหภูมิแม่พิมพ์ Mold Temp (°C: {minT}–{maxT})
+          {L(`อุณหภูมิแม่พิมพ์ Mold Temp (°C: ${minT}–${maxT})`, `Mold Temp (°C: ${minT}–${maxT})`)}
         </text>
         <text x="12" y={yMid} textAnchor="middle" fill="#334155" fontSize="6.8px" fontWeight="bold" transform={`rotate(-90 12 ${yMid})`}>
-          ขนาด (mm)
+          {L('ขนาด (mm)', 'Size (mm)')}
         </text>
 
         {/* เส้นแนวโน้ม (least squares) */}
@@ -873,6 +973,8 @@ export const ScatterPlotChart: React.FC<{ rows: CsvRow[] }> = ({ rows }) => {
 // 8. M1L4-S06: Run Chart
 // =============================================================
 export const RunChart: React.FC<{ rows: CsvRow[] }> = ({ rows }) => {
+  const lang = useLang();
+  const L = (th: string, en: string) => (lang === 'en' ? en : th);
   const { ref: svgRef, w: W, h: H } = useSvgBoxSize(460, 190);
   const samples = toSamples(rows);
   const xLeft = 40;
@@ -895,16 +997,25 @@ export const RunChart: React.FC<{ rows: CsvRow[] }> = ({ rows }) => {
   return (
     <ChartCard
       fill
-      label="Run Chart (กราฟแสดงแนวโน้มตามเวลา)"
-      title="ตรวจจับแนวโน้ม Upward Drift (ขนาดค่อยๆ ไหลสูงขึ้น)"
+      label={L('Run Chart (กราฟแสดงแนวโน้มตามเวลา)', 'Run Chart (Time-Series Trend)')}
+      title={L('ตรวจจับแนวโน้ม Upward Drift (ขนาดค่อยๆ ไหลสูงขึ้น)', 'Detect Upward Drift (Gradual Size Increase)')}
       badge="Time-Ordered"
       explanation={
-        <>
-          <strong>จุดเด่นของ Run Chart:</strong> Histogram มองไม่เห็นลำดับเวลา แต่ Run Chart พล็อตข้อมูลเรียงตามเวลาการผลิต
-          เมื่อพล็อต Sample 1..30 ตามเวลา 08:00–16:30 จะเห็นชัดว่าช่วงเช้า (MC-A) นิ่ง แต่ช่วงบ่าย (MC-B) ขนาดเพลาค่อยๆ
-          ไหลสูงขึ้นเรื่อยๆ (Upward Drift) จนทะลุเส้นสเปก USL (50.05 mm) จึงใช้จับสัญญาณการเลื่อน (Shift), ไหลเอียง (Drift)
-          หรือเป็นรอบ (Cycles) ก่อนเติมเส้น Control Limits ใน SPC
-        </>
+        lang === 'en' ? (
+          <>
+            <strong>Key Advantage:</strong> A histogram hides time order, whereas a run chart plots measurements in
+            production sequence. Plotting Samples 1..30 from 08:00–16:30 shows morning (MC-A) is stable while afternoon
+            (MC-B) steadily drifts upward (Upward Drift) past USL (50.05 mm)—catching shifts, drifts, and cycles before
+            adding SPC control limits.
+          </>
+        ) : (
+          <>
+            <strong>จุดเด่นของ Run Chart:</strong> Histogram มองไม่เห็นลำดับเวลา แต่ Run Chart พล็อตข้อมูลเรียงตามเวลาการผลิต
+            เมื่อพล็อต Sample 1..30 ตามเวลา 08:00–16:30 จะเห็นชัดว่าช่วงเช้า (MC-A) นิ่ง แต่ช่วงบ่าย (MC-B) ขนาดเพลาค่อยๆ
+            ไหลสูงขึ้นเรื่อยๆ (Upward Drift) จนทะลุเส้นสเปก USL (50.05 mm) จึงใช้จับสัญญาณการเลื่อน (Shift), ไหลเอียง (Drift)
+            หรือเป็นรอบ (Cycles) ก่อนเติมเส้น Control Limits ใน SPC
+          </>
+        )
       }
     >
       <svg ref={svgRef} viewBox={`0 0 ${W} ${H}`} className="w-full h-full">
@@ -926,10 +1037,10 @@ export const RunChart: React.FC<{ rows: CsvRow[] }> = ({ rows }) => {
           <line x1={split} y1="10" x2={split} y2={H - 10} stroke="#94a3b8" strokeWidth="1" strokeDasharray="2 4" />
         )}
         <text x={mcAX} y={W < 340 ? '13' : '16'} textAnchor="middle" fill="#0369a1" fontSize="9.8px" fontWeight="bold">
-          MC-A (ช่วงเช้า {range('MC-A')})
+          {L(`MC-A (ช่วงเช้า ${range('MC-A')})`, `MC-A (AM ${range('MC-A')})`)}
         </text>
         <text x={mcBX} y={W < 340 ? '24' : '16'} textAnchor="middle" fill="#b45309" fontSize="9.8px" fontWeight="bold">
-          MC-B (ช่วงบ่าย {range('MC-B')})
+          {L(`MC-B (ช่วงบ่าย ${range('MC-B')})`, `MC-B (PM ${range('MC-B')})`)}
         </text>
 
         <polyline
