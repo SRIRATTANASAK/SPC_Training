@@ -454,4 +454,6 @@ export const UI_DICT_M03: Record<string, string> = {
   'โอกาสพลาด': 'Miss probability',
   'ไม่มีความต่าง': 'No difference',
   'ไม่ใช่ที่ p': 'Not by p alone',
+  'คลุมค่าจริง ({0}/{1})': 'Covers true μ ({0}/{1})',
+  'พลาด ({0}/{1})': 'Missed ({0}/{1})',
 };

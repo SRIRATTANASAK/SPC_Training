@@ -151,11 +151,11 @@ export const GridCover: React.FC<SceneVisualProps> = ({ params }) => {
       <div className="flex items-center gap-6 text-sm font-semibold text-slate-600">
         <span className="flex items-center gap-2">
           <span className="inline-block w-3.5 h-3.5 rounded bg-emerald-500" />
-          คลุมค่าจริง ({cover}/{total})
+          {uiT('คลุมค่าจริง ({0}/{1})', cover, total)}
         </span>
         <span className="flex items-center gap-2">
           <span className="inline-block w-3.5 h-3.5 rounded bg-rose-500" />
-          พลาด ({total - cover}/{total})
+          {uiT('พลาด ({0}/{1})', total - cover, total)}
         </span>
       </div>
     </div>
