@@ -3,6 +3,7 @@ import sgCsv from '../../../../modules/module-05/data/workshop_m5_control_chart_
 import { seeded } from '../visuals/kit/stats';
 import { ChoiceDrill, PassBadge, RULE_LABEL, SimChart, SimFrame, SimPair, evalRules, fx, mean, parseCsvRows, range, saveLessonScore } from '../visuals/kit/simCore';
 import type { ChoiceItem, RuleKey } from '../visuals/kit/simCore';
+import { uiT } from '../../lib/uiI18n';
 
 // SIM-PHASE2-2026-12-06 — Module 5 simulators (spec_sim_set1.md §3.6–3.10). Scores go to the M5 progress store.
 
@@ -121,22 +122,22 @@ export const LimitBuilder: React.FC = () => {
   const ticks = [0, 4, 8, 12, 16];
   const mark = (i: number) => (excluded.includes(i) ? 'off' : flagged.includes(i) ? 'bad' : undefined);
   return (
-    <SimFrame name="M5L2-S05" title="Control vs Spec Limit & Phase I Builder (SG-01 ถึง SG-17)">
-      <div role="radiogroup" aria-label="เลือกโหมดเส้นบนกราฟ" className="flex flex-wrap gap-1.5">
+    <SimFrame name="M5L2-S05" title={uiT('Control vs Spec Limit & Phase I Builder (SG-01 ถึง SG-17)')}>
+      <div role="radiogroup" aria-label={uiT('เลือกโหมดเส้นบนกราฟ')} className="flex flex-wrap gap-1.5">
         {(
           [
             ['spec', '(ก) วาด Spec หลอกตา'],
             ['control', '(ข) Control Limits จริง'],
           ] as const
         ).map(([m, t]) => (
-          <button key={m} type="button" role="radio" aria-checked={mode === m} aria-label={`โหมด ${t}`} onClick={() => pick(m)} className={`rounded-md border px-3 py-1 text-sm font-bold ${mode === m ? 'border-sky-300 bg-sky-700 text-white' : 'border-slate-300 bg-white text-slate-800'}`}>
-            {t}
+          <button key={m} type="button" role="radio" aria-checked={mode === m} aria-label={uiT('โหมด {0}', uiT(t))} onClick={() => pick(m)} className={`rounded-md border px-3 py-1 text-sm font-bold ${mode === m ? 'border-sky-300 bg-sky-700 text-white' : 'border-slate-300 bg-white text-slate-800'}`}>
+            {uiT(t)}
           </button>
         ))}
       </div>
       {mode === 'spec' && (
         <div role="alert" className="rounded-lg border border-rose-300 bg-rose-50 px-3 py-1.5 text-sm font-bold text-rose-900">
-          ⚠ Spec ไม่ใช่ Control Limit — เส้น USL {fx(SPEC.USL, 3)} / LSL {fx(SPEC.LSL, 3)} เป็นเสียงของลูกค้า ใช้ตัดสินชิ้นงานรายชิ้น ไม่ใช่ใช้ตัดสินความเสถียรของค่าเฉลี่ย
+          {uiT('⚠ Spec ไม่ใช่ Control Limit — เส้น USL {0} / LSL {1} เป็นเสียงของลูกค้า ใช้ตัดสินชิ้นงานรายชิ้น ไม่ใช่ใช้ตัดสินความเสถียรของค่าเฉลี่ย', fx(SPEC.USL, 3), fx(SPEC.LSL, 3))}
         </div>
       )}
       <div className="rounded-lg border border-slate-200 bg-white p-2.5">
@@ -144,7 +145,7 @@ export const LimitBuilder: React.FC = () => {
           render={(w) => (
             <SimChart
               w={w}
-              title="กราฟ X̄ ของ SG-01 ถึง SG-17"
+              title={uiT('กราฟ X̄ ของ SG-01 ถึง SG-17')}
               points={all.map((s) => s.xbar)}
               lines={
                 mode === 'spec'
@@ -172,7 +173,7 @@ export const LimitBuilder: React.FC = () => {
             render={(w) => (
               <SimChart
                 w={w}
-                title="กราฟ R ของ SG-01 ถึง SG-17"
+                title={uiT('กราฟ R ของ SG-01 ถึง SG-17')}
                 points={all.map((s) => s.r)}
                 lines={[
                   { v: L.uclR, label: `UCL_R ${fx(L.uclR, 4)}`, color: '#e11d48', kind: 'uclr' },
@@ -191,10 +192,10 @@ export const LimitBuilder: React.FC = () => {
         )}
       </div>
       <div className="rounded-lg border border-slate-200 bg-white p-2.5">
-        <div className="mb-1.5 text-xs font-bold text-slate-700">Phase I: กดเลือก Subgroup ที่มี Special Cause เพื่อตัดออก (จุดแดง = เกิน Control Limit จากการคำนวณ)</div>
+        <div className="mb-1.5 text-xs font-bold text-slate-700">{uiT('Phase I: กดเลือก Subgroup ที่มี Special Cause เพื่อตัดออก (จุดแดง = เกิน Control Limit จากการคำนวณ)')}</div>
         <div className="flex flex-wrap gap-1">
           {all.map((s, i) => (
-            <button key={s.id} type="button" aria-pressed={excluded.includes(i)} aria-label={`${excluded.includes(i) ? 'นำกลับ' : 'ตัดออก'} ${s.id}`} onClick={() => toggle(i)} className={`rounded border px-1.5 py-0.5 font-mono text-xs ${excluded.includes(i) ? 'border-slate-400 bg-slate-200 text-slate-500 line-through' : flagged.includes(i) ? 'border-rose-500 bg-rose-50 font-bold text-rose-800' : 'border-slate-300 bg-white text-slate-800'}`}>
+            <button key={s.id} type="button" aria-pressed={excluded.includes(i)} aria-label={`${uiT(excluded.includes(i) ? 'นำกลับ' : 'ตัดออก')} ${s.id}`} onClick={() => toggle(i)} className={`rounded border px-1.5 py-0.5 font-mono text-xs ${excluded.includes(i) ? 'border-slate-400 bg-slate-200 text-slate-500 line-through' : flagged.includes(i) ? 'border-rose-500 bg-rose-50 font-bold text-rose-800' : 'border-slate-300 bg-white text-slate-800'}`}>
               {s.id}
             </button>
           ))}
@@ -204,9 +205,9 @@ export const LimitBuilder: React.FC = () => {
         <table className="w-full text-xs sm:text-sm">
           <thead className="bg-slate-100">
             <tr>
-              <th className="px-2 py-1 text-left">ลิมิต</th>
-              <th className="px-2 py-1 text-right">Trial ({trial.k} กลุ่ม)</th>
-              <th className="px-2 py-1 text-right">ปัจจุบัน ({L.k} กลุ่ม)</th>
+              <th className="px-2 py-1 text-left">{uiT('ลิมิต')}</th>
+              <th className="px-2 py-1 text-right">{uiT('Trial ({0} กลุ่ม)', trial.k)}</th>
+              <th className="px-2 py-1 text-right">{uiT('ปัจจุบัน ({0} กลุ่ม)', L.k)}</th>
             </tr>
           </thead>
           <tbody className="font-mono">
@@ -229,8 +230,8 @@ export const LimitBuilder: React.FC = () => {
           </tbody>
         </table>
       </div>
-      <p className="text-xs text-slate-600">สูตร: UCL/LCL = X̄̄ ± A2·R̄ · UCL_R = D4·R̄ · LCL_R = D3·R̄ · n = 5: A2 {N5.A2}, D3 {N5.D3}, D4 {N5.D4}</p>
-      <PassBadge done={done} text="ดูครบทั้ง 2 โหมด และตัด Subgroup ที่เกินลิมิตออก เพื่อบันทึกคะแนนบทที่ 2" />
+      <p className="text-xs text-slate-600">{uiT('สูตร: UCL/LCL = X̄̄ ± A2·R̄ · UCL_R = D4·R̄ · LCL_R = D3·R̄ · n = 5: A2 {0}, D3 {1}, D4 {2}', N5.A2, N5.D3, N5.D4)}</p>
+      <PassBadge done={done} text={uiT('ดูครบทั้ง 2 โหมด และตัด Subgroup ที่เกินลิมิตออก เพื่อบันทึกคะแนนบทที่ 2')} />
     </SimFrame>
   );
 };
@@ -268,13 +269,13 @@ export const PatternMatcher: React.FC = () => {
     }
   };
   return (
-    <SimFrame name="M5L3-S06" title="Pattern Diagnosis Matcher — อ่านรูปแบบ เลือกต้นเหตุและวิธีแก้" badge="กราฟจำลองเพื่อการสอน">
-      <p className="text-xs text-slate-600">ข้อมูลกราฟสร้างในโค้ดด้วย seed คงที่ (หน่วย σ, CL = 0, ลิมิต ±3σ) ไม่ใช่ข้อมูลโรงงานจริง · ผ่านเกณฑ์ 5/6 รูป (ต้องถูกทั้งต้นเหตุและวิธีแก้)</p>
+    <SimFrame name="M5L3-S06" title={uiT('Pattern Diagnosis Matcher — อ่านรูปแบบ เลือกต้นเหตุและวิธีแก้')} badge={uiT('กราฟจำลองเพื่อการสอน')}>
+      <p className="text-xs text-slate-600">{uiT('ข้อมูลกราฟสร้างในโค้ดด้วย seed คงที่ (หน่วย σ, CL = 0, ลิมิต ±3σ) ไม่ใช่ข้อมูลโรงงานจริง · ผ่านเกณฑ์ 5/6 รูป (ต้องถูกทั้งต้นเหตุและวิธีแก้)')}</p>
       <div className="grid gap-2 md:grid-cols-2 xl:grid-cols-3">
         {PATTERN_ITEMS.map((it, k) => (
           <div key={it.key} data-pattern={it.key} className="rounded-lg border border-slate-200 bg-white p-2 text-sm">
             <div className="font-bold text-slate-900">
-              รูปที่ {k + 1}: {it.name}
+              {uiT('รูปที่ {0}: {1}', k + 1, it.name)}
             </div>
             <SimPair
               phone={250}
@@ -282,7 +283,7 @@ export const PatternMatcher: React.FC = () => {
               render={(w) => (
                 <SimChart
                   w={w}
-                  title={`กราฟจำลองรูปแบบ ${it.name}`}
+                  title={uiT('กราฟจำลองรูปแบบ {0}', it.name)}
                   points={PATTERNS[it.key]}
                   lines={[
                     { v: 3, label: 'UCL', color: '#e11d48' },
@@ -296,46 +297,46 @@ export const PatternMatcher: React.FC = () => {
               )}
             />
             <div className="mt-1 grid gap-1">
-              <select aria-label={`ต้นเหตุหน้างานของรูปที่ ${k + 1}`} value={ans[it.key]?.c ?? ''} onChange={(e) => set(it.key, { c: Number(e.target.value) })} className="w-full rounded border border-slate-300 bg-white px-1.5 py-1 text-xs sm:text-sm">
+              <select aria-label={uiT('ต้นเหตุหน้างานของรูปที่ {0}', k + 1)} value={ans[it.key]?.c ?? ''} onChange={(e) => set(it.key, { c: Number(e.target.value) })} className="w-full rounded border border-slate-300 bg-white px-1.5 py-1 text-xs sm:text-sm">
                 <option value="" disabled>
-                  เลือกต้นเหตุหน้างาน…
+                  {uiT('เลือกต้นเหตุหน้างาน…')}
                 </option>
                 {CAUSES.map((c, i) => (
                   <option key={c} value={i}>
-                    {c}
+                    {uiT(c)}
                   </option>
                 ))}
               </select>
-              <select aria-label={`วิธีแก้ของรูปที่ ${k + 1}`} value={ans[it.key]?.f ?? ''} onChange={(e) => set(it.key, { f: Number(e.target.value) })} className="w-full rounded border border-slate-300 bg-white px-1.5 py-1 text-xs sm:text-sm">
+              <select aria-label={uiT('วิธีแก้ของรูปที่ {0}', k + 1)} value={ans[it.key]?.f ?? ''} onChange={(e) => set(it.key, { f: Number(e.target.value) })} className="w-full rounded border border-slate-300 bg-white px-1.5 py-1 text-xs sm:text-sm">
                 <option value="" disabled>
-                  เลือกวิธีแก้…
+                  {uiT('เลือกวิธีแก้…')}
                 </option>
                 {FIXES.map((c, i) => (
                   <option key={c} value={i}>
-                    {c}
+                    {uiT(c)}
                   </option>
                 ))}
               </select>
             </div>
             {checked && (
               <div data-result={ok(it.key, it) ? 'ok' : 'wrong'} className={`mt-1 rounded px-2 py-1 text-xs ${ok(it.key, it) ? 'bg-emerald-50 text-emerald-900' : 'bg-rose-50 text-rose-900'}`}>
-                {ok(it.key, it) ? '✓ ถูก' : `✕ เฉลย: ${CAUSES[it.cause]} → ${FIXES[it.fix]}`}
+                {ok(it.key, it) ? uiT('✓ ถูก') : uiT('✕ เฉลย: {0} → {1}', uiT(CAUSES[it.cause]), uiT(FIXES[it.fix]))}
               </div>
             )}
           </div>
         ))}
       </div>
       <div className="flex flex-wrap items-center gap-2">
-        <button type="button" disabled={!all} onClick={check} aria-label="ตรวจคำตอบทั้ง 6 รูป" className="rounded-lg bg-sky-700 px-3.5 py-1.5 text-sm font-bold text-white hover:bg-sky-700 disabled:bg-slate-300">
-          ตรวจคำตอบ
+        <button type="button" disabled={!all} onClick={check} aria-label={uiT('ตรวจคำตอบทั้ง 6 รูป')} className="rounded-lg bg-sky-700 px-3.5 py-1.5 text-sm font-bold text-white hover:bg-sky-700 disabled:bg-slate-300">
+          {uiT('ตรวจคำตอบ')}
         </button>
         {checked && (
           <span aria-live="polite" data-score={score} className="text-sm font-bold">
-            ได้ {score}/6
+            {uiT('ได้ {0}/6', score)}
           </span>
         )}
       </div>
-      <PassBadge done={done} text="จับคู่ถูก ≥ 5/6 รูป เพื่อบันทึกคะแนนบทที่ 3" />
+      <PassBadge done={done} text={uiT('จับคู่ถูก ≥ 5/6 รูป เพื่อบันทึกคะแนนบทที่ 3')} />
     </SimFrame>
   );
 };
@@ -351,15 +352,15 @@ const BoundPanel: React.FC<{ kind: 'mean' | 'lib' | 'r' }> = ({ kind }) => {
   const title = { mean: 'แผง 1: กราฟ Mean ปกติ ตรวจ Rule 1 สองฝั่ง', lib: 'แผง 2: ค่ายิ่งน้อยยิ่งดี LCL ติดลบ ไม่ Valid', r: 'แผง 3: กราฟ R ที่ LCL_R เท่ากับ 0' }[kind];
   return (
     <svg viewBox={`0 0 ${w} ${h}`} className="block h-auto w-full" role="img" data-panel={kind}>
-      <title>{title}</title>
+      <title>{uiT(title)}</title>
       <rect x={4} y={22} width={w - 8} height={118} fill="#f8fafc" stroke="#cbd5e1" />
       <text x={8} y={15} fontSize={12} fontWeight={700} fill="#0f172a">
-        {kind === 'mean' ? '1) Mean ปกติ (two-sided)' : kind === 'lib' ? '2) Lower-is-Better ใกล้ 0' : '3) Variation R Chart'}
+        {uiT(kind === 'mean' ? '1) Mean ปกติ (two-sided)' : kind === 'lib' ? '2) Lower-is-Better ใกล้ 0' : '3) Variation R Chart')}
       </text>
       <line x1={4} x2={w - 4} y1={y.ucl} y2={y.ucl} stroke="#e11d48" strokeWidth="1.6" />
       <line x1={4} x2={w - 4} y1={y.cl} y2={y.cl} stroke="#334155" strokeWidth="1.2" />
       <text x={8} y={y.ucl - 4} fontSize={11} fontWeight={700} fill="#be123c">
-        {kind === 'lib' ? `UCL = ${fx(a.ucl, 4)}` : kind === 'r' ? 'UCL_R' : 'UCL'} · ตรวจ &gt; UCL ✓
+        {uiT('{0} · ตรวจ > UCL ✓', kind === 'lib' ? `UCL = ${fx(a.ucl, 4)}` : kind === 'r' ? 'UCL_R' : 'UCL')}
       </text>
       <text x={8} y={y.cl - 4} fontSize={11} fill="#334155">
         {kind === 'lib' ? `CL = ${fx(a.m, 2)}` : kind === 'r' ? 'R̄' : 'CL'}
@@ -368,7 +369,7 @@ const BoundPanel: React.FC<{ kind: 'mean' | 'lib' | 'r' }> = ({ kind }) => {
         <>
           <line x1={4} x2={w - 4} y1={y.lcl} y2={y.lcl} stroke="#e11d48" strokeWidth="1.6" />
           <text x={8} y={y.lcl - 4} fontSize={11} fontWeight={700} fill="#be123c">
-            LCL · ตรวจ &lt; LCL ✓
+            {uiT('LCL · ตรวจ < LCL ✓')}
           </text>
         </>
       )}
@@ -376,14 +377,14 @@ const BoundPanel: React.FC<{ kind: 'mean' | 'lib' | 'r' }> = ({ kind }) => {
         <>
           <line x1={4} x2={w - 4} y1={y.lcl} y2={y.lcl} stroke="#475569" strokeWidth="1.4" />
           <text x={8} y={y.lcl - 4} fontSize={11} fill="#475569">
-            0 = ขอบล่างทางกายภาพ
+            {uiT('0 = ขอบล่างทางกายภาพ')}
           </text>
           <line x1={4} x2={w - 4} y1={134} y2={134} stroke="#94a3b8" strokeWidth="1.2" strokeDasharray="4 3" data-lcl={a.lcl} />
           <text x={8} y={156} fontSize={11} fontWeight={700} fill="#b91c1c">
             LCL = {fx(a.lcl, 4)} · Invalid LCL &lt; 0
           </text>
           <text x={8} y={168} fontSize={11} fill="#b91c1c">
-            ปิดกฎ &lt; LCL (ตรวจเฉพาะ UCL)
+            {uiT('ปิดกฎ < LCL (ตรวจเฉพาะ UCL)')}
           </text>
         </>
       )}
@@ -394,16 +395,16 @@ const BoundPanel: React.FC<{ kind: 'mean' | 'lib' | 'r' }> = ({ kind }) => {
             LCL_R = 0
           </text>
           <text x={8} y={156} fontSize={11} fontWeight={700} fill="#b91c1c">
-            ปิดกฎ &lt; LCL_R
+            {uiT('ปิดกฎ < LCL_R')}
           </text>
           <text x={8} y={168} fontSize={11} fill="#b91c1c">
-            (ความแปรปรวนต่ำกว่า 0 ไม่ได้)
+            {uiT('(ความแปรปรวนต่ำกว่า 0 ไม่ได้)')}
           </text>
         </>
       )}
       {kind === 'mean' && (
         <text x={8} y={156} fontSize={11} fill="#047857" fontWeight={700}>
-          Rule 1 ตรวจทั้งเหนือ UCL และต่ำกว่า LCL
+          {uiT('Rule 1 ตรวจทั้งเหนือ UCL และต่ำกว่า LCL')}
         </text>
       )}
     </svg>
@@ -419,7 +420,10 @@ const OPTIONAL: { key: RuleKey; why: string }[] = [
 
 const ArlNote: React.FC<{ optional: number }> = ({ optional }) => (
   <div className="rounded-lg border border-amber-300 bg-amber-50 p-2.5 text-xs text-amber-950 sm:text-sm" data-arl>
-    <b>ARL Trade-off (ค่าประมาณตามบท M5L4-S03 — ไม่ได้คำนวณใหม่):</b> Rule 1 อย่างเดียว False Alarm เฉลี่ยทุก ≈ 370 จุด · เปิดชุด Western Electric 4 กฎ ≈ ทุก 91 จุด (ค่าของชุด WE ที่ Rule 4 = 8 จุด) · ตอนนี้เปิดกฎเสริม <b>{optional}</b> ข้อ — ยิ่งเปิดกฎมาก False Alarm ยิ่งถี่ เสี่ยง Alarm Fatigue
+    <b>{uiT('ARL Trade-off (ค่าประมาณตามบท M5L4-S03 — ไม่ได้คำนวณใหม่):')}</b>
+    {uiT(' Rule 1 อย่างเดียว False Alarm เฉลี่ยทุก ≈ 370 จุด · เปิดชุด Western Electric 4 กฎ ≈ ทุก 91 จุด (ค่าของชุด WE ที่ Rule 4 = 8 จุด) · ตอนนี้เปิดกฎเสริม ')}
+    <b>{optional}</b>
+    {uiT(' ข้อ — ยิ่งเปิดกฎมาก False Alarm ยิ่งถี่ เสี่ยง Alarm Fatigue')}
   </div>
 );
 
@@ -427,7 +431,7 @@ export const RuleSelector: React.FC = () => {
   const [on, setOn] = useState<RuleKey[]>([]);
   const a = astM5020();
   return (
-    <SimFrame name="M5L4-S04" title="ขอบเขต Rule 1 ตามชนิดข้อมูล + เลือก Optional Rule">
+    <SimFrame name="M5L4-S04" title={uiT('ขอบเขต Rule 1 ตามชนิดข้อมูล + เลือก Optional Rule')}>
       <figure className="space-y-2 rounded-lg border border-slate-200 bg-white p-2.5" data-asset="AST-M5-020">
         <div className="mx-auto grid max-w-3xl gap-2 sm:grid-cols-3">
           <BoundPanel kind="mean" />
@@ -435,32 +439,32 @@ export const RuleSelector: React.FC = () => {
           <BoundPanel kind="r" />
         </div>
         <figcaption className="text-xs text-slate-700">
-          AST-M5-020 · แผง 2 คำนวณจากค่าตัวอย่าง mean {fx(a.m, 2)}, SD {fx(a.sd, 2)}, n {a.n}: R̄ = SD × d2 = {fx(a.sd, 2)} × {N5.d2} = {fx(a.rbar, 4)} → LCL = {fx(a.m, 2)} − {N5.A2}({fx(a.rbar, 4)}) = {fx(a.lcl, 4)} (ค่าติดลบดิบ ก่อนตัดทิ้งเป็น N/A) · UCL = {fx(a.ucl, 4)}
+          {uiT('AST-M5-020 · แผง 2 คำนวณจากค่าตัวอย่าง mean {0}, SD {1}, n {2}: R̄ = SD × d2 = {1} × {3} = {4} → LCL = {0} − {5}({4}) = {6} (ค่าติดลบดิบ ก่อนตัดทิ้งเป็น N/A) · UCL = {7}', fx(a.m, 2), fx(a.sd, 2), a.n, N5.d2, fx(a.rbar, 4), N5.A2, fx(a.lcl, 4), fx(a.ucl, 4))}
         </figcaption>
       </figure>
       <div className="grid gap-2 sm:grid-cols-2">
         <div className="rounded-lg border border-slate-200 bg-white p-2.5 text-sm">
-          <b>Mandatory (เปิดเสมอ)</b>
+          <b>{uiT('Mandatory (เปิดเสมอ)')}</b>
           <ul className="mt-1 list-disc pl-5 text-xs sm:text-sm">
-            <li>Rule 1 · จุดออกนอก UCL / LCL ที่ Valid</li>
-            <li>Raw Data รายชิ้น vs Spec (&gt; USL / &lt; LSL)</li>
+            <li>{uiT('Rule 1 · จุดออกนอก UCL / LCL ที่ Valid')}</li>
+            <li>{uiT('Raw Data รายชิ้น vs Spec (> USL / < LSL)')}</li>
           </ul>
         </div>
         <fieldset className="rounded-lg border border-slate-200 bg-white p-2.5 text-sm">
-          <legend className="px-1 font-bold">Optional (เลือกอย่างน้อย 1)</legend>
+          <legend className="px-1 font-bold">{uiT('Optional (เลือกอย่างน้อย 1)')}</legend>
           {OPTIONAL.map((o) => (
             <label key={o.key} className="flex items-start gap-2 py-0.5 text-xs sm:text-sm">
-              <input type="checkbox" checked={on.includes(o.key)} onChange={() => setOn((s) => (s.includes(o.key) ? s.filter((x) => x !== o.key) : [...s, o.key]))} aria-label={`เปิดกฎเสริม ${RULE_LABEL[o.key]}`} className="mt-1" />
+              <input type="checkbox" checked={on.includes(o.key)} onChange={() => setOn((s) => (s.includes(o.key) ? s.filter((x) => x !== o.key) : [...s, o.key]))} aria-label={uiT('เปิดกฎเสริม {0}', uiT(RULE_LABEL[o.key]))} className="mt-1" />
               <span>
-                <b>{RULE_LABEL[o.key]}</b> — {o.why}
+                <b>{uiT(RULE_LABEL[o.key])}</b> — {uiT(o.why)}
               </span>
             </label>
           ))}
         </fieldset>
       </div>
-      <p className="text-xs text-slate-700">เลือกจาก 2 เสาหลัก: (1) Engineering Judgement — ความเสี่ยงของเครื่องจักรและต้นทุน False Alarm (2) Process Characteristic — ข้อมูลสมมาตรหรือเบ้ชิดศูนย์</p>
+      <p className="text-xs text-slate-700">{uiT('เลือกจาก 2 เสาหลัก: (1) Engineering Judgement — ความเสี่ยงของเครื่องจักรและต้นทุน False Alarm (2) Process Characteristic — ข้อมูลสมมาตรหรือเบ้ชิดศูนย์')}</p>
       <div aria-live="polite" data-valid={on.length >= 1 ? 1 : 0} className={`rounded-lg px-3 py-1.5 text-xs font-bold sm:text-sm ${on.length >= 1 ? 'bg-emerald-100 text-emerald-900' : 'bg-rose-50 text-rose-900'}`}>
-        {on.length >= 1 ? `✓ ชุดกฎครบ: Mandatory 2 ข้อ + Optional ${on.length} ข้อ` : '✕ ยังไม่ได้เลือก Optional Rule — ควรเลือกอย่างน้อย 1 ข้อ'}
+        {on.length >= 1 ? uiT('✓ ชุดกฎครบ: Mandatory 2 ข้อ + Optional {0} ข้อ', on.length) : uiT('✕ ยังไม่ได้เลือก Optional Rule — ควรเลือกอย่างน้อย 1 ข้อ')}
       </div>
       <ArlNote optional={on.length} />
     </SimFrame>
@@ -505,64 +509,64 @@ export const RuleTriggerLab: React.FC = () => {
     ? new Set((Object.keys(res) as RuleKey[]).filter((k) => enabled(k)).flatMap((k) => res[k].flatMap((i) => Array.from({ length: (SPAN[k] ?? 0) + 1 }, (_, d) => i - d))))
     : new Set<number>();
   return (
-    <SimFrame name="M5L4-S06" title="WE / Nelson Rule Trigger Lab" badge="ข้อมูลจำลองเพื่อการสอน">
-      <div role="radiogroup" aria-label="เลือก Process Profile" className="flex flex-wrap gap-1.5">
+    <SimFrame name="M5L4-S06" title="WE / Nelson Rule Trigger Lab" badge={uiT('ข้อมูลจำลองเพื่อการสอน')}>
+      <div role="radiogroup" aria-label={uiT('เลือก Process Profile')} className="flex flex-wrap gap-1.5">
         {(Object.keys(PROFILES) as (keyof typeof PROFILES)[]).map((k) => (
-          <button key={k} type="button" role="radio" aria-checked={profile === k} aria-label={`โปรไฟล์ ${PROFILES[k].name}`} onClick={() => setProfile(k)} className={`rounded-md border px-2.5 py-1 text-xs font-bold sm:text-sm ${profile === k ? 'border-sky-300 bg-sky-700 text-white' : 'border-slate-300 bg-white text-slate-800'}`}>
+          <button key={k} type="button" role="radio" aria-checked={profile === k} aria-label={uiT('โปรไฟล์ {0}', PROFILES[k].name)} onClick={() => setProfile(k)} className={`rounded-md border px-2.5 py-1 text-xs font-bold sm:text-sm ${profile === k ? 'border-sky-300 bg-sky-700 text-white' : 'border-slate-300 bg-white text-slate-800'}`}>
             {PROFILES[k].name}
           </button>
         ))}
       </div>
       <p className="rounded bg-sky-50 px-2 py-1 text-xs text-sky-900 sm:text-sm" data-bounds={P.bounds}>
-        ขอบเขต Rule 1: <b>{P.bounds === 'two' ? 'สองฝั่ง (UCL และ LCL)' : 'เฉพาะ UCL'}</b> — {P.why}
+        {uiT('ขอบเขต Rule 1: ')}<b>{uiT(P.bounds === 'two' ? 'สองฝั่ง (UCL และ LCL)' : 'เฉพาะ UCL')}</b> — {uiT(P.why)}
       </p>
       <div className="grid gap-2 sm:grid-cols-2">
         <div className="rounded-lg border border-slate-200 bg-white p-2.5 text-xs sm:text-sm">
-          <b>Mandatory (เปิดตายตัว)</b>
+          <b>{uiT('Mandatory (เปิดตายตัว)')}</b>
           <ul className="mt-1 list-disc pl-5">
-            <li>{RULE_LABEL.r1} (ขอบเขตที่ Valid)</li>
-            <li>Raw Data รายชิ้น vs Spec — ตรวจคู่ขนานที่ระดับชิ้นงาน ไม่ใช่เส้นบนกราฟนี้</li>
+            <li>{uiT('{0} (ขอบเขตที่ Valid)', uiT(RULE_LABEL.r1))}</li>
+            <li>{uiT('Raw Data รายชิ้น vs Spec — ตรวจคู่ขนานที่ระดับชิ้นงาน ไม่ใช่เส้นบนกราฟนี้')}</li>
           </ul>
         </div>
         <fieldset className="rounded-lg border border-slate-200 bg-white p-2.5 text-xs sm:text-sm">
-          <legend className="px-1 font-bold">Optional (เลือก ≥ 1 จาก 4)</legend>
+          <legend className="px-1 font-bold">{uiT('Optional (เลือก ≥ 1 จาก 4)')}</legend>
           {(['we2', 'we3', 'run7', 'trend6'] as RuleKey[]).map((k) => (
             <label key={k} className="flex items-center gap-2 py-0.5">
-              <input type="checkbox" checked={on.includes(k)} onChange={() => setOn((s) => (s.includes(k) ? s.filter((x) => x !== k) : [...s, k]))} aria-label={`เปิดกฎเสริม ${RULE_LABEL[k]}`} />
-              {RULE_LABEL[k]}
+              <input type="checkbox" checked={on.includes(k)} onChange={() => setOn((s) => (s.includes(k) ? s.filter((x) => x !== k) : [...s, k]))} aria-label={uiT('เปิดกฎเสริม {0}', uiT(RULE_LABEL[k]))} />
+              {uiT(RULE_LABEL[k])}
             </label>
           ))}
         </fieldset>
       </div>
       <ArlNote optional={on.length} />
       <div>
-        <div className="mb-1 text-xs font-bold text-slate-700">จำลองเหตุการณ์ (7 แบบ)</div>
+        <div className="mb-1 text-xs font-bold text-slate-700">{uiT('จำลองเหตุการณ์ (7 แบบ)')}</div>
         <div className="flex flex-wrap gap-1.5">
           {RULE_EVENTS.map((e, i) => (
-            <button key={e.key} type="button" aria-pressed={ev === i} aria-label={`จำลองเหตุการณ์ ${e.label}`} onClick={() => run(i)} className={`rounded-md border px-2 py-1 text-xs font-bold sm:text-sm ${ev === i ? 'border-amber-600 bg-amber-500 text-white' : 'border-slate-300 bg-white text-slate-800 hover:bg-slate-50'}`}>
-              {e.label}
+            <button key={e.key} type="button" aria-pressed={ev === i} aria-label={uiT('จำลองเหตุการณ์ {0}', uiT(e.label))} onClick={() => run(i)} className={`rounded-md border px-2 py-1 text-xs font-bold sm:text-sm ${ev === i ? 'border-amber-600 bg-amber-500 text-white' : 'border-slate-300 bg-white text-slate-800 hover:bg-slate-50'}`}>
+              {uiT(e.label)}
             </button>
           ))}
         </div>
       </div>
-      {!valid && <div className="rounded bg-rose-50 px-2 py-1 text-xs font-bold text-rose-900 sm:text-sm">ตั้งค่ายังไม่ Valid: เลือก Optional Rule อย่างน้อย 1 ข้อก่อน ผลการจำลองจึงจะนับ</div>}
+      {!valid && <div className="rounded bg-rose-50 px-2 py-1 text-xs font-bold text-rose-900 sm:text-sm">{uiT('ตั้งค่ายังไม่ Valid: เลือก Optional Rule อย่างน้อย 1 ข้อก่อน ผลการจำลองจึงจะนับ')}</div>}
       {ev !== null && res && (
         <div className="rounded-lg border border-slate-200 bg-white p-2.5">
           <SimPair
             render={(w) => (
               <SimChart
                 w={w}
-                title={`เหตุการณ์จำลอง ${RULE_EVENTS[ev].label}`}
+                title={uiT('เหตุการณ์จำลอง {0}', uiT(RULE_EVENTS[ev].label))}
                 points={RULE_EVENTS[ev].z}
                 lines={[
                   { v: 3, label: profile === 'r' ? 'UCL_R' : 'UCL (+3σ)', color: '#e11d48' },
                   { v: 0, label: profile === 'r' ? 'R̄' : 'CL', color: '#334155' },
-                  { v: -3, label: P.bounds === 'two' ? 'LCL (−3σ)' : 'LCL ปิดกฎ', color: P.bounds === 'two' ? '#e11d48' : '#94a3b8', dash: P.bounds === 'two' ? undefined : '4 3' },
+                  { v: -3, label: P.bounds === 'two' ? 'LCL (−3σ)' : uiT('LCL ปิดกฎ'), color: P.bounds === 'two' ? '#e11d48' : '#94a3b8', dash: P.bounds === 'two' ? undefined : '4 3' },
                 ]}
                 zones={[-2, -1, 1, 2]}
                 domain={[-4.2, 4.2]}
                 mark={(i) => (flaggedPts.has(i) ? 'bad' : undefined)}
-                pointTitle={(i) => `จุดที่ ${i + 1}: ${fx(RULE_EVENTS[ev].z[i], 1)}σ`}
+                pointTitle={(i) => uiT('จุดที่ {0}: {1}σ', i + 1, fx(RULE_EVENTS[ev].z[i], 1))}
                 data={{ event: RULE_EVENTS[ev].key }}
               />
             )}
@@ -572,14 +576,14 @@ export const RuleTriggerLab: React.FC = () => {
               .filter((k) => res[k].length)
               .map((k) => (
                 <li key={k} className={enabled(k) ? 'font-bold text-rose-800' : 'text-slate-600'}>
-                  {enabled(k) ? '🔔 เตือน' : NELSON_INFO.includes(k) ? '○ พบรูปแบบ (Nelson — ไม่อยู่ในชุดกฎที่เปิด จึงไม่เตือน)' : '○ พบรูปแบบ แต่กฎนี้ปิดอยู่'} · {RULE_LABEL[k]} · จุดที่ {res[k].map((i) => i + 1).join(', ')}
+                  {uiT(enabled(k) ? '🔔 เตือน' : NELSON_INFO.includes(k) ? '○ พบรูปแบบ (Nelson — ไม่อยู่ในชุดกฎที่เปิด จึงไม่เตือน)' : '○ พบรูปแบบ แต่กฎนี้ปิดอยู่')} · {uiT(RULE_LABEL[k])} · {uiT('จุดที่ {0}', res[k].map((i) => i + 1).join(', '))}
                 </li>
               ))}
-            {(Object.keys(res) as RuleKey[]).every((k) => !res[k].length) && <li className="text-slate-600">ไม่มีกฎใดทำงาน (ขอบเขตของโปรไฟล์นี้ไม่ตรวจฝั่งนี้)</li>}
+            {(Object.keys(res) as RuleKey[]).every((k) => !res[k].length) && <li className="text-slate-600">{uiT('ไม่มีกฎใดทำงาน (ขอบเขตของโปรไฟล์นี้ไม่ตรวจฝั่งนี้)')}</li>}
           </ul>
         </div>
       )}
-      <PassBadge done={done} text={`ตั้งค่าให้ Valid แล้วทำให้เกิดการเตือน ≥ 4 กฎต่างกัน (ตอนนี้ ${fired.length}: ${fired.map((k) => RULE_LABEL[k].split(' · ')[0]).join(', ') || '—'})`} />
+      <PassBadge done={done} text={uiT('ตั้งค่าให้ Valid แล้วทำให้เกิดการเตือน ≥ 4 กฎต่างกัน (ตอนนี้ {0}: {1})', fired.length, fired.map((k) => uiT(RULE_LABEL[k]).split(' · ')[0]).join(', ') || '—')} />
     </SimFrame>
   );
 };
@@ -608,23 +612,23 @@ export const XbarRAnalyzer: React.FC = () => {
   const s11 = A.x.r1[0] ?? 0;
   const first = (k: RuleKey) => (A.x[k].length ? g[A.x[k][0]].id : '—');
   const items: ChoiceItem[] = [
-    { id: 'q1', prompt: `${g[s11].id} ติดกฎใด`, options: ['Rule 1 ทั้งกราฟ X̄ และ R', 'Rule 1 เฉพาะกราฟ X̄', 'Rule 4 (7 จุดฝั่งเดียว)'], answer: 'Rule 1 ทั้งกราฟ X̄ และ R', rationale: `X̄ ${fx(g[s11].xbar, 4)} > UCL ${fx(L.ucl, 4)} และ R ${fx(g[s11].r, 4)} > UCL_R ${fx(L.uclR, 4)}` },
-    { id: 'q2', prompt: 'ช่วง SG-18 ถึง SG-25 ตรวจจับได้ด้วยกฎใด', options: ['Rule 4 + Rule 2 + Rule 3 (ทั้งที่ไม่มีจุดทะลุ UCL)', 'Rule 1 เพราะมีจุดทะลุ UCL', 'ไม่มีกฎใดตรวจพบ'], answer: 'Rule 4 + Rule 2 + Rule 3 (ทั้งที่ไม่มีจุดทะลุ UCL)', rationale: `Rule 4 เริ่ม ${first('run7')} · Rule 2 เริ่ม ${first('we2')} · Rule 3 เริ่ม ${first('we3')} · จุดนอก UCL_X มีเฉพาะ ${sgName(A.x.r1)}` },
-    { id: 'q3', prompt: 'ถ้าเปิดแค่ Rule 1 จะเจออะไร', options: ['เจอแค่ SG-11 และพลาด Shift ช่วงท้าย', 'เจอครบทุกจุดผิดปกติ', 'ไม่เจออะไรเลย'], answer: 'เจอแค่ SG-11 และพลาด Shift ช่วงท้าย', rationale: `Rule 1 ทำงานที่ ${sgName([...new Set([...A.x.r1, ...A.rHigh])])} เท่านั้น` },
-    { id: 'q4', prompt: `หลังตัด ${A.special.length} กลุ่ม เส้น UCL ของกราฟ X̄ เปลี่ยนไปทางไหน`, options: ['UCL ลดลง', 'UCL สูงขึ้น', 'เท่าเดิม'], answer: revised.ucl < L.ucl ? 'UCL ลดลง' : revised.ucl > L.ucl ? 'UCL สูงขึ้น' : 'เท่าเดิม', rationale: `UCL ${fx(L.ucl, 4)} → ${fx(revised.ucl, 4)} · CL ${fx(L.cl, 4)} → ${fx(revised.cl, 4)} · LCL ${fx(L.lcl, 4)} → ${fx(revised.lcl, 4)} · UCL_R ${fx(L.uclR, 4)} → ${fx(revised.uclR, 4)} (ความกว้าง UCL−LCL ${fx(L.ucl - L.lcl, 4)} → ${fx(revised.ucl - revised.lcl, 4)} เพราะ R̄ ${fx(L.rbar, 4)} → ${fx(revised.rbar, 4)})` },
+    { id: 'q1', prompt: uiT('{0} ติดกฎใด', g[s11].id), options: [uiT('Rule 1 ทั้งกราฟ X̄ และ R'), uiT('Rule 1 เฉพาะกราฟ X̄'), uiT('Rule 4 (7 จุดฝั่งเดียว)')], answer: uiT('Rule 1 ทั้งกราฟ X̄ และ R'), rationale: uiT('X̄ {0} > UCL {1} และ R {2} > UCL_R {3}', fx(g[s11].xbar, 4), fx(L.ucl, 4), fx(g[s11].r, 4), fx(L.uclR, 4)) },
+    { id: 'q2', prompt: uiT('ช่วง SG-18 ถึง SG-25 ตรวจจับได้ด้วยกฎใด'), options: [uiT('Rule 4 + Rule 2 + Rule 3 (ทั้งที่ไม่มีจุดทะลุ UCL)'), uiT('Rule 1 เพราะมีจุดทะลุ UCL'), uiT('ไม่มีกฎใดตรวจพบ')], answer: uiT('Rule 4 + Rule 2 + Rule 3 (ทั้งที่ไม่มีจุดทะลุ UCL)'), rationale: uiT('Rule 4 เริ่ม {0} · Rule 2 เริ่ม {1} · Rule 3 เริ่ม {2} · จุดนอก UCL_X มีเฉพาะ {3}', first('run7'), first('we2'), first('we3'), sgName(A.x.r1)) },
+    { id: 'q3', prompt: uiT('ถ้าเปิดแค่ Rule 1 จะเจออะไร'), options: [uiT('เจอแค่ SG-11 และพลาด Shift ช่วงท้าย'), uiT('เจอครบทุกจุดผิดปกติ'), uiT('ไม่เจออะไรเลย')], answer: uiT('เจอแค่ SG-11 และพลาด Shift ช่วงท้าย'), rationale: uiT('Rule 1 ทำงานที่ {0} เท่านั้น', sgName([...new Set([...A.x.r1, ...A.rHigh])])) },
+    { id: 'q4', prompt: uiT('หลังตัด {0} กลุ่ม เส้น UCL ของกราฟ X̄ เปลี่ยนไปทางไหน', A.special.length), options: [uiT('UCL ลดลง'), uiT('UCL สูงขึ้น'), uiT('เท่าเดิม')], answer: uiT(revised.ucl < L.ucl ? 'UCL ลดลง' : revised.ucl > L.ucl ? 'UCL สูงขึ้น' : 'เท่าเดิม'), rationale: uiT('UCL {0} → {1} · CL {2} → {3} · LCL {4} → {5} · UCL_R {6} → {7} (ความกว้าง UCL−LCL {8} → {9} เพราะ R̄ {10} → {11})', fx(L.ucl, 4), fx(revised.ucl, 4), fx(L.cl, 4), fx(revised.cl, 4), fx(L.lcl, 4), fx(revised.lcl, 4), fx(L.uclR, 4), fx(revised.uclR, 4), fx(L.ucl - L.lcl, 4), fx(revised.ucl - revised.lcl, 4), fx(L.rbar, 4), fx(revised.rbar, 4)) },
   ];
   const sx = L.sigmaX;
   return (
-    <SimFrame name="M5L4-S07" title="X̄-R Analyzer — Workshop ข้อมูลจริง 25 Subgroups × 5">
+    <SimFrame name="M5L4-S07" title={uiT('X̄-R Analyzer — Workshop ข้อมูลจริง 25 Subgroups × 5')}>
       <p className="text-xs text-slate-600">
-        workshop_m5_control_chart_subgroups.csv · {raw.length} ชิ้น · Spec {fx(SPEC.LSL, 3)}–{fx(SPEC.USL, 3)} mm · n = 5: A2 {N5.A2}, D3 {N5.D3}, D4 {N5.D4}
+        {uiT('workshop_m5_control_chart_subgroups.csv · {0} ชิ้น · Spec {1}–{2} mm · n = 5: A2 {3}, D3 {4}, D4 {5}', raw.length, fx(SPEC.LSL, 3), fx(SPEC.USL, 3), N5.A2, N5.D3, N5.D4)}
       </p>
       <div className="flex flex-wrap gap-2">
-        <button type="button" aria-pressed={separated} aria-label="แยกจุด Special Cause จากผลการตรวจกฎ" onClick={() => setSeparated(true)} className="rounded-lg bg-sky-700 px-3 py-1.5 text-sm font-bold text-white hover:bg-sky-700">
-          แยกจุด Special Cause
+        <button type="button" aria-pressed={separated} aria-label={uiT('แยกจุด Special Cause จากผลการตรวจกฎ')} onClick={() => setSeparated(true)} className="rounded-lg bg-sky-700 px-3 py-1.5 text-sm font-bold text-white hover:bg-sky-700">
+          {uiT('แยกจุด Special Cause')}
         </button>
-        <button type="button" aria-pressed={showRev} disabled={!separated} aria-label="สลับแสดง Revised Limits" onClick={() => setShowRev((v) => !v)} className={`rounded-lg border px-3 py-1.5 text-sm font-bold disabled:opacity-50 ${showRev ? 'border-emerald-300 bg-emerald-700 text-white' : 'border-slate-300 bg-white text-slate-800'}`}>
-          Revised Limits: {showRev ? 'เปิด' : 'ปิด'}
+        <button type="button" aria-pressed={showRev} disabled={!separated} aria-label={uiT('สลับแสดง Revised Limits')} onClick={() => setShowRev((v) => !v)} className={`rounded-lg border px-3 py-1.5 text-sm font-bold disabled:opacity-50 ${showRev ? 'border-emerald-300 bg-emerald-700 text-white' : 'border-slate-300 bg-white text-slate-800'}`}>
+          {uiT('Revised Limits: {0}', uiT(showRev ? 'เปิด' : 'ปิด'))}
         </button>
       </div>
       <div className="rounded-lg border border-slate-200 bg-white p-2.5">
@@ -632,7 +636,7 @@ export const XbarRAnalyzer: React.FC = () => {
           render={(w) => (
             <SimChart
               w={w}
-              title="กราฟ X̄ ของ 25 Subgroups"
+              title={uiT('กราฟ X̄ ของ 25 Subgroups')}
               points={g.map((s) => s.xbar)}
               lines={[
                 { v: cur.ucl, label: `UCL ${fx(cur.ucl, 4)}`, color: '#e11d48', kind: 'ucl' },
@@ -652,7 +656,7 @@ export const XbarRAnalyzer: React.FC = () => {
           render={(w) => (
             <SimChart
               w={w}
-              title="กราฟ R ของ 25 Subgroups"
+              title={uiT('กราฟ R ของ 25 Subgroups')}
               points={g.map((s) => s.r)}
               lines={[
                 { v: cur.uclR, label: `UCL_R ${fx(cur.uclR, 4)}`, color: '#e11d48', kind: 'uclr' },
@@ -669,27 +673,27 @@ export const XbarRAnalyzer: React.FC = () => {
           )}
         />
         <p className="text-xs text-slate-600">
-          เส้นประจาง = โซน ±1σ ({fx(L.cl - sx, 4)} / {fx(L.cl + sx, 4)}) และ ±2σ ({fx(L.cl - 2 * sx, 4)} / {fx(L.cl + 2 * sx, 4)}) · σ_X̄ = A2·R̄/3 = {fx(sx, 4)} · แตะ/ชี้จุดเพื่อดูค่า
+          {uiT('เส้นประจาง = โซน ±1σ ({0} / {1}) และ ±2σ ({2} / {3}) · σ_X̄ = A2·R̄/3 = {4} · แตะ/ชี้จุดเพื่อดูค่า', fx(L.cl - sx, 4), fx(L.cl + sx, 4), fx(L.cl - 2 * sx, 4), fx(L.cl + 2 * sx, 4), fx(sx, 4))}
         </p>
       </div>
       {separated && (
         <div aria-live="polite" className="rounded-lg border border-rose-200 bg-rose-50 p-2.5 text-xs text-rose-950 sm:text-sm" data-special={JSON.stringify(A.special.map((i) => g[i].id))}>
-          <b>Special Cause ที่แยกได้ ({A.special.length} กลุ่ม):</b> {sgName(A.special)}
+          <b>{uiT('Special Cause ที่แยกได้ ({0} กลุ่ม):', A.special.length)}</b> {sgName(A.special)}
           <ul className="mt-1 list-disc pl-5">
             <li>Rule 1 (X̄): {sgName(A.x.r1) || '—'} · Rule 1 (R): {sgName(A.rHigh) || '—'}</li>
-            <li>Rule 4 · 7 จุดฝั่งเดียว (AIAG): ทำงานที่ {sgName(A.x.run7) || '—'}</li>
-            <li>Rule 2 · 2 ใน 3 เกิน 2σ: {sgName(A.x.we2) || '—'} · Rule 3 · 4 ใน 5 เกิน 1σ: {sgName(A.x.we3) || '—'}</li>
+            <li>{uiT('Rule 4 · 7 จุดฝั่งเดียว (AIAG): ทำงานที่ {0}', sgName(A.x.run7) || '—')}</li>
+            <li>{uiT('Rule 2 · 2 ใน 3 เกิน 2σ: {0} · Rule 3 · 4 ใน 5 เกิน 1σ: {1}', sgName(A.x.we2) || '—', sgName(A.x.we3) || '—')}</li>
             <li>
-              Revised ({revised.k} กลุ่ม): CL {fx(revised.cl, 4)} · UCL {fx(revised.ucl, 4)} · LCL {fx(revised.lcl, 4)} · UCL_R {fx(revised.uclR, 4)}
+              {uiT('Revised ({0} กลุ่ม): CL {1} · UCL {2} · LCL {3} · UCL_R {4}', revised.k, fx(revised.cl, 4), fx(revised.ucl, 4), fx(revised.lcl, 4), fx(revised.uclR, 4))}
             </li>
           </ul>
         </div>
       )}
       <p className="rounded bg-emerald-50 px-2 py-1 text-xs text-emerald-900 sm:text-sm" data-spec-out={outSpec}>
-        ตรวจ Raw Data vs Spec: ต่ำสุด {fx(minV, 3)} / สูงสุด {fx(maxV, 3)} mm · หลุด Spec {outSpec} ชิ้น
+        {uiT('ตรวจ Raw Data vs Spec: ต่ำสุด {0} / สูงสุด {1} mm · หลุด Spec {2} ชิ้น', fx(minV, 3), fx(maxV, 3), outSpec)}
       </p>
       <details className="rounded-lg border border-slate-200 bg-white">
-        <summary className="cursor-pointer px-2.5 py-1.5 text-sm font-bold text-slate-800">ตาราง X̄ / R ครบ 25 แถว</summary>
+        <summary className="cursor-pointer px-2.5 py-1.5 text-sm font-bold text-slate-800">{uiT('ตาราง X̄ / R ครบ 25 แถว')}</summary>
         <div className="max-h-72 overflow-auto">
           <table className="w-full text-xs sm:text-sm" data-table="xr">
             <thead className="sticky top-0 bg-slate-100">
@@ -697,7 +701,7 @@ export const XbarRAnalyzer: React.FC = () => {
                 <th className="px-2 py-1 text-left">Subgroup</th>
                 <th className="px-2 py-1 text-right">X̄</th>
                 <th className="px-2 py-1 text-right">R</th>
-                <th className="px-2 py-1 text-left">กฎที่ทำงาน</th>
+                <th className="px-2 py-1 text-left">{uiT('กฎที่ทำงาน')}</th>
               </tr>
             </thead>
             <tbody className="font-mono">
@@ -722,7 +726,7 @@ export const XbarRAnalyzer: React.FC = () => {
           setDone(true);
         }}
       />
-      <PassBadge done={done} text="ตอบคำถามวิเคราะห์ถูก ≥ 3/4 เพื่อบันทึกคะแนนบทที่ 4" />
+      <PassBadge done={done} text={uiT('ตอบคำถามวิเคราะห์ถูก ≥ 3/4 เพื่อบันทึกคะแนนบทที่ 4')} />
     </SimFrame>
   );
 };
