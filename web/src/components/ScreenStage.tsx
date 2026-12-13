@@ -444,12 +444,14 @@ export const ScreenStage: React.FC<Props> = ({ screen, moduleData }) => {
         <span className="text-slate-700 shrink-0">—</span>
         <span
           className="font-semibold text-slate-800 truncate"
-          title={`${screen.lessonTitle}: ${plainTitle(screen.title)}`}
+          title={`${captionLang === 'en' ? (screen.lessonTitleEn ?? screen.lessonTitle) : screen.lessonTitle}: ${plainTitle(captionLang === 'en' ? (screen.titleEn ?? screen.title) : screen.title)}`}
         >
-          <span className="text-slate-800 font-bold">{screen.lessonTitle}</span>
+          <span className="text-slate-800 font-bold">
+            {captionLang === 'en' ? (screen.lessonTitleEn ?? screen.lessonTitle) : screen.lessonTitle}
+          </span>
           <span className="mx-1.5 text-slate-500 font-normal">:</span>
           <span className="text-slate-600 font-medium">
-            <InlineMarkdown text={screen.title} />
+            <InlineMarkdown text={captionLang === 'en' ? (screen.titleEn ?? screen.title) : screen.title} />
           </span>
         </span>
       </div>
@@ -569,7 +571,7 @@ export const ScreenStage: React.FC<Props> = ({ screen, moduleData }) => {
           <div className="mb-3 flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-2 shrink-0">
             <div>
               <div className="text-[11px] font-bold uppercase tracking-wider text-sky-700">
-                {screen.lessonId}: {screen.lessonTitle}
+                {screen.lessonId}: {captionLang === 'en' ? (screen.lessonTitleEn ?? screen.lessonTitle) : screen.lessonTitle}
               </div>
               <div className="flex flex-wrap items-baseline gap-2.5">
                 <h1 className="text-lg sm:text-xl font-extrabold text-slate-900">

@@ -25,6 +25,7 @@ export interface ScreenItem {
   screenId: string;
   lessonId: string;
   lessonTitle: string;
+  lessonTitleEn?: string;
   title: string;
   titleEn?: string;
   markdown: string;
