@@ -1,4 +1,4 @@
-import React, { useState, useMemo } from 'react';
+import React, { useEffect, useState, useMemo } from 'react';
 import { progressStore } from '../../lib/storage';
 
 interface QuestionScenario {
@@ -104,10 +104,13 @@ const ALL_SCENARIOS: QuestionScenario[] = [
 const CHART_CHOICES = ['Histogram', 'Box Plot', 'Pareto Chart', 'Scatter Plot', 'Run Chart'];
 
 export const ChartSelectionMatrix: React.FC = () => {
-  // แสดงครบทั้ง 5 สถานการณ์ (สลับลำดับตอนเปิดหน้า)
-  const [selectedQuestions] = useState<QuestionScenario[]>(() =>
-    [...ALL_SCENARIOS].sort(() => 0.5 - Math.random())
-  );
+  // เรนเดอร์ลำดับคงที่ตอน SSR/Hydration เพื่อไม่ให้เกิด React #418 แล้วสลับลำดับหลัง mount
+  const [selectedQuestions, setSelectedQuestions] = useState<QuestionScenario[]>(() => [
+    ...ALL_SCENARIOS,
+  ]);
+  useEffect(() => {
+    setSelectedQuestions([...ALL_SCENARIOS].sort(() => 0.5 - Math.random()));
+  }, []);
 
   const [answers, setAnswers] = useState<Record<number, string>>({});
   const [submitted, setSubmitted] = useState(false);

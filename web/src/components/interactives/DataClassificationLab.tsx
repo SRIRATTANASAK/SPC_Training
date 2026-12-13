@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import type { ClassificationRow } from '../../lib/types';
 import { progressStore } from '../../lib/storage';
 
@@ -7,10 +7,11 @@ interface Props {
 }
 
 export const DataClassificationLab: React.FC<Props> = ({ rows }) => {
-  // สุ่มแบบฝึกหัด 8 ข้อโดยอัตโนมัติจากการเปิดหน้า page
-  const [activeRows] = useState<ClassificationRow[]>(() => {
-    return [...rows].sort(() => Math.random() - 0.5).slice(0, 8);
-  });
+  // เรนเดอร์ลำดับคงที่ตอน SSR/Hydration เพื่อไม่ให้เกิด React #418 แล้วสุ่มจริง 8 ข้อหลัง mount
+  const [activeRows, setActiveRows] = useState<ClassificationRow[]>(() => rows.slice(0, 8));
+  useEffect(() => {
+    setActiveRows([...rows].sort(() => Math.random() - 0.5).slice(0, 8));
+  }, []);
   const [answers, setAnswers] = useState<Record<string, { cat: string; scale: string }>>({});
   const [submitted, setSubmitted] = useState(false);
 
