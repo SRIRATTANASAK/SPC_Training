@@ -1,3 +1,4 @@
+import { uiT } from '../../lib/uiI18n';
 import React, { useEffect, useState, useMemo } from 'react';
 import { progressStore } from '../../lib/storage';
 
@@ -133,20 +134,20 @@ export const ChartSelectionMatrix: React.FC = () => {
     <div className="rounded-xl border border-slate-300 bg-white p-4 shadow-sm space-y-4">
       <div className="flex items-center justify-between border-b border-slate-200 pb-3">
         <div>
-          <span className="text-xs font-bold uppercase tracking-wider text-sky-700">Workshop 2 (ส่วนที่ 1)</span>
+          <span className="text-xs font-bold uppercase tracking-wider text-sky-700">{uiT('Workshop 2 (ส่วนที่ 1)')}</span>
           <h3 className="text-base font-bold text-slate-900">
-            แบบทดสอบเลือกใช้กราฟแสดงผลข้อมูล (5 สถานการณ์พร้อมภาพประกอบ)
+            {uiT('แบบทดสอบเลือกใช้กราฟแสดงผลข้อมูล (5 สถานการณ์พร้อมภาพประกอบ)')}
           </h3>
         </div>
         {submitted && (
           <span className="rounded-lg bg-sky-100 text-sky-900 font-bold px-3 py-1 text-sm border border-sky-300">
-            คะแนน: {score} / 10
+            {uiT('คะแนน: {0} / 10', score)}
           </span>
         )}
       </div>
 
       {/* Review R3-3: the how-to box was removed; one short line keeps the only usage hint */}
-      <p className="text-xs sm:text-sm text-slate-700">เลือกชนิดกราฟให้ตรงกับแต่ละสถานการณ์ แล้วกด "ตรวจคำตอบ"</p>
+      <p className="text-xs sm:text-sm text-slate-700">{uiT('เลือกชนิดกราฟให้ตรงกับแต่ละสถานการณ์ แล้วกด "{uiT('ตรวจคำตอบ')}"')}</p>
 
       <div className="space-y-4">
         {selectedQuestions.map((q, idx) => {
@@ -166,13 +167,13 @@ export const ChartSelectionMatrix: React.FC = () => {
               {/* Left 4 cols: Chart Preview */}
               <div className="md:col-span-4 flex flex-col justify-center items-center">
                 {q.chartSvg}
-                <span className="text-[10px] text-slate-500 mt-1 italic text-center">{q.hint}</span>
+                <span className="text-[10px] text-slate-500 mt-1 italic text-center">{uiT(q.hint)}</span>
               </div>
 
               {/* Right 8 cols: Question & Selection */}
               <div className="md:col-span-8 flex flex-col justify-between space-y-2.5">
                 <div className="text-xs sm:text-sm font-bold text-slate-900 leading-relaxed">
-                  ข้อ {idx + 1}. {q.scenario}
+                  {uiT('ข้อ {0}. {1}', idx + 1, uiT(q.scenario))}
                 </div>
 
                 <div className="flex flex-wrap gap-1.5">
@@ -205,9 +206,9 @@ export const ChartSelectionMatrix: React.FC = () => {
                 {submitted && (
                   <div className="text-xs font-semibold pt-1 border-t border-slate-200/80">
                     {isCorrect ? (
-                      <span className="text-emerald-800">✓ ถูกต้อง! เป็นการประยุกต์ใช้ {q.chartType}</span>
+                      <span className="text-emerald-800">{uiT('✓ ถูกต้อง! เป็นการประยุกต์ใช้ {0}', q.chartType)}</span>
                     ) : (
-                      <span className="text-rose-800">✕ เฉลย: {q.chartType} ({q.hint})</span>
+                      <span className="text-rose-800">{uiT('✕ เฉลย: {0} ({1})', q.chartType, uiT(q.hint))}</span>
                     )}
                   </div>
                 )}
@@ -223,7 +224,7 @@ export const ChartSelectionMatrix: React.FC = () => {
           onClick={handleCheck}
           className="rounded-lg bg-sky-700 px-5 py-2 text-xs sm:text-sm font-bold text-white hover:bg-sky-700 shadow-xs"
         >
-          ตรวจคำตอบ
+          {uiT('ตรวจคำตอบ')}
         </button>
       ) : (
         <button
@@ -234,7 +235,7 @@ export const ChartSelectionMatrix: React.FC = () => {
           }}
           className="rounded-lg bg-slate-200 px-4 py-1.5 text-xs font-bold text-slate-800 hover:bg-slate-300"
         >
-          ทำใหม่อีกครั้ง
+          {uiT('ทำใหม่อีกครั้ง')}
         </button>
       )}
     </div>

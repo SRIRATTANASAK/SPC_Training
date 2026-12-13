@@ -1,3 +1,4 @@
+import { uiT } from '../../lib/uiI18n';
 import React, { useEffect, useMemo, useState } from 'react';
 import type { ClassificationRow } from '../../lib/types';
 import { progressStore } from '../../lib/storage';
@@ -45,10 +46,10 @@ export const DataClassificationLab: React.FC<Props> = ({ rows }) => {
           <thead>
             <tr className="border-b border-slate-300 bg-white text-slate-900">
               <th className="py-2 px-3 sm:px-4 font-extrabold w-[42%] border-r border-slate-300">
-                กระบวนการ &amp; ข้อมูลหน้างาน
+                {uiT('กระบวนการ & ข้อมูลหน้างาน')}
               </th>
               <th className="py-2 px-3 sm:px-4 font-extrabold w-[24%] border-r border-slate-300 text-amber-700">
-                ตัวอย่างค่าที่วัด/นับได้
+                {uiT('ตัวอย่างค่าที่วัด/นับได้')}
               </th>
               <th className="py-2 px-2.5 sm:px-3 font-extrabold w-[17%] border-r border-slate-300 text-sky-700 text-center">
                 Variable vs Attribute
@@ -79,7 +80,7 @@ export const DataClassificationLab: React.FC<Props> = ({ rows }) => {
                     </div>
                     {submitted && (
                       <div className="mt-1 ml-6 inline-flex flex-wrap items-center gap-1.5 rounded-md bg-slate-100 px-2 py-0.5 text-[11px] text-slate-800 border border-slate-300">
-                        <span className="font-bold text-sky-900">เฉลย:</span>
+                        <span className="font-bold text-sky-900">{uiT('เฉลย:')}</span>
                         <span className="font-semibold text-slate-900">{r.Category_Variable_or_Attribute}</span>
                         <span className="text-slate-500">•</span>
                         <span className="font-semibold text-slate-900">{r.Measurement_Scale}</span>
@@ -112,7 +113,7 @@ export const DataClassificationLab: React.FC<Props> = ({ rows }) => {
                           : 'border-slate-300 bg-white text-slate-800 hover:border-slate-400'
                       }`}
                     >
-                      <option value="">-- เลือก --</option>
+                      <option value="">{uiT('-- เลือก --')}</option>
                       <option value="Variable">Variable</option>
                       <option value="Attribute">Attribute</option>
                     </select>
@@ -137,7 +138,7 @@ export const DataClassificationLab: React.FC<Props> = ({ rows }) => {
                           : 'border-slate-300 bg-white text-slate-800 hover:border-slate-400'
                       }`}
                     >
-                      <option value="">-- เลือก --</option>
+                      <option value="">{uiT('-- เลือก --')}</option>
                       <option value="Nominal">Nominal</option>
                       <option value="Ordinal">Ordinal</option>
                       <option value="Interval">Interval</option>
@@ -158,15 +159,15 @@ export const DataClassificationLab: React.FC<Props> = ({ rows }) => {
           onClick={handleSubmit}
           className="rounded-lg bg-sky-700 px-5 py-2 text-xs sm:text-sm font-bold text-white shadow-sm hover:bg-sky-700 transition"
         >
-          ตรวจคำตอบ Workshop 1
+          {uiT('ตรวจคำตอบ Workshop 1')}
         </button>
         {submitted && (
           <div className="flex items-center gap-3 text-xs sm:text-sm font-bold">
             <span className="rounded-md bg-sky-100 px-3 py-1 text-sky-900 border border-sky-300">
-              Category: {score.catOk} / {score.total} ถูกต้อง
+              {uiT('Category: {0} / {1} ถูกต้อง', score.catOk, score.total)}
             </span>
             <span className="rounded-md bg-indigo-100 px-3 py-1 text-indigo-900 border border-indigo-300">
-              Scale: {score.scaleOk} / {score.total} ถูกต้อง
+              {uiT('Scale: {0} / {1} ถูกต้อง', score.scaleOk, score.total)}
             </span>
           </div>
         )}

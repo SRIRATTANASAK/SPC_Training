@@ -1,3 +1,4 @@
+import { uiT } from '../../lib/uiI18n';
 import React, { useMemo, useState } from 'react';
 import { progressStore } from '../../lib/storage';
 
@@ -16,20 +17,20 @@ export const VariationExplorer4M1E: React.FC = () => {
       mean += 0.04;
       sd = 0.03;
       defectRate += 3.5;
-      causes.push('Machine (MC-B): แกนหมุนสึกหรอ ทำให้ Mean เลื่อน +0.04 mm และ SD เพิ่มเท่าตัว');
+      causes.push(uiT('Machine (MC-B): แกนหมุนสึกหรอ ทำให้ Mean เลื่อน +0.04 mm และ SD เพิ่มเท่าตัว'));
     }
     if (material === 'Lot-2') {
       sd += 0.015;
       defectRate += 2.0;
-      causes.push('Material (Lot-2): ความแข็งวัตถุดิบไม่สม่ำเสมอ เพิ่ม SD +0.015 mm');
+      causes.push(uiT('Material (Lot-2): ความแข็งวัตถุดิบไม่สม่ำเสมอ เพิ่ม SD +0.015 mm'));
     }
     if (shift === 'Night') {
       mean += 0.01;
       defectRate += 0.8;
-      causes.push('Manpower/Environment (Night): อุณหภูมิและความล้าช่วงกะดึกขยับ Mean +0.01 mm');
+      causes.push(uiT('Manpower/Environment (Night): อุณหภูมิและความล้าช่วงกะดึกขยับ Mean +0.01 mm'));
     }
     if (causes.length === 0) {
-      causes.push('สภาวะมาตรฐาน (Baseline): Common Cause Variation ตามธรรมชาติ คุมอยู่กลาง Target');
+      causes.push(uiT('สภาวะมาตรฐาน (Baseline): Common Cause Variation ตามธรรมชาติ คุมอยู่กลาง Target'));
     }
     return { mean, sd, defectRate, causes };
   }, [shift, machine, material]);
@@ -69,7 +70,7 @@ export const VariationExplorer4M1E: React.FC = () => {
           <h3 className="text-lg font-bold text-slate-900">4M1E Variation Explorer</h3>
         </div>
         <span className="rounded-full bg-slate-100 px-3 py-1 text-xs font-semibold text-slate-700">
-          ทดลองเปลี่ยนปัจจัย: {changes}/2 {changes >= 2 ? '✓ ผ่านเกณฑ์ (+5 pts)' : ''}
+          {uiT('ทดลองเปลี่ยนปัจจัย: {0}/2', changes)}{changes >= 2 ? uiT(' ✓ ผ่านเกณฑ์ (+5 pts)') : ''}
         </span>
       </div>
 
