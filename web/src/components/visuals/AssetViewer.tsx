@@ -69,6 +69,7 @@ import * as M9 from './Module9Visuals';
 import * as M10 from './Module10Visuals';
 import * as M3 from './Module3Visuals';
 import { withBase } from '../../lib/base';
+import { useLang } from '../../lib/langContext';
 
 interface Props {
   assetIds: string[];
@@ -314,22 +315,26 @@ const MODULE3_VISUAL_MAP: Record<string, { Component: React.FC<VisualProps>; cap
   'AST-M3-018': { Component: M3.AstM3018Bridge, caption: 'สรุป Module 3 และสะพานสู่ Module 4 (Process Capability)' },
 };
 
-const IMAGE_MAP: Record<string, { src: string; caption: string }> = {
+const IMAGE_MAP: Record<string, { src: string; caption: string; captionEn: string }> = {
   'AST-M1-001': {
     src: withBase('/images/module-01/AST-M1-001.jpg'),
     caption: 'สายการผลิต CNC ยุคใหม่กับการติดตามค่าสถิติและ Variation แบบ Real-time',
+    captionEn: 'Modern CNC production line with real-time statistical and variation monitoring',
   },
   'AST-M1-002': {
     src: withBase('/images/module-01/AST-M1-002.jpg'),
     caption: 'เปลี่ยนจากการจดบันทึกแบบเดิมสู่ Data-Driven Decision บนหน้าจอวิเคราะห์',
+    captionEn: 'Shifting from manual paper logs to Data-Driven Decisions on analytics screens',
   },
   'AST-M1-006': {
     src: withBase('/images/module-01/AST-M1-006.jpg'),
     caption: 'Variable Data: การวัดค่าต่อเนื่องด้วย Micrometer, Torque Wrench และ Thermocouple',
+    captionEn: 'Variable Data: Continuous measurements using Micrometer, Torque Wrench, and Thermocouple',
   },
   'AST-M1-007': {
     src: withBase('/images/module-01/AST-M1-007.jpg'),
     caption: 'Attribute Data: การตรวจสอบ Pass/Fail และ Go/No-Go Plug Gauge',
+    captionEn: 'Attribute Data: Pass/Fail inspection and Go/No-Go Plug Gauge',
   },
 };
 
@@ -343,6 +348,7 @@ const M1L1_S02_HOTSPOTS = [
     anchorY: '12%',
     title: 'Hotspot 1: Trial & Error vs Root Cause',
     desc: 'กระดาษจดมือทำให้รู้ปัญหาช้า หลังผลิตของเสียไปแล้ว',
+    descEn: 'Paper logs delay problem detection until after scrap is already produced',
   },
   {
     idx: 2,
@@ -353,6 +359,7 @@ const M1L1_S02_HOTSPOTS = [
     anchorY: '12%',
     title: 'Hotspot 2: Opinion vs Fact',
     desc: 'กราฟ Real-time เตือนทันทีเมื่อ Mean หรือ SD เริ่มขยับ',
+    descEn: 'Real-time charts alert immediately when Mean or SD begins to shift',
   },
   {
     idx: 3,
@@ -363,11 +370,14 @@ const M1L1_S02_HOTSPOTS = [
     anchorY: '88%',
     title: 'Hotspot 3: Firefighting vs Prevention',
     desc: 'จัดอันดับต้นตอด้วยข้อมูลจริง ไม่เดาสุ่ม',
+    descEn: 'Prioritize root causes with real data instead of guessing',
   },
 ];
 
 export const AssetViewer: React.FC<Props> = ({ assetIds, screenId, step }) => {
   const [activeHotspot, setActiveHotspot] = useState<number | null>(null);
+  const lang = useLang();
+  const L = (th: string, en: string) => (lang === 'en' ? en : th);
 
   if (!assetIds || assetIds.length === 0) return null;
 
@@ -383,12 +393,12 @@ export const AssetViewer: React.FC<Props> = ({ assetIds, screenId, step }) => {
           >
             <img
               src={item.src}
-              alt={item.caption}
+              alt={L(item.caption, item.captionEn)}
               className="h-[220px] sm:h-[260px] lg:h-[290px] w-full object-cover"
               loading="lazy"
             />
             <figcaption className="bg-white px-3 py-2 text-xs text-slate-800 text-center">
-              {item.caption}
+              {L(item.caption, item.captionEn)}
             </figcaption>
           </figure>
         ))}
@@ -444,7 +454,7 @@ export const AssetViewer: React.FC<Props> = ({ assetIds, screenId, step }) => {
               <div className="relative flex justify-center bg-slate-50 rounded-t-xl overflow-visible">
                 <img
                   src={item.src}
-                  alt={item.caption}
+                  alt={L(item.caption, item.captionEn)}
                   className={`${
                     isHotspotScreen ? 'max-h-[260px] sm:max-h-[300px] lg:max-h-[330px]' : 'max-h-[220px] sm:max-h-[260px]'
                   } w-full object-cover rounded-t-xl`}
@@ -511,13 +521,13 @@ export const AssetViewer: React.FC<Props> = ({ assetIds, screenId, step }) => {
                               setActiveHotspot(null);
                             }}
                             className="rounded p-0.5 text-slate-500 hover:text-white hover:bg-slate-100 transition"
-                            title="ปิดคำอธิบาย"
+                            title={L('ปิดคำอธิบาย', 'Close')}
                           >
                             <X className="h-3.5 w-3.5" />
                           </button>
                         </div>
                         <div className="mt-1.5 text-xs leading-relaxed text-slate-800">
-                          {currentHs.desc}
+                          {L(currentHs.desc, currentHs.descEn)}
                         </div>
                       </div>
                     )}

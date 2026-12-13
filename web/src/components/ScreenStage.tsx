@@ -1,6 +1,7 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { BookOpen, ChevronLeft, ChevronRight, Database, Layers, ListChecks, X } from 'lucide-react';
 import type { ModulePayload, ScreenItem } from '../lib/types';
+import { LanguageProvider } from '../lib/langContext';
 import { getProgressStore } from '../lib/storage';
 import { InlineMarkdown, MarkdownContent } from './MarkdownContent';
 import { AssetViewer } from './visuals/AssetViewer';
@@ -301,6 +302,7 @@ export const ScreenStage: React.FC<Props> = ({ screen, moduleData }) => {
   const [audioPlaying, setAudioPlaying] = useState(false);
   const [audioLang, setAudioLang] = useState<'th' | 'en'>('th');
   const [captionLang, setCaptionLang] = useState<'th' | 'en'>('th');
+  const L = (th: string, en: string) => (captionLang === 'en' ? en : th);
   const [thaiDuration, setThaiDuration] = useState<number>(() => {
     const m = (screen.voiceover?.duration ?? '').match(/(\d+(?:\.\d+)?)/);
     return m ? Number(m[1]) : 0;
@@ -508,6 +510,7 @@ export const ScreenStage: React.FC<Props> = ({ screen, moduleData }) => {
   }, []);
 
   return (
+    <LanguageProvider lang={captionLang}>
     <div className="fixed inset-0 flex items-center justify-center overflow-hidden bg-slate-300">
       <div
         className="flex flex-col overflow-hidden bg-slate-100 text-slate-900 shadow-2xl"
@@ -564,7 +567,9 @@ export const ScreenStage: React.FC<Props> = ({ screen, moduleData }) => {
                   <InlineMarkdown text={screen.title} />
                 </h1>
                 {screen.screenId === 'M1L1-S01' && (
-                  <span className="text-sm font-semibold text-slate-500">ทุกกระบวนการมีความแปรปรวน</span>
+                  <span className="text-sm font-semibold text-slate-500">
+                    {L('ทุกกระบวนการมีความแปรปรวน', 'Every process has variation')}
+                  </span>
                 )}
               </div>
             </div>
@@ -602,10 +607,13 @@ export const ScreenStage: React.FC<Props> = ({ screen, moduleData }) => {
               <div className="flex h-full flex-col items-center justify-center gap-4 w-full max-w-6xl mx-auto">
                 <AssetViewer assetIds={screen.assetIds} screenId={screen.screenId} step={activeStep} />
                 <div className="w-full max-w-5xl xl:max-w-6xl rounded-2xl border border-slate-200 bg-slate-50/90 px-6 py-4 text-center text-sm sm:text-base leading-relaxed text-slate-800 shadow-sm transition-all">
-                  พื้นฐานสถิติสำหรับงานวิศวกรรมการผลิต ในโรงงานอุตสาหกรรม ไม่ว่าเครื่องจักรจะใหม่แค่ไหน
-                  หรือช่างจะเก่งเพียงใด ไม่มีกระบวนการผลิตไหนที่ทำชิ้นงานออกมาได้เท่ากันเป๊ะร้อยเปอร์เซ็นต์ทุกชิ้น
-                  ความแตกต่างเล็กๆ น้อยๆ ตามธรรมชาตินี้ เราเรียกว่า{' '}
-                  <strong className="text-sky-800 font-bold whitespace-nowrap">ความแปรปรวน หรือ Variation</strong>
+                  {L(
+                    'พื้นฐานสถิติสำหรับงานวิศวกรรมการผลิต ในโรงงานอุตสาหกรรม ไม่ว่าเครื่องจักรจะใหม่แค่ไหน หรือช่างจะเก่งเพียงใด ไม่มีกระบวนการผลิตไหนที่ทำชิ้นงานออกมาได้เท่ากันเป๊ะร้อยเปอร์เซ็นต์ทุกชิ้น ความแตกต่างเล็กๆ น้อยๆ ตามธรรมชาตินี้ เราเรียกว่า',
+                    'Statistical foundations for manufacturing engineering. On the shop floor, no matter how new the machine is or how skilled the operator is, no manufacturing process produces 100% identical parts every time. This small, natural difference is called'
+                  )}{' '}
+                  <strong className="text-sky-800 font-bold whitespace-nowrap">
+                    {L('ความแปรปรวน หรือ Variation', 'Variation')}
+                  </strong>
                 </div>
               </div>
             ) : screen.screenId === 'M1L1-S02' ? (
@@ -620,48 +628,48 @@ export const ScreenStage: React.FC<Props> = ({ screen, moduleData }) => {
                       <thead>
                         <tr className="border-b border-slate-300 bg-white text-slate-900">
                           <th className="w-[24%] px-4 py-2.5 border-r border-slate-300 font-extrabold text-slate-900">
-                            มิติการตัดสินใจ
+                            {L('มิติการตัดสินใจ', 'Decision Dimension')}
                           </th>
                           <th className="w-[38%] px-4 py-2.5 border-r border-slate-300 font-extrabold text-amber-700">
-                            แบบเดิม (Gut Feeling / ประสบการณ์ล้วน)
+                            {L('แบบเดิม (Gut Feeling / ประสบการณ์ล้วน)', 'Traditional (Gut Feeling / Experience Only)')}
                           </th>
                           <th className="w-[38%] px-4 py-2.5 font-extrabold text-sky-700">
-                            แบบ Data-Driven Decision (ใช้สถิติ)
+                            {L('แบบ Data-Driven Decision (ใช้สถิติ)', 'Data-Driven Decision (Using Statistics)')}
                           </th>
                         </tr>
                       </thead>
                       <tbody className="divide-y divide-slate-200">
                         <tr className="hover:bg-slate-50 transition-colors">
                           <td className="px-4 py-2.5 border-r border-slate-200 font-bold text-slate-900 bg-slate-50/70">
-                            การหาสาเหตุ
+                            {L('การหาสาเหตุ', 'Root Cause Finding')}
                           </td>
                           <td className="px-4 py-2.5 border-r border-slate-200 text-slate-700 leading-relaxed">
-                            ลองผิดลองถูก ปรับตั้งเครื่องไปเรื่อยๆ
+                            {L('ลองผิดลองถูก ปรับตั้งเครื่องไปเรื่อยๆ', 'Trial and error, repeatedly tweaking machine settings')}
                           </td>
                           <td className="px-4 py-2.5 text-sky-950 font-medium bg-sky-50/40 leading-relaxed">
-                            วัดผลและทดสอบสมมติฐาน ชี้เป้าสาเหตุจริง
+                            {L('วัดผลและทดสอบสมมติฐาน ชี้เป้าสาเหตุจริง', 'Measure data and test hypotheses to pinpoint the true cause')}
                           </td>
                         </tr>
                         <tr className="hover:bg-slate-50 transition-colors">
                           <td className="px-4 py-2.5 border-r border-slate-200 font-bold text-slate-900 bg-slate-50/70">
-                            มุมมองความเห็น
+                            {L('มุมมองความเห็น', 'Team Alignment')}
                           </td>
                           <td className="px-4 py-2.5 border-r border-slate-200 text-slate-700 leading-relaxed">
-                            เถียงกันตามความเห็นของแต่ละกะ/แผนก
+                            {L('เถียงกันตามความเห็นของแต่ละกะ/แผนก', 'Debating by opinion across shifts and departments')}
                           </td>
                           <td className="px-4 py-2.5 text-sky-950 font-medium bg-sky-50/40 leading-relaxed">
-                            ใช้ตัวเลขกลางชุดเดียวกัน คุยด้วยหลักฐาน
+                            {L('ใช้ตัวเลขกลางชุดเดียวกัน คุยด้วยหลักฐาน', 'Use one shared dataset and speak with evidence')}
                           </td>
                         </tr>
                         <tr className="hover:bg-slate-50 transition-colors">
                           <td className="px-4 py-2.5 border-r border-slate-200 font-bold text-slate-900 bg-slate-50/70">
-                            จังหวะการแก้ไข
+                            {L('จังหวะการแก้ไข', 'Response Timing')}
                           </td>
                           <td className="px-4 py-2.5 border-r border-slate-200 text-slate-700 leading-relaxed">
-                            รอให้ลูกค้าเคลมหรือเกิดของเสียกองโตก่อน (Reactive)
+                            {L('รอให้ลูกค้าเคลมหรือเกิดของเสียกองโตก่อน (Reactive)', 'Wait for customer claims or a pile of scrap (Reactive)')}
                           </td>
                           <td className="px-4 py-2.5 text-sky-950 font-medium bg-sky-50/40 leading-relaxed">
-                            จับสัญญาณแนวโน้มก่อนหลุด Spec (Proactive)
+                            {L('จับสัญญาณแนวโน้มก่อนหลุด Spec (Proactive)', 'Catch drift signals before going out of spec (Proactive)')}
                           </td>
                         </tr>
                       </tbody>
@@ -694,13 +702,13 @@ export const ScreenStage: React.FC<Props> = ({ screen, moduleData }) => {
                       <thead>
                         <tr className="border-b border-slate-300 bg-white text-slate-900">
                           <th className="w-[26%] px-3.5 py-2 border-r border-slate-300 font-extrabold text-slate-900">
-                            อุตสาหกรรม (Industry)
+                            {L('อุตสาหกรรม (Industry)', 'Industry')}
                           </th>
                           <th className="w-[34%] px-3.5 py-2 border-r border-slate-300 font-extrabold text-amber-700">
-                            ตัวแปรคุณภาพที่ควบคุม
+                            {L('ตัวแปรคุณภาพที่ควบคุม', 'Controlled Quality Variable')}
                           </th>
                           <th className="w-[40%] px-3.5 py-2 font-extrabold text-sky-700">
-                            ตัวอย่างการประยุกต์ใช้สถิติ
+                            {L('ตัวอย่างการประยุกต์ใช้สถิติ', 'Statistical Application Example')}
                           </th>
                         </tr>
                       </thead>
@@ -710,10 +718,10 @@ export const ScreenStage: React.FC<Props> = ({ screen, moduleData }) => {
                             1. Machining (CNC)
                           </td>
                           <td className="px-3.5 py-1.5 border-r border-slate-200 font-mono text-slate-800">
-                            เส้นผ่านศูนย์กลางเพลา 50.00 ± 0.05 mm
+                            {L('เส้นผ่านศูนย์กลางเพลา 50.00 ± 0.05 mm', 'Shaft diameter 50.00 ± 0.05 mm')}
                           </td>
                           <td className="px-3.5 py-1.5 text-slate-700 leading-snug">
-                            ติดตามการสึกหรอของมีดกลึง (Tool Wear) ก่อนหลุดสเปก
+                            {L('ติดตามการสึกหรอของมีดกลึง (Tool Wear) ก่อนหลุดสเปก', 'Monitor cutting tool wear before going out of spec')}
                           </td>
                         </tr>
                         <tr className="hover:bg-slate-50 transition-colors">
@@ -721,10 +729,10 @@ export const ScreenStage: React.FC<Props> = ({ screen, moduleData }) => {
                             2. Injection Molding
                           </td>
                           <td className="px-3.5 py-1.5 border-r border-slate-200 text-slate-800">
-                            น้ำหนักชิ้นงาน (Shot Weight)
+                            {L('น้ำหนักชิ้นงาน (Shot Weight)', 'Shot Weight')}
                           </td>
                           <td className="px-3.5 py-1.5 text-slate-700 leading-snug">
-                            เปรียบเทียบความสม่ำเสมอระหว่าง Cavity 1–4
+                            {L('เปรียบเทียบความสม่ำเสมอระหว่าง Cavity 1–4', 'Compare consistency across Cavities 1–4')}
                           </td>
                         </tr>
                         <tr className="hover:bg-slate-50 transition-colors">
@@ -732,10 +740,10 @@ export const ScreenStage: React.FC<Props> = ({ screen, moduleData }) => {
                             3. Stamping
                           </td>
                           <td className="px-3.5 py-1.5 border-r border-slate-200 text-slate-800">
-                            ความหนาแผ่นโลหะ &amp; จำนวนครีบ (Burr)
+                            {L('ความหนาแผ่นโลหะ & จำนวนครีบ (Burr)', 'Sheet thickness & Burr count')}
                           </td>
                           <td className="px-3.5 py-1.5 text-slate-700 leading-snug">
-                            ควบคุมแรงกดปั๊มและนับความถี่จุดบกพร่อง
+                            {L('ควบคุมแรงกดปั๊มและนับความถี่จุดบกพร่อง', 'Control press force and count defect frequency')}
                           </td>
                         </tr>
                         <tr className="hover:bg-slate-50 transition-colors">
@@ -743,10 +751,10 @@ export const ScreenStage: React.FC<Props> = ({ screen, moduleData }) => {
                             4. Electronics / Assembly
                           </td>
                           <td className="px-3.5 py-1.5 border-r border-slate-200 text-slate-800">
-                            แรงบิดขันสกรู (Torque)
+                            {L('แรงบิดขันสกรู (Torque)', 'Screw Torque')}
                           </td>
                           <td className="px-3.5 py-1.5 text-slate-700 leading-snug">
-                            คุมค่าเฉลี่ยแรงบิดและจัดอันดับ Defect ด้วย Pareto
+                            {L('คุมค่าเฉลี่ยแรงบิดและจัดอันดับ Defect ด้วย Pareto', 'Control mean torque and rank defects with Pareto')}
                           </td>
                         </tr>
                       </tbody>
@@ -774,7 +782,7 @@ export const ScreenStage: React.FC<Props> = ({ screen, moduleData }) => {
                       </span>
                     </div>
                     <p className="text-base sm:text-lg font-bold text-slate-900 leading-snug">
-                      ทุกงานในโรงงานคือกระบวนการที่เชื่อมโยงกัน{' '}
+                      {L('ทุกงานในโรงงานคือกระบวนการที่เชื่อมโยงกัน', 'All work in the factory is a linked process')}{' '}
                       <span className="font-mono text-sm sm:text-base font-semibold text-sky-700 whitespace-nowrap bg-sky-100/70 px-2 py-0.5 rounded-md border border-sky-300/60">
                         Input → Process → Output
                       </span>
@@ -792,9 +800,9 @@ export const ScreenStage: React.FC<Props> = ({ screen, moduleData }) => {
                       </span>
                     </div>
                     <p className="text-base sm:text-lg font-bold text-slate-900 leading-snug">
-                      ทุกกระบวนการมีความแปรปรวนอยู่เสมอ{' '}
+                      {L('ทุกกระบวนการมีความแปรปรวนอยู่เสมอ', 'Variation exists in every process')}{' '}
                       <span className="font-mono text-sm sm:text-base font-semibold text-indigo-700 whitespace-nowrap bg-indigo-100/70 px-2 py-0.5 rounded-md border border-indigo-300/60">
-                        (เสถียร ≠ เท่ากันทุกชิ้น)
+                        {L('(เสถียร ≠ เท่ากันทุกชิ้น)', '(Stable ≠ Identical)')}
                       </span>
                     </p>
                   </div>
@@ -810,7 +818,10 @@ export const ScreenStage: React.FC<Props> = ({ screen, moduleData }) => {
                       </span>
                     </div>
                     <p className="text-base sm:text-lg font-bold text-slate-900 leading-snug">
-                      การเข้าใจและลดความแปรปรวนอย่างถูกวิธีคือกุญแจของความสำเร็จ
+                      {L(
+                        'การเข้าใจและลดความแปรปรวนอย่างถูกวิธีคือกุญแจของความสำเร็จ',
+                        'Understanding and properly reducing variation is the key to success'
+                      )}
                     </p>
                   </div>
                 </div>
@@ -822,16 +833,16 @@ export const ScreenStage: React.FC<Props> = ({ screen, moduleData }) => {
                       <thead>
                         <tr className="border-b border-slate-300 bg-white text-slate-900">
                           <th className="w-[23%] px-4 py-3 border-r border-slate-300 text-sm sm:text-base font-extrabold text-slate-900">
-                            ประเภทความแปรปรวน
+                            {L('ประเภทความแปรปรวน', 'Variation Type')}
                           </th>
                           <th className="w-[27%] px-4 py-3 border-r border-slate-300 text-sm sm:text-base font-extrabold text-amber-700">
-                            สาเหตุ (Causes)
+                            {L('สาเหตุ (Causes)', 'Causes')}
                           </th>
                           <th className="w-[25%] px-4 py-3 border-r border-slate-300 text-sm sm:text-base font-extrabold text-sky-700">
-                            พฤติกรรมของกระบวนการ
+                            {L('พฤติกรรมของกระบวนการ', 'Process Behavior')}
                           </th>
                           <th className="w-[25%] px-4 py-3 text-sm sm:text-base font-extrabold text-emerald-700">
-                            การจัดการที่ถูกต้อง
+                            {L('การจัดการที่ถูกต้อง', 'Proper Action')}
                           </th>
                         </tr>
                       </thead>
@@ -843,26 +854,31 @@ export const ScreenStage: React.FC<Props> = ({ screen, moduleData }) => {
                               Normal Variation
                             </div>
                             <div className="text-xs text-slate-500 font-medium">
-                              (Common Cause / ผันแปรปกติ)
+                              {L('(Common Cause / ผันแปรปกติ)', '(Common Cause)')}
                             </div>
                           </td>
                           <td className="px-4 py-3.5 border-r border-slate-200 text-slate-700 leading-relaxed">
-                            สภาพแวดล้อม, การสั่นสะเทือนตามธรรมชาติของเครื่องจักร
+                            {L(
+                              'สภาพแวดล้อม, การสั่นสะเทือนตามธรรมชาติของเครื่องจักร',
+                              'Ambient conditions, natural machine vibration'
+                            )}
                           </td>
                           <td className="px-4 py-3.5 border-r border-slate-200 leading-relaxed">
                             <span className="inline-block rounded-md bg-emerald-100 px-2 py-0.5 text-xs sm:text-sm font-bold text-emerald-800 border border-emerald-300 mb-1">
                               In Control
                             </span>
                             <div className="text-slate-700 text-xs sm:text-sm">
-                              แกว่งตัวสม่ำเสมอในขอบเขตปกติ
+                              {L('แกว่งตัวสม่ำเสมอในขอบเขตปกติ', 'Consistent fluctuation within normal limits')}
                             </div>
                           </td>
                           <td className="px-4 py-3.5 bg-amber-50/30 leading-relaxed">
                             <div className="font-bold text-rose-700 text-sm sm:text-base">
-                              ห้ามปรับตั้งเครื่องมั่ว
+                              {L('ห้ามปรับตั้งเครื่องมั่ว', 'Do not over-adjust')}
                             </div>
                             <div className="text-xs sm:text-sm text-slate-600 mt-0.5 font-medium">
-                              (ห้าม <strong className="text-rose-800">Tampering</strong> จะยิ่งทำให้เครื่องแกว่งหนักขึ้น)
+                              {L('(ห้าม ', '(Avoid ')}
+                              <strong className="text-rose-800">Tampering</strong>
+                              {L(' จะยิ่งทำให้เครื่องแกว่งหนักขึ้น)', ' — it increases variation)')}
                             </div>
                           </td>
                         </tr>
@@ -874,26 +890,29 @@ export const ScreenStage: React.FC<Props> = ({ screen, moduleData }) => {
                               Abnormal Variation
                             </div>
                             <div className="text-xs text-slate-500 font-medium">
-                              (Special Cause / ผิดปกติ)
+                              {L('(Special Cause / ผิดปกติ)', '(Special Cause)')}
                             </div>
                           </td>
                           <td className="px-4 py-3.5 border-r border-slate-200 text-slate-700 leading-relaxed">
-                            มีดกลึงสึกหรอหรือแตกหัก (Tool wear / breakage), วัตถุดิบผิดสเปก, ช่างตั้งค่าผิด
+                            {L(
+                              'มีดกลึงสึกหรอหรือแตกหัก (Tool wear / breakage), วัตถุดิบผิดสเปก, ช่างตั้งค่าผิด',
+                              'Tool wear / breakage, off-spec raw material, incorrect setup'
+                            )}
                           </td>
                           <td className="px-4 py-3.5 border-r border-slate-200 leading-relaxed">
                             <span className="inline-block rounded-md bg-rose-100 px-2 py-0.5 text-xs sm:text-sm font-bold text-rose-800 border border-rose-300 mb-1">
                               Out of Control
                             </span>
                             <div className="text-slate-700 text-xs sm:text-sm">
-                              หลุดเส้นควบคุม หรือเกิดแนวโน้มผิดปกติ
+                              {L('หลุดเส้นควบคุม หรือเกิดแนวโน้มผิดปกติ', 'Points outside control limits or abnormal trends')}
                             </div>
                           </td>
                           <td className="px-4 py-3.5 bg-sky-50/30 leading-relaxed">
                             <div className="font-bold text-sky-900 text-sm sm:text-base">
-                              หยุดเครื่องและค้นหาสาเหตุรากเหง้า
+                              {L('หยุดเครื่องและค้นหาสาเหตุรากเหง้า', 'Stop and investigate')}
                             </div>
                             <div className="text-xs sm:text-sm text-slate-600 mt-0.5 font-medium">
-                              (<strong className="text-sky-950">Root Cause</strong>) ทันทีเพื่อขจัดต้นตอ
+                              (<strong className="text-sky-950">Root Cause</strong>) {L('ทันทีเพื่อขจัดต้นตอ', 'immediately to eliminate the source')}
                             </div>
                           </td>
                         </tr>
@@ -2164,5 +2183,6 @@ export const ScreenStage: React.FC<Props> = ({ screen, moduleData }) => {
       )}
       </div>
 </div>
+    </LanguageProvider>
   );
 };
