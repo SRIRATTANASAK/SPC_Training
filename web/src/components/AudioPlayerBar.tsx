@@ -730,8 +730,10 @@ export const AudioPlayerBar: React.FC<MasterAudioPlayerBarProps> = ({
     clearSavedPosition(positionKeyRef.current);
     clearEndedTimer();
     if (autoPlay && onEndedRef.current) {
+      const endedScreenId = activeScreenRef.current;
       endedTimerRef.current = window.setTimeout(() => {
         endedTimerRef.current = null;
+        if (!window.location.pathname.includes(endedScreenId)) return;
         onEndedRef.current?.();
       }, 600);
     }
@@ -776,6 +778,7 @@ export const AudioPlayerBar: React.FC<MasterAudioPlayerBarProps> = ({
             onTimeUpdate?.(t, dur);
           }}
           onPlay={() => {
+            clearEndedTimer();
             setPlaying(true);
             setAutoplayBlocked(false);
             onPlayStateChange?.(true);
@@ -971,7 +974,7 @@ export const AudioPlayerBar: React.FC<MasterAudioPlayerBarProps> = ({
           <button
             type="button"
             onClick={handleAutoPlayToggle}
-            title="เล่นเสียงต่อเนื่อง / ไม่เปลี่ยนหน้าให้"
+            title="เปิด: เสียงจบแล้วไปหน้าถัดไปเอง (ยกเว้นหน้ากิจกรรม) · ปิด: ไม่เปลี่ยนหน้าให้"
             className={`flex h-6 items-center gap-1 rounded border px-2 text-[11px] font-bold shrink-0 transition ${
               autoPlay
                 ? 'border-emerald-500 bg-emerald-50 text-emerald-700'

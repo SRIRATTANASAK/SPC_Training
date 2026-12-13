@@ -88,6 +88,7 @@ const PAUSE_AUTO_ADVANCE_SCREENS = new Set([
   'M1L1-S06', // KC-M1-L1
   'M1L2-S04', // Workshop 1
   'M1L2-S06', // KC-M1-L2
+  'M1L3-S02', // Median screen + Outlier lab (InteractiveRouter)
   'M1L3-S06', // Simulator & Match Game Workshop
   'M1L3-S07', // KC-M1-L3
   'M1L4-S07', // Workshop 2
@@ -315,14 +316,6 @@ export const ScreenStage: React.FC<Props> = ({ screen, moduleData }) => {
     [screen.assetIds]
   );
   const hasInteractive = INTERACTIVE_SCREENS.has(screen.screenId);
-  const isActivityScreen = useMemo(
-    () =>
-      hasInteractive ||
-      PAUSE_AUTO_ADVANCE_SCREENS.has(screen.screenId) ||
-      screen.screenId === 'M1L1-S02' ||
-      (screen.assetIds && screen.assetIds.includes('AST-M1-002')),
-    [screen.screenId, hasInteractive, screen.assetIds]
-  );
   const autoAdvanceBlocked = hasInteractive || PAUSE_AUTO_ADVANCE_SCREENS.has(screen.screenId);
 
   // Build sub-slides so every view fits comfortably on a single viewport without vertical scrolling
@@ -528,7 +521,7 @@ export const ScreenStage: React.FC<Props> = ({ screen, moduleData }) => {
       <AudioPlayerBar
         voiceover={screen.voiceover}
         screenId={screen.screenId}
-        isQuizOrWorkshop={isActivityScreen}
+        isQuizOrWorkshop={autoAdvanceBlocked}
         previewDuration={
           screen.scenes?.length
             ? screen.scenes.reduce((max, s) => Math.max(max, s.at + s.duration), 0)
