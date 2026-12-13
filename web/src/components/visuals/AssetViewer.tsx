@@ -564,7 +564,7 @@ export const AssetViewer: React.FC<Props> = ({ assetIds, screenId, step }) => {
 
         if (MODULE8_VISUAL_MAP[id]) {
           const { Component, caption } = MODULE8_VISUAL_MAP[id];
-          return <Component key={id} caption={caption} step={step} />;
+          return <Component key={id} caption={uiT(caption)} step={step} />;
         }
         if (MODULE9_VISUAL_MAP[id]) {
           const { Component, caption } = MODULE9_VISUAL_MAP[id];

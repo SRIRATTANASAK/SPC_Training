@@ -9,6 +9,7 @@ import { FaultTreeSvg } from './kit/FaultTree';
 import { IndexScale } from './kit/IndexScale';
 import { VarianceSplit } from './kit/VarianceSplit';
 import type { VisualProps } from './Module5Visuals';
+import { uiT } from '../../lib/uiI18n';
 
 // ===========================================================================
 // Module 8 static visuals (M8-VISUALS-2026-12-05, V1–V18), step-ready.
@@ -262,7 +263,7 @@ export const AstM8001Hero: React.FC<VisualProps> = ({ caption, step }) => {
           render={(w) => {
             const sx = (i: number) => 14 + (i / (pts.length - 1)) * (w - 90);
             return (
-              <SvgShell w={w} h={84} title="กราฟหน้าไลน์มีจุดหลุดเกินเส้นควบคุมบน เป็นสัญญาณให้เริ่มแก้ปัญหา">
+              <SvgShell w={w} h={84} title={uiT('กราฟหน้าไลน์มีจุดหลุดเกินเส้นควบคุมบน เป็นสัญญาณให้เริ่มแก้ปัญหา')}>
                 <line x1={8} x2={w - 70} y1={30} y2={30} stroke="#e11d48" strokeDasharray="5 3" strokeWidth="1.5" />
                 <text x={w - 64} y={34} fontSize={FONT} fontWeight={700} fill="#be123c">
                   UCL
@@ -273,10 +274,10 @@ export const AstM8001Hero: React.FC<VisualProps> = ({ caption, step }) => {
                   <circle key={i} cx={sx(i)} cy={p + 4} r={i === pts.length - 1 ? 5 : 2.8} fill={i === pts.length - 1 ? '#e11d48' : '#0369a1'} stroke="#fff" />
                 ))}
                 <text x={sx(pts.length - 1) - 8} y={14} textAnchor="end" fontSize={FONT} fontWeight={700} fill="#be123c">
-                  สัญญาณ OOC
+                  {uiT('สัญญาณ OOC')}
                 </text>
                 <text x={8} y={78} fontSize={FONT} fill="#475569">
-                  Control Chart หน้าไลน์
+                  {uiT('Control Chart หน้าไลน์')}
                 </text>
               </SvgShell>
             );
@@ -285,7 +286,7 @@ export const AstM8001Hero: React.FC<VisualProps> = ({ caption, step }) => {
       )}
       {show(2) && (
         <div data-escalate="" className="text-center text-sm font-bold text-slate-700">
-          <span aria-hidden="true">↓ </span>Escalate ถึงวิศวกร: ต้องหาต้นตอ ไม่ใช่แค่ปิดเสียงเตือน
+          <span aria-hidden="true">↓ </span>{uiT('Escalate ถึงวิศวกร: ต้องหาต้นตอ ไม่ใช่แค่ปิดเสียงเตือน')}
         </div>
       )}
       {show(3) && (
@@ -311,8 +312,8 @@ export const V2_GATES = [
   { name: 'Gate 5 — Corrective Action, Verification & Closure', act: 'แก้ต้นตอ + Poka-Yoke + Confirmation Run บน SPC + อัปเดต PFMEA / Control Plan' },
 ];
 export const AstM8002OcapGates: React.FC<VisualProps> = ({ caption, step }) => (
-  <SvgFigure caption={caption} teachingData={false} stepCount={5} notes={<p>โครง 5 ประตูเป็นรูปแบบของหลักสูตร อ้างแนวคิดแผนปฏิบัติเมื่อหลุดการควบคุมของ JEDEC JESD557C §5.4</p>}>
-    <A11yTitle title="แผนผัง OCAP 5 ประตู ตรวจจับ กักกัน ทวนข้อมูลและเครื่องวัด สืบต้นตอ แก้ไขและปิดงาน" />
+  <SvgFigure caption={caption} teachingData={false} stepCount={5} notes={<p>{uiT('โครง 5 ประตูเป็นรูปแบบของหลักสูตร อ้างแนวคิดแผนปฏิบัติเมื่อหลุดการควบคุมของ JEDEC JESD557C §5.4')}</p>}>
+    <A11yTitle title={uiT('แผนผัง OCAP 5 ประตู ตรวจจับ กักกัน ทวนข้อมูลและเครื่องวัด สืบต้นตอ แก้ไขและปิดงาน')} />
     <ol className="space-y-1">
       {V2_GATES.map(
         (g, i) =>
@@ -325,7 +326,7 @@ export const AstM8002OcapGates: React.FC<VisualProps> = ({ caption, step }) => (
               )}
               <div className="rounded-lg border-2 border-sky-400 bg-sky-50 px-3 py-1 text-sky-950">
                 <div className="text-sm font-bold">{g.name}</div>
-                <div className="text-xs leading-snug sm:text-sm">{g.act}</div>
+                <div className="text-xs leading-snug sm:text-sm">{uiT(g.act)}</div>
               </div>
             </li>
           ),
@@ -340,24 +341,24 @@ export const AstM8003VerifyFirst: React.FC<VisualProps> = ({ caption, step }) =>
   const show = (k: number) => step === undefined || step >= k;
   return (
     <SvgFigure caption={caption} teachingData={false} stepCount={2}>
-      <A11yTitle title="เทียบการหมุนออฟเซตทันทีซึ่งผิด กับขั้นตอน OCAP หยุด กักกันย้อนหลัง วัดซ้ำ และดูบันทึกเหตุการณ์" />
+      <A11yTitle title={uiT('เทียบการหมุนออฟเซตทันทีซึ่งผิด กับขั้นตอน OCAP หยุด กักกันย้อนหลัง วัดซ้ำ และดูบันทึกเหตุการณ์')} />
       <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
         {show(1) && (
           <div data-panel="wrong" className="rounded-lg border-2 border-rose-400 bg-slate-100 px-3 py-1.5 text-slate-800">
             <div className="mb-1 flex items-center justify-between gap-2">
-              <span className="text-sm font-bold">หมุน Offset ทันที</span>
-              <span className="rounded bg-rose-600 px-1.5 text-sm font-bold text-white">ผิด ✕</span>
+              <span className="text-sm font-bold">{uiT('หมุน Offset ทันที')}</span>
+              <span className="rounded bg-rose-600 px-1.5 text-sm font-bold text-white">{uiT('ผิด ✕')}</span>
             </div>
-            <div className="text-xs leading-snug sm:text-sm">เห็นจุดเกิน UCL → หมุน Tool Offset โดยไม่เช็กอะไร</div>
-            <div className="mt-1 text-xs font-bold leading-snug text-rose-800 sm:text-sm">ถ้าเหตุคือคีย์ผิดหรือแคลมป์หลวม → ทั้ง Mean และ Range พังหนักขึ้น (Tampering)</div>
+            <div className="text-xs leading-snug sm:text-sm">{uiT('เห็นจุดเกิน UCL → หมุน Tool Offset โดยไม่เช็กอะไร')}</div>
+            <div className="mt-1 text-xs font-bold leading-snug text-rose-800 sm:text-sm">{uiT('ถ้าเหตุคือคีย์ผิดหรือแคลมป์หลวม → ทั้ง Mean และ Range พังหนักขึ้น (Tampering)')}</div>
           </div>
         )}
         {show(2) && (
           <div data-panel="ocap" className="rounded-lg border-2 border-emerald-500 bg-emerald-50 px-3 py-1.5 text-emerald-950">
-            <div className="mb-1 text-sm font-bold">✓ ทำตาม OCAP ก่อนปรับเครื่อง</div>
+            <div className="mb-1 text-sm font-bold">{uiT('✓ ทำตาม OCAP ก่อนปรับเครื่อง')}</div>
             <ol className="list-decimal space-y-0.5 pl-5 text-xs leading-snug sm:text-sm">
               {V3_OCAP.map((s) => (
-                <li key={s}>{s}</li>
+                <li key={s}>{uiT(s)}</li>
               ))}
             </ol>
           </div>
@@ -377,7 +378,7 @@ export const V4_SIGNATURES = [
 ];
 export const AstM8004Signatures: React.FC<VisualProps> = ({ caption, step }) => (
   <SvgFigure caption={caption} teachingData={false} stepCount={5}>
-    <A11yTitle title="ลายเซ็นบนกราฟควบคุม 5 แบบ และจุดตรวจแรกของแต่ละแบบ" />
+    <A11yTitle title={uiT('ลายเซ็นบนกราฟควบคุม 5 แบบ และจุดตรวจแรกของแต่ละแบบ')} />
     <ul className="space-y-1">
       {V4_SIGNATURES.map(
         (s, i) =>
@@ -388,10 +389,10 @@ export const AstM8004Signatures: React.FC<VisualProps> = ({ caption, step }) => 
                 <polyline points={s.shape.map((v, k) => `${4 + k * 10.5},${v}`).join(' ')} fill="none" stroke="#0369a1" strokeWidth="2.5" />
               </svg>
               <div className="min-w-0">
-                <div className="text-sm font-bold text-slate-900">{s.name}</div>
+                <div className="text-sm font-bold text-slate-900">{uiT(s.name)}</div>
                 <div className={`text-xs leading-snug sm:text-sm ${s.stop ? 'font-bold text-rose-800' : 'text-slate-700'}`}>
                   <span aria-hidden="true">→ </span>
-                  {s.first}
+                  {uiT(s.first)}
                 </div>
               </div>
             </li>
@@ -427,7 +428,7 @@ export const AstM8005ToolsRing: React.FC<VisualProps> = ({ caption, step }) => {
             return { x1: x1 + ux * d1, y1: y1 + uy * d1, x2: x2 - ux * d2, y2: y2 - uy * d2 };
           };
           return (
-            <SvgShell w={w} h={cy + ry + bh / 2 + 34} title="กราฟควบคุมอยู่ตรงกลาง ล้อมด้วยเครื่องมือ 6 อย่าง เช็กชีต แยกชั้น พาเรโต ฮิสโตแกรม ก้างปลา และสแคตเตอร์ แล้วย้อนกลับมายืนยันบนกราฟควบคุม">
+            <SvgShell w={w} h={cy + ry + bh / 2 + 34} title={uiT('กราฟควบคุมอยู่ตรงกลาง ล้อมด้วยเครื่องมือ 6 อย่าง เช็กชีต แยกชั้น พาเรโต ฮิสโตแกรม ก้างปลา และสแคตเตอร์ แล้วย้อนกลับมายืนยันบนกราฟควบคุม')}>
               <defs>
                 <marker id={`m8r-${w}`} markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
                   <path d="M0,0 L8,4 L0,8 z" fill="#0369a1" />
@@ -443,7 +444,7 @@ export const AstM8005ToolsRing: React.FC<VisualProps> = ({ caption, step }) => {
                     7. Control Chart
                   </text>
                   <text x={cx} y={cy + 13} textAnchor="middle" fontSize={FONT} fill="#bae6fd">
-                    บอก "เมื่อไร"
+                    {uiT('บอก "เมื่อไร"')}
                   </text>
                 </g>
               )}
@@ -467,7 +468,7 @@ export const AstM8005ToolsRing: React.FC<VisualProps> = ({ caption, step }) => {
                 <g data-return="">
                   <line {...cut(pos[5].x, pos[5].y, cx, cy, 24, 30)} stroke="#059669" strokeWidth="2.2" markerEnd={`url(#m8g-${w})`} />
                   <text x={cx} y={cy + ry + bh / 2 + 26} textAnchor="middle" fontSize={FONT} fontWeight={700} fill="#047857">
-                    ย้อนกลับมายืนยันผลบน Control Chart
+                    {uiT('ย้อนกลับมายืนยันผลบน Control Chart')}
                   </text>
                 </g>
               )}
@@ -551,19 +552,19 @@ export const AstM8006DualPareto: React.FC<VisualProps> = ({ caption, step }) => 
       stepCount={3}
       notes={
         <p>
-          จาก CSV Workshop Module 8 · ตัวแรก (DEF-01 Bore Oversize) = {p.topCountPct.toFixed(1)}% ของจำนวน แต่ {p.topCostPct.toFixed(1)}% ของต้นทุน · 2 กราฟคนละแกน · เส้น 80% และหลัก 80/20 = ค่าประมาณเพื่อการสอน
+          {uiT('จาก CSV Workshop Module 8 · ตัวแรก (DEF-01 Bore Oversize) = {0}% ของจำนวน แต่ {1}% ของต้นทุน · 2 กราฟคนละแกน · เส้น 80% และหลัก 80/20 = ค่าประมาณเพื่อการสอน', p.topCountPct.toFixed(1), p.topCostPct.toFixed(1))}
         </p>
       }
     >
       {show(1) && (
         <div data-strat="" className="rounded-lg border-2 border-amber-400 bg-amber-50 px-3 py-1.5 text-amber-950">
-          <div className="text-sm font-bold">Stratification จาก case-study (CSV Workshop Module 8)</div>
+          <div className="text-sm font-bold">{uiT('Stratification จาก case-study (CSV Workshop Module 8)')}</div>
           <div className="mt-1 grid grid-cols-2 gap-1.5 text-xs sm:text-sm">
             <div className="rounded bg-white px-2 py-1">
-              <b>FIX-B</b>: {n.oocFixB} จาก {n.ooc.length} กลุ่มที่ OOC
+              <b>FIX-B</b>: {n.oocFixB} {uiT('จาก {0} กลุ่มที่ OOC', n.ooc.length)}
             </div>
             <div className="rounded bg-white px-2 py-1">
-              <b>FIX-A</b>: {n.oocFixA} OOC จาก {n.fixA.length} กลุ่ม
+              <b>FIX-A</b>: {uiT('{0} OOC จาก {1} กลุ่ม', n.oocFixA, n.fixA.length)}
             </div>
           </div>
         </div>
@@ -574,8 +575,8 @@ export const AstM8006DualPareto: React.FC<VisualProps> = ({ caption, step }) => 
           render={(w) => (
             <ParetoSvg
               w={w}
-              title={`พาเรโตตามจำนวนชิ้นเสีย รวม ${p.totalCount} ชิ้น ตัวแรก ${p.topCountPct.toFixed(1)} เปอร์เซ็นต์`}
-              head={`Pareto ① จำนวนชิ้นเสีย (รวม ${p.totalCount} ชิ้น)`}
+              title={uiT('พาเรโตตามจำนวนชิ้นเสีย รวม {0} ชิ้น ตัวแรก {1} เปอร์เซ็นต์', p.totalCount, p.topCountPct.toFixed(1))}
+              head={uiT('Pareto ① จำนวนชิ้นเสีย (รวม {0} ชิ้น)', p.totalCount)}
               rows={p.byCount.map((r) => ({ code: r.code, value: r.count }))}
               fmt={fmtInt}
               topPct={p.topCountPct}
@@ -590,8 +591,8 @@ export const AstM8006DualPareto: React.FC<VisualProps> = ({ caption, step }) => 
           render={(w) => (
             <ParetoSvg
               w={w}
-              title={`พาเรโตตามต้นทุนความสูญเสีย รวม ${fmtInt(p.totalCost)} บาท ตัวแรก ${p.topCostPct.toFixed(1)} เปอร์เซ็นต์`}
-              head={`Pareto ② ต้นทุน COPQ (รวม ${fmtInt(p.totalCost)} THB)`}
+              title={uiT('พาเรโตตามต้นทุนความสูญเสีย รวม {0} บาท ตัวแรก {1} เปอร์เซ็นต์', fmtInt(p.totalCost), p.topCostPct.toFixed(1))}
+              head={uiT('Pareto ② ต้นทุน COPQ (รวม {0} THB)', fmtInt(p.totalCost))}
               rows={p.byCost.map((r) => ({ code: r.code, value: r.cost }))}
               fmt={(v) => (v >= 1000 ? `${(v / 1000).toFixed(1)}k` : String(v))}
               topPct={p.topCostPct}
@@ -622,7 +623,7 @@ export const AstM8007HistFishbone: React.FC<VisualProps> = ({ caption, step }) =
       stepCount={3}
       notes={
         <p>
-          ทุกค่าดิบจาก CSV (24 กลุ่ม × 5) แยกตาม Fixture · bin 0.005 mm · FIX-A {f3(H.minA)}–{f3(H.maxA)} · FIX-B {f3(H.minB)}–{f3(H.maxB)} (เกิน USL {H.overUslB} ค่า)
+          {uiT('ทุกค่าดิบจาก CSV (24 กลุ่ม × 5) แยกตาม Fixture · bin 0.005 mm · FIX-A {0}–{1} · FIX-B {2}–{3} (เกิน USL {4} ค่า)', f3(H.minA), f3(H.maxA), f3(H.minB), f3(H.maxB), H.overUslB)}
         </p>
       }
     >
@@ -639,9 +640,9 @@ export const AstM8007HistFishbone: React.FC<VisualProps> = ({ caption, step }) =
             const sy = (c: number) => top + plotH - (c / maxC) * plotH;
             const ticks = [0, 4, 8, 12].filter((k) => k <= H.nb);
             return (
-              <SvgShell w={w} h={top + plotH + 26} title="ฮิสโตแกรมค่าดิบจาก CSV แยกฟิกซ์เจอร์ เอ และบี ทับกัน ช่วงละ 0.005 มิลลิเมตร พร้อมเส้น USL" data={{ chart: 'hist', bins: H.nb, a: JSON.stringify(H.A), b: JSON.stringify(H.B) }}>
+              <SvgShell w={w} h={top + plotH + 26} title={uiT('ฮิสโตแกรมค่าดิบจาก CSV แยกฟิกซ์เจอร์ เอ และบี ทับกัน ช่วงละ 0.005 มิลลิเมตร พร้อมเส้น USL')} data={{ chart: 'hist', bins: H.nb, a: JSON.stringify(H.A), b: JSON.stringify(H.B) }}>
                 <text x={PAD} y={14} fontSize={FONT} fontWeight={700} fill="#0f172a">
-                  Histogram Bore ID (mm) แยก Fixture
+                  {uiT('Histogram Bore ID (mm) แยก Fixture')}
                 </text>
                 <rect x={PAD} y={22} width={10} height={10} fill="#0ea5e9" fillOpacity="0.55" stroke="#0369a1" />
                 <text x={PAD + 14} y={31} fontSize={FONT} fill="#0c4a6e">
@@ -666,7 +667,7 @@ export const AstM8007HistFishbone: React.FC<VisualProps> = ({ caption, step }) =
                       USL {USL.toFixed(3)}
                     </text>
                     <text x={sx(USL) - 4} y={top + 26} textAnchor="end" fontSize={FONT} fontWeight={700} fill="#be123c">
-                      FIX-B เกิน {H.overUslB} ค่า →
+                      {uiT('FIX-B เกิน {0} ค่า →', H.overUslB)}
                     </text>
                   </g>
                 )}
@@ -684,9 +685,9 @@ export const AstM8007HistFishbone: React.FC<VisualProps> = ({ caption, step }) =
             const y0 = 30;
             const spineEnd = y0 + 3 * rowH + 6;
             return (
-              <SvgShell w={w} h={spineEnd + 40} title="ก้างปลา 6 หมวด เครื่องจักร วัตถุดิบ วิธีการ คน การวัด และสภาพแวดล้อม ชี้ไปที่ปัญหารูเจาะโต">
+              <SvgShell w={w} h={spineEnd + 40} title={uiT('ก้างปลา 6 หมวด เครื่องจักร วัตถุดิบ วิธีการ คน การวัด และสภาพแวดล้อม ชี้ไปที่ปัญหารูเจาะโต')}>
                 <text x={6} y={14} fontSize={FONT} fontWeight={700} fill="#0f172a">
-                  Fishbone 6 หมวด (4M1E + Measurement)
+                  {uiT('Fishbone 6 หมวด (4M1E + Measurement)')}
                 </text>
                 <line x1={cx} x2={cx} y1={y0} y2={spineEnd} stroke="#334155" strokeWidth="3" />
                 {V7_BONES.map((b, i) => {
@@ -705,7 +706,7 @@ export const AstM8007HistFishbone: React.FC<VisualProps> = ({ caption, step }) =
                       ))}
                       {b.extra && (
                         <text x={tx} y={y + 14} textAnchor={L ? 'end' : 'start'} fontSize={FONT} fontWeight={700} fill="#6d28d9">
-                          {b.extra}
+                          {uiT(b.extra)}
                         </text>
                       )}
                     </g>
@@ -713,7 +714,7 @@ export const AstM8007HistFishbone: React.FC<VisualProps> = ({ caption, step }) =
                 })}
                 <rect x={cx - 90} y={spineEnd} width={180} height={34} rx={6} fill="#fee2e2" stroke="#e11d48" strokeWidth="1.5" />
                 <text x={cx} y={spineEnd + 21} textAnchor="middle" fontSize={FONT} fontWeight={700} fill="#881337">
-                  ผล: Bore ID โตเกิน Spec
+                  {uiT('ผล: Bore ID โตเกิน Spec')}
                 </text>
               </SvgShell>
             );
@@ -776,7 +777,7 @@ const ScatterSvg: React.FC<{ w: number; title: string; head: string; xs: number[
         {xLabel}
       </text>
       <text x={PAD_L} y={top + plotH + 32} fontSize={FONT} fill="#475569">
-        Y = X̄ ราย subgroup (mm)
+        {uiT('Y = X̄ ราย subgroup (mm)')}
       </text>
     </SvgShell>
   );
@@ -790,7 +791,7 @@ export const AstM8008Scatter: React.FC<VisualProps> = ({ caption, step }) => {
     <SvgFigure
       caption={caption}
       stepCount={3}
-      notes={<p>เกณฑ์ประมาณการที่ใช้สอน: |r| ≥ 0.80 สัมพันธ์เชิงเส้นแรง · |r| &lt; 0.30 ไม่สัมพันธ์เชิงเส้น · 24 จุด = 24 subgroup จาก CSV</p>}
+      notes={<p>{uiT('เกณฑ์ประมาณการที่ใช้สอน: |r| ≥ 0.80 สัมพันธ์เชิงเส้นแรง · |r| < 0.30 ไม่สัมพันธ์เชิงเส้น · 24 จุด = 24 subgroup จาก CSV')}</p>}
     >
       {show(1) && (
         <ResponsiveSvg
@@ -798,7 +799,7 @@ export const AstM8008Scatter: React.FC<VisualProps> = ({ caption, step }) => {
           render={(w) => (
             <ScatterSvg
               w={w}
-              title="แรงดันแคลมป์เทียบเส้นผ่านศูนย์กลางรูเจาะ จุดเรียงเป็นเส้นลาดลง สัมพันธ์แรง"
+              title={uiT('แรงดันแคลมป์เทียบเส้นผ่านศูนย์กลางรูเจาะ จุดเรียงเป็นเส้นลาดลง สัมพันธ์แรง')}
               head="Clamp Pressure vs Bore Diameter"
               xs={M8_CASE.map((r) => r.clamp)}
               ys={n.xbar}
@@ -817,7 +818,7 @@ export const AstM8008Scatter: React.FC<VisualProps> = ({ caption, step }) => {
           render={(w) => (
             <ScatterSvg
               w={w}
-              title="อุณหภูมิน้ำยาหล่อเย็นเทียบเส้นผ่านศูนย์กลางรูเจาะ จุดกระจายเป็นเมฆ ไม่สัมพันธ์"
+              title={uiT('อุณหภูมิน้ำยาหล่อเย็นเทียบเส้นผ่านศูนย์กลางรูเจาะ จุดกระจายเป็นเมฆ ไม่สัมพันธ์')}
               head="Coolant Temp vs Bore Diameter"
               xs={M8_CASE.map((r) => r.coolant)}
               ys={n.xbar}
@@ -832,7 +833,7 @@ export const AstM8008Scatter: React.FC<VisualProps> = ({ caption, step }) => {
       )}
       {show(3) && (
         <div data-causation="" className="rounded-lg border-2 border-violet-500 bg-violet-50 px-3 py-1.5 text-sm text-violet-950">
-          <b>Correlation ≠ Causation</b> — ทดสอบปรับ X จริง แล้วพิสูจน์ผลบน Control Chart
+          <b>Correlation ≠ Causation</b> {uiT('— ทดสอบปรับ X จริง แล้วพิสูจน์ผลบน Control Chart')}
         </div>
       )}
     </SvgFigure>
@@ -847,8 +848,8 @@ export const V9_LEVELS = [
 ];
 export const AstM8009Iceberg: React.FC<VisualProps> = ({ caption, step }) => (
   <SvgFigure caption={caption} teachingData={false} stepCount={3}>
-    <A11yTitle title="ภูเขาน้ำแข็งสามระดับ อาการเหนือน้ำ ต้นเหตุทางเทคนิคและต้นเหตุเชิงระบบใต้น้ำ" />
-    <Iceberg levels={V9_LEVELS} step={step} />
+    <A11yTitle title={uiT('ภูเขาน้ำแข็งสามระดับ อาการเหนือน้ำ ต้นเหตุทางเทคนิคและต้นเหตุเชิงระบบใต้น้ำ')} />
+    <Iceberg levels={V9_LEVELS.map((l) => ({ ...l, text: uiT(l.text), ...(l.fix ? { fix: uiT(l.fix) } : {}) }))} step={step} />
   </SvgFigure>
 );
 
@@ -861,12 +862,12 @@ export const V10_LEGS = [
 export const AstM8010ThreeLegWhy: React.FC<VisualProps> = ({ caption, step }) => {
   const show = (k: number) => step === undefined || step >= k;
   return (
-    <SvgFigure caption={caption} teachingData={false} stepCount={3} notes={<p>คำตอบในแต่ละขาเป็นตัวอย่างจากเคส FIX-B ของ Module 8 (บทที่ M8L3-S01 / S03)</p>}>
-      <A11yTitle title="ไฟว์วายสามขา เกิดได้อย่างไร ตรวจไม่เจอเพราะอะไร ระบบปล่อยผ่านเพราะอะไร และการทดสอบอ่านย้อนด้วยคำว่าดังนั้น" />
+    <SvgFigure caption={caption} teachingData={false} stepCount={3} notes={<p>{uiT('คำตอบในแต่ละขาเป็นตัวอย่างจากเคส FIX-B ของ Module 8 (บทที่ M8L3-S01 / S03)')}</p>}>
+      <A11yTitle title={uiT('ไฟว์วายสามขา เกิดได้อย่างไร ตรวจไม่เจอเพราะอะไร ระบบปล่อยผ่านเพราะอะไร และการทดสอบอ่านย้อนด้วยคำว่าดังนั้น')} />
       {show(1) && (
         <div data-banned="" className="flex flex-wrap items-center gap-2 rounded-lg border-2 border-rose-400 bg-slate-100 px-3 py-1 text-sm text-slate-800">
-          <span className="font-bold line-through decoration-rose-600 decoration-2">Operator สะเพร่า</span>
-          <span className="rounded bg-rose-600 px-1.5 font-bold text-white">ห้ามเป็นคำตอบสุดท้าย ✕</span>
+          <span className="font-bold line-through decoration-rose-600 decoration-2">{uiT('Operator สะเพร่า')}</span>
+          <span className="rounded bg-rose-600 px-1.5 font-bold text-white">{uiT('ห้ามเป็นคำตอบสุดท้าย ✕')}</span>
         </div>
       )}
       {show(2) && (
@@ -874,9 +875,9 @@ export const AstM8010ThreeLegWhy: React.FC<VisualProps> = ({ caption, step }) =>
           {V10_LEGS.map((l, i) => (
             <div key={l.leg} data-leg={i + 1} className="rounded-lg border-2 border-sky-400 bg-sky-50 px-3 py-1 text-sky-950">
               <div className="text-sm font-bold">
-                ขา {i + 1}: {l.leg} — {l.q}
+                {uiT('ขา {0}: {1} — {2}', i + 1, l.leg, uiT(l.q))}
               </div>
-              <div className="text-xs leading-snug sm:text-sm">{l.a}</div>
+              <div className="text-xs leading-snug sm:text-sm">{uiT(l.a)}</div>
             </div>
           ))}
         </div>
@@ -887,7 +888,7 @@ export const AstM8010ThreeLegWhy: React.FC<VisualProps> = ({ caption, step }) =>
             ↑
           </span>
           <div className="text-xs leading-snug sm:text-sm">
-            <b>Therefore Test:</b> อ่านย้อน Why 5 → Why 1 ด้วย "ดังนั้น… จึงเกิด…" — ถ้าเชื่อมเหตุผลไม่ได้ = ข้ามขั้นหรือเดา
+            <b>Therefore Test:</b> {uiT('อ่านย้อน Why 5 → Why 1 ด้วย "ดังนั้น… จึงเกิด…" — ถ้าเชื่อมเหตุผลไม่ได้ = ข้ามขั้นหรือเดา')}
           </div>
         </div>
       )}
@@ -907,17 +908,17 @@ export const AstM8011IsIsNotFta: React.FC<VisualProps> = ({ caption, step }) => 
   return (
     <SvgFigure caption={caption} teachingData={false} stepCount={3}>
       {show(1) && (
-        <div data-isnot="" role="img" aria-label="ตาราง ใช่ และ ไม่ใช่ สี่มิติ อะไร ที่ไหน เมื่อไร และขอบเขต" className="overflow-hidden rounded-lg border border-slate-300">
+        <div data-isnot="" role="img" aria-label={uiT('ตาราง ใช่ และ ไม่ใช่ สี่มิติ อะไร ที่ไหน เมื่อไร และขอบเขต')} className="overflow-hidden rounded-lg border border-slate-300">
           <div className="grid grid-cols-[4.2rem_1fr_1fr] bg-slate-100 text-xs font-bold text-slate-900 sm:text-sm">
-            <div className="px-2 py-1">มิติ</div>
-            <div className="px-2 py-1">IS (ใช่)</div>
-            <div className="px-2 py-1">IS NOT (ไม่ใช่)</div>
+            <div className="px-2 py-1">{uiT('มิติ')}</div>
+            <div className="px-2 py-1">{uiT('IS (ใช่)')}</div>
+            <div className="px-2 py-1">{uiT('IS NOT (ไม่ใช่)')}</div>
           </div>
           {V11_ROWS.map((r) => (
             <div key={r.dim} data-dim={r.dim} className="grid grid-cols-[4.2rem_1fr_1fr] border-t border-slate-200 text-xs leading-snug sm:text-sm">
               <div className="px-2 py-1 font-bold">{r.dim}</div>
-              <div className="min-w-0 bg-rose-50 px-2 py-1 text-rose-950">{r.is}</div>
-              <div className="min-w-0 bg-slate-50 px-2 py-1 text-slate-800">{r.not}</div>
+              <div className="min-w-0 bg-rose-50 px-2 py-1 text-rose-950">{uiT(r.is)}</div>
+              <div className="min-w-0 bg-slate-50 px-2 py-1 text-slate-800">{uiT(r.not)}</div>
             </div>
           ))}
         </div>
@@ -928,12 +929,12 @@ export const AstM8011IsIsNotFta: React.FC<VisualProps> = ({ caption, step }) => 
           render={(w) => (
             <FaultTreeSvg
               w={w}
-              title="ฟอลต์ทรี แอนด์เกต ของเสียหลุดถึงลูกค้าเมื่อแรงดันตก ไม่มีอินเตอร์ล็อก และไม่แยกฟิกซ์เจอร์บนกราฟ เกิดพร้อมกัน"
+              title={uiT('ฟอลต์ทรี แอนด์เกต ของเสียหลุดถึงลูกค้าเมื่อแรงดันตก ไม่มีอินเตอร์ล็อก และไม่แยกฟิกซ์เจอร์บนกราฟ เกิดพร้อมกัน')}
               head="FTA ① AND Gate"
               top="Bore Out-of-Spec Shipped"
               gate="AND"
-              gateNote="ต้องเกิดพร้อมกัน"
-              inputs={['Fixture B แรงดันตก', 'ไม่มี Interlock ตัดเครื่อง', 'ไม่แยก Fixture บน SPC Chart']}
+              gateNote={uiT('ต้องเกิดพร้อมกัน')}
+              inputs={[uiT('Fixture B แรงดันตก'), uiT('ไม่มี Interlock ตัดเครื่อง'), uiT('ไม่แยก Fixture บน SPC Chart')]}
             />
           )}
         />
@@ -944,11 +945,11 @@ export const AstM8011IsIsNotFta: React.FC<VisualProps> = ({ caption, step }) => 
           render={(w) => (
             <FaultTreeSvg
               w={w}
-              title="ฟอลต์ทรี ออร์เกต มีดสึก แคลมป์ลื่น หรือออฟเซตผิด อย่างใดอย่างหนึ่งก็ทำให้รูเจาะผิดขนาด"
+              title={uiT('ฟอลต์ทรี ออร์เกต มีดสึก แคลมป์ลื่น หรือออฟเซตผิด อย่างใดอย่างหนึ่งก็ทำให้รูเจาะผิดขนาด')}
               head="FTA ② OR Gate"
-              top="Bore ผิดขนาด"
+              top={uiT('Bore ผิดขนาด')}
               gate="OR"
-              gateNote="อย่างใดอย่างหนึ่ง"
+              gateNote={uiT('อย่างใดอย่างหนึ่ง')}
               inputs={['Tool Wear', 'Clamp Slip', 'Wrong Offset']}
             />
           )}
@@ -966,7 +967,7 @@ export const V12_LEVELS = [
 ];
 export const AstM8012PokaYoke: React.FC<VisualProps> = ({ caption, step }) => (
   <SvgFigure caption={caption} teachingData={false} stepCount={3}>
-    <A11yTitle title="บันไดความแข็งแกร่งของการแก้ไขสามขั้น จากอบรมและป้ายเตือน ไปตรวจร้อยเปอร์เซ็นต์ ถึงโปกะโยเกะตัดเครื่องเมื่อแรงดันต่ำกว่า 55 บาร์" />
+    <A11yTitle title={uiT('บันไดความแข็งแกร่งของการแก้ไขสามขั้น จากอบรมและป้ายเตือน ไปตรวจร้อยเปอร์เซ็นต์ ถึงโปกะโยเกะตัดเครื่องเมื่อแรงดันต่ำกว่า 55 บาร์')} />
     <div className="flex flex-col-reverse gap-1">
       {V12_LEVELS.map(
         (l, i) =>
@@ -978,10 +979,10 @@ export const AstM8012PokaYoke: React.FC<VisualProps> = ({ caption, step }) => (
               style={{ marginLeft: `${(2 - i) * 8}%` }}
             >
               <div className="text-sm font-bold">
-                {i + 1}. {l.level}
+                {i + 1}. {uiT(l.level)}
               </div>
               <div className="text-xs leading-snug sm:text-sm">
-                {l.act} — <span className="italic">{l.why}</span>
+                {uiT(l.act)} — <span className="italic">{uiT(l.why)}</span>
               </div>
             </div>
           ),
@@ -1000,14 +1001,14 @@ export const V13_FRAMES = [
 ];
 export const AstM8013Frameworks: React.FC<VisualProps> = ({ caption, step }) => (
   <SvgFigure caption={caption} teachingData={false} stepCount={4}>
-    <A11yTitle title="เปรียบเทียบกรอบปรับปรุงสี่แบบ พีดีซีเอ ไคเซ็น ดีเมก และเอตดี" />
+    <A11yTitle title={uiT('เปรียบเทียบกรอบปรับปรุงสี่แบบ พีดีซีเอ ไคเซ็น ดีเมก และเอตดี')} />
     <div className="grid grid-cols-1 gap-1.5 sm:grid-cols-2">
       {V13_FRAMES.map(
         (f, i) =>
           (step === undefined || step >= i + 1) && (
             <div key={f.name} data-frame={f.name.split(' ')[0]} className={`rounded-lg border-2 px-2.5 py-1 ${i === 3 ? 'border-rose-400 bg-rose-50 text-rose-950 sm:col-span-2' : 'border-sky-400 bg-sky-50 text-sky-950'}`}>
               <div className="text-sm font-bold">{f.name}</div>
-              {f.flow && <div className="text-xs leading-snug sm:text-sm">{f.flow}</div>}
+              {f.flow && <div className="text-xs leading-snug sm:text-sm">{uiT(f.flow)}</div>}
               {i === 3 && (
                 <div data-8d="" className="my-0.5 flex flex-wrap gap-1">
                   {V13_8D.map((d) => (
@@ -1017,7 +1018,7 @@ export const AstM8013Frameworks: React.FC<VisualProps> = ({ caption, step }) => 
                   ))}
                 </div>
               )}
-              <div className="text-xs leading-snug text-slate-700 sm:text-sm">เหมาะกับ: {f.fit}</div>
+              <div className="text-xs leading-snug text-slate-700 sm:text-sm">{uiT('เหมาะกับ: {0}', uiT(f.fit))}</div>
             </div>
           ),
       )}
@@ -1049,7 +1050,7 @@ const CaseXbarChart: React.FC<{ w: number; title: string; upto: number }> = ({ w
   return (
     <SvgShell w={w} h={top + plotH + 22} title={title} data={{ chart: 'case-xbar', 'limit-sets': 1, ucl: n.uclXPage, points: pts.length }}>
       <text x={PAD_L} y={14} fontSize={FONT} fontWeight={700} fill="#0f172a">
-        X̄ Chart SG-01..24 · ลิมิต baseline ชุดเดียว
+        {uiT('X̄ Chart SG-01..24 · ลิมิต baseline ชุดเดียว')}
       </text>
       <rect x={PAD_L} y={top} width={splitX - PAD_L} height={plotH} fill="#fff1f2" />
       <rect x={splitX} y={top} width={PAD_L + plotW - splitX} height={plotH} fill="#ecfdf5" />
@@ -1074,7 +1075,7 @@ const CaseXbarChart: React.FC<{ w: number; title: string; upto: number }> = ({ w
         </text>
       ))}
       <text x={PAD_L} y={top + plotH + 16} fontSize={FONT} fill="#334155">
-        จุดแดง = OOC ({n.ooc.length} กลุ่ม) · After: {n.oocAfter} OOC
+        {uiT('จุดแดง = OOC ({0} กลุ่ม) · After: {1} OOC', n.ooc.length, n.oocAfter)}
       </text>
     </SvgShell>
   );
@@ -1097,23 +1098,23 @@ export const AstM8014BeforeAfter: React.FC<VisualProps> = ({ caption, step }) =>
       notes={
         show(2) && (
           <p>
-            After R̄ = {f4(n.rbarAfter)} = baseline R̄ {f4(n.rbar)} → ไม่วาดเส้นลิมิตใหม่ที่แคบลง · Phase I update เป็นเงื่อนไข (ถ้าลด Common Cause สำเร็จ)
+            {uiT('After R̄ = {0} = baseline R̄ {1} → ไม่วาดเส้นลิมิตใหม่ที่แคบลง · Phase I update เป็นเงื่อนไข (ถ้าลด Common Cause สำเร็จ)', f4(n.rbarAfter), f4(n.rbar))}
           </p>
         )
       }
     >
       <ResponsiveSvg
         wide={COLUMN}
-        render={(w) => <CaseXbarChart w={w} upto={show(2) ? n.xbar.length : n.after[0]} title="กราฟเอ็กซ์บาร์ก่อนแก้แกว่งหลุดเส้น หลังแก้กลับมานิ่งที่ค่ากลาง ใช้ลิมิตเดิมชุดเดียว" />}
+        render={(w) => <CaseXbarChart w={w} upto={show(2) ? n.xbar.length : n.after[0]} title={uiT('กราฟเอ็กซ์บาร์ก่อนแก้แกว่งหลุดเส้น หลังแก้กลับมานิ่งที่ค่ากลาง ใช้ลิมิตเดิมชุดเดียว')} />}
       />
       {show(3) && (
         <ol data-gates="" className="grid grid-cols-1 gap-1 sm:grid-cols-2">
           {V14_GATES.map((g, i) => (
             <li key={g.name} className="rounded-lg border-2 border-emerald-500 bg-emerald-50 px-2 py-1 text-emerald-950">
               <div className="text-sm font-bold">
-                ด่าน {i + 1}: {g.name}
+                {uiT('ด่าน {0}: {1}', i + 1, g.name)}
               </div>
-              <div className="text-xs leading-snug sm:text-sm">{g.text}</div>
+              <div className="text-xs leading-snug sm:text-sm">{uiT(g.text)}</div>
             </li>
           ))}
         </ol>
@@ -1129,7 +1130,7 @@ export const AstM8015CaseCard: React.FC<VisualProps> = ({ caption, step }) => {
   const p = paretoNumbers();
   return (
     <SvgFigure caption={caption} stepCount={3}>
-      <A11yTitle title="การ์ดเคสรูเจาะเฮาซิ่ง สเปก ค่า baseline ข้อมูล 24 กลุ่ม และการกักล็อต" />
+      <A11yTitle title={uiT('การ์ดเคสรูเจาะเฮาซิ่ง สเปก ค่า baseline ข้อมูล 24 กลุ่ม และการกักล็อต')} />
       {show(1) && (
         <div data-spec="" className="rounded-lg border-2 border-sky-400 bg-sky-50 px-3 py-1.5 text-sky-950">
           <div className="text-sm font-bold">CNC Housing Bore ID — Spec 40.000 ± 0.050 mm</div>
@@ -1147,7 +1148,7 @@ export const AstM8015CaseCard: React.FC<VisualProps> = ({ caption, step }) => {
       {show(2) && (
         <div data-files="" className="rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs leading-snug text-slate-900 sm:text-sm">
           <div>
-            <b>workshop_m8_ooc_case_study.csv</b> — {M8_CASE.length} Subgroups × 5 = {n.nParts} ชิ้น (Before / OOC Incident / After PDCA)
+            <b>workshop_m8_ooc_case_study.csv</b> — {uiT('{0} Subgroups × 5 = {1} ชิ้น (Before / OOC Incident / After PDCA)', M8_CASE.length, n.nParts)}
           </div>
           <div>
             <b>workshop_m8_defect_pareto.csv</b> — {p.totalCount} Defects · COPQ {fmtInt(p.totalCost)} THB
@@ -1156,7 +1157,7 @@ export const AstM8015CaseCard: React.FC<VisualProps> = ({ caption, step }) => {
       )}
       {show(3) && (
         <div data-hold="" className="rounded-lg border-2 border-rose-500 bg-rose-50 px-3 py-1.5 text-rose-950">
-          <span className="text-sm font-bold">Tier 3 OCAP Lot Hold</span> <span className="text-xs sm:text-sm">(แนวปฏิบัติ) — กะดึกหลุดทั้ง UCL_X, UCL_R และ Raw &gt; USL 40.050</span>
+          <span className="text-sm font-bold">Tier 3 OCAP Lot Hold</span> <span className="text-xs sm:text-sm">{uiT('(แนวปฏิบัติ) — กะดึกหลุดทั้ง UCL_X, UCL_R และ Raw > USL 40.050')}</span>
         </div>
       )}
     </SvgFigure>
@@ -1188,7 +1189,7 @@ const SeriesSvg: React.FC<{ w: number; title: string }> = ({ w, title }) => {
   return (
     <SvgShell w={w} h={top2 + h2 + 42} title={title} data={{ chart: 'fixb-series', sg: JSON.stringify(ix.map((i) => M8_CASE[i].id)), first: M8_CASE[n.firstOoc].id }}>
       <text x={PAD} y={14} fontSize={FONT} fontWeight={700} fill="#0f172a">
-        ② FIX-B ราย subgroup: แรงดันแคลมป์ (bar)
+        {uiT('② FIX-B ราย subgroup: แรงดันแคลมป์ (bar)')}
       </text>
       <polyline points={cl.map((v, k) => `${sx(k).toFixed(1)},${sy1(v).toFixed(1)}`).join(' ')} fill="none" stroke="#b45309" strokeWidth="1.5" />
       {cl.map((v, k) => (
@@ -1200,7 +1201,7 @@ const SeriesSvg: React.FC<{ w: number; title: string }> = ({ w, title }) => {
         </g>
       ))}
       <text x={PAD} y={top2 - 12} fontSize={FONT} fontWeight={700} fill="#0f172a">
-        X̄ ของ subgroup เดียวกัน (mm)
+        {uiT('X̄ ของ subgroup เดียวกัน (mm)')}
       </text>
       <line x1={PAD} x2={w - PAD} y1={sy2(n.uclXPage)} y2={sy2(n.uclXPage)} stroke="#e11d48" strokeDasharray="5 3" strokeWidth="1.5" />
       <text x={w - PAD} y={sy2(n.uclXPage) - 6} textAnchor="end" fontSize={FONT} fontWeight={700} fill="#be123c">
@@ -1215,7 +1216,7 @@ const SeriesSvg: React.FC<{ w: number; title: string }> = ({ w, title }) => {
       </text>
       <circle data-first-ring="" cx={sx(first)} cy={sy2(xb[first])} r={8} fill="none" stroke="#be123c" strokeWidth="1.8" />
       <text x={w - PAD} y={sy2(n.uclXPage) + 15} textAnchor="end" fontSize={FONT} fontWeight={700} fill="#be123c">
-        ◯ {M8_CASE[n.firstOoc].id} = OOC แรก
+        {uiT('◯ {0} = OOC แรก', M8_CASE[n.firstOoc].id)}
       </text>
       <text x={w - PAD} y={sy2(n.uclXPage) + 30} textAnchor="end" fontSize={FONT} fontWeight={700} fill="#be123c">
         X̄ = {f4(xb[first])}
@@ -1229,7 +1230,7 @@ const SeriesSvg: React.FC<{ w: number; title: string }> = ({ w, title }) => {
         </text>
       ))}
       <text x={w / 2} y={top2 + h2 + 32} textAnchor="middle" fontSize={FONT} fill="#475569">
-        เลขล่าง = SG ของ FIX-B
+        {uiT('เลขล่าง = SG ของ FIX-B')}
       </text>
     </SvgShell>
   );
@@ -1245,9 +1246,9 @@ export const AstM8016EvidenceBoard: React.FC<VisualProps> = ({ caption, step }) 
       <div className="grid grid-cols-1 gap-2 lg:grid-cols-2">
         {show(1) && (
           <div data-board="1" className="rounded-lg border-2 border-rose-400 bg-rose-50 px-3 py-1.5 text-rose-950">
-            <A11yTitle title="กระดานหลักฐานบานที่ 1 subgroup ที่หลุดการควบคุมหกกลุ่ม" />
+            <A11yTitle title={uiT('กระดานหลักฐานบานที่ 1 subgroup ที่หลุดการควบคุมหกกลุ่ม')} />
             <div className="text-sm font-bold">
-              ① OOC {n.ooc.length} กลุ่ม (FIX-B {n.oocFixB} · FIX-A {n.oocFixA})
+              {uiT('① OOC {0} กลุ่ม (FIX-B {1} · FIX-A {2})', n.ooc.length, n.oocFixB, n.oocFixA)}
             </div>
             <div className="mt-1 flex flex-wrap gap-1">
               {n.oocIds.map((id) => (
@@ -1257,7 +1258,7 @@ export const AstM8016EvidenceBoard: React.FC<VisualProps> = ({ caption, step }) 
               ))}
             </div>
             <div className="mt-1 text-xs leading-snug sm:text-sm">
-              R ของ SG-15 = {f4(n.R[i15])} · SG-16 = {f4(n.R[i16])} &gt; UCL_R {f4(n.uclR)} · Max Raw SG-16 = {f3(n.maxRaw[i16])} &gt; USL {USL.toFixed(3)}
+              {uiT('R ของ SG-15 = {0} · SG-16 = {1} > UCL_R {2} · Max Raw SG-16 = {3} > USL {4}', f4(n.R[i15]), f4(n.R[i16]), f4(n.uclR), f3(n.maxRaw[i16]), USL.toFixed(3))}
             </div>
           </div>
         )}
@@ -1265,25 +1266,25 @@ export const AstM8016EvidenceBoard: React.FC<VisualProps> = ({ caption, step }) 
           <div data-board="2" className="rounded-lg border-2 border-amber-400 bg-white px-1 py-1.5 sm:px-2 lg:row-span-3">
             {/* own phone width: the board card is narrower than NARROW (300) on a phone, so draw at 260 to keep text >= 11 px */}
             <div className="sm:hidden">
-              <SeriesSvg w={260} title={V16_SERIES_TITLE} />
+              <SeriesSvg w={260} title={uiT(V16_SERIES_TITLE)} />
             </div>
             <div className="hidden sm:block">
-              <SeriesSvg w={COLUMN} title={V16_SERIES_TITLE} />
+              <SeriesSvg w={COLUMN} title={uiT(V16_SERIES_TITLE)} />
             </div>
           </div>
         )}
         {show(3) && (
           <div data-board="3" className="rounded-lg border-2 border-sky-400 bg-sky-50 px-3 py-1.5 text-sky-950">
-            <A11yTitle title="กระดานหลักฐานบานที่ 3 ฟิกซ์เจอร์เอ แรงดันนิ่งตลอดสามกะ" />
-            <div className="text-sm font-bold">③ FIX-A นิ่งตลอด 3 กะ</div>
+            <A11yTitle title={uiT('กระดานหลักฐานบานที่ 3 ฟิกซ์เจอร์เอ แรงดันนิ่งตลอดสามกะ')} />
+            <div className="text-sm font-bold">{uiT('③ FIX-A นิ่งตลอด 3 กะ')}</div>
             <div className="text-xs leading-snug sm:text-sm">
-              Clamp Pressure {n.clampFixAMin.toFixed(1)}–{n.clampFixAMax.toFixed(1)} bar · {n.fixA.length} กลุ่ม · OOC {n.oocFixA}
+              {uiT('Clamp Pressure {0}–{1} bar · {2} กลุ่ม · OOC {3}', n.clampFixAMin.toFixed(1), n.clampFixAMax.toFixed(1), n.fixA.length, n.oocFixA)}
             </div>
           </div>
         )}
         {show(4) && (
           <div data-board="4" className="rounded-lg border-2 border-violet-400 bg-violet-50 px-3 py-1.5 text-violet-950">
-            <A11yTitle title="กระดานหลักฐานบานที่ 4 ค่าสหสัมพันธ์ แรงดันแคลมป์สัมพันธ์แรงกับค่าเฉลี่ยและพิสัย อุณหภูมิน้ำยาไม่ใช่ต้นเหตุ" />
+            <A11yTitle title={uiT('กระดานหลักฐานบานที่ 4 ค่าสหสัมพันธ์ แรงดันแคลมป์สัมพันธ์แรงกับค่าเฉลี่ยและพิสัย อุณหภูมิน้ำยาไม่ใช่ต้นเหตุ')} />
             <div className="text-sm font-bold">④ Scatter Proof (24 subgroup)</div>
             <ul className="text-xs leading-snug sm:text-sm">
               <li>
@@ -1292,7 +1293,7 @@ export const AstM8016EvidenceBoard: React.FC<VisualProps> = ({ caption, step }) 
               <li>
                 Clamp ~ R: r = <b>{minus(f4(n.rClampR))}</b>
               </li>
-              <li>Coolant ~ X̄: r = {minus(f4(n.rCoolantX))} → ไม่ใช่ต้นเหตุ</li>
+              <li>Coolant ~ X̄: r = {minus(f4(n.rCoolantX))} {uiT('→ ไม่ใช่ต้นเหตุ')}</li>
             </ul>
           </div>
         )}
@@ -1315,11 +1316,11 @@ export const AstM8017Closure: React.FC<VisualProps> = ({ caption, step }) => {
           render={(w) => (
             <IndexScale
               w={w}
-              title={`แถวดัชนี Ppk ก่อนแก้ ${f3(n.ppkBefore)} ช่วงเกิดเหตุ ${f3(n.ppkIncident)} หลังแก้ ${f3(n.ppkAfter)}`}
-              head="แถว ① Ppk (s overall)"
+              title={uiT('แถวดัชนี Ppk ก่อนแก้ {0} ช่วงเกิดเหตุ {1} หลังแก้ {2}', f3(n.ppkBefore), f3(n.ppkIncident), f3(n.ppkAfter))}
+              head={uiT('แถว ① Ppk (s overall)')}
               max={3}
               thresholds={V17_THRESHOLDS}
-              thresholdLabel={thr}
+              thresholdLabel={uiT(thr)}
               markers={[
                 { key: 'incident', v: n.ppkIncident, label: `Incident ${f3(n.ppkIncident)}`, tone: 'bad', above: false },
                 { key: 'before', v: n.ppkBefore, label: `Before ${f3(n.ppkBefore)}`, tone: 'warn', above: true },
@@ -1337,11 +1338,11 @@ export const AstM8017Closure: React.FC<VisualProps> = ({ caption, step }) => {
           render={(w) => (
             <IndexScale
               w={w}
-              title={`แถวดัชนี Cpk เฉพาะหลังแก้ ${f3(n.cpkAfter)}`}
-              head="แถว ② Cpk (After เท่านั้น · σ̂ = R̄/d₂)"
+              title={uiT('แถวดัชนี Cpk เฉพาะหลังแก้ {0}', f3(n.cpkAfter))}
+              head={uiT('แถว ② Cpk (After เท่านั้น · σ̂ = R̄/d₂)')}
               max={3}
               thresholds={V17_THRESHOLDS}
-              thresholdLabel={thr}
+              thresholdLabel={uiT(thr)}
               markers={[{ key: 'after', v: n.cpkAfter, label: `After ${f3(n.cpkAfter)}`, tone: 'good', above: true }]}
               data={{ index: 'Cpk' }}
             />
@@ -1352,14 +1353,14 @@ export const AstM8017Closure: React.FC<VisualProps> = ({ caption, step }) => {
         <div data-after="" className="flex flex-wrap gap-1.5 text-xs sm:text-sm">
           <span className="rounded bg-emerald-100 px-2 py-0.5 font-bold text-emerald-900">After: {n.oocAfter} OOC</span>
           <span className="rounded bg-amber-100 px-2 py-0.5 font-bold text-amber-900">
-            ค่าเบื้องต้น / ข้อมูลตัวอย่าง ({n.after.length} กลุ่ม {n.after.length * 5} ชิ้น)
+            {uiT('ค่าเบื้องต้น / ข้อมูลตัวอย่าง ({0} กลุ่ม {1} ชิ้น)', n.after.length, n.after.length * 5)}
           </span>
         </div>
       )}
       {show(3) && (
         <div data-stamp="" className="flex flex-wrap items-center gap-2">
           <span className="-rotate-3 rounded-md border-4 border-double border-emerald-600 px-2 py-0.5 text-sm font-black tracking-wide text-emerald-700">8D CLOSED &amp; YOKOTEN</span>
-          <span className="text-xs text-slate-700 sm:text-sm">ตราสรุปของหลักสูตร ไม่ใช่ผลที่วัด</span>
+          <span className="text-xs text-slate-700 sm:text-sm">{uiT('ตราสรุปของหลักสูตร ไม่ใช่ผลที่วัด')}</span>
         </div>
       )}
     </SvgFigure>
@@ -1373,18 +1374,18 @@ export const AstM8018Bridge: React.FC<VisualProps> = ({ caption, step }) => {
   const show = (k: number) => step === undefined || step >= k;
   return (
     <SvgFigure caption={caption} teachingData={false} stepCount={3}>
-      <A11yTitle title="สรุปสี่กุญแจของ Module 8 และสะพานสู่ Module 9 การวิเคราะห์ระบบการวัด" />
+      <A11yTitle title={uiT('สรุปสี่กุญแจของ Module 8 และสะพานสู่ Module 9 การวิเคราะห์ระบบการวัด')} />
       {show(1) && (
         <div data-keys="" className="flex flex-wrap items-center gap-1 text-xs font-bold sm:text-sm">
           {V18_KEYS.map((k, i) => (
             <React.Fragment key={k}>
               {i > 0 && <span aria-hidden="true">→</span>}
-              <span className="rounded bg-sky-100 px-2 py-0.5 text-sky-950">{k}</span>
+              <span className="rounded bg-sky-100 px-2 py-0.5 text-sky-950">{uiT(k)}</span>
             </React.Fragment>
           ))}
         </div>
       )}
-      {show(2) && <ResponsiveSvg wide={COLUMN} render={(w) => <VarianceSplit w={w} title="แท่งความแปรปรวนที่เห็นแตกเป็นส่วนของชิ้นงานและส่วนของเครื่องวัด เชิงแนวคิด ไม่มีสัดส่วน" />} />}
+      {show(2) && <ResponsiveSvg wide={COLUMN} render={(w) => <VarianceSplit w={w} title={uiT('แท่งความแปรปรวนที่เห็นแตกเป็นส่วนของชิ้นงานและส่วนของเครื่องวัด เชิงแนวคิด ไม่มีสัดส่วน')} />} />}
       {show(3) && (
         <div data-m9="" className="rounded-lg border-2 border-emerald-500 bg-emerald-50 px-3 py-1.5 text-emerald-950">
           <div className="text-sm font-bold">Module 9: MSA Connection to SPC</div>
