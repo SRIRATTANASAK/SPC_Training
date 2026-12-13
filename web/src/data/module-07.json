@@ -77,7 +77,8 @@
         "enReference": "Welcome to Module 7: four processes, machining, assembly, injection molding and stamping, with SPC at the line to measure, plot and react. Layered process audits keep it from decaying, because SPC often fails through poor deployment rather than wrong math."
       },
       "prevScreenId": null,
-      "nextScreenId": "M7L1-S02"
+      "nextScreenId": "M7L1-S02",
+      "markdownEn": "- **From Classroom to the Production Line:** In Modules 1–6, you learned $C_{pk}$ statistics, the Western Electric rules, and how to select all 7 types of Control Charts — yet in real factories, many failures do not come from miscalculating formulas, **but from improper shop-floor system setup** (picking so many CTQs that operators cannot measure them all, collecting subgroups at the wrong cadence, or hanging pretty charts on the wall with no one acting when points go out of control!).\n- **Module 7 Learning Objectives:**\n  1. Plan the **4-Phase SPC Implementation Roadmap** from CTQ selection through Sustain on the Control Plan\n  2. Design **Rational Subgroups** and sampling frequencies (`Sampling Plan`) that balance inspection cost against risk exposure (`Parts at Risk`)\n  3. Apply SPC to match the nature of 4 core processes: **Machining, Assembly, Injection Molding, Stamping**\n  4. Build an **Actionable Reaction Plan, 3-Tier Escalation Process**, and sustain discipline with **Layered Process Audits (LPA)**"
     },
     {
       "index": 2,
@@ -99,7 +100,8 @@
         "enReference": "Follow a four-phase roadmap: identify true CTQs from PFMEA, verify MSA readiness and select the chart, design rational subgroups and sampling frequency, and enforce rules, reaction plans, and LPA audits."
       },
       "prevScreenId": "M7L1-S01",
-      "nextScreenId": "M7L1-S03"
+      "nextScreenId": "M7L1-S03",
+      "markdownEn": "- **Steps to Deploy SPC on a New Production Line per AIAG / IATF 16949:**\n  1. **Phase 1 — Identify CTQ:** Select only critical dimensions/characteristics from the **Customer Drawing, Special Characteristics (CC/SC), and PFMEA** (never put SPC on every drawing dimension until operators cannot keep up!)\n  2. **Phase 2 — Select Process & Check Readiness:** Verify that measurement gages pass **MSA / Gage R&R** (`%GRR < 10%` acceptable · `10–30%` conditionally acceptable based on application or cost · `> 30%` not yet suitable for decisions — covered in depth in Module 9) and choose the right Control Chart type from Module 6 · **Correct sequence: verify process stability with a Control Chart (no Special Cause signals) first, then evaluate capability (Cp/Cpk); never conclude capability from an unstable process**\n  3. **Phase 3 — Data Collection & Sampling Plan:** Design the **Rational Subgroup** (sampling method that minimizes Within-subgroup variation) + frequency (`Frequency`) matched to line speed and machine drift risk\n  4. **Phase 4 — Control Rules, Reaction & Sustain:** Define **Mandatory + Optional SPC Rules**, link **Reaction Plan / Escalation**, embed into the **Control Plan**, and audit with **LPA**"
     },
     {
       "index": 3,
@@ -121,7 +123,8 @@
         "enReference": "Never chart forty dimensions on one machine. Filter down to the critical few characteristics driven by customer safety, function, and high PFMEA risk."
       },
       "prevScreenId": "M7L1-S02",
-      "nextScreenId": "M7L1-S04"
+      "nextScreenId": "M7L1-S04",
+      "markdownEn": "- **Common Trap:** Some plants open `40` Control Charts on a single machine, forcing operators to spend half a shift measuring instead of controlling the machine → ending in **Pencil-Whipping (faking numbers)!**\n- **Smart Criteria for Selecting CTQs for SPC:**\n  - **Safety / Regulatory / Fit & Function (`CC / SC`):** Dimensions affecting safety or assembly fit\n  - **PFMEA High Risk (High Severity / High Action Priority `AP`):** Points likely to escape to customers or cause costly defects\n  - **Unstable / High-Variation Processes:** Points sensitive to tooling wear, temperature, or batch changeover (e.g., points where Cpk is still below that industry's plant target: `1.67` or `1.50`)"
     },
     {
       "index": 4,
@@ -145,7 +148,8 @@
         "enReference": "Always pull consecutive parts produced back-to-back to isolate within-subgroup variation, and size your sampling interval around containment risk equal to line rate times sampling period."
       },
       "prevScreenId": "M7L1-S03",
-      "nextScreenId": "M7L1-S05"
+      "nextScreenId": "M7L1-S05",
+      "markdownEn": "- **Rational Subgroup Sampling Principle (`n = 5`):**\n  - **Correct Method (Consecutive Sampling):** Take `5` **consecutively produced** parts at the same point in time (e.g., at `08:00`, pick parts `101, 102, 103, 104, 105`) → Range ($R$) reflects only **pure within-machine variation (`Within-subgroup`)**, while tool wear drift appears clearly across subgroups on the $\\bar{X}$ Chart!\n  - **Wrong Method:** Spread 1 part per hour (`08:10, 08:22, 08:35, 08:48, 08:59`) into 1 subgroup → hour-to-hour drift mixes into $R$, inflating `UCL/LCL` until the chart is blind!\n- **Containment Volume Risk Formula:**\n  $$\\text{Max Parts at Risk (Containment)} = \\text{Line Speed (pcs/hr)} \\times \\frac{\\text{Sampling Interval (min)}}{60}$$\n  - *Example:* A Stamping line runs `600 pcs/hr`. Checking every `2 hours` (`120 min`) means as soon as a point goes OOC you must **quarantine up to `1,200 parts`**! Tightening to every `30 min` cuts exposure to **`300 parts`**!"
     },
     {
       "index": 5,
@@ -167,7 +171,8 @@
         "enReference": "Adjust line speed and sampling interval below to see how containment pileups change when an out-of-control signal hits."
       },
       "prevScreenId": "M7L1-S04",
-      "nextScreenId": "M7L1-S06"
+      "nextScreenId": "M7L1-S06",
+      "markdownEn": "- Adjust the **`Line Speed (pcs/hr)`** and **`Sampling Interval (min)`** sliders and toggle the sampling method (**Consecutive 5 pcs** vs **Mixed-time / Mixed-cavity**) to see the real-time impact on **Max Parts at Risk (to quarantine)** and the shape of the `UCL/LCL` control limits"
     },
     {
       "index": 6,
@@ -187,7 +192,8 @@
         "enReference": "Answer two quick check questions on the SPC roadmap, CTQ selection, and rational subgrouping."
       },
       "prevScreenId": "M7L1-S05",
-      "nextScreenId": "M7L2-S01"
+      "nextScreenId": "M7L2-S01",
+      "markdownEn": "- Review 2 questions (`M7-Q001`, `M7-Q008`)"
     },
     {
       "index": 7,
@@ -209,7 +215,8 @@
         "enReference": "In machining, tool wear drives drift—use consecutive X-bar R subgroups with trend rules, apply UCL-only bounds for surface roughness, and always log tool changes."
       },
       "prevScreenId": "M7L1-S06",
-      "nextScreenId": "M7L2-S02"
+      "nextScreenId": "M7L2-S02",
+      "markdownEn": "- **Dominant Variation:** **Time-to-Time Drift / Tool Wear** (cutting insert wear, grinding wheel dulling) and Spindle Thermal Growth\n- **Example CTQs & Charts:**\n  - `Shaft Outer Diameter / Bore ID`: Collect **5 consecutive parts/hr from the same Spindle** → **$\\bar{X}$-$R$ Chart** (enable **Mandatory Rule 1 + Raw Data vs Spec + Optional Trend 6 pts** to catch tool wear)\n  - `Surface Roughness (Ra)`: Lower-is-Better characteristic near `0` → monitor **`UCL` only** (omit `LCL < 0`!)\n- **Caution:** After **replacing an insert / resetting an offset**, log an **Event Log** entry on the chart immediately, otherwise the chart will interpret it as a Sudden Shift!"
     },
     {
       "index": 8,
@@ -231,7 +238,8 @@
         "enReference": "For automated torque or press-fit assembly, pair PLC 100% I-MR tracking with instant interlocks; for multi-site SMT boards, chart the board means with I-MR plus a within-board variation chart, and use u charts for solder defects."
       },
       "prevScreenId": "M7L2-S01",
-      "nextScreenId": "M7L2-S03"
+      "nextScreenId": "M7L2-S03",
+      "markdownEn": "- **Dominant Variation:** **Piece-to-Piece & Machine/Fixture/Driver Variation** (e.g., differences across screwdrivers 1–4 or soldering heads)\n- **Example CTQs & Charts:**\n  - `Automated Bolt Torque (N·m)` or `Press-Fit Force (kN)`: PLC/Sensor data reads 100% of every part → use **`I-MR` Chart (Auto PLC Interlock)** or group by fixture cycle → **$\\bar{X}$-$R$**\n  - `SMT Solder Paste Thickness / Volume`: Measure multiple sites per board (`16+` sites) → **`I-MR` of the per-board mean + a separate within-board variation chart** (multiple sites on one board are not an $\\bar{X}$-$S$ subgroup) · Holding the lot on OOC is a plant practice, not a standard requirement\n  - `Visual Solder Bridge / Missing Component`: Count defects when board volume varies → **`u` Chart**"
     },
     {
       "index": 9,
@@ -253,7 +261,8 @@
         "enReference": "Never mix parts from multiple injection mold cavities into one subgroup, or cavity-to-cavity differences will inflate limits. Track cavities independently."
       },
       "prevScreenId": "M7L2-S02",
-      "nextScreenId": "M7L2-S04"
+      "nextScreenId": "M7L2-S04",
+      "markdownEn": "- **Dominant Variation:** **Stream-to-Stream Bias (Cavity-to-Cavity Variation!)** — A single mold often has `4, 8, 16` cavities with different gate temperatures and pressures\n- **Most Dangerous Injection Molding Trap:**\n  - **Strictly Forbidden:** Picking 1 part each from `Cavity 1, 2, 3, 4` into 1 Subgroup (`n = 4`)! Cavity-to-cavity differences inflate $R$ and pin points along the centerline (`Stratification` from Module 5!)\n  - **Correct Method:** Keep **Control Charts separated by Cavity (Stratified Charts)** (collect `4–5` consecutive shots from the same cavity) or use **Critical / Worst-Case Cavity Tracking + Multi-Vari Audit** to control `Melt Cushion / Part Weight / Critical Boss ID`"
     },
     {
       "index": 10,
@@ -275,7 +284,8 @@
         "enReference": "In high-speed stamping, sample consecutive strokes both periodically and at every coil changeover, and monitor fixed-size burr audits with an np chart."
       },
       "prevScreenId": "M7L2-S03",
-      "nextScreenId": "M7L2-S05"
+      "nextScreenId": "M7L2-S05",
+      "markdownEn": "- **Dominant Variation:** **Lot-to-Lot Material Coil Thickness & Die Clearance Wear** (new steel coil changeover, dull punch creating burrs)\n- **Example CTQs & Charts:**\n  - `Bend Angle / Pitch Dimension`: Very high press speed (`500–1,000` strokes/hr) → collect `n = 5` consecutive parts every 30–60 minutes **and at every new Coil changeover** → **$\\bar{X}$-$R$ Chart** (enable **Shift Rule** to catch coil swaps)\n  - `Tab Burr Height / Tear Pass-Fail`: Fixed Go/No-Go inspection of `100` parts per shift/round → **`np` Chart** (clamp `LCL = 0` when `LCL < 0`!)"
     },
     {
       "index": 11,
@@ -297,7 +307,8 @@
         "enReference": "Configure CTQs, subgrouping rules, and control charts across all four manufacturing processes below."
       },
       "prevScreenId": "M7L2-S04",
-      "nextScreenId": "M7L2-S06"
+      "nextScreenId": "M7L2-S06",
+      "markdownEn": "- Select all 4 production line types (**Machining / Assembly / Injection / Stamping**) and match the right **CTQ + Rational Subgroup strategy + Control Chart type + Key Event Log** (`>= 4/4`, `+10 pts`)"
     },
     {
       "index": 12,
@@ -317,7 +328,8 @@
         "enReference": "Answer two check questions covering machining, assembly, injection molding, and stamping SPC setups."
       },
       "prevScreenId": "M7L2-S05",
-      "nextScreenId": "M7L3-S01"
+      "nextScreenId": "M7L3-S01",
+      "markdownEn": "- Review 2 questions (`M7-Q016`, `M7-Q023`)"
     },
     {
       "index": 13,
@@ -339,7 +351,8 @@
         "enReference": "Never let charts become wallpaper SPC plotted only at shift end. Plot every measurement within one minute so you catch drift while it happens."
       },
       "prevScreenId": "M7L2-S06",
-      "nextScreenId": "M7L3-S02"
+      "nextScreenId": "M7L3-S02",
+      "markdownEn": "- **The \"Wallpaper SPC\" Phenomenon:** Operators write numbers on paper all shift and **only plot them on the chart at 16:45 before going home** (or enter them into Excel at end of day)!\n- **Result:** If the machine drifted at `09:00`, the line has stamped scrap all day — that is not SPC, it is just *\"a scrap post-mortem report\"*!\n- **Golden Rule of Real-Time Plotting:** **Measure → Plot immediately (within 1 minute)** at the machine/tablet and check the rules before running again!"
     },
     {
       "index": 14,
@@ -361,7 +374,9 @@
         "enReference": "Replace vague reaction instructions like 'notify supervisor' with specific, time-bound steps: pause, re-verify, quarantine back to the last good subgroup, and inspect target tooling."
       },
       "prevScreenId": "M7L3-S01",
-      "nextScreenId": "M7L3-S03"
+      "nextScreenId": "M7L3-S03",
+      "markdownEn": "- **Comparing a \"Weak\" vs \"Professional\" Reaction Plan:**\n\n| Criterion | Non-Actionable Reaction Plan (Vague) | Clear Reaction Plan (Actionable & Time-Bound) |\n|---|---|---|\n| **Text in Control Plan** | *\"Notify Supervisor\"* | *\"1) Stop/Pause part output 2) Re-measure same part within 2 minutes 3) Quarantine product back to last good Subgroup (max 60 pcs) 4) Inspect cutting edge/replace insert per WI-CNC-05\"* |\n| **Containment Scope** | Part count unspecified | Specifies **100% Backtrack to Last Good Subgroup** clearly |\n| **Machine Adjustment** | Random offset tweaks even inside `UCL/LCL` | No adjustment for Common Cause; adjust only on OOC with Event Log |",
+      "titleEn": "Designing an Actionable Reaction Plan"
     },
     {
       "index": 15,
@@ -383,7 +398,8 @@
         "enReference": "Define clear escalation SLAs: Tier 1 operators act within 15 minutes, Tier 2 technicians engage within 60 minutes, and Tier 3 engineers trigger lot hold (a plant practice) and OCAP beyond 60 minutes."
       },
       "prevScreenId": "M7L3-S02",
-      "nextScreenId": "M7L3-S04"
+      "nextScreenId": "M7L3-S04",
+      "markdownEn": "- When an Out-of-Control signal occurs and basic fixes do not resolve it, you need a **Time-Bound SLA Escalation Matrix:**\n  - *(Tier times below are sample plant policy and can be adjusted to staffing)*\n  - **Tier 1 — Operator (`0–15 min`):** Stop/Auto-Pause → Verify measurement (rule out measurement error) → Quarantine parts (`Containment Block`) → Check basic conditions (replace insert/clean/Event Log)\n  - **Tier 2 — Line Leader / Process Technician (`15–60 min`):** If 2 consecutive OOC points repeat or cannot be resolved → Check machine parameters, Setup, Fixture, and inspect quarantined stock (`Sort 100%`)\n  - **Tier 3 — Quality Engineer / Process Engineer (`> 60 min` or severe Raw Data > Spec / Multi-lot OOC):** Issue **Hold Lot (plant `OCAP` practice, not a standard requirement)**, open MRB / 8D / Root Cause Analysis (Module 8) before releasing the line!"
     },
     {
       "index": 16,
@@ -405,7 +421,8 @@
         "enReference": "Walk through four out-of-control floor events to practice real-time containment and escalation timing."
       },
       "prevScreenId": "M7L3-S03",
-      "nextScreenId": "M7L3-S05"
+      "nextScreenId": "M7L3-S05",
+      "markdownEn": "- Simulate 4 shop-floor OOC scenarios (`1. Single Measurement Typo`, `2. Tool Wear Resolved at Tier 1`, `3. Unresolved Parameter Drift Escalated to Tier 2`, `4. Repeated Raw Data > USL Escalated to Tier 3 Lot Hold (plant practice)`) to practice decisions per the Escalation Flowchart & SLA (`+10 pts`)"
     },
     {
       "index": 17,
@@ -425,7 +442,8 @@
         "enReference": "Answer two review questions on real-time plotting, actionable reaction plans, and escalation tiers."
       },
       "prevScreenId": "M7L3-S04",
-      "nextScreenId": "M7L4-S01"
+      "nextScreenId": "M7L4-S01",
+      "markdownEn": "- Review 2 questions (`M7-Q031`, `M7-Q038`)"
     },
     {
       "index": 18,
@@ -447,7 +465,8 @@
         "enReference": "Layered Process Audits sustain SPC through quick daily supervisor checks, weekly manager audits, and monthly leadership verification at the gemba."
       },
       "prevScreenId": "M7L3-S05",
-      "nextScreenId": "M7L4-S02"
+      "nextScreenId": "M7L4-S02",
+      "markdownEn": "- **Why do good SPC systems slowly decay?** Because of a lack of consistent follow-up audits by supervision!\n- **Layered Process Audit (LPA):** A multi-layered recurring process audit taking 5–10 minutes per station on the actual shop floor (**Gemba**):\n  - **Layer 1 — Line Supervisor:** Audits **daily/every shift** (checks that operators plot in real time and follow the Reaction Plan)\n  - **Layer 2 — Department Manager (Prod / QA / Eng):** Audits **weekly** (checks Rational Subgroup integrity and open OOC trends)\n  - **Layer 3 — Plant Manager / Leadership:** Audits **monthly** (demonstrates leadership commitment and reviews systemic fixes)"
     },
     {
       "index": 19,
@@ -469,7 +488,8 @@
         "enReference": "Verify six essentials during an SPC LPA: live timestamps, unbiased consecutive sampling, rule literacy, event logging, containment sign-offs, and calibrated control-plan gages."
       },
       "prevScreenId": "M7L4-S01",
-      "nextScreenId": "M7L4-S03"
+      "nextScreenId": "M7L4-S03",
+      "markdownEn": "1. **Real-Time Check:** Was the latest point plotted **on time at the actual frequency**, or left blank to fill in at shift end? *(Catches Wallpaper SPC!)*\n2. **Rational Subgroup Integrity:** Watch the operator actually sample parts to verify they pick **consecutively from the same stream**, without mixing across cavities/spindles or picking only good parts *(Catches Cherry-picking)*\n3. **Rule & Zero-Bound Literacy:** Can the operator point out which optional rules are active besides **Rule 1 (`> UCL / < LCL` where valid)**?\n4. **Event Log Match:** Are tool/coil changes and machine adjustments noted on the Control Chart matching the machine logbook?\n5. **Reaction Plan Execution:** When past points exceeded `UCL`, is there complete evidence of **Containment + Root-cause fix + Sign-off** across Tiers 1–3?\n6. **Gage Validity:** Does the gage in use match the **Control Plan ID** and have an unexpired Calibration sticker?"
     },
     {
       "index": 20,
@@ -491,7 +511,8 @@
         "enReference": "Linking PFMEA, Control Plans, live SPC charts, and LPA audits forms a self-correcting closed-loop manufacturing quality system."
       },
       "prevScreenId": "M7L4-S02",
-      "nextScreenId": "M7L4-S04"
+      "nextScreenId": "M7L4-S04",
+      "markdownEn": "- Closed-loop quality cycle in world-class plants:\n  - **PFMEA** identifies risks → **Control Plan** defines CTQ, Chart, Subgroup, Rules, Reaction Plan → **Live Shop-Floor SPC Chart** catches abnormalities in real time → **LPA** verifies shop-floor discipline + feeds OOC frequency back to strengthen **PFMEA / Control Plan** every quarter!"
     },
     {
       "index": 21,
@@ -513,7 +534,9 @@
         "enReference": "In Workshop Part A, configure charts, subgroup strategies, rule bounds, and LPA checks across six live production stations."
       },
       "prevScreenId": "M7L4-S03",
-      "nextScreenId": "M7L4-S05"
+      "nextScreenId": "M7L4-S05",
+      "markdownEn": "- **Data File:** [data/workshop_m7_control_plan_line.csv](../../data/workshop_m7_control_plan_line.csv)\n- **Mission:** Review data from 6 real production stations (`STN-10 CNC Turning`, `STN-20 Grinding Ra`, `STN-30 4-Cavity Injection`, `STN-40 Stamping Burr`, `STN-50 Auto Torque`, `STN-60 Final SMT Solder`) to specify **Chart Type, Subgroup Strategy, SPC Rule Bounds, Containment Risk & LPA Check** completely across every column!",
+      "titleEn": "Workshop Part A: Designing an SPC Monitoring Plan Linked to the Control Plan (6 Stations)"
     },
     {
       "index": 22,
@@ -535,7 +558,8 @@
         "enReference": "Key checkpoints in the solution: enforce UCL-only limits on surface roughness at STN-20, and stratify subgroups per cavity at STN-30."
       },
       "prevScreenId": "M7L4-S04",
-      "nextScreenId": "M7L4-S06"
+      "nextScreenId": "M7L4-S06",
+      "markdownEn": "- **STN-10 (CNC Shaft OD):** `Xbar-R`, `n=5` consecutive/30 min (`60 pcs risk`) | Enable `Rule 1 + Raw Spec + Trend (6)` | LPA checks no cherry-picking & Event log\n- **STN-20 (Grinding Roughness Ra):** `Xbar-R`, `n=5/60 min` (`90 pcs`) | **Mandatory `Rule 1 > UCL ONLY` (`LCL < 0` not valid!)** + `Trend` | LPA confirms `< LCL` false alarms are disabled\n- **STN-30 (Injection 4-Cavity):** **Never mix cavities!** Use **`Xbar-R` separated per cavity (`n=4/60 min`)** (`240 pcs total`) | LPA spot-checks per-cavity sampling\n- **STN-40 (Stamping Burr, Go/No-Go `n=100` fixed):** **`np Chart`** (`LCL=0`) | Line speed `600 pcs/hr`, sampled every `120 min` = **Containment risk as high as `1,200 pcs`**!\n- **STN-50 (Auto Torque PLC 100%):** **`I-MR (Auto PLC)`** (`60 pcs/hr`, sampled every `1 min` = **`1 pc` containment**) with Auto-interlock\n- **STN-60 (SMT Solder Defects, 20–50 boards):** **`u Chart`** (Staircase limits) | Sampled every 2 hr (`80 boards max`)"
     },
     {
       "index": 23,
@@ -557,7 +581,8 @@
         "enReference": "In Workshop Part B, cut stamping containment risk down from 1,200 to 300 parts, rewrite a vague reaction plan, and flag LPA audit nonconformities."
       },
       "prevScreenId": "M7L4-S05",
-      "nextScreenId": "M7L4-S07"
+      "nextScreenId": "M7L4-S07",
+      "markdownEn": "- Solve 3 shop-floor problems from the CSV data:\n  1. Reduce containment risk at `STN-40` from **`1,200 pcs`** down to **`<= 300 pcs`** by recalculating the Sampling Interval (`120 min → 30 min`)\n  2. Rewrite a weak Reaction Plan (*\"Notify Supervisor\"*) into an Actionable 4-Step Plan + specify the Escalation Tier\n  3. Catch errors in simulated LPA Audit scenarios (`Wallpaper SPC` & `Mixed Cavity Subgroup`)"
     },
     {
       "index": 24,
@@ -579,7 +604,8 @@
         "enReference": "Reducing the stamping audit interval from two hours to thirty minutes cuts containment exposure by 75% down to 300 parts, finalizing an audit-ready control plan."
       },
       "prevScreenId": "M7L4-S06",
-      "nextScreenId": "M7L4-S08"
+      "nextScreenId": "M7L4-S08",
+      "markdownEn": "- Summary of the **SPC Control Plan Architecture** verified across sensitivity (`Containment Volume`), subgrouping, Mandatory/Optional Rules, Reaction/Escalation, and LPA Audit Readiness for all `6/6` stations"
     },
     {
       "index": 25,
@@ -601,7 +627,8 @@
         "enReference": "Once your shop-floor SPC flags an issue, Module 8 equips you to solve root causes using OCAP, the 7 QC Tools, 5 Why, Fishbone, and PDCA/DMAIC."
       },
       "prevScreenId": "M7L4-S07",
-      "nextScreenId": "M7L4-S09"
+      "nextScreenId": "M7L4-S09",
+      "markdownEn": "- Now that the SPC detection and monitoring system is ready on the production line per the Control Plan — in **Module 8**, when the system raises an OOC alarm, we will learn full-scale **SPC Problem Solving**: **Full OCAP, 7 QC Tools, 5 Why / Fishbone / Fault Tree, and PDCA / Kaizen / DMAIC**!"
     },
     {
       "index": 26,
@@ -621,7 +648,8 @@
         "enReference": "Pass the 20-question Module 7 exam with 80% or better to unlock Module 8."
       },
       "prevScreenId": "M7L4-S08",
-      "nextScreenId": null
+      "nextScreenId": null,
+      "markdownEn": "- Randomized final assessment: **20 questions** (`M7-Q001`–`M7-Q060`) | Passing score **80% (`16/20`)**"
     }
   ],
   "questions": [
@@ -639,7 +667,15 @@
         "D": "ซื้อเครื่อง CNC ใหม่"
       },
       "correct": "B",
-      "explanation": "ต้องรู้ก่อนว่าพารามิเตอร์ใดสำคัญต่อลูกค้าและความเสี่ยงสูงจึงค่อยวางระบบ SPC"
+      "explanation": "ต้องรู้ก่อนว่าพารามิเตอร์ใดสำคัญต่อลูกค้าและความเสี่ยงสูงจึงค่อยวางระบบ SPC",
+      "questionEn": "What is the **very first Phase 1 step** of the SPC Implementation Roadmap per AIAG / IATF 16949?",
+      "choicesEn": {
+        "A": "Draw colorful charts to hang on the wall",
+        "B": "**Identify CTQ — Select only critical-to-quality characteristics from the Drawing (`CC/SC`) and PFMEA**",
+        "C": "Immediately penalize operators",
+        "D": "Buy a new CNC machine"
+      },
+      "explanationEn": "You must first know which parameters matter most to the customer and carry high risk before deploying SPC"
     },
     {
       "id": "M7-Q002",
@@ -655,7 +691,15 @@
         "D": "เพราะลูกค้าห้ามดูกราฟเยอะ"
       },
       "correct": "B",
-      "explanation": "กฎ Critical Few: คุมเฉพาะ CTQ ที่มีความเสี่ยงจริง เพื่อให้การวัดคุมหน้าไลน์ทำได้ 100%"
+      "explanation": "กฎ Critical Few: คุมเฉพาะ CTQ ที่มีความเสี่ยงจริง เพื่อให้การวัดคุมหน้าไลน์ทำได้ 100%",
+      "questionEn": "Why should you not open as many as **`40` Control Charts on a single machine** covering the entire drawing?",
+      "choicesEn": {
+        "A": "Because paper runs out too fast",
+        "B": "**Because operators cannot keep up with measurements, leading to overload and faking numbers (\"Pencil-Whipping\")**",
+        "C": "Because the $A_2$ constant stops working",
+        "D": "Because customers forbid looking at many charts"
+      },
+      "explanationEn": "Critical Few rule: control only true high-risk CTQs so shop-floor measurement can be executed 100%"
     },
     {
       "id": "M7-Q003",
@@ -671,7 +715,15 @@
         "D": "ตั้ง `UCL = USL`"
       },
       "correct": "B",
-      "explanation": "ถ้า Gage R&R พัง (Error ใหญ่กว่าชิ้นงาน) กราฟ SPC จะเตือนมั่วตลอดเวลา"
+      "explanation": "ถ้า Gage R&R พัง (Error ใหญ่กว่าชิ้นงาน) กราฟ SPC จะเตือนมั่วตลอดเวลา",
+      "questionEn": "Before collecting data for Control Charts in **Phase 2**, which verification must the measurement system always pass first (bridging to Module 9)?",
+      "choicesEn": {
+        "A": "Conveyor speed test",
+        "B": "**MSA / Gage R&R (`%GRR`) to ensure gage variation does not mask part variation**",
+        "C": "Painting the inspection table",
+        "D": "Setting `UCL = USL`"
+      },
+      "explanationEn": "If Gage R&R fails (measurement error larger than part variation), the SPC chart will trigger false alarms constantly"
     },
     {
       "id": "M7-Q004",
@@ -687,7 +739,15 @@
         "D": "หยิบเดือนละ 5 ชิ้น"
       },
       "correct": "B",
-      "explanation": "การหยิบติดกันแยก Within-subgroup (ความนิ่งเครื่อง) ออกจาก Between-subgroup (การไหลตามเวลา) ได้คมที่สุด"
+      "explanation": "การหยิบติดกันแยก Within-subgroup (ความนิ่งเครื่อง) ออกจาก Between-subgroup (การไหลตามเวลา) ได้คมที่สุด",
+      "questionEn": "Which is the most accurate definition of a **Rational Subgroup (`n = 5`)** for a continuous production line?",
+      "choicesEn": {
+        "A": "Randomly picking 5 parts across multiple machines and times throughout the shift",
+        "B": "**Picking 5 consecutively produced parts at the same point in time from the same production stream**",
+        "C": "Selecting only the 5 best-looking parts",
+        "D": "Picking 5 parts per month"
+      },
+      "explanationEn": "Consecutive sampling cleanly separates Within-subgroup (machine stability) from Between-subgroup (drift over time)"
     },
     {
       "id": "M7-Q005",
@@ -703,7 +763,15 @@
         "D": "จำนวนจุดจะเพิ่มขึ้น"
       },
       "correct": "B",
-      "explanation": "นี่คือการทำลาย Rational Subgroup จน Within-group และ Between-group ปนกันมั่ว"
+      "explanation": "นี่คือการทำลาย Rational Subgroup จน Within-group และ Between-group ปนกันมั่ว",
+      "questionEn": "If an operator takes `5` samples per hour **spread every 12 minutes (`08:12, 08:24, 08:36, 08:48, 09:00`)** into 1 Subgroup instead of consecutive parts, what harm occurs?",
+      "choicesEn": {
+        "A": "The chart becomes 2x more accurate",
+        "B": "**Hour-to-hour drift mixes into and inflates `R̄`, widening `UCL/LCL` until the chart is blind!**",
+        "C": "`LCL` immediately becomes negative",
+        "D": "The number of points increases"
+      },
+      "explanationEn": "This destroys the Rational Subgroup by mixing Within-group and Between-group variation"
     },
     {
       "id": "M7-Q006",
@@ -719,7 +787,15 @@
         "D": "เพิ่ม `Cpk` จริงของเครื่อง"
       },
       "correct": "B",
-      "explanation": "Sampling ต้องไร้ความลำเอียง (Unbiased) เพื่อสะท้อนพฤติกรรมจริงของเครื่องจักร"
+      "explanation": "Sampling ต้องไร้ความลำเอียง (Unbiased) เพื่อสะท้อนพฤติกรรมจริงของเครื่องจักร",
+      "questionEn": "What is the impact of selectively picking only good-looking or passing parts (\"**Cherry-Picking**\") when plotting SPC?",
+      "choicesEn": {
+        "A": "It makes the machine stronger",
+        "B": "**It makes the Control Chart falsely appear stable while defects flow down the line to the customer**",
+        "C": "It reduces tool wear",
+        "D": "It increases the machine's true `Cpk`"
+      },
+      "explanationEn": "Sampling must be unbiased to reflect the machine's true behavior"
     },
     {
       "id": "M7-Q007",
@@ -735,7 +811,15 @@
         "D": "`150` ชิ้น"
       },
       "correct": "B",
-      "explanation": "สินค้าทั้งหมดที่ผลิตตั้งแต่จุดที่ดีล่าสุด (`4` ชม.ที่แล้ว) อยู่ในข่ายต้องกักกันตรวจสอบ 100%"
+      "explanation": "สินค้าทั้งหมดที่ผลิตตั้งแต่จุดที่ดีล่าสุด (`4` ชม.ที่แล้ว) อยู่ในข่ายต้องกักกันตรวจสอบ 100%",
+      "questionEn": "A high-speed stamping press runs at **`300` pcs/hour** with checks every **`4` hours**. If an OOC point is found, what is the maximum **Containment (Max Parts at Risk)** volume?",
+      "choicesEn": {
+        "A": "`75` pcs",
+        "B": "**`1,200` pcs** (`300 × 4 hr`)",
+        "C": "`300` pcs",
+        "D": "`150` pcs"
+      },
+      "explanationEn": "All product made since the last good point (`4` hr ago) is subject to 100% quarantine and sorting"
     },
     {
       "id": "M7-Q008",
@@ -751,7 +835,15 @@
         "D": "ทุก 240 นาที"
       },
       "correct": "B",
-      "explanation": "ยิ่งกระบวนการเร็วหรือเสี่ยงสูง ความถี่สุ่มต้องถี่ขึ้นเพื่อคุม Containment Exposure ให้คุ้มค่า"
+      "explanation": "ยิ่งกระบวนการเร็วหรือเสี่ยงสูง ความถี่สุ่มต้องถี่ขึ้นเพื่อคุม Containment Exposure ให้คุ้มค่า",
+      "questionEn": "An assembly line runs at **`120` pcs/hour**, and the manager wants to cap containment risk at **`60` pcs** max. At least how often must the **`Sampling Interval`** be set?",
+      "choicesEn": {
+        "A": "Every 120 minutes",
+        "B": "**Every `30` minutes** (`120 × 30/60 = 60 pcs`)",
+        "C": "Every 60 minutes",
+        "D": "Every 240 minutes"
+      },
+      "explanationEn": "Higher-speed or higher-risk processes require more frequent sampling to keep Containment Exposure manageable"
     },
     {
       "id": "M7-Q009",
@@ -767,7 +859,15 @@
         "D": "ไม่มีผู้ใช้งานหน้าไลน์"
       },
       "correct": "B",
-      "explanation": "Risk-based Sampling ใช้ทรัพยากรไปจับจุดที่มีความเสี่ยงเปลี่ยนแปลงสูง"
+      "explanation": "Risk-based Sampling ใช้ทรัพยากรไปจับจุดที่มีความเสี่ยงเปลี่ยนแปลงสูง",
+      "questionEn": "Which factor warrants **increasing Sampling Frequency (checking more often)** on the Sampling Plan?",
+      "choicesEn": {
+        "A": "A stable machine with $C_{pk} = 2.50$ all year",
+        "B": "**Recent Setup / material lot changeover, very high line speed, or rapid tooling wear**",
+        "C": "Destructive testing on a 50,000-baht part",
+        "D": "No operator at the line"
+      },
+      "explanationEn": "Risk-based Sampling focuses resources where the risk of change is highest"
     },
     {
       "id": "M7-Q010",
@@ -783,7 +883,15 @@
         "D": "จำนวนหน้ากระดาษรายงาน"
       },
       "correct": "B",
-      "explanation": "CTQ เชื่อมตรงจาก VOC และ PFMEA ลงสู่ Control Plan"
+      "explanation": "CTQ เชื่อมตรงจาก VOC และ PFMEA ลงสู่ Control Plan",
+      "questionEn": "What does **CTQ (Critical-to-Quality)** mean in SPC planning?",
+      "choicesEn": {
+        "A": "Factory electricity cost",
+        "B": "**Key product/process characteristics that directly affect customer requirements and safety**",
+        "C": "Meeting-room fan speed",
+        "D": "Number of report pages"
+      },
+      "explanationEn": "CTQs link directly from VOC and PFMEA into the Control Plan"
     },
     {
       "id": "M7-Q011",
@@ -799,7 +907,15 @@
         "D": "SPC ทำเฉพาะตอนเครื่องดับ"
       },
       "correct": "B",
-      "explanation": "การยืนยัน First-Piece ช่วยป้องกัน Mean ผิดตำแหน่งตั้งแต่ชิ้นแรกก่อนเริ่มเดินยาว"
+      "explanation": "การยืนยัน First-Piece ช่วยป้องกัน Mean ผิดตำแหน่งตั้งแต่ชิ้นแรกก่อนเริ่มเดินยาว",
+      "questionEn": "How do **`Setup Verification (First-Piece Check)`** and **In-Process SPC** work together?",
+      "choicesEn": {
+        "A": "Either one alone is enough; both are unnecessary",
+        "B": "**Setup Check confirms the starting target after adjustment/changeover, while In-Process SPC monitors drift during continuous running**",
+        "C": "Setup Check uses `np Chart` only",
+        "D": "SPC is only done when the machine is off"
+      },
+      "explanationEn": "Confirming the first piece prevents an off-target Mean from the start before long production runs"
     },
     {
       "id": "M7-Q012",
@@ -815,7 +931,15 @@
         "D": "ยกเลิก Rule 1 ได้เลย"
       },
       "correct": "B",
-      "explanation": "Automated 100% inspection ลดปริมาณของเสียค้างสายพานระหว่างรอบตรวจให้เหลือใกล้ศูนย์"
+      "explanation": "Automated 100% inspection ลดปริมาณของเสียค้างสายพานระหว่างรอบตรวจให้เหลือใกล้ศูนย์",
+      "questionEn": "A plant measures length `100%` using a high-speed automated sensor and logs every part at zero extra inspection cost. What is the main benefit for the **Sampling Plan**?",
+      "choicesEn": {
+        "A": "No Reaction Plan is needed",
+        "B": "**Reduces Containment Risk to `1` part per event (1-pc Containment) with immediate detection**",
+        "C": "Widens the tolerance",
+        "D": "Allows canceling Rule 1"
+      },
+      "explanationEn": "Automated 100% inspection cuts work-in-process defect exposure between checks to near zero"
     },
     {
       "id": "M7-Q013",
@@ -831,7 +955,15 @@
         "D": "-"
       },
       "correct": "A",
-      "explanation": "เป็นแนวทางการจัดการทรัพยากรอย่างฉลาด (Dynamic/Risk-based Sampling Audit)"
+      "explanation": "เป็นแนวทางการจัดการทรัพยากรอย่างฉลาด (Dynamic/Risk-based Sampling Audit)",
+      "questionEn": "`Sampling Frequency` on a production line should not stay fixed forever, but can be reviewed and adjusted wider or tighter when stability and $C_{pk}$ change based on real data.",
+      "choicesEn": {
+        "A": "**True**",
+        "B": "False",
+        "C": "-",
+        "D": "-"
+      },
+      "explanationEn": "This is smart resource management (Dynamic/Risk-based Sampling Audit)"
     },
     {
       "id": "M7-Q014",
@@ -847,7 +979,15 @@
         "D": "เพื่อลดเงินเดือนช่างเทคนิค"
       },
       "correct": "B",
-      "explanation": "คนหน้างานคือด่านหน้าที่สุดของ SPC ถ้านายช่างไม่เข้าใจ Noise vs Signal ระบบจะพังตั้งแต่วันแรก"
+      "explanation": "คนหน้างานคือด่านหน้าที่สุดของ SPC ถ้านายช่างไม่เข้าใจ Noise vs Signal ระบบจะพังตั้งแต่วันแรก",
+      "questionEn": "In Phases 1–4 of the SPC Roadmap, why must **\"operators be trained on reading rules and logging events\"** before handing the system over to the live line?",
+      "choicesEn": {
+        "A": "So operators draw charts 10% faster",
+        "B": "**So operators do not ignore alarms or over-adjust the machine (Tampering) when points are still within normal limits**",
+        "C": "So operators edit Excel formulas",
+        "D": "To cut technician pay"
+      },
+      "explanationEn": "Shop-floor operators are the first line of SPC; if they cannot distinguish Noise vs Signal, the system fails on day one"
     },
     {
       "id": "M7-Q015",
@@ -863,7 +1003,15 @@
         "D": "`45` ชิ้น"
       },
       "correct": "B",
-      "explanation": "ผลิต 90 ชิ้น/ชม. × 1 ชม. นับจากจุดที่ดีล่าสุด"
+      "explanation": "ผลิต 90 ชิ้น/ชม. × 1 ชม. นับจากจุดที่ดีล่าสุด",
+      "questionEn": "A turning process runs at **`90` pcs/hour**, sampling `5` consecutive parts every `60` minutes. If the latest point exceeds UCL, how many parts in the pipeline must initially be quarantined?",
+      "choicesEn": {
+        "A": "`5` pcs",
+        "B": "**`90` pcs**",
+        "C": "`180` pcs",
+        "D": "`45` pcs"
+      },
+      "explanationEn": "90 pcs/hr × 1 hr since the last good point"
     },
     {
       "id": "M7-Q016",
@@ -879,7 +1027,15 @@
         "D": "น้ำหนักม้วนเหล็ก"
       },
       "correct": "B",
-      "explanation": "การสึกหรอตามเวลาทำให้เกิด **Trend** บน $\\bar{X}$-$R$ จึงควรเปิด Trend Rule และลง Log เปลี่ยนมีด"
+      "explanation": "การสึกหรอตามเวลาทำให้เกิด **Trend** บน $\\bar{X}$-$R$ จึงควรเปิด Trend Rule และลง Log เปลี่ยนมีด",
+      "questionEn": "In **Machining (CNC Turning / Grinding)**, what is the **Dominant Variation** that the Control Chart should focus on catching?",
+      "choicesEn": {
+        "A": "Morning vs evening shift difference only",
+        "B": "**Time-to-Time Drift from Tool Wear (insert/grinding wheel wear) and Thermal Growth**",
+        "C": "Difference across Cavity 1–16",
+        "D": "Steel coil weight"
+      },
+      "explanationEn": "Wear over time creates a **Trend** on $\\bar{X}$-$R$, so enable the Trend Rule and log tool changes"
     },
     {
       "id": "M7-Q017",
@@ -895,7 +1051,15 @@
         "D": "ปิดกราฟทิ้ง"
       },
       "correct": "B",
-      "explanation": "Event Log เป็นตัวอธิบาย Step change ที่ตั้งใจทำ (Planned intervention) ได้ชัดเจนที่สุด"
+      "explanation": "Event Log เป็นตัวอธิบาย Step change ที่ตั้งใจทำ (Planned intervention) ได้ชัดเจนที่สุด",
+      "questionEn": "On an $\\bar{X}$-$R$ Chart for CNC shaft turning, the mean climbs steadily for `6` consecutive points; the operator then **replaces the cutting insert** and the next point drops straight back to `CL`. To prevent the chart from misreading a Shift OOC, what must the operator do?",
+      "choicesEn": {
+        "A": "Delete the previous 6 points",
+        "B": "**Record an Event Log (\"Tool Insert Replaced\") at that exact timestamp on the chart immediately**",
+        "C": "Expand `UCL` by 2x",
+        "D": "Close the chart"
+      },
+      "explanationEn": "An Event Log is the clearest way to explain an intentional step change (Planned intervention)"
     },
     {
       "id": "M7-Q018",
@@ -911,7 +1075,15 @@
         "D": "ตั้ง `UCL = 0`"
       },
       "correct": "B",
-      "explanation": "เชื่อมตรงหลัก Zero-Bound จาก Module 5: ค่ายิ่งน้อยยิ่งดีห้ามเตือนว่า \"เรียบเกินไป\" จาก LCL ติดลบ"
+      "explanation": "เชื่อมตรงหลัก Zero-Bound จาก Module 5: ค่ายิ่งน้อยยิ่งดีห้ามเตือนว่า \"เรียบเกินไป\" จาก LCL ติดลบ",
+      "questionEn": "A **CNC Grinding** station controls **Surface Roughness ($R_a$ `Max 0.80 µm`)**, whose values approach `0` and yield `LCL < 0`. How should SPC Rule 1 be configured?",
+      "choicesEn": {
+        "A": "Enable both `> UCL` and `< LCL`",
+        "B": "**Disable `< LCL` (since `LCL < 0` is not valid) and check Rule 1 only on `> UCL` together with `Raw Data > 0.80 µm` + `Trend`**",
+        "C": "Switch to a `p Chart`",
+        "D": "Set `UCL = 0`"
+      },
+      "explanationEn": "Directly applies the Zero-Bound principle from Module 5: lower-is-better must never alarm for being \"too smooth\" due to a negative LCL"
     },
     {
       "id": "M7-Q019",
@@ -927,7 +1099,15 @@
         "D": "`np` Chart"
       },
       "correct": "B",
-      "explanation": "เมื่อวัด 100% ต่อเนื่องด้วย PLC การเชื่อม Interlock หยุดงานชิ้นต่อชิ้นช่วยป้องกัน Defect หลุดได้สมบูรณ์"
+      "explanation": "เมื่อวัด 100% ต่อเนื่องด้วย PLC การเชื่อม Interlock หยุดงานชิ้นต่อชิ้นช่วยป้องกัน Defect หลุดได้สมบูรณ์",
+      "questionEn": "At an **Assembly station (auto screwdriving Torque or Press-Fit)** where the PLC reads torque for `100%` of parts, which SPC setup is most effective?",
+      "choicesEn": {
+        "A": "Write on paper 1 time per month",
+        "B": "**`I-MR` Chart on Auto PLC with an Interlock that immediately quarantines `1` part when out of bounds (`> UCL` or `Raw Data > Spec`)**",
+        "C": "`c` Chart",
+        "D": "`np` Chart"
+      },
+      "explanationEn": "With 100% PLC measurement, linking a part-by-part Interlock completely prevents defect escape"
     },
     {
       "id": "M7-Q020",
@@ -943,7 +1123,15 @@
         "D": "$\\bar{X}$-$R$ แบบผสม"
       },
       "correct": "B",
-      "explanation": "หลายจุดบนแผ่นเดียวไม่ใช่ subgroup ของ $\\bar{X}$-$S$ จึงติดตามค่าเฉลี่ยต่อแผ่นด้วย `I-MR` และดูความแปรปรวนภายในแผ่นแยกกัน (ISQC pp.271, 286)"
+      "explanation": "หลายจุดบนแผ่นเดียวไม่ใช่ subgroup ของ $\\bar{X}$-$S$ จึงติดตามค่าเฉลี่ยต่อแผ่นด้วย `I-MR` และดูความแปรปรวนภายในแผ่นแยกกัน (ISQC pp.271, 286)",
+      "questionEn": "In **SMT / Semiconductor**, when measuring Solder Paste or Oxide Thickness at **`16` sites per 1 board/wafer**, which chart approach should be used?",
+      "choicesEn": {
+        "A": "$\\bar{X}$-$S$ treating the 16 sites on one board as a subgroup",
+        "B": "**`I-MR` of the per-board mean + a separate within-board variation chart, and a `u` Chart for board defects when board count varies**",
+        "C": "`np` Chart",
+        "D": "Mixed $\\bar{X}$-$R$"
+      },
+      "explanationEn": "Multiple sites on one board are not an $\\bar{X}$-$S$ subgroup, so track the per-board mean with `I-MR` and within-board variation separately (ISQC pp.271, 286)"
     },
     {
       "id": "M7-Q021",
@@ -959,7 +1147,15 @@
         "D": "แรงดึงลวดบัดกรี"
       },
       "correct": "B",
-      "explanation": "ความต่างความยาว Runner และอุณหภูมิ Mold ทำให้แต่ละ Cavity มี Mean ประจำตัวต่างกัน"
+      "explanation": "ความต่างความยาว Runner และอุณหภูมิ Mold ทำให้แต่ละ Cavity มี Mean ประจำตัวต่างกัน",
+      "questionEn": "In **Injection Molding (multi-cavity molds such as `4` or `8` Cavities)**, which source of variation causes the biggest subgroup problem?",
+      "choicesEn": {
+        "A": "Lathe insert tool wear",
+        "B": "**Stream-to-Stream Bias (variation from one Cavity to another)**",
+        "C": "Steel coil changeover",
+        "D": "Solder wire tension"
+      },
+      "explanationEn": "Differences in runner length and mold temperature give each cavity its own distinct Mean"
     },
     {
       "id": "M7-Q022",
@@ -975,7 +1171,15 @@
         "D": "`LCL_R` จะเป็น 100"
       },
       "correct": "B",
-      "explanation": "กับดักสำคัญจาก Module 5 & 7: ห้ามผสม Multi-stream ต่าง Cavity เข้าใน 1 Subgroup เด็ดขาด!"
+      "explanation": "กับดักสำคัญจาก Module 5 & 7: ห้ามผสม Multi-stream ต่าง Cavity เข้าใน 1 Subgroup เด็ดขาด!",
+      "questionEn": "An injection molding technician picks **1 part each from Cavity `1, 2, 3, 4` (`n=4`) into 1 Subgroup** to plot an $\\bar{X}$-$R$ Chart. What abnormal symptom appears?",
+      "choicesEn": {
+        "A": "`UCL` becomes too narrow and alarms too often",
+        "B": "**Cavity-to-cavity differences inflate `R̄`, widening `UCL/LCL` abnormally so $\\bar{X}$ points hug the centerline (`Stratification`) and hide the bad cavity!**",
+        "C": "The chart turns into a `u Chart`",
+        "D": "`LCL_R` becomes 100"
+      },
+      "explanationEn": "Critical trap from Modules 5 & 7: never mix multi-stream cavities into 1 Subgroup!"
     },
     {
       "id": "M7-Q023",
@@ -991,7 +1195,15 @@
         "D": "ใช้ `c` Chart"
       },
       "correct": "B",
-      "explanation": "แยกกราฟตาม Stream เพื่อให้เห็นว่า Cavity หมายเลขใดที่ Gate ตันหรือเย็นผิดปกติ"
+      "explanation": "แยกกราฟตาม Stream เพื่อให้เห็นว่า Cavity หมายเลขใดที่ Gate ตันหรือเย็นผิดปกติ",
+      "questionEn": "What is the correct Rational Subgroup and Chart setup for a **4-Cavity Injection Mold (`STN-30`)**?",
+      "choicesEn": {
+        "A": "Mix all 4 cavities in one subgroup",
+        "B": "**Stratify by collecting consecutive parts per cavity (Per-Cavity $\\bar{X}$-$R$ or separate Critical Cavity tracking); never mix Cav 1–4 into one subgroup**",
+        "C": "Reduce inspection to 1 time per year",
+        "D": "Use a `c` Chart"
+      },
+      "explanationEn": "Separating charts by stream reveals which specific cavity has a blocked gate or abnormal cooling"
     },
     {
       "id": "M7-Q024",
@@ -1007,7 +1219,15 @@
         "D": "เฉพาะตอนพักเที่ยง"
       },
       "correct": "B",
-      "explanation": "Coil-to-Coil thickness & hardness variation เป็น Special Cause คลาสสิกของงาน Stamping"
+      "explanation": "Coil-to-Coil thickness & hardness variation เป็น Special Cause คลาสสิกของงาน Stamping",
+      "questionEn": "In **Stamping & Forming (high-speed metal stamping)**, which event always requires an extra subgroup check beyond the normal schedule?",
+      "choicesEn": {
+        "A": "Every time plant lights turn on/off",
+        "B": "**Every Material Coil Changeover or Shut Height adjustment**",
+        "C": "Every 5 years",
+        "D": "Only at lunch break"
+      },
+      "explanationEn": "Coil-to-Coil thickness & hardness variation is a classic Special Cause in stamping"
     },
     {
       "id": "M7-Q025",
@@ -1023,7 +1243,15 @@
         "D": "`I-MR Chart`"
       },
       "correct": "B",
-      "explanation": "นับชิ้นเสีย Go/No-Go ที่ `n = 100` คงที่ → `np Chart`"
+      "explanation": "นับชิ้นเสีย Go/No-Go ที่ `n = 100` คงที่ → `np Chart`",
+      "questionEn": "A **Progressive Stamping Press** runs **`600` pcs/hr** and checks **Tab Burr** by Go/No-Go on a fixed **`100` parts** per round. Which chart and `LCL` rule apply?",
+      "choicesEn": {
+        "A": "$\\bar{X}$-$S$ Chart",
+        "B": "**`np Chart` with `LCL = 0` when calculated negative (and a sampling interval that controls Containment)**",
+        "C": "`c Chart`",
+        "D": "`I-MR Chart`"
+      },
+      "explanationEn": "Counting Go/No-Go defective units at fixed `n = 100` → `np Chart`"
     },
     {
       "id": "M7-Q026",
@@ -1039,7 +1267,15 @@
         "D": "เลิกตรวจ Bend Angle"
       },
       "correct": "B",
-      "explanation": "Dominant variation ของ Stamping เชื่อมกับวัตถุดิบ Coil มาก"
+      "explanation": "Dominant variation ของ Stamping เชื่อมกับวัตถุดิบ Coil มาก",
+      "questionEn": "If a jump appears on the **Stamping Bend Angle** chart at **`10:15`, matching the log \"New Coil Lot Loaded\"**, what should you do?",
+      "choicesEn": {
+        "A": "Scold the operator immediately",
+        "B": "**Check the new Steel Coil lot's thickness/hardness spec sheet and adjust setup to target rather than blaming the press blindly**",
+        "C": "Delete all points before `10:15`",
+        "D": "Stop checking Bend Angle"
+      },
+      "explanationEn": "Stamping's dominant variation is strongly tied to coil raw material"
     },
     {
       "id": "M7-Q027",
@@ -1055,7 +1291,15 @@
         "D": "Range จะลดลงเหลือ 0"
       },
       "correct": "B",
-      "explanation": "เช่นเดียวกับ Multi-Cavity: Multi-Spindle ต้องแยก Stream ให้ชัดเจน"
+      "explanation": "เช่นเดียวกับ Multi-Cavity: Multi-Spindle ต้องแยก Stream ให้ชัดเจน",
+      "questionEn": "On a **Multi-Spindle CNC (6 Spindles)**, if Spindle #3 loosens and makes parts larger than the other 5 spindles, but the technician mixes all spindles into one chart, what happens?",
+      "choicesEn": {
+        "A": "The chart immediately pinpoints Spindle #3",
+        "B": "**The signal from Spindle #3 is masked or indistinguishable by head — separate charts per spindle or a Group Chart are needed**",
+        "C": "`Cpk` jumps to 3.0",
+        "D": "Range drops to 0"
+      },
+      "explanationEn": "Just like Multi-Cavity: Multi-Spindle streams must be separated clearly"
     },
     {
       "id": "M7-Q028",
@@ -1071,7 +1315,15 @@
         "D": "ใช้ประเมิน Spec Drawing"
       },
       "correct": "B",
-      "explanation": "การคุม Process Parameter (Input) ช่วยป้องกันก่อน Dimension ชิ้นงาน (Output) เพี้ยน"
+      "explanation": "การคุม Process Parameter (Input) ช่วยป้องกันก่อน Dimension ชิ้นงาน (Output) เพี้ยน",
+      "questionEn": "The **\"Melt Cushion / Injection Pressure Peak\"** parameter on an injection molding machine is what type of data, and how is it best monitored?",
+      "choicesEn": {
+        "A": "Attribute `c` Chart",
+        "B": "**Continuous Machine Parameter (`I-MR` or built-in machine SPC) that warns of shot-to-shot abnormalities early**",
+        "C": "Defect count data",
+        "D": "Used to evaluate drawing specs"
+      },
+      "explanationEn": "Controlling Process Parameters (Inputs) prevents part dimensions (Outputs) from drifting"
     },
     {
       "id": "M7-Q029",
@@ -1087,7 +1339,15 @@
         "D": "-"
       },
       "correct": "A",
-      "explanation": "สอดคล้องทั้ง Module 6 และ Rule Selection ใน Module 5"
+      "explanation": "สอดคล้องทั้ง Module 6 และ Rule Selection ใน Module 5",
+      "questionEn": "Understanding each machine's **Dominant Source of Variation** (e.g., Tool Wear in Machining vs Cavity Bias in Injection vs Coil in Stamping) is fundamental to choosing Rational Subgroups and Optional SPC Rules.",
+      "choicesEn": {
+        "A": "**True**",
+        "B": "False",
+        "C": "-",
+        "D": "-"
+      },
+      "explanationEn": "Consistent with both Module 6 and Rule Selection in Module 5"
     },
     {
       "id": "M7-Q030",
@@ -1103,7 +1363,15 @@
         "D": "จดย้อนหลังตอนเย็น"
       },
       "correct": "B",
-      "explanation": "จุดต่อเนื่องฝั่งเดียวของ `CL` เป็นสัญญาณว่าระดับของกระบวนการอาจเปลี่ยน (หรือระบบวัดเปลี่ยน) จึงต้องสืบหาสาเหตุ · AIAG ใช้ 7 จุด ส่วน Western Electric ใน Montgomery (ISQC) ใช้ 8 จุด ให้ยึดกฎที่ระบุใน Control Plan"
+      "explanation": "จุดต่อเนื่องฝั่งเดียวของ `CL` เป็นสัญญาณว่าระดับของกระบวนการอาจเปลี่ยน (หรือระบบวัดเปลี่ยน) จึงต้องสืบหาสาเหตุ · AIAG ใช้ 7 จุด ส่วน Western Electric ใน Montgomery (ISQC) ใช้ 8 จุด ให้ยึดกฎที่ระบุใน Control Plan",
+      "questionEn": "An **Automated Press-Fit** machine logs force (`kN`) for `100%` of parts on PLC. After switching to a new component lot, the **`I-MR`** chart triggers **7 consecutive points above `CL` (AIAG Shift Rule)**. What should the engineer do?",
+      "choicesEn": {
+        "A": "Disable the Shift Rule",
+        "B": "**Inspect the Force Curve and the new component lot per the Reaction Plan to find why the force level shifted**",
+        "C": "Widen `USL` unilaterally",
+        "D": "Log it later in the evening"
+      },
+      "explanationEn": "A run on one side of `CL` signals that the process level (or measurement system) may have shifted and must be investigated · AIAG uses 7 points whereas Western Electric in Montgomery (ISQC) uses 8 points; follow the rule specified in the Control Plan"
     },
     {
       "id": "M7-Q031",
@@ -1119,7 +1387,15 @@
         "D": "การใช้ซอฟต์แวร์ Cloud"
       },
       "correct": "B",
-      "explanation": "หากไม่พล็อตและดูทันทีหลังวัดเสร็จ SPC จะไร้ความหมายในการหยุดความสูญเสีย"
+      "explanation": "หากไม่พล็อตและดูทันทีหลังวัดเสร็จ SPC จะไร้ความหมายในการหยุดความสูญเสีย",
+      "questionEn": "What behavior does the plant problem **\"Wallpaper SPC\"** refer to?",
+      "choicesEn": {
+        "A": "Using blue graph paper",
+        "B": "**Jotting numbers down and plotting them all at once at shift/day end, turning the chart into wall decoration instead of real-time defect prevention**",
+        "C": "Posting 5S labels",
+        "D": "Using cloud software"
+      },
+      "explanationEn": "Without immediate plotting and review after measurement, SPC cannot stop waste"
     },
     {
       "id": "M7-Q032",
@@ -1135,7 +1411,15 @@
         "D": "ให้ฝ่ายบัญชีพล็อตให้"
       },
       "correct": "B",
-      "explanation": "การรู้ตัวทันทีทำให้หยุดปัญหาตั้งแต่ 1–5 ชิ้นแรก ไม่ใช่ 1,000 ชิ้น"
+      "explanation": "การรู้ตัวทันทีทำให้หยุดปัญหาตั้งแต่ 1–5 ชิ้นแรก ไม่ใช่ 1,000 ชิ้น",
+      "questionEn": "What is the golden timing rule for shop-floor Control Chart plotting (**Real-Time Plotting**)?",
+      "choicesEn": {
+        "A": "Plot every Friday afternoon",
+        "B": "**As soon as measurement finishes, plot and check rules immediately within `~1` minute before running further**",
+        "C": "Plot at month-end to send to the customer",
+        "D": "Have accounting plot it"
+      },
+      "explanationEn": "Immediate awareness stops problems at the first 1–5 parts instead of 1,000 parts"
     },
     {
       "id": "M7-Q033",
@@ -1151,7 +1435,15 @@
         "D": "เพราะสั้นเกินไป 2 คำ"
       },
       "correct": "B",
-      "explanation": "Reaction Plan ที่ดีต้องตอบได้ว่า: *Who does What, When, & How many parts to contain!*"
+      "explanation": "Reaction Plan ที่ดีต้องตอบได้ว่า: *Who does What, When, & How many parts to contain!*",
+      "questionEn": "A Control Plan's Reaction Plan column simply says **\"Notify Supervisor\"**. Why do IATF 16949 audits reject this as **Weak/Non-Actionable**?",
+      "choicesEn": {
+        "A": "Because it is written in English",
+        "B": "**Because it is vague — it does not state whether to stop the machine, how fast to re-measure, how far back to quarantine, or what causes to check!**",
+        "C": "Because the supervisor is away",
+        "D": "Because 2 words are too short"
+      },
+      "explanationEn": "A good Reaction Plan must answer: *Who does What, When, & How many parts to contain!*"
     },
     {
       "id": "M7-Q034",
@@ -1167,7 +1459,15 @@
         "D": "เดินเครื่องต่อจนครบ Lot"
       },
       "correct": "B",
-      "explanation": "ป้องกันการซ่อมมั่วหากแค่คีย์เลขผิด พร้อมรับประกันว่าไม่มีของเสียหลุดปะปนออกไป"
+      "explanation": "ป้องกันการซ่อมมั่วหากแค่คีย์เลขผิด พร้อมรับประกันว่าไม่มีของเสียหลุดปะปนออกไป",
+      "questionEn": "What is the most accurate immediate sequence in a **Reaction Plan when an Out-of-Control point occurs** on a machine?",
+      "choicesEn": {
+        "A": "Adjust offset immediately without checking anything → resume work",
+        "B": "**1) Stop/Pause output → 2) Verify by re-measuring the part/checking gage → 3) Quarantine product back to last good point → 4) Fix Special Cause & log**",
+        "C": "Delete that point and re-measure until it is inside limits",
+        "D": "Keep running until the lot finishes"
+      },
+      "explanationEn": "Prevents unnecessary tampering if it was just a typo while guaranteeing no defects escape"
     },
     {
       "id": "M7-Q035",
@@ -1183,7 +1483,15 @@
         "D": "ออกใบ CR ให้ลูกค้า"
       },
       "correct": "B",
-      "explanation": "Tier 1 จัดการอาการหน้างานมาตรฐานได้อย่างรวดเร็วภายใน 15 นาที"
+      "explanation": "Tier 1 จัดการอาการหน้างานมาตรฐานได้อย่างรวดเร็วภายใน 15 นาที",
+      "questionEn": "In a **3-Tier Escalation Matrix**, what is the typical role and timeframe (SLA) of **Tier 1 (Machine Operator)**?",
+      "choicesEn": {
+        "A": "7-day executive board meeting",
+        "B": "**Respond immediately within `0–15 min`: Verify measurement, contain initial parts, and resolve basic issues per WI (e.g., tool change/cleaning)**",
+        "C": "Permanently shut down the plant",
+        "D": "Issue a CR to the customer"
+      },
+      "explanationEn": "Tier 1 handles standard shop-floor symptoms quickly within 15 minutes"
     },
     {
       "id": "M7-Q036",
@@ -1199,7 +1507,15 @@
         "D": "เมื่อครบเวลาพักเบรก"
       },
       "correct": "B",
-      "explanation": "Tier 2 เข้ามาเสริมด้านเทคนิค Setup และสั่ง 100% Sort ในโซนกักกัน"
+      "explanation": "Tier 2 เข้ามาเสริมด้านเทคนิค Setup และสั่ง 100% Sort ในโซนกักกัน",
+      "questionEn": "When must an issue **Escalate from Tier 1 to Tier 2 (Line Leader / Process Technician — `15–60 min` SLA)**?",
+      "choicesEn": {
+        "A": "Whenever a point is in `Zone C`",
+        "B": "**When not resolved within `15 min`, OOC repeats 2 times in a row, or deeper machine setup/parameter adjustment is needed**",
+        "C": "When the machine is completely normal",
+        "D": "At break time"
+      },
+      "explanationEn": "Tier 2 brings technical setup expertise and orders 100% Sort in the quarantine zone"
     },
     {
       "id": "M7-Q037",
@@ -1215,7 +1531,15 @@
         "D": "ขยาย `UCL` ออกชั่วคราว"
       },
       "correct": "B",
-      "explanation": "Tier 3 ใช้มาตรการเชิงวิศวกรรมเต็มรูปแบบและกั้น Lot ป้องกันการหลุดส่งลูกค้า"
+      "explanation": "Tier 3 ใช้มาตรการเชิงวิศวกรรมเต็มรูปแบบและกั้น Lot ป้องกันการหลุดส่งลูกค้า",
+      "questionEn": "When a problem exceeds **`60 min`** or shows **repeated Raw Data > Specification Limits across parts/lots**, how must **Tier 3** respond?",
+      "choicesEn": {
+        "A": "Ship the product to the customer first",
+        "B": "**Escalate to Quality & Process Engineer to open Lot Hold (`OCAP` practice), run MRB review, and start Root Cause Analysis (8D/Module 8)**",
+        "C": "Delete all old charts",
+        "D": "Temporarily widen `UCL`"
+      },
+      "explanationEn": "Tier 3 applies full engineering controls and lot containment to prevent customer escape"
     },
     {
       "id": "M7-Q038",
@@ -1231,7 +1555,15 @@
         "D": "ลบ Row นั้นออกจากระบบ"
       },
       "correct": "B",
-      "explanation": "นี่คือเหตุผลที่ Step 1 ของ Reaction คือ Verify Data เสมอ เพื่อไม่ให้เกิด Tampering!"
+      "explanation": "นี่คือเหตุผลที่ Step 1 ของ Reaction คือ Verify Data เสมอ เพื่อไม่ให้เกิด Tampering!",
+      "questionEn": "A **Rule 1 (`> UCL`)** point occurs on `STN-10`. The operator pauses and re-checks within `1` minute, finding a **decimal typo (`25.30` instead of `25.03`)** while all actual parts measure normal. What should the Escalation Flowchart prescribe?",
+      "choicesEn": {
+        "A": "Replace the insert and adjust offset",
+        "B": "**Correct the mistyped value, log \"Typo Fixed — Verified OK\" in the Event Log, and resume running without adjusting the machine!**",
+        "C": "Scrap the entire shift's output",
+        "D": "Delete the row from the system"
+      },
+      "explanationEn": "This is why Step 1 of Reaction is always Verify Data — to prevent Tampering!"
     },
     {
       "id": "M7-Q039",
@@ -1247,7 +1579,15 @@
         "D": "ทิ้งชิ้นงานทั้งโรงงาน"
       },
       "correct": "B",
-      "explanation": "รับประกันความปลอดภัย 100% สำหรับสินค้าที่อาจผลิตในช่วงที่เครื่องเพิ่งไหล"
+      "explanation": "รับประกันความปลอดภัย 100% สำหรับสินค้าที่อาจผลิตในช่วงที่เครื่องเพิ่งไหล",
+      "questionEn": "What does **\"Containment back to the Last Good Subgroup (100% Backtrack)\"** mean?",
+      "choicesEn": {
+        "A": "Inspect only the last 1 part",
+        "B": "**Quarantine all parts produced between the last good subgroup and the OOC point for screening before release**",
+        "C": "Quarantine only tomorrow's parts",
+        "D": "Scrap the entire factory's output"
+      },
+      "explanationEn": "Guarantees 100% protection for parts potentially made while the machine was drifting"
     },
     {
       "id": "M7-Q040",
@@ -1263,7 +1603,15 @@
         "D": "เปลี่ยน Control Limits"
       },
       "correct": "B",
-      "explanation": "Event Log เป็นประวัติสำคัญสำหรับการตรวจ LPA และวิเคราะห์ย้อนหลัง"
+      "explanation": "Event Log เป็นประวัติสำคัญสำหรับการตรวจ LPA และวิเคราะห์ย้อนหลัง",
+      "questionEn": "A `Tier 1` operator replaces a cutting insert per WI and measures a Confirmation Subgroup, finding values right back at `CL`. What comes next?",
+      "choicesEn": {
+        "A": "Run the machine without logging anything",
+        "B": "**Record the Action & \"Tool Replaced\" in the chart's Event Log and resume continuous production (monitoring the next subgroup)**",
+        "C": "Close the SPC chart for 1 week",
+        "D": "Change Control Limits"
+      },
+      "explanationEn": "The Event Log provides essential history for LPA audits and retrospective analysis"
     },
     {
       "id": "M7-Q041",
@@ -1279,7 +1627,15 @@
         "D": "-"
       },
       "correct": "A",
-      "explanation": "กฎทองของ Shewhart: Common Cause ไม่ปรับเครื่อง ให้ปล่อยรันตามธรรมชาติ"
+      "explanation": "กฎทองของ Shewhart: Common Cause ไม่ปรับเครื่อง ให้ปล่อยรันตามธรรมชาติ",
+      "questionEn": "When points fluctuate normally within `UCL/LCL` and no Optional Rule triggers, **the Reaction Plan must instruct \"Do NOT adjust the machine\"** to prevent Over-Control (Tampering).",
+      "choicesEn": {
+        "A": "**True**",
+        "B": "False",
+        "C": "-",
+        "D": "-"
+      },
+      "explanationEn": "Shewhart's golden rule: do not adjust for Common Cause; let the process run naturally"
     },
     {
       "id": "M7-Q042",
@@ -1295,7 +1651,15 @@
         "D": "ทำให้ `Cpk` เพิ่มโดยอัตโนมัติ"
       },
       "correct": "B",
-      "explanation": "Digital Interlock และ Lot Hold อัตโนมัติ (แนวปฏิบัติ) ช่วยให้หยุดและกักกันได้ทันทีโดยไม่พึ่งความจำของคน"
+      "explanation": "Digital Interlock และ Lot Hold อัตโนมัติ (แนวปฏิบัติ) ช่วยให้หยุดและกักกันได้ทันทีโดยไม่พึ่งความจำของคน",
+      "questionEn": "If a machine has **Auto PLC + MES** that triggers an **\"Auto-Interlock to stop the line immediately\"** when `Raw Data > USL` or `Rule 1` fires, what is the Escalation advantage?",
+      "choicesEn": {
+        "A": "No engineers are needed in the plant at all",
+        "B": "**Eliminates Human Forgetfulness (forgetting to log/hesitating to stop) and immediately cuts defects escaping downstream to zero**",
+        "C": "Reduces the number of parts on the drawing",
+        "D": "Automatically increases `Cpk`"
+      },
+      "explanationEn": "Digital Interlock and automated Lot Hold (practice) stop and contain immediately without relying on human memory"
     },
     {
       "id": "M7-Q043",
@@ -1311,7 +1675,15 @@
         "D": "หัวหน้าไลน์ช่วยดูปัญหาภายใน 20 นาที"
       },
       "correct": "B",
-      "explanation": "\"Drive out fear\": ความกลัวทำให้ Escalation ปลอมและปล่อยของเสียจริงหลุดออกตลาด"
+      "explanation": "\"Drive out fear\": ความกลัวทำให้ Escalation ปลอมและปล่อยของเสียจริงหลุดออกตลาด",
+      "questionEn": "Which reflects the most broken Escalation culture on a production line?",
+      "choicesEn": {
+        "A": "A dashboard showing Tier 2 response times",
+        "B": "**Operators are blamed whenever they report OOC points, so they start faking numbers to keep charts looking clean**",
+        "C": "Clearly marked red-tag quarantine zones",
+        "D": "Line leaders helping troubleshoot within 20 minutes"
+      },
+      "explanationEn": "\"Drive out fear\": fear creates fake escalations and lets real defects escape to the market"
     },
     {
       "id": "M7-Q044",
@@ -1327,7 +1699,15 @@
         "D": "เพื่อเพิ่ม `n` เป็น 100"
       },
       "correct": "B",
-      "explanation": "การปล่อยเดินเครื่องต่อโดยไม่วัด Confirm เสี่ยงต่อการผลิตของเสียซ้ำอีก 1 ชั่วโมงเต็ม"
+      "explanation": "การปล่อยเดินเครื่องต่อโดยไม่วัด Confirm เสี่ยงต่อการผลิตของเสียซ้ำอีก 1 ชั่วโมงเต็ม",
+      "questionEn": "After adjusting/repairing a machine, why should we measure a **\"Verification / Confirmation Subgroup\"** immediately instead of waiting 1 hour for the next scheduled check?",
+      "choicesEn": {
+        "A": "To save paper",
+        "B": "**To confirm right away that the repair actually returned the machine near target (`CL`) before resuming production**",
+        "C": "To widen `UCL`",
+        "D": "To increase `n` to 100"
+      },
+      "explanationEn": "Resuming production without confirmation risks making scrap for 1 full extra hour"
     },
     {
       "id": "M7-Q045",
@@ -1343,7 +1723,15 @@
         "D": "การลบ Control Limits"
       },
       "correct": "B",
-      "explanation": "เชื่อมต่อตรงจาก Module 7 Process Monitoring เข้าสู่ Module 8 Problem Solving"
+      "explanation": "เชื่อมต่อตรงจาก Module 7 Process Monitoring เข้าสู่ Module 8 Problem Solving",
+      "questionEn": "When an OOC point cannot be resolved by **Tier 1 and Tier 2 and escalates to Tier 3**, which **Module 8** toolkit is used for root cause investigation and permanent correction?",
+      "choicesEn": {
+        "A": "Drawing pie charts",
+        "B": "**OCAP, 7 QC Tools (Fishbone/Pareto/Scatter), 5 Why, and PDCA/DMAIC**",
+        "C": "Repeating a Normality Test 10 times",
+        "D": "Deleting Control Limits"
+      },
+      "explanationEn": "Bridges directly from Module 7 Process Monitoring into Module 8 Problem Solving"
     },
     {
       "id": "M7-Q046",
@@ -1359,7 +1747,15 @@
         "D": "ลดความเร็วเครื่องจักร"
       },
       "correct": "B",
-      "explanation": "LPA ป้องกันไม่ให้ระบบ SPC ดีๆ ตายหายไปหลังเปิดตัวไม่กี่เดือน"
+      "explanation": "LPA ป้องกันไม่ให้ระบบ SPC ดีๆ ตายหายไปหลังเปิดตัวไม่กี่เดือน",
+      "questionEn": "What is the primary purpose of conducting **Layered Process Audits (LPA per `AIAG CQI-8`)** on an SPC system?",
+      "choicesEn": {
+        "A": "Fault-finding to cut operator bonuses",
+        "B": "**Sustaining discipline and consistent adherence to the Control Plan and shop-floor SPC through multi-level audits**",
+        "C": "Replacing gage calibration",
+        "D": "Slowing down machines"
+      },
+      "explanationEn": "LPA prevents good SPC systems from dying out a few months after launch"
     },
     {
       "id": "M7-Q047",
@@ -1375,7 +1771,15 @@
         "D": "ตรวจเฉพาะช่วงส่งของสิ้นปี"
       },
       "correct": "B",
-      "explanation": "ความถี่จากสั้นถี่หน้างานขึ้นสู่ภาพรวมผู้บริหารช่วยสร้างวัฒนธรรมคุณภาพทั้งองค์กร"
+      "explanation": "ความถี่จากสั้นถี่หน้างานขึ้นสู่ภาพรวมผู้บริหารช่วยสร้างวัฒนธรรมคุณภาพทั้งองค์กร",
+      "questionEn": "What is the standard 3-layer **LPA Cadence** structure in a manufacturing plant?",
+      "choicesEn": {
+        "A": "Everyone audits once a year",
+        "B": "**Layer 1 Line Supervisor (daily/shift) → Layer 2 Department Manager (weekly) → Layer 3 Plant Leadership (monthly)**",
+        "C": "Have customers audit every hour",
+        "D": "Audit only at year-end shipping"
+      },
+      "explanationEn": "Frequency cascading from short shop-floor checks to leadership oversight builds a plant-wide quality culture"
     },
     {
       "id": "M7-Q048",
@@ -1391,7 +1795,15 @@
         "D": "สั่งเปลี่ยน `UCL`"
       },
       "correct": "B",
-      "explanation": "ข้อตรวจสำคัญอันดับ 1 ของ SPC LPA คือต้องลงกราฟทันที ณ จุดเวลาที่วัด"
+      "explanation": "ข้อตรวจสำคัญอันดับ 1 ของ SPC LPA คือต้องลงกราฟทันที ณ จุดเวลาที่วัด",
+      "questionEn": "A manager conducts an **LPA at `15:30`** and sees the `14:00` and `15:00` chart slots are still blank; the operator says *\"I measured them, I'll write them all down at `17:00` before shift end\"*. How must the LPA be scored?",
+      "choicesEn": {
+        "A": "Pass, because measurements were taken",
+        "B": "**Fail on Real-Time Plotting! This is \"Wallpaper SPC\" and cannot warn or contain defects during the afternoon**",
+        "C": "Conditional Pass",
+        "D": "Order a `UCL` change"
+      },
+      "explanationEn": "Checkpoint #1 of SPC LPA is plotting immediately at the time of measurement"
     },
     {
       "id": "M7-Q049",
@@ -1407,7 +1819,15 @@
         "D": "ขาดสีหมึกปากกา"
       },
       "correct": "B",
-      "explanation": "LPA ที่ดีต้องลงไปดูวิธี \"หยิบชิ้นงานจริง\" ด้วย ไม่ใช่ดูแค่ตัวเลขบนกระดาษ"
+      "explanation": "LPA ที่ดีต้องลงไปดูวิธี \"หยิบชิ้นงานจริง\" ด้วย ไม่ใช่ดูแค่ตัวเลขบนกระดาษ",
+      "questionEn": "During an LPA at a 4-cavity injection press (`STN-30`), the auditor sees Subgroup `n=4` is collected by taking **one part each from Cavity 1, 2, 3, 4**. What non-conformance is this?",
+      "choicesEn": {
+        "A": "Expired gage calibration",
+        "B": "**Rational Subgroup Violation (Mixed-Stream Violation) — must separate charts by Cavity immediately and review shop-floor WI**",
+        "C": "Misplaced `np Chart`",
+        "D": "Low pen ink"
+      },
+      "explanationEn": "Effective LPA observes actual physical sampling, not just numbers on paper"
     },
     {
       "id": "M7-Q050",
@@ -1423,7 +1843,15 @@
         "D": "นับจำนวนหลอดไฟบนเพดาน"
       },
       "correct": "B",
-      "explanation": "การสังเกตหน้างานจริง (Gemba Observation) และถามปากเปล่าเปิดเผยความเข้าใจจริงได้ทันที"
+      "explanation": "การสังเกตหน้างานจริง (Gemba Observation) และถามปากเปล่าเปิดเผยความเข้าใจจริงได้ทันที",
+      "questionEn": "Among the 6 SPC LPA checkpoints, which best detects **\"Pencil-Whipping / faked numbers\"** or **\"not knowing how to read the chart\"**?",
+      "choicesEn": {
+        "A": "Asking the manager's nickname",
+        "B": "**Watching the operator measure live vs the Event Log and asking which optional rules apply beyond `Rule 1` + what to do on OOC**",
+        "C": "Checking operator shirt color",
+        "D": "Counting ceiling lights"
+      },
+      "explanationEn": "Gemba observation and oral questioning immediately reveal true understanding"
     },
     {
       "id": "M7-Q051",
@@ -1439,7 +1867,15 @@
         "D": "ใบสั่งซื้ออย่างเดียว"
       },
       "correct": "B",
-      "explanation": "ความเสี่ยงจาก PFMEA กำหนดแผนใน Control Plan → คุมจริงด้วย SPC → ตรวจยืนยันด้วย LPA แล้วป้อนกลับไปอัปเดต PFMEA"
+      "explanation": "ความเสี่ยงจาก PFMEA กำหนดแผนใน Control Plan → คุมจริงด้วย SPC → ตรวจยืนยันด้วย LPA แล้วป้อนกลับไปอัปเดต PFMEA",
+      "questionEn": "Which 4 elements form the **Closed-Loop Quality Ecosystem** in an IATF 16949 plant?",
+      "choicesEn": {
+        "A": "Leave forms, receipts, lunch menus, brochures",
+        "B": "**PFMEA ↔ Control Plan ↔ Live SPC Chart ↔ Layered Process Audit (LPA)**",
+        "C": "Drawing only",
+        "D": "Purchase orders only"
+      },
+      "explanationEn": "PFMEA risks drive Control Plan controls → monitored live by SPC → verified by LPA and fed back to update PFMEA"
     },
     {
       "id": "M7-Q052",
@@ -1455,7 +1891,15 @@
         "D": "ตรวจ `LCL = -0.15`"
       },
       "correct": "B",
-      "explanation": "เชื่อมความรู้ Module 5 Zero-Bound เข้ากับ Module 7 Control Plan จริงอย่างสมบูรณ์"
+      "explanation": "เชื่อมความรู้ Module 5 Zero-Bound เข้ากับ Module 7 Control Plan จริงอย่างสมบูรณ์",
+      "questionEn": "**(Workshop 7 `STN-20` CNC Grinding):** Controlling **`Surface_Roughness_Ra` (`Max 0.80 µm`)**, `n = 5` every `60` minutes (`90 pcs/hr`). Which Control Plan configuration is most accurate?",
+      "choicesEn": {
+        "A": "Use `np Chart` checking `< LCL`",
+        "B": "**Use `X̄-R Chart`, `Mandatory Rule 1` on `> UCL` only (`LCL < 0` not valid) + `Raw Data > 0.80 µm` + `Trend (6)`, max containment `90` pcs**",
+        "C": "Use `I-MR`, enable all 8 rules",
+        "D": "Check `LCL = -0.15`"
+      },
+      "explanationEn": "Cleanly connects Module 5 Zero-Bound rules with a real Module 7 Control Plan"
     },
     {
       "id": "M7-Q053",
@@ -1471,7 +1915,15 @@
         "D": "`c Chart`"
       },
       "correct": "B",
-      "explanation": "ใช้จุดแข็งของ PLC 100% + `I-MR` ทำให้ความเสี่ยงเหลือเพียงชิ้นต่อชิ้น!"
+      "explanation": "ใช้จุดแข็งของ PLC 100% + `I-MR` ทำให้ความเสี่ยงเหลือเพียงชิ้นต่อชิ้น!",
+      "questionEn": "**(Workshop 7 `STN-50` Auto Torque):** Screwing at `60 pcs/hr`, PLC reads torque **100% of parts (`n = 1`, every 1 min)**. How should Chart and Containment be set?",
+      "choicesEn": {
+        "A": "`X̄-S` with 600-pc containment",
+        "B": "**`I-MR (Auto PLC)` with Auto-Interlock for immediate `1`-part containment per event**",
+        "C": "`u Chart` with 1,200-pc containment",
+        "D": "`c Chart`"
+      },
+      "explanationEn": "Leveraging 100% PLC + `I-MR` reduces exposure to a single part at a time!"
     },
     {
       "id": "M7-Q054",
@@ -1487,7 +1939,15 @@
         "D": "`X̄-R Chart`"
       },
       "correct": "B",
-      "explanation": "นับจุดตำหนิที่จำนวนแผงไม่เท่ากันต้องใช้ `u Chart` และต้องคุมความถูกต้องของค่าตัวหาร `n_i` ด้วย LPA"
+      "explanation": "นับจุดตำหนิที่จำนวนแผงไม่เท่ากันต้องใช้ `u Chart` และต้องคุมความถูกต้องของค่าตัวหาร `n_i` ด้วย LPA",
+      "questionEn": "**(Workshop 7 `STN-60` SMT Solder):** Inspecting **\"Solder Bridge Defects\"** on PCBs where inspected batch size varies from `20` to `50` boards/round. Which Chart and LPA focus are required?",
+      "choicesEn": {
+        "A": "`c Chart` without logging board count",
+        "B": "**`u Chart` (`Defects per board`), with LPA verifying accurate logging of board count `n_i` each lot so staircase `UCL` is exact**",
+        "C": "`np Chart`",
+        "D": "`X̄-R Chart`"
+      },
+      "explanationEn": "Defect counts across varying board counts require a `u Chart`, and LPA must verify the denominator `n_i`"
     },
     {
       "id": "M7-Q055",
@@ -1503,7 +1963,15 @@
         "D": "ทุก 60 นาที"
       },
       "correct": "B",
-      "explanation": "การลด Sampling Interval จาก 120 นาที เหลือ 30 นาที ลด Max Parts at Risk จาก 1,200 เหลือ 300 ชิ้น (-75%)"
+      "explanation": "การลด Sampling Interval จาก 120 นาที เหลือ 30 นาที ลด Max Parts at Risk จาก 1,200 เหลือ 300 ชิ้น (-75%)",
+      "questionEn": "**(Workshop 7 Part B — Containment Math):** At stamping station `STN-40` (`600` pcs/hr), **`np` (`n=100`)** was sampled every `120` min, creating **`1,200` pcs** containment risk. To cut containment risk by **75%** down to **`<= 300` pcs**, what must the new sampling interval be?",
+      "choicesEn": {
+        "A": "Every 240 minutes",
+        "B": "**Every `30` minutes (`600 × 30/60 = 300` pcs)**",
+        "C": "Every 90 minutes",
+        "D": "Every 60 minutes"
+      },
+      "explanationEn": "Cutting Sampling Interval from 120 min to 30 min reduces Max Parts at Risk from 1,200 to 300 pcs (-75%)"
     },
     {
       "id": "M7-Q056",
@@ -1519,7 +1987,15 @@
         "D": "จำนวนผู้เข้าชมโรงงาน"
       },
       "correct": "B",
-      "explanation": "เกจวัดที่ไม่ Calibration จะทำให้การตัดสินใจ Pass/Fail ของ `np Chart` เพี้ยนทั้งกะ"
+      "explanation": "เกจวัดที่ไม่ Calibration จะทำให้การตัดสินใจ Pass/Fail ของ `np Chart` เพี้ยนทั้งกะ",
+      "questionEn": "Following `M7-Q055` at `STN-40`, when auditing `LPA` on the Go/No-Go burr gage for the `np Chart`, what must the LPA auditor confirm?",
+      "choicesEn": {
+        "A": "Company logo color",
+        "B": "**Sample size stays fixed at `n = 100`, `LCL` is not negative (`0`), and the Go/No-Go Gage Calibration sticker is unexpired**",
+        "C": "Grand mean `X̄̄` of length",
+        "D": "Number of plant visitors"
+      },
+      "explanationEn": "An uncalibrated gage corrupts every Pass/Fail decision on the `np Chart` all shift"
     },
     {
       "id": "M7-Q057",
@@ -1535,7 +2011,15 @@
         "D": "ห้ามบันทึกจุด OOC อีก"
       },
       "correct": "B",
-      "explanation": "ข้อมูล Audit ไม่ใช่แค่ใบให้คะแนน แต่เป็นสัญญาณกระตุ้น Continuous Improvement"
+      "explanation": "ข้อมูล Audit ไม่ใช่แค่ใบให้คะแนน แต่เป็นสัญญาณกระตุ้น Continuous Improvement",
+      "questionEn": "If **3 months of LPA Audit data** show a department having **4 recurring OOC events per week at the same spot closed only with band-aid fixes**, how does the **Closed-Loop** work?",
+      "choicesEn": {
+        "A": "Stop auditing that department with LPA",
+        "B": "**Feed LPA issue frequency back to raise Risk in PFMEA, update Reaction Plan / Control Plan, and launch a root-cause project (Module 8)**",
+        "C": "Delete old LPA history",
+        "D": "Forbid logging OOC points"
+      },
+      "explanationEn": "Audit data is not just a scorecard — it is a trigger for Continuous Improvement"
     },
     {
       "id": "M7-Q058",
@@ -1551,7 +2035,15 @@
         "D": "-"
       },
       "correct": "A",
-      "explanation": "สอดคล้องเต็มรูปแบบกับ Section 3 & 4"
+      "explanation": "สอดคล้องเต็มรูปแบบกับ Section 3 & 4",
+      "questionEn": "A key item LPA must verify on every station's **Reaction Plan** is that it includes **timeframes (e.g., Tier 1 `0–15 min`)** and **explicit containment scope**, rather than a vague *\"Notify supervisor\"*.",
+      "choicesEn": {
+        "A": "**True**",
+        "B": "False",
+        "C": "-",
+        "D": "-"
+      },
+      "explanationEn": "Fully aligns with Sections 3 & 4"
     },
     {
       "id": "M7-Q059",
@@ -1567,7 +2059,15 @@
         "D": "ปิดกราฟทิ้ง"
       },
       "correct": "B",
-      "explanation": "เครื่องวัดที่พ้นกำหนดสอบเทียบทำลายความน่าเชื่อถือของข้อมูล SPC ทั้งหมด (เชื่อม Module 9 MSA)"
+      "explanation": "เครื่องวัดที่พ้นกำหนดสอบเทียบทำลายความน่าเชื่อถือของข้อมูล SPC ทั้งหมด (เชื่อม Module 9 MSA)",
+      "questionEn": "If a gage on the Control Plan (`STN-10`) has a Calibration sticker **expired by 2 weeks** during an LPA, what is the correct action?",
+      "choicesEn": {
+        "A": "Keep measuring because it still displays numbers",
+        "B": "**Quarantine/Hold the gage, switch to a calibrated backup, and assess retrospective risk on data measured over those 2 weeks**",
+        "C": "Secretly scrape off the sticker",
+        "D": "Close the chart"
+      },
+      "explanationEn": "An overdue gage invalidates the trustworthiness of all SPC data (links to Module 9 MSA)"
     },
     {
       "id": "M7-Q060",
@@ -1583,7 +2083,15 @@
         "D": "การเลือกชนิด `p vs u` Chart"
       },
       "correct": "B",
-      "explanation": "เมื่อจับความผิดปกติได้ใน Module 7 แล้ว → Module 8 คือวิธีวิเคราะห์และกำจัดปัญหาให้หมดไปถาวร!"
+      "explanation": "เมื่อจับความผิดปกติได้ใน Module 7 แล้ว → Module 8 คือวิธีวิเคราะห์และกำจัดปัญหาให้หมดไปถาวร!",
+      "questionEn": "After deploying SPC, Reaction Plans, Escalation, and LPA in Module 7 to detect Out-of-Control points on the line, what is the next topic in **Module 8**?",
+      "choicesEn": {
+        "A": "Basics of arithmetic mean",
+        "B": "**SPC Problem Solving: Full OCAP workflow, 7 QC Tools, Root Cause Analysis (5 Why / Fishbone / Fault Tree), and PDCA/DMAIC**",
+        "C": "Biography of Walter Shewhart",
+        "D": "Choosing `p vs u` Chart"
+      },
+      "explanationEn": "Once abnormalities are caught in Module 7 → Module 8 teaches how to analyze and eliminate them permanently!"
     }
   ],
   "workshops": {
@@ -1680,5 +2188,6 @@
       }
     ]
   },
-  "resourcesMarkdown": "# Module 7 Quick Reference: Formula Cheat Sheet & Glossary\n\nเอกสารสรุปสำหรับปุ่ม **`Resources`** ประจำ Module 7 (SPC for Manufacturing Process, Sampling, Escalation & LPA)\n\n---\n\n## 1. สูตรคำนวณความเสี่ยงกักกัน & กฎ Sampling Plan\n\n$$\\text{Max Parts at Risk (Containment)} = \\text{Line Speed (pcs/hr)} \\times \\frac{\\text{Sampling Interval (min)}}{60}$$\n\n- **หลัก Rational Subgroup:** หยิบ **`5` ชิ้นผลิตต่อเนื่องติดกัน** ณ จุดเวลาเดียว จากแหล่งเดียวกัน (ห้ามผสมข้าม Machine / Spindle / Cavity!)\n- **กฎ Critical Few (CTQ):** เลือกเฉพาะ **CC/SC และ PFMEA High AP/Severity** แทนการเปิดทุกจุดจนเกิด **Pencil-Whipping**\n\n---\n\n## 2. คู่มือวาง SPC ตามประเภทกระบวนการ (4 Main Processes)\n\n| กระบวนการ | Dominant Noise | ตัวอย่าง CTQ | วิธีเก็บ Subgroup & Chart แนะนำ | กฎเสริม / Event Log สำคัญ |\n|---|---|---|---|---|\n| **Machining** (CNC Turning/Grinding) | Tool Wear / Thermal Drift | Shaft OD / Bore / **Roughness ($R_a$)** | `5` ชิ้นติดกันจาก Spindle เดียว (`X̄-R`) | **Trend (6 pts)**, `Ra` ใช้ **UCL Only**, ลง Log เปลี่ยนมีด |\n| **Assembly & SMT** (Torque / Paste) | Piece-to-Piece / Multi-Site | Bolt Torque / Paste Vol / Solder Defects | PLC 100% **`I-MR`** / 16-site **`I-MR`** (ค่าเฉลี่ยต่อแผ่น + chart ภายในแผ่น) / **`u`** | Auto Interlock หยุดทีละ `1` ชิ้น / Hold Lot (แนวปฏิบัติ) |\n| **Injection Molding** (Multi-Cavity) | **Cavity-to-Cavity Stream Bias** | Part Weight / Critical Boss ID | **Stratified Per Cavity (`X̄-R`)** | **ห้ามผสม Cav 1–4 ลงกลุ่มเดียวเด็ดขาด!** |\n| **Stamping Press** (Die & Coil) | **Coil Lot Swap** & Punch Wear | Bend Angle / Burr Height | `5` ชิ้นติดกัน (`X̄-R`) + `np` (`n` คงที่) | ตรวจเพิ่ม **ทุกครั้งที่เปลี่ยน Coil**, ปัด `LCL_np = 0` |\n\n---\n\n## 3. โครงสร้าง 3-Tier Escalation Matrix & SLA\n\n| Tier | ผู้รับผิดชอบ | SLA (กรอบเวลา) | หน้าที่ปฏิบัติทันที |\n|---|---|---|---|\n| **Tier 1** | Operator หน้าเครื่อง | **`0 – 15 นาที`** | Auto-Pause → Verify วัดซ้ำ (`< 2 นาที`) → Contain ย้อนหลัง → เช็กพื้นฐาน/เปลี่ยนมีด |\n| **Tier 2** | Line Leader / Tech | **`15 – 60 นาที`** | ตรวจ Setup/Fixture/Parameter เครื่องจักร + สั่ง 100% Sort ในโซนกักกัน |\n| **Tier 3** | QE / PE Engineer | **`> 60 นาที` หรือ Raw > Spec ร้ายแรง** | สั่ง **Lot Hold (แนวปฏิบัติตาม `OCAP`)**, เปิด MRB & 8D Root Cause Analysis (**Module 8**) |\n\n---\n\n## 4. Top 6 LPA Checkpoints (AIAG CQI-8)\n1. **Real-Time Plot?** (ไม่เป็น Wallpaper SPC รอเขียนตอนเลิกกะ)  \n2. **Consecutive / Stratified Subgroup?** (ไม่ Cherry-pick ไม่ผสม Cavity)  \n3. **Rule Literacy?** (เข้าใจ Rule 1 บน Valid Limits + Optional Rules)  \n4. **Event Log Match?** (จดเปลี่ยนมีด/Coil/Offset ตรงหน้างาน)  \n5. **Reaction Sign-Off?** (กักกัน & Escalate ครบเมื่อเคยหลุดเส้น)  \n6. **Gage Calibrated?** (รหัสตรง Control Plan & ไม่หมดอายุ)\n\n---\n\n## 5. อภิธานศัพท์ (Bilingual Glossary)\n\n| Term (EN) | คำศัพท์ / ความหมาย (TH) |\n|---|---|\n| **Wallpaper SPC** | กราฟที่รอจดย้อนหลังปลายกะจนไร้ประโยชน์ในการป้องกันของเสียแบบ Real-time |\n| **Pencil-Whipping** | การเขียน/กรอกตัวเลขเดาบนกราฟให้ดูสวยโดยไม่ได้วัดจริง (มักเกิดเมื่อภาระจุดตรวจล้น) |\n| **Containment Exposure** | จำนวนชิ้นงานสูงสุดที่ผลิตขึ้นระหว่างรอบตรวจและต้องถูกกักกันเมื่อเกิด OOC |\n| **Stratified Per-Cavity SPC** | การแยกกราฟควบคุมทีละ Cavity/Spindle เพื่อไม่ให้ความต่างระหว่างหัวปนใน $R$ |\n| **Actionable Reaction Plan** | แผนโต้ตอบที่ระบุผู้ทำ ขั้นตอน เวลา และปริมาณกักกันชัดเจน (ไม่ใช่แค่ \"แจ้งหัวหน้า\") |\n| **3-Tier Escalation** | การส่งต่อปัญหาตามลำดับขั้นและกรอบเวลา (`Operator → Leader/Tech → QE/PE`) |\n| **Layered Process Audit (LPA)** | การตรวจประเมินวินัยหน้างานหลายระดับชั้น (`AIAG CQI-8`: รายวัน/สัปดาห์/เดือน) |\n"
+  "resourcesMarkdown": "# Module 7 Quick Reference: Formula Cheat Sheet & Glossary\n\nเอกสารสรุปสำหรับปุ่ม **`Resources`** ประจำ Module 7 (SPC for Manufacturing Process, Sampling, Escalation & LPA)\n\n---\n\n## 1. สูตรคำนวณความเสี่ยงกักกัน & กฎ Sampling Plan\n\n$$\\text{Max Parts at Risk (Containment)} = \\text{Line Speed (pcs/hr)} \\times \\frac{\\text{Sampling Interval (min)}}{60}$$\n\n- **หลัก Rational Subgroup:** หยิบ **`5` ชิ้นผลิตต่อเนื่องติดกัน** ณ จุดเวลาเดียว จากแหล่งเดียวกัน (ห้ามผสมข้าม Machine / Spindle / Cavity!)\n- **กฎ Critical Few (CTQ):** เลือกเฉพาะ **CC/SC และ PFMEA High AP/Severity** แทนการเปิดทุกจุดจนเกิด **Pencil-Whipping**\n\n---\n\n## 2. คู่มือวาง SPC ตามประเภทกระบวนการ (4 Main Processes)\n\n| กระบวนการ | Dominant Noise | ตัวอย่าง CTQ | วิธีเก็บ Subgroup & Chart แนะนำ | กฎเสริม / Event Log สำคัญ |\n|---|---|---|---|---|\n| **Machining** (CNC Turning/Grinding) | Tool Wear / Thermal Drift | Shaft OD / Bore / **Roughness ($R_a$)** | `5` ชิ้นติดกันจาก Spindle เดียว (`X̄-R`) | **Trend (6 pts)**, `Ra` ใช้ **UCL Only**, ลง Log เปลี่ยนมีด |\n| **Assembly & SMT** (Torque / Paste) | Piece-to-Piece / Multi-Site | Bolt Torque / Paste Vol / Solder Defects | PLC 100% **`I-MR`** / 16-site **`I-MR`** (ค่าเฉลี่ยต่อแผ่น + chart ภายในแผ่น) / **`u`** | Auto Interlock หยุดทีละ `1` ชิ้น / Hold Lot (แนวปฏิบัติ) |\n| **Injection Molding** (Multi-Cavity) | **Cavity-to-Cavity Stream Bias** | Part Weight / Critical Boss ID | **Stratified Per Cavity (`X̄-R`)** | **ห้ามผสม Cav 1–4 ลงกลุ่มเดียวเด็ดขาด!** |\n| **Stamping Press** (Die & Coil) | **Coil Lot Swap** & Punch Wear | Bend Angle / Burr Height | `5` ชิ้นติดกัน (`X̄-R`) + `np` (`n` คงที่) | ตรวจเพิ่ม **ทุกครั้งที่เปลี่ยน Coil**, ปัด `LCL_np = 0` |\n\n---\n\n## 3. โครงสร้าง 3-Tier Escalation Matrix & SLA\n\n| Tier | ผู้รับผิดชอบ | SLA (กรอบเวลา) | หน้าที่ปฏิบัติทันที |\n|---|---|---|---|\n| **Tier 1** | Operator หน้าเครื่อง | **`0 – 15 นาที`** | Auto-Pause → Verify วัดซ้ำ (`< 2 นาที`) → Contain ย้อนหลัง → เช็กพื้นฐาน/เปลี่ยนมีด |\n| **Tier 2** | Line Leader / Tech | **`15 – 60 นาที`** | ตรวจ Setup/Fixture/Parameter เครื่องจักร + สั่ง 100% Sort ในโซนกักกัน |\n| **Tier 3** | QE / PE Engineer | **`> 60 นาที` หรือ Raw > Spec ร้ายแรง** | สั่ง **Lot Hold (แนวปฏิบัติตาม `OCAP`)**, เปิด MRB & 8D Root Cause Analysis (**Module 8**) |\n\n---\n\n## 4. Top 6 LPA Checkpoints (AIAG CQI-8)\n1. **Real-Time Plot?** (ไม่เป็น Wallpaper SPC รอเขียนตอนเลิกกะ)  \n2. **Consecutive / Stratified Subgroup?** (ไม่ Cherry-pick ไม่ผสม Cavity)  \n3. **Rule Literacy?** (เข้าใจ Rule 1 บน Valid Limits + Optional Rules)  \n4. **Event Log Match?** (จดเปลี่ยนมีด/Coil/Offset ตรงหน้างาน)  \n5. **Reaction Sign-Off?** (กักกัน & Escalate ครบเมื่อเคยหลุดเส้น)  \n6. **Gage Calibrated?** (รหัสตรง Control Plan & ไม่หมดอายุ)\n\n---\n\n## 5. อภิธานศัพท์ (Bilingual Glossary)\n\n| Term (EN) | คำศัพท์ / ความหมาย (TH) |\n|---|---|\n| **Wallpaper SPC** | กราฟที่รอจดย้อนหลังปลายกะจนไร้ประโยชน์ในการป้องกันของเสียแบบ Real-time |\n| **Pencil-Whipping** | การเขียน/กรอกตัวเลขเดาบนกราฟให้ดูสวยโดยไม่ได้วัดจริง (มักเกิดเมื่อภาระจุดตรวจล้น) |\n| **Containment Exposure** | จำนวนชิ้นงานสูงสุดที่ผลิตขึ้นระหว่างรอบตรวจและต้องถูกกักกันเมื่อเกิด OOC |\n| **Stratified Per-Cavity SPC** | การแยกกราฟควบคุมทีละ Cavity/Spindle เพื่อไม่ให้ความต่างระหว่างหัวปนใน $R$ |\n| **Actionable Reaction Plan** | แผนโต้ตอบที่ระบุผู้ทำ ขั้นตอน เวลา และปริมาณกักกันชัดเจน (ไม่ใช่แค่ \"แจ้งหัวหน้า\") |\n| **3-Tier Escalation** | การส่งต่อปัญหาตามลำดับขั้นและกรอบเวลา (`Operator → Leader/Tech → QE/PE`) |\n| **Layered Process Audit (LPA)** | การตรวจประเมินวินัยหน้างานหลายระดับชั้น (`AIAG CQI-8`: รายวัน/สัปดาห์/เดือน) |\n",
+  "resourcesMarkdownEn": "# Module 7 Quick Reference: Formula Cheat Sheet & Glossary\n\nSummary reference for the Module 7 **`Resources`** button (SPC for Manufacturing Process, Sampling, Escalation & LPA)\n\n---\n\n## 1. Containment Risk Formula & Sampling Plan Rules\n\n$$\\text{Max Parts at Risk (Containment)} = \\text{Line Speed (pcs/hr)} \\times \\frac{\\text{Sampling Interval (min)}}{60}$$\n\n- **Rational Subgroup Principle:** Pick **`5` consecutively produced parts** at one point in time from the same source (never mix across Machine / Spindle / Cavity!)\n- **Critical Few (CTQ) Rule:** Select only **CC/SC and PFMEA High AP/Severity** characteristics instead of opening every point and causing **Pencil-Whipping**\n\n---\n\n## 2. SPC Guide by Process Type (4 Main Processes)\n\n| Process | Dominant Noise | Example CTQ | Recommended Subgroup & Chart | Key Optional Rules / Event Log |\n|---|---|---|---|---|\n| **Machining** (CNC Turning/Grinding) | Tool Wear / Thermal Drift | Shaft OD / Bore / **Roughness ($R_a$)** | `5` consecutive parts from one Spindle (`X̄-R`) | **Trend (6 pts)**, `Ra` uses **UCL Only**, log tool changes |\n| **Assembly & SMT** (Torque / Paste) | Piece-to-Piece / Multi-Site | Bolt Torque / Paste Vol / Solder Defects | PLC 100% **`I-MR`** / 16-site **`I-MR`** (per-board mean + within-board chart) / **`u`** | Auto Interlock stops `1` part at a time / Hold Lot (practice) |\n| **Injection Molding** (Multi-Cavity) | **Cavity-to-Cavity Stream Bias** | Part Weight / Critical Boss ID | **Stratified Per Cavity (`X̄-R`)** | **Never mix Cav 1–4 into one subgroup!** |\n| **Stamping Press** (Die & Coil) | **Coil Lot Swap** & Punch Wear | Bend Angle / Burr Height | `5` consecutive parts (`X̄-R`) + `np` (fixed `n`) | Inspect **at every Coil changeover**, clamp `LCL_np = 0` |\n\n---\n\n## 3. 3-Tier Escalation Matrix & SLA Structure\n\n| Tier | Owner | SLA (Timeframe) | Immediate Responsibility |\n|---|---|---|---|\n| **Tier 1** | Machine Operator | **`0 – 15 min`** | Auto-Pause → Verify re-measure (`< 2 min`) → Backtrack contain → Basic check/tool change |\n| **Tier 2** | Line Leader / Tech | **`15 – 60 min`** | Inspect machine Setup/Fixture/Parameters + order 100% Sort in quarantine zone |\n| **Tier 3** | QE / PE Engineer | **`> 60 min` or severe Raw > Spec** | Issue **Lot Hold (`OCAP` practice)**, open MRB & 8D Root Cause Analysis (**Module 8**) |\n\n---\n\n## 4. Top 6 LPA Checkpoints (AIAG CQI-8)\n1. **Real-Time Plot?** (No Wallpaper SPC left until end of shift)  \n2. **Consecutive / Stratified Subgroup?** (No cherry-picking, no mixed cavities)  \n3. **Rule Literacy?** (Understands Rule 1 on Valid Limits + Optional Rules)  \n4. **Event Log Match?** (Tool/Coil/Offset changes logged on the floor)  \n5. **Reaction Sign-Off?** (Full containment & escalation when out of limits)  \n6. **Gage Calibrated?** (ID matches Control Plan & unexpired)\n\n---\n\n## 5. Bilingual Glossary\n\n| Term (EN) | Definition / Meaning |\n|---|---|\n| **Wallpaper SPC** | Charts filled in retroactively at shift end, useless for real-time defect prevention |\n| **Pencil-Whipping** | Writing/guessing numbers on a chart to look good without actually measuring (often from measurement overload) |\n| **Containment Exposure** | Maximum number of parts produced between checks that must be quarantined when OOC occurs |\n| **Stratified Per-Cavity SPC** | Separating control charts by Cavity/Spindle so differences between heads do not inflate $R$ |\n| **Actionable Reaction Plan** | A response plan specifying owner, steps, timing, and containment scope clearly (not just \"Notify supervisor\") |\n| **3-Tier Escalation** | Escalating issues by tier and timeframe (`Operator → Leader/Tech → QE/PE`) |\n| **Layered Process Audit (LPA)** | Multi-level audit of shop-floor discipline (`AIAG CQI-8`: daily/weekly/monthly) |"
 }
