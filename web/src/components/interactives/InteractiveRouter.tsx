@@ -1,5 +1,6 @@
 import React from 'react';
 import type { ModulePayload, ScreenItem } from '../../lib/types';
+import { uiT } from '../../lib/uiI18n';
 import { VariationExplorer4M1E } from './VariationExplorer4M1E';
 import { CopqCalculator } from './CopqCalculator';
 import { DataClassificationLab } from './DataClassificationLab';
@@ -100,10 +101,10 @@ export const InteractiveRouter: React.FC<Props> = ({ screen, moduleData, stepInd
       {sid === 'M1L2-S04' && <DataClassificationLab rows={moduleData.workshops.classification ?? []} />}
       {sid === 'M1L2-S06' && <KnowledgeCheck lessonId="M1-L2" moduleId="M1" questions={moduleData.questions} />}
 
-      {sid === 'M1L3-S01' && <OutlierMeanMedianLab title="แบบจำลองผลกระทบของ Outlier ต่อค่าเฉลี่ย" />}
+      {sid === 'M1L3-S01' && <OutlierMeanMedianLab title={uiT('แบบจำลองผลกระทบของ Outlier ต่อค่าเฉลี่ย')} />}
       {sid === 'M1L3-S02' && (
         <OutlierMeanMedianLab
-          title="แบบจำลองผลกระทบของ Outlier ต่อค่าเฉลี่ยและค่ามัธยฐาน"
+          title={uiT('แบบจำลองผลกระทบของ Outlier ต่อค่าเฉลี่ยและค่ามัธยฐาน')}
           showMedian
         />
       )}

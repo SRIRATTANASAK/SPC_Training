@@ -1,5 +1,6 @@
 import React, { useRef } from 'react';
 import { RotateCcw } from 'lucide-react';
+import { uiT } from '../lib/uiI18n';
 
 export type AudioStatus = 'loading' | 'ready' | 'missing' | 'error';
 
@@ -27,11 +28,11 @@ export function formatTime(seconds: number): string {
 }
 
 export function formatThaiAriaTime(seconds: number): string {
-  if (!Number.isFinite(seconds) || seconds < 0) return '0 นาที 0 วินาที';
+  if (!Number.isFinite(seconds) || seconds < 0) return uiT('{0} นาที {1} วินาที', 0, 0);
   const total = Math.floor(seconds);
   const mins = Math.floor(total / 60);
   const secs = total % 60;
-  return `${mins} นาที ${secs} วินาที`;
+  return uiT('{0} นาที {1} วินาที', mins, secs);
 }
 
 export const SeekBar: React.FC<SeekBarProps> = ({
@@ -95,18 +96,18 @@ export const SeekBar: React.FC<SeekBarProps> = ({
           max={0}
           value={0}
           disabled
-          aria-label="แถบเลื่อนเวลาเสียงบรรยาย (โหลดเสียงไม่สำเร็จ)"
+          aria-label={uiT('แถบเลื่อนเวลาเสียงบรรยาย (โหลดเสียงไม่สำเร็จ)')}
           className="h-1.5 w-24 sm:w-40 accent-slate-600 bg-slate-100 rounded-lg opacity-40 cursor-not-allowed"
         />
         <span className="text-[11px] font-medium text-rose-700">
-          โหลดเสียงไม่สำเร็จ
+          {uiT('โหลดเสียงไม่สำเร็จ')}
         </span>
         <button
           type="button"
           onClick={onRetry}
           className="flex min-h-[24px] items-center justify-center rounded border border-slate-300 bg-slate-100 px-2 text-[10px] font-bold text-slate-800 hover:bg-slate-200 transition"
         >
-          ลองใหม่
+          {uiT('ลองใหม่')}
         </button>
       </div>
     );
@@ -124,11 +125,11 @@ export const SeekBar: React.FC<SeekBarProps> = ({
           max={0}
           value={0}
           disabled
-          aria-label="แถบเลื่อนเวลาเสียงบรรยาย (ไม่มีไฟล์เสียง)"
+          aria-label={uiT('แถบเลื่อนเวลาเสียงบรรยาย (ไม่มีไฟล์เสียง)')}
           className="h-1.5 w-24 sm:w-40 accent-slate-600 bg-slate-100 rounded-lg opacity-40 cursor-not-allowed"
         />
         <span className="text-[11px] font-medium text-slate-500">
-          หน้านี้ยังไม่มีไฟล์เสียง
+          {uiT('หน้านี้ยังไม่มีไฟล์เสียง')}
         </span>
       </div>
     );
@@ -145,8 +146,8 @@ export const SeekBar: React.FC<SeekBarProps> = ({
         type="button"
         disabled={!isReady}
         onClick={() => onStep(-10)}
-        title="ถอยหลัง 10 วินาที"
-        aria-label="ถอยหลัง 10 วินาที"
+        title={uiT('ถอยหลัง 10 วินาที')}
+        aria-label={uiT('ถอยหลัง 10 วินาที')}
         className="flex min-h-[24px] min-w-[28px] shrink-0 items-center justify-center rounded border border-slate-300 bg-slate-100 px-1.5 text-[10px] font-bold text-slate-800 hover:bg-slate-200 disabled:opacity-40 transition"
       >
         -10s
@@ -162,8 +163,8 @@ export const SeekBar: React.FC<SeekBarProps> = ({
           step={0.01}
           value={clampedTime}
           disabled={!isReady}
-          aria-label="แถบเลื่อนเวลาเสียงบรรยาย"
-          aria-valuetext={`${formatThaiAriaTime(clampedTime)} จาก ${formatThaiAriaTime(isReady ? duration : 0)}`}
+          aria-label={uiT('แถบเลื่อนเวลาเสียงบรรยาย')}
+          aria-valuetext={uiT('{0} จาก {1}', formatThaiAriaTime(clampedTime), formatThaiAriaTime(isReady ? duration : 0))}
           onPointerDown={() => {
             if (!isReady) return;
             pointerActiveRef.current = true;
@@ -215,8 +216,8 @@ export const SeekBar: React.FC<SeekBarProps> = ({
         type="button"
         disabled={!isReady}
         onClick={() => onStep(10)}
-        title="เดินหน้า 10 วินาที"
-        aria-label="เดินหน้า 10 วินาที"
+        title={uiT('เดินหน้า 10 วินาที')}
+        aria-label={uiT('เดินหน้า 10 วินาที')}
         className="flex min-h-[24px] min-w-[28px] shrink-0 items-center justify-center rounded border border-slate-300 bg-slate-100 px-1.5 text-[10px] font-bold text-slate-800 hover:bg-slate-200 disabled:opacity-40 transition"
       >
         +10s
@@ -235,12 +236,12 @@ export const SeekBar: React.FC<SeekBarProps> = ({
         type="button"
         disabled={!isReady}
         onClick={onRestart}
-        title="เริ่มฟังใหม่ตั้งแต่ต้น (0:00)"
-        aria-label="เริ่มใหม่"
+        title={uiT('เริ่มฟังใหม่ตั้งแต่ต้น (0:00)')}
+        aria-label={uiT('เริ่มใหม่')}
         className="flex min-h-[24px] min-w-[24px] shrink-0 items-center justify-center gap-1 rounded border border-slate-300 bg-slate-100 px-1.5 text-[10px] font-bold text-slate-700 hover:bg-slate-200 hover:text-white disabled:opacity-40 transition"
       >
         <RotateCcw className="h-3 w-3" />
-        <span className="hidden sm:inline">เริ่มใหม่</span>
+        <span className="hidden sm:inline">{uiT('เริ่มใหม่')}</span>
       </button>
     </div>
   );

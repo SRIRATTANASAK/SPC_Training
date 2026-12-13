@@ -1,0 +1,26 @@
+import { UI_DICT_SHARED } from './uiDictShared';
+
+const DICT: Record<string, string> = {};
+for (const dict of [UI_DICT_SHARED]) {
+  for (const [k, v] of Object.entries(dict)) {
+    if (Object.prototype.hasOwnProperty.call(DICT, k)) {
+      throw new Error(`Duplicate UI translation key: ${k}`);
+    }
+    DICT[k] = v;
+  }
+}
+
+const state = { lang: 'th' as 'th' | 'en' };
+
+export function setUiLang(l: 'th' | 'en') {
+  state.lang = l;
+}
+
+export function getUiLang(): 'th' | 'en' {
+  return state.lang;
+}
+
+export const uiT = (th: string, ...args: (string | number)[]) => {
+  const s = state.lang === 'en' ? (DICT[th] ?? th) : th;
+  return args.length ? args.reduce<string>((acc, v, i) => acc.replaceAll(`{${i}}`, String(v)), s) : s;
+};

@@ -6,6 +6,7 @@ import { withBase } from '../lib/base';
 import { InlineMarkdown } from './MarkdownContent';
 import { SeekBar, type AudioStatus } from './SeekBar';
 import { getAudioCueRatios } from '../lib/audioCues';
+import { uiT } from '../lib/uiI18n';
 
 const AUDIO_POSITIONS_KEY = 'spc_audio_positions_v1';
 const SPEEDS: readonly (1 | 1.25 | 1.5 | 2)[] = [1, 1.25, 1.5, 2];
@@ -872,17 +873,17 @@ export const AudioPlayerBar: React.FC<MasterAudioPlayerBarProps> = ({
             aria-label={playing ? 'Pause narration' : 'Play narration'}
             title={
               autoplayBlocked
-                ? 'เบราว์เซอร์รอการคลิก — กดตรงนี้หรือคลิกบนหน้าจอเพื่อเริ่มฟังเสียง'
+                ? uiT('เบราว์เซอร์รอการคลิก — กดตรงนี้หรือคลิกบนหน้าจอเพื่อเริ่มฟังเสียง')
                 : playing
-                ? 'หยุดชั่วคราว (Pause)'
-                : 'เล่นเสียงบรรยาย (Play)'
+                ? uiT('หยุดชั่วคราว (Pause)')
+                : uiT('เล่นเสียงบรรยาย (Play)')
             }
           >
             {playing ? <Pause className="h-3 w-3" /> : <Play className="h-3 w-3 ml-0.5" />}
           </button>
           {isPreviewMode && (
             <span className="px-1.5 py-0.5 rounded bg-amber-100 text-amber-800 text-[10px] font-bold shrink-0">
-              พรีวิว
+              {uiT('พรีวิว')}
             </span>
           )}
 
@@ -892,9 +893,9 @@ export const AudioPlayerBar: React.FC<MasterAudioPlayerBarProps> = ({
               type="button"
               onClick={togglePlay}
               className="flex items-center gap-1 rounded bg-amber-500/20 px-2 py-0.5 text-[10px] font-bold text-amber-700 border border-amber-500/40 animate-pulse shrink-0 cursor-pointer hover:bg-amber-500/30 transition"
-              title="คลิกเพื่อเริ่มฟังเสียงบรรยาย"
+              title={uiT('คลิกเพื่อเริ่มฟังเสียงบรรยาย')}
             >
-              <span>🔊 คลิกเพื่อเปิดเสียง</span>
+              <span>{uiT('🔊 คลิกเพื่อเปิดเสียง')}</span>
             </button>
           )}
 
@@ -905,7 +906,7 @@ export const AudioPlayerBar: React.FC<MasterAudioPlayerBarProps> = ({
             </span>
             {isQuizOrWorkshop && (
               <span className="hidden md:inline rounded bg-amber-500/20 px-1.5 py-0.5 text-[10px] font-semibold text-amber-700">
-                กิจกรรม (รอผู้เรียนกดถัดไป)
+                {uiT('กิจกรรม (รอผู้เรียนกดถัดไป)')}
               </span>
             )}
           </div>
@@ -918,13 +919,13 @@ export const AudioPlayerBar: React.FC<MasterAudioPlayerBarProps> = ({
             <button
               type="button"
               onClick={handleToggleMute}
-              title={effectiveVolume === 0 ? 'เปิดเสียง (Unmute)' : 'ปิดเสียง (Mute)'}
+              title={effectiveVolume === 0 ? uiT('เปิดเสียง (Unmute)') : uiT('ปิดเสียง (Mute)')}
               className={`flex h-5 w-5 items-center justify-center rounded transition ${
                 effectiveVolume === 0
                   ? 'bg-rose-950/80 text-rose-600 hover:bg-rose-800'
                   : 'text-sky-700 hover:bg-slate-200'
               }`}
-              aria-label={effectiveVolume === 0 ? 'เปิดเสียง (Unmute)' : 'ปิดเสียง (Mute)'}
+              aria-label={effectiveVolume === 0 ? uiT('เปิดเสียง (Unmute)') : uiT('ปิดเสียง (Mute)')}
             >
               {effectiveVolume === 0 ? (
                 <VolumeX className="h-3.5 w-3.5" />
@@ -939,10 +940,10 @@ export const AudioPlayerBar: React.FC<MasterAudioPlayerBarProps> = ({
             <button
               type="button"
               onClick={() => handleVolumeStep(-0.1)}
-              title="ลดเสียง 10%"
+              title={uiT('ลดเสียง 10%')}
               disabled={effectiveVolume <= 0}
               className="hidden sm:flex h-4 w-4 items-center justify-center rounded text-slate-500 hover:bg-slate-200 hover:text-white disabled:opacity-30 transition"
-              aria-label="ลดระดับเสียง"
+              aria-label={uiT('ลดระดับเสียง')}
             >
               <Minus className="h-2.5 w-2.5" />
             </button>
@@ -955,8 +956,8 @@ export const AudioPlayerBar: React.FC<MasterAudioPlayerBarProps> = ({
               step="0.05"
               value={effectiveVolume}
               onChange={(e) => handleVolumeChange(parseFloat(e.target.value))}
-              title={`ปรับระดับเสียง: ${effectiveVolume === 0 ? 'ปิดเสียง (Muted)' : `${Math.round(volume * 100)}%`}`}
-              aria-label="แถบปรับระดับเสียง"
+              title={effectiveVolume === 0 ? uiT('ปรับระดับเสียง: ปิดเสียง (Muted)') : uiT('ปรับระดับเสียง: {0}%', Math.round(volume * 100))}
+              aria-label={uiT('แถบปรับระดับเสียง')}
               className="h-1.5 w-12 sm:w-16 accent-sky-400 bg-slate-200 rounded-lg cursor-pointer"
             />
 
@@ -969,10 +970,10 @@ export const AudioPlayerBar: React.FC<MasterAudioPlayerBarProps> = ({
             <button
               type="button"
               onClick={() => handleVolumeStep(0.1)}
-              title="เพิ่มเสียง 10%"
+              title={uiT('เพิ่มเสียง 10%')}
               disabled={effectiveVolume >= 1}
               className="hidden sm:flex h-4 w-4 items-center justify-center rounded text-slate-500 hover:bg-slate-200 hover:text-white disabled:opacity-30 transition"
-              aria-label="เพิ่มระดับเสียง"
+              aria-label={uiT('เพิ่มระดับเสียง')}
             >
               <Plus className="h-2.5 w-2.5" />
             </button>
@@ -984,7 +985,7 @@ export const AudioPlayerBar: React.FC<MasterAudioPlayerBarProps> = ({
           <button
             type="button"
             onClick={handleAutoPlayToggle}
-            title="เปิด: เสียงจบแล้วไปหน้าถัดไปเอง (ยกเว้นหน้ากิจกรรม) · ปิด: ไม่เปลี่ยนหน้าให้"
+            title={uiT('เปิด: เสียงจบแล้วไปหน้าถัดไปเอง (ยกเว้นหน้ากิจกรรม) · ปิด: ไม่เปลี่ยนหน้าให้')}
             className={`flex h-6 items-center gap-1 rounded border px-2 text-[11px] font-bold shrink-0 transition ${
               autoPlay
                 ? 'border-emerald-500 bg-emerald-50 text-emerald-700'
@@ -999,7 +1000,7 @@ export const AudioPlayerBar: React.FC<MasterAudioPlayerBarProps> = ({
           <button
             type="button"
             onClick={handleSpeedToggle}
-            title="ปรับความเร็วการเล่นเสียง (1x / 1.25x / 1.5x / 2x)"
+            title={uiT('ปรับความเร็วการเล่นเสียง (1x / 1.25x / 1.5x / 2x)')}
             className="flex h-6 items-center rounded border border-slate-300 bg-slate-100 px-2 text-[11px] font-bold text-slate-800 hover:bg-slate-200 shrink-0"
           >
             {speed}x
@@ -1009,7 +1010,7 @@ export const AudioPlayerBar: React.FC<MasterAudioPlayerBarProps> = ({
           <button
             type="button"
             onClick={handleLangToggle}
-            title="สลับภาษาคำบรรยาย (TH / EN) — จำค่าทุกหน้า"
+            title={uiT('สลับภาษาคำบรรยาย (TH / EN) — จำค่าทุกหน้า')}
             className="flex h-6 items-center rounded border border-slate-300 bg-slate-100 px-2 text-[11px] font-bold text-sky-700 hover:bg-slate-200 shrink-0"
           >
             {captionLang.toUpperCase()}
@@ -1019,7 +1020,7 @@ export const AudioPlayerBar: React.FC<MasterAudioPlayerBarProps> = ({
           <button
             type="button"
             onClick={handleCaptionsToggle}
-            title="เปิด/ปิด คำบรรยาย (CC) — จำค่าทุกหน้า"
+            title={uiT('เปิด/ปิด คำบรรยาย (CC) — จำค่าทุกหน้า')}
             className={`flex h-6 items-center gap-1 rounded border px-2 text-[11px] font-bold shrink-0 transition ${
               showCaptions
                 ? 'border-sky-500 bg-sky-50 text-sky-700'

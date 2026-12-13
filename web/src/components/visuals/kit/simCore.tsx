@@ -1,4 +1,5 @@
 import React from 'react';
+import { uiT } from '../../../lib/uiI18n';
 import { getProgressStore } from '../../../lib/storage';
 
 // SIM-PHASE2-2026-12-06 — shared pieces for the phase-2 simulators (Module3Simulators / Module5Simulators).
@@ -208,7 +209,7 @@ export const ChoiceDrill: React.FC<{
               <div className="mb-1.5 font-semibold">
                 {k + 1}. {it.prompt}
               </div>
-              <div role="radiogroup" aria-label={`ตัวเลือกของข้อ ${k + 1}`} className="flex flex-wrap gap-1.5">
+              <div role="radiogroup" aria-label={uiT('ตัวเลือกของข้อ {0}', k + 1)} className="flex flex-wrap gap-1.5">
                 {it.options.map((o) => {
                   const sel = picks[it.id] === o;
                   return (
@@ -217,7 +218,7 @@ export const ChoiceDrill: React.FC<{
                       type="button"
                       role="radio"
                       aria-checked={sel}
-                      aria-label={`ข้อ ${k + 1}: เลือก ${o}`}
+                      aria-label={uiT('ข้อ {0}: เลือก {1}', k + 1, o)}
                       onClick={() => {
                         setPicks((p) => ({ ...p, [it.id]: o }));
                         setChecked(false);
@@ -231,7 +232,7 @@ export const ChoiceDrill: React.FC<{
               </div>
               {checked && picks[it.id] && (
                 <div data-result={ok ? 'ok' : 'wrong'} className={`mt-1.5 rounded px-2 py-1 text-xs sm:text-sm ${ok ? 'bg-emerald-50 text-emerald-900' : 'bg-rose-50 text-rose-900'}`}>
-                  <b>{ok ? '✓ ถูก' : `✕ ยังไม่ใช่ — คำตอบคือ ${it.answer}`}</b> · {it.rationale}
+                  <b>{ok ? uiT('✓ ถูก') : uiT('✕ ยังไม่ใช่ — คำตอบคือ {0}', it.answer)}</b> · {it.rationale}
                 </div>
               )}
             </li>
@@ -239,13 +240,15 @@ export const ChoiceDrill: React.FC<{
         })}
       </ol>
       <div className="flex flex-wrap items-center gap-2">
-        <button type="button" disabled={!all} onClick={check} aria-label={`${checkLabel}ทั้ง ${items.length} ข้อ`} className="rounded-lg bg-sky-700 px-3.5 py-1.5 text-sm font-bold text-white shadow-sm hover:bg-sky-700 disabled:cursor-not-allowed disabled:bg-slate-300">
-          {checkLabel}
+        <button type="button" disabled={!all} onClick={check} aria-label={uiT('{0}ทั้ง {1} ข้อ', uiT(checkLabel), items.length)} className="rounded-lg bg-sky-700 px-3.5 py-1.5 text-sm font-bold text-white shadow-sm hover:bg-sky-700 disabled:cursor-not-allowed disabled:bg-slate-300">
+          {uiT(checkLabel)}
         </button>
-        {!all && <span className="text-xs text-slate-600">ตอบให้ครบ {items.length} ข้อก่อน</span>}
+        {!all && <span className="text-xs text-slate-600">{uiT('ตอบให้ครบ {0} ข้อก่อน', items.length)}</span>}
         {checked && (
           <span aria-live="polite" data-score={score} className={`rounded-full px-3 py-1 text-xs font-bold sm:text-sm ${score >= passAt ? 'bg-emerald-100 text-emerald-900' : 'bg-amber-100 text-amber-900'}`}>
-            ได้ {score}/{items.length} · {score >= passAt ? 'ผ่านเกณฑ์ บันทึกคะแนนแล้ว' : `เกณฑ์ผ่าน ${passAt}/${items.length} ลองใหม่ได้`}
+            {score >= passAt
+              ? uiT('ได้ {0}/{1} · ผ่านเกณฑ์ บันทึกคะแนนแล้ว', score, items.length)
+              : uiT('ได้ {0}/{1} · เกณฑ์ผ่าน {2}/{1} ลองใหม่ได้', score, items.length, passAt)}
           </span>
         )}
       </div>
@@ -266,6 +269,6 @@ export const SimFrame: React.FC<{ title: string; badge?: string; children: React
 
 export const PassBadge: React.FC<{ done: boolean; text: string; doneText?: string }> = ({ done, text, doneText = '✓ ผ่านเกณฑ์ บันทึกคะแนนบทนี้แล้ว' }) => (
   <div aria-live="polite" data-pass={done ? 1 : 0} className={`rounded-lg px-3 py-1.5 text-xs font-bold sm:text-sm ${done ? 'bg-emerald-100 text-emerald-900' : 'bg-slate-100 text-slate-700'}`}>
-    {done ? doneText : text}
+    {done ? uiT(doneText) : text}
   </div>
 );

@@ -1,5 +1,6 @@
 import React from 'react';
 import { FONT, SvgShell } from './ResponsiveSvg';
+import { uiT } from '../../../lib/uiI18n';
 
 // V5: horizontal confidence-interval bars against the true mean.
 export interface Interval {
@@ -49,7 +50,7 @@ export const IntervalBars: React.FC<{
         <g data-mu={mu}>
           <line x1={sx(mu)} x2={sx(mu)} y1={top - 4} y2={base} stroke="#059669" strokeWidth="2" />
           <text x={sx(mu)} y={top - 8} textAnchor="middle" fontSize={FONT} fontWeight={700} fill="#047857">
-            μ จริง = {mu}
+            {uiT('μ จริง = {0}', mu)}
           </text>
         </g>
       )}

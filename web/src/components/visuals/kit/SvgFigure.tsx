@@ -1,4 +1,5 @@
 import React from 'react';
+import { uiT } from '../../../lib/uiI18n';
 
 // Standard frame for the SPC teaching visuals (PILOT-VISUALS-2026-12-05):
 // Thai figcaption, optional "teaching data" badge, and a responsive guard
@@ -68,7 +69,7 @@ export const SvgFigure: React.FC<Props> = ({ caption, teachingData = true, mode 
   >
     {teachingData && (
       <div className="mb-1.5 inline-block rounded bg-amber-100 px-2 py-0.5 text-xs font-bold text-amber-900">
-        {TEACHING_DATA_LABEL}
+        {uiT(TEACHING_DATA_LABEL)}
       </div>
     )}
     <div className="min-w-0 space-y-2">{withBars(children)}</div>

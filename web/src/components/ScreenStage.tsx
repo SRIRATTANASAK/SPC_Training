@@ -2,6 +2,7 @@ import React, { useEffect, useMemo, useState } from 'react';
 import { BookOpen, ChevronLeft, ChevronRight, Database, Layers, ListChecks, X } from 'lucide-react';
 import type { ModulePayload, ScreenItem } from '../lib/types';
 import { LanguageProvider } from '../lib/langContext';
+import { setUiLang, uiT } from '../lib/uiI18n';
 import { getProgressStore } from '../lib/storage';
 import { InlineMarkdown, MarkdownContent } from './MarkdownContent';
 import { AssetViewer } from './visuals/AssetViewer';
@@ -302,6 +303,7 @@ export const ScreenStage: React.FC<Props> = ({ screen, moduleData }) => {
   const [audioPlaying, setAudioPlaying] = useState(false);
   const [audioLang, setAudioLang] = useState<'th' | 'en'>('th');
   const [captionLang, setCaptionLang] = useState<'th' | 'en'>('th');
+  setUiLang(captionLang);
   const L = (th: string, en: string) => (captionLang === 'en' ? en : th);
   const [thaiDuration, setThaiDuration] = useState<number>(() => {
     const m = (screen.voiceover?.duration ?? '').match(/(\d+(?:\.\d+)?)/);
@@ -465,7 +467,7 @@ export const ScreenStage: React.FC<Props> = ({ screen, moduleData }) => {
           <div className="h-full bg-sky-600 transition-all" style={{ width: `${progressPct}%` }} />
         </div>
         <span className="text-xs font-bold text-slate-600">
-          {screen.index}/{moduleData.totalScreens} ({completedCount} อ่านแล้ว)
+          {uiT('{0}/{1} ({2} อ่านแล้ว)', screen.index, moduleData.totalScreens, completedCount)}
         </span>
       </div>
 
@@ -475,7 +477,7 @@ export const ScreenStage: React.FC<Props> = ({ screen, moduleData }) => {
         className="flex h-8 items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3 text-xs font-bold text-slate-700 hover:bg-slate-50 transition"
       >
         <ListChecks className="h-3.5 w-3.5" />
-        <span>สารบัญ</span>
+        <span>{uiT('สารบัญ')}</span>
       </button>
       <button
         type="button"
@@ -599,7 +601,7 @@ export const ScreenStage: React.FC<Props> = ({ screen, moduleData }) => {
                         : 'text-slate-600 hover:bg-slate-200'
                     }`}
                   >
-                    {sl.label}
+                    {uiT(sl.label)}
                   </button>
                 ))}
               </div>
@@ -698,7 +700,7 @@ export const ScreenStage: React.FC<Props> = ({ screen, moduleData }) => {
                     </div>
                     {req && (
                       <div data-exam-requirement="" className="w-full rounded-lg border-2 border-amber-400 bg-amber-50 px-3 py-2 text-center text-sm font-bold text-amber-950">
-                        ผ่าน Final Exam ≥ {req.pct}% ({req.pass}/{req.items} ข้อ) เพื่อรับใบประกาศนี้
+                        {uiT('ผ่าน Final Exam ≥ {0}% ({1}/{2} ข้อ) เพื่อรับใบประกาศนี้', req.pct, req.pass, req.items)}
                       </div>
                     )}
                   </div>
@@ -1958,7 +1960,7 @@ export const ScreenStage: React.FC<Props> = ({ screen, moduleData }) => {
                   )}
                   {PHASE2_SIMULATOR_SCREENS.has(screen.screenId) && (
                     <div className="mt-4 w-full rounded-lg border border-amber-300 bg-amber-50 px-4 py-3 text-sm font-bold text-amber-900">
-                      ตัวจำลองจะมาในเฟส 2
+                      {uiT('ตัวจำลองจะมาในเฟส 2')}
                     </div>
                   )}
                 </div>
@@ -1985,14 +1987,14 @@ export const ScreenStage: React.FC<Props> = ({ screen, moduleData }) => {
                   href={withBase(`/${moduleSlug}/${screen.prevScreenId}`)}
                   className="rounded-lg border border-slate-300 bg-white px-3.5 py-1.5 text-xs sm:text-sm font-bold text-slate-700 hover:bg-slate-50"
                 >
-                  ← หน้าก่อนหน้า
+                  {uiT('← หน้าก่อนหน้า')}
                 </a>
               ) : (
                 <a
                   href={withBase('/')}
                   className="rounded-lg border border-slate-300 bg-white px-3.5 py-1.5 text-xs sm:text-sm font-bold text-slate-700 hover:bg-slate-50"
                 >
-                  ← หน้าแรก
+                  {uiT('← หน้าแรก')}
                 </a>
               )}
 
@@ -2003,7 +2005,7 @@ export const ScreenStage: React.FC<Props> = ({ screen, moduleData }) => {
                   className="flex items-center gap-1 rounded-lg border border-sky-300 bg-sky-50 px-3 py-1.5 text-xs font-bold text-sky-800 hover:bg-sky-100"
                 >
                   <ChevronLeft className="h-3.5 w-3.5" />
-                  <span>ส่วนก่อนหน้า</span>
+                  <span>{uiT('ส่วนก่อนหน้า')}</span>
                 </button>
               )}
             </div>
@@ -2026,7 +2028,7 @@ export const ScreenStage: React.FC<Props> = ({ screen, moduleData }) => {
                   onClick={() => goToSlide(slideIdx + 1)}
                   className="flex items-center gap-1.5 rounded-lg bg-sky-700 px-3.5 py-1.5 text-xs sm:text-sm font-bold text-white hover:bg-sky-700 shadow-sm transition"
                 >
-                  <span>ดูส่วนถัดไป ({slideIdx + 2}/{slides.length})</span>
+                  <span>{uiT('ดูส่วนถัดไป ({0}/{1})', slideIdx + 2, slides.length)}</span>
                   <ChevronRight className="h-3.5 w-3.5" />
                 </button>
               )}
@@ -2035,24 +2037,24 @@ export const ScreenStage: React.FC<Props> = ({ screen, moduleData }) => {
                 <button
                   type="button"
                   disabled
-                  title={`กรุณาเปิดดูหรือทำกิจกรรมให้ครบทุกส่วนก่อน (กำลังดูส่วนที่ ${slideIdx + 1} จาก ${slides.length})`}
+                  title={uiT('กรุณาเปิดดูหรือทำกิจกรรมให้ครบทุกส่วนก่อน (กำลังดูส่วนที่ {0} จาก {1})', slideIdx + 1, slides.length)}
                   className="flex items-center gap-1 rounded-lg border border-slate-200 bg-slate-100 px-3.5 py-1.5 text-xs sm:text-sm font-bold text-slate-500 cursor-not-allowed select-none"
                 >
-                  <span>หน้าถัดไป →</span>
+                  <span>{uiT('หน้าถัดไป →')}</span>
                 </button>
               ) : screen.nextScreenId ? (
                 <a
                   href={withBase(`/${moduleSlug}/${screen.nextScreenId}`)}
                   className="rounded-lg bg-sky-700 px-3.5 py-1.5 text-xs sm:text-sm font-bold text-white hover:bg-sky-700 shadow-sm transition"
                 >
-                  หน้าถัดไป →
+                  {uiT('หน้าถัดไป →')}
                 </a>
               ) : (
                 <a
                   href={withBase('/')}
                   className="rounded-lg bg-emerald-700 px-3.5 py-1.5 text-xs sm:text-sm font-bold text-white hover:bg-emerald-700 shadow-sm transition"
                 >
-                  จบ Module {moduleNum} ✓
+                  {uiT('จบ Module {0} ✓', moduleNum)}
                 </a>
               )}
             </div>
@@ -2067,7 +2069,7 @@ export const ScreenStage: React.FC<Props> = ({ screen, moduleData }) => {
               <h2 className="text-lg font-extrabold text-slate-900">
                 {drawer === 'resources' && `Cheat Sheet & Glossary (Module ${moduleNum})`}
                 {drawer === 'workshop' && `Workshop Raw CSV Data (Module ${moduleNum})`}
-                {drawer === 'nav' && `สารบัญหน้าจอ Module ${moduleNum} (${moduleData.totalScreens} Screens)`}
+                {drawer === 'nav' && uiT('สารบัญหน้าจอ Module {0} ({1} Screens)', moduleNum, moduleData.totalScreens)}
               </h2>
               <button
                 type="button"
@@ -2113,7 +2115,7 @@ export const ScreenStage: React.FC<Props> = ({ screen, moduleData }) => {
                 {moduleData.workshops?.ctqBore ? (
                   <>
                     <p className="text-slate-600">
-                      ข้อมูลโรงงานจริงจาก <code>workshop_m2_ctq_parts.csv</code> ({moduleData.workshops.ctqBore.length} ตัวอย่าง):
+                      {uiT('ข้อมูลโรงงานจริงจาก {0} ({1} ตัวอย่าง):', 'workshop_m2_ctq_parts.csv', moduleData.workshops.ctqBore.length)}
                     </p>
                     <div className="overflow-x-auto rounded-lg border border-slate-200">
                       <table className="w-full text-left border-collapse">
@@ -2145,7 +2147,7 @@ export const ScreenStage: React.FC<Props> = ({ screen, moduleData }) => {
                 ) : moduleData.workshops?.dimensionsAndDefects ? (
                   <>
                     <p className="text-slate-600">
-                      ข้อมูลโรงงานจริงจาก <code>workshop_m1_dimensions_and_defects.csv</code> (30 ตัวอย่าง):
+                      {uiT('ข้อมูลโรงงานจริงจาก {0} ({1} ตัวอย่าง):', 'workshop_m1_dimensions_and_defects.csv', 30)}
                     </p>
                     <div className="overflow-x-auto rounded-lg border border-slate-200">
                       <table className="w-full text-left border-collapse">
@@ -2199,7 +2201,7 @@ export const ScreenStage: React.FC<Props> = ({ screen, moduleData }) => {
                       return (
                         <div key={wsKey} className="space-y-2">
                           <p className="text-slate-600">
-                            ข้อมูลโรงงานจริงจาก <code>{fileName}</code> ({list.length} ตัวอย่าง):
+                            {uiT('ข้อมูลโรงงานจริงจาก {0} ({1} ตัวอย่าง):', fileName, list.length)}
                           </p>
                           <div className="overflow-x-auto rounded-lg border border-slate-200">
                             <table className="w-full text-left border-collapse">

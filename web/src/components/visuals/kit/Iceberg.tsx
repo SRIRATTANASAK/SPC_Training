@@ -1,4 +1,5 @@
 import React from 'react';
+import { uiT } from '../../../lib/uiI18n';
 
 // M8-VISUALS-2026-12-05 (V9): iceberg of cause levels. HTML rows (Thai text wraps naturally) with a
 // decorative SVG slice per row so the slices stack into one iceberg; a water line separates the visible tip.
@@ -32,7 +33,7 @@ export const Iceberg: React.FC<{ levels: IcebergLevel[]; step?: number }> = ({ l
             <polygon points={`${50 - t / 2},0 ${50 + t / 2},0 ${50 + b / 2},100 ${50 - b / 2},100`} fill={under ? '#bae6fd' : '#ffffff'} stroke="#0369a1" strokeWidth="1.5" vectorEffect="non-scaling-stroke" />
           </svg>
           <div className="min-w-0 py-1.5 pr-2">
-            {i === 1 && <div className="text-xs font-bold text-sky-700">ใต้ระดับน้ำ (มองไม่เห็นจากหน้าเครื่อง)</div>}
+            {i === 1 && <div className="text-xs font-bold text-sky-700">{uiT('ใต้ระดับน้ำ (มองไม่เห็นจากหน้าเครื่อง)')}</div>}
             <div className="text-sm font-bold">
               {l.tag} — {l.title}
             </div>
