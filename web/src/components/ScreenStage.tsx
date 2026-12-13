@@ -1602,7 +1602,7 @@ export const ScreenStage: React.FC<Props> = ({ screen, moduleData }) => {
                       <div className="flex items-center gap-2 mb-2">
                         <span className="h-2 w-2 rounded-full bg-sky-600 animate-pulse" />
                         <span className="text-xs font-bold uppercase tracking-wider text-sky-900">
-                          สูตรและการคำนวณหน้างาน
+                          {L('สูตรและการคำนวณหน้างาน', 'Formula & Shop-Floor Calculation')}
                         </span>
                       </div>
 
@@ -1615,22 +1615,27 @@ export const ScreenStage: React.FC<Props> = ({ screen, moduleData }) => {
 
                       <div className="mt-2.5 space-y-2 text-xs sm:text-sm text-slate-800">
                         <div>
-                          <strong className="font-bold text-slate-900">ตัวอย่างคำนวณ:</strong>
+                          <strong className="font-bold text-slate-900">{L('ตัวอย่างคำนวณ:', 'Example:')}</strong>
                           <div className="mt-1 rounded-lg bg-white/90 py-1.5 px-2.5 border border-sky-200/70 text-center text-xs sm:text-sm font-mono font-semibold text-slate-800 overflow-x-auto">
                             <InlineMarkdown text="$\bar{X} = \frac{50.00 + 50.01 + 49.99 + 50.02 + 50.00}{5} = \frac{250.02}{5} = 50.004\text{ mm}$" />
                           </div>
                         </div>
                         <p className="leading-relaxed">
-                          <strong className="font-bold text-slate-900">การใช้หน้างาน:</strong> วัด <strong className="text-sky-900 font-bold">Process Centering</strong> <span className="whitespace-nowrap">(อยู่ตรง Target หรือเยื้อง)</span>
+                          <strong className="font-bold text-slate-900">{L('การใช้หน้างาน:', 'Shop-Floor Use:')}</strong>{' '}
+                          {L('วัด', 'Measures')} <strong className="text-sky-900 font-bold">Process Centering</strong>{' '}
+                          <span className="whitespace-nowrap">{L('(อยู่ตรง Target หรือเยื้อง)', '(on-target vs shifted)')}</span>
                         </p>
                         <p className="leading-relaxed">
-                          <strong className="font-bold text-slate-900">จุดอ่อน:</strong> ไวต่อ Outlier มาก
+                          <strong className="font-bold text-slate-900">{L('จุดอ่อน:', 'Limitation:')}</strong>{' '}
+                          {L('ไวต่อ Outlier มาก', 'Very sensitive to outliers')}
                         </p>
                       </div>
                     </div>
                   </div>
                   <div className="flex flex-col justify-start">
-                    <OutlierMeanMedianLab title="แบบจำลองผลกระทบของ Outlier ต่อค่าเฉลี่ย" />
+                    <OutlierMeanMedianLab
+                      title={L('แบบจำลองผลกระทบของ Outlier ต่อค่าเฉลี่ย', 'Simulator: Outlier Impact on Mean')}
+                    />
                   </div>
                 </div>
               ) : screen.screenId === 'M1L3-S02' ? (
@@ -1640,13 +1645,14 @@ export const ScreenStage: React.FC<Props> = ({ screen, moduleData }) => {
                       <div className="flex items-center gap-2 mb-2">
                         <span className="h-2 w-2 rounded-full bg-sky-600 animate-pulse" />
                         <span className="text-xs font-bold uppercase tracking-wider text-sky-900">
-                          หลักการและวิธีหาค่ามัธยฐาน (Median)
+                          {L('หลักการและวิธีหาค่ามัธยฐาน (Median)', 'Median Concept & Calculation')}
                         </span>
                       </div>
 
                       <div className="my-2 rounded-xl border border-sky-200 bg-white py-2 px-3 shadow-2xs">
                         <p className="text-xs sm:text-sm text-slate-800 leading-relaxed">
-                          <strong className="font-bold text-slate-900">วิธีหา:</strong> เรียงข้อมูลจากน้อยไปมาก:
+                          <strong className="font-bold text-slate-900">{L('วิธีหา:', 'Method:')}</strong>{' '}
+                          {L('เรียงข้อมูลจากน้อยไปมาก:', 'Sort values from lowest to highest:')}
                         </p>
                         <div className="mt-1 rounded-lg bg-slate-50 py-1.5 px-2.5 border border-sky-200/70 text-center text-xs sm:text-sm font-mono font-semibold text-slate-800 overflow-x-auto">
                           <span>49.99, 50.00, </span>
@@ -1659,33 +1665,35 @@ export const ScreenStage: React.FC<Props> = ({ screen, moduleData }) => {
                           </span>
                         </div>
                         <div className="mt-1 text-[11px] text-slate-600 text-center">
-                          (ถ้า <InlineMarkdown text="$n$" /> เป็นเลขคู่ ให้เอา 2 ตัวกลางมาบวกกันหาร 2)
+                          {L('(ถ้า ', '(If ')}
+                          <InlineMarkdown text="$n$" />
+                          {L(' เป็นเลขคู่ ให้เอา 2 ตัวกลางมาบวกกันหาร 2)', ' is even, average the two middle values)')}
                         </div>
                       </div>
 
                       <div className="mt-2.5 space-y-2">
                         <div className="text-xs font-bold text-slate-900">
-                          ตารางเปรียบเทียบ Mean vs Median เมื่อมี Outlier:
+                          {L('ตารางเปรียบเทียบ Mean vs Median เมื่อมี Outlier:', 'Mean vs Median with an Outlier:')}
                         </div>
                         <div className="overflow-x-auto rounded-xl border border-slate-200 bg-white shadow-2xs">
                           <table className="w-full text-[11px] sm:text-xs text-left border-collapse">
                             <thead>
                               <tr className="bg-white text-slate-900 font-bold">
-                                <th className="px-2.5 py-1.5 border-r border-slate-300">สถานการณ์</th>
-                                <th className="px-2 py-1.5 border-r border-slate-300">ข้อมูล (mm)</th>
+                                <th className="px-2.5 py-1.5 border-r border-slate-300">{L('สถานการณ์', 'Scenario')}</th>
+                                <th className="px-2 py-1.5 border-r border-slate-300">{L('ข้อมูล (mm)', 'Data (mm)')}</th>
                                 <th className="px-2 py-1.5 border-r border-slate-300 text-center">
                                   Mean (<InlineMarkdown text="$\bar{X}$" />)
                                 </th>
                                 <th className="px-2 py-1.5 border-r border-slate-300 text-center">
                                   Median
                                 </th>
-                                <th className="px-2.5 py-1.5">การตีความหน้างาน</th>
+                                <th className="px-2.5 py-1.5">{L('การตีความหน้างาน', 'Shop-Floor Interpretation')}</th>
                               </tr>
                             </thead>
                             <tbody className="divide-y divide-slate-100">
                               <tr className="hover:bg-slate-50">
                                 <td className="px-2.5 py-2 font-bold text-slate-800 border-r border-slate-100 whitespace-nowrap">
-                                  ปกติ (ไร้ Outlier)
+                                  {L('ปกติ (ไร้ Outlier)', 'Normal (No Outlier)')}
                                 </td>
                                 <td className="px-2 py-2 font-mono text-[10px] sm:text-[11px] text-slate-600 border-r border-slate-100">
                                   49.99, 50.00, 50.00, 50.01, 50.02
@@ -1697,25 +1705,26 @@ export const ScreenStage: React.FC<Props> = ({ screen, moduleData }) => {
                                   50.000 mm
                                 </td>
                                 <td className="px-2.5 py-2 text-[10px] sm:text-[11px] text-slate-600">
-                                  ค่าใกล้เคียงกันมาก ข้อมูลสมมาตร
+                                  {L('ค่าใกล้เคียงกันมาก ข้อมูลสมมาตร', 'Very close; symmetric distribution')}
                                 </td>
                               </tr>
                               <tr className="bg-rose-50/40 hover:bg-rose-50/70">
                                 <td className="px-2.5 py-2 font-bold text-rose-900 border-r border-rose-100 whitespace-nowrap">
-                                  มี Outlier 1 ชิ้น
+                                  {L('มี Outlier 1 ชิ้น', 'With 1 Outlier')}
                                 </td>
                                 <td className="px-2 py-2 font-mono text-[10px] sm:text-[11px] text-slate-600 border-r border-rose-100">
                                   49.99, 50.00, 50.00, 50.01,{' '}
                                   <strong className="text-rose-700 font-bold">50.50</strong>
                                 </td>
                                 <td className="px-2 py-2 font-mono text-center font-bold text-rose-700 border-r border-rose-100 whitespace-nowrap">
-                                  50.100 mm <span className="text-[9px] block text-rose-600 font-semibold">(เพี้ยน!)</span>
+                                  50.100 mm <span className="text-[9px] block text-rose-600 font-semibold">{L('(เพี้ยน!)', '(Skewed!)')}</span>
                                 </td>
                                 <td className="px-2 py-2 font-mono text-center font-bold text-emerald-800 border-r border-rose-100 whitespace-nowrap">
-                                  50.000 mm <span className="text-[9px] block text-emerald-700 font-semibold">(นิ่ง!)</span>
+                                  50.000 mm <span className="text-[9px] block text-emerald-700 font-semibold">{L('(นิ่ง!)', '(Robust!)')}</span>
                                 </td>
                                 <td className="px-2.5 py-2 text-[10px] sm:text-[11px] text-slate-700">
-                                  <strong className="text-emerald-900 font-bold">Median ทนทานต่อค่าโดด</strong> เหมาะกับข้อมูลเบ้ เช่น Lead Time / Cycle Time
+                                  <strong className="text-emerald-900 font-bold">{L('Median ทนทานต่อค่าโดด', 'Median resists outliers')}</strong>{' '}
+                                  {L('เหมาะกับข้อมูลเบ้ เช่น Lead Time / Cycle Time', '— ideal for skewed data like Lead Time / Cycle Time')}
                                 </td>
                               </tr>
                             </tbody>
@@ -1726,7 +1735,7 @@ export const ScreenStage: React.FC<Props> = ({ screen, moduleData }) => {
                   </div>
                   <div className="flex flex-col justify-start">
                     <OutlierMeanMedianLab
-                      title="แบบจำลองผลกระทบของ Outlier ต่อค่าเฉลี่ยและค่ามัธยฐาน"
+                      title={L('แบบจำลองผลกระทบของ Outlier ต่อค่าเฉลี่ยและค่ามัธยฐาน', 'Simulator: Outlier Impact on Mean & Median')}
                       showMedian
                     />
                   </div>

@@ -121,11 +121,13 @@ export const NoirScaleCards: React.FC = () => {
 };
 
 export const EmpiricalRuleBellSvg: React.FC = () => {
+  const lang = useLang();
+  const L = (th: string, en: string) => (lang === 'en' ? en : th);
   const [band, setBand] = useState<1 | 2 | 3>(1);
   const labels = {
-    1: '±1σ ครอบคลุม ~68.27% ของข้อมูลทั้งหมด',
-    2: '±2σ ครอบคลุม ~95.45% ของข้อมูลทั้งหมด',
-    3: '±3σ ครอบคลุม ~99.73% (ใช้เป็นขอบเขต Control Limits)',
+    1: L('±1σ ครอบคลุม ~68.27% ของข้อมูลทั้งหมด', '±1σ covers ~68.27% of all data'),
+    2: L('±2σ ครอบคลุม ~95.45% ของข้อมูลทั้งหมด', '±2σ covers ~95.45% of all data'),
+    3: L('±3σ ครอบคลุม ~99.73% (ใช้เป็นขอบเขต Control Limits)', '±3σ covers ~99.73% (used as Control Limits)'),
   };
   return (
     <div className="rounded-xl border border-slate-200 bg-white p-4">
