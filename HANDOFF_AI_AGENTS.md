@@ -25,7 +25,7 @@ cd SPC_Training/web
 npm ci
 npm run check     # astro check — ต้องได้ 0 errors / 0 warnings / 0 hints
 npm run dev       # http://localhost:4321/SPC_Training/
-npm run build     # ต้องได้ 271 หน้า (~6 วินาที) ที่ web/dist
+npm run build     # ต้องได้ 273 หน้า (~6 วินาที) ที่ web/dist
 ```
 
 - **Base path สำคัญมาก:** เว็บรันใต้ `/SPC_Training/` ทุกพาธภายในต้องผ่าน `withBase()` ใน `web/src/lib/base.ts` — ห้าม hardcode `/audio/...` หรือ `/module-.../` ตรง ๆ (จะพังเฉพาะบน GitHub Pages)
@@ -42,7 +42,7 @@ npm run build     # ต้องได้ 271 หน้า (~6 วินาท�
 | ข้อสอบ | 600 ข้อ (60 ข้อ/โมดูล) อยู่ใน `questions` ของ JSON แต่ละโมดูล |
 | Knowledge Check / Final Exam | ผูกครบทุกโมดูลผ่าน `InteractiveRouter.tsx` (`KC_SCREEN_LESSONS`, `EXAM_SCREEN_IDS`) |
 | ตัวจำลอง/Interactive | 18 คอมโพเนนต์; M1–M2 สมบูรณ์ |
-| Build | `npm run check` 0/0/0 · `npm run build` 271 หน้า ผ่าน |
+| Build | `npm run check` 0/0/0 · `npm run build` 273 หน้า ผ่าน |
 | เว็บจริง | ตอบ 200 และมีเนื้อหาใหม่ล่าสุด (ตรวจแล้วว่า Cpk 1.67 ขึ้นบนหน้า M4 จริง) |
 
 ### 3.2 เสียงบรรยาย (สถานะไม่เท่ากันระหว่างโมดูล)

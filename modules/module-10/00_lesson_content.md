@@ -1,4 +1,4 @@
-# Module 10 Full Lesson Content (Web & MDX Ready — 26 Screens)
+# Module 10 Full Lesson Content (Web & MDX Ready — 24 Screens)
 
 **Module 10: Industrial Case Study (`AIAG-Based Capstone Cases 1–4`: Machining `X̄-R`, Assembly `I-MR`, Defect `p/u`, PPAP `Cpk` Release)**  
 เอกสารนี้คือ **เนื้อหาบนหน้าจอฉบับสมบูรณ์ (On-Screen Teaching Copy)** สำหรับนักพัฒนาเว็บนำไปสร้างหน้าเว็บ/สไลด์ (MDX/React) คู่กับเสียงบรรยายใน [02_voiceover_th_en.md](02_voiceover_th_en.md) และตัวจำลองใน [04_interactive_logic.md](04_interactive_logic.md)

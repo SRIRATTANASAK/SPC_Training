@@ -12,7 +12,7 @@ cd web
 npm ci
 npm run check     # ต้อง 0 errors / 0 warnings / 0 hints
 npm run dev       # http://localhost:4321/SPC_Training/
-npm run build     # 271 หน้า
+npm run build     # 273 หน้า
 ```
 - ข้อมูลบทเรียน: `web/src/data/module-XX.json` · สร้างจาก `modules/module-XX/*.md`
 - หน้าจอ: `web/src/components/ScreenStage.tsx`, `interactives/InteractiveRouter.tsx`

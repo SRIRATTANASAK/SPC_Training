@@ -190,7 +190,7 @@
 - **Duration:** 35s
 - **Layout:** Interactive Conversion Ladder (`AST-M4-012`)
 - **Asset ID:** `AST-M4-012`
-- **On Screen Text:** `Cpk 1.00 = 2,700 PPM` | `1.33 = 63 PPM` | `1.67 = 0.6 PPM` | `2.00 = 0.002 PPM (3.4 PPM w/ 1.5σ shift)`
+- **On Screen Text:** `Cpk 1.00 = 2,700 PPM` | `1.33 = 63 PPM` | `1.67 = 0.57 PPM` | `2.00 = 0.002 PPM (3.4 PPM w/ 1.5σ shift)`
 - **Voice Over Script Ref:** `AUD-M4L3-S05`
 - **Motion Specification:** Ladder steps light up exponentially showing PPM shrinking 1,000× from `1.00` to `1.67`.
 - **Trigger Logic:** Narration complete unlocks Next.

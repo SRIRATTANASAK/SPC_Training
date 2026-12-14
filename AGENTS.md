@@ -150,7 +150,7 @@ SPC_Training/
 └── modules/
     ├── module-01/             # Statistics Foundation for Manufacturing (27 Screens, 2 CSVs)
     ├── module-02/             # Probability and Distribution (28 Screens, 1 CSV)
-    ├── module-03/             # Confidence and Hypothesis Testing (26 Screens, 1 CSV)
+    ├── module-03/             # Confidence and Hypothesis Testing (27 Screens, 1 CSV)
     ├── module-04/             # Process Variation and Capability (27 Screens, 1 CSV)
     ├── module-05/             # SPC Concept and Methodology (28 Screens, 1 CSV)
     ├── module-06/             # Control Chart Selection (28 Screens, 2 CSVs)

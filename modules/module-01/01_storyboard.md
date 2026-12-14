@@ -1,7 +1,7 @@
 # Module 1 Production Storyboard (v5 — Canonical & Web/LMS Ready)
 
 **Module:** Module 1 — Statistics Foundation for Manufacturing (พื้นฐานสถิติสำหรับงานวิศวกรรม)  
-**Total Lessons:** 4 Lessons | **Total Screens:** 29 Screens (`M1L1-S01` .. `M1L4-S08`)  
+**Total Lessons:** 4 Lessons | **Total Screens:** 27 Screens (`M1L1-S01` .. `M1L4-S08`)  
 **Estimated Duration:** ~25–30 minutes (including interactive labs & workshops)  
 **Delivery Target:** Web Interactive Training (MDX/React + Thai Audio Sync) & SCORM 2004 Compatible  
 
