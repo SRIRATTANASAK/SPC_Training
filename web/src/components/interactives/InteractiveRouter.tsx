@@ -53,6 +53,14 @@ import {
   ControlPlanWorkshopPartA,
   ContainmentReactionWorkshopPartB,
 } from './Module7Simulators';
+import {
+  OcapGateRouter,
+  SevenQcToolsExplorer,
+  Fishbone4M1EMBuilder,
+  FiveWhyFaultTreeBuilder,
+  Ocap7QcWorkshopPartA,
+  FiveWhyPokaYokePdcaPartB,
+} from './Module8Simulators';
 
 // M3–M10 เฟส 1: หน้า Knowledge Check (หน้าจอ → บท) และหน้าสอบปลายโมดูล (spec_m3_10_web §3.5)
 export const KC_SCREEN_LESSONS: Record<string, string> = {
@@ -96,9 +104,7 @@ export const EXAM_SCREEN_IDS: Record<string, string> = {
 };
 
 // หน้าตัวจำลองที่ยังไม่มีในเฟส 1 (แสดงเนื้อหา + ข้อความเฟส 2; spec_m3_10_web §3.6)
-export const PHASE2_SIMULATOR_SCREENS = new Set([
-  'M8L1-S05', 'M8L2-S05', 'M8L2-S06', 'M8L3-S05', 'M8L4-S04', 'M8L4-S06',
-]);
+export const PHASE2_SIMULATOR_SCREENS = new Set<string>([]);
 
 // SIM-PHASE2-2026-12-06: phase-2 simulators set 1 (removed from PHASE2_SIMULATOR_SCREENS above)
 export const SIM_SET1_SCREENS = [
@@ -212,6 +218,19 @@ export const InteractiveRouter: React.FC<Props> = ({ screen, moduleData, stepInd
       {sid === 'M7L3-S04' && <EscalationFlowchartSim rows={moduleData.workshops.controlPlanLine ?? []} />}
       {sid === 'M7L4-S04' && <ControlPlanWorkshopPartA rows={moduleData.workshops.controlPlanLine ?? []} />}
       {sid === 'M7L4-S06' && <ContainmentReactionWorkshopPartB rows={moduleData.workshops.controlPlanLine ?? []} />}
+
+      {/* Module 8 Interactives (Round 5) */}
+      {sid === 'M8L1-S05' && <OcapGateRouter />}
+      {sid === 'M8L2-S05' && (
+        <SevenQcToolsExplorer
+          oocRows={moduleData.workshops.oocCaseStudy ?? []}
+          paretoRows={moduleData.workshops.defectPareto ?? []}
+        />
+      )}
+      {sid === 'M8L2-S06' && <Fishbone4M1EMBuilder />}
+      {sid === 'M8L3-S05' && <FiveWhyFaultTreeBuilder />}
+      {sid === 'M8L4-S04' && <Ocap7QcWorkshopPartA oocRows={moduleData.workshops.oocCaseStudy ?? []} />}
+      {sid === 'M8L4-S06' && <FiveWhyPokaYokePdcaPartB oocRows={moduleData.workshops.oocCaseStudy ?? []} />}
 
       {/* Module 3 & 5: phase-2 simulators set 1 (SIM-PHASE2-2026-12-06) */}
       {sid === 'M3L1-S04' && <StrategyMatcher />}

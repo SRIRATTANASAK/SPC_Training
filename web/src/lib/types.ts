@@ -118,6 +118,8 @@ export interface ModulePayload {
     scenarios10Cases?: Record<string, string>[];
     gageRrStudy?: Record<string, string>[];
     controlPlanLine?: Record<string, string>[];
+    oocCaseStudy?: Record<string, string>[];
+    defectPareto?: Record<string, string>[];
   };
   resourcesMarkdown: string;
   resourcesMarkdownEn?: string;
