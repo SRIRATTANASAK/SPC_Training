@@ -481,6 +481,7 @@ export const GageRrReportWorkshop: React.FC<WorkshopProps> = ({ rows }) => {
     const appMap: Record<string, { sum: number; count: number }> = {};
     let rSum = 0;
 
+    const appKey = (s: string) => s.trim().replace(/^Appraiser[\s_-]*/i, '').toUpperCase();
     for (const r of rows) {
       const m = num(r.Row_Mean_mm);
       const rng = num(r.Row_Range_mm);
@@ -488,9 +489,10 @@ export const GageRrReportWorkshop: React.FC<WorkshopProps> = ({ rows }) => {
       if (!partMap[r.Part_ID]) partMap[r.Part_ID] = { sum: 0, count: 0 };
       partMap[r.Part_ID].sum += m;
       partMap[r.Part_ID].count += 1;
-      if (!appMap[r.Appraiser]) appMap[r.Appraiser] = { sum: 0, count: 0 };
-      appMap[r.Appraiser].sum += m;
-      appMap[r.Appraiser].count += 1;
+      const ak = appKey(r.Appraiser);
+      if (!appMap[ak]) appMap[ak] = { sum: 0, count: 0 };
+      appMap[ak].sum += m;
+      appMap[ak].count += 1;
     }
 
     const rBar = rows.length > 0 ? rSum / rows.length : 0;
