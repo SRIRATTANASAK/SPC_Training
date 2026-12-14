@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { getProgressStore } from '../../lib/storage';
 import { uiT } from '../../lib/uiI18n';
 
@@ -22,6 +22,8 @@ function num(v: string | undefined): number {
   const n = Number(v);
   return Number.isFinite(n) ? n : 0;
 }
+
+const chartKey = (s: string) => s.trim().replace(/\s*Chart$/i, '').toLowerCase();
 
 const CHART_TYPES = ['I-MR', 'Xbar-R', 'Xbar-S', 'p', 'np', 'c', 'u'] as const;
 
@@ -268,19 +270,16 @@ export const AttributeStaircaseCalculator: React.FC<WorkshopProps> = ({ rows }) 
   const pOoc = valid && p > uclP;
   const uOoc = valid && u > uclU;
 
+  useEffect(() => {
+    if (pOoc) setGoalP(true);
+    if (uOoc && !pOoc) setGoalU(true);
+  }, [pOoc, uOoc]);
+
   const updateValues = (nextN: number, nextDefective: number, nextDefects: number) => {
     setSampleN(nextN);
     setDefective(nextDefective);
     setDefects(nextDefects);
     setFeedback(null);
-    if (nextDefects >= nextDefective && nextN > 0) {
-      const np = nextDefective / nextN;
-      const nu = nextDefects / nextN;
-      const nuclP = pBar + 3 * Math.sqrt((pBar * (1 - pBar)) / nextN);
-      const nuclU = uBar + 3 * Math.sqrt(uBar / nextN);
-      if (np > nuclP) setGoalP(true);
-      if (nu > nuclU && np <= nuclP) setGoalU(true);
-    }
   };
 
   const options = [
@@ -502,7 +501,7 @@ export const ChartSelectionWizard: React.FC<WorkshopProps> = ({ rows }) => {
       setFeedback(uiT('กรุณาตอบคำถามในตัวช่วยเลือกกราฟให้ครบก่อนยืนยัน'));
       return;
     }
-    if (derivedChart !== current.Correct_Chart) {
+    if (chartKey(derivedChart) !== chartKey(current.Correct_Chart)) {
       setFeedback(uiT('กราฟที่เลือก ({0}) ยังไม่ตรงกับสถานการณ์นี้ ลองทบทวนชนิดข้อมูลและขนาดตัวอย่างอีกครั้ง', derivedChart));
       return;
     }
@@ -685,7 +684,7 @@ export const Scenarios10Workshop: React.FC<WorkshopProps> = ({ rows }) => {
   const handleCheck = () => {
     let correct = 0;
     for (const r of rows) {
-      if (answers[r.Scenario_ID] === r.Correct_Chart) {
+      if (chartKey(answers[r.Scenario_ID] ?? '') === chartKey(r.Correct_Chart)) {
         correct += 1;
       }
     }
@@ -707,8 +706,8 @@ export const Scenarios10Workshop: React.FC<WorkshopProps> = ({ rows }) => {
         <div className="mt-3 space-y-3">
           {rows.map((r) => {
             const picked = answers[r.Scenario_ID];
-            const isCorrect = checked && picked === r.Correct_Chart;
-            const isWrong = checked && picked !== r.Correct_Chart;
+            const isCorrect = checked && Boolean(picked) && chartKey(picked) === chartKey(r.Correct_Chart);
+            const isWrong = checked && (!picked || chartKey(picked) !== chartKey(r.Correct_Chart));
             return (
               <div
                 key={r.Scenario_ID}
