@@ -80,6 +80,8 @@ const INTERACTIVE_SCREENS = new Set([
   'M6L1-S07', 'M6L2-S06', 'M6L3-S04', 'M6L4-S01', 'M6L4-S04',
   // Module 9: simulators (spec 35)
   'M9L1-S04', 'M9L2-S06', 'M9L3-S05', 'M9L4-S03',
+  // Module 7: simulators (spec 36)
+  'M7L1-S04', 'M7L1-S05', 'M7L2-S05', 'M7L3-S04', 'M7L4-S04', 'M7L4-S06',
   // M3–M10: Knowledge Check & Final Exam
   ...Object.keys(KC_SCREEN_LESSONS),
   ...Object.keys(EXAM_SCREEN_IDS),
@@ -126,6 +128,8 @@ const PAUSE_AUTO_ADVANCE_SCREENS = new Set([
   'M6L1-S07', 'M6L2-S06', 'M6L3-S04', 'M6L4-S01', 'M6L4-S04',
   // Module 9: simulators (spec 35)
   'M9L1-S04', 'M9L2-S06', 'M9L3-S05', 'M9L4-S03',
+  // Module 7: simulators (spec 36)
+  'M7L1-S04', 'M7L1-S05', 'M7L2-S05', 'M7L3-S04', 'M7L4-S04', 'M7L4-S06',
   // M3–M10: Knowledge Check & Final Exam
   ...Object.keys(KC_SCREEN_LESSONS),
   ...Object.keys(EXAM_SCREEN_IDS),

@@ -117,6 +117,7 @@ export interface ModulePayload {
     attributeInspection?: Record<string, string>[];
     scenarios10Cases?: Record<string, string>[];
     gageRrStudy?: Record<string, string>[];
+    controlPlanLine?: Record<string, string>[];
   };
   resourcesMarkdown: string;
   resourcesMarkdownEn?: string;

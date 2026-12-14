@@ -231,4 +231,126 @@ export const UI_DICT_M07: Record<string, string> = {
     'Bridge from Module 7 to Module 8 solving issues with OCAP, 7 QC Tools, 5 Why, Fishbone, Fault Tree, and PDCA/Kaizen/DMAIC',
   ' ระบบ SPC บนสายการผลิตจับสัญญาณ OOC ได้แล้ว':
     ' Shop-floor SPC system is ready to catch OOC signals',
+
+  // Module7Simulators.tsx (Round 4)
+  '+10 คะแนน': '+10 points',
+  '+15 คะแนน': '+15 points',
+  'ยังไม่ได้เลือก': 'Not selected',
+  '{0} boards': '{0} boards',
+  'Tier {0}': 'Tier {0}',
+  'Tier:': 'Tier:',
+  'เลือก Tier:': 'Select Tier:',
+  '{0} Tier {1}': '{0} Tier {1}',
+  'ออกแบบแผน Rational Subgrouping และความถี่สุ่ม (STN-40)': 'Design Rational Subgrouping & Sampling Frequency Plan (STN-40)',
+  '1. เลือกวิธีหยิบตัวอย่าง (5 ชิ้นต่อกลุ่ม):': '1. Select sampling method (5 pcs per subgroup):',
+  'Consecutive 5 pcs (ต่อเนื่อง ณ เวลาเดียวกัน)': 'Consecutive 5 pcs (at the same point in time)',
+  '1 pc per 10 min (กระจายข้ามชั่วโมง)': '1 pc per 10 min (scattered across the hour)',
+  '2. เลือกช่วงเวลาสุ่มสำหรับ STN-40 ({0} pcs/hr):': '2. Select sampling interval for STN-40 ({0} pcs/hr):',
+  '{0} min ({1} ชิ้น)': '{0} min ({1} pcs)',
+  '{0} นาที ({1} ชิ้น)': '{0} min ({1} pcs)',
+  'Parts at Risk:': 'Parts at Risk:',
+  'กรุณาเลือกวิธีหยิบตัวอย่างและช่วงเวลาสุ่มให้ครบก่อนตรวจ': 'Please select both sampling method and interval before checking.',
+  'ถูกต้อง! หยิบ 5 ชิ้นต่อเนื่อง ณ เวลาเดียวกัน และสุ่มทุก 30 นาที (กักกันไม่เกิน 300 ชิ้น) (+10 คะแนน)':
+    'Correct! Consecutive 5 pcs at the same time and 30 min interval (containment ≤ 300 pcs) (+10 points)',
+  'ถ้าเลือกกระจายข้ามชั่วโมง ค่า R จะปนความแปรปรวนข้ามเวลา ทำให้เส้นควบคุมกว้างจนมองไม่เห็นปัญหา':
+    'Scattered sampling mixes time-to-time variation into R, widening control limits and hiding problems.',
+  'ต้องกักกันไม่เกิน 300 ชิ้น': 'Containment must be at most 300 pcs.',
+  'เครื่องคำนวณความถี่สุ่มและความเสี่ยงกักกัน': 'Sampling Frequency & Containment Risk Calculator',
+  'ความเร็วไลน์ (pcs/hr)': 'Line Speed (pcs/hr)',
+  'ความเร็วไลน์ {0} pcs/hr': 'Line Speed {0} pcs/hr',
+  'ช่วงเวลาสุ่ม (นาที)': 'Sampling Interval (min)',
+  'ช่วงเวลาสุ่ม {0} นาที': 'Sampling Interval {0} min',
+  'วิธีหยิบ:': 'Sampling Method:',
+  'Consecutive 5 pcs': 'Consecutive 5 pcs',
+  'Mixed-time / Mixed-cavity': 'Mixed-time / Mixed-cavity',
+  'Parts at Risk': 'Parts at Risk',
+  'เสี่ยงต่ำ (≤ 300 ชิ้น)': 'Low Risk (≤ 300 pcs)',
+  'เสี่ยงปานกลาง (301–900 ชิ้น)': 'Medium Risk (301–900 pcs)',
+  'เสี่ยงสูง (> 900 ชิ้น)': 'High Risk (> 900 pcs)',
+  'ความกว้างเส้นควบคุม: {0}×': 'Control Limit Width: {0}×',
+  'ค่าสมมติเพื่อการสอน': 'Teaching assumption only',
+  'ยืนยันแผนสุ่ม': 'Confirm Sampling Plan',
+  'ยืนยันแผนสุ่มสำเร็จ! หยิบต่อเนื่องและคุม Parts at Risk ≤ 300 ชิ้น (+10 คะแนน)':
+    'Sampling plan confirmed! Consecutive sampling with Parts at Risk ≤ 300 pcs (+10 points)',
+  'วิธีหยิบแบบผสมเวลา/คาวิตีทำให้เส้นควบคุมกว้างขึ้น 1.80 เท่า กรุณาเลือก Consecutive 5 pcs':
+    'Mixed-time/cavity sampling widens control limits by 1.80x. Please select Consecutive 5 pcs.',
+  'Parts at Risk เกิน 300 ชิ้น กรุณาลดช่วงเวลาสุ่มหรือปรับแผนให้ไม่เกิน 300 ชิ้น':
+    'Parts at Risk exceeds 300 pcs. Please reduce the sampling interval or line speed.',
+  'จับคู่ชนิด Control Chart และ Subgroup ทั้ง 4 สายการผลิต': 'Match Control Chart & Subgroup Strategy for 4 Production Lines',
+  'สายการผลิต': 'Production Line',
+  'Control Chart': 'Control Chart',
+  'Subgroup Strategy': 'Subgroup Strategy',
+  '-- เลือก Chart --': '-- Select Chart --',
+  '-- เลือก Subgroup --': '-- Select Subgroup --',
+  'เลือก Chart สำหรับ {0}': 'Select Chart for {0}',
+  'เลือก Subgroup สำหรับ {0}': 'Select Subgroup for {0}',
+  '5 ชิ้นต่อเนื่อง ณ เวลาเดียวกัน': '5 consecutive pcs at the same time',
+  '1 ชิ้น (100% PLC read)': '1 pc (100% PLC read)',
+  'แยก Cavity 1–4 ไม่รวมกลุ่มกัน': 'Stratified Cavity 1–4 (do not mix)',
+  'n คงที่ 100 ชิ้นต่อรอบ': 'Fixed n = 100 pcs per check',
+  'ถูกต้องครบทั้ง 4 สายการผลิต! (+10 คะแนน)': 'All 4 production lines matched correctly! (+10 points)',
+  'ยังไม่ถูก {0} แถว: {1} — กรุณาตรวจสอบชนิดกราฟและกลยุทธ์ Subgroup':
+    '{0} row(s) incorrect: {1} — please check Chart type and Subgroup strategy.',
+  'จำลองการตัดสินใจตาม Escalation Flowchart (4 เหตุการณ์)': 'Escalation Flowchart Decision Simulator (4 Events)',
+  '1. Single Measurement Typo': '1. Single Measurement Typo',
+  'ตรวจทานค่าที่บันทึก/วัดซ้ำ ก่อนสรุปว่าหลุดควบคุม': 'Verify recorded value / re-measure before declaring OOC',
+  'ปรับค่าในระบบให้อยู่ในเส้นควบคุม': 'Edit the value in the system to fit inside control limits',
+  'กักล็อตทั้งหมดและหยุดสายทันที': 'Quarantine entire lot and stop the line immediately',
+  '2. Tool Wear Resolved at Tier 1': '2. Tool Wear Resolved at Tier 1',
+  'หยุด ตรวจสอบ/เปลี่ยน inserts แล้วกันของย้อนหลัง {0} ชิ้น (ตาม STN-10)':
+    'Stop, inspect/replace inserts, and quarantine last {0} pcs (per STN-10)',
+  'เดินเครื่องต่อจนจบกะแล้วค่อยตรวจ': 'Keep running until end of shift then inspect',
+  'ยกระดับให้วิศวกรรมเข้ามาสอบสวนทั้งสาย': 'Escalate to Engineering to investigate the whole line',
+  '3. Unresolved Parameter Drift → Tier 2': '3. Unresolved Parameter Drift → Tier 2',
+  'ยกระดับให้วิศวกรรมกระบวนการสอบสวนสาเหตุและปรับพารามิเตอร์':
+    'Escalate to Process Engineering to investigate root cause and adjust parameters',
+  'ให้พนักงานหน้างานปรับเครื่องเองแล้วเดินต่อ': 'Let operator adjust machine freely and resume',
+  'ปิดสายการผลิตและกักล็อตทั้งหมด': 'Shut down production line and quarantine entire lot',
+  '4. Repeated Raw Data > USL → Lot Hold (แนวปฏิบัติ)': '4. Repeated Raw Data > USL → Lot Hold (Practice)',
+  'กักล็อตทั้งหมด + เรียก Material Review Board / ระงับการผลิต':
+    'Hold entire lot + convene Material Review Board / suspend production',
+  'คัดเฉพาะชิ้นที่หลุดออกแล้วส่งที่เหลือ': 'Sort out only bad parts and ship the rest',
+  'ขออนุมัติ Special Accept จากลูกค้าแล้วเดินต่อทันที': 'Request customer Special Accept and resume immediately',
+  'ถูกต้องครบทั้ง 4 เหตุการณ์! (+10 คะแนน)': 'All 4 escalation events correct! (+10 points)',
+  'ยังไม่ถูก {0} เหตุการณ์ กรุณาตรวจสอบ Tier และการกระทำให้ครบทุกข้อ':
+    '{0} event(s) incorrect. Please check both Tier and Action for all events.',
+  'Workshop Part A: ออกแบบ SPC Monitoring Plan 6 สถานี': 'Workshop Part A: Design SPC Monitoring Plan (6 Stations)',
+  'Containment': 'Containment',
+  'Chart': 'Chart',
+  '-- Chart --': '-- Chart --',
+  '-- Subgroup --': '-- Subgroup --',
+  'แยกตาม Cavity (Cavity 1–4 ไม่รวมกลุ่ม)': 'Stratified by Cavity (Cavities 1–4 not mixed)',
+  'n คงที่ 100 ชิ้นต่อรอบตรวจ': 'Fixed n = 100 pcs per check',
+  '1 ชิ้น (ตรวจ 100% ด้วย PLC)': '1 pc (100% PLC inspection)',
+  'n แปรผันต่อล็อต (บันทึก n_i ทุกครั้ง) — หน่วยเป็น board': 'Varying n per lot (record n_i) — unit: board',
+  'Containment ที่คำนวณได้ = ค่าในไฟล์: ตรงกัน {0}/6': 'Computed Containment = CSV value: {0}/6 matched',
+  'ผ่าน! แผน SPC Monitoring Plan ตรงตาม Control Plan ครบทั้ง 6 สถานี (+15 คะแนน)':
+    'Passed! SPC Monitoring Plan matches Control Plan for all 6 stations (+15 points)',
+  'ยังมี {0} สถานีที่ยังไม่ตรงตาม Control Plan กรุณาตรวจสอบอีกครั้ง':
+    '{0} station(s) do not match the Control Plan yet. Please review.',
+  'Workshop Part B: ลดความเสี่ยงกักกันและแก้ Reaction Plan': 'Workshop Part B: Reduce Containment Risk & Fix Reaction Plan',
+  '1. ลดความเสี่ยง STN-40 ({0} pcs/hr) ให้ Parts at Risk ≤ 300 ชิ้น:':
+    '1. Reduce STN-40 ({0} pcs/hr) risk so Parts at Risk ≤ 300 pcs:',
+  '2. เลือกชุดลำดับ Reaction Plan ที่ถูกต้อง (1 จาก 3) และ Tier:':
+    '2. Select the correctly ordered Reaction Plan set (1 of 3) and Tier:',
+  'ขั้นที่ 4 เป็นแนวปฏิบัติเพิ่มเติม (ไม่อยู่ใน Control Plan)':
+    'Step 4 is extra practice (not in Control Plan)',
+  'ชุด A: หยุดเครื่อง → กันของย้อนหลังถึงจุดตรวจดีครั้งล่าสุด → ตรวจ Punch Clearance/ซ่อม → บันทึกผลและแจ้ง Tier 2 ถ้าเกิดซ้ำ':
+    'Set A: Stop press → Quarantine back to last good audit → Inspect/fix Punch Clearance → Log & notify Tier 2 if recurring',
+  'ชุด B: กันของย้อนหลัง → หยุดเครื่อง → แจ้ง Tier 2 → ตรวจ Punch Clearance':
+    'Set B: Quarantine → Stop press → Notify Tier 2 → Inspect Punch Clearance',
+  'ชุด C: ตรวจ Punch Clearance → หยุดเครื่อง → กันของย้อนหลัง → บันทึกผล':
+    'Set C: Inspect Punch Clearance → Stop press → Quarantine → Log result',
+  '3. จับผิด LPA เลือกเฉพาะข้อที่ผิด 2 ข้อ:': '3. Spot 2 wrong LPA practices:',
+  'Wallpaper SPC — ติดกราฟไว้บนบอร์ดแต่ไม่มีใครใช้ตัดสินใจ':
+    'Wallpaper SPC — charts posted on board but nobody uses them for decisions',
+  'Mixed Cavity Subgroup — เอา Cavity 1–4 รวมเป็นกลุ่มเดียว':
+    'Mixed Cavity Subgroup — mixing Cavities 1–4 into one subgroup',
+  'บันทึกค่า n_i ทุกครั้งที่ขนาดล็อตเปลี่ยน (STN-60)': 'Record varying n_i whenever lot size changes (STN-60)',
+  'ทวนสอบว่าหยิบ 5 ชิ้นต่อเนื่องจริง ไม่ใช่เลือกชิ้นสวย (STN-10)':
+    'Verify 5 consecutive parts are actually taken, not cherry-picked (STN-10)',
+  'ผ่านครบทั้ง 3 โจทย์! ลดความเสี่ยง STN-40 เหลือ 300 ชิ้น พร้อม Reaction Plan และจับผิด LPA ถูกต้อง (+15 คะแนน)':
+    'All 3 tasks passed! STN-40 risk reduced to 300 pcs with correct Reaction Plan and LPA audit (+15 points)',
+  'ยังมีบางข้อไม่ถูกต้อง กรุณาตรวจสอบช่วงสุ่ม (≤300 ชิ้น), ชุดลำดับ Reaction Plan + Tier 1 และข้อผิด LPA 2 ข้อ':
+    'Some items are incorrect. Check interval (≤300 pcs), Reaction Plan set + Tier 1, and the 2 wrong LPA items.',
 };
