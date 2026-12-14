@@ -39,6 +39,12 @@ import {
   Scenarios10Workshop,
   Attribute20LotsWorkshop,
 } from './Module6Simulators';
+import {
+  GageRrImpactSimulator,
+  RepeatabilityVsReproducibilityLab,
+  BiasLinearityStabilityDiagnostic,
+  GageRrReportWorkshop,
+} from './Module9Simulators';
 
 // M3–M10 เฟส 1: หน้า Knowledge Check (หน้าจอ → บท) และหน้าสอบปลายโมดูล (spec_m3_10_web §3.5)
 export const KC_SCREEN_LESSONS: Record<string, string> = {
@@ -83,7 +89,6 @@ export const EXAM_SCREEN_IDS: Record<string, string> = {
 
 // หน้าตัวจำลองที่ยังไม่มีในเฟส 1 (แสดงเนื้อหา + ข้อความเฟส 2; spec_m3_10_web §3.6)
 export const PHASE2_SIMULATOR_SCREENS = new Set([
-  'M9L1-S04', 'M9L2-S06', 'M9L3-S05', 'M9L4-S03',
   'M7L1-S04', 'M7L1-S05', 'M7L2-S05', 'M7L3-S04', 'M7L4-S04', 'M7L4-S06',
   'M8L1-S05', 'M8L2-S05', 'M8L2-S06', 'M8L3-S05', 'M8L4-S04', 'M8L4-S06',
 ]);
@@ -186,6 +191,12 @@ export const InteractiveRouter: React.FC<Props> = ({ screen, moduleData, stepInd
       {sid === 'M6L3-S04' && <ChartSelectionWizard rows={moduleData.workshops.scenarios10Cases ?? []} />}
       {sid === 'M6L4-S01' && <Scenarios10Workshop rows={moduleData.workshops.scenarios10Cases ?? []} />}
       {sid === 'M6L4-S04' && <Attribute20LotsWorkshop rows={moduleData.workshops.attributeInspection ?? []} />}
+
+      {/* Module 9 Interactives (Round 3) */}
+      {sid === 'M9L1-S04' && <GageRrImpactSimulator rows={moduleData.workshops.gageRrStudy ?? []} />}
+      {sid === 'M9L2-S06' && <RepeatabilityVsReproducibilityLab />}
+      {sid === 'M9L3-S05' && <BiasLinearityStabilityDiagnostic />}
+      {sid === 'M9L4-S03' && <GageRrReportWorkshop rows={moduleData.workshops.gageRrStudy ?? []} />}
 
       {/* Module 3 & 5: phase-2 simulators set 1 (SIM-PHASE2-2026-12-06) */}
       {sid === 'M3L1-S04' && <StrategyMatcher />}

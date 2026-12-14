@@ -116,6 +116,7 @@ export interface ModulePayload {
     case4PpapReleasePpk?: Record<string, string>[];
     attributeInspection?: Record<string, string>[];
     scenarios10Cases?: Record<string, string>[];
+    gageRrStudy?: Record<string, string>[];
   };
   resourcesMarkdown: string;
   resourcesMarkdownEn?: string;
