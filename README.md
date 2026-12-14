@@ -4,8 +4,8 @@
 
 > **เป้าหมายโครงการ:** พัฒนาจากคลังเนื้อหา **Markdown (Single Source of Truth)** ไปสู่ **Web-based Interactive Online Training บน Internet** ที่มีครบทั้ง **Animation / Interactive Simulator**, **Workshop ข้อมูลโรงงานจริง**, **คลังข้อสอบวัดผล**, และ **เสียงบรรยายภาษาไทย (Thai Voice Narration)**
 
-> **เว็บที่เผยแพร่จริง:** <https://srirattanasak.github.io/SPC_Training/> — เปิดเรียนครบ 10 โมดูล (270 หน้าจอ, 600 ข้อสอบ) · เสียงบรรยายครบ M1–M2 (53 แทร็ก), M3–M10 ยังรอผลิต (217 แทร็ก)
-> **สถานะงานจริง งานค้าง และ Definition of Done:** [`HANDOFF_AI_AGENTS.md`](HANDOFF_AI_AGENTS.md) · **สำหรับ Claude Code / Antigravity:** [`CLAUDE.md`](CLAUDE.md)
+> **เว็บที่เผยแพร่จริง:** <https://srirattanasak.github.io/SPC_Training/> — เปิดเรียนครบ 10 โมดูล (**271 หน้าจอ · 602 ข้อสอบ**) · เสียงบรรยายครบทั้ง **542 ไฟล์** (ไทย 271 + อังกฤษ 271) · ข้อความบนจอมีไทยและอังกฤษครบทั้ง **271 หน้าจอ** (สลับด้วยปุ่ม TH|EN) · ตัวจำลอง/อินเทอร์แอกทีฟครบ 25 หน้าจอเฟส 2
+> **สถานะงานจริง (อัปเดต 15 ธ.ค. 2026) งานค้าง และ Definition of Done:** [`HANDOFF_AI_AGENTS.md`](HANDOFF_AI_AGENTS.md) · **แผนที่ไฟล์/ไปป์ไลน์ข้อมูล:** [`REPO_MAP.md`](REPO_MAP.md) · **สำหรับ Claude Code / Antigravity:** [`CLAUDE.md`](CLAUDE.md)
 
 ---
 
@@ -30,10 +30,16 @@
 
 ```text
 SPC_Training/
-├── AGENTS.md                     # กฎเหล็ก Persona (สีนวล) และมาตรฐานวิศวกรรมสำหรับ AI ผู้ช่วย
+├── HANDOFF_AI_AGENTS.md          # ★ สถานะงานจริง + กฎ + งานค้าง (อัปเดต 15 ธ.ค. 2026)
+├── REPO_MAP.md                   # ★ แผนที่ไฟล์ + ไปป์ไลน์ข้อมูล + คำสั่งที่ใช้บ่อย
+├── CLAUDE.md                     # ทางเข้าเร็วสำหรับ Claude Code / Antigravity
+├── AGENTS.md                     # กฎเหล็ก Persona (สีนวล) และมาตรฐานวิศวกรรมสำหรับ AI ผู้ช่วย (เอกสารประวัติ)
 ├── README.md                     # ภาพรวมโปรเจกต์และการใช้งาน
-├── HANDOFF.md                    # เอกสารส่งต่อมาตรฐาน/สถาปัตยกรรม/Checklist สำหรับทีมและ AI
+├── HANDOFF.md                    # เอกสารส่งต่อมาตรฐาน/สถาปัตยกรรม/Checklist (เอกสารประวัติ)
 ├── CURRICULUM_ROADMAP.md         # แผนแม่บท Module 1–10 (เนื้อหา + Interactive + เสียง)
+├── scripts/                      # build_module_data.py (Markdown→JSON), verify_content.py, check_visual_rules.py
+├── web/                          # เว็บ Astro 5 + React 19 (หน้าเว็บ, ข้อมูล JSON, เสียงใน public/audio)
+├── .github/workflows/            # deploy-pages.yml (ขึ้นเว็บ), build-desktop.yml (Tauri .exe)
 ├── .gitattributes                # จัดการ Line Ending (Windows <-> Linux)
 ├── .gitignore
 ├── modules/
