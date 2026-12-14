@@ -436,7 +436,10 @@ const SC_DESC_EN = 'SPC and manufacturing statistics course: 10 modules, 271 scr
           for (let i = 1; i <= 10; i++) {
             const k = `spc_training_m${i}_progress_v1`;
             const raw = localStorage.getItem(k);
-            if (!raw) continue;
+            if (!raw) {
+              localStorage.setItem(k, JSON.stringify({ captionLang: next }));
+              continue;
+            }
             try {
               const obj = JSON.parse(raw);
               obj.captionLang = next;
