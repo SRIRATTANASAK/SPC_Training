@@ -1003,7 +1003,7 @@ export const AstM9013ReportPanels: React.FC<VisualProps> = ({ caption, step }) =
       <line x1={x0} x2={x0 + pw} y1={top + ph / 2 - 8} y2={top + ph / 2 - 8} stroke="#e11d48" strokeDasharray="5 3" />
       <line x1={x0} x2={x0 + pw} y1={top + ph / 2 + 8} y2={top + ph / 2 + 8} stroke="#e11d48" strokeDasharray="5 3" />
       {[0, 1, 2].map((a) =>
-        V16_PART.slice(0, 8).map((v, k) => {
+        V16_PART.slice(0, 8).map((_v, k) => {
           const yy = top + ph - 6 - [0.05, 0.92, 0.15, 0.85, 0.25, 0.75, 0.1, 0.95][k] * (ph - 12);
           return <circle key={`${a}-${k}`} cx={x0 + 8 + a * (pw / 3) + k * ((pw / 3 - 14) / 7)} cy={yy} r={2.6} fill={appraiserColor[a]} />;
         }),

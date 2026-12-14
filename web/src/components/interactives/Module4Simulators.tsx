@@ -263,7 +263,7 @@ const DIAG_CASES = [
    Spec is normalised to LSL = −1, USL = +1: σ̂ = 1/(3·Cp), σ_overall = 1/(3·Pp), mean = 1 − Cpk/Cp. */
 const DiagGraph: React.FC<{ clue: string }> = ({ clue }) => {
   const v = (clue.match(/[0-9.]+/g) ?? []).map(Number); // Cp, Cpk, Pp, Ppk
-  const [cp, cpk, pp, ppk] = v;
+  const [cp, cpk, pp] = v;
   const m = 1 - cpk / cp;
   const sw = 1 / (3 * cp);
   const so = 1 / (3 * pp);

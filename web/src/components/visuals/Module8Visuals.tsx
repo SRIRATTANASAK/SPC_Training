@@ -159,7 +159,7 @@ export const m8Numbers = () => {
   /** the page prints UCL_X from the rounded baseline (X̿ 40.0003, R̄ 0.0190) */
   const uclXPage = round(round(xbb, 4) + A2_5 * round(rbar, 4), 4);
   const lclXPage = round(round(xbb, 4) - A2_5 * round(rbar, 4), 4);
-  const ooc = rows.flatMap((r, i) => (xbar[i] > uclX || xbar[i] < lclX || R[i] > uclR ? [i] : []));
+  const ooc = rows.flatMap((_r, i) => (xbar[i] > uclX || xbar[i] < lclX || R[i] > uclR ? [i] : []));
   const allX = (ix: number[]) => ix.flatMap((i) => rows[i].x);
   const rbarAfter = mean(after.map((i) => R[i]));
   const sigmaWithin = rbarAfter / D2_5;
