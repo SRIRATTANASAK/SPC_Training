@@ -21,7 +21,7 @@
 - **TTS Clean Script (TH):**  
   ยินดีต้อนรับเข้าสู่ โมดูลที่ 1 พื้นฐานสถิติสำหรับงานวิศวกรรมการผลิต, ในโรงงานอุตสาหกรรม ไม่ว่าเครื่องจักรจะใหม่แค่ไหน หรือช่างจะเก่งเพียงใด ไม่มีกระบวนการผลิตไหนที่ทำชิ้นงานออกมาได้เท่ากันเป๊ะร้อยเปอร์เซ็นต์ทุกชิ้น, ความแตกต่างเล็กๆ น้อยๆ ตามธรรมชาตินี้ เราเรียกว่า ความแปรปรวน หรือ แวริเอชั่น
 - **EN Reference:**  
-  Welcome to Module 1: Statistics Foundation for Manufacturing. In manufacturing, no process produces exactly the same result every time. These natural differences are called VARIATION.
+  Welcome to Module 1: Statistics Foundation for Manufacturing. In an industrial factory, no matter how new the machine is or how skilled the operator is, no manufacturing process can produce every single part one hundred percent identically. These small, natural differences are what we call Variation.
 
 ### AUD-M1L1-S02 (26 sec) — Data-Driven Decision
 - **Display Script (TH):**  
@@ -29,7 +29,7 @@
 - **TTS Clean Script (TH):**  
   เวลาหน้างานเกิดปัญหา หลายคนมักใช้ประสบการณ์หรือความรู้สึกเดาว่า สงสัยเป็นที่เครื่องนี้ หรือ น่าจะเป็นเพราะล็อตวัตถุดิบ, แต่ในโรงงานยุคใหม่ การตัดสินใจด้วย เดต้า ดริฟเว่น ดีซิชั่น คือการใช้ตัวเลขและหลักฐานทางสถิติมายืนยันก่อนลงมือแก้ เพื่อไม่ให้แก้ปัญหาผิดจุด เสียเวลา และเสียต้นทุนฟรี, ลองคลิกดูจุดสำคัญทั้ง 3 จุดบนหน้าจอได้เลย
 - **EN Reference:**  
-  Instead of relying on gut feelings, data-driven decision-making uses statistical evidence to pinpoint root causes, avoid trial-and-error waste, and shift from reactive firefighting to proactive control.
+  When a problem happens on the shop floor, many people rely on experience or gut feeling and guess, "Maybe it is this machine," or "It is probably the raw material lot." In a modern factory, however, Data-Driven Decision means using numbers and statistical evidence to verify before taking action, so we do not fix the wrong problem, waste time, or waste cost unnecessarily. Try clicking all 3 key points on the screen to explore.
 
 ### AUD-M1L1-S03 (35 sec) — Cost of Poor Quality (COPQ)
 - **Display Script (TH):**  
@@ -37,7 +37,7 @@
 - **TTS Clean Script (TH):**  
   ทำไมผู้บริหารถึงให้ความสำคัญกับสถิติ, คำตอบอยู่ที่ ซีโอพีคิว หรือ คอสต์ ออฟ พัวร์ ควอลิตี้ ต้นทุนความสูญเสียจากคุณภาพต่ำ, ของเสียที่เราเห็นชัดๆ คือ งานทิ้ง สแครป หรืองานซ่อม รีเวิร์ค, แต่มันยังมีต้นทุนที่ซ่อนอยู่ใต้น้ำ เช่น ค่าแรงคัดแยก ซอร์ตติ้ง เครื่องจักรเสียโอกาสผลิต ค่าเคลมลูกค้า และความน่าเชื่อถือที่เสียไป, ลองดูแบบจำลองในหน้าถัดไปของโรงงานหนึ่ง เพื่อดูว่าโรงงานจะอยู่ในสภาวะแบบไหน เมื่อมีการสูญเสียเกิดขึ้น
 - **EN Reference:**  
-  Cost of Poor Quality includes visible scrap and rework, plus hidden costs like sorting labor, lost capacity, warranty claims, and customer dissatisfaction. Let's look at the model of a factory on the next page to see how the factory's operating condition changes when losses occur.
+  Why do executives place such high importance on statistics? The answer lies in COPQ, or Cost of Poor Quality—the financial loss caused by poor quality. The losses we clearly see are Scrap and Rework. However, there are also hidden costs beneath the surface, such as Sorting labor, lost machine production capacity, customer claims, and lost credibility. Let's look at a factory model on the next screen to see what condition a factory ends up in when these losses occur.
 
 ### AUD-M1L1-S04 (37 sec) — Factory Examples & 5M1E Variation Sources
 - **Display Script (TH):**  
@@ -45,7 +45,7 @@
 - **TTS Clean Script (TH):**  
   ลองดูตัวอย่างจริงในโรงงาน, สมมติเรากลึงเพลาขนาดเป้าหมาย 50 มิลลิเมตร แม้เครื่องจักรจะเดินนิ่งดี วัดออกมาแต่ละชิ้นก็จะได้ 49.99, 50.01, 50.00 ไม่ซ้ำกันเลย, ความแปรปรวนเหล่านี้มาจาก 6 ปัจจัยหลัก หรือ ห้าเอ็ม หนึ่งอี ได้แก่ วัตถุดิบ เครื่องจักร วิธีการทำงาน พนักงาน ระบบการวัด และสภาพแวดล้อม, ในหน้าถัดไปจะเป็นการจำลอง ผลกระทบของ ห้าเอ็ม หนึ่งอี ต่อกระบวนการผลิต โดยลองสลับเปลี่ยนปัจจัย แล้วลองสังเกตดูว่าอัตราของเสียเปลี่ยนแปลงอย่างไร
 - **EN Reference:**  
-  Consider a shaft with a target diameter of 50 millimeters. Even when stable, measurements fluctuate due to materials, machines, methods, manpower, measurement systems, and environment. Experiment with the Variation Explorer below.
+  Let's look at a real factory example. Suppose we turn a shaft with a target size of 50.00 millimeters. Even when the machine is running steadily, measuring each part gives 49.99, 50.01, and 50.00—never completely identical. This variation comes from 6 main factors, or 5M1E: Material, Machine, Method, Man, Measurement, and Environment. On the next screen, there is a simulation showing the impact of 5M1E on the production process—try toggling the factors and observe how the defect rate changes.
 
 ### AUD-M1L1-S05 (23 sec) — Statistical Thinking
 - **Display Script (TH):**  
@@ -53,7 +53,7 @@
 - **TTS Clean Script (TH):**  
   และนี่คือหัวใจของ สแตทิสติคอล ทิงกิ้ง หรือการคิดเชิงสถิติ, สถิติช่วยให้เราแปลงข้อมูลดิบเป็นข้อมูลที่มีความหมาย, และทำให้วิศวกรแยกแยะและสามารถเข้าใจในกระบวนการได้ว่าความแปรปรวนแบบไหนคือความแปรปรวนปะกะติของเครื่องจักร และแบบไหนคือความผิดปะกะติที่ต้องรีบหยุดเช็ค เพื่อไม่ให้ปรับเครื่องมั่วจนกระบวนการยิ่งแกว่ง
 - **EN Reference:**  
-  Statistical Thinking helps us transform raw data into meaningful information. It enables engineers to understand process behavior and distinguish between normal process variation, which is inherent in the process, and abnormal variation that signals a problem requiring immediate investigation. This helps prevent unnecessary machine adjustments that can actually increase variation and make the process less stable.
+  And this is the heart of Statistical Thinking. Statistics helps us turn raw data into meaningful information, enabling engineers to understand the process and distinguish between normal machine variation and abnormal variation that requires stopping immediately to check, so we do not make random adjustments that cause the process to swing even more.
 
 ### AUD-M1L1-S06 (12 sec) — Lesson 1 Knowledge Check
 - **Display Script (TH):**  
@@ -61,7 +61,7 @@
 - **TTS Clean Script (TH):**  
   ก่อนจะไปบทต่อไป มาลองเช็คความเข้าใจสั้นๆ 2 ข้อเกี่ยวกับ สแตทิสติคอล ทิงกิ้ง และ ซีโอพีคิว กัน เลือกคำตอบที่คิดว่าใช่ที่สุดแล้วกดส่งคำตอบได้เลย
 - **EN Reference:**  
-  Let us check your understanding of Statistical Thinking and COPQ with two quick questions before moving to Lesson 2.
+  Before moving to the next lesson, let's do a quick 2-question check on Statistical Thinking and COPQ. Choose the answer you think is best and click submit.
 
 ## LESSON M1-L2: Types of Data & Measurement Scales
 
@@ -71,7 +71,7 @@
 - **TTS Clean Script (TH):**  
   ข้อมูลในโรงงานแบ่งออกเป็น 2 ตระกูลใหญ่ๆ ที่ต้องแยกให้ออกตั้งแต่ต้น คือ แวริเอเบิล เดต้า และ แอททริบิวต์ เดต้า, แวริเอเบิล เดต้า คือข้อมูลที่ได้จากการวัดค่าจริง เช่น ความยาว น้ำหนัก แรงบิด หรืออุณหภูมิ, ส่วน แอททริบิวต์ เดต้า คือข้อมูลที่ได้จากการนับหรือการตัดสิน เช่น ผ่านหรือไม่ผ่าน รอยขีดข่วน หรือจำนวนชิ้นงานเสีย
 - **EN Reference:**  
-  Manufacturing data fall into two main categories: variable data measured on a scale such as diameter or torque, and attribute data classified or counted such as pass-fail or defect counts.
+  Factory data fall into 2 major families that you must distinguish from the very start: Variable Data and Attribute Data. Variable Data are obtained from actual measurements, such as length, weight, torque, or temperature. Attribute Data, on the other hand, come from counting or judgment, such as pass or fail, scratches, or the number of defective parts.
 
 ### AUD-M1L2-S02 (28 sec) — Continuous vs Discrete / Attribute Data
 - **Display Script (TH):**  
@@ -79,7 +79,7 @@
 - **TTS Clean Script (TH):**  
   มาดูความละเอียดลงไปอีกขั้น, คอนทินิวอัส เดต้า คือข้อมูลต่อเนื่องที่ซอยละเอียดเป็นทศนิยมได้เรื่อยๆ ตามความละเอียดของเครื่องมือวัด เช่น 50.012 มิลลิเมตร, ส่วน ดีสครีต เดต้า หรือ แอททริบิวต์ เดต้า คือข้อมูลเชิงคุณลักษณะที่เป็นจำนวนนับเต็มหน่วย หรือเป็นหมวดหมู่ชัดเจน เช่น พบจุดเสีย 0, 1, 2 จุด ไม่สามารถมี 1.5 จุดได้
 - **EN Reference:**  
-  Continuous data can take any value along a measurement continuum depending on gauge resolution, whereas attribute data consist of countable whole numbers or distinct categories.
+  Let's look one level deeper. Continuous Data are continuous measurements that can be divided into finer decimals depending on the resolution of the measuring instrument, such as 50.012 millimeters. Discrete or Attribute Data, on the other hand, are attribute data expressed as whole-number counts or distinct categories, such as finding 0, 1, or 2 defects—you cannot have 1.5 defects.
 
 ### AUD-M1L2-S03 (42 sec) — Measurement Scales (NOIR)
 - **Display Script (TH):**  
@@ -91,7 +91,7 @@
 - **TTS Clean Script (TH):**  
   นอกจากแยก แวริเอเบิล กับ แอททริบิวต์ แล้ว วิศวกรต้องรู้จักมาตราการวัด 4 ระดับด้วย, หนึ่ง นอมินัล คือแค่ชื่อหรือป้ายกำกับ เช่น เลข คาวิตี้ 1 2 3 4 อันนี้ห้ามจับมาหาค่าเฉลี่ยเด็ดขาด, สอง ออดินัล คือเรียงลำดับได้ เช่น เกรดสวย พอใช้ แย่ แต่ระยะห่างแต่ละเกรดไม่เท่ากัน, สาม อินเทอร์วัล มีช่วงห่างเท่ากัน แต่ไม่มีศูนย์แท้ เช่น อุณหภูมิ 0 องศาเซลเซียส ไม่ได้แปลว่าไม่มีความร้อน, สี่ เรโช มีศูนย์แท้ วัดได้ทั้งความยาว น้ำหนัก แรงบิด และคำนวณสถิติได้ครบทุกตัว
 - **EN Reference:**  
-  Measurement scales determine which statistical operations are valid: Nominal labels without order, Ordinal ranks without equal intervals, Interval scales with arbitrary zero like Celsius, and Ratio scales with a true zero like millimeters and grams.
+  Beyond separating Variable and Attribute data, engineers must also know the 4 measurement scales, or NOIR. First, Nominal is just a name or label, such as Cavity 1, 2, 3, 4—you must never calculate an average from these. Second, Ordinal can be ranked in order, such as Good, Fair, and Poor grades, but the distance between grades is not equal. Third, Interval has equal intervals but no true zero; for example, a temperature of 0 degrees Celsius does not mean there is no heat. Fourth, Ratio has a true zero, covers measurements like length, weight, and torque, and supports all statistical calculations.
 
 ### AUD-M1L2-S04 (17 sec) — Workshop 1 : Data Classification
 - **Display Script (TH):**  
@@ -99,7 +99,7 @@
 - **TTS Clean Script (TH):**  
   ถึงเวลาลงมือทำ เวิร์คช็อป หนึ่ง การจำแนกข้อมูล แล้ว, ลองจำแนกข้อมูลจริงจากโรงงานลงในหมวด แวริเอเบิล หรือ แอททริบิวต์ พร้อมระบุระดับมาตราการวัดให้ถูกต้อง ทำความคุ้นเคยกับตัวอย่างจริงหน้างาน แล้วดูผลเฉลยกัน
 - **EN Reference:**  
-  Now complete Workshop 1 : Data Classification by classifying real manufacturing items into Variable or Attribute data and matching their measurement scales.
+  It is time for Workshop 1: Data Classification. Try classifying real factory data into Variable or Attribute categories and identifying the correct Measurement Scale. Get familiar with real shop-floor examples, then check the answers together.
 
 ### AUD-M1L2-S05 (34 sec) — Feedback & Rationale
 - **Display Script (TH):**  
@@ -107,7 +107,7 @@
 - **TTS Clean Script (TH):**  
   จุดที่วิศวกรมักพลาดบ่อยๆ คือ ข้อแรก โก โนโก เกจ แม้จะเช็คขนาดเพลา แต่ผลที่บันทึกคือ ผ่าน หรือ ไม่ผ่าน จึงถือเป็น แอททริบิวต์ นอมินัล ไม่ใช่ แวริเอเบิล, ข้อสอง หมายเลข คาวิตี้ ที่เป็นแค่ชื่อเรียกหลุมแม่พิมพ์ ไม่ใช่ตัวเลขสำหรับนำมาบวกลบหาค่าเฉลี่ย, และข้อสาม อุณหภูมิเตาอบ หลายคนคิดว่าเป็น เรโช สเกล แต่แท้จริงเป็น อินเทอร์วัล สเกล เพราะศูนย์องศาเซลเซียส ไม่ใช่ศูนย์แท้ทางความร้อน จึงเปรียบเทียบสัดส่วนกี่เท่าไม่ได้
 - **EN Reference:**  
-  Watch out for common traps: First, Go/No-Go gauge results are Attribute Nominal even when checking dimensions, because the record is Pass/Fail rather than a measured continuous value. Second, mold cavity numbers are labels (Nominal) rather than numbers for calculating averages. Third, oven temperature in Celsius is an Interval Scale rather than a Ratio Scale, because 0°C is not an absolute zero temperature and ratios cannot be computed.
+  Here are common mistakes engineers often make. First, a Go/No-Go Gauge—even though it checks shaft dimensions, the recorded result is "Pass or Fail," so it is Attribute Nominal, not Variable. Second, Cavity numbers are merely labels for mold cavities, not numbers to add, subtract, or average. Third, oven temperature—many people think it is a Ratio Scale, when it is actually an Interval Scale, because zero degrees Celsius is not a true thermal zero, so you cannot compare ratios as multiples.
 
 ### AUD-M1L2-S06 (14 sec) — Lesson 2 Summary & Check
 - **Display Script (TH):**  
@@ -115,7 +115,7 @@
 - **TTS Clean Script (TH):**  
   สรุปสั้นๆ ก่อนเลือกใช้กราฟหรือ คอนโทรล ชาร์ท ในบทหลังๆ, ให้ถามตัวเองเสมอว่า ข้อมูลนี้วัดค่าได้แบบ แวริเอเบิล หรือนับเอาแบบ แอททริบิวต์, ลองตอบคำถามทบทวน 2 ข้อเพื่อไปต่อ
 - **EN Reference:**  
-  Before choosing any statistical tool or control chart, always identify whether your data are variable or attribute. Complete the two check questions to unlock Lesson 3.
+  To summarize briefly before choosing charts or Control Charts in later lessons: always ask yourself whether these data are measured (Variable) or counted (Attribute). Try answering the 2 review questions to continue.
 
 ## LESSON M1-L3: Descriptive Statistics
 
@@ -125,7 +125,7 @@
 - **TTS Clean Script (TH):**  
   เมื่อมีข้อมูลเยอะๆ เราต้องย่อให้เหลือตัวเลขสำคัญไม่กี่ตัวเพื่ออ่านภาพรวม, ตัวแรกคือ มีน หรือค่าเฉลี่ย เอ็กซ์บาร์ ใช้บอกตำแหน่งศูนย์กลางของกระบวนการ, แต่ข้อควรระวังสำคัญคือ มีน ไวต่อค่าผิดปะกะติ หรือ เอ้าท์ไลเออร์ มาก ถ้ามีชิ้นงานเพี้ยนหลุดไป 1 ชิ้น ค่าเฉลี่ยจะถูกดึงเอียงตามทันที, เรามาลองดูในแบบจำลองผลกระทบของ เอ้าท์ไลเออร์ ต่อค่าเฉลี่ย โดยให้เลือกชิ้นงาน และลองปรับค่า แล้วดูผลกระทบ จะมีผลกระทบต่อค่าเฉลี่ยมากน้อยเท่าไร
 - **EN Reference:**  
-  The MEAN represents the arithmetic center of a data set and helps evaluate process centering, but it is sensitive to extreme outliers.
+  When we have a lot of data, we need to summarize it into a few key numbers to see the big picture. The first is the Mean, or X-bar, which tells us the center position of the process. However, an important caution is that the Mean is very sensitive to Outliers—if even 1 part goes far off target, the average gets pulled immediately. Let's try the Outlier impact simulator: select a part, adjust its value, and see how much impact it has on the Mean.
 
 ### AUD-M1L3-S02 (17 sec) — Median
 - **Display Script (TH):**  
@@ -133,7 +133,7 @@
 - **TTS Clean Script (TH):**  
   เมื่อข้อมูลเบ้หรือมีค่าโดดผิดปะกะติ ตัวช่วยที่ดีกว่า มีน คือ มีเดียน หรือค่ามัธยฐาน, หลักการง่ายมาก คือจับข้อมูลมาเรียงจากน้อยไปมาก แล้วหยิบตัวที่อยู่ตรงกลางเป๊ะขึ้นมา, ค่านี้จะไม่ถูกค่า เอ้าท์ไลเออร์ สุดโต่งมาดึงให้หลงทาง
 - **EN Reference:**  
-  The MEDIAN is the middle value when data are arranged in ascending order. Unlike the mean, the median is robust against outliers and skewed data.
+  When data are skewed or contain extreme values, a better helper than the Mean is the Median. The principle is very simple: sort the data from smallest to largest and pick the value right in the exact middle. This value will not be pulled off track by extreme Outliers.
 
 ### AUD-M1L3-S03 (21 sec) — Mode
 - **Display Script (TH):**  
@@ -141,7 +141,7 @@
 - **TTS Clean Script (TH):**  
   ตัวที่สามคือ โหมด หรือฐานนิยม คือค่าที่โผล่ซ้ำบ่อยที่สุดในชุดข้อมูล, ข้อดีคือใช้กับข้อมูลหมวดหมู่ นอมินัล ได้ด้วย เช่น ดีเฟค ไหนพบบ่อยสุด, และถ้าข้อมูลวัดขนาดมี โหมด โผล่มา 2 ยอด หรือ ไบโมดัล ให้สงสัยทันทีว่าอาจมีข้อมูลจาก 2 เครื่องจักร หรือ 2 แม่พิมพ์ปนกันอยู่
 - **EN Reference:**  
-  The MODE is the most frequently occurring value. In manufacturing, seeing two modes often signals mixed streams such as two machines, shifts, or mold cavities.
+  The third measure is the Mode, which is the value that appears most frequently in a dataset. Its advantage is that it also works with categorical, or Nominal, data—such as finding which Defect occurs most often. And if dimensional data show 2 Mode peaks, known as Bimodal, suspect immediately that data from 2 machines or 2 molds may be mixed together.
 
 ### AUD-M1L3-S04 (55 sec) — Measures of Dispersion
 - **Display Script (TH):**  
@@ -149,7 +149,7 @@
 - **TTS Clean Script (TH):**  
   ในการวัดการกระจายตัวของข้อมูลบนสายการผลิต เรามี 3 เครื่องมือสำคัญ, ตัวแรกคือ เรนจ์ หรือพิสัย เท่ากับ ค่าสูงสุด ลบ ค่าต่ำสุด คำนวณง่ายและเร็วมาก เหมาะกับกราฟ เอ็กซ์บาร์ อาร์ ที่เก็บตัวอย่างกลุ่มเล็กๆ แต่ดูเฉพาะ 2 จุดปลายสุด, ตัวที่สองคือ แวเรียนซ์ หรือความแปรปรวน เอสกำลังสอง นำข้อมูลทุกจุดมาคิด โดยหาผลต่างจากค่าเฉลี่ยแล้วยกกำลังสอง ก่อนหารด้วย เอ็น ลบ หนึ่ง, และตัวที่สามคือ สแตนดาร์ด ดีวิเอชั่น หรือส่วนเบี่ยงเบนมาตรฐาน ซิกม่า ถอดรากที่สองกลับมาเพื่อให้เป็นหน่วยเดียวกับชิ้นงานจริง โดยในโค้งปะกะติ 68 เปอร์เซ็นต์ จะอยู่ในช่วง บวกลบ 1 ซิกม่า, 95 เปอร์เซ็นต์ อยู่ในช่วง บวกลบ 2 ซิกม่า, และ 99.7 เปอร์เซ็นต์ อยู่ในช่วง บวกลบ 3 ซิกม่า ซึ่งเป็นรากฐานของเส้น คอนโทรล ลิมิต ใน เอสพีซี
 - **EN Reference:**  
-  In manufacturing dispersion analysis, we use three key tools: Range gives rapid shop-floor feedback from max minus min; Variance squares all individual deviations over n minus 1; and Standard Deviation returns spread to original measurement units, underpinning the 68-95-99.7% empirical rule and SPC control limits.
+  To measure data dispersion on the production line, we have 3 key tools. The first is Range, which equals the maximum value minus the minimum value. It is very fast and easy to calculate, well suited for Xbar-R charts with small subgroups, though it looks only at the 2 extreme points. The second is Variance (s²), which includes every data point by finding each difference from the mean, squaring it, and then dividing by n - 1. The third is Standard Deviation (s), which takes the square root to return to the same unit as the actual parts. In a normal curve, 68% falls within ±1σ, 95% falls within ±2σ, and 99.7% falls within ±3σ—forming the foundation of Control Limits in SPC.
 
 ### AUD-M1L3-S05 (22 sec) — Coefficient of Variation (CV) & Workshop 2
 - **Display Script (TH):**  
@@ -157,7 +157,7 @@
 - **TTS Clean Script (TH):**  
   แล้วถ้าอยากเทียบความนิ่งของงาน 2 ชิ้นที่ขนาดต่างกันมากๆ เช่น เทียบพินเล็ก 10 มิลลิเมตร กับเพลายาว 500 มิลลิเมตร, เราจะเทียบ เอสดี ตรงๆ ไม่ได้ ต้องใช้ ซีวี หรือ คอเอฟฟิเชียนท์ ออฟ แวริเอชั่น คือเอา เอสดี หารด้วย มีน แล้วคูณ 100 เปอร์เซ็นต์, ค่ายิ่งน้อย แปลว่ากระบวนการยิ่งนิ่งเมื่อเทียบกับขนาดของมัน
 - **EN Reference:**  
-  The Coefficient of Variation expresses standard deviation as a percentage of the mean, allowing fair comparison of relative variation across different scales or units.
+  What if you want to compare the stability of 2 parts with very different sizes—for example, comparing a small 10 mm pin with a long 500 mm shaft? You cannot compare SD directly; you must use CV, or Coefficient of Variation, which takes SD divided by the Mean and multiplies by 100%. The lower the value, the more stable the process is relative to its size.
 
 ### AUD-M1L3-S06 (22 sec) — Sigma Simulator & Match Game
 - **Display Script (TH):**  
@@ -165,7 +165,7 @@
 - **TTS Clean Script (TH):**  
   มาลองเล่น ซิกม่า ซิมูเลเตอร์ กัน, ลองเลื่อนแถบค่า ซิกม่า จาก 0.1 ไป 3.0 แล้วสังเกตดูว่าเมื่อ ซิกม่า เพิ่มขึ้น ฐานของ ฮิสโตแกรม จะกว้างออกจนล้นออกนอกเส้น สเปก ยูเอสแอล และ แอลเอสแอล ทำให้เกิดของเสียเพิ่มขึ้นทันที, เล่นเสร็จแล้ว ลองจับคู่คำศัพท์สถิติ 7 คำในส่วนที่ 2 ของหน้านี้
 - **EN Reference:**  
-  Move the sigma slider and observe the histogram. As sigma increases, the distribution widens toward specification limits, increasing nonconformance risk. Then proceed to match 7 statistical terms on the next screen.
+  Let's try the Sigma Simulator. Slide the Sigma value from 0.1 to 3.0 and observe how, as Sigma increases, the base of the Histogram widens until it spills past the USL and LSL specification limits, immediately increasing defects. Once you finish, try matching the 7 statistical terms in section 2 of this screen.
 
 ### AUD-M1L3-S07 (11 sec) — Lesson 3 Knowledge Check
 - **Display Script (TH):**  
@@ -173,7 +173,7 @@
 - **TTS Clean Script (TH):**  
   ทดสอบความเข้าใจสถิติเชิงพรรณนา 3 ข้อ เรื่องค่ากลางและการกระจายของข้อมูล, อ่านโจทย์ให้ดีว่าถามนิยาม การคำนวณ หรือการเปรียบเทียบและแปลความ
 - **EN Reference:**  
-  This 3-question descriptive statistics check covers measures of center and spread — read each question carefully: definition, calculation, or comparison and interpretation.
+  Test your understanding of descriptive statistics with 3 questions on measures of center and spread. Read each question carefully to see whether it asks for a definition, a calculation, or a comparison and interpretation.
 
 ## LESSON M1-L4: Data Visualization & Final Assessment
 
@@ -183,7 +183,7 @@
 - **TTS Clean Script (TH):**  
   ตัวเลขในตาราง 30 แถว ดูด้วยตาเปล่าแทบไม่รู้เลยว่าเครื่องจักรกำลังมีปัญหา, การทำ เดต้า วิชวลไลเซชั่น หรือการแสดงผลด้วยกราฟ ช่วยให้วิศวกรเห็นความผิดปะกะติ รูปทรง และแนวโน้มได้ภายในไม่กี่วินาที
 - **EN Reference:**  
-  Visualizing data converts raw tables into clear patterns, anomalies, and trends that engineers can spot in seconds.
+  Looking at numbers in a 30-row table with the naked eye, it is almost impossible to tell that a machine is having a problem. Data Visualization, or displaying data with charts, helps engineers spot anomalies, shapes, and trends within seconds.
 
 ### AUD-M1L4-S02 (27 sec) — Histogram
 - **Display Script (TH):**  
@@ -191,7 +191,7 @@
 - **TTS Clean Script (TH):**  
   กราฟแรกที่ขาดไม่ได้คือ ฮิสโตแกรม, ใช้ดูรูปร่างการกระจายตัวของข้อมูล แวริเอเบิล ว่าเกาะกลุ่มตรงเป้าหมายไหม เบ้ซ้ายหรือเบ้ขวา, และถ้าเห็น ฮิสโตแกรม ขอบตัดตรงเหมือนหน้าผา ให้สงสัยทันทีเลยว่าหน้างานอาจมีการคัดแยกของเสียทิ้งไปก่อนส่งข้อมูลมา, ส่วนกราฟสองยอด หรือ ไบโมดอล ให้สงสัยว่าข้อมูลสองแหล่งปนกัน เช่น เครื่อง กะ คาวิตี้ หรือผู้วัด, แล้วแยกข้อมูลตามแหล่งวาดใหม่
 - **EN Reference:**  
-  A histogram reveals centering, spread, skewness, and patterns like bimodal peaks or cliff-shaped sorting artifacts. Two separate peaks (bimodal) suggest two mixed sources, such as machines, shifts, cavities or appraisers, so stratify the data and plot it again.
+  The first essential chart is the Histogram. It shows the distribution shape of Variable data—whether values cluster around the Target or skew left or right. And if you see a Histogram with a sharp straight cutoff like a cliff, called a Cliff Shape, suspect immediately that the shop floor may have sorted out defective parts before sending the data. As for a two-peak chart, or Bimodal, suspect that 2 data sources are mixed together—such as machines, shifts, cavities, or appraisers—then stratify the data by source and plot it again.
 
 ### AUD-M1L4-S03 (21 sec) — Box Plot
 - **Display Script (TH):**  
@@ -199,7 +199,7 @@
 - **TTS Clean Script (TH):**  
   กราฟที่สองคือ บ็อกซ์ พล็อต, จุดเด่นที่สุดของ บ็อกซ์ พล็อต คือ เอาไว้เทียบหลายเครื่องจักร หลายกะ หรือหลายแม่พิมพ์พร้อมๆ กันในภาพเดียว, กล่องตรงกลางแสดงข้อมูล 50 เปอร์เซ็นต์ ตรงกลาง คือ คิว 1 ถึง คิว 3 เส้นกลางกล่องคือ มีเดียน และจุดที่กระโดดแยกเดี่ยวๆ ออกไปคือ เอ้าท์ไลเออร์ ที่ต้องรีบเข้าไปดู
 - **EN Reference:**  
-  A box plot summarizes quartiles, median, spread, and outliers, making it ideal for comparing multiple machines, shifts, or cavities side by side.
+  The second chart is the Box Plot. Its greatest strength is comparing multiple machines, shifts, or molds simultaneously in a single view. The center box shows the middle 50% of the data, from Q1 to Q3, the line inside the box is the Median, and any isolated points jumping far away are Outliers that need immediate investigation.
 
 ### AUD-M1L4-S04 (17 sec) — Pareto Chart
 - **Display Script (TH):**  
@@ -207,7 +207,7 @@
 - **TTS Clean Script (TH):**  
   กราฟที่สามคือ พาเรโต้ ชาร์ท ตามกฎ 80 ยี่สิบ, เรียงปัญหาจากมากไปน้อย พร้อมเส้นเปอร์เซ็นต์สะสม, เพื่อบอกว่าเราควรเอาเวลาและทรัพยากรไปแก้ปัญหา 20 เปอร์เซ็นต์แรก ที่เป็นตัวสร้างความเสียหาย 80 เปอร์เซ็นต์ ให้โรงงานก่อน แทนที่จะไล่แก้ปัญหาจุกจิก
 - **EN Reference:**  
-  A Pareto chart ranks defect categories from highest to lowest alongside a cumulative percentage line to separate the vital few contributors from the trivial many.
+  The third chart is the Pareto Chart, based on the 80/20 rule (an illustrative estimate for teaching). It ranks problems from largest to smallest alongside a cumulative percentage line, showing that we should focus our time and resources on fixing the top 20% of problems that cause 80% of the factory's losses (an illustrative estimate for teaching) first, rather than chasing minor issues.
 
 ### AUD-M1L4-S05 (22 sec) — Scatter Plot
 - **Display Script (TH):**  
@@ -215,7 +215,7 @@
 - **TTS Clean Script (TH):**  
   กราฟที่สี่คือ สแก็ตเตอร์ พล็อต, เอาไว้เช็คว่าตัวแปร เอ็กซ์ เช่น อุณหภูมิแม่พิมพ์ มีความสัมพันธ์กับตัวแปร วาย เช่น ขนาดเส้นผ่านศูนย์กลางเพลาหรือไม่, แต่จำไว้เสมอว่า ความสัมพันธ์กัน ไม่ได้แปลว่าเป็นเหตุและผลกันเสมอไป เห็นจุดเรียงสวยเป็นเส้นตรง ต้องพิสูจน์ทางวิศวกรรมต่อด้วยเสมอ
 - **EN Reference:**  
-  A scatter plot explores relationships between two numerical variables such as process temperature and part diameter—always remembering that correlation does not automatically prove causation.
+  The fourth chart is the Scatter Plot. It checks whether variable X, such as mold temperature, has a relationship with variable Y, such as shaft diameter. Always remember, however, that "Correlation does not equal Causation"—even when the points line up neatly in a straight line, you must still prove the cause through engineering verification.
 
 ### AUD-M1L4-S06 (22 sec) — Run Chart
 - **Display Script (TH):**  
@@ -223,7 +223,7 @@
 - **TTS Clean Script (TH):**  
   กราฟที่ห้าสำคัญมากๆ สำหรับการปูทางสู่ เอสพีซี คือ รัน ชาร์ท, ลองคิดดูว่า ฮิสโตแกรม มองไม่เห็นเวลา ว่าชิ้นไหนผลิตก่อนหลัง, แต่ รัน ชาร์ท พล็อตข้อมูลเรียงตามเวลาเป๊ะ ทำให้เราเห็นทันทีว่าขนาดเพลาเริ่มไหลสูงขึ้นเรื่อยๆ ตอนบ่าย ซึ่งนี่คือจุดเริ่มต้นของ คอนโทรล ชาร์ท ใน โมดูลหน้า
 - **EN Reference:**  
-  Unlike a histogram, a run chart plots measurements in time order, revealing drifts, shifts, and cycles over the shift—serving as the direct bridge to SPC control charts.
+  The fifth chart, which is crucial for paving the way to SPC, is the Run Chart. Think about it: a Histogram cannot see "time"—which part was produced earlier or later. A Run Chart, however, plots data in exact time order, letting us see immediately that the shaft diameter starts drifting upward in the afternoon. This is the starting point of Control Charts in the next Module.
 
 ### AUD-M1L4-S07 (19 sec) — Workshop 2: Real Defect & Dimension Visualization
 - **Display Script (TH):**  
@@ -231,7 +231,7 @@
 - **TTS Clean Script (TH):**  
   มาถึง เวิร์คช็อป ที่ 2 แล้ว, เรามีชุดข้อมูลจริงจากการผลิตเพลา 30 ชิ้น ทั้งขนาดเส้นผ่านศูนย์กลาง อุณหภูมิ ชื่อเครื่องจักร และประเภท ดีเฟค, ลองจับคู่โจทย์ปัญหาหน้างาน 5 สถานการณ์กับกราฟที่ถูกต้อง แล้วเข้าไปอ่าน แดชบอร์ด ข้อมูลจริงเพื่อหาว่าปัญหาหลักของไลน์นี้อยู่ที่ไหน
 - **EN Reference:**  
-  In Workshop 2, match five engineering questions to the right charts and analyze our 30-part shaft production dataset to pinpoint the main defect drivers and machine drift.
+  Now we have reached Workshop 2. We have a real dataset from producing 30 shafts, including Diameter, temperature, machine name, and Defect type. Try matching 5 shop-floor problem scenarios to the correct charts, then explore the real-data Dashboard to find where the main problem on this line lies.
 
 ### AUD-M1L4-S08 (19 sec) — Module 1 Wrap-Up & Final Exam
 - **Display Script (TH):**  
@@ -239,4 +239,4 @@
 - **TTS Clean Script (TH):**  
   ขอแสดงความยินดีด้วย ตอนนี้ปูพื้นฐานสถิติครบทั้ง 4 บทแล้ว ตั้งแต่ความแปรปรวน ชนิดข้อมูล สถิติเชิงพรรณนา ไปจนถึงกราฟทั้ง 5 แบบ, ลองทำแบบทดสอบปลายบท 20 ข้อ เกณฑ์ผ่าน 80 เปอร์เซ็นต์ เพื่อรับป้ายผ่าน โมดูล 1 แล้วเจอกันใน โมดูล 2 เรื่อง ความน่าจะเป็นและการแจกแจง
 - **EN Reference:**  
-  Congratulations on completing Module 1. Take the 20-question final exam (80% passing score) to unlock Module 2: Probability and Distribution.
+  Congratulations! You have now completed all 4 lessons of the statistics foundation—from variation, data types, and descriptive statistics to all 5 chart types. Try taking the 20-question final exam (80% passing score) to earn your Module 1 completion badge, and see you in Module 2 on Probability & Distribution.
