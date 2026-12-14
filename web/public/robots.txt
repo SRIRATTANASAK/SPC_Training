@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://srirattanasak.github.io/SPC_Training/sitemap.xml
