@@ -74,6 +74,8 @@ const INTERACTIVE_SCREENS = new Set([
   'M4L4-S05',
   // M3 / M5: phase-2 simulators set 1 (theory slide + lab slide)
   ...SIM_SET1_SCREENS,
+  // Module 10: case dashboards (spec 33)
+  'M10L1-S05', 'M10L2-S04', 'M10L3-S04', 'M10L4-S04',
   // M3–M10: Knowledge Check & Final Exam
   ...Object.keys(KC_SCREEN_LESSONS),
   ...Object.keys(EXAM_SCREEN_IDS),
