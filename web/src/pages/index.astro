@@ -427,6 +427,9 @@ const SC_DESC_EN = 'SPC and manufacturing statistics course: 10 modules, 271 scr
             const resumeHref = `${cleanBase ? cleanBase : ''}/${slug}/${currentScreen}`;
             startLink.setAttribute('href', resumeHref);
             startLink.textContent = dict.resume(currentScreen);
+          } else if (startLink) {
+            const defSid = startLink.getAttribute('data-start-screen');
+            if (defSid) startLink.textContent = dict.start(defSid);
           }
         });
       };
