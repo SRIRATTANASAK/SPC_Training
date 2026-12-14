@@ -354,22 +354,38 @@ export const SevenQcToolsExplorer: React.FC<OocWorkshopProps> = ({ oocRows, pare
       {tab === 'pareto' && (
         <div className="space-y-2 rounded-lg bg-slate-50 p-2 border border-slate-200">
           <div className="space-y-1">
-            {paretoRows.map((p) => {
-              const code = String(p.Defect_Code ?? '').trim();
-              const pctCost = num(p.Cost_Pct ?? p.Pct_Cost);
-              const pctCount = num(p.Count_Pct ?? p.Pct_Count);
-              return (
-                <div key={code} className="flex items-center gap-2 text-[11px]">
-                  <span className="w-14 font-semibold text-slate-800">{code}</span>
-                  <div className="flex-1 h-2.5 bg-slate-200 rounded overflow-hidden">
-                    <div className="h-full bg-rose-500" style={{ width: `${Math.min(100, pctCost)}%` }} />
+            {(() => {
+              const totalCount = paretoRows.reduce((acc, r) => acc + num(r.Defect_Count), 0);
+              const totalCost = paretoRows.reduce((acc, r) => acc + num(r.Total_Cost_THB), 0);
+              return paretoRows.map((p) => {
+                const code = String(p.Defect_Code ?? '').trim();
+                const rawPctCost = p.Pct_of_Cost ?? p.Cost_Pct ?? p.Pct_Cost;
+                const rawPctCount = p.Pct_of_Defects ?? p.Count_Pct ?? p.Pct_Count;
+                const pctCost =
+                  rawPctCost !== undefined && String(rawPctCost).trim() !== ''
+                    ? num(rawPctCost)
+                    : totalCost > 0
+                      ? (num(p.Total_Cost_THB) / totalCost) * 100
+                      : 0;
+                const pctCount =
+                  rawPctCount !== undefined && String(rawPctCount).trim() !== ''
+                    ? num(rawPctCount)
+                    : totalCount > 0
+                      ? (num(p.Defect_Count) / totalCount) * 100
+                      : 0;
+                return (
+                  <div key={code} className="flex items-center gap-2 text-[11px]">
+                    <span className="w-14 font-semibold text-slate-800">{code}</span>
+                    <div className="flex-1 h-2.5 bg-slate-200 rounded overflow-hidden">
+                      <div className="h-full bg-rose-500" style={{ width: `${Math.min(100, pctCost)}%` }} />
+                    </div>
+                    <span className="w-32 text-right text-slate-700">
+                      {pctCount.toFixed(1)}% cnt / {pctCost.toFixed(1)}% cost
+                    </span>
                   </div>
-                  <span className="w-32 text-right text-slate-700">
-                    {pctCount.toFixed(1)}% cnt / {pctCost.toFixed(1)}% cost
-                  </span>
-                </div>
-              );
-            })}
+                );
+              });
+            })()}
           </div>
           <div className="space-y-1">
             <div className="font-medium text-slate-700">{uiT('ควรเลือกแก้ข้อใดก่อน:')}</div>

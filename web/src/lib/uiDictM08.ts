@@ -400,6 +400,7 @@ export const UI_DICT_M08: Record<string, string> = {
   '100% อยู่ที่ FIX-A': '100% is on FIX-A',
   '4. Pareto COPQ:': '4. Pareto COPQ:',
   'DEF-01 — 56.0% ของจำนวนเสีย แต่ 81.6% ของต้นทุน': 'DEF-01 — 56.0% of defect count but 81.6% of cost',
+  'DEF-05 — ต้นทุนต่ำสุด จึงควรแก้ก่อน': 'DEF-05 — lowest cost (0.5%) so fix it first',
   '5. Scatter r:': '5. Scatter r:',
   'ค่าจริง {0} (คำนวณจากข้อมูล 24 แถว)': 'Actual {0} (computed from 24 rows)',
   'ผ่านครบทั้ง 5 ขั้น! สืบสวน OOC, กักกันย้อนถึง SG-05, แยกชั้น FIX-B, Pareto DEF-01 และ r ≈ −0.98 (+15 คะแนน)':
