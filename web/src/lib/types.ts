@@ -110,6 +110,10 @@ export interface ModulePayload {
     classification?: ClassificationRow[];
     dimensionsAndDefects?: DimensionDefectRow[];
     ctqBore?: CtqBoreRow[];
+    case1MachiningXbarR?: Record<string, string>[];
+    case2AssemblyImrTorque?: Record<string, string>[];
+    case3DefectPuChart?: Record<string, string>[];
+    case4PpapReleasePpk?: Record<string, string>[];
   };
   resourcesMarkdown: string;
   resourcesMarkdownEn?: string;

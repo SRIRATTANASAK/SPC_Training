@@ -91,6 +91,7 @@ const PAUSE_AUTO_ADVANCE_SCREENS = new Set([
   'M1L2-S04', // Workshop 1
   'M1L2-S06', // KC-M1-L2
   'M1L3-S02', // Median screen + Outlier lab (InteractiveRouter)
+  'M10L1-S05', 'M10L2-S04', 'M10L3-S04', 'M10L4-S04',
   'M1L3-S06', // Simulator & Match Game Workshop
   'M1L3-S07', // KC-M1-L3
   'M1L4-S07', // Workshop 2
