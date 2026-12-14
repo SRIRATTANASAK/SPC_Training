@@ -135,6 +135,29 @@ const SC_DESC_TH = 'หลักสูตร SPC และสถิติสำ�
 const SC_DESC_EN = 'SPC and manufacturing statistics course: 10 modules, 271 screens, in the browser, free of charge';
 ---
 <BaseLayout title="SPC & Manufacturing Statistics Online Training — Curriculum Hub" description={SC_DESC_TH} descriptionEn={SC_DESC_EN} metaDescription="หลักสูตร SPC และสถิติสำหรับวิศวกรโรงงาน: 10 โมดูล 271 หน้าจอ เรียนในเบราว์เซอร์ ไม่มีค่าใช้จ่าย · SPC course: 10 modules, 271 screens, free of charge">
+  <style is:inline>
+    html[data-lang="en"] .lang-th { display: none; }
+    html:not([data-lang="en"]) .lang-en { display: none; }
+  </style>
+  <script is:inline>
+    (function () {
+      try {
+        var lang = 'th';
+        for (var i = 1; i <= 10; i++) {
+          var raw = localStorage.getItem('spc_training_m' + i + '_progress_v1');
+          if (!raw) continue;
+          var parsed = JSON.parse(raw);
+          if (parsed && (parsed.captionLang === 'en' || parsed.captionLang === 'th')) {
+            lang = parsed.captionLang;
+            break;
+          }
+        }
+        document.documentElement.dataset.lang = lang;
+      } catch (e) {
+        document.documentElement.dataset.lang = 'th';
+      }
+    })();
+  </script>
   <div class="flex min-h-screen w-full flex-col bg-slate-50 text-slate-900">
     <header class="shrink-0 border-b border-slate-200 bg-white/90 sticky top-0 z-20 backdrop-blur">
       <div class="mx-auto flex max-w-7xl items-center justify-between px-4 py-3">
@@ -143,6 +166,10 @@ const SC_DESC_EN = 'SPC and manufacturing statistics course: 10 modules, 271 scr
           <span class="text-sm font-semibold text-slate-700">SRIRATTANASAK Manufacturing Academy</span>
         </div>
         <div class="flex items-center gap-2">
+          <div class="inline-flex items-center rounded-lg border border-slate-300 bg-slate-100 p-0.5 text-xs font-bold" role="group" aria-label="Language">
+            <button type="button" data-lang-btn="th" class="rounded-md px-2 py-1 text-slate-700 hover:bg-white transition">TH</button>
+            <button type="button" data-lang-btn="en" class="rounded-md px-2 py-1 text-slate-700 hover:bg-white transition">EN</button>
+          </div>
           <a
             href={withBase('/module-01/M1L1-S01')}
             class="rounded-lg bg-sky-600 px-3.5 py-1.5 text-xs font-extrabold text-white hover:bg-sky-500 transition"
@@ -168,14 +195,14 @@ const SC_DESC_EN = 'SPC and manufacturing statistics course: 10 modules, 271 scr
               Curriculum Hub • 10 Modules ({totalCurriculumScreens} Screens)
             </span>
             <span class="inline-block rounded-full bg-emerald-900/60 px-3 py-1 text-xs font-bold text-emerald-700 border border-emerald-700/70">
-              Module 1–10 พร้อมเรียน · Ready
+              <span class="lang-th">Module 1–10 พร้อมเรียน · Ready</span><span class="lang-en">Modules 1–10 ready</span>
             </span>
           </div>
           <h1 class="text-2xl sm:text-3xl font-extrabold leading-tight">
             Statistical Process Control (SPC) &amp; Manufacturing Statistics
           </h1>
           <p class="text-sm text-slate-700 leading-relaxed">
-            หลักสูตรวิศวกรรมคุณภาพและสถิติอุตสาหกรรมการผลิตครบวงจร 10 โมดูล เรียนรู้ผ่าน Interactive Simulators, ข้อมูลโรงงานจริง (CSV), คลังข้อสอบ 600 ข้อ (โมดูลละ 60 ข้อ) และระบบติดตามความคืบหน้าแยกตามโมดูล
+            <span class="lang-th">หลักสูตรวิศวกรรมคุณภาพและสถิติอุตสาหกรรมการผลิตครบวงจร 10 โมดูล เรียนรู้ผ่าน Interactive Simulators, ข้อมูลโรงงานจริง (CSV), คลังข้อสอบ 600 ข้อ (โมดูลละ 60 ข้อ) และระบบติดตามความคืบหน้าแยกตามโมดูล</span>
             <span class="mt-1 block text-xs text-slate-500">
               Complete 10-module manufacturing quality engineering and statistics course with interactive simulators, real factory CSV data, a 600-question bank (60 per module), and per-module progress tracking.
             </span>
@@ -186,14 +213,14 @@ const SC_DESC_EN = 'SPC and manufacturing statistics course: 10 modules, 271 scr
               href={withBase('/module-01/M1L1-S01')}
               class="rounded-xl bg-sky-600 px-4 py-2.5 text-xs sm:text-sm font-extrabold text-white hover:bg-sky-500 transition shadow-lg"
             >
-              เข้าเรียน · Start Module 1 (M1L1-S01)
+              <span class="lang-th">เข้าเรียน · Start Module 1 (M1L1-S01)</span><span class="lang-en">Start Module 1 (M1L1-S01)</span>
             </a>
             <a
               id="hero-m2-btn"
               href={withBase('/module-02/M2L1-S01')}
               class="rounded-xl bg-amber-500 px-4 py-2.5 text-xs sm:text-sm font-extrabold text-slate-950 hover:bg-amber-400 transition shadow-lg"
             >
-              เข้าเรียน · Start Module 2 (M2L1-S01)
+              <span class="lang-th">เข้าเรียน · Start Module 2 (M2L1-S01)</span><span class="lang-en">Start Module 2 (M2L1-S01)</span>
             </a>
           </div>
         </div>
@@ -211,11 +238,11 @@ const SC_DESC_EN = 'SPC and manufacturing statistics course: 10 modules, 271 scr
       <section class="space-y-3">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <h2 class="text-base sm:text-lg font-extrabold text-slate-900">
-            โครงสร้างหลักสูตรทั้งหมด (10 Modules • {totalCurriculumScreens} Screens)
-            <span class="block text-sm font-normal text-slate-500">Full Course Structure (10 Modules • {totalCurriculumScreens} Screens)</span>
+            <span class="lang-th">โครงสร้างหลักสูตรทั้งหมด (10 Modules • {totalCurriculumScreens} Screens)</span><span class="lang-en">Full curriculum (10 Modules • {totalCurriculumScreens} Screens)</span>
+            <span class="block text-sm font-normal text-slate-500 lang-th">Full Course Structure (10 Modules • {totalCurriculumScreens} Screens)</span>
           </h2>
           <span class="text-xs text-slate-500">
-            คลิกที่การ์ดโมดูลเพื่อเริ่มเรียนหรือทำแบบทดสอบท้ายโมดูล
+            <span class="lang-th">คลิกที่การ์ดโมดูลเพื่อเริ่มเรียนหรือทำแบบทดสอบท้ายโมดูล</span>
             <span class="block text-xs text-slate-500">Click a module card to start learning or take the end-of-module exam</span>
           </span>
         </div>
@@ -253,7 +280,7 @@ const SC_DESC_EN = 'SPC and manufacturing statistics course: 10 modules, 271 scr
                       </span>
                       {isReady ? (
                         <span class="rounded-full bg-emerald-50 px-2.5 py-0.5 text-[11px] font-bold text-emerald-700 border border-emerald-300">
-                          พร้อมเรียน · Ready
+                          <span class="lang-th">พร้อมเรียน · Ready</span><span class="lang-en">Ready</span>
                         </span>
                       ) : (
                         <span class="rounded-full bg-slate-100 px-2.5 py-0.5 text-[11px] font-semibold text-amber-700 border border-slate-300">
@@ -266,7 +293,7 @@ const SC_DESC_EN = 'SPC and manufacturing statistics course: 10 modules, 271 scr
                   <div>
                     <h3 class="text-base font-extrabold text-slate-900 leading-snug">{mod.title}</h3>
                     {mod.titleTh && (
-                      <p class="mt-0.5 text-xs font-medium text-sky-700">{mod.titleTh}</p>
+                      <p class="mt-0.5 text-xs font-medium text-sky-700 lang-th">{mod.titleTh}</p>
                     )}
                   </div>
                 </div>
@@ -275,7 +302,7 @@ const SC_DESC_EN = 'SPC and manufacturing statistics course: 10 modules, 271 scr
                   <div class="mt-4 space-y-2.5 pt-3 border-t border-slate-200">
                     <div class="space-y-1">
                       <div class="flex items-center justify-between text-[11px] text-slate-700">
-                        <span data-progress-label={mod.id}>ความคืบหน้า: 0/{mod.screens} หน้าจอ</span><span class="text-slate-400"> · Progress</span>
+                        <span data-progress-label={mod.id}>ความคืบหน้า: 0/{mod.screens} หน้าจอ</span><span class="text-slate-400 lang-th"> · Progress</span>
                         <span data-exam-label={mod.id} class="font-semibold text-amber-700"></span>
                       </div>
                       <div class="h-1.5 w-full overflow-hidden rounded-full bg-slate-100">
@@ -290,23 +317,24 @@ const SC_DESC_EN = 'SPC and manufacturing statistics course: 10 modules, 271 scr
                     <div class="flex flex-wrap gap-2">
                       <a
                         data-start-link={mod.id}
+                        data-start-screen={mod.startScreen}
                         href={withBase(`/${mod.slug}/${mod.startScreen}`)}
                         class="flex-1 rounded-lg bg-sky-600 px-3 py-2 text-center text-xs font-extrabold text-white hover:bg-sky-500 transition"
                       >
                         เริ่มเรียน ({mod.startScreen})
                       </a>
-                      <span class="self-center text-[11px] text-slate-500">Start</span>
+                      <span class="self-center text-[11px] text-slate-500 lang-th">Start</span>
                       <a
                         href={withBase(`/${mod.slug}/${mod.examScreen}`)}
                         class="rounded-lg border border-slate-300 bg-slate-100 px-3 py-2 text-center text-xs font-bold text-slate-800 hover:bg-slate-200 transition"
                       >
-                        สอบ · EXAM-{mod.id}
+                        <span class="lang-th">สอบ · EXAM-{mod.id}</span><span class="lang-en">Exam · EXAM-{mod.id}</span>
                       </a>
                     </div>
                   </div>
                 ) : (
                   <div class="mt-4 pt-3 border-t border-slate-200/70 flex items-center justify-between text-[11px] text-slate-500">
-                    <span>เนื้อหาและคลังข้อสอบ 60 ข้อพร้อมแล้ว · Content &amp; 60-question bank ready</span>
+                    <span><span class="lang-th">เนื้อหาและคลังข้อสอบ 60 ข้อพร้อมแล้ว · Content &amp; 60-question bank ready</span><span class="lang-en">Content &amp; 60-question bank ready</span></span>
                     <span class="font-semibold text-slate-500">Phase B2 Roadmap</span>
                   </div>
                 )}
@@ -321,50 +349,105 @@ const SC_DESC_EN = 'SPC and manufacturing statistics course: 10 modules, 271 scr
   <script is:inline define:vars={{ baseUrl: import.meta.env.BASE_URL }}>
     try {
       const cleanBase = (baseUrl || '/').replace(/\/$/, '');
-      const cards = document.querySelectorAll('[data-module-card]');
-      cards.forEach((card) => {
-        const modId = card.getAttribute('data-module-card');
-        const slug = card.getAttribute('data-module-slug');
-        const total = Number(card.getAttribute('data-module-screens') || '27');
-        const key = card.getAttribute('data-storage-key');
-        if (!modId || !slug || !key) return;
+      const T = {
+        th: {
+          progressZero: (t) => `ความคืบหน้า: 0/${t} หน้าจอ`,
+          progress: (c, t, p) => `ความคืบหน้า: ${c}/${t} หน้าจอ (${p}%)`,
+          exam: (s) => `คะแนนสอบ: ${s}%`,
+          start: (sid) => `เริ่มเรียน (${sid})`,
+          resume: (sid) => `เรียนต่อ (${sid})`,
+        },
+        en: {
+          progressZero: (t) => `Progress: 0/${t} screens`,
+          progress: (c, t, p) => `Progress: ${c}/${t} screens (${p}%)`,
+          exam: (s) => `Exam score: ${s}%`,
+          start: (sid) => `Start (${sid})`,
+          resume: (sid) => `Continue (${sid})`,
+        },
+      };
 
-        const raw = localStorage.getItem(key);
-        if (!raw) return;
-        const data = JSON.parse(raw);
+      const renderCards = () => {
+        const lang = document.documentElement.dataset.lang === 'en' ? 'en' : 'th';
+        const dict = T[lang];
+        document.querySelectorAll('[data-lang-btn]').forEach((btn) => {
+          const active = btn.getAttribute('data-lang-btn') === lang;
+          btn.classList.toggle('bg-white', active);
+          btn.classList.toggle('text-slate-900', active);
+          btn.classList.toggle('shadow-sm', active);
+        });
 
-        // รหัสหน้าจอที่ยุบไปแล้ว -> หน้าที่รวมเข้าไป (รหัสเก่าไม่นับเป็นความคืบหน้า)
-        const mergedScreens = { 'M2L1-S03': 'M2L1-S02', 'M2L4-S04': 'M2L4-S03' };
-        const retiredScreens = Object.keys(mergedScreens);
-        const completed = Array.isArray(data.var_completed_screens)
-          ? Math.min(
-              total,
-              new Set(data.var_completed_screens.filter((id) => !retiredScreens.includes(id))).size,
-            )
-          : 0;
-        const pct = Math.min(100, Math.round((completed / total) * 100));
+        const cards = document.querySelectorAll('[data-module-card]');
+        cards.forEach((card) => {
+          const modId = card.getAttribute('data-module-card');
+          const slug = card.getAttribute('data-module-slug');
+          const total = Number(card.getAttribute('data-module-screens') || '27');
+          const key = card.getAttribute('data-storage-key');
+          if (!modId || !slug || !key) return;
 
-        const labelEl = card.querySelector(`[data-progress-label="${modId}"]`);
-        const examEl = card.querySelector(`[data-exam-label="${modId}"]`);
-        const barEl = card.querySelector(`[data-progress-bar="${modId}"]`);
-        const startLink = card.querySelector(`[data-start-link="${modId}"]`);
+          const labelEl = card.querySelector(`[data-progress-label="${modId}"]`);
+          const examEl = card.querySelector(`[data-exam-label="${modId}"]`);
+          const barEl = card.querySelector(`[data-progress-bar="${modId}"]`);
+          const startLink = card.querySelector(`[data-start-link="${modId}"]`);
 
-        if (labelEl) {
-          labelEl.textContent = `ความคืบหน้า: ${completed}/${total} หน้าจอ (${pct}%)`;
-        }
-        if (examEl && typeof data.var_exam_score === 'number' && data.var_exam_score > 0) {
-          examEl.textContent = `คะแนนสอบ: ${data.var_exam_score}%`;
-        }
-        if (barEl) {
-          barEl.style.width = `${pct}%`;
-        }
-        if (startLink && data.var_current_screen) {
-          const currentScreen = mergedScreens[data.var_current_screen] || data.var_current_screen;
-          const resumeHref = `${cleanBase ? cleanBase : ''}/${slug}/${currentScreen}`;
-          startLink.setAttribute('href', resumeHref);
-          startLink.textContent = `เรียนต่อ (${currentScreen})`;
-        }
+          const raw = localStorage.getItem(key);
+          if (!raw) {
+            if (labelEl) labelEl.textContent = dict.progressZero(total);
+            if (startLink) {
+              const defSid = startLink.getAttribute('data-start-screen');
+              if (defSid) startLink.textContent = dict.start(defSid);
+            }
+            return;
+          }
+          const data = JSON.parse(raw);
+
+          // รหัสหน้าจอที่ยุบไปแล้ว -> หน้าที่รวมเข้าไป (รหัสเก่าไม่นับเป็นความคืบหน้า)
+          const mergedScreens = { 'M2L1-S03': 'M2L1-S02', 'M2L4-S04': 'M2L4-S03' };
+          const retiredScreens = Object.keys(mergedScreens);
+          const completed = Array.isArray(data.var_completed_screens)
+            ? Math.min(
+                total,
+                new Set(data.var_completed_screens.filter((id) => !retiredScreens.includes(id))).size,
+              )
+            : 0;
+          const pct = Math.min(100, Math.round((completed / total) * 100));
+
+          if (labelEl) {
+            labelEl.textContent = dict.progress(completed, total, pct);
+          }
+          if (examEl && typeof data.var_exam_score === 'number' && data.var_exam_score > 0) {
+            examEl.textContent = dict.exam(data.var_exam_score);
+          }
+          if (barEl) {
+            barEl.style.width = `${pct}%`;
+          }
+          if (startLink && data.var_current_screen) {
+            const currentScreen = mergedScreens[data.var_current_screen] || data.var_current_screen;
+            const resumeHref = `${cleanBase ? cleanBase : ''}/${slug}/${currentScreen}`;
+            startLink.setAttribute('href', resumeHref);
+            startLink.textContent = dict.resume(currentScreen);
+          }
+        });
+      };
+
+      document.querySelectorAll('[data-lang-btn]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const next = btn.getAttribute('data-lang-btn') === 'en' ? 'en' : 'th';
+          document.documentElement.dataset.lang = next;
+          for (let i = 1; i <= 10; i++) {
+            const k = `spc_training_m${i}_progress_v1`;
+            const raw = localStorage.getItem(k);
+            if (!raw) continue;
+            try {
+              const obj = JSON.parse(raw);
+              obj.captionLang = next;
+              localStorage.setItem(k, JSON.stringify(obj));
+            } catch {}
+          }
+          renderCards();
+        });
       });
+
+      renderCards();
     } catch {}
   </script>
 </BaseLayout>
