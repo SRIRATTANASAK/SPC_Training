@@ -114,6 +114,8 @@ export interface ModulePayload {
     case2AssemblyImrTorque?: Record<string, string>[];
     case3DefectPuChart?: Record<string, string>[];
     case4PpapReleasePpk?: Record<string, string>[];
+    attributeInspection?: Record<string, string>[];
+    scenarios10Cases?: Record<string, string>[];
   };
   resourcesMarkdown: string;
   resourcesMarkdownEn?: string;
