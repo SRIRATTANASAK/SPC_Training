@@ -666,18 +666,18 @@
       "question": "ความแปรปรวนที่มีสาเหตุเฉพาะเจาะจง ระบุตัวได้ และทำให้กระบวนการไม่เสถียร (Unstable) เรียกว่าอะไร",
       "choices": {
         "A": "Common Cause Variation",
-        "B": "Special Cause Variation",
-        "C": "Sampling Error",
-        "D": "Natural Tolerance"
+        "B": "Sampling Error Variation",
+        "C": "Natural Tolerance Variation",
+        "D": "Special Cause Variation"
       },
-      "correct": "B",
+      "correct": "D",
       "explanation": "Special Cause (Assignable Cause) เกิดจากเหตุผิดปกติเฉพาะจุด เช่น มีดบิ่นหรือจิ๊กหลวม",
       "questionEn": "What is variation that has a specific, identifiable cause and makes a process unstable called?",
       "choicesEn": {
         "A": "Common Cause Variation",
-        "B": "Special Cause Variation",
-        "C": "Sampling Error",
-        "D": "Natural Tolerance"
+        "B": "Sampling Error Variation",
+        "C": "Natural Tolerance Variation",
+        "D": "Special Cause Variation"
       },
       "explanationEn": "Special Cause (Assignable Cause) arises from an abnormal, specific event such as a chipped tool or a loose jig."
     },
@@ -689,21 +689,21 @@
       "type": "MC",
       "question": "ข้อใดจัดเป็น **Common Cause Variation** ในสายการผลิต",
       "choices": {
-        "A": "เม็ดมีดกลึงแตกหักระหว่างเดินเครื่อง",
-        "B": "พนักงานตั้งค่า Offset ผิดไป 0.5 mm",
-        "C": "ความสั่นสะเทือนปกติของเครื่องจักรและการเปลี่ยนแปลงอุณหภูมิห้องเล็กน้อยตลอดวัน",
-        "D": "ไฟดับชั่วขณะทำให้ความดันฉีดตก"
+        "A": "ความสั่นสะเทือนปกติของเครื่องและอุณหภูมิห้องที่แกว่งเล็กน้อย",
+        "B": "เม็ดมีดกลึงแตกหักกะทันหันระหว่างกำลังเดินเครื่องตัดเฉือน",
+        "C": "พนักงานตั้งค่า Offset เครื่อง CNC ผิดไปจากมาตรฐาน 0.5 mm",
+        "D": "ไฟดับชั่วขณะในโรงงานทำให้ความดันเครื่องฉีดพลาสติกตกฮวบ"
       },
-      "correct": "C",
-      "explanation": "Common Cause คือความแปรปรวนเล็กน้อยตามธรรมชาติที่ฝังอยู่ในระบบตลอดเวลา",
+      "correct": "A",
+      "explanation": "Common Cause คือความแปรปรวนเล็กน้อยตามธรรมชาติที่ฝังอยู่ในระบบตลอดเวลา เช่น แรงสั่นสะเทือนปกติของเครื่องจักรและการเปลี่ยนแปลงอุณหภูมิห้องเล็กน้อยตลอดวัน",
       "questionEn": "Which of the following is classified as **Common Cause Variation** on a production line?",
       "choicesEn": {
-        "A": "A turning insert breaks during machine operation",
-        "B": "An operator sets the offset wrong by 0.5 mm",
-        "C": "Normal machine vibration and minor room temperature changes throughout the day",
-        "D": "A brief power outage causes injection pressure to drop"
+        "A": "Normal machine vibration and slight room temperature swings",
+        "B": "A turning insert suddenly breaks during machining operation",
+        "C": "An operator sets the CNC machine offset wrong by 0.5 mm",
+        "D": "A brief plant power outage causes injection pressure to drop"
       },
-      "explanationEn": "Common Cause is the minor, natural variation embedded in the system at all times."
+      "explanationEn": "Common Cause is the minor, natural variation embedded in the system at all times, such as normal machine vibration and minor room temperature changes throughout the day."
     },
     {
       "id": "M2-Q003",
@@ -713,21 +713,21 @@
       "type": "MC",
       "question": "ใครคือผู้รับผิดชอบหลักในการลด **Common Cause Variation** ของระบบการผลิต",
       "choices": {
-        "A": "พนักงานคุมเครื่องโดยปรับ Offset ทุกชั่วโมง",
-        "B": "ฝ่ายวิศวกรรมและผู้บริหารผ่านการปรับปรุงระบบ เครื่องจักร หรือกระบวนการ",
-        "C": "พนักงานแพ็คกิ้งท้ายไลน์",
-        "D": "ลูกค้าปลายทาง"
+        "A": "พนักงานคุมเครื่องที่ปรับชดเชยค่า Offset หน้างานทุกชั่วโมง",
+        "B": "พนักงานตรวจสอบคุณภาพที่เพิ่มความถี่คัดแยกงานท้ายไลน์ผลิต",
+        "C": "ฝ่ายวิศวกรรมและผู้บริหารผ่านการปรับปรุงระบบหรือเครื่องจักร",
+        "D": "หัวหน้ากะผลิตที่สั่งหยุดเครื่องเพื่อสอบเทียบเกจทุกครั้งที่ค่าแกว่ง"
       },
-      "correct": "B",
-      "explanation": "W. Edwards Deming ย้ำว่า Common Cause เป็นปัญหาของระบบ ต้องแก้ด้วยการออกแบบและปรับปรุงเชิงวิศวกรรม",
+      "correct": "C",
+      "explanation": "W. Edwards Deming ย้ำว่า Common Cause เป็นปัญหาของระบบ ต้องแก้โดยฝ่ายวิศวกรรมและผู้บริหารผ่านการออกแบบและปรับปรุงระบบ เครื่องจักร หรือกระบวนการ",
       "questionEn": "Who has primary responsibility for reducing **Common Cause Variation** in a manufacturing system?",
       "choicesEn": {
-        "A": "Machine operators adjusting the offset every hour",
-        "B": "Engineering and management through improvements to the system, machines, or process",
-        "C": "End-of-line packing staff",
-        "D": "End customers"
+        "A": "Machine operators adjusting the offset on the line every hour",
+        "B": "Quality inspectors increasing end-of-line sorting frequency",
+        "C": "Engineering and management improving the system or machines",
+        "D": "Shift supervisors stopping machines to recalibrate gauges"
       },
-      "explanationEn": "W. Edwards Deming emphasized that Common Cause is a system issue that must be solved through engineering design and improvement."
+      "explanationEn": "W. Edwards Deming emphasized that Common Cause is a system issue that must be solved by engineering and management through improvements to the system, machines, or process."
     },
     {
       "id": "M2-Q004",
@@ -737,21 +737,21 @@
       "type": "MC",
       "question": "การที่ช่างเข้าไปปรับ Offset เครื่อง CNC ทันทีที่วัดชิ้นงานพบค่าเบี่ยงจาก Target เล็กน้อยทั้งที่ยังเป็นแค่ Common Cause เรียกว่าอะไร และเกิดผลเสียอย่างไร",
       "choices": {
-        "A": "Continuous Improvement — ช่วยให้เครื่องนิ่งขึ้น",
-        "B": "**Tampering (Over-adjustment)** — ทำให้ความแปรปรวนรวมกว้างขึ้นกว่าเดิม",
-        "C": "Root Cause Analysis — ลดของเสียทันที",
-        "D": "Calibration — เพิ่มความแม่นยำ"
+        "A": "Continuous Improvement — ช่วยให้ค่าเฉลี่ยนิ่งใกล้เป้ามากขึ้น",
+        "B": "Root Cause Analysis — ช่วยลดความแปรปรวนและของเสียทันที",
+        "C": "Calibration — ช่วยเพิ่มความแม่นยำของระบบการวัดและเครื่องจักร",
+        "D": "Tampering (Over-adjustment) — ทำให้ความแปรปรวนรวมกว้างขึ้น"
       },
-      "correct": "B",
-      "explanation": "จากการทดลอง Deming Funnel (Rule 2) การปรับชดเชยความแปรปรวนปกติจะเพิ่มความแปรปรวนเป็น ~2 เท่าของ Variance เดิม",
+      "correct": "D",
+      "explanation": "จากการทดลอง Deming Funnel (Rule 2) การปรับชดเชยความแปรปรวนปกติ (Tampering / Over-adjustment) จะเพิ่มความแปรปรวนเป็น ~2 เท่าของ Variance เดิม",
       "questionEn": "When a technician adjusts a CNC machine offset immediately after measuring a slight deviation from Target that is still just Common Cause, what is this called and what harm does it cause?",
       "choicesEn": {
-        "A": "Continuous Improvement — makes the machine more stable",
-        "B": "**Tampering (Over-adjustment)** — makes total variation wider than before",
-        "C": "Root Cause Analysis — eliminates defects immediately",
-        "D": "Calibration — increases accuracy"
+        "A": "Continuous Improvement — keeps the process mean closer to target",
+        "B": "Root Cause Analysis — reduces process variation and defects right away",
+        "C": "Calibration — improves measurement system and machine accuracy",
+        "D": "Tampering (Over-adjustment) — widens total process variation"
       },
-      "explanationEn": "From the Deming Funnel experiment (Rule 2), compensating for normal variation increases variation to ~2 times the original Variance."
+      "explanationEn": "From the Deming Funnel experiment (Rule 2), compensating for normal variation (Tampering / Over-adjustment) increases variation to ~2 times the original Variance."
     },
     {
       "id": "M2-Q005",
@@ -785,21 +785,21 @@
       "type": "MC",
       "question": "จากการทดลอง Deming Funnel หากเปรียบเทียบ Rule 1 (ไม่ขยับกรวยเมื่อตกจากเป้าแบบสุ่ม) กับ Rule 2 (ขยับกรวยชดเชยทิศทางตรงข้ามทุกครั้ง) ผลลัพธ์จะเป็นอย่างไร",
       "choices": {
-        "A": "Rule 2 ตกใกล้จุดศูนย์กลางมากกว่า",
-        "B": "Rule 1 ให้กลุ่มกระสุนแคบกว่า และ Rule 2 ทำให้การกระจายกว้างขึ้น (~1.4 เท่าของ SD)",
-        "C": "ทั้งสองแบบให้ผลเท่ากัน",
-        "D": "Rule 2 ลด Common Cause เหลือศูนย์"
+        "A": "Rule 2 ตกใกล้ศูนย์กลางมากกว่าและลดการกระจายได้ครึ่งหนึ่ง",
+        "B": "ทั้งสองแบบให้การกระจายเท่ากันเพราะใช้กรวยและลูกแก้วชุดเดิม",
+        "C": "Rule 1 แคบกว่า ส่วน Rule 2 กว้างขึ้น (~1.4 เท่าของ SD)",
+        "D": "Rule 2 ลด Common Cause ลงจนเกือบศูนย์เมื่อทำซ้ำต่อเนื่อง"
       },
-      "correct": "B",
-      "explanation": "Rule 2 คือภาพจำลองของ Tampering ที่ทำให้ผลลัพธ์แกว่งกว้างกว่าการปล่อยให้กระบวนการเดินตามธรรมชาติ",
+      "correct": "C",
+      "explanation": "Rule 2 คือภาพจำลองของ Tampering ที่ทำให้ผลลัพธ์แกว่งกว้างกว่าการปล่อยให้กระบวนการเดินตามธรรมชาติ (Rule 1 ให้กลุ่มแคบกว่า ส่วน Rule 2 เพิ่ม SD เป็น ~1.4 เท่า หรือ Variance ~2 เท่า)",
       "questionEn": "In the Deming Funnel experiment, comparing Rule 1 (do not move the funnel when marbles fall randomly off target) with Rule 2 (move the funnel in the opposite direction each time), what is the result?",
       "choicesEn": {
-        "A": "Rule 2 lands closer to the center",
-        "B": "Rule 1 yields a tighter cluster, while Rule 2 makes the spread wider (~1.4 times the SD)",
-        "C": "Both rules give the same result",
-        "D": "Rule 2 reduces Common Cause to zero"
+        "A": "Rule 2 lands closer to center and cuts the spread in half",
+        "B": "Both rules give identical spread using the same funnel setup",
+        "C": "Rule 1 is tighter; Rule 2 widens spread (~1.4x SD)",
+        "D": "Rule 2 eliminates Common Cause almost completely over time"
       },
-      "explanationEn": "Rule 2 simulates Tampering, which causes results to swing wider than letting the process run naturally."
+      "explanationEn": "Rule 2 simulates Tampering, which causes results to swing wider than letting the process run naturally (Rule 1 yields a tighter cluster, while Rule 2 increases SD by ~1.4x, or ~2x Variance)."
     },
     {
       "id": "M2-Q007",
@@ -809,21 +809,21 @@
       "type": "MC",
       "question": "เหตุการณ์ใดต้องใช้ **Reaction Plan / OCAP** เข้าแก้ไขหน้างานทันทีเพราะเป็น Special Cause",
       "choices": {
-        "A": "ชิ้นงานแกว่งขึ้นลงสม่ำเสมอภายในขอบเขตปกติ",
-        "B": "จู่ๆ ขนาดชิ้นงานกระโดดสูงขึ้น 4 เท่าของ SD หลังเปลี่ยน Lot วัตถุดิบ",
-        "C": "ค่าความหยาบผิวอยู่ในช่วงปกติทุกชั่วโมง",
-        "D": "พนักงานวัดชิ้นงานด้วยไมโครมิเตอร์ที่สอบเทียบแล้ว"
+        "A": "ขนาดชิ้นงานกระโดดขึ้น 4 เท่าของ SD หลังเปลี่ยน Lot วัตถุดิบ",
+        "B": "ขนาดชิ้นงานแกว่งขึ้นลงสม่ำเสมอภายในขอบเขตควบคุมปกติทั้งกะ",
+        "C": "ค่าความหยาบผิวอยู่ในช่วงการกระจายปกติตลอดทุกชั่วโมงที่ตรวจ",
+        "D": "ค่าเฉลี่ยเบี่ยงจากเป้าเล็กน้อย 0.5 เท่าของ SD แบบสุ่มตามธรรมชาติ"
       },
-      "correct": "B",
-      "explanation": "การกระโดดผิดปกติหลังเปลี่ยน Lot เป็นสัญญาณ Special Cause ชัดเจน ต้องหยุดตรวจสอบตาม OCAP",
+      "correct": "A",
+      "explanation": "การกระโดดผิดปกติ 4 เท่าของ SD หลังเปลี่ยน Lot วัตถุดิบเป็นสัญญาณ Special Cause ชัดเจน ต้องหยุดตรวจสอบตาม OCAP ทันที",
       "questionEn": "Which event requires an immediate **Reaction Plan / OCAP** on the shop floor because it is a Special Cause?",
       "choicesEn": {
-        "A": "Part dimensions fluctuate evenly within the normal range",
-        "B": "Part dimensions suddenly jump up by 4 times the SD after changing a raw material lot",
-        "C": "Surface roughness stays within the normal range every hour",
-        "D": "An operator measures parts with a calibrated micrometer"
+        "A": "Part dimensions jump by 4 SD after a material lot change",
+        "B": "Part dimensions fluctuate evenly within normal control limits",
+        "C": "Surface roughness stays within its normal spread every hour",
+        "D": "The mean drifts randomly by 0.5 SD from target naturally"
       },
-      "explanationEn": "An abnormal jump after a lot change is a clear Special Cause signal requiring a stop and inspection per OCAP."
+      "explanationEn": "An abnormal jump of 4 SD after a material lot change is a clear Special Cause signal requiring immediate action per OCAP."
     },
     {
       "id": "M2-Q008",
@@ -833,19 +833,19 @@
       "type": "MC",
       "question": "คำเปรียบเทียบใดอธิบาย **Common Cause vs Special Cause** ในงาน SPC ได้ถูกต้องที่สุด",
       "choices": {
-        "A": "Signal vs Noise",
-        "B": "**Noise (เสียงรบกวนปกติ) vs Signal (สัญญาณผิดปกติ)**",
-        "C": "Variable vs Attribute",
-        "D": "Mean vs Median"
+        "A": "Signal (สัญญาณผิดปกติ) vs Noise (เสียงรบกวนปกติ)",
+        "B": "Noise (เสียงรบกวนปกติ) vs Signal (สัญญาณผิดปกติ)",
+        "C": "Variable (ข้อมูลวัดต่อเนื่อง) vs Attribute (ข้อมูลแบบนับ)",
+        "D": "Specification (ขอบสเปกลูกค้า) vs Control (ขอบควบคุม)"
       },
       "correct": "B",
       "explanation": "Common Cause คือ Background Noise ของระบบ ส่วน Special Cause คือ Signal ที่เตือนว่ามีเหตุการณ์พิเศษเกิดขึ้น",
       "questionEn": "Which analogy best describes **Common Cause vs Special Cause** in SPC?",
       "choicesEn": {
-        "A": "Signal vs Noise",
-        "B": "**Noise (normal background noise) vs Signal (abnormal signal)**",
-        "C": "Variable vs Attribute",
-        "D": "Mean vs Median"
+        "A": "Signal (abnormal signal) vs Noise (background noise)",
+        "B": "Noise (background noise) vs Signal (abnormal signal)",
+        "C": "Variable (continuous data) vs Attribute (count data)",
+        "D": "Specification (customer limits) vs Control (process limits)"
       },
       "explanationEn": "Common Cause is the system's Background Noise, whereas Special Cause is a Signal warning that an unusual event has occurred."
     },
@@ -857,21 +857,21 @@
       "type": "MC",
       "question": "หากกระบวนการผลิตยัง **ไม่เสถียร (มี Special Cause เกิดขึ้นบ่อย)** ข้อใดเป็นลำดับการทำงานที่ถูกต้องก่อนคำนวณ Capability ($C_{pk}$)",
       "choices": {
-        "A": "คำนวณ $C_{pk}$ ทันทีแล้วส่งลูกค้า",
-        "B": "กำจัด Special Cause ให้กระบวนการเสถียรก่อน มิฉะนั้นค่าทำนายความน่าจะเป็นและ $C_{pk}$ จะไม่น่าเชื่อถือ",
-        "C": "เพิ่มขนาด Spec ให้กว้างขึ้น",
-        "D": "เปลี่ยนไปใช้ Attribute Chart"
+        "A": "คำนวณ $C_{pk}$ จากข้อมูลที่มีทันทีแล้วส่งรายงานลูกค้า",
+        "B": "ขยายขอบเขต Spec Limits ให้กว้างขึ้นเพื่อชดเชยความแกว่ง",
+        "C": "เปลี่ยนไปใช้ Attribute Control Chart แทนกราฟค่าต่อเนื่อง",
+        "D": "กำจัด Special Cause ให้เสถียรก่อนจึงประเมิน $C_{pk}$"
       },
-      "correct": "B",
-      "explanation": "กระบวนการที่ Unstable ไม่สามารถทำนายอนาคตได้ จึงต้องกำจัด Special Cause ก่อนประเมิน Capability",
+      "correct": "D",
+      "explanation": "กระบวนการที่ Unstable ไม่สามารถทำนายอนาคตได้ ค่าความน่าจะเป็นและ $C_{pk}$ จะไม่น่าเชื่อถือ จึงต้องกำจัด Special Cause ให้กระบวนการเสถียรก่อนประเมิน Capability",
       "questionEn": "If a manufacturing process is still **unstable (frequent Special Causes)**, what is the correct sequence before calculating Capability ($C_{pk}$)?",
       "choicesEn": {
-        "A": "Calculate $C_{pk}$ immediately and send it to the customer",
-        "B": "Eliminate Special Causes to stabilize the process first; otherwise probability predictions and $C_{pk}$ will be unreliable",
-        "C": "Widen the Spec limits",
-        "D": "Switch to an Attribute Chart"
+        "A": "Calculate $C_{pk}$ from current data and report to customer",
+        "B": "Widen the Spec Limits to absorb the extra process swings",
+        "C": "Switch to an Attribute Control Chart instead of Variable",
+        "D": "Eliminate Special Causes to stabilize before assessing $C_{pk}$"
       },
-      "explanationEn": "An Unstable process cannot predict future performance, so Special Causes must be eliminated before evaluating Capability."
+      "explanationEn": "An Unstable process cannot predict future performance, making probability predictions and $C_{pk}$ unreliable; Special Causes must be eliminated to stabilize the process before evaluating Capability."
     },
     {
       "id": "M2-Q010",
@@ -881,19 +881,19 @@
       "type": "MC",
       "question": "หลังพักเที่ยงพนักงานเปิดเครื่องแล้วลืมวอร์มอัพตาม SOP ทำให้ 5 ชิ้นแรกมีขนาดเล็กผิดปกติ จากนั้นจึงกลับมาปกติ พฤติกรรม 5 ชิ้นแรกนี้จัดเป็นอะไร",
       "choices": {
-        "A": "Common Cause",
-        "B": "Special Cause (Assignable Cause)",
-        "C": "Tampering",
-        "D": "Sampling Error"
+        "A": "Special Cause (Assignable Cause)",
+        "B": "Common Cause (Natural Variation)",
+        "C": "Tampering (Over-adjustment)",
+        "D": "Sampling Error (Random Error)"
       },
-      "correct": "B",
+      "correct": "A",
       "explanation": "มีสาเหตุเฉพาะเจาะจง (ลืมวอร์มอัพเครื่อง) และเกิดชั่วคราว จึงเป็น Special Cause",
       "questionEn": "After lunch break, an operator turns on the machine and forgets to warm it up per SOP, causing the first 5 parts to be abnormally small before returning to normal. How is the behavior of these first 5 parts classified?",
       "choicesEn": {
-        "A": "Common Cause",
-        "B": "Special Cause (Assignable Cause)",
-        "C": "Tampering",
-        "D": "Sampling Error"
+        "A": "Special Cause (Assignable Cause)",
+        "B": "Common Cause (Natural Variation)",
+        "C": "Tampering (Over-adjustment)",
+        "D": "Sampling Error (Random Error)"
       },
       "explanationEn": "It has a specific assignable cause (forgetting to warm up the machine) and occurred temporarily, so it is a Special Cause."
     },
@@ -906,20 +906,20 @@
       "question": "ค่าความน่าจะเป็น $P(A)$ ของเหตุการณ์ใดๆ จะมีค่าอยู่ในช่วงใดเสมอ",
       "choices": {
         "A": "`-1` ถึง `+1`",
-        "B": "`0` ถึง `1` (หรือ `0%` ถึง `100%`)",
-        "C": "`0` ถึง `∞`",
+        "B": "`0` ถึง `∞`",
+        "C": "`0` ถึง `1`",
         "D": "`-3` ถึง `+3`"
       },
-      "correct": "B",
-      "explanation": "ความน่าจะเป็นต้องอยู่ระหว่าง 0 (ไม่มีโอกาสเกิด) ถึง 1 (เกิดแน่นอน)",
+      "correct": "C",
+      "explanation": "ความน่าจะเป็นต้องอยู่ระหว่าง `0` ถึง `1` (หรือ `0%` ถึง `100%`) โดย 0 คือไม่มีโอกาสเกิด และ 1 คือเกิดแน่นอน",
       "questionEn": "The probability $P(A)$ of any event always lies within which range?",
       "choicesEn": {
         "A": "`-1` to `+1`",
-        "B": "`0` to `1` (or `0%` to `100%`)",
-        "C": "`0` to `∞`",
+        "B": "`0` to `∞`",
+        "C": "`0` to `1`",
         "D": "`-3` to `+3`"
       },
-      "explanationEn": "Probability must be between 0 (impossible) and 1 (certain)."
+      "explanationEn": "Probability must lie between `0` and `1` (or `0%` to `100%`), where 0 means impossible and 1 means certain."
     },
     {
       "id": "M2-Q012",
@@ -929,18 +929,18 @@
       "type": "MC",
       "question": "สายการผลิตมี 3 สถานีทำงานต่อกันเป็นอนุกรม (อิสระต่อกัน) โดยแต่ละสถานีมี Yield `95%` (`0.95`) ค่า **First Pass Yield (FPY)** รวมของทั้งสายการผลิตเท่ากับข้อใด",
       "choices": {
-        "A": "95.00%",
+        "A": "85.74%",
         "B": "90.25%",
-        "C": "85.74%",
+        "C": "95.00%",
         "D": "75.00%"
       },
-      "correct": "C",
+      "correct": "A",
       "explanation": "FPY รวม = $0.95 \\times 0.95 \\times 0.95 = 0.857375 \\approx 85.74\\%$",
       "questionEn": "A production line has 3 stations in series (independent), each with a Yield of `95%` (`0.95`). What is the overall **First Pass Yield (FPY)** of the entire line?",
       "choicesEn": {
-        "A": "95.00%",
+        "A": "85.74%",
         "B": "90.25%",
-        "C": "85.74%",
+        "C": "95.00%",
         "D": "75.00%"
       },
       "explanationEn": "Total FPY = $0.95 \\times 0.95 \\times 0.95 = 0.857375 \\approx 85.74\\%$"
@@ -954,18 +954,18 @@
       "question": "จากล็อตสินค้า 500 ชิ้น พบชิ้นงานมีรอยบุบ 15 ชิ้น โอกาสที่สุ่มหยิบ 1 ชิ้นแล้วเจอชิ้นที่มีรอยบุบ (Empirical Probability) เท่ากับเท่าใด",
       "choices": {
         "A": "0.015 (1.5%)",
-        "B": "0.030 (3.0%)",
-        "C": "0.050 (5.0%)",
-        "D": "0.150 (15.0%)"
+        "B": "0.050 (5.0%)",
+        "C": "0.150 (15.0%)",
+        "D": "0.030 (3.0%)"
       },
-      "correct": "B",
+      "correct": "D",
       "explanation": "$P(\\text{Dent}) = 15 / 500 = 0.030 = 3.0\\%$",
       "questionEn": "Out of a lot of 500 parts, 15 parts have a dent. What is the Empirical Probability of randomly picking 1 part and finding a dent?",
       "choicesEn": {
         "A": "0.015 (1.5%)",
-        "B": "0.030 (3.0%)",
-        "C": "0.050 (5.0%)",
-        "D": "0.150 (15.0%)"
+        "B": "0.050 (5.0%)",
+        "C": "0.150 (15.0%)",
+        "D": "0.030 (3.0%)"
       },
       "explanationEn": "$P(\\text{Dent}) = 15 / 500 = 0.030 = 3.0\\%$"
     },
@@ -977,21 +977,21 @@
       "type": "MC",
       "question": "เหตุใดงานทดสอบแรงดึงจนชิ้นงานขาด (Destructive Pull Test) จึงต้องใช้วิธี **Sampling** แทนการตรวจ 100%",
       "choices": {
-        "A": "เพราะเครื่องดึงขาดราคาถูก",
-        "B": "เพราะหากตรวจ 100% ชิ้นงานจะถูกทำลายหมดจนไม่เหลือส่งลูกค้า",
-        "C": "เพราะ Sampling ไม่มี Sampling Error",
-        "D": "เพราะคนงานไม่อยากบันทึกข้อมูล"
+        "A": "เพราะการสุ่มตัวอย่างไม่มีความคลาดเคลื่อน (Sampling Error)",
+        "B": "เพราะเครื่องทดสอบแรงดึงวัดได้เฉพาะค่าเฉลี่ยของกลุ่มตัวอย่าง",
+        "C": "เพราะหากตรวจ 100% ชิ้นงานจะถูกทำลายหมดไม่เหลือส่งลูกค้า",
+        "D": "เพราะมาตรฐานลูกค้าห้ามใช้ผลการตรวจครบ 100% ในรายงาน"
       },
-      "correct": "B",
-      "explanation": "การทดสอบเชิงทำลายไม่สามารถทำ 100% ได้ จึงต้องใช้สถิติจากการสุ่มตัวอย่างเพื่ออนุมานทั้งล็อต",
+      "correct": "C",
+      "explanation": "การทดสอบเชิงทำลายไม่สามารถทำ 100% ได้เพราะชิ้นงานจะถูกทำลายหมดจนไม่เหลือส่งลูกค้า จึงต้องใช้สถิติจากการสุ่มตัวอย่างเพื่ออนุมานทั้งล็อต",
       "questionEn": "Why must a destructive pull test (pulling a part until it breaks) use **Sampling** instead of 100% inspection?",
       "choicesEn": {
-        "A": "Because tensile testers are cheap",
-        "B": "Because 100% inspection would destroy all parts, leaving none to ship to the customer",
-        "C": "Because Sampling has no Sampling Error",
-        "D": "Because operators do not want to record data"
+        "A": "Because statistical sampling eliminates all Sampling Error",
+        "B": "Because tensile testers only measure subgroup averages",
+        "C": "Because 100% testing destroys all parts, leaving none to ship",
+        "D": "Because customer standards forbid 100% inspection reports"
       },
-      "explanationEn": "Destructive testing cannot be performed 100%, so statistics from sampling must be used to infer the whole lot."
+      "explanationEn": "Destructive testing cannot be performed 100% because all parts would be destroyed with none left to ship, so sampling statistics must be used to infer the whole lot."
     },
     {
       "id": "M2-Q015",
@@ -1001,21 +1001,21 @@
       "type": "MC",
       "question": "ข้อใดอธิบายข้อจำกัดของ **การตรวจด้วยสายตา 100% (100% Visual Inspection)** ได้ถูกต้อง",
       "choices": {
-        "A": "จับของเสียได้ครบทุกชิ้นเสมอ",
-        "B": "อาจตรวจพลาดจนมีของเสียหลุดรอด เนื่องจากความล้าและความซ้ำซาก",
-        "C": "ทำให้กระบวนการไม่ผลิตของเสียอีกเลย",
-        "D": "ใช้แทนการควบคุมกระบวนการได้ทั้งหมด"
+        "A": "อาจตรวจพลาดมีของเสียหลุดรอดจากความล้าและความซ้ำซาก",
+        "B": "จับของเสียได้ครบทุกชิ้นเสมอโดยไม่มีโอกาสหลุดรอดถึงลูกค้า",
+        "C": "ช่วยลดความแปรปรวนของเครื่องจักรจนไม่ผลิตของเสียอีกเลย",
+        "D": "ใช้แทนระบบควบคุมกระบวนการเชิงสถิติ (SPC) ได้ทั้งหมด"
       },
-      "correct": "B",
-      "explanation": "ความเมื่อยล้าและความซ้ำซากทำให้การตรวจ 100% ด้วยคนอาจมีของเสียหลุดรอด",
+      "correct": "A",
+      "explanation": "ความเมื่อยล้าและความซ้ำซากทำให้การตรวจด้วยสายตา 100% ด้วยคนอาจตรวจพลาดและยังมีของเสียหลุดรอดได้",
       "questionEn": "Which statement correctly explains a limitation of **100% Visual Inspection**?",
       "choicesEn": {
-        "A": "It always catches every defective part",
-        "B": "Inspectors may miss defects and let them escape due to fatigue and repetition",
-        "C": "It stops the process from ever producing defects again",
-        "D": "It can completely replace process control"
+        "A": "Inspectors may miss defects due to fatigue and repetition",
+        "B": "It always catches every single defective part with zero escape",
+        "C": "It lowers machine variation so the line stops making defects",
+        "D": "It can completely replace statistical process control systems"
       },
-      "explanationEn": "Fatigue and repetition mean 100% human inspection can still let defective parts escape."
+      "explanationEn": "Fatigue and repetition mean 100% human visual inspection can miss defects and still let defective parts escape."
     },
     {
       "id": "M2-Q016",
@@ -1025,19 +1025,19 @@
       "type": "MC",
       "question": "สัญลักษณ์ **$\\mu$ (มิว)** และ **$\\sigma$ (ซิกม่า)** เป็นค่าที่ใช้อธิบายสิ่งใด",
       "choices": {
-        "A": "Sample Statistics (ค่าจากกลุ่มตัวอย่าง)",
-        "B": "Population Parameters (ค่าพารามิเตอร์ของประชากรทั้งหมด)",
-        "C": "Control Limits",
-        "D": "Spec Limits"
+        "A": "Sample Statistics (ค่าสถิติจากกลุ่มตัวอย่าง)",
+        "B": "Control Limits (ขอบเขตควบคุมกระบวนการ)",
+        "C": "Specification Limits (ขอบเขตสเปกลูกค้า)",
+        "D": "Population Parameters (ค่าพารามิเตอร์ประชากร)"
       },
-      "correct": "B",
-      "explanation": "อักษรกรีก ($\\mu, \\sigma, p$) แทน Parameter ของประชากร ส่วนอักษรโรมัน ($\\bar{x}, s, \\hat{p}$) แทน Statistic ของตัวอย่าง",
+      "correct": "D",
+      "explanation": "อักษรกรีก ($\\mu, \\sigma, p$) แทน Parameter ของประชากรทั้งหมด ส่วนอักษรโรมัน ($\\bar{x}, s, \\hat{p}$) แทน Statistic ของกลุ่มตัวอย่าง",
       "questionEn": "The symbols **$\\mu$ (mu)** and **$\\sigma$ (sigma)** are used to describe what?",
       "choicesEn": {
-        "A": "Sample Statistics",
-        "B": "Population Parameters",
-        "C": "Control Limits",
-        "D": "Spec Limits"
+        "A": "Sample Statistics (from a sample)",
+        "B": "Control Limits (for a chart)",
+        "C": "Specification Limits (from customer)",
+        "D": "Population Parameters (entire lot)"
       },
       "explanationEn": "Greek letters ($\\mu, \\sigma, p$) represent Population Parameters, while Roman letters ($\\bar{x}, s, \\hat{p}$) represent Sample Statistics."
     },
@@ -1051,8 +1051,8 @@
       "choices": {
         "A": "Population Mean และ Population SD",
         "B": "Sample Mean และ Sample SD",
-        "C": "Defect Rate และ Yield",
-        "D": "Variance และ Range"
+        "C": "Defect Rate และ First Pass Yield",
+        "D": "Process Variance และ Subgroup Range"
       },
       "correct": "B",
       "explanation": "$\\bar{x}$ และ $s$ คำนวณจากกลุ่มตัวอย่างขนาด $n$ ที่สุ่มมาวัด",
@@ -1060,8 +1060,8 @@
       "choicesEn": {
         "A": "Population Mean and Population SD",
         "B": "Sample Mean and Sample SD",
-        "C": "Defect Rate and Yield",
-        "D": "Variance and Range"
+        "C": "Defect Rate and First Pass Yield",
+        "D": "Process Variance and Subgroup Range"
       },
       "explanationEn": "$\\bar{x}$ and $s$ are calculated from a sample of size $n$ drawn for measurement."
     },
@@ -1074,20 +1074,20 @@
       "question": "พนักงานสุ่มตรวจชิ้นงานโดยหยิบเฉพาะ **5 ชิ้นที่อยู่ชั้นบนสุดของกล่อง** ทุกครั้ง ข้อผิดพลาดที่เกิดขึ้นเรียกว่าอะไร และแก้ด้วยวิธีใด",
       "choices": {
         "A": "Sampling Error — แก้โดยเพิ่มเป็นหยิบ 50 ชิ้นจากชั้นบนสุด",
-        "B": "**Sampling Bias** — เพิ่มจำนวนชิ้นก็ไม่หาย ต้องแก้ด้วยการสุ่มให้ทั่วทั้งกล่อง (Random Sampling)",
-        "C": "Special Cause — แก้โดยปรับเครื่อง",
-        "D": "Poisson Error — แก้โดยเปลี่ยนเป็น Normal"
+        "B": "Special Cause — แก้โดยปรับตั้งค่า Offset ของเครื่องจักรทันที",
+        "C": "Sampling Bias — ต้องแก้ด้วยการสุ่มให้ทั่วทั้งกล่อง (Random)",
+        "D": "Measurement Error — แก้โดยสอบเทียบเครื่องมือวัดใหม่ทั้งหมด"
       },
-      "correct": "B",
-      "explanation": "การสุ่มที่มี Bias ไม่ว่าจะเพิ่ม $n$ มากแค่ไหน ค่าที่ได้ก็จะยังคงเอนเอียงจากประชากรจริง",
+      "correct": "C",
+      "explanation": "การหยิบเฉพาะชั้นบนสุดคือ Sampling Bias ซึ่งไม่ว่าจะเพิ่มขนาดตัวอย่าง $n$ มากแค่ไหนค่าที่ได้ก็จะยังคงเอนเอียง ต้องแก้ด้วยการสุ่มอย่างเป็นอิสระให้ทั่วทั้งกล่อง (Random Sampling)",
       "questionEn": "An inspector always samples **the top 5 parts in the box** every time. What is this error called, and how should it be fixed?",
       "choicesEn": {
-        "A": "Sampling Error — fix by increasing to 50 parts from the top layer",
-        "B": "**Sampling Bias** — increasing sample size will not fix it; must fix with Random Sampling throughout the box",
-        "C": "Special Cause — fix by adjusting the machine",
-        "D": "Poisson Error — fix by switching to Normal"
+        "A": "Sampling Error — fix by picking 50 parts from the top layer",
+        "B": "Special Cause — fix by adjusting the machine offset at once",
+        "C": "Sampling Bias — fix using Random Sampling across the box",
+        "D": "Measurement Error — fix by recalibrating the inspection gauge"
       },
-      "explanationEn": "Biased sampling remains skewed from the true population no matter how large $n$ becomes."
+      "explanationEn": "Picking only the top layer is Sampling Bias; increasing sample size $n$ will not fix it, so it must be solved by Random Sampling throughout the entire box."
     },
     {
       "id": "M2-Q019",
@@ -1097,18 +1097,18 @@
       "type": "MC",
       "question": "ความคลาดเคลื่อนที่เกิดโดยธรรมชาติจากการที่เราวัดแค่กลุ่มตัวอย่าง $n$ ชิ้น ไม่ได้วัดทั้งประชากร $N$ ชิ้น ($\\bar{x} \\ne \\mu$) เรียกว่าอะไร",
       "choices": {
-        "A": "Measurement Bias",
-        "B": "Sampling Error",
-        "C": "Tampering",
+        "A": "Sampling Error",
+        "B": "Measurement Bias",
+        "C": "Process Tampering",
         "D": "Non-conformance"
       },
-      "correct": "B",
+      "correct": "A",
       "explanation": "Sampling Error เป็นความต่างธรรมชาติระหว่างค่าตัวอย่างกับประชากร และลดขนาดลงได้เมื่อเพิ่ม $n$",
       "questionEn": "What is the natural error caused by measuring only a sample of $n$ parts rather than the entire population of $N$ parts ($\\bar{x} \\ne \\mu$)?",
       "choicesEn": {
-        "A": "Measurement Bias",
-        "B": "Sampling Error",
-        "C": "Tampering",
+        "A": "Sampling Error",
+        "B": "Measurement Bias",
+        "C": "Process Tampering",
         "D": "Non-conformance"
       },
       "explanationEn": "Sampling Error is the natural difference between sample and population values, and its magnitude decreases as $n$ increases."
@@ -1121,19 +1121,19 @@
       "type": "MC",
       "question": "หากสุ่มหยิบชิ้นงานจากเครื่อง A ที่มีโอกาสเสีย `2%` กับเครื่อง B ที่มีโอกาสเสีย `5%` ความรู้เรื่องโอกาสเสียที่เปลี่ยนไปเมื่อรู้ว่าเป็นเครื่อง B เรียกว่าอะไร",
       "choices": {
-        "A": "Independent Event",
-        "B": "Conditional Probability $P(\\text{Defect} \\mid \\text{MC-B})$",
-        "C": "Normal Distribution",
-        "D": "Central Limit Theorem"
+        "A": "Independent Event Probability $P(A \\cap B)$",
+        "B": "Normal Distribution Probability $P(Z > z)$",
+        "C": "Central Limit Theorem ($\\sigma_{\\bar{x}} = \\sigma/\\sqrt{n}$)",
+        "D": "Conditional Probability $P(\\text{Defect} \\mid \\text{MC-B})$"
       },
-      "correct": "B",
+      "correct": "D",
       "explanation": "Conditional Probability คือความน่าจะเป็นของเหตุการณ์หนึ่งเมื่อทราบเงื่อนไขของอีกเหตุการณ์เกิดขึ้นแล้ว",
       "questionEn": "If Machine A has a `2%` defect probability and Machine B has a `5%` defect probability, what is the updated defect probability given that the part came from Machine B called?",
       "choicesEn": {
-        "A": "Independent Event",
-        "B": "Conditional Probability $P(\\text{Defect} \\mid \\text{MC-B})$",
-        "C": "Normal Distribution",
-        "D": "Central Limit Theorem"
+        "A": "Independent Event Probability $P(A \\cap B)$",
+        "B": "Normal Distribution Probability $P(Z > z)$",
+        "C": "Central Limit Theorem ($\\sigma_{\\bar{x}} = \\sigma/\\sqrt{n}$)",
+        "D": "Conditional Probability $P(\\text{Defect} \\mid \\text{MC-B})$"
       },
       "explanationEn": "Conditional Probability is the probability of one event given that another condition/event has already occurred."
     },
@@ -1145,21 +1145,21 @@
       "type": "MC",
       "question": "ในความเสี่ยงของการตรวจสอบคุณภาพ คำว่า **False Alarm** หมายถึงข้อใด",
       "choices": {
-        "A": "ของเสียหลุดรอดไปถึงมือลูกค้า",
-        "B": "ระบบหรือผู้ตรวจแจ้งว่าชิ้นงาน/เครื่องจักรมีปัญหา ทั้งที่ความจริงยังปกติดี",
-        "C": "ค่าเฉลี่ยเท่ากับเป้าหมายพอดี",
-        "D": "การทดสอบทำลายชิ้นงาน"
+        "A": "ของเสียหรือล็อตที่มีปัญหาหลุดรอดการตรวจไปถึงมือลูกค้า",
+        "B": "แจ้งเตือนว่าชิ้นงานหรือเครื่องมีปัญหา ทั้งที่จริงยังปกติ",
+        "C": "ค่าเฉลี่ยกระบวนการเบี่ยงเบนออกจากเป้าหมายจนหลุดขอบสเปก",
+        "D": "การสุ่มตรวจแบบทำลายชิ้นงานจนทำให้จำนวนชิ้นงานในล็อตลดลง"
       },
       "correct": "B",
-      "explanation": "False Alarm ($\\alpha$ risk / Type I) ทำให้เสียต้นทุนหยุดเครื่องตรวจเช็คหรือทิ้งของดีโดยไม่จำเป็น",
+      "explanation": "False Alarm ($\\alpha$ risk / Type I) คือระบบหรือผู้ตรวจแจ้งว่าชิ้นงาน/เครื่องจักรมีปัญหาทั้งที่ความจริงยังปกติดี ทำให้เสียต้นทุนหยุดเครื่องตรวจเช็คหรือทิ้งของดีโดยไม่จำเป็น",
       "questionEn": "In quality inspection risk, what does **False Alarm** mean?",
       "choicesEn": {
-        "A": "Defective parts escape to the customer",
-        "B": "The system or inspector flags a part/machine as defective when it is actually normal",
-        "C": "The mean equals the target exactly",
-        "D": "Destructive testing of parts"
+        "A": "Defective parts or bad lots pass inspection to the customer",
+        "B": "Flagging a part or machine as bad when it is actually normal",
+        "C": "Process mean drifting away from target beyond spec limits",
+        "D": "Destructive sampling reducing the total shippable lot size"
       },
-      "explanationEn": "False Alarm ($\\alpha$ risk / Type I) wastes cost by stopping the machine for inspection or scrapping good parts unnecessarily."
+      "explanationEn": "False Alarm ($\\alpha$ risk / Type I) means the system or inspector flags a part/machine as defective when it is actually normal, wasting cost by stopping the machine or scrapping good parts unnecessarily."
     },
     {
       "id": "M2-Q022",
@@ -1169,21 +1169,21 @@
       "type": "MC",
       "question": "คำว่า **Escape Risk (Consumer's Risk)** หมายถึงความเสี่ยงด้านใด",
       "choices": {
-        "A": "เครื่องเตือนผิดพลาดบ่อย",
-        "B": "ของเสียหรือล็อตที่มีปัญหาผ่านการตรวจและหลุดออกไปถึงมือลูกค้า",
-        "C": "ตัวอย่างมีขนาดใหญ่เกินไป",
-        "D": "พนักงานบันทึกค่าทศนิยมเกิน"
+        "A": "ระบบแจ้งเตือนผิดพลาดบ่อยจนต้องหยุดสายผลิตตรวจสอบโดยไม่จำเป็น",
+        "B": "ขนาดตัวอย่างที่สุ่มมามีจำนวนมากเกินไปจนต้นทุนการตรวจสอบสูงขึ้น",
+        "C": "ของเสียหรือล็อตที่มีปัญหาผ่านการตรวจหลุดไปถึงมือลูกค้า",
+        "D": "เครื่องมือวัดมีความละเอียดต่ำกว่าค่าความเผื่อของแบบงานที่กำหนด"
       },
-      "correct": "B",
-      "explanation": "Escape Risk ($\\beta$ risk / Type II) คือการพลาดไม่เจอปัญหาจริง ทำให้ลูกค้าได้รับของเสีย",
+      "correct": "C",
+      "explanation": "Escape Risk ($\\beta$ risk / Type II) คือการพลาดไม่เจอปัญหาจริง ทำให้ของเสียหรือล็อตที่มีปัญหาผ่านการตรวจและหลุดออกไปถึงมือลูกค้า",
       "questionEn": "What risk does **Escape Risk (Consumer's Risk)** refer to?",
       "choicesEn": {
-        "A": "The machine triggers frequent false alarms",
-        "B": "Defective parts or bad lots pass inspection and escape to the customer",
-        "C": "The sample size is too large",
-        "D": "An operator records too many decimal places"
+        "A": "Frequent false alerts causing unnecessary production line stops",
+        "B": "Sample size being overly large and raising inspection costs",
+        "C": "Defective parts or bad lots passing inspection to customers",
+        "D": "Measurement gauge resolution being coarser than part tolerance"
       },
-      "explanationEn": "Escape Risk ($\\beta$ risk / Type II) is failing to detect a real problem, causing customers to receive defective parts."
+      "explanationEn": "Escape Risk ($\\beta$ risk / Type II) is failing to detect a real problem, causing defective parts or bad lots to pass inspection and reach customers."
     },
     {
       "id": "M2-Q023",
@@ -1193,18 +1193,18 @@
       "type": "MC",
       "question": "กระบวนการเชื่อมมี 4 สถานีเรียงกัน ต้องการให้ **FPY รวมของทั้งไลน์ ≥ 90%** โดยประมาณแต่ละสถานีควรมี Yield เฉลี่ยอย่างน้อยประมาณเท่าใด (`0.974⁴ ≈ 0.90`)",
       "choices": {
-        "A": "90.0%",
+        "A": "97.4%",
         "B": "92.5%",
-        "C": "97.4%",
+        "C": "90.0%",
         "D": "85.0%"
       },
-      "correct": "C",
+      "correct": "A",
       "explanation": "$\\sqrt[4]{0.90} \\approx 0.974$ หรือ ~97.4% ต่อสถานี",
       "questionEn": "A welding process has 4 stations in series. To achieve an overall **line FPY ≥ 90%**, what is the minimum average Yield needed per station (`0.974⁴ ≈ 0.90`)?",
       "choicesEn": {
-        "A": "90.0%",
+        "A": "97.4%",
         "B": "92.5%",
-        "C": "97.4%",
+        "C": "90.0%",
         "D": "85.0%"
       },
       "explanationEn": "$\\sqrt[4]{0.90} \\approx 0.974$ or ~97.4% per station."
@@ -1217,21 +1217,21 @@
       "type": "MC",
       "question": "เหตุใดการเพิ่มขนาดตัวอย่างสุ่มแบบสุ่มแท้จริงจาก $n=5$ เป็น $n=50$ จึงช่วยให้ค่า $\\bar{x}$ ใกล้เคียง $\\mu$ มากขึ้น",
       "choices": {
-        "A": "เพราะลดค่า $\\sigma$ ของเครื่องจักร",
-        "B": "เพราะช่วยลด Sampling Error ($\\sigma/\\sqrt{n}$)",
-        "C": "เพราะเปลี่ยนประชากรให้เป็น Sample",
-        "D": "เพราะทำให้ Bias เพิ่มขึ้น"
+        "A": "เพราะช่วยลดค่า $\\sigma$ ที่แท้จริงของเครื่องจักร",
+        "B": "เพราะเปลี่ยนกลุ่มประชากรให้กลายเป็นกลุ่มตัวอย่าง",
+        "C": "เพราะช่วยขยายขอบเขตความคลาดเคลื่อนของสเปก",
+        "D": "เพราะช่วยลด Sampling Error ($\\sigma/\\sqrt{n}$)"
       },
-      "correct": "B",
-      "explanation": "เมื่อสุ่มอย่างถูกต้องไม่มี Bias การเพิ่ม $n$ จะลดความคลาดเคลื่อนของการประมาณค่าเฉลี่ย",
+      "correct": "D",
+      "explanation": "เมื่อสุ่มอย่างถูกต้องไม่มี Bias การเพิ่ม $n$ จะลด Sampling Error ($\\sigma/\\sqrt{n}$) ทำให้ค่า $\\bar{x}$ ใกล้เคียง $\\mu$ มากขึ้น",
       "questionEn": "Why does increasing a truly random sample size from $n=5$ to $n=50$ bring $\\bar{x}$ closer to $\\mu$?",
       "choicesEn": {
-        "A": "Because it reduces the machine's $\\sigma$",
-        "B": "Because it reduces Sampling Error ($\\sigma/\\sqrt{n}$)",
-        "C": "Because it turns the population into a Sample",
-        "D": "Because it increases Bias"
+        "A": "Because it lowers the machine's true $\\sigma$ directly",
+        "B": "Because it converts the entire population into a sample",
+        "C": "Because it widens the customer specification tolerance",
+        "D": "Because it lowers Sampling Error ($\\sigma/\\sqrt{n}$)"
       },
-      "explanationEn": "With proper unbiased random sampling, increasing $n$ reduces the error in estimating the mean."
+      "explanationEn": "With proper unbiased random sampling, increasing $n$ lowers Sampling Error ($\\sigma/\\sqrt{n}$), bringing $\\bar{x}$ closer to $\\mu$."
     },
     {
       "id": "M2-Q025",
@@ -1289,21 +1289,21 @@
       "type": "MC",
       "question": "คุณสมบัติสำคัญของ **Normal Distribution** คือข้อใด",
       "choices": {
-        "A": "เบ้ขวาเสมอ",
-        "B": "สมมาตร 2 ข้าง โดยมี Mean = Median = Mode",
-        "C": "ใช้ได้กับข้อมูล Pass/Fail เท่านั้น",
-        "D": "พื้นที่ใต้กราฟรวมเท่ากับ 3.0"
+        "A": "สมมาตร 2 ข้าง โดย Mean = Median = Mode",
+        "B": "เบ้ขวาเสมอเพราะค่าข้อมูลจริงไม่มีทางติดลบได้",
+        "C": "ใช้ได้เฉพาะข้อมูลแบบนับจำนวน Pass/Fail เท่านั้น",
+        "D": "พื้นที่ใต้เส้นโค้งรวมทั้งหมดมีค่าเท่ากับ 3.0 เสมอ"
       },
-      "correct": "B",
-      "explanation": "โค้งระฆังคว่ำปกติมีความสมมาตรสมบูรณ์ที่ค่ากลาง (Mean = Median = Mode) และพื้นที่รวม = 1",
+      "correct": "A",
+      "explanation": "โค้งระฆังคว่ำปกติมีความสมมาตรสมบูรณ์ที่ค่ากลาง (Mean = Median = Mode) และพื้นที่ใต้กราฟรวมเท่ากับ 1.0",
       "questionEn": "Which is a key property of the **Normal Distribution**?",
       "choicesEn": {
-        "A": "Always right-skewed",
-        "B": "Symmetric on both sides with Mean = Median = Mode",
-        "C": "Only usable for Pass/Fail data",
-        "D": "Total area under the curve equals 3.0"
+        "A": "Symmetric on both sides with Mean = Median = Mode",
+        "B": "Always right-skewed because real measurements cannot be negative",
+        "C": "Applicable strictly to discrete Pass/Fail attribute counts",
+        "D": "Total area under the probability curve always equals 3.0"
       },
-      "explanationEn": "The normal bell curve is perfectly symmetric at its center (Mean = Median = Mode) and its total area = 1."
+      "explanationEn": "The normal bell curve is perfectly symmetric at its center (Mean = Median = Mode) and its total area equals 1.0."
     },
     {
       "id": "M2-Q028",
@@ -1315,17 +1315,17 @@
       "choices": {
         "A": "+1.0",
         "B": "+2.0",
-        "C": "+3.0",
-        "D": "-3.0"
+        "C": "-3.0",
+        "D": "+3.0"
       },
-      "correct": "C",
+      "correct": "D",
       "explanation": "$Z = (50.06 - 50.00) / 0.02 = +3.0$",
       "questionEn": "A shaft turning process is Normal with $\\mu = 50.00\\text{ mm}, \\sigma = 0.02\\text{ mm}$. One part measures $X = 50.06\\text{ mm}$. What is its **Z-Score**?",
       "choicesEn": {
         "A": "+1.0",
         "B": "+2.0",
-        "C": "+3.0",
-        "D": "-3.0"
+        "C": "-3.0",
+        "D": "+3.0"
       },
       "explanationEn": "$Z = (50.06 - 50.00) / 0.02 = +3.0$"
     },
@@ -1363,8 +1363,8 @@
       "choices": {
         "A": "0.135% (~1,350 PPM)",
         "B": "0.270% (~2,700 PPM)",
-        "C": "2.28%",
-        "D": "68.27%"
+        "C": "2.28% (~22,750 PPM)",
+        "D": "68.27% (~682,700 PPM)"
       },
       "correct": "A",
       "explanation": "ช่วง $\\pm 3\\sigma$ ครอบคลุม 99.73% เหลือหางสองข้างรวม 0.27% ดังนั้นหางข้างเดียว = 0.135%",
@@ -1372,8 +1372,8 @@
       "choicesEn": {
         "A": "0.135% (~1,350 PPM)",
         "B": "0.270% (~2,700 PPM)",
-        "C": "2.28%",
-        "D": "68.27%"
+        "C": "2.28% (~22,750 PPM)",
+        "D": "68.27% (~682,700 PPM)"
       },
       "explanationEn": "The $\\pm 3\\sigma$ range covers 99.73%, leaving 0.27% across both tails, so one tail = 0.135%."
     },
@@ -1385,21 +1385,21 @@
       "type": "MC",
       "question": "ก่อนนำสูตร Z-Score หรือ $C_{pk}$ แบบ Normal ไปใช้ วิศวกรทำ **Anderson-Darling Normality Test** แล้วได้ **`p-value = 0.003`** ควรตีความอย่างไร",
       "choices": {
-        "A": "ข้อมูลเป็น Normal ดีเยี่ยม ใช้สูตรทันทีได้",
-        "B": "**`p-value < 0.05` แสดงว่าข้อมูลไม่เป็น Normal** — ต้องตรวจหา Special Cause / การเบ้ก่อนใช้สูตร Normal",
-        "C": "ต้องเปลี่ยน Spec ทันที",
-        "D": "ข้อมูลมีค่าเฉลี่ยเท่ากับศูนย์"
+        "A": "ข้อมูลเป็น Normal ดีเยี่ยม สามารถใช้สูตร $C_{pk}$ ได้ทันที",
+        "B": "ข้อมูลมีค่าเฉลี่ยเท่ากับศูนย์ ต้องเลื่อนเป้ากระบวนการทันที",
+        "C": "`p < 0.05` ข้อมูลไม่เป็น Normal ต้องตรวจ Special Cause ก่อน",
+        "D": "ต้องขยายขอบสเปกของลูกค้าให้กว้างขึ้นก่อนคำนวณค่าสถิติ"
       },
-      "correct": "B",
-      "explanation": "เกณฑ์ทั่วไป: `p-value >= 0.05` ไม่ปฏิเสธสมมติฐาน Normal; หาก `< 0.05` ข้อมูลเบี่ยงเบนจาก Normal อย่างมีนัยสำคัญ",
+      "correct": "C",
+      "explanation": "เกณฑ์ทั่วไป: `p-value >= 0.05` ไม่ปฏิเสธสมมติฐาน Normal; หาก `p-value < 0.05` แสดงว่าข้อมูลเบี่ยงเบนจาก Normal อย่างมีนัยสำคัญ ต้องตรวจหา Special Cause หรือความเบ้ก่อนใช้สูตร Normal",
       "questionEn": "Before applying Normal Z-Score or $C_{pk}$ formulas, an engineer runs an **Anderson-Darling Normality Test** and gets **`p-value = 0.003`**. How should this be interpreted?",
       "choicesEn": {
-        "A": "The data is perfectly Normal; use the formulas right away",
-        "B": "**`p-value < 0.05` indicates the data is Non-Normal** — check for Special Causes or skewness before using Normal formulas",
-        "C": "Must change the Spec immediately",
-        "D": "The data has a mean of zero"
+        "A": "The data is perfectly Normal; apply $C_{pk}$ formulas immediately",
+        "B": "The data mean equals zero; shift the process target immediately",
+        "C": "`p < 0.05` means Non-Normal; check Special Causes or skewness first",
+        "D": "Customer specification limits must be widened before calculation"
       },
-      "explanationEn": "General rule: `p-value >= 0.05` does not reject the Normal hypothesis; if `< 0.05`, the data deviates significantly from Normal."
+      "explanationEn": "General rule: `p-value >= 0.05` does not reject the Normal hypothesis; if `p-value < 0.05`, the data deviates significantly from Normal, so check for Special Causes or skewness before using Normal formulas."
     },
     {
       "id": "M2-Q032",
@@ -1409,21 +1409,21 @@
       "type": "MC",
       "question": "คุณลักษณะใดในโรงงานที่มีแนวโน้มจะแจกแจงแบบ **Non-Normal (เบ้ขวา)** โดยธรรมชาติ แม้กระบวนการจะปกติ",
       "choices": {
-        "A": "เส้นผ่านศูนย์กลางเพลาที่ตัดสองด้าน",
-        "B": "ความเรียบผิว (Flatness / Runout) และอายุการใช้งานมีดกลึง (Tool Life)",
-        "C": "น้ำหนักก้อนแป้ง",
-        "D": "แรงดันไฟ 220V"
+        "A": "เส้นผ่านศูนย์กลางเพลาที่กลึงบนเครื่อง CNC สองด้าน",
+        "B": "น้ำหนักชิ้นงานฉีดพลาสติกจากแม่พิมพ์มาตรฐานเดี่ยว",
+        "C": "แรงดันไฟฟ้ากระแสสลับ 220V ที่จ่ายเข้าเครื่องจักร",
+        "D": "ความเรียบผิว (Flatness / Runout) และอายุมีดกลึง"
       },
-      "correct": "B",
-      "explanation": "ค่าที่มีขอบเขตศูนย์ด้านซ้าย (เช่น Flatness >= 0) หรือข้อมูลความล้า/เวลาชีวิตมักเบ้ขวา",
+      "correct": "D",
+      "explanation": "ค่าที่มีขอบเขตศูนย์ด้านซ้าย (เช่น Flatness / Runout >= 0) หรือข้อมูลความล้าและอายุการใช้งานมีดกลึง (Tool Life) มักแจกแจงแบบเบ้ขวาโดยธรรมชาติ",
       "questionEn": "Which factory characteristic tends to follow a **Non-Normal (right-skewed)** distribution naturally, even when the process is normal?",
       "choicesEn": {
-        "A": "Shaft diameter cut on two sides",
-        "B": "Surface flatness (Flatness / Runout) and cutting tool life (Tool Life)",
-        "C": "Dough ball weight",
-        "D": "220V electrical voltage"
+        "A": "Shaft outer diameter machined on a standard CNC lathe",
+        "B": "Plastic part weight molded from a single-cavity die",
+        "C": "220V AC electrical supply voltage feeding the machine",
+        "D": "Surface flatness (Flatness / Runout) and tool life"
       },
-      "explanationEn": "Values with a zero lower bound on the left (such as Flatness >= 0) or fatigue/time-to-failure data are often right-skewed."
+      "explanationEn": "Values with a zero lower bound on the left (such as Flatness / Runout >= 0) or fatigue/time-to-failure data (Tool Life) are naturally right-skewed."
     },
     {
       "id": "M2-Q033",
@@ -1433,19 +1433,19 @@
       "type": "MC",
       "question": "การแจกแจงแบบ **Binomial** เหมาะกับสถานการณ์ใดมากที่สุด",
       "choices": {
-        "A": "วัดความหนาแผ่นเหล็กเป็น mm",
-        "B": "นับ **จำนวนชิ้นงานที่ไม่ผ่าน (Pass/Fail)** จากการสุ่มตรวจ $n$ ชิ้น",
-        "C": "นับจำนวนรอยขีดข่วนบนตัวถังรถยนต์ 1 คัน",
-        "D": "วัดอุณหภูมิเตาอบทุก 5 นาที"
+        "A": "วัดความหนาแผ่นเหล็กเป็นหน่วยมิลลิเมตรต่อเนื่อง",
+        "B": "นับจำนวนชิ้นงานไม่ผ่าน (Pass/Fail) จาก $n$ ชิ้น",
+        "C": "นับจำนวนรอยขีดข่วนบนตัวถังรถยนต์ 1 คันต่อหน่วยพื้นที่",
+        "D": "วัดอุณหภูมิภายในเตาอบความร้อนทุก 5 นาทีต่อเนื่อง"
       },
       "correct": "B",
       "explanation": "Binomial ใช้กับการทดลอง $n$ ครั้งที่เป็นอิสระและมีผลลัพธ์ 2 แบบ (Pass/Fail, Defective/Good)",
       "questionEn": "Which situation is best suited for the **Binomial** distribution?",
       "choicesEn": {
-        "A": "Measuring steel sheet thickness in mm",
-        "B": "Counting **the number of nonconforming parts (Pass/Fail)** out of $n$ inspected parts",
-        "C": "Counting the number of scratches on 1 car body",
-        "D": "Measuring oven temperature every 5 minutes"
+        "A": "Measuring steel sheet thickness continuously in millimeters",
+        "B": "Counting nonconforming parts (Pass/Fail) out of $n$ parts",
+        "C": "Counting the number of scratches per single car body surface",
+        "D": "Measuring curing oven temperature continuously every 5 minutes"
       },
       "explanationEn": "Binomial applies to $n$ independent trials with 2 outcomes (Pass/Fail, Defective/Good)."
     },
@@ -1505,21 +1505,21 @@
       "type": "MC",
       "question": "การแจกแจงแบบ **Poisson** เหมาะกับงานใดในโรงงาน",
       "choices": {
-        "A": "นับจำนวน **จุดตำหนิ (Defects)** ต่อชิ้น ต่อแผ่น หรือต่อตารางเมตร เช่น รอยขีดข่วนบนจอ LCD",
-        "B": "วัดค่าความต้านทานไฟฟ้า ($\\Omega$)",
-        "C": "ชั่งน้ำหนักชิ้นงานฉีด (g)",
-        "D": "ตรวจชิ้นงานว่า Pass หรือ Fail จาก $n$ ชิ้น"
+        "A": "วัดค่าความต้านทานไฟฟ้า ($\\Omega$) ของตัวต้านทานรายชิ้น",
+        "B": "ชั่งน้ำหนักชิ้นงานฉีดพลาสติก (g) จากเครื่องจักรทุกชั่วโมง",
+        "C": "ตรวจชิ้นงานว่า Pass หรือ Fail จากกลุ่มตัวอย่าง $n$ ชิ้น",
+        "D": "นับจำนวนจุดตำหนิ (Defects) ต่อชิ้นหรือต่อตารางเมตร"
       },
-      "correct": "A",
-      "explanation": "Poisson ใช้นับจำนวนครั้งที่เกิดเหตุการณ์/ตำหนิต่อหน่วยพื้นที่ เวลา หรือชิ้นงาน",
+      "correct": "D",
+      "explanation": "Poisson ใช้นับจำนวนครั้งที่เกิดเหตุการณ์หรือจุดตำหนิ (Defects) ต่อหน่วยพื้นที่ เวลา หรือชิ้นงาน เช่น รอยขีดข่วนบนจอ LCD",
       "questionEn": "Which factory task is the **Poisson** distribution suited for?",
       "choicesEn": {
-        "A": "Counting the number of **Defects** per part, sheet, or square meter, such as scratches on an LCD screen",
-        "B": "Measuring electrical resistance ($\\Omega$)",
-        "C": "Weighing injection-molded parts (g)",
-        "D": "Checking whether parts Pass or Fail out of $n$ parts"
+        "A": "Measuring electrical resistance ($\\Omega$) on individual resistors",
+        "B": "Weighing injection-molded parts (g) sampled every hour",
+        "C": "Checking whether parts Pass or Fail out of $n$ sampled parts",
+        "D": "Counting Defects per part, sheet, or square meter"
       },
-      "explanationEn": "Poisson is used to count the number of events/defects per unit of area, time, or part."
+      "explanationEn": "Poisson is used to count the number of events or defects per unit of area, time, or part, such as scratches on an LCD screen."
     },
     {
       "id": "M2-Q037",
@@ -1577,19 +1577,19 @@
       "type": "MC",
       "question": "เชื่อมโยงสู่ Module 6: **Binomial Distribution** เป็นรากฐานทางคณิตศาสตร์ของ Control Chart คู่ใด",
       "choices": {
-        "A": "$\\bar{X}$-$R$ และ $\\bar{X}$-$S$",
-        "B": "$P$ Chart และ $NP$ Chart",
+        "A": "$P$ Chart และ $NP$ Chart",
+        "B": "$\\bar{X}$-$R$ และ $\\bar{X}$-$S$ Chart",
         "C": "$C$ Chart และ $U$ Chart",
-        "D": "$I$-$MR$ Chart"
+        "D": "$I$-$MR$ และ Moving Range"
       },
-      "correct": "B",
+      "correct": "A",
       "explanation": "p และ np chart ใช้วิเคราะห์สัดส่วน/จำนวนชิ้นงานเสีย (`Defective`) ซึ่งแจกแจงแบบ Binomial",
       "questionEn": "Connecting to Module 6: **Binomial Distribution** is the mathematical foundation for which pair of Control Charts?",
       "choicesEn": {
-        "A": "$\\bar{X}$-$R$ and $\\bar{X}$-$S$",
-        "B": "$P$ Chart and $NP$ Chart",
+        "A": "$P$ Chart and $NP$ Chart",
+        "B": "$\\bar{X}$-$R$ and $\\bar{X}$-$S$ Chart",
         "C": "$C$ Chart and $U$ Chart",
-        "D": "$I$-$MR$ Chart"
+        "D": "$I$-$MR$ and Moving Range"
       },
       "explanationEn": "p and np charts analyze the proportion/count of defective units (`Defective`), which follow a Binomial distribution."
     },
@@ -1602,18 +1602,18 @@
       "question": "เชื่อมโยงสู่ Module 6: **Poisson Distribution** เป็นรากฐานทางคณิตศาสตร์ของ Control Chart คู่ใด",
       "choices": {
         "A": "$P$ Chart และ $NP$ Chart",
-        "B": "$C$ Chart และ $U$ Chart",
-        "C": "$\\bar{X}$-$R$ Chart",
-        "D": "Scatter Plot"
+        "B": "$\\bar{X}$-$R$ และ $\\bar{X}$-$S$ Chart",
+        "C": "$I$-$MR$ และ Moving Range",
+        "D": "$C$ Chart และ $U$ Chart"
       },
-      "correct": "B",
+      "correct": "D",
       "explanation": "C และ U Chart ใช้วิเคราะห์จำนวนจุดตำหนิ (`Defects`) ต่อหน่วย ซึ่งแจกแจงแบบ Poisson",
       "questionEn": "Connecting to Module 6: **Poisson Distribution** is the mathematical foundation for which pair of Control Charts?",
       "choicesEn": {
         "A": "$P$ Chart and $NP$ Chart",
-        "B": "$C$ Chart and $U$ Chart",
-        "C": "$\\bar{X}$-$R$ Chart",
-        "D": "Scatter Plot"
+        "B": "$\\bar{X}$-$R$ and $\\bar{X}$-$S$ Chart",
+        "C": "$I$-$MR$ and Moving Range",
+        "D": "$C$ Chart and $U$ Chart"
       },
       "explanationEn": "C and U Charts analyze the number of defects (`Defects`) per unit, which follow a Poisson distribution."
     },
@@ -1625,21 +1625,21 @@
       "type": "MC",
       "question": "ใน **Binomial Distribution** แต่ละชิ้นงานที่สุ่มมาต้องมีผลลัพธ์ที่เป็นไปได้กี่แบบ",
       "choices": {
-        "A": "2 แบบเท่านั้น (เช่น Pass/Fail)",
-        "B": "3 แบบ",
-        "C": "ไม่จำกัด",
-        "D": "ค่าทศนิยมต่อเนื่อง"
+        "A": "3 แบบ (สูง กลาง ต่ำ)",
+        "B": "2 แบบ (เช่น Pass/Fail)",
+        "C": "ไม่จำกัดจำนวนเต็มบวก",
+        "D": "ค่าทศนิยมต่อเนื่องไม่จำกัด"
       },
-      "correct": "A",
-      "explanation": "การทดลอง Bernoulli แต่ละครั้งใน Binomial มีเพียง Success/Failure (2 ผลลัพธ์)",
+      "correct": "B",
+      "explanation": "การทดลอง Bernoulli แต่ละครั้งใน Binomial มีเพียง 2 ผลลัพธ์เท่านั้น คือ Success/Failure (เช่น Pass/Fail)",
       "questionEn": "In a **Binomial Distribution**, how many possible outcomes can each sampled unit have?",
       "choicesEn": {
-        "A": "2 outcomes only (e.g., Pass/Fail)",
-        "B": "3 outcomes",
-        "C": "Unlimited",
+        "A": "3 outcomes (High, Mid, Low)",
+        "B": "2 outcomes (e.g., Pass/Fail)",
+        "C": "Unlimited integer counts",
         "D": "Continuous decimal values"
       },
-      "explanationEn": "Each Bernoulli trial in a Binomial distribution has only Success/Failure (2 outcomes)."
+      "explanationEn": "Each Bernoulli trial in a Binomial distribution has only 2 outcomes: Success/Failure (e.g., Pass/Fail)."
     },
     {
       "id": "M2-Q042",
@@ -1649,19 +1649,19 @@
       "type": "MC",
       "question": "เมื่อใดที่ **Binomial Distribution** สามารถประมาณด้วย **Normal Distribution** ได้ดี (กฎนิ้วมือทางสถิติ)",
       "choices": {
-        "A": "เมื่อ $n = 2$",
-        "B": "เมื่อ $np \\ge 5$ และ $n(1-p) \\ge 5$",
-        "C": "เมื่อ $p = 0.0001$ และ $n = 10$",
-        "D": "เมื่อข้อมูลเป็น Continuous เท่านั้น"
+        "A": "เมื่อ $n \\ge 2$ และ $p = 0.5$ เท่านั้น",
+        "B": "เมื่อ $p = 0.0001$ และ $n = 10$ ชิ้น",
+        "C": "เมื่อ $np \\ge 5$ และ $n(1-p) \\ge 5$",
+        "D": "เมื่อข้อมูลวัดเป็นค่าต่อเนื่องเท่านั้น"
       },
-      "correct": "B",
+      "correct": "C",
       "explanation": "เมื่อ $np \\ge 5$ และ $n(1-p) \\ge 5$ รูปแท่งของ Binomial จะสมมาตรใกล้เคียงระฆังคว่ำ Normal",
       "questionEn": "When can a **Binomial Distribution** be well approximated by a **Normal Distribution** (statistical rule of thumb)?",
       "choicesEn": {
-        "A": "When $n = 2$",
-        "B": "When $np \\ge 5$ and $n(1-p) \\ge 5$",
-        "C": "When $p = 0.0001$ and $n = 10$",
-        "D": "Only when the data is Continuous"
+        "A": "When $n \\ge 2$ and $p = 0.5$ only",
+        "B": "When $p = 0.0001$ and $n = 10$ parts",
+        "C": "When $np \\ge 5$ and $n(1-p) \\ge 5$",
+        "D": "Only when data is continuous values"
       },
       "explanationEn": "When $np \\ge 5$ and $n(1-p) \\ge 5$, the Binomial bar shape becomes symmetric and close to a Normal bell curve."
     },
@@ -1674,17 +1674,17 @@
       "question": "หากค่าเฉลี่ยน้ำหนักพาร์ท = 100 g, SD = 2 g และลูกค้าต้องการ `94–106 g` ($\\pm 3\\sigma$) จะคาดการณ์ชิ้นงาน **ที่อยู่ใน Spec** กี่เปอร์เซ็นต์",
       "choices": {
         "A": "68.27%",
-        "B": "95.45%",
-        "C": "99.73%",
+        "B": "99.73%",
+        "C": "95.45%",
         "D": "99.999%"
       },
-      "correct": "C",
+      "correct": "B",
       "explanation": "ช่วง $\\pm 3\\sigma$ ของ Normal Distribution ครอบคลุม 99.73%",
       "questionEn": "If part weight has Mean = 100 g, SD = 2 g, and the customer requires `94–106 g` ($\\pm 3\\sigma$), what percentage of parts are expected **within Spec**?",
       "choicesEn": {
         "A": "68.27%",
-        "B": "95.45%",
-        "C": "99.73%",
+        "B": "99.73%",
+        "C": "95.45%",
         "D": "99.999%"
       },
       "explanationEn": "The $\\pm 3\\sigma$ range of a Normal Distribution covers 99.73%."
@@ -1697,21 +1697,21 @@
       "type": "MC",
       "question": "หากต้องลดของเสียฝั่งบน (`Z_USL = +1.5`) ให้ดีขึ้นเป็นระดับ 3 Sigma (`Z_USL = +3.0`) ควรทำสิ่งใด",
       "choices": {
-        "A": "เพิ่มความแปรปรวน ($\\sigma$) ให้ใหญ่ขึ้น",
-        "B": "ขยับค่าเฉลี่ย ($\\mu$) เข้าหาเป้า และ/หรือ ลดความแปรปรวน ($\\sigma$) ลง",
-        "C": "เลิกวัดข้อมูล",
-        "D": "ใช้ Poisson แทน Normal"
+        "A": "ขยับ $\\mu$ เข้าหาเป้า และ/หรือ ลด $\\sigma$ ลง",
+        "B": "เพิ่มความแปรปรวน ($\\sigma$) ให้ครอบคลุมช่วงสเปก",
+        "C": "เพิ่มขนาดตัวอย่าง $n$ โดยไม่ปรับตั้งกระบวนการ",
+        "D": "เปลี่ยนมาใช้การแจกแจง Poisson แทน Normal"
       },
-      "correct": "B",
-      "explanation": "ตามสูตร $Z = (\\text{USL} - \\mu)/\\sigma$ การทำให้ $Z$ เพิ่มขึ้นทำได้โดยดึง $\\mu$ ห่างจาก USL (เข้าเป้า) และลด $\\sigma$",
+      "correct": "A",
+      "explanation": "ตามสูตร $Z = (\\text{USL} - \\mu)/\\sigma$ การทำให้ $Z$ เพิ่มขึ้นทำได้โดยดึงค่าเฉลี่ย $\\mu$ ห่างจาก USL (เข้าเป้า) และ/หรือลดความแปรปรวน $\\sigma$ ลง",
       "questionEn": "To reduce upper-tail defects (`Z_USL = +1.5`) to a 3-Sigma level (`Z_USL = +3.0`), what should be done?",
       "choicesEn": {
-        "A": "Increase variation ($\\sigma$)",
-        "B": "Shift the mean ($\\mu$) toward Target and/or reduce variation ($\\sigma$)",
-        "C": "Stop measuring data",
-        "D": "Use Poisson instead of Normal"
+        "A": "Shift $\\mu$ toward Target and/or lower $\\sigma$",
+        "B": "Increase variation ($\\sigma$) to span the spec range",
+        "C": "Increase sample size $n$ without changing the process",
+        "D": "Switch from Normal to a Poisson distribution model"
       },
-      "explanationEn": "By $Z = (\\text{USL} - \\mu)/\\sigma$, increasing $Z$ is achieved by pulling $\\mu$ away from USL (toward target) and reducing $\\sigma$."
+      "explanationEn": "By $Z = (\\text{USL} - \\mu)/\\sigma$, increasing $Z$ is achieved by pulling $\\mu$ away from USL (toward target) and/or reducing $\\sigma$."
     },
     {
       "id": "M2-Q045",
@@ -1721,21 +1721,21 @@
       "type": "MC",
       "question": "การวัดจำนวนรอยตำหนิ (`0, 1, 2, 3, ...`) บนพื้นผิวสีรถยนต์ 1 คัน ต่างจาก Pass/Fail อย่างไรในทาง Distribution",
       "choices": {
-        "A": "ใช้ Normal ทั้งคู่",
-        "B": "นับจุดตำหนิบนพื้นที่ 1 หน่วยไม่มีเพดาน $n$ ชัดเจน ใช้ **Poisson** ส่วน Pass/Fail จาก $n$ ชิ้นใช้ **Binomial**",
-        "C": "สลับกัน",
-        "D": "ใช้ Uniform ทั้งคู่"
+        "A": "ใช้ Normal Distribution ทั้งคู่เพราะนับได้หลายระดับ",
+        "B": "จุดตำหนิต่อหน่วยใช้ Binomial; Pass/Fail ใช้ Poisson",
+        "C": "ใช้ Uniform Distribution ทั้งคู่เพราะโอกาสเกิดเท่ากัน",
+        "D": "จุดตำหนิต่อหน่วยใช้ Poisson; Pass/Fail ใช้ Binomial"
       },
-      "correct": "B",
-      "explanation": "Poisson นับเหตุการณ์/ตำหนิต่อหน่วยพื้นที่/เวลา ส่วน Binomial นับชิ้นผ่าน-ไม่ผ่านจากจำนวนชิ้นจำกัด $n$",
+      "correct": "D",
+      "explanation": "การนับจุดตำหนิบนพื้นที่ 1 หน่วยไม่มีเพดาน $n$ ชัดเจนใช้ Poisson ส่วนการนับชิ้นงาน Pass/Fail จากจำนวนชิ้นจำกัด $n$ ใช้ Binomial",
       "questionEn": "How does counting defects (`0, 1, 2, 3, ...`) on 1 car's paint surface differ from Pass/Fail in terms of Distribution?",
       "choicesEn": {
-        "A": "Both use Normal",
-        "B": "Counting defects on 1 unit area with no fixed upper bound $n$ uses **Poisson**, while Pass/Fail out of $n$ parts uses **Binomial**",
-        "C": "Reversed",
-        "D": "Both use Uniform"
+        "A": "Both use Normal since counts span multiple levels",
+        "B": "Defects per unit use Binomial; Pass/Fail uses Poisson",
+        "C": "Both use Uniform because every count is equally likely",
+        "D": "Defects per unit use Poisson; Pass/Fail uses Binomial"
       },
-      "explanationEn": "Poisson counts events/defects per unit of area/time, whereas Binomial counts pass/fail units out of a finite sample $n$."
+      "explanationEn": "Counting defects per unit of area with no fixed upper bound $n$ uses Poisson, whereas counting Pass/Fail units out of a finite sample $n$ uses Binomial."
     },
     {
       "id": "M2-Q046",
@@ -1745,19 +1745,19 @@
       "type": "MC",
       "question": "**Sampling Distribution of the Mean** คือกราฟการแจกแจงของค่าใด",
       "choices": {
-        "A": "ค่าชิ้นงานรายชิ้นทั้งหมดในโรงงาน",
-        "B": "ค่าเฉลี่ย ($\\bar{X}$) ที่คำนวณได้จากแต่ละ Subgroup ซ้ำๆ กันหลายกลุ่ม",
-        "C": "ค่า Range เพียงอย่างเดียว",
-        "D": "จำนวน Defect ต่อเดือน"
+        "A": "ค่าขนาดชิ้นงานรายชิ้นทั้งหมดที่ผลิตในโรงงาน",
+        "B": "ค่าเฉลี่ย ($\\bar{X}$) ที่คำนวณจากแต่ละ Subgroup หลายกลุ่ม",
+        "C": "ค่าพิสัย ($R$) สูงสุดลบต่ำสุดของแต่ละกลุ่มตัวอย่าง",
+        "D": "จำนวนจุดตำหนิ (Defect Count) รวมที่พบต่อเดือน"
       },
       "correct": "B",
       "explanation": "เมื่อเก็บกลุ่มตัวอย่างขนาด $n$ หลายๆ กลุ่มแล้วนำ $\\bar{X}_1, \\bar{X}_2, \\dots$ มาพล็อต จะได้ Sampling Distribution of the Mean",
       "questionEn": "A **Sampling Distribution of the Mean** is the distribution of which values?",
       "choicesEn": {
-        "A": "All individual part values in the factory",
-        "B": "The means ($\\bar{X}$) calculated repeatedly from many Subgroups",
-        "C": "Only Range values",
-        "D": "Monthly Defect counts"
+        "A": "All individual part measurements produced in the factory",
+        "B": "The sample means ($\\bar{X}$) calculated from many Subgroups",
+        "C": "The subgroup Range ($R$) values calculated per sample",
+        "D": "The total monthly Defect counts found on the line"
       },
       "explanationEn": "Collecting many subgroups of size $n$ and plotting $\\bar{X}_1, \\bar{X}_2, \\dots$ produces the Sampling Distribution of the Mean."
     },
@@ -1769,21 +1769,21 @@
       "type": "MC",
       "question": "ใจความสำคัญของ **Central Limit Theorem (CLT)** คือข้อใด",
       "choices": {
-        "A": "ข้อมูลดิบทุกตัวในโรงงานต้องเป็น Normal เสมอ",
-        "B": "ไม่ว่าประชากรเดิมจะมีรูปร่างใด (เช่น เบ้หรือแบน) การแจกแจงของ **ค่าเฉลี่ยตัวอย่าง ($\\bar{X}$)** จะลู่เข้าใกล้ Normal Distribution เมื่อ $n$ ใหญ่พอ",
-        "C": "เมื่อ $n$ เพิ่มขึ้น ความกว้างของกราฟ $\\bar{X}$ จะกว้างขึ้นด้วย",
-        "D": "ค่า Mean ของตัวอย่างไม่เกี่ยวกับ Mean ของประชากร"
+        "A": "ข้อมูลชิ้นงานรายชิ้นทุกตัวในโรงงานต้องแจกแจงแบบ Normal เสมอ",
+        "B": "เมื่อเพิ่มขนาดกลุ่มตัวอย่าง $n$ ความกว้างของกราฟ $\\bar{X}$ จะยิ่งกว้างขึ้น",
+        "C": "การแจกแจงของ $\\bar{X}$ จะลู่เข้าใกล้ Normal เมื่อ $n$ ใหญ่พอ",
+        "D": "ค่าเฉลี่ยของกลุ่มตัวอย่าง $\\bar{X}$ ไม่มีความสัมพันธ์กับค่าเฉลี่ย $\\mu$"
       },
-      "correct": "B",
-      "explanation": "CLT รับประกันว่าค่าเฉลี่ย $\\bar{X}$ มีแนวโน้มแจกแจงแบบ Normal และแคบลงตาม $\\sqrt{n}$",
+      "correct": "C",
+      "explanation": "ไม่ว่าประชากรเดิมจะมีรูปร่างใด (เช่น เบ้หรือแบน) CLT รับประกันว่าค่าเฉลี่ยตัวอย่าง $\\bar{X}$ จะลู่เข้าใกล้ Normal Distribution เมื่อ $n$ ใหญ่พอ และแคบลงตาม $\\sqrt{n}$",
       "questionEn": "What is the core principle of the **Central Limit Theorem (CLT)**?",
       "choicesEn": {
-        "A": "Every raw data value in a factory must always be Normal",
-        "B": "Regardless of the original population shape (e.g., skewed or flat), the distribution of **sample means ($\\bar{X}$)** approaches a Normal Distribution when $n$ is large enough",
-        "C": "As $n$ increases, the width of the $\\bar{X}$ distribution also widens",
-        "D": "The sample Mean is unrelated to the population Mean"
+        "A": "Every individual raw part measurement in a factory must be Normal",
+        "B": "As subgroup size $n$ increases, the spread of $\\bar{X}$ becomes wider",
+        "C": "The distribution of $\\bar{X}$ approaches Normal as $n$ grows large",
+        "D": "The sample mean $\\bar{X}$ has no mathematical link to population $\\mu$"
       },
-      "explanationEn": "CLT guarantees that the mean $\\bar{X}$ tends toward a Normal distribution and narrows in proportion to $\\sqrt{n}$."
+      "explanationEn": "Regardless of the original population shape (e.g., skewed or flat), CLT guarantees that sample means $\\bar{X}$ approach a Normal distribution when $n$ is large enough, narrowing by $\\sqrt{n}$."
     },
     {
       "id": "M2-Q048",
@@ -1793,18 +1793,18 @@
       "type": "MC",
       "question": "สูตรคำนวณ **Standard Error of the Mean ($\\sigma_{\\bar{x}}$)** คือข้อใด",
       "choices": {
-        "A": "$\\sigma \\times n$",
+        "A": "$\\sigma / \\sqrt{n}$",
         "B": "$\\sigma / n$",
-        "C": "$\\sigma / \\sqrt{n}$",
+        "C": "$\\sigma \\times n$",
         "D": "$\\sigma \\times \\sqrt{n}$"
       },
-      "correct": "C",
+      "correct": "A",
       "explanation": "$\\sigma_{\\bar{x}} = \\sigma / \\sqrt{n}$ ยิ่ง $n$ ใหญ่ ความแปรปรวนของค่าเฉลี่ยยิ่งเล็กลง",
       "questionEn": "What is the formula for **Standard Error of the Mean ($\\sigma_{\\bar{x}}$)**?",
       "choicesEn": {
-        "A": "$\\sigma \\times n$",
+        "A": "$\\sigma / \\sqrt{n}$",
         "B": "$\\sigma / n$",
-        "C": "$\\sigma / \\sqrt{n}$",
+        "C": "$\\sigma \\times n$",
         "D": "$\\sigma \\times \\sqrt{n}$"
       },
       "explanationEn": "$\\sigma_{\\bar{x}} = \\sigma / \\sqrt{n}$; the larger $n$ is, the smaller the variation of the mean becomes."
@@ -1865,21 +1865,21 @@
       "type": "MC",
       "question": "เหตุใดจึง **ห้ามนำเส้น Specification Limit (USL/LSL)** ของชิ้นงานรายชิ้น มาวาดเทียบกับจุด **$\\bar{X}$** บน Control Chart เด็ดขาด",
       "choices": {
-        "A": "เพราะ USL/LSL วาดบนกระดาษกราฟไม่ได้",
-        "B": "เพราะค่า $\\bar{X}$ มีความกว้างแคบกว่าชิ้นงานเดี่ยวถึง $\\sqrt{n}$ เท่า ถึงจุด $\\bar{X}$ อยู่ใน USL/LSL ก็อาจมีชิ้นงานจริงหลุด Spec ไปแล้ว",
-        "C": "เพราะ $\\bar{X}$ ไม่มีหน่วยเหมือนชิ้นงาน",
-        "D": "เพราะ Spec Limit เคลื่อนที่ตลอดเวลา"
+        "A": "เพราะค่า $\\bar{X}$ มีการกระจายกว้างกว่าชิ้นงานรายชิ้นถึง $\\sqrt{n}$ เท่า",
+        "B": "เพราะเส้น USL/LSL ใช้ได้เฉพาะกับข้อมูล Attribute บน $P$ Chart เท่านั้น",
+        "C": "เพราะเส้น Spec Limit ต้องคำนวณใหม่ทุกชั่วโมงตามค่าเฉลี่ยกลุ่ม",
+        "D": "เพราะ $\\bar{X}$ แคบกว่ารายชิ้น $\\sqrt{n}$ เท่า ชิ้นจริงอาจหลุด Spec แล้ว"
       },
-      "correct": "B",
-      "explanation": "Spec Limit ใช้เทียบชิ้นงานรายชิ้น ($X$) ส่วน Control Limit ใช้เทียบค่าสถิติกลุ่ม ($\\bar{X}$) ซึ่งแคบกว่า $\\sqrt{n}$ เท่า",
+      "correct": "D",
+      "explanation": "Spec Limit ใช้เทียบชิ้นงานรายชิ้น ($X$) ส่วน Control Limit ใช้เทียบค่าสถิติกลุ่ม ($\\bar{X}$) ซึ่งแคบกว่าชิ้นงานเดี่ยวถึง $\\sqrt{n}$ เท่า ดังนั้นแม้จุด $\\bar{X}$ อยู่ใน USL/LSL ก็อาจมีชิ้นงานจริงหลุด Spec ไปแล้ว",
       "questionEn": "Why must individual **Specification Limits (USL/LSL)** NEVER be drawn against **$\\bar{X}$** points on a Control Chart?",
       "choicesEn": {
-        "A": "Because USL/LSL cannot be drawn on graph paper",
-        "B": "Because $\\bar{X}$ is $\\sqrt{n}$ times narrower than individual parts; even if $\\bar{X}$ is inside USL/LSL, individual parts may already be out of Spec",
-        "C": "Because $\\bar{X}$ has no units like individual parts",
-        "D": "Because Spec Limits move constantly"
+        "A": "Because $\\bar{X}$ spreads $\\sqrt{n}$ times wider than individual parts",
+        "B": "Because USL/LSL apply only to Attribute data on a $P$ Chart",
+        "C": "Because Spec Limits must be recalculated hourly from subgroup means",
+        "D": "Because $\\bar{X}$ is $\\sqrt{n}$ times narrower; parts may already be OOS"
       },
-      "explanationEn": "Spec Limits compare against individual parts ($X$), whereas Control Limits compare against subgroup statistics ($\\bar{X}$), which are $\\sqrt{n}$ times narrower."
+      "explanationEn": "Spec Limits compare against individual parts ($X$), whereas Control Limits compare against subgroup means ($\\bar{X}$), which are $\\sqrt{n}$ times narrower; even if $\\bar{X}$ is inside USL/LSL, individual parts may already be out of spec."
     },
     {
       "id": "M2-Q052",
@@ -1889,21 +1889,21 @@
       "type": "MC",
       "question": "เหตุใดโรงงานจึงนิยมเก็บ Subgroup size **$n = 4$ หรือ $5$** ใน $\\bar{X}$-$R$ Control Chart",
       "choices": {
-        "A": "เพราะ CLT ทำให้ $\\bar{X}$ ใกล้ Normal, จับ Mean Shift ได้ไวกว่าการดูรายชิ้น และคำนวณง่ายหน้างาน",
-        "B": "เพราะกฎหมายบังคับห้ามเกิน 5",
-        "C": "เพราะ $n=5$ ทำให้ Standard Error ใหญ่กว่าชิ้นเดี่ยว",
-        "D": "เพราะใช้ได้กับข้อมูล Attribute เท่านั้น"
+        "A": "เพราะขนาด $n = 4\\text{–}5$ ทำให้ Standard Error กว้างกว่าค่าชิ้นเดี่ยว",
+        "B": "เพราะ CLT ทำให้ $\\bar{X}$ ใกล้ Normal และจับ Mean Shift ได้ไว",
+        "C": "เพราะมาตรฐานอุตสาหกรรมกำหนดให้ใช้ได้เฉพาะข้อมูล Attribute เท่านั้น",
+        "D": "เพราะขนาด $n$ มากกว่า 5 ไม่สามารถคำนวณค่าเฉลี่ยของกลุ่มได้"
       },
-      "correct": "A",
-      "explanation": "$n=4\\text{–}5$ ให้สมดุลดีที่สุดระหว่างต้นทุนการวัด, ความเป็น Normal ตาม CLT, และความไวในการจับ Mean Shift",
+      "correct": "B",
+      "explanation": "$n=4\\text{–}5$ ให้สมดุลดีที่สุดระหว่างต้นทุนการวัด ความเป็น Normal ตาม CLT ความไวในการจับ Mean Shift กว่าการดูรายชิ้น และคำนวณง่ายหน้างาน",
       "questionEn": "Why do factories commonly use a Subgroup size of **$n = 4$ or $5$** in $\\bar{X}$-$R$ Control Charts?",
       "choicesEn": {
-        "A": "Because CLT makes $\\bar{X}$ close to Normal, detects Mean Shifts faster than individual readings, and is easy to calculate on the shop floor",
-        "B": "Because law forbids exceeding 5",
-        "C": "Because $n=5$ makes Standard Error larger than individual parts",
-        "D": "Because it only works for Attribute data"
+        "A": "Because $n = 4\\text{–}5$ makes Standard Error wider than individual parts",
+        "B": "Because CLT makes $\\bar{X}$ near Normal and spots Mean Shifts fast",
+        "C": "Because factory standards restrict $n = 4\\text{–}5$ to Attribute data",
+        "D": "Because subgroups larger than 5 cannot produce a subgroup mean"
       },
-      "explanationEn": "$n=4\\text{–}5$ gives the best balance between measurement cost, Normality via CLT, and sensitivity in detecting Mean Shifts."
+      "explanationEn": "$n=4\\text{–}5$ gives the best balance between measurement cost, Normality via CLT, faster Mean Shift detection than individual readings, and easy shop-floor calculation."
     },
     {
       "id": "M2-Q053",
@@ -1913,19 +1913,19 @@
       "type": "MC",
       "question": "ความสัมพันธ์ระหว่างค่าเฉลี่ยของ Sampling Distribution ($\\mu_{\\bar{x}}$) กับค่าเฉลี่ยของประชากร ($\\mu$) คือข้อใด",
       "choices": {
-        "A": "$\\mu_{\\bar{x}} = \\mu / \\sqrt{n}$",
-        "B": "$\\mu_{\\bar{x}} = \\mu$",
+        "A": "$\\mu_{\\bar{x}} = \\mu$",
+        "B": "$\\mu_{\\bar{x}} = \\mu / \\sqrt{n}$",
         "C": "$\\mu_{\\bar{x}} = \\mu^2$",
-        "D": "$\\mu_{\\bar{x}} = 0$ เสมอ"
+        "D": "$\\mu_{\\bar{x}} = 0$"
       },
-      "correct": "B",
+      "correct": "A",
       "explanation": "ค่าเฉลี่ยของค่าเฉลี่ยกลุ่มตัวอย่างเป็นตัวประมาณค่าที่ไม่เอนเอียงเท่ากับ $\\mu$ ของประชากรเสมอ",
       "questionEn": "What is the relationship between the mean of the Sampling Distribution ($\\mu_{\\bar{x}}$) and the population mean ($\\mu$)?",
       "choicesEn": {
-        "A": "$\\mu_{\\bar{x}} = \\mu / \\sqrt{n}$",
-        "B": "$\\mu_{\\bar{x}} = \\mu$",
+        "A": "$\\mu_{\\bar{x}} = \\mu$",
+        "B": "$\\mu_{\\bar{x}} = \\mu / \\sqrt{n}$",
         "C": "$\\mu_{\\bar{x}} = \\mu^2$",
-        "D": "$\\mu_{\\bar{x}} = 0$ always"
+        "D": "$\\mu_{\\bar{x}} = 0$"
       },
       "explanationEn": "The mean of sample means is an unbiased estimator equal to the population $\\mu$ always."
     },
@@ -1937,21 +1937,21 @@
       "type": "MC",
       "question": "เครื่องจักร 1 มีชิ้นงานรายชิ้นเบ้ขวาเล็กน้อย เมื่อนำมาสร้าง $\\bar{X}$ Chart ด้วย `n = 5` ชิ้น กราฟของจุด $\\bar{X}$ จะมีลักษณะอย่างไรตาม CLT",
       "choices": {
-        "A": "เบ้ขวามากกว่าเดิม 5 เท่า",
-        "B": "สมมาตรใกล้เคียง Normal Distribution มากขึ้นและแคบลง `√5` เท่า",
-        "C": "กลายเป็น Uniform Distribution",
-        "D": "ไม่สามารถหาค่าเฉลี่ยได้"
+        "A": "เบ้ขวามากกว่าข้อมูลชิ้นงานรายชิ้นเดิมประมาณ `5` เท่า",
+        "B": "เปลี่ยนรูปร่างเป็น Uniform Distribution ที่มีความสูงเท่ากัน",
+        "C": "สมมาตรใกล้ Normal มากขึ้นและแคบลง `√5` เท่า",
+        "D": "คงความเบ้ขวาเท่าเดิมแต่ความกว้างลดลง `5` เท่าพอดี"
       },
-      "correct": "B",
-      "explanation": "CLT ช่วยปรับรูปร่างการแจกแจงของค่าเฉลี่ยให้สมมาตรใกล้ Normal และบีบความกว้างลงด้วย $\\sqrt{n}$",
+      "correct": "C",
+      "explanation": "CLT ช่วยปรับรูปร่างการแจกแจงของค่าเฉลี่ยให้สมมาตรใกล้ Normal Distribution มากขึ้น และบีบความกว้างลงด้วย $\\sqrt{n}$ (`√5` เท่า)",
       "questionEn": "Machine 1 produces individual parts that are slightly right-skewed. When plotting an $\\bar{X}$ Chart with `n = 5` parts, how will the $\\bar{X}$ points behave according to CLT?",
       "choicesEn": {
-        "A": "5 times more right-skewed than before",
-        "B": "More symmetric, closer to a Normal Distribution, and narrower by `√5` times",
-        "C": "Becomes a Uniform Distribution",
-        "D": "Cannot calculate the mean"
+        "A": "Become roughly `5` times more right-skewed than individual parts",
+        "B": "Transform into a flat Uniform Distribution with equal height",
+        "C": "Become more symmetric near Normal and narrower by `√5`",
+        "D": "Keep the same right skew while narrowing by exactly `5` times"
       },
-      "explanationEn": "CLT shapes the distribution of means to be symmetric and close to Normal, and narrows its width by $\\sqrt{n}$."
+      "explanationEn": "CLT shapes the distribution of means to be more symmetric and close to Normal, and narrows its spread by $\\sqrt{n}$ (`√5` times)."
     },
     {
       "id": "M2-Q055",
@@ -2009,21 +2009,21 @@
       "type": "MC",
       "question": "หากค่าเฉลี่ยของตัวอย่าง $n = 25$ ชิ้น อยู่ที่ `20.04 mm` ในขณะที่เป้าหมายคือ `20.00 mm` และ $\\sigma$ ของเครื่องปกติคือ `0.02 mm` คุณควรสรุปอย่างไร",
       "choices": {
-        "A": "ปกติดีเพราะห่างแค่ `2σ` ของชิ้นงาน",
-        "B": "ผิดปกติรุนแรงมาก เพราะเทียบกับ $\\sigma_{\\bar{x}} = 0.02/\\sqrt{25} = 0.004\\text{ mm}$ ค่าเฉลี่ยนี้กระโดดห่างถึง **`10` Standard Errors**!",
-        "C": "ต้องใช้ Binomial Chart",
-        "D": "ลด $n$ เหลือ 1 แล้วหายปกติ"
+        "A": "ผิดปกติรุนแรงเพราะห่างถึง `10` Standard Errors",
+        "B": "ปกติดีเพราะค่าเฉลี่ยห่างเพียง `2σ` ของชิ้นงานรายชิ้น",
+        "C": "สรุปไม่ได้เพราะต้องเปลี่ยนไปใช้ Binomial Chart แทน",
+        "D": "อยู่ในเกณฑ์ปกติเพราะยังห่างจากเป้าไม่เกิน `3σ` รายชิ้น"
       },
-      "correct": "B",
-      "explanation": "ห้ามเอา SD ของรายชิ้นมาเทียบค่าเฉลี่ยของ 25 ชิ้น; ต้องหารด้วย $\\sqrt{25}=5$ ก่อน ($\\sigma_{\\bar{x}} = 0.004$)",
+      "correct": "A",
+      "explanation": "ห้ามเอา SD ของรายชิ้นมาเทียบค่าเฉลี่ยของ 25 ชิ้น ต้องหารด้วย $\\sqrt{25}=5$ ก่อน ได้ $\\sigma_{\\bar{x}} = 0.02/5 = 0.004\\text{ mm}$ ค่าเฉลี่ยนี้จึงกระโดดห่างถึง `(20.04 - 20.00)/0.004 = 10` Standard Errors ซึ่งผิดปกติรุนแรงมาก",
       "questionEn": "If the mean of a sample of $n = 25$ parts is `20.04 mm` while the target is `20.00 mm` and normal machine $\\sigma$ is `0.02 mm`, what should you conclude?",
       "choicesEn": {
-        "A": "Normal, because it is only `2σ` of individual parts away",
-        "B": "Severely abnormal, because compared to $\\sigma_{\\bar{x}} = 0.02/\\sqrt{25} = 0.004\\text{ mm}$, this mean jumped **`10` Standard Errors** away!",
-        "C": "Must use a Binomial Chart",
-        "D": "Reduce $n$ to 1 and it will become normal"
+        "A": "Severely abnormal, lying `10` Standard Errors away",
+        "B": "Normal, since it is only `2σ` of individual parts away",
+        "C": "Inconclusive, because a Binomial Chart must be used instead",
+        "D": "Acceptable, because it stays within `3σ` of individual parts"
       },
-      "explanationEn": "Never compare a 25-part mean against individual SD; divide by $\\sqrt{25}=5$ first ($\\sigma_{\\bar{x}} = 0.004$)."
+      "explanationEn": "Never compare a 25-part mean against individual SD; divide by $\\sqrt{25}=5$ first ($\\sigma_{\\bar{x}} = 0.02/5 = 0.004\\text{ mm}$), giving `(20.04 - 20.00)/0.004 = 10` Standard Errors — severely abnormal."
     },
     {
       "id": "M2-Q058",
@@ -2033,21 +2033,21 @@
       "type": "MC",
       "question": "ข้อใดกล่าว **ผิด** เกี่ยวกับ Central Limit Theorem",
       "choices": {
-        "A": "$\\mu_{\\bar{x}} = \\mu$",
-        "B": "$\\sigma_{\\bar{x}} = \\sigma / \\sqrt{n}$",
-        "C": "ถ้าประชากรเบ้มาก อาจต้องใช้ $n$ ที่ใหญ่ขึ้น (เช่น $n \\ge 30$) เพื่อเป็น Normal สมบูรณ์",
-        "D": "**CLT ทำให้ชิ้นงานรายชิ้น (Raw Individual Parts) กลายเป็น Normal ได้ด้วย**"
+        "A": "ค่าเฉลี่ยของกลุ่มตัวอย่างมีค่าคาดหวังเท่ากับ $\\mu$ ($\\mu_{\\bar{x}} = \\mu$)",
+        "B": "CLT ทำให้ชิ้นงานรายชิ้น (Individual Parts) กลายเป็น Normal",
+        "C": "ส่วนเบี่ยงเบนของค่าเฉลี่ยลดลงตาม $\\sqrt{n}$ ($\\sigma_{\\bar{x}} = \\sigma / \\sqrt{n}$)",
+        "D": "หากประชากรเบ้มากอาจต้องใช้ $n$ ใหญ่ขึ้น (เช่น $n \\ge 30$)"
       },
-      "correct": "D",
-      "explanation": "CLT ทำให้ **ค่าเฉลี่ย $\\bar{X}$** เป็น Normal ไม่ได้เปลี่ยนรูปร่างของชิ้นงานรายชิ้น!",
+      "correct": "B",
+      "explanation": "CLT ทำให้ **ค่าเฉลี่ย $\\bar{X}$** ลู่เข้าใกล้ Normal Distribution ไม่ได้เปลี่ยนรูปร่างการแจกแจงของชิ้นงานรายชิ้น (Raw Individual Parts)",
       "questionEn": "Which statement about the Central Limit Theorem is **incorrect**?",
       "choicesEn": {
-        "A": "$\\mu_{\\bar{x}} = \\mu$",
-        "B": "$\\sigma_{\\bar{x}} = \\sigma / \\sqrt{n}$",
-        "C": "If the population is heavily skewed, a larger $n$ (e.g., $n \\ge 30$) may be needed for full Normality",
-        "D": "**CLT also makes Raw Individual Parts become Normal**"
+        "A": "The mean of the sampling distribution equals $\\mu$ ($\\mu_{\\bar{x}} = \\mu$)",
+        "B": "CLT also makes Raw Individual Parts follow a Normal curve",
+        "C": "The spread of sample means narrows by $\\sqrt{n}$ ($\\sigma_{\\bar{x}} = \\sigma / \\sqrt{n}$)",
+        "D": "Heavily skewed populations may need larger $n$ (e.g., $n \\ge 30$)"
       },
-      "explanationEn": "CLT makes the **mean $\\bar{X}$** Normal; it does not change the shape of individual parts!"
+      "explanationEn": "CLT makes the **mean $\\bar{X}$** approach Normal; it does not change the distribution shape of raw individual parts!"
     },
     {
       "id": "M2-Q059",
@@ -2058,18 +2058,18 @@
       "question": "ในกระบวนการที่ข้อมูลดิบมีความเบ้มาก (Extremely Skewed เช่น Tool Life) กฎทั่วไปทางสถิติแนะนำขนาดตัวอย่าง $n$ อย่างน้อยเท่าใดเพื่อให้ CLT ทำงานได้สมบูรณ์",
       "choices": {
         "A": "`n >= 2`",
-        "B": "`n >= 30`",
-        "C": "`n = 1`",
-        "D": "`n = 0`"
+        "B": "`n >= 5`",
+        "C": "`n >= 10`",
+        "D": "`n >= 30`"
       },
-      "correct": "B",
+      "correct": "D",
       "explanation": "สำหรับประชากรที่เบ้รุนแรง กฎทั่วไปใช้ $n \\ge 30$ (ส่วนข้อมูลโรงงานทั่วไปที่เบ้ไม่มาก $n = 4\\text{–}5$ ก็ใกล้ Normal แล้ว)",
       "questionEn": "In a process where raw data is extremely skewed (e.g., Tool Life), what minimum sample size $n$ does the statistical rule of thumb recommend for CLT to work fully?",
       "choicesEn": {
         "A": "`n >= 2`",
-        "B": "`n >= 30`",
-        "C": "`n = 1`",
-        "D": "`n = 0`"
+        "B": "`n >= 5`",
+        "C": "`n >= 10`",
+        "D": "`n >= 30`"
       },
       "explanationEn": "For heavily skewed populations, the rule of thumb uses $n \\ge 30$ (whereas for mildly skewed factory data, $n = 4\\text{–}5$ is already close to Normal)."
     },
@@ -2081,21 +2081,21 @@
       "type": "MC",
       "question": "ความเข้าใจใน Module 2 ข้อใดที่เชื่อมโยงตรงสู่ **Module 3 (Confidence Interval & Hypothesis Testing)**",
       "choices": {
-        "A": "การรู้ค่า Standard Error ($\\sigma / \\sqrt{n}$) ช่วยสร้างช่วงความเชื่อมั่น (CI) และทดสอบสมมติฐานค่าเฉลี่ย",
-        "B": "การใช้ Common Cause แก้ด้วย Tampering",
-        "C": "การใช้ Pareto Chart 80/20",
-        "D": "การวัด Nominal Scale"
+        "A": "การแก้ไข Common Cause ด้วยการปรับเครื่องหน้างาน (Tampering)",
+        "B": "ค่า Standard Error ($\\sigma / \\sqrt{n}$) ใช้สร้าง CI และทดสอบค่าเฉลี่ย",
+        "C": "การจัดลำดับความสำคัญของปัญหาด้วยแผนภูมิ Pareto 80/20",
+        "D": "การจำแนกกลุ่มข้อมูลคุณภาพด้วยมาตรวัดแบบ Nominal Scale"
       },
-      "correct": "A",
-      "explanation": "Standard Error จาก CLT เป็นตัวแปรหลักในการคำนวณ Margin of Error และ T-statistic ใน Module 3",
+      "correct": "B",
+      "explanation": "Standard Error ($\\sigma / \\sqrt{n}$) จาก CLT เป็นตัวแปรหลักในการคำนวณ Margin of Error เพื่อสร้างช่วงความเชื่อมั่น (CI) และคำนวณ T-statistic ในการทดสอบสมมติฐานค่าเฉลี่ยใน Module 3",
       "questionEn": "Which concept in Module 2 connects directly to **Module 3 (Confidence Interval & Hypothesis Testing)**?",
       "choicesEn": {
-        "A": "Knowing Standard Error ($\\sigma / \\sqrt{n}$) enables building Confidence Intervals (CI) and testing hypotheses about the mean",
-        "B": "Fixing Common Cause with Tampering",
-        "C": "Using an 80/20 Pareto Chart",
-        "D": "Measuring on a Nominal Scale"
+        "A": "Adjusting machines on the fly (Tampering) to fix Common Cause",
+        "B": "Standard Error ($\\sigma / \\sqrt{n}$) for CI and mean hypothesis tests",
+        "C": "Prioritizing factory defect categories with an 80/20 Pareto Chart",
+        "D": "Classifying attribute quality groups on a Nominal Scale"
       },
-      "explanationEn": "Standard Error from CLT is the key variable for calculating Margin of Error and T-statistic in Module 3."
+      "explanationEn": "Standard Error ($\\sigma / \\sqrt{n}$) from CLT is the key variable for calculating Margin of Error for Confidence Intervals (CI) and T-statistics for mean hypothesis tests in Module 3."
     }
   ],
   "workshops": {

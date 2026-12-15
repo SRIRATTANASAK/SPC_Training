@@ -777,21 +777,21 @@
       "type": "MC",
       "question": "เป้าหมายหลักของการใช้ Data-Driven Decision ในโรงงานคือข้อใด",
       "choices": {
-        "A": "เพิ่มจำนวนการตรวจเช็คด้วยสายตา 100%",
-        "B": "ใช้ข้อมูลสถิติและหลักฐานจริงในการตัดสินใจแทนการเดาด้วยความรู้สึก",
-        "C": "ปรับตั้งเครื่องจักรทุกครั้งที่เห็นค่าต่างจากเป้าหมายแม้เพียงเล็กน้อย",
-        "D": "ลดความจำเป็นในการบันทึกข้อมูลหน้างาน"
+        "A": "เพิ่มการตรวจสอบชิ้นงานด้วยสายตา 100% ทุกสถานีผลิต",
+        "B": "ปรับตั้งค่าเครื่องจักรทันทีทุกครั้งที่ขนาดเบี่ยงเบนจากเป้า",
+        "C": "ลดขั้นตอนการบันทึกข้อมูลหน้างานเพื่อเร่งความเร็วสายผลิต",
+        "D": "ใช้ข้อมูลสถิติและหลักฐานจริงตัดสินใจแทนการเดา"
       },
-      "correct": "B",
-      "explanation": "Data-Driven Decision ช่วยให้วิศวกรตัดสินใจบนฐานข้อมูล ลดการลองผิดลองถูกและแก้ปัญหาได้ตรงจุด",
+      "correct": "D",
+      "explanation": "Data-Driven Decision ช่วยให้วิศวกรตัดสินใจบนฐานข้อมูลและหลักฐานจริงแทนการเดาด้วยความรู้สึก ลดการลองผิดลองถูกและแก้ปัญหาได้ตรงจุด",
       "questionEn": "What is the primary goal of using Data-Driven Decision in a factory?",
       "choicesEn": {
-        "A": "Increase 100% visual inspection",
-        "B": "Use statistical data and real evidence for decisions instead of gut feeling",
-        "C": "Adjust machine settings every time a value differs slightly from target",
-        "D": "Reduce the need to record shop-floor data"
+        "A": "Increase 100% visual inspection across every workstation",
+        "B": "Adjust machine settings whenever any part drifts from target",
+        "C": "Reduce shop-floor data recording to speed up the production line",
+        "D": "Use statistical data and real evidence instead of guesswork"
       },
-      "explanationEn": "Data-Driven Decision helps engineers decide based on data, reducing trial and error and solving problems at the right point."
+      "explanationEn": "Data-Driven Decision helps engineers decide based on statistical data and real evidence instead of gut feeling, reducing trial and error and solving problems at the right point."
     },
     {
       "id": "M1-Q003",
@@ -801,19 +801,19 @@
       "type": "MC",
       "question": "ข้อใดจัดเป็นต้นทุนความสูญเสียที่ซ่อนอยู่ (Hidden COPQ) เช่นเดียวกับส่วนใต้น้ำของภูเขาน้ำแข็ง",
       "choices": {
-        "A": "ค่าวัตถุดิบของชิ้นงาน Scrap ที่ทิ้งลงถัง",
-        "B": "ค่ายาทำความสะอาดเครื่องจักรประจำวัน",
-        "C": "ค่าแรงคัดแยกงาน (Sorting), เครื่องเสียโอกาสผลิต, และค่าเคลมลูกค้า",
-        "D": "ค่าจ้างพนักงานฝ่ายผลิตปกติ"
+        "A": "ค่าวัตถุดิบและค่าแรงผลิตของชิ้นงาน Scrap ที่ถูกบันทึกทิ้งลงถัง",
+        "B": "ค่าใช้จ่ายในการสอบเทียบเครื่องมือวัดและการตรวจสอบตามแผนปกติ",
+        "C": "ค่าแรงคัดแยกงาน (Sorting), เครื่องเสียโอกาสผลิต และค่าเคลม",
+        "D": "ค่าบำรุงรักษาเครื่องจักรเชิงป้องกันตามรอบแผนงานประจำเดือน"
       },
       "correct": "C",
       "explanation": "Scrap/Rework มักเห็นชัดบนรายงานบัญชี แต่ Sorting, Lost Capacity, Warranty Claim และเสียลูกค้าคือ Hidden COPQ ที่มักสูงกว่ามาก",
       "questionEn": "Which of the following is classified as Hidden COPQ (like the underwater part of an iceberg)?",
       "choicesEn": {
-        "A": "Raw-material cost of Scrap parts thrown in the bin",
-        "B": "Daily machine cleaning fluid cost",
-        "C": "Sorting labor, lost machine capacity, and customer claims",
-        "D": "Regular production operator wages"
+        "A": "Raw-material and labor cost of recorded Scrap parts thrown in the bin",
+        "B": "Routine gauge calibration and scheduled inspection appraisal costs",
+        "C": "Sorting labor, lost machine capacity, and customer warranty claims",
+        "D": "Scheduled monthly preventive maintenance costs for production machines"
       },
       "explanationEn": "Scrap/Rework are usually visible on accounting reports, while Sorting, Lost Capacity, Warranty Claim, and lost customers are Hidden COPQ that are often much higher."
     },
@@ -825,19 +825,19 @@
       "type": "MC",
       "question": "โรงงานมีค่า Scrap 20,000 บาท, Rework 15,000 บาท และค่าแรง Sorting 10,000 บาทต่อเดือน ยอด COPQ ส่วน Internal Failure นี้รวมเป็นเท่าใด",
       "choices": {
-        "A": "20,000 บาท",
-        "B": "35,000 บาท",
-        "C": "45,000 บาท",
-        "D": "10,000 บาท"
+        "A": "10,000 บาท",
+        "B": "20,000 บาท",
+        "C": "35,000 บาท",
+        "D": "45,000 บาท"
       },
-      "correct": "C",
+      "correct": "D",
       "explanation": "Internal Failure COPQ = Scrap + Rework + Sorting = 20,000 + 15,000 + 10,000 = 45,000 บาท/เดือน",
       "questionEn": "A factory has Scrap cost 20,000 THB, Rework 15,000 THB, and Sorting labor 10,000 THB per month. What is the total Internal Failure COPQ?",
       "choicesEn": {
-        "A": "20,000 THB",
-        "B": "35,000 THB",
-        "C": "45,000 THB",
-        "D": "10,000 THB"
+        "A": "10,000 THB",
+        "B": "20,000 THB",
+        "C": "35,000 THB",
+        "D": "45,000 THB"
       },
       "explanationEn": "Internal Failure COPQ = Scrap + Rework + Sorting = 20,000 + 15,000 + 10,000 = 45,000 THB/month."
     },
@@ -873,21 +873,21 @@
       "type": "MC",
       "question": "วิศวกรพบเพลาชิ้นหนึ่งวัดได้ 50.01 mm จากเป้า 50.00 mm (อยู่ในช่วงปกติของเครื่อง) จึงรีบสั่งปรับ Offset เครื่องทันที การกระทำนี้ขัดกับหลัก Statistical Thinking ข้อใด",
       "choices": {
-        "A": "การปรับเครื่องโดยไม่แยก Normal vs Abnormal Variation จะยิ่งเพิ่มความแปรปรวน (Over-adjustment)",
-        "B": "เครื่องมือวัดละเอียดเกินไป",
-        "C": "ควรปรับเฉพาะกะกลางคืนเท่านั้น",
-        "D": "ค่า 50.01 mm ต้องทิ้งเป็น Scrap ทันที"
+        "A": "การปรับเครื่องตามความแปรปรวนปกติจะยิ่งเพิ่มความแปรปรวน",
+        "B": "ความละเอียดของเครื่องมือวัดสูงเกินไปจนแสดงค่าคลาดเคลื่อนเกินจริง",
+        "C": "ควรรอให้ชิ้นงานหลุดขอบสเปกอย่างน้อยสามชิ้นติดกันก่อนจึงค่อยปรับตั้ง",
+        "D": "ค่าขนาดที่เบี่ยงเบนจากเป้า 0.01 mm ต้องถูกคัดแยกเป็นของเสียทันที"
       },
       "correct": "A",
-      "explanation": "การเข้าไปปรับเครื่องตามความแปรปรวนปกติ (Tampering/Over-adjustment) จะทำให้กระบวนการแกว่งกว้างขึ้นกว่าเดิม",
+      "explanation": "การเข้าไปปรับเครื่องโดยไม่แยก Normal vs Abnormal Variation (Tampering/Over-adjustment) จะทำให้กระบวนการแกว่งกว้างขึ้นกว่าเดิม",
       "questionEn": "An engineer finds one shaft measuring 50.01 mm against a 50.00 mm target (within normal machine range) and immediately adjusts the machine offset. Which Statistical Thinking principle does this violate?",
       "choicesEn": {
-        "A": "Adjusting a machine without separating Normal vs Abnormal Variation increases variation (Over-adjustment)",
-        "B": "The measuring instrument is too precise",
-        "C": "Adjustments should only be made on the night shift",
-        "D": "50.01 mm must be scrapped immediately"
+        "A": "Adjusting for normal variation increases process variation",
+        "B": "Measuring instrument resolution is too fine and exaggerates error",
+        "C": "Wait until at least three consecutive parts exceed spec before tuning",
+        "D": "Any part deviating 0.01 mm from target must be scrapped immediately"
       },
-      "explanationEn": "Adjusting a machine in response to normal variation (Tampering/Over-adjustment) makes the process swing wider than before."
+      "explanationEn": "Adjusting a machine without separating Normal vs Abnormal Variation (Tampering/Over-adjustment) makes the process swing wider than before."
     },
     {
       "id": "M1-Q007",
@@ -897,19 +897,19 @@
       "type": "MC",
       "question": "ข้อใดเป็นตัวอย่างการใช้สถิติที่เหมาะสมในงานวิศวกรรมการผลิต",
       "choices": {
-        "A": "ตั้งราคาขายสินค้าตามคู่แข่ง",
-        "B": "เก็บข้อมูลขนาดเส้นผ่านศูนย์กลางเพลาเพื่อประเมินความสามารถเครื่องจักร (Capability)",
-        "C": "คาดเดาวันหยุดของพนักงาน",
-        "D": "ออกแบบโลโก้บริษัท"
+        "A": "ปรับตั้งค่าเครื่องจักรตามความรู้สึกของช่างอาวุโสทุกต้นกะผลิต",
+        "B": "ขยายขีดจำกัดสเปกของลูกค้าให้กว้างขึ้นเพื่อให้ผ่านเกณฑ์การตรวจ",
+        "C": "ตั้งราคาขายสินค้าให้ต่ำกว่าคู่แข่งโดยไม่ต้องวิเคราะห์ต้นทุนของเสีย",
+        "D": "เก็บข้อมูลขนาดเพลาเพื่อประเมินความสามารถเครื่องจักร (Capability)"
       },
-      "correct": "B",
+      "correct": "D",
       "explanation": "สถิติช่วยวิเคราะห์ขนาด CTQ, ความสามารถเครื่องจักร, อัตราของเสีย และติดตามเสถียรภาพการผลิต",
       "questionEn": "Which is an appropriate example of using statistics in manufacturing engineering?",
       "choicesEn": {
-        "A": "Setting product selling prices based on competitors",
-        "B": "Collecting shaft diameter data to evaluate machine capability",
-        "C": "Guessing employee holidays",
-        "D": "Designing a company logo"
+        "A": "Adjust machine settings by senior operator intuition at shift start",
+        "B": "Widen customer specification limits so more parts pass inspection",
+        "C": "Set product prices below competitors without analyzing defect costs",
+        "D": "Collect shaft diameter data to evaluate machine capability"
       },
       "explanationEn": "Statistics helps analyze CTQ dimensions, machine capability, defect rates, and monitor production stability."
     },
@@ -921,19 +921,19 @@
       "type": "MC",
       "question": "หลักการ 3 ข้อของ Statistical Thinking ข้อใดกล่าวถูกต้องที่สุด",
       "choices": {
-        "A": "งานคือกระบวนการ → ความแปรปรวนไม่มีอยู่จริง → แก้เฉพาะหน้า",
-        "B": "งานคือกระบวนการ → ทุกกระบวนการมีความแปรปรวน → เข้าใจและลดความแปรปรวนคือหัวใจของการปรับปรุง",
-        "C": "ใช้คนตรวจ 100% → ปรับเครื่องบ่อยๆ → เพิ่ม Spec ให้กว้าง",
-        "D": "เก็บข้อมูลเฉพาะตอนลูกค้าเคลมเท่านั้น"
+        "A": "งานคือกระบวนการ → ความแปรปรวนกำจัดให้เป็นศูนย์ได้ → ตรวจ 100% ท้ายไลน์",
+        "B": "งานคือกระบวนการ → ทุกกระบวนการมีความแปรปรวน → ลดความแปรปรวนเพื่อปรับปรุง",
+        "C": "งานคือกระบวนการ → ปรับตั้งเครื่องเมื่อค่าต่างจากเป้า → ขยายสเปกให้กว้างขึ้น",
+        "D": "งานคือกระบวนการ → เก็บข้อมูลเฉพาะเมื่อลูกค้าเคลม → คัดแยกงานเสียก่อนส่งมอบ"
       },
       "correct": "B",
       "explanation": "Deming/Statistical Thinking เน้นว่าทุกงานเป็นกระบวนการที่มีความแปรปรวน ต้องเข้าใจและลดความแปรปรวนอย่างเป็นระบบ",
       "questionEn": "Which statement best describes the 3 principles of Statistical Thinking?",
       "choicesEn": {
-        "A": "Work is a process → variation does not exist → fix things ad hoc",
-        "B": "Work is a process → all processes have variation → understanding and reducing variation is key to improvement",
-        "C": "Use 100% inspection → adjust machines frequently → widen specs",
-        "D": "Collect data only when customers complain"
+        "A": "Work is a process → variation can be zero → use 100% end-of-line checks",
+        "B": "Work is a process → all processes vary → reduce variation to improve",
+        "C": "Work is a process → adjust on every deviation → widen spec limits",
+        "D": "Work is a process → log data only on claims → sort defects before shipping"
       },
       "explanationEn": "Deming/Statistical Thinking emphasizes that all work is a process with variation that must be systematically understood and reduced."
     },
@@ -945,21 +945,21 @@
       "type": "MC",
       "question": "หัวหน้าไลน์กังวลเรื่อง Scrap จึงเพิ่มคน Sorting ท้ายไลน์ 5 คนโดยไม่ได้แก้ไขต้นเหตุในเครื่องจักร ผลระยะยาวต่อ COPQ จะเป็นอย่างไร",
       "choices": {
-        "A": "COPQ ลดลงเหลือศูนย์ทันที",
-        "B": "Internal Failure COPQ (ค่าแรง Sorting) สูงขึ้น และไม่ได้ลดความแปรปรวนของกระบวนการ",
-        "C": "ความแปรปรวนของเครื่องจักรลดลงอัตโนมัติ",
-        "D": "Appraisal Cost ลดลง"
+        "A": "ค่าแรง Sorting สูงขึ้น โดยไม่ได้ลดความแปรปรวนของกระบวนการ",
+        "B": "ต้นทุน COPQ ลดลงจนเข้าใกล้ศูนย์เพราะไม่หลุดของเสียไปถึงลูกค้า",
+        "C": "ความแปรปรวนของเครื่องจักรลดลงเองเมื่อมีการคัดแยกชิ้นงานท้ายไลน์",
+        "D": "ต้นทุนการตรวจสอบคุณภาพและต้นทุนความสูญเสียภายในลดลงพร้อมกัน"
       },
-      "correct": "B",
-      "explanation": "การเพิ่ม Sorting เป็นการเพิ่มต้นทุนโดยไม่ได้กำจัดสาเหตุรากเหง้า (Root Cause) ของความแปรปรวน",
+      "correct": "A",
+      "explanation": "การเพิ่ม Sorting ทำให้ Internal Failure COPQ (ค่าแรง Sorting) สูงขึ้นโดยไม่ได้กำจัดสาเหตุรากเหง้า (Root Cause) ของความแปรปรวน",
       "questionEn": "A line supervisor worries about Scrap and adds 5 Sorting operators at the end of the line without fixing the machine root cause. What is the long-term effect on COPQ?",
       "choicesEn": {
-        "A": "COPQ drops to zero immediately",
-        "B": "Internal Failure COPQ (Sorting labor) increases while process variation is not reduced",
-        "C": "Machine variation decreases automatically",
-        "D": "Appraisal Cost decreases"
+        "A": "Sorting labor cost rises while process variation remains unchanged",
+        "B": "Total COPQ drops near zero because no defects escape to customers",
+        "C": "Machine variation decreases automatically through end-of-line sorting",
+        "D": "Both appraisal costs and internal failure costs decrease together"
       },
-      "explanationEn": "Adding Sorting increases cost without eliminating the Root Cause of variation."
+      "explanationEn": "Adding Sorting increases Internal Failure COPQ (Sorting labor) without eliminating the Root Cause of process variation."
     },
     {
       "id": "M1-Q010",
@@ -969,21 +969,21 @@
       "type": "MC",
       "question": "ทำไมวิศวกรคุณภาพต้องแปลงข้อมูลตัวเลขจำนวนมากเป็นข้อมูลสรุปทางสถิติก่อนรายงานผู้บริหาร",
       "choices": {
-        "A": "เพื่อให้ไฟล์ Excel มีขนาดเล็กลง",
-        "B": "เพื่อแยกสัญญาณความผิดปกติ (Signal) ออกจากเสียงรบกวนปกติ (Noise) และตัดสินใจได้แม่นยำ",
-        "C": "เพื่อหลีกเลี่ยงการวัดชิ้นงานจริง",
-        "D": "เพื่อยกเลิกการใช้ Spec ลูกค้า"
+        "A": "เพื่อลดขนาดไฟล์รายงานและประหยัดพื้นที่จัดเก็บข้อมูลบนเซิร์ฟเวอร์",
+        "B": "เพื่อลดจำนวนการวัดชิ้นงานจริงในสายการผลิตให้เหลือเพียงต้นกะเดียว",
+        "C": "เพื่อแยกสัญญาณผิดปกติ (Signal) ออกจากเสียงรบกวนปกติ (Noise)",
+        "D": "เพื่อปรับขยายขีดจำกัดสเปกของลูกค้าให้สอดคล้องกับค่าเฉลี่ยการผลิต"
       },
-      "correct": "B",
-      "explanation": "สถิติช่วยสกัด Pattern, แนวโน้ม และแยกความผิดปกติจริงออกจากความแกว่งตามธรรมชาติ",
+      "correct": "C",
+      "explanation": "สถิติช่วยสกัด Pattern, แนวโน้ม และแยกสัญญาณความผิดปกติจริง (Signal) ออกจากความแกว่งตามธรรมชาติ (Noise) เพื่อตัดสินใจได้แม่นยำ",
       "questionEn": "Why must quality engineers summarize large numbers of data points into statistical metrics before reporting to management?",
       "choicesEn": {
-        "A": "To make Excel files smaller",
-        "B": "To separate abnormal signals (Signal) from normal noise (Noise) and make accurate decisions",
-        "C": "To avoid measuring real parts",
-        "D": "To cancel customer specifications"
+        "A": "To shrink report file sizes and save storage space on plant servers",
+        "B": "To reduce actual part measurements to only the start of each shift",
+        "C": "To separate abnormal signals (Signal) from normal noise (Noise)",
+        "D": "To widen customer specification limits to match production averages"
       },
-      "explanationEn": "Statistics extracts patterns and trends, separating real abnormalities from natural fluctuation."
+      "explanationEn": "Statistics extracts patterns and trends, separating real abnormal signals (Signal) from natural fluctuation (Noise) for accurate decisions."
     },
     {
       "id": "M1-Q011",
@@ -1065,19 +1065,19 @@
       "type": "MC",
       "question": "ช่างวัดขนาดรูเจาะด้วย **Go / No-Go Plug Gauge** แล้วบันทึกผลว่า \"Go\" หรือ \"No-Go\" ข้อมูลที่ได้นี้จัดเป็นประเภทใด",
       "choices": {
-        "A": "Variable Data เพราะวัดขนาดรู",
-        "B": "Continuous Data",
+        "A": "Variable Data (วัดขนาดรู)",
+        "B": "Continuous Data (ค่าต่อเนื่อง)",
         "C": "Attribute Data (Nominal)",
-        "D": "Ratio Data"
+        "D": "Variable Data (Ratio Scale)"
       },
       "correct": "C",
       "explanation": "แม้จะตรวจมิติทางกล แต่ผลลัพธ์ที่บันทึกเป็นแค่ 2 กลุ่ม (ผ่าน/ไม่ผ่าน) จึงเป็น Attribute Data",
       "questionEn": "An operator checks a hole diameter with a **Go / No-Go Plug Gauge** and records \"Go\" or \"No-Go\". What type of data is this?",
       "choicesEn": {
-        "A": "Variable Data because it checks hole size",
-        "B": "Continuous Data",
+        "A": "Variable Data (measures hole size)",
+        "B": "Continuous Data (continuous scale)",
         "C": "Attribute Data (Nominal)",
-        "D": "Ratio Data"
+        "D": "Variable Data (Ratio Scale)"
       },
       "explanationEn": "Even though it checks a mechanical dimension, the recorded outcome is only 2 categories (Pass/Fail), so it is Attribute Data."
     },
@@ -1089,19 +1089,19 @@
       "type": "MC",
       "question": "เหตุใดวิศวกรจึงต้องแยก Variable Data และ Attribute Data ให้ถูกต้องตั้งแต่แรก",
       "choices": {
-        "A": "เพราะใช้เลือกสีของกราฟใน PowerPoint",
-        "B": "เพราะข้อมูลต่างประเภทต้องใช้เครื่องมือสถิติและ Control Chart คนละชนิดกัน",
-        "C": "เพราะ Variable Data เก็บใน Excel ไม่ได้",
-        "D": "เพราะ Attribute Data คำนวณเปอร์เซ็นต์ไม่ได้"
+        "A": "เพราะต้องเลือกใช้เครื่องมือสถิติและ Control Chart คนละชนิดกัน",
+        "B": "เพราะช่วยกำหนดจำนวนตำแหน่งทศนิยมที่จะแสดงในรายงานประจำวัน",
+        "C": "เพราะข้อมูลแบบ Variable ไม่สามารถบันทึกและวิเคราะห์ในโปรแกรมตารางได้",
+        "D": "เพราะข้อมูลแบบ Attribute ไม่สามารถนำมาคำนวณอัตราส่วนหรือเปอร์เซ็นต์ได้"
       },
-      "correct": "B",
+      "correct": "A",
       "explanation": "Variable ใช้กราฟเช่น Xbar-R/I-MR และ Cp/Cpk ส่วน Attribute ใช้ P/NP/C/U Chart",
       "questionEn": "Why must engineers correctly separate Variable Data and Attribute Data from the start?",
       "choicesEn": {
-        "A": "To choose chart colors in PowerPoint",
-        "B": "Because different data types require different statistical tools and Control Charts",
-        "C": "Because Variable Data cannot be stored in Excel",
-        "D": "Because Attribute Data cannot calculate percentages"
+        "A": "Because each data type requires different statistical tools and charts",
+        "B": "Because it determines how many decimal places appear in daily reports",
+        "C": "Because Variable data cannot be stored or analyzed in spreadsheets",
+        "D": "Because Attribute data cannot be used to calculate ratios or percentages"
       },
       "explanationEn": "Variable data use charts like Xbar-R/I-MR and Cp/Cpk, while Attribute data use P/NP/C/U Charts."
     },
@@ -1185,21 +1185,21 @@
       "type": "MC",
       "question": "ประโยคใดอธิบายความแตกต่างของ **Ratio Scale** เทียบกับ **Interval Scale** ได้ถูกต้องที่สุด",
       "choices": {
-        "A": "Ratio ไม่มีตัวเลขทศนิยม",
-        "B": "Ratio มีค่าศูนย์แท้ (True Zero) จึงเปรียบเทียบเป็นสัดส่วนเท่าตัวได้ เช่น 20 mm ยาวเป็น 2 เท่าของ 10 mm",
-        "C": "Interval คำนวณค่าเฉลี่ยไม่ได้",
-        "D": "Ratio ใช้ได้กับข้อมูล Attribute เท่านั้น"
+        "A": "Ratio Scale เก็บได้เฉพาะจำนวนเต็ม ส่วน Interval เก็บค่าทศนิยมได้",
+        "B": "Interval Scale คำนวณค่าเฉลี่ยไม่ได้ ส่วน Ratio คำนวณได้ทุกค่าสถิติ",
+        "C": "Ratio Scale ใช้กับข้อมูล Attribute เท่านั้น ส่วน Interval ใช้กับ Variable",
+        "D": "Ratio Scale มีศูนย์แท้ (True Zero) จึงเปรียบเทียบสัดส่วนเท่าตัวได้"
       },
-      "correct": "B",
-      "explanation": "Ratio Scale มี Absolute/True Zero ทำให้การคูณ/หารเปรียบเทียบสัดส่วนมีความหมายจริง",
+      "correct": "D",
+      "explanation": "Ratio Scale มี Absolute/True Zero ทำให้การคูณ/หารเปรียบเทียบสัดส่วนมีความหมายจริง เช่น 20 mm ยาวเป็น 2 เท่าของ 10 mm",
       "questionEn": "Which sentence best explains the difference between **Ratio Scale** and **Interval Scale**?",
       "choicesEn": {
-        "A": "Ratio has no decimal numbers",
-        "B": "Ratio has a True Zero, so ratios can be compared as multiples (e.g., 20 mm is 2 times as long as 10 mm)",
-        "C": "Interval cannot calculate a mean",
-        "D": "Ratio only works with Attribute data"
+        "A": "Ratio stores only whole numbers, whereas Interval allows decimals",
+        "B": "Interval cannot calculate a mean, whereas Ratio allows all statistics",
+        "C": "Ratio applies only to Attribute data, whereas Interval is for Variable",
+        "D": "Ratio has a True Zero, allowing meaningful multiple-ratio comparisons"
       },
-      "explanationEn": "Ratio Scale has an Absolute/True Zero, making multiplication/division ratio comparisons meaningful."
+      "explanationEn": "Ratio Scale has an Absolute/True Zero, making multiplication/division ratio comparisons meaningful (e.g., 20 mm is twice as long as 10 mm)."
     },
     {
       "id": "M1-Q020",
@@ -1257,21 +1257,21 @@
       "type": "MC",
       "question": "หากเครื่องมือวัดความหนาแผ่นโลหะมีความละเอียดหยาบมาก (อ่านได้ทีละ 0.5 mm เช่น 1.0, 1.5, 2.0) จะส่งผลอย่างไรต่อข้อมูล",
       "choices": {
-        "A": "ข้อมูลจะยังคงเป็น Attribute Nominal",
-        "B": "ข้อมูลจริงเป็น Continuous แต่บนกราฟจะดูเป็นขั้นๆ เหมือน Discrete (Chunky Data) จนวิเคราะห์ SPC ยาก",
-        "C": "ข้อมูลกลายเป็น Ordinal",
-        "D": "ไม่ส่งผลใดๆ ต่อการคำนวณ"
+        "A": "ข้อมูลจะเปลี่ยนประเภทเป็นข้อมูล Attribute แบบ Nominal โดยสมบูรณ์",
+        "B": "ข้อมูลจะเปลี่ยนเป็นมาตรา Ordinal ที่ใช้คำนวณค่าเฉลี่ยไม่ได้อีกต่อไป",
+        "C": "ข้อมูลดูเป็นขั้นๆ เหมือน Discrete (Chunky Data) จนวิเคราะห์ SPC ยาก",
+        "D": "ไม่มีผลต่อการคำนวณเส้นควบคุมหรือการอ่านแนวโน้มบนกราฟแต่อย่างใด"
       },
-      "correct": "B",
-      "explanation": "Gage resolution ที่หยาบเกินไปทำให้ Continuous data เกิดค่าซ้ำเป็นขั้นๆ (Insufficient Discrimination)",
+      "correct": "C",
+      "explanation": "ข้อมูลจริงยังคงเป็น Continuous แต่ Gage resolution ที่หยาบเกินไปทำให้เกิดค่าซ้ำเป็นขั้นๆ (Chunky Data / Insufficient Discrimination) จนวิเคราะห์ SPC ยาก",
       "questionEn": "If a sheet-metal thickness gauge has very coarse resolution (reading in 0.5 mm steps such as 1.0, 1.5, 2.0), how does this affect the data?",
       "choicesEn": {
-        "A": "The data remain Attribute Nominal",
-        "B": "The true data are Continuous, but on a chart they look stepped like Discrete (Chunky Data), making SPC analysis difficult",
-        "C": "The data become Ordinal",
-        "D": "No effect on calculations"
+        "A": "The data permanently convert into Nominal Attribute data",
+        "B": "The data become Ordinal scale and can no longer compute a mean",
+        "C": "Data look stepped like Discrete (Chunky Data), hindering SPC analysis",
+        "D": "There is no impact on control limit calculations or chart trend reading"
       },
-      "explanationEn": "Too coarse gage resolution causes continuous data to repeat in steps (Insufficient Discrimination)."
+      "explanationEn": "The underlying characteristic is still Continuous, but overly coarse gage resolution causes repeated stepped values (Chunky Data / Insufficient Discrimination), making SPC analysis difficult."
     },
     {
       "id": "M1-Q023",
@@ -1281,19 +1281,19 @@
       "type": "MC",
       "question": "เวลาที่ใช้ใน 1 รอบการผลิต (Cycle Time = 42.3 วินาที) จัดเป็นข้อมูลประเภทใด",
       "choices": {
-        "A": "Attribute – Nominal",
-        "B": "Variable – Continuous – Ratio",
-        "C": "Attribute – Ordinal",
-        "D": "Variable – Interval"
+        "A": "Attribute – Discrete – Nominal",
+        "B": "Attribute – Discrete – Ordinal",
+        "C": "Variable – Continuous – Interval",
+        "D": "Variable – Continuous – Ratio"
       },
-      "correct": "B",
+      "correct": "D",
       "explanation": "เวลาเป็นค่าต่อเนื่องและมีศูนย์แท้ (0 วินาที = ไม่มีการใช้เวลา)",
       "questionEn": "Cycle time for 1 production cycle (Cycle Time = 42.3 seconds) is what type of data?",
       "choicesEn": {
-        "A": "Attribute – Nominal",
-        "B": "Variable – Continuous – Ratio",
-        "C": "Attribute – Ordinal",
-        "D": "Variable – Interval"
+        "A": "Attribute – Discrete – Nominal",
+        "B": "Attribute – Discrete – Ordinal",
+        "C": "Variable – Continuous – Interval",
+        "D": "Variable – Continuous – Ratio"
       },
       "explanationEn": "Time is continuous and has a true zero (0 seconds = no time elapsed)."
     },
@@ -1305,19 +1305,19 @@
       "type": "MC",
       "question": "ข้อใดเป็น **Discrete Ratio Data** (ข้อมูลนับที่มีศูนย์แท้)",
       "choices": {
-        "A": "ระดับความพึงพอใจ 1–5 ดาว",
-        "B": "จำนวนรอยบิ่นต่อชิ้น (0, 1, 2, 3 รอย)",
-        "C": "ชื่อรุ่นสินค้า (Model A, B, C)",
-        "D": "อุณหภูมิห้องคลีนรูม (°C)"
+        "A": "จำนวนรอยบิ่นต่อชิ้น (0, 1, 2 รอย)",
+        "B": "ระดับความพึงพอใจลูกค้า (1 ถึง 5 ดาว)",
+        "C": "ชื่อรุ่นผลิตภัณฑ์ที่ผลิต (Model A, B, C)",
+        "D": "อุณหภูมิห้องคลีนรูมที่วัดเป็นเซลเซียส (°C)"
       },
-      "correct": "B",
+      "correct": "A",
       "explanation": "จำนวนรอยบิ่นเป็นจำนวนนับเต็มหน่วย (Discrete) และ 0 หมายถึงไม่มีรอยบิ่นเลย (True Zero)",
       "questionEn": "Which of the following is **Discrete Ratio Data** (count data with a true zero)?",
       "choicesEn": {
-        "A": "Satisfaction rating 1–5 stars",
-        "B": "Number of chips per part (0, 1, 2, 3 chips)",
-        "C": "Product model name (Model A, B, C)",
-        "D": "Cleanroom temperature (°C)"
+        "A": "Number of chips per part (0, 1, 2)",
+        "B": "Customer satisfaction rating (1–5 stars)",
+        "C": "Manufactured product model (Model A, B, C)",
+        "D": "Cleanroom ambient temperature in Celsius (°C)"
       },
       "explanationEn": "Chip count is a whole-number count (Discrete) and 0 means zero chips (True Zero)."
     },
@@ -1329,21 +1329,21 @@
       "type": "MC",
       "question": "ข้อใดคือการคำนวณที่ไม่สมเหตุสมผลที่สุดตามหลัก Measurement Scale",
       "choices": {
-        "A": "หา Mode ของประเภท Defect (Scratch, Burr, Dent)",
-        "B": "หา Mean ของความเร็วรอบเครื่อง (RPM)",
-        "C": "หา Mean ของคะแนนระดับความพึงพอใจเชิงอันดับ (Ordinal 1–5) โดยสรุปว่า \"ห่างเท่ากันเป๊ะ\" หรือหา Mean ของหมายเลข Shift",
-        "D": "หา Median ของเกรดคุณภาพ"
+        "A": "การหาค่าฐานนิยม (Mode) ของประเภทของเสีย เช่น Scratch, Burr, Dent",
+        "B": "การหาค่าเฉลี่ย (Mean) ของความเร็วรอบแกนหมุนเครื่องจักร (RPM)",
+        "C": "การหาค่าเฉลี่ย (Mean) ของหมายเลขกะการผลิตหรือรหัสแม่พิมพ์",
+        "D": "การหาค่ามัธยฐาน (Median) ของเกรดคุณภาพผิวชิ้นงานที่เรียงลำดับ"
       },
       "correct": "C",
-      "explanation": "ข้อมูล Nominal หา Mean ไม่ได้เด็ดขาด ส่วน Ordinal ควรใช้ Median/Mode มากกว่า Mean",
+      "explanation": "หมายเลขกะหรือรหัสแม่พิมพ์เป็นข้อมูล Nominal จึงหาค่าเฉลี่ย (Mean) ไม่ได้เด็ดขาด ส่วนข้อมูล Ordinal ควรใช้ Median หรือ Mode มากกว่า Mean",
       "questionEn": "Which calculation is the most unreasonable according to Measurement Scale rules?",
       "choicesEn": {
-        "A": "Finding the Mode of defect types (Scratch, Burr, Dent)",
-        "B": "Finding the Mean of machine speed (RPM)",
-        "C": "Finding the Mean of Ordinal satisfaction ratings (1–5) assuming \"exact equal intervals\", or finding the Mean of Shift numbers",
-        "D": "Finding the Median of quality grades"
+        "A": "Finding the Mode of defect categories such as Scratch, Burr, Dent",
+        "B": "Finding the Mean of machine spindle rotation speed (RPM)",
+        "C": "Finding the Mean of production shift numbers or mold cavity IDs",
+        "D": "Finding the Median of ordered part surface quality grades"
       },
-      "explanationEn": "Nominal data must never use a Mean, and Ordinal data should use Median/Mode rather than Mean."
+      "explanationEn": "Shift numbers and mold cavity IDs are Nominal labels so averaging them is meaningless; Ordinal data should use Median or Mode rather than Mean."
     },
     {
       "id": "M1-Q026",
@@ -1353,19 +1353,19 @@
       "type": "MC",
       "question": "ข้อมูลใดให้รายละเอียดเชิงลึกสำหรับปรับปรุงกระบวนการ (Process Improvement) มากกว่ากันเมื่อวัดคุณสมบัติเดียวกัน",
       "choices": {
-        "A": "Attribute (Pass/Fail) เสมอ",
-        "B": "Variable (ค่าตัวเลขที่วัดได้จริง)",
-        "C": "ข้อมูลทั้งสองให้รายละเอียดเท่ากัน",
-        "D": "ข้อมูลแบบ Nominal"
+        "A": "ข้อมูล Attribute (Pass/Fail) เพราะตรวจได้เร็วกว่าเสมอ",
+        "B": "ข้อมูลทั้งสองประเภทให้รายละเอียดเชิงลึกเท่ากันทุกกรณี",
+        "C": "ข้อมูล Nominal ที่ระบุรหัสกะและชื่อเครื่องจักรหน้างาน",
+        "D": "ข้อมูล Variable ที่บันทึกค่าตัวเลขการวัดจริง"
       },
-      "correct": "B",
+      "correct": "D",
       "explanation": "Variable Data บอกได้ว่างานใกล้ขอบ Spec แค่ไหนและกระจายตัวอย่างไร จึงใช้ Sample Size น้อยกว่าแต่เห็นแนวโน้มชัดกว่า Attribute",
       "questionEn": "Which data type provides deeper detail for Process Improvement when measuring the same characteristic?",
       "choicesEn": {
-        "A": "Attribute (Pass/Fail) always",
-        "B": "Variable (actual measured numeric values)",
-        "C": "Both provide equal detail",
-        "D": "Nominal data"
+        "A": "Attribute (Pass/Fail) data because checking is always faster",
+        "B": "Both data types provide the exact same depth of insight",
+        "C": "Nominal data recording shift codes and machine identifiers",
+        "D": "Variable data recording actual measured numeric values"
       },
       "explanationEn": "Variable Data show how close parts are to Spec limits and how they spread, requiring smaller Sample Size while revealing trends faster than Attribute."
     },
@@ -1425,21 +1425,21 @@
       "type": "MC",
       "question": "สถานการณ์ใดที่วิศวกรควรเปลี่ยนจากเก็บ **Attribute Data** มาเก็บเป็น **Variable Data**",
       "choices": {
-        "A": "เมื่อตรวจรอยขีดข่วนที่มองด้วยตาเปล่าอย่างเดียว",
-        "B": "เมื่อต้องการลดขนาดตัวอย่างที่ใช้สุ่มตรวจและเห็นการขยับ (Drift) ของเครื่องกลึงก่อนเกิดของเสีย",
-        "C": "เมื่อต้องการนับจำนวนใบสั่งซื้อต่อวัน",
-        "D": "เมื่อแยกชนิดสินค้าตามสี"
+        "A": "เมื่อตรวจสอบรอยขีดข่วนบนผิวชิ้นงานที่ประเมินด้วยสายตาเปล่าเท่านั้น",
+        "B": "เมื่อต้องการนับจำนวนใบสั่งซื้อหรือจำนวนล็อตที่ส่งมอบลูกค้าต่อวัน",
+        "C": "เมื่อต้องการจำแนกชนิดและเฉดสีของชิ้นงานพลาสติกก่อนบรรจุลงกล่อง",
+        "D": "เมื่อต้องการลดขนาดตัวอย่างและจับ Drift เครื่องกลึงก่อนเกิดของเสีย"
       },
-      "correct": "B",
-      "explanation": "การวัดขนาดจริง (Variable) ช่วยจับการไหลของเครื่องจักรก่อนชิ้นงานหลุด Spec ได้เร็วกว่าการรอให้ Fail",
+      "correct": "D",
+      "explanation": "การวัดขนาดจริง (Variable) ช่วยลดขนาดตัวอย่างที่ใช้สุ่มและจับการไหล (Drift) ของเครื่องจักรก่อนชิ้นงานหลุด Spec ได้เร็วกว่าการรอให้ Fail",
       "questionEn": "In which situation should an engineer switch from collecting **Attribute Data** to **Variable Data**?",
       "choicesEn": {
-        "A": "When inspecting visual scratches only",
-        "B": "When wanting to reduce sample size and detect lathe drift before scrap occurs",
-        "C": "When counting daily purchase orders",
-        "D": "When sorting products by color"
+        "A": "When inspecting surface scratches judged strictly by visual check",
+        "B": "When counting daily purchase orders or customer delivery lots",
+        "C": "When sorting plastic parts by model type and color before packing",
+        "D": "When needing smaller samples and early lathe drift detection"
       },
-      "explanationEn": "Measuring actual dimensions (Variable) detects machine drift before parts go out of Spec faster than waiting for Fail."
+      "explanationEn": "Measuring actual dimensions (Variable) reduces required sample size and detects machine drift before parts go out of Spec faster than waiting for Fail."
     },
     {
       "id": "M1-Q030",
@@ -1452,7 +1452,7 @@
         "A": "Variable – Continuous",
         "B": "Attribute – Discrete",
         "C": "Attribute – Nominal",
-        "D": "Variable – Ordinal"
+        "D": "Attribute – Continuous"
       },
       "correct": "A",
       "explanation": "ค่าความดันวัดต่อเนื่องได้เป็นทศนิยมและมีศูนย์แท้ (0 kPa = ไม่รั่ว)",
@@ -1461,7 +1461,7 @@
         "A": "Variable – Continuous",
         "B": "Attribute – Discrete",
         "C": "Attribute – Nominal",
-        "D": "Variable – Ordinal"
+        "D": "Attribute – Continuous"
       },
       "explanationEn": "Pressure is measured continuously with decimals and has a true zero (0 kPa = no leak)."
     },
@@ -1593,21 +1593,21 @@
       "type": "MC",
       "question": "เมื่อพล็อตความถี่ของข้อมูลขนาดชิ้นงานแล้วพบ **Mode สองยอด (Bimodal)** วิศวกรควรสงสัยสาเหตุใดเป็นอันดับแรก",
       "choices": {
-        "A": "ข้อมูลมีความเที่ยงตรงสูงมาก",
-        "B": "มีข้อมูลจาก 2 แหล่งปนกัน เช่น 2 เครื่องจักร, 2 กะ, หรือ 2 แม่พิมพ์ที่ปรับไม่เท่ากัน",
-        "C": "จำนวนตัวอย่างเยอะเกินไป",
-        "D": "มีการลบข้อมูลทิ้ง"
+        "A": "กระบวนการผลิตมีความเที่ยงตรงสูงและเสถียรมากกว่าปกติ",
+        "B": "ขนาดตัวอย่างที่เก็บมาวิเคราะห์มีจำนวนมากเกินเกณฑ์ที่กำหนด",
+        "C": "มีการคัดแยกหรือลบค่าที่อยู่บริเวณกึ่งกลางของชุดข้อมูลทิ้งไป",
+        "D": "มีข้อมูลจาก 2 แหล่งปนกัน เช่น 2 เครื่องจักร หรือ 2 แม่พิมพ์"
       },
-      "correct": "B",
-      "explanation": "Bimodal distribution มักเกิดจากการผสมของ 2 ประชากรย่อย (Mixed Streams) ที่ค่าเฉลี่ยต่างกัน",
+      "correct": "D",
+      "explanation": "Bimodal distribution มักเกิดจากการผสมของ 2 ประชากรย่อย (Mixed Streams) เช่น 2 เครื่องจักร 2 กะ หรือ 2 แม่พิมพ์ที่ค่าเฉลี่ยต่างกัน",
       "questionEn": "When plotting part-dimension frequencies and seeing a **Bimodal (two-peak)** distribution, what should an engineer suspect first?",
       "choicesEn": {
-        "A": "Very high data precision",
-        "B": "Data mixed from 2 sources, such as 2 machines, 2 shifts, or 2 differently adjusted molds",
-        "C": "Too many samples",
-        "D": "Data were deleted"
+        "A": "The production process has unusually high precision and stability",
+        "B": "The collected sample size exceeds the recommended analysis limit",
+        "C": "Data points near the center of the dataset were removed or censored",
+        "D": "Data are mixed from 2 sources such as 2 machines or 2 molds"
       },
-      "explanationEn": "A Bimodal distribution often comes from mixing 2 subpopulations (Mixed Streams) with different means."
+      "explanationEn": "A Bimodal distribution often comes from mixing 2 subpopulations (Mixed Streams) such as 2 machines, 2 shifts, or 2 molds with different means."
     },
     {
       "id": "M1-Q037",
@@ -1641,21 +1641,21 @@
       "type": "MC",
       "question": "ข้อจำกัดสำคัญของค่า **Range** เมื่อใช้กับชุดข้อมูลที่มีขนาดตัวอย่างใหญ่ ($n > 10$) คือข้อใด",
       "choices": {
-        "A": "คำนวณยากเกินไป",
-        "B": "ใช้ข้อมูลเพียง 2 ตัว (Max กับ Min) จึงไม่สะท้อนการกระจายของข้อมูลตรงกลางและไวต่อ Outlier",
-        "C": "หน่วยเป็นกำลังสอง",
-        "D": "มีค่าติดลบได้เสมอ"
+        "A": "ใช้ข้อมูลเพียง Max กับ Min จึงไม่สะท้อนการกระจายตรงกลาง",
+        "B": "สูตรคำนวณซับซ้อนเกินไปเมื่อจำนวนตัวอย่างเกินสิบชิ้นต่อกลุ่ม",
+        "C": "ผลลัพธ์ที่ได้มีหน่วยเป็นกำลังสองทำให้เทียบกับค่าสเปกโดยตรงไม่ได้",
+        "D": "ค่าที่คำนวณได้อาจติดลบเมื่อค่าเฉลี่ยของกลุ่มตัวอย่างต่ำกว่าเป้าหมาย"
       },
-      "correct": "B",
-      "explanation": "Range มองแค่ตัวสูงสุดและต่ำสุด ทำให้ประสิทธิภาพลดลงมากเมื่อ subgroup size ใหญ่ขึ้น",
+      "correct": "A",
+      "explanation": "Range มองแค่ตัวสูงสุด (Max) และต่ำสุด (Min) ไม่สะท้อนการกระจายของข้อมูลตรงกลางและไวต่อ Outlier ทำให้ประสิทธิภาพลดลงมากเมื่อ subgroup size ใหญ่ขึ้น",
       "questionEn": "What is the key limitation of **Range** when used with large sample sizes ($n > 10$)?",
       "choicesEn": {
-        "A": "Too hard to calculate",
-        "B": "Uses only 2 values (Max and Min), so it ignores middle spread and is sensitive to Outliers",
-        "C": "Units are squared",
-        "D": "Can always be negative"
+        "A": "Uses only Max and Min, ignoring the spread of middle data",
+        "B": "The formula becomes too complex when sample size exceeds ten",
+        "C": "The result has squared units that cannot match spec limits directly",
+        "D": "The calculated value turns negative when the mean falls below target"
       },
-      "explanationEn": "Range looks only at the highest and lowest values, losing efficiency rapidly as subgroup size grows."
+      "explanationEn": "Range looks only at the highest (Max) and lowest (Min) values, ignoring middle spread and becoming sensitive to Outliers as subgroup size grows."
     },
     {
       "id": "M1-Q039",
@@ -1665,19 +1665,19 @@
       "type": "MC",
       "question": "เหตุใดในการคำนวณ **Variance** จึงต้องนำค่าเบี่ยงเบน $(x - \\bar{x})$ มายกกำลังสองก่อนรวมกัน",
       "choices": {
-        "A": "เพื่อทำให้ค่าเฉลี่ยสูงขึ้น",
-        "B": "เพื่อป้องกันไม่ให้ค่าเบี่ยงเบนฝั่งบวกกับฝั่งลบหักล้างกันจนผลรวมเป็นศูนย์",
-        "C": "เพื่อเปลี่ยนหน่วยให้เป็นเปอร์เซ็นต์",
-        "D": "เพื่อตัดค่า Outlier ออก"
+        "A": "เพื่อให้ค่าเฉลี่ยของชุดข้อมูลมีค่าสูงขึ้นและอ่านง่ายขึ้น",
+        "B": "เพื่อแปลงหน่วยความคลาดเคลื่อนให้เป็นเปอร์เซ็นต์เทียบกับสเปก",
+        "C": "เพื่อไม่ให้ค่าเบี่ยงเบนบวกและลบหักล้างกันจนผลรวมเป็นศูนย์",
+        "D": "เพื่อตัดค่าผิดปกติ (Outlier) ออกจากชุดข้อมูลก่อนนำไปคำนวณ"
       },
-      "correct": "B",
+      "correct": "C",
       "explanation": "ผลรวมของ $(x - \\bar{x})$ จะเท่ากับ 0 เสมอ การยกกำลังสองทำให้ทุกความเบี่ยงเบนเป็นบวกและให้น้ำหนักกับค่าที่ห่างมาก",
       "questionEn": "Why are deviations $(x - \\bar{x})$ squared before summing when calculating **Variance**?",
       "choicesEn": {
-        "A": "To make the mean higher",
-        "B": "To prevent positive and negative deviations from canceling out to zero",
-        "C": "To convert units to percentages",
-        "D": "To remove Outliers"
+        "A": "To make the dataset mean higher and easier to interpret",
+        "B": "To convert deviation units into percentages of the spec width",
+        "C": "To prevent positive and negative deviations canceling to zero",
+        "D": "To remove abnormal Outliers from the dataset before calculation"
       },
       "explanationEn": "The sum of $(x - \\bar{x})$ is always 0; squaring makes every deviation positive and weights larger deviations more."
     },
@@ -1689,21 +1689,21 @@
       "type": "MC",
       "question": "สูตร Sample Variance ($s^2$) ใช้ตัวหารเป็น **$n - 1$** แทนที่จะเป็น $n$ เพื่อวัตถุประสงค์ใด",
       "choices": {
-        "A": "เพื่อให้คำนวณด้วยมือเร็วขึ้น",
-        "B": "เพื่อลดความลำเอียง (Unbiased Estimator) เมื่อใช้ตัวอย่างประมาณค่าความแปรปรวนของประชากร",
-        "C": "เพื่อทำให้ Variance มีค่าน้อยลง",
-        "D": "ใช้เฉพาะเมื่อข้อมูลเป็น Attribute"
+        "A": "เพื่อให้การคำนวณความแปรปรวนด้วยมือบนไลน์ผลิตทำได้รวดเร็วขึ้น",
+        "B": "เพื่อทำให้ค่าความแปรปรวนที่คำนวณได้มีค่าน้อยลงกว่าค่าจริงเสมอ",
+        "C": "เพื่อใช้เฉพาะกรณีที่ข้อมูลเป็นแบบ Attribute และมีขนาดตัวอย่างน้อย",
+        "D": "เพื่อลดความลำเอียงเมื่อใช้ตัวอย่างประมาณค่าประชากร (Unbiased)"
       },
-      "correct": "B",
-      "explanation": "การหารด้วย $n - 1$ (Degrees of Freedom) ชดเชยความจริงที่ว่า sample mean ใกล้ข้อมูลตัวอย่างมากกว่า population mean",
+      "correct": "D",
+      "explanation": "การหารด้วย $n - 1$ (Degrees of Freedom) ช่วยลดความลำเอียง (Unbiased Estimator) ชดเชยความจริงที่ว่า sample mean ใกล้ข้อมูลตัวอย่างมากกว่า population mean",
       "questionEn": "Why does the Sample Variance ($s^2$) formula divide by **$n - 1$** instead of $n$?",
       "choicesEn": {
-        "A": "To calculate faster by hand",
-        "B": "To reduce bias (Unbiased Estimator) when using a sample to estimate population variance",
-        "C": "To make Variance smaller",
-        "D": "Only used for Attribute data"
+        "A": "To make manual variance calculation faster on the shop floor",
+        "B": "To make the calculated variance consistently smaller than actual",
+        "C": "To apply only when data are Attribute type with small sample size",
+        "D": "To reduce bias when estimating population variance from a sample"
       },
-      "explanationEn": "Dividing by $n - 1$ (Degrees of Freedom) compensates for the fact that the sample mean is closer to sample points than the population mean."
+      "explanationEn": "Dividing by $n - 1$ (Degrees of Freedom) yields an Unbiased Estimator, compensating for the fact that the sample mean is closer to sample points than the population mean."
     },
     {
       "id": "M1-Q041",
@@ -1737,21 +1737,21 @@
       "type": "MC",
       "question": "ข้อดีของ **Standard Deviation ($s$)** เมื่อเทียบกับ **Variance ($s^2$)** ในงานวิศวกรรมคือข้อใด",
       "choices": {
-        "A": "มีหน่วยเดียวกับข้อมูลจริง (เช่น mm) จึงเทียบกับ Spec และค่า Mean ได้โดยตรง",
-        "B": "คำนวณเร็วกว่าโดยไม่ต้องถอดราก",
-        "C": "ไม่มีวันเป็นศูนย์",
-        "D": "ไม่อ่อนไหวต่อ Outlier เลย"
+        "A": "คำนวณได้รวดเร็วกว่าเพราะไม่ต้องผ่านขั้นตอนการถอดรากที่สอง",
+        "B": "มีหน่วยเดียวกับข้อมูลจริง (เช่น mm) จึงเทียบกับ Spec ได้ตรง",
+        "C": "มีค่าเป็นบวกมากกว่าศูนย์เสมอแม้ชิ้นงานทุกชิ้นจะมีขนาดเท่ากันเป๊ะ",
+        "D": "ไม่ได้รับผลกระทบจากค่าผิดปกติ (Outlier) เหมือนกับค่าความแปรปรวน"
       },
-      "correct": "A",
-      "explanation": "Variance มีหน่วยเป็นกำลังสอง (เช่น mm²) ส่วน SD ถอดรากกลับมาเป็น mm เหมือนค่าที่วัดจริง",
+      "correct": "B",
+      "explanation": "Variance มีหน่วยเป็นกำลังสอง (เช่น mm²) ส่วน SD ถอดรากกลับมาเป็นหน่วยเดียวกับข้อมูลจริง (เช่น mm) จึงเทียบกับ Spec และค่า Mean ได้โดยตรง",
       "questionEn": "What is the advantage of **Standard Deviation ($s$)** over **Variance ($s^2$)** in engineering?",
       "choicesEn": {
-        "A": "It has the same unit as the actual data (e.g., mm), allowing direct comparison with Spec and Mean",
-        "B": "Faster to compute without taking a square root",
-        "C": "Never equals zero",
-        "D": "Completely immune to Outliers"
+        "A": "Faster to compute because it avoids taking a square root step",
+        "B": "Shares the same unit as actual data (e.g., mm) to compare specs",
+        "C": "Always remains strictly positive even when all parts are identical",
+        "D": "Completely unaffected by extreme Outliers unlike sample variance"
       },
-      "explanationEn": "Variance has squared units (e.g., mm²), whereas SD takes the square root back to mm like the measured parts."
+      "explanationEn": "Variance has squared units (e.g., mm²), whereas SD takes the square root back to the same unit as the measured parts (e.g., mm), allowing direct comparison with Spec and Mean."
     },
     {
       "id": "M1-Q043",
@@ -1785,19 +1785,19 @@
       "type": "MC",
       "question": "เครื่องจักร A และ B มีค่า Mean เท่ากันที่ 50.00 mm แต่เครื่อง A มี SD = 0.015 mm ส่วนเครื่อง B มี SD = 0.030 mm ข้อใดสรุปถูกต้อง",
       "choices": {
-        "A": "เครื่อง B นิ่งกว่าเครื่อง A",
-        "B": "เครื่อง A มีความแปรปรวนน้อยกว่า (สม่ำเสมอกว่า) เครื่อง B",
-        "C": "ทั้งสองเครื่องมีโอกาสเกิดของเสียเท่ากัน",
-        "D": "เครื่อง B ผลิตได้ค่าเฉลี่ยดีกว่า"
+        "A": "เครื่อง B มีความนิ่งและสม่ำเสมอในการผลิตมากกว่าเครื่อง A",
+        "B": "เครื่อง A มีความแปรปรวนน้อยกว่าและสม่ำเสมอกว่าเครื่อง B",
+        "C": "ทั้งสองเครื่องมีโอกาสผลิตชิ้นงานหลุดสเปกเท่ากันเพราะ Mean เท่ากัน",
+        "D": "เครื่อง B ตั้งศูนย์กลางค่าเฉลี่ยได้แม่นยำกว่าเครื่อง A อย่างชัดเจน"
       },
       "correct": "B",
       "explanation": "เมื่อ Mean เท่ากัน กระบวนการที่มี SD ต่ำกว่าจะมีกราฟแคบกว่า นิ่งกว่า และเสี่ยงหลุด Spec น้อยกว่า",
       "questionEn": "Machines A and B have the same Mean of 50.00 mm, but Machine A has SD = 0.015 mm while Machine B has SD = 0.030 mm. Which conclusion is correct?",
       "choicesEn": {
-        "A": "Machine B is more consistent than Machine A",
-        "B": "Machine A has less variation (is more consistent) than Machine B",
-        "C": "Both machines have the same scrap risk",
-        "D": "Machine B produces a better mean"
+        "A": "Machine B is more consistent and stable than Machine A",
+        "B": "Machine A has less variation and is more consistent than B",
+        "C": "Both machines have identical scrap risk because their Means match",
+        "D": "Machine B achieves a noticeably more accurate process mean than A"
       },
       "explanationEn": "With equal Means, the process with lower SD has a narrower curve, is more consistent, and has lower risk of exceeding Spec."
     },
@@ -1881,19 +1881,19 @@
       "type": "MC",
       "question": "ข้อใดต่อไปนี้ **ไม่ใช่** คุณสมบัติของ Standard Deviation",
       "choices": {
-        "A": "มีค่ามากกว่าหรือเท่ากับ 0 เสมอ",
-        "B": "ใช้ข้อมูลทุกตัวในการคำนวณ",
-        "C": "ถ้าบวกค่าคงที่ +5 ให้ข้อมูลทุกตัว ค่า SD จะเพิ่มขึ้น +5 ด้วย",
+        "A": "ถ้าบวกค่าคงที่ +5 ทุกตัว ค่า SD จะเพิ่มขึ้น +5",
+        "B": "ค่า SD ที่คำนวณได้จะมีค่ามากกว่าหรือเท่ากับ 0 เสมอ",
+        "C": "นำข้อมูลทุกตัวในชุดข้อมูลมาร่วมคำนวณการกระจายตัว",
         "D": "ถ้าคูณข้อมูลทุกตัวด้วย 2 ค่า SD จะเพิ่มเป็น 2 เท่า"
       },
-      "correct": "C",
+      "correct": "A",
       "explanation": "การบวกค่าคงที่ทำให้ตำแหน่ง (Mean) เลื่อนไป +5 แต่ความกว้างของการกระจาย (SD) ยังคงเท่าเดิม!",
       "questionEn": "Which of the following is **NOT** a property of Standard Deviation?",
       "choicesEn": {
-        "A": "Always greater than or equal to 0",
-        "B": "Uses every data point in calculation",
-        "C": "Adding a constant +5 to every value also increases SD by +5",
-        "D": "Multiplying every value by 2 increases SD by 2 times"
+        "A": "Adding constant +5 to every value raises SD by +5",
+        "B": "Calculated SD is always greater than or equal to 0",
+        "C": "Includes every data point in the spread calculation",
+        "D": "Multiplying every value by 2 doubles the SD value"
       },
       "explanationEn": "Adding a constant shifts the location (Mean) by +5, but the spread (SD) remains unchanged!"
     },
@@ -1977,21 +1977,21 @@
       "type": "MC",
       "question": "วิศวกรพล็อต Histogram แล้วพบว่าขอบกราฟด้านขวา **ถูกตัดตรงเหมือนหน้าผา (Cliff Shape)** ที่เส้น USL พอดี สาเหตุที่เป็นไปได้มากที่สุดคือข้อใด",
       "choices": {
-        "A": "เครื่องจักรกำลังเสถียรมาก",
-        "B": "มีการคัดแยกของเสียที่เกิน USL ทิ้งไปก่อนส่งข้อมูล (100% Sorting / Data Censoring)",
-        "C": "ความละเอียดเครื่องมือวัดดีเกินไป",
-        "D": "มีการผลิต 2 กะปนกัน"
+        "A": "เครื่องจักรทำงานเสถียรสูงมากจนไม่เกิดชิ้นงานเกินขอบบน",
+        "B": "ความละเอียดของเครื่องมือวัดสูงเกินไปจนค่ากระจุกตัวด้านขวา",
+        "C": "มีการผสมข้อมูลการผลิตจากสองกะหรือสองแม่พิมพ์เข้าด้วยกัน",
+        "D": "มีการคัดแยกของเสียเกิน USL ทิ้งก่อนเก็บข้อมูล (Sorting)"
       },
-      "correct": "B",
-      "explanation": "Cliff-shaped histogram เป็นสัญญาณคลาสสิกของการคัดชิ้นงานที่หลุด Spec ออกก่อนเก็บข้อมูล",
+      "correct": "D",
+      "explanation": "Cliff-shaped histogram เป็นสัญญาณคลาสสิกของการคัดชิ้นงานที่หลุด Spec (100% Sorting / Data Censoring) ออกก่อนเก็บข้อมูล",
       "questionEn": "An engineer plots a Histogram and sees the right edge **cut off sharply like a cliff (Cliff Shape)** right at the USL. What is the most likely cause?",
       "choicesEn": {
-        "A": "The machine is very stable",
-        "B": "Parts exceeding USL were sorted out before data submission (100% Sorting / Data Censoring)",
-        "C": "Instrument resolution is too good",
-        "D": "2 shifts were mixed together"
+        "A": "The machine is so stable that no parts ever exceed the upper limit",
+        "B": "Gage resolution is too fine, causing values to cluster on the right",
+        "C": "Production data from two different shifts or molds were combined",
+        "D": "Parts above USL were sorted out before recording (Censoring)"
       },
-      "explanationEn": "A cliff-shaped histogram is a classic sign of sorting out out-of-spec parts before collecting data."
+      "explanationEn": "A cliff-shaped histogram is a classic sign of 100% Sorting / Data Censoring, where out-of-spec parts are removed before collecting data."
     },
     {
       "id": "M1-Q053",
@@ -2001,21 +2001,21 @@
       "type": "MC",
       "question": "กราฟ **Pareto Chart** สร้างขึ้นบนหลักการสำคัญข้อใด",
       "choices": {
-        "A": "กฎ 68–95–99.7",
-        "B": "หลัก Vital Few vs Trivial Many (สาเหตุสำคัญส่วนน้อย กับสาเหตุปลีกย่อยส่วนมาก)",
-        "C": "กฎการเคลื่อนที่ของนิวตัน",
-        "D": "Central Limit Theorem"
+        "A": "กฎ 68–95–99.7 ของการแจกแจงแบบปกติ (Empirical Rule)",
+        "B": "ทฤษฎีขีดจำกัดกลางของค่าเฉลี่ยตัวอย่าง (Central Limit Theorem)",
+        "C": "หลัก Vital Few vs Trivial Many (สาเหตุสำคัญส่วนน้อย)",
+        "D": "กฎความสมมาตรระหว่างค่าเฉลี่ยและมัธยฐาน (Normal Symmetry)"
       },
-      "correct": "B",
-      "explanation": "Pareto ช่วยเรียงลำดับสาเหตุความสูญเสีย เพื่อแก้กลุ่ม Vital Few ที่กระทบมากก่อน",
+      "correct": "C",
+      "explanation": "Pareto ใช้หลัก Vital Few vs Trivial Many (สาเหตุสำคัญส่วนน้อยกับสาเหตุปลีกย่อยส่วนมาก) ช่วยเรียงลำดับสาเหตุความสูญเสียเพื่อแก้จุดที่กระทบมากก่อน",
       "questionEn": "On which key principle is a **Pareto Chart** built?",
       "choicesEn": {
-        "A": "68–95–99.7 rule",
-        "B": "Vital Few vs Trivial Many",
-        "C": "Newton's laws of motion",
-        "D": "Central Limit Theorem"
+        "A": "The 68–95–99.7 rule of normal distributions (Empirical Rule)",
+        "B": "The sampling mean distribution rule (Central Limit Theorem)",
+        "C": "The Vital Few vs Trivial Many prioritization principle",
+        "D": "The symmetry rule between mean and median (Normal Symmetry)"
       },
-      "explanationEn": "Pareto ranks loss causes so teams fix the Vital Few high-impact causes first."
+      "explanationEn": "Pareto uses the Vital Few vs Trivial Many principle to rank loss causes so teams fix the high-impact causes first."
     },
     {
       "id": "M1-Q054",
@@ -2098,17 +2098,17 @@
       "question": "วิศวกรต้องการตรวจสอบว่า **อุณหภูมิแม่พิมพ์ (X)** มีความสัมพันธ์กับ **ขนาดเส้นผ่านศูนย์กลาง (Y)** หรือไม่ ควรเลือกใช้กราฟใด",
       "choices": {
         "A": "Histogram",
-        "B": "Run Chart",
-        "C": "Scatter Plot",
+        "B": "Scatter Plot",
+        "C": "Run Chart",
         "D": "Pareto Chart"
       },
-      "correct": "C",
+      "correct": "B",
       "explanation": "Scatter Plot ใช้พล็อตคู่ตัวแปร (X, Y) เพื่อดูความสัมพันธ์เชิงบวก ลบ หรือไม่มีความสัมพันธ์",
       "questionEn": "An engineer wants to check whether **mold temperature (X)** is related to **diameter (Y)**. Which chart should be used?",
       "choicesEn": {
         "A": "Histogram",
-        "B": "Run Chart",
-        "C": "Scatter Plot",
+        "B": "Scatter Plot",
+        "C": "Run Chart",
         "D": "Pareto Chart"
       },
       "explanationEn": "Scatter Plot plots (X, Y) pairs to show positive, negative, or no correlation."
@@ -2121,21 +2121,21 @@
       "type": "MC",
       "question": "เมื่อ Scatter Plot แสดงค่าสหสัมพันธ์ $r = +0.95$ ข้อควรระวังสำคัญในการสรุปผลคือข้อใด",
       "choices": {
-        "A": "ต้องเป็นเหตุและผลกัน 100% เสมอ",
-        "B": "**Correlation ไม่เท่ากับ Causation** ต้องตรวจสอบกลไกทางวิศวกรรมหรือทดลองยืนยันก่อนสรุปว่าเป็นต้นเหตุ",
-        "C": "ค่า r ต้องติดลบเท่านั้นจึงจะมีความสัมพันธ์",
-        "D": "ข้อมูลต้องเป็น Attribute เท่านั้น"
+        "A": "Correlation ไม่เท่ากับ Causation ต้องพิสูจน์กลไกก่อนสรุป",
+        "B": "ยืนยันได้ 100% ทันทีว่าตัวแปร X เป็นสาเหตุโดยตรงของตัวแปร Y",
+        "C": "ค่าสหสัมพันธ์ต้องเป็นค่าติดลบเท่านั้นจึงจะสรุปความสัมพันธ์ได้",
+        "D": "ข้อมูลทั้งสองตัวแปรต้องเป็นข้อมูลแบบ Attribute จึงจะใช้ค่า r ได้"
       },
-      "correct": "B",
-      "explanation": "ตัวแปรสองตัวอาจเคลื่อนที่ตามกันเพราะตัวแปรที่สามแฝงอยู่ (Confounding Factor) จึงต้องพิสูจน์สาเหตุทางวิศวกรรม",
+      "correct": "A",
+      "explanation": "Correlation ไม่เท่ากับ Causation เพราะตัวแปรสองตัวอาจเคลื่อนที่ตามกันจากตัวแปรที่สามแฝงอยู่ (Confounding Factor) จึงต้องพิสูจน์กลไกทางวิศวกรรมหรือทดลองยืนยันก่อน",
       "questionEn": "When a Scatter Plot shows correlation $r = +0.95$, what is the key caution when drawing conclusions?",
       "choicesEn": {
-        "A": "They must be 100% cause and effect",
-        "B": "**Correlation does not equal Causation** — verify the engineering mechanism or run experiments before concluding cause",
-        "C": "r must be negative to show a relationship",
-        "D": "Data must be Attribute only"
+        "A": "Correlation is not Causation; verify the mechanism first",
+        "B": "Proves 100% immediately that variable X directly causes Y",
+        "C": "Correlation must be negative to confirm a real relationship",
+        "D": "Both variables must be Attribute data to validly calculate r"
       },
-      "explanationEn": "Two variables can move together due to a hidden third variable (Confounding Factor), so engineering proof is required."
+      "explanationEn": "Correlation does not equal Causation: two variables can move together due to a hidden third variable (Confounding Factor), so engineering mechanism verification or experiments are required."
     },
     {
       "id": "M1-Q059",
@@ -2145,21 +2145,21 @@
       "type": "MC",
       "question": "จุดอ่อนของ **Histogram** ที่ทำให้ต้องใช้ **Run Chart** คู่กันคือเรื่องใด",
       "choices": {
-        "A": "Histogram ไม่แสดงค่า Mean",
-        "B": "Histogram **ไม่แสดงลำดับเวลา (Time Order)** จึงไม่เห็นว่าค่ากำลังไหล (Drift) ช่วงบ่าย",
-        "C": "Histogram ใช้กับข้อมูล mm ไม่ได้",
-        "D": "Run Chart ใช้ดูเฉพาะข้อมูล Nominal"
+        "A": "Histogram ไม่สามารถใช้คำนวณหาค่าเฉลี่ยและส่วนเบี่ยงเบนมาตรฐานได้",
+        "B": "Histogram ไม่แสดงลำดับเวลา จึงไม่เห็นแนวโน้ม Drift ตามเวลา",
+        "C": "Histogram ไม่รองรับข้อมูลเชิงปริมาณแบบต่อเนื่องที่มีหน่วยเป็น mm",
+        "D": "Run Chart ใช้ได้เฉพาะข้อมูลหมวดหมู่จึงต้องใช้เสริมกับ Histogram"
       },
       "correct": "B",
-      "explanation": "Histogram รวมข้อมูลทุกเวลาเข้าด้วยกัน แต่ Run Chart พล็อตตามลำดับเวลาจริงทำให้เห็น Trend และ Shift ทันที",
+      "explanation": "Histogram รวมข้อมูลทุกเวลาเข้าด้วยกันจึงไม่แสดงลำดับเวลา (Time Order) ไม่เห็นการไหล (Drift) ช่วงบ่าย แต่ Run Chart พล็อตตามลำดับเวลาจริงทำให้เห็น Trend และ Shift ทันที",
       "questionEn": "What weakness of a **Histogram** makes it necessary to pair it with a **Run Chart**?",
       "choicesEn": {
-        "A": "Histogram does not show the Mean",
-        "B": "Histogram **does not show Time Order**, so it cannot reveal afternoon Drift",
-        "C": "Histogram cannot be used with mm data",
-        "D": "Run Chart only works for Nominal data"
+        "A": "Histogram cannot be used to compute the mean and standard deviation",
+        "B": "Histogram omits Time Order, so it hides process Drift over time",
+        "C": "Histogram does not support continuous numeric data measured in mm",
+        "D": "Run Chart only handles categorical data so it must pair with Histogram"
       },
-      "explanationEn": "Histogram pools all time periods together, whereas Run Chart plots in time order to reveal Trends and Shifts immediately."
+      "explanationEn": "Histogram pools all time periods together and omits Time Order, hiding afternoon Drift, whereas Run Chart plots in time order to reveal Trends and Shifts immediately."
     },
     {
       "id": "M1-Q060",
