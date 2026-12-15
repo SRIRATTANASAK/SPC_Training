@@ -1,39 +1,98 @@
 import { uiT } from '../../lib/uiI18n';
+import { useLang } from '../../lib/langContext';
 import React, { useMemo, useState } from 'react';
 import { progressStore } from '../../lib/storage';
 
+// Abramowitz & Stegun erf approximation for normal tail defect rate
+function erfApprox(x: number): number {
+  const sign = x < 0 ? -1 : 1;
+  const ax = Math.abs(x);
+  const t = 1 / (1 + 0.3275911 * ax);
+  const y =
+    1 -
+    (((((1.061405429 * t - 1.453152027) * t + 1.421413741) * t - 0.284496736) * t + 0.254829592) * t) *
+      Math.exp(-ax * ax);
+  return sign * y;
+}
+
+function normalCdf(x: number, mean: number, sd: number): number {
+  return 0.5 * (1 + erfApprox((x - mean) / (sd * Math.SQRT2)));
+}
+
 export const VariationExplorer4M1E: React.FC = () => {
-  const [shift, setShift] = useState<'Day' | 'Night'>('Day');
-  const [machine, setMachine] = useState<'MC-A' | 'MC-B'>('MC-A');
+  const lang = useLang();
+  const L = (th: string, en: string) => (lang === 'en' ? en : th);
+
   const [material, setMaterial] = useState<'Lot-1' | 'Lot-2'>('Lot-1');
+  const [machine, setMachine] = useState<'MC-A' | 'MC-B'>('MC-A');
+  const [method, setMethod] = useState<'Std' | 'NonStd'>('Std');
+  const [man, setMan] = useState<'Trained' | 'New'>('Trained');
+  const [measurement, setMeasurement] = useState<'Cal' | 'Drift'>('Cal');
+  const [environment, setEnvironment] = useState<'Day' | 'Hot'>('Day');
   const [changes, setChanges] = useState(0);
 
   const stats = useMemo(() => {
     let mean = 50.0;
     let sd = 0.015;
-    let defectRate = 1.0;
-    const causes: string[] = [];
-    if (machine === 'MC-B') {
-      mean += 0.04;
-      sd = 0.03;
-      defectRate += 3.5;
-      causes.push(uiT('Machine (MC-B): แกนหมุนสึกหรอ ทำให้ Mean เลื่อน +0.04 mm และ SD เพิ่มเท่าตัว'));
-    }
+    const causes: Array<{ th: string; en: string }> = [];
+
     if (material === 'Lot-2') {
-      sd += 0.015;
-      defectRate += 2.0;
-      causes.push(uiT('Material (Lot-2): ความแข็งวัตถุดิบไม่สม่ำเสมอ เพิ่ม SD +0.015 mm'));
+      sd += 0.012;
+      causes.push({
+        th: 'Material (วัตถุดิบ Lot-2): ความแข็งวัตถุดิบไม่สม่ำเสมอ เพิ่ม SD +0.012 mm',
+        en: 'Material (Lot-2): Inconsistent material hardness adds SD +0.012 mm',
+      });
     }
-    if (shift === 'Night') {
-      mean += 0.01;
-      defectRate += 0.8;
-      causes.push(uiT('Manpower/Environment (Night): อุณหภูมิและความล้าช่วงกะดึกขยับ Mean +0.01 mm'));
+    if (machine === 'MC-B') {
+      mean += 0.03;
+      sd += 0.015;
+      causes.push({
+        th: 'Machine (เครื่องจักร MC-B): มีดกลึง/แกนหมุนสึกหรอ ทำให้ Mean เลื่อน +0.030 mm และ SD เพิ่ม +0.015 mm',
+        en: 'Machine (MC-B): Tool/spindle wear shifts Mean +0.030 mm and adds SD +0.015 mm',
+      });
+    }
+    if (method === 'NonStd') {
+      mean += 0.012;
+      sd += 0.008;
+      causes.push({
+        th: 'Method (วิธีการทำงาน): ปรับ Feed/Speed ไม่ตรงมาตรฐาน ขยับ Mean +0.012 mm และเพิ่ม SD +0.008 mm',
+        en: 'Method (Non-Std): Off-standard Feed/Speed shifts Mean +0.012 mm and adds SD +0.008 mm',
+      });
+    }
+    if (man === 'New') {
+      sd += 0.01;
+      causes.push({
+        th: 'Man (พนักงาน): ความชำนาญในการจับยึดชิ้นงานยังไม่สม่ำเสมอ เพิ่ม SD +0.010 mm',
+        en: 'Man (New Operator): Inconsistent clamping technique adds SD +0.010 mm',
+      });
+    }
+    if (measurement === 'Drift') {
+      mean -= 0.015;
+      sd += 0.006;
+      causes.push({
+        th: 'Measurement (ระบบการวัด): เกจวัดขาดการสอบเทียบ เกิดค่า Bias −0.015 mm และเพิ่มความคลาดเคลื่อน +0.006 mm',
+        en: 'Measurement (Uncalibrated): Uncalibrated gage adds −0.015 mm bias and +0.006 mm error',
+      });
+    }
+    if (environment === 'Hot') {
+      mean += 0.015;
+      causes.push({
+        th: 'Environment (สภาพแวดล้อม): อุณหภูมิโรงงานสูงทำให้โลหะขยายตัว Mean เลื่อน +0.015 mm',
+        en: 'Environment (High Temp): Shop-floor heat expands metal, shifting Mean +0.015 mm',
+      });
     }
     if (causes.length === 0) {
-      causes.push(uiT('สภาวะมาตรฐาน (Baseline): Common Cause Variation ตามธรรมชาติ คุมอยู่กลาง Target'));
+      causes.push({
+        th: 'สภาวะมาตรฐาน (Baseline): ทั้ง 6 ปัจจัย 5M1E อยู่ในเกณฑ์ปกติ มีเพียงความแปรปรวนตามธรรมชาติอยู่กลาง Target',
+        en: 'Baseline: All 6 5M1E factors are at standard settings with only natural variation centered on Target',
+      });
     }
+
+    const pLow = normalCdf(49.95, mean, sd);
+    const pHigh = 1 - normalCdf(50.05, mean, sd);
+    const defectRate = Math.max(0, Math.min(100, (pLow + pHigh) * 100));
     return { mean, sd, defectRate, causes };
-  }, [shift, machine, material]);
+  }, [material, machine, method, man, measurement, environment]);
 
   const updateFactor = (fn: () => void) => {
     fn();
@@ -63,73 +122,100 @@ export const VariationExplorer4M1E: React.FC = () => {
     return pts.join(' ');
   }, [stats]);
 
+  const factors = [
+    {
+      key: 'material',
+      label: L('1. วัตถุดิบ (Material)', '1. Material'),
+      options: [
+        { id: 'Lot-1', active: material === 'Lot-1', text: L('Lot-1 ปกติ', 'Lot-1 Normal'), onSelect: () => updateFactor(() => setMaterial('Lot-1')) },
+        { id: 'Lot-2', active: material === 'Lot-2', text: L('Lot-2 แข็งต่างกัน', 'Lot-2 Hard'), onSelect: () => updateFactor(() => setMaterial('Lot-2')) },
+      ],
+    },
+    {
+      key: 'machine',
+      label: L('2. เครื่องจักร (Machine)', '2. Machine'),
+      options: [
+        { id: 'MC-A', active: machine === 'MC-A', text: L('MC-A ปกติ', 'MC-A New'), onSelect: () => updateFactor(() => setMachine('MC-A')) },
+        { id: 'MC-B', active: machine === 'MC-B', text: L('MC-B สึกหรอ', 'MC-B Worn'), onSelect: () => updateFactor(() => setMachine('MC-B')) },
+      ],
+    },
+    {
+      key: 'method',
+      label: L('3. วิธีการทำงาน (Method)', '3. Method'),
+      options: [
+        { id: 'Std', active: method === 'Std', text: L('ตามมาตรฐาน SOP', 'Standard SOP'), onSelect: () => updateFactor(() => setMethod('Std')) },
+        { id: 'NonStd', active: method === 'NonStd', text: L('ปรับ Feed/Speed เอง', 'Off-Std Feed'), onSelect: () => updateFactor(() => setMethod('NonStd')) },
+      ],
+    },
+    {
+      key: 'man',
+      label: L('4. พนักงาน (Man)', '4. Man'),
+      options: [
+        { id: 'Trained', active: man === 'Trained', text: L('ชำนาญงาน', 'Trained'), onSelect: () => updateFactor(() => setMan('Trained')) },
+        { id: 'New', active: man === 'New', text: L('พนักงานใหม่', 'New Operator'), onSelect: () => updateFactor(() => setMan('New')) },
+      ],
+    },
+    {
+      key: 'measurement',
+      label: L('5. ระบบการวัด (Measurement)', '5. Measurement'),
+      options: [
+        { id: 'Cal', active: measurement === 'Cal', text: L('สอบเทียบแล้ว', 'Calibrated'), onSelect: () => updateFactor(() => setMeasurement('Cal')) },
+        { id: 'Drift', active: measurement === 'Drift', text: L('เกจเพี้ยน (Bias)', 'Drifted Gage'), onSelect: () => updateFactor(() => setMeasurement('Drift')) },
+      ],
+    },
+    {
+      key: 'environment',
+      label: L('6. สภาพแวดล้อม (Environment)', '6. Environment'),
+      options: [
+        { id: 'Day', active: environment === 'Day', text: L('อุณหภูมิคงที่ 25°C', 'Controlled 25°C'), onSelect: () => updateFactor(() => setEnvironment('Day')) },
+        { id: 'Hot', active: environment === 'Hot', text: L('ร้อน/เปลี่ยนกะ 35°C', 'Hot Shift 35°C'), onSelect: () => updateFactor(() => setEnvironment('Hot')) },
+      ],
+    },
+  ];
+
   return (
-    <div className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
-      <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
-        <div>
-          <h3 className="text-lg font-bold text-slate-900">4M1E Variation Explorer</h3>
+    <div className="rounded-xl border border-slate-200 bg-white p-3 shadow-sm">
+      <div className="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+        <div className="flex flex-wrap items-center gap-2">
+          <h3 className="text-base sm:text-lg font-bold text-slate-900">
+            {L('5M1E Variation Explorer (จำลองผลกระทบ 6 ปัจจัยต่ออัตราของเสีย)', '5M1E Variation Explorer (6-Factor Impact on Defect Rate)')}
+          </h3>
+          <span className="rounded bg-amber-100 border border-amber-200 px-2 py-0.5 text-[11px] font-semibold text-amber-800 whitespace-nowrap">
+            {L('ตัวเลขสมมติเพื่อการสอน', 'Illustrative teaching data')}
+          </span>
         </div>
         <span className="rounded-full bg-slate-100 px-3 py-1 text-xs font-semibold text-slate-700">
           {uiT('ทดลองเปลี่ยนปัจจัย: {0}/2', changes)}{changes >= 2 ? uiT(' ✓ ผ่านเกณฑ์ (+5 pts)') : ''}
         </span>
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-3 mb-5">
-        <div className="rounded-lg bg-slate-50 p-3 border border-slate-200">
-          <div className="text-xs font-bold text-slate-600 mb-2">Shift (Manpower / Env)</div>
-          <div className="flex gap-2">
-            {(['Day', 'Night'] as const).map((s) => (
-              <button
-                key={s}
-                type="button"
-                onClick={() => updateFactor(() => setShift(s))}
-                className={`flex-1 rounded-md py-1.5 text-xs font-bold ${
-                  shift === s ? 'bg-sky-700 text-white' : 'bg-white border border-slate-300 text-slate-700'
-                }`}
-              >
-                {s}
-              </button>
-            ))}
+      <div className="grid grid-cols-2 md:grid-cols-3 gap-2 mb-3">
+        {factors.map((f) => (
+          <div key={f.key} className="rounded-lg bg-slate-50 p-2 border border-slate-200">
+            <div className="text-[11px] font-bold text-slate-700 mb-1">{f.label}</div>
+            <div className="flex gap-1.5">
+              {f.options.map((opt) => (
+                <button
+                  key={opt.id}
+                  type="button"
+                  aria-pressed={opt.active}
+                  onClick={opt.onSelect}
+                  className={`flex-1 rounded-md px-1.5 py-1 text-[11px] font-bold transition cursor-pointer ${
+                    opt.active
+                      ? 'bg-sky-700 text-white shadow-2xs'
+                      : 'bg-white border border-slate-300 text-slate-700 hover:bg-slate-100'
+                  }`}
+                >
+                  {opt.text}
+                </button>
+              ))}
+            </div>
           </div>
-        </div>
-        <div className="rounded-lg bg-slate-50 p-3 border border-slate-200">
-          <div className="text-xs font-bold text-slate-600 mb-2">Machine</div>
-          <div className="flex gap-2">
-            {(['MC-A', 'MC-B'] as const).map((m) => (
-              <button
-                key={m}
-                type="button"
-                onClick={() => updateFactor(() => setMachine(m))}
-                className={`flex-1 rounded-md py-1.5 text-xs font-bold ${
-                  machine === m ? 'bg-sky-700 text-white' : 'bg-white border border-slate-300 text-slate-700'
-                }`}
-              >
-                {m === 'MC-A' ? 'MC-A (New)' : 'MC-B (Worn)'}
-              </button>
-            ))}
-          </div>
-        </div>
-        <div className="rounded-lg bg-slate-50 p-3 border border-slate-200">
-          <div className="text-xs font-bold text-slate-600 mb-2">Material</div>
-          <div className="flex gap-2">
-            {(['Lot-1', 'Lot-2'] as const).map((l) => (
-              <button
-                key={l}
-                type="button"
-                onClick={() => updateFactor(() => setMaterial(l))}
-                className={`flex-1 rounded-md py-1.5 text-xs font-bold ${
-                  material === l ? 'bg-sky-700 text-white' : 'bg-white border border-slate-300 text-slate-700'
-                }`}
-              >
-                {l === 'Lot-1' ? 'Lot-1 (Normal)' : 'Lot-2 (Hard)'}
-              </button>
-            ))}
-          </div>
-        </div>
+        ))}
       </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 items-center">
-        <svg viewBox="0 0 480 165" className="w-full rounded-lg border border-slate-200 bg-slate-50">
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-3 items-center">
+        <svg viewBox="0 0 480 165" className="w-full max-h-[195px] rounded-lg border border-slate-200 bg-slate-50">
           <line x1="20" y1="140" x2="460" y2="140" stroke="#94a3b8" strokeWidth="1.5" />
           {/* LSL=49.95, Target=50.00, USL=50.05 */}
           <line x1="130" y1="15" x2="130" y2="140" stroke="#dc2626" strokeWidth="1.5" strokeDasharray="4 3" />
@@ -141,30 +227,30 @@ export const VariationExplorer4M1E: React.FC = () => {
           <path d={pathD} fill="none" stroke="#1e40af" strokeWidth="3" />
         </svg>
 
-        <div className="space-y-3">
+        <div className="space-y-2">
           <div className="grid grid-cols-3 gap-2 text-center">
-            <div className="rounded-lg bg-sky-50 p-2.5 border border-sky-200">
+            <div className="rounded-lg bg-sky-50 p-2 border border-sky-200">
               <div className="text-[11px] text-slate-600">Mean</div>
-              <div className="text-base font-bold text-slate-900">{stats.mean.toFixed(3)} mm</div>
+              <div className="text-sm sm:text-base font-bold text-slate-900">{stats.mean.toFixed(3)} mm</div>
             </div>
-            <div className="rounded-lg bg-sky-50 p-2.5 border border-sky-200">
+            <div className="rounded-lg bg-sky-50 p-2 border border-sky-200">
               <div className="text-[11px] text-slate-600">SD (σ)</div>
-              <div className="text-base font-bold text-slate-900">{stats.sd.toFixed(3)} mm</div>
+              <div className="text-sm sm:text-base font-bold text-slate-900">{stats.sd.toFixed(3)} mm</div>
             </div>
             <div
-              className={`rounded-lg p-2.5 border ${
+              className={`rounded-lg p-2 border ${
                 stats.defectRate > 3 ? 'bg-rose-50 border-rose-300' : 'bg-emerald-50 border-emerald-200'
               }`}
             >
-              <div className="text-[11px] text-slate-600">Defect Rate</div>
-              <div className={`text-base font-bold ${stats.defectRate > 3 ? 'text-rose-700' : 'text-emerald-700'}`}>
+              <div className="text-[11px] text-slate-600">{L('อัตราของเสีย', 'Defect Rate')}</div>
+              <div className={`text-sm sm:text-base font-bold ${stats.defectRate > 3 ? 'text-rose-700' : 'text-emerald-700'}`}>
                 {stats.defectRate.toFixed(1)}%
               </div>
             </div>
           </div>
-          <ul className="space-y-1.5 text-xs text-slate-700 bg-slate-50 rounded-lg p-3 border border-slate-200">
+          <ul className="space-y-1 text-xs text-slate-700 bg-slate-50 rounded-lg p-2 border border-slate-200 max-h-[120px] overflow-y-auto">
             {stats.causes.map((c, idx) => (
-              <li key={idx}>• {c}</li>
+              <li key={idx}>• {L(c.th, c.en)}</li>
             ))}
           </ul>
         </div>
