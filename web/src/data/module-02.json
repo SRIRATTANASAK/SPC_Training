@@ -74,7 +74,7 @@
         "duration": "54 sec",
         "displayScriptTh": "ยินดีต้อนรับเข้าสู่ Module ที่ 2 ความน่าจะเป็นและการแจกแจง ใน Module ที่ 1 เรารู้แล้วว่า ทุกกระบวนการมีความแปรปรวน, คำถามสำคัญต่อไปของวิศวกรคือ ความแปรปรวนนั้นบอกโอกาสเกิดของเสีย หรือ Probability ได้อย่างไร? และทำไมทฤษฎีสถิติจึงเป็นหัวใจของ SPC, ในบทเรียนนี้ คุณจะได้เรียนรู้ 4 หัวข้อสำคัญ, หนึ่ง แยกแยะ Common Cause ออกจาก Special Cause Variation, สอง คำนวณความน่าจะเป็นพื้นฐาน, First Pass Yield หรือ FPY และแยก Population ออกจาก Sample, สาม เลือกใช้และคำนวณการแจกแจง Normal, Binomial และ Poisson ให้ตรงกับงานโรงงาน, และสี่ Central Limit Theorem หรือ CLT หัวใจสำคัญที่ทำให้ Control Chart ใช้งานได้จริง",
         "ttsCleanTh": "ยินดีต้อนรับเข้าสู่ โมดูลที่ 2 ความน่าจะเป็นและการแจกแจง, ใน โมดูลที่ 1 เรารู้แล้วว่า ทุกกระบวนการมีความแปรปรวน, คำถามสำคัญต่อไปของวิศวกรคือ ความแปรปรวนนั้นบอกโอกาสเกิดของเสีย หรือ โพรบาบิลิตี้ ได้อย่างไร, และทำไมทฤษฎีสถิติจึงเป็นหัวใจของ เอสพีซี, ในบทเรียนนี้ คุณจะได้เรียนรู้ 4 หัวข้อสำคัญ, หนึ่ง แยกแยะ คอมม่อน คอส ออกจาก สเปเชียล คอส แวริเอชั่น, สอง คำนวณความน่าจะเป็นพื้นฐาน, เฟิร์ส พาส ยีลด์ หรือ เอฟพีวาย และแยก ป๊อปปูเลชั่น ออกจาก แซมเปิล, สาม เลือกใช้และคำนวณการแจกแจง นอร์มอล, ไบโนเมียล และ ปัวส์ซง ให้ตรงกับงานโรงงาน, และสี่ เซ็นทรัล ลิมิต เธียอเร็ม หรือ ซีแอลที หัวใจสำคัญที่ทำให้ คอนโทรล ชาร์ท ใช้งานได้จริง",
-        "enReference": "Welcome to Module 2: Probability and Distribution. In Module 1, we learned that every process has variation. The crucial engineering question is: how does variation translate into defect probability, and why is statistical theory the core of SPC? In this module, you will master four key areas: distinguishing Common Cause from Special Cause Variation, calculating basic probability, First Pass Yield (FPY), and distinguishing Population from Sample, selecting and calculating Normal, Binomial, and Poisson distributions, and understanding the Central Limit Theorem (CLT) that makes SPC control charts work in practice."
+        "enReference": "Welcome to Module 2: Probability and Distribution. In Module 1, we learned that every process has variation. The next crucial question for engineers is: how does that variation tell us the probability of defects, and why is statistical theory the heart of SPC? In this module, you will learn 4 key topics: first, distinguishing Common Cause from Special Cause Variation; second, calculating basic probability, First Pass Yield (FPY), and distinguishing Population from Sample; third, selecting and calculating Normal, Binomial, and Poisson distributions for factory work; and fourth, the Central Limit Theorem (CLT), the core foundation that makes Control Charts work in practice."
       },
       "prevScreenId": null,
       "nextScreenId": "M2L1-S02"
@@ -98,7 +98,7 @@
         "duration": "70 sec",
         "displayScriptTh": "บนหน้าจอเปรียบเทียบความแปรปรวน 2 ประเภทที่วิศวกรต้องแยกให้ออกขาด แบบแรกคือ Common Cause Variation หรือเสียงรบกวนปกติของระบบ เกิดจากปัจจัยเล็กๆ น้อยๆ นับไม่ถ้วนที่แฝงอยู่ในเครื่องจักร วัตถุดิบ และสภาพแวดล้อมตามธรรมชาติ กราฟจะแกว่งสม่ำเสมอ คาดเดาได้ เรียกว่ากระบวนการมีเสถียรภาพ หรือ Stable หากต้องการลดความแปรปรวนนี้ ต้องแก้ที่การปรับปรุงระบบโดยวิศวกร ไม่ใช่ให้ช่างไปคอยหมุนปรับเครื่องหน้างาน แบบที่สองคือ Special Cause Variation หรือความแปรปรวนจากสาเหตุพิเศษ เปรียบเสมือนสัญญาณเตือนภัย เช่น มีดกลึงบิ่น จิ๊กหลวม หรือวัตถุดิบผิดสเปก กราฟจะกระโดดหรือมีแนวโน้มไหลชัดเจน กระบวนการจะไม่เสถียร หรือ Unstable ต้องรีบสืบหาสาเหตุตาม Out-of-Control Action Plan และข้อควรระวังสำคัญคือ หลุมพราง Tampering หากระบบมีเพียง Common Cause แต่เราเข้าใจผิดไปปรับเครื่องหน้างานมั่วๆ อาจทำให้ความแปรปรวนเพิ่มได้ถึง 2 เท่า คือแกว่งกว้างขึ้นราว 1.4 เท่า",
         "ttsCleanTh": "บนหน้าจอเปรียบเทียบความแปรปรวน 2 ประเภทที่วิศวกรต้องแยกให้ออกขาด, แบบแรกคือ คอมม่อน คอส แวริเอชั่น หรือเสียงรบกวนปะกะติของระบบ, เกิดจากปัจจัยเล็กๆ น้อยๆ นับไม่ถ้วนที่แฝงอยู่ในเครื่องจักร วัตถุดิบ และสภาพแวดล้อมตามธรรมชาติ, กราฟจะแกว่งสม่ำเสมอ คาดเดาได้ เรียกว่ากระบวนการมีเสถียรภาพ หรือ สเตเบิล, หากต้องการลดความแปรปรวนนี้ ต้องแก้ที่การปรับปรุงระบบโดยวิศวกร ไม่ใช่ให้ช่างไปคอยหมุนปรับเครื่องหน้างาน, แบบที่สองคือ สเปเชียล คอส แวริเอชั่น หรือความแปรปรวนจากสาเหตุพิเศษ, เปรียบเสมือนสัญญาณเตือนภัย เช่น มีดกลึงบิ่น จิ๊กหลวม หรือวัตถุดิบผิดสเปก, กราฟจะกระโดดหรือมีแนวโน้มไหลชัดเจน กระบวนการจะไม่เสถียร หรือ อันสเตเบิล ต้องรีบสืบหาสาเหตุตาม เอาต์ ออฟ คอนโทรล แอคชั่น แพลน, และข้อควรระวังสำคัญคือ หลุมพราง แทมเปอริ่ง, หากระบบมีเพียง คอมม่อน คอส แต่เราเข้าใจผิดไปปรับเครื่องหน้างานมั่วๆ อาจทำให้ความแปรปรวนเพิ่มได้ถึง 2 เท่า คือแกว่งกว้างขึ้นราว 1.4 เท่า",
-        "enReference": "On screen, we contrast the two types of variation every engineer must distinguish. First is Common Cause Variation, the background noise inherent to the system from countless minor natural factors in machines and materials. It behaves predictably within stable bounds; reducing it requires fundamental system redesign by engineers, not machine tweaking by operators. Second is Special Cause Variation, an unexpected signal such as a chipped cutting tool, loose fixture, or off-spec material. It causes unpredictable spikes or shifts, making the process unstable and demanding immediate root-cause investigation per reaction plans. Crucially, beware the Tampering trap: making ad-hoc adjustments to a process that only exhibits common cause variation can double total variance, widening dispersion by 1.4 times."
+        "enReference": "On screen, we compare the 2 types of variation every engineer must clearly distinguish. First is Common Cause Variation, the normal background noise of the system, caused by countless minor factors inherent in machines, materials, and the natural environment. The chart fluctuates consistently and predictably, meaning the process is Stable. To reduce this variation, engineers must improve the system rather than having operators tweak machines on the shop floor. Second is Special Cause Variation, which acts like an alarm signal—such as a chipped cutting tool, a loose jig, or off-spec material. The chart jumps or shows a clear drift, making the process Unstable and requiring immediate root-cause investigation under the Out-of-Control Action Plan. Crucially, beware the Tampering trap: if a system has only Common Cause variation and we mistakenly make ad-hoc machine adjustments on the shop floor, we can increase variance up to 2 times, widening the spread by roughly 1.4 times."
       },
       "prevScreenId": "M2L1-S01",
       "nextScreenId": "M2L1-S04"
@@ -123,7 +123,7 @@
         "duration": "19 sec",
         "displayScriptTh": "ลองทดสอบแยกสถานการณ์หน้างาน 8 ข้อด้านบนว่าเป็น Common หรือ Special Cause แล้วลองกดปล่อยลูกแก้วใน Deming Funnel ด้านล่างเทียบกันระหว่างแบบไม่ปรับมั่ว กับแบบปรับชดเชยทุกครั้งที่ลูกแก้วพลาดเป้า จะเห็นผลของ Tampering ชัดเจนเลย",
         "ttsCleanTh": "ลองทดสอบแยกสถานการณ์หน้างาน 8 ข้อด้านบนว่าเป็น คอมม่อน หรือ สเปเชียล คอส, แล้วลองกดปล่อยลูกแก้วใน เดมมิ่ง ฟันเนล ด้านล่างเทียบกันระหว่างแบบไม่ปรับมั่ว กับแบบปรับชดเชยทุกครั้งที่ลูกแก้วพลาดเป้า จะเห็นผลของ แทมเปอริ่ง ชัดเจนเลย",
-        "enReference": "Classify the eight shop-floor scenarios, then run the Deming Funnel simulation to compare leaving a stable process alone versus over-adjusting every sample."
+        "enReference": "Try classifying the 8 shop-floor scenarios above as Common or Special Cause, then try dropping marbles in the Deming Funnel below to compare not over-adjusting against compensating every time a marble misses the target—you will clearly see the effect of Tampering."
       },
       "prevScreenId": "M2L1-S02",
       "nextScreenId": "M2L1-S05"
@@ -144,7 +144,7 @@
         "duration": "7 sec",
         "displayScriptTh": "ทบทวนความเข้าใจบทที่ 1 ด้วยคำถาม 2 ข้อเกี่ยวกับ Common Cause, Special Cause และ Tampering",
         "ttsCleanTh": "ทบทวนความเข้าใจบทที่ 1 ด้วยคำถาม 2 ข้อเกี่ยวกับ คอมม่อน คอส สเปเชียล คอส และ แทมเปอริ่ง",
-        "enReference": "Complete these two check questions on common cause, special cause, and tampering."
+        "enReference": "Review your understanding of Lesson 1 with 2 questions on Common Cause, Special Cause, and Tampering."
       },
       "prevScreenId": "M2L1-S04",
       "nextScreenId": "M2L2-S01"
@@ -165,9 +165,9 @@
         "audioId": "AUD-M2L2-S01",
         "audioFile": "/audio/module-02/AUD-M2L2-S01.mp3",
         "duration": "47 sec",
-        "displayScriptTh": "ในงานวิศวกรรม ความน่าจะเป็น หรือ Probability คือตัวเลขตั้งแต่ 0 ถึง 1 ที่บอกโอกาสเกิดเหตุการณ์ที่เราสนใจ เช่น โอกาสที่ชิ้นงานที่ผลิตออกมาจะผ่านเกณฑ์สเปก และตัวชี้วัดสำคัญของโรงงานคือ First Pass Yield หรือ FPY ซึ่งหมายถึง สัดส่วนของชิ้นงานที่ผ่านกระบวนการผลิตตั้งแต่ขั้นตอนแรกจนถึงขั้นตอนสุดท้ายได้อย่างสมบูรณ์ โดยไม่ต้องซ่อม แก้งาน หรือทิ้งเป็นเศษชิ้นงานเลย ตัวอย่างเช่น 3 สถานีที่เป็นอิสระกัน สถานีละ 95% จะได้ FPY รวมเพียง 85.74% ใน Interactive Simulator ด้านขวา จากกำลังการผลิต 10,000 ชิ้น ค่าเริ่มต้นนี้มีชิ้นที่ไม่ผ่านตั้งแต่ครั้งแรกราว 1,426 ชิ้น ลองเลื่อนปรับ Yield เป็น 98% หรือ 99% จะเห็นว่ายังเหลือหลายร้อยชิ้น",
-        "ttsCleanTh": "ในงานวิศวกรรม ความน่าจะเป็น หรือ โพรบาบิลิตี้ คือตัวเลขตั้งแต่ 0 ถึง 1 ที่บอกโอกาสเกิดเหตุการณ์ที่เราสนใจ, เช่น โอกาสที่ชิ้นงานที่ผลิตออกมาจะผ่านเกณฑ์สเปก, และตัวชี้วัดสำคัญของโรงงานคือ เฟิร์ส พาส ยีลด์ หรือ เอฟพีวาย, ซึ่งหมายถึง สัดส่วนของชิ้นงานที่ผ่านกระบวนการผลิตตั้งแต่ขั้นตอนแรกจนถึงขั้นตอนสุดท้ายได้อย่างสมบูรณ์ โดยไม่ต้องซ่อม แก้งาน หรือทิ้งเป็นเศษชิ้นงานเลย, ตัวอย่างเช่น 3 สถานีที่เป็นอิสระกัน สถานีละ 95 เปอร์เซ็นต์ จะได้ เอฟพีวาย รวมเพียง 85.74 เปอร์เซ็นต์, ใน อินเตอร์แอคทีฟ ซิมูเลเตอร์ ด้านขวา จากกำลังการผลิต 10,000 ชิ้น ค่าเริ่มต้นนี้มีชิ้นที่ไม่ผ่านตั้งแต่ครั้งแรกราว 1,426 ชิ้น ลองเลื่อนปรับ ยีลด์ เป็น 98 เปอร์เซ็นต์ หรือ 99 เปอร์เซ็นต์ จะเห็นว่ายังเหลือหลายร้อยชิ้น",
-        "enReference": "In engineering, probability is a value between 0 and 1 indicating the likelihood of an outcome, such as a manufactured part meeting specifications. A vital factory metric is First Pass Yield (FPY), the proportion of units that pass every sequential process step on the first attempt without rework or scrap. For example, three independent stations each operating at 95% yield result in a line FPY of only 85.74%. In the interactive simulator on the right, across a 10,000-unit lot, this default setting yields approximately 1,426 non-conforming units. Even when adjusting individual station yields to 98% or 99%, several hundred defects inevitably remain."
+        "displayScriptTh": "ในงานวิศวกรรม ความน่าจะเป็น หรือ Probability คือตัวเลขตั้งแต่ 0 ถึง 1 ที่บอกโอกาสเกิดเหตุการณ์ที่เราสนใจ เช่น โอกาสที่ชิ้นงานที่ผลิตออกมาจะผ่านเกณฑ์สเปก และตัวชี้วัดสำคัญของโรงงานคือ First Pass Yield หรือ FPY ซึ่งหมายถึง สัดส่วนของชิ้นงานที่ผ่านกระบวนการผลิตตั้งแต่ขั้นตอนแรกจนถึงขั้นตอนสุดท้ายได้อย่างสมบูรณ์ โดยไม่ต้องซ่อม แก้งาน หรือทิ้งเป็นเศษชิ้นงานเลย ตัวอย่างเช่น 3 สถานีที่เป็นอิสระกัน สถานีละ 95% จะได้ FPY รวมเพียง 85.74% ใน Interactive Simulator ด้านล่าง จากกำลังการผลิต 10,000 ชิ้น ค่าเริ่มต้นนี้มีชิ้นที่ไม่ผ่านตั้งแต่ครั้งแรกราว 1,426 ชิ้น ลองเลื่อนปรับ Yield เป็น 98% หรือ 99% จะเห็นว่ายังเหลือหลายร้อยชิ้น",
+        "ttsCleanTh": "ในงานวิศวกรรม ความน่าจะเป็น หรือ โพรบาบิลิตี้ คือตัวเลขตั้งแต่ 0 ถึง 1 ที่บอกโอกาสเกิดเหตุการณ์ที่เราสนใจ, เช่น โอกาสที่ชิ้นงานที่ผลิตออกมาจะผ่านเกณฑ์สเปก, และตัวชี้วัดสำคัญของโรงงานคือ เฟิร์ส พาส ยีลด์ หรือ เอฟพีวาย, ซึ่งหมายถึง สัดส่วนของชิ้นงานที่ผ่านกระบวนการผลิตตั้งแต่ขั้นตอนแรกจนถึงขั้นตอนสุดท้ายได้อย่างสมบูรณ์ โดยไม่ต้องซ่อม แก้งาน หรือทิ้งเป็นเศษชิ้นงานเลย, ตัวอย่างเช่น 3 สถานีที่เป็นอิสระกัน สถานีละ 95 เปอร์เซ็นต์ จะได้ เอฟพีวาย รวมเพียง 85.74 เปอร์เซ็นต์, ใน อินเตอร์แอคทีฟ ซิมูเลเตอร์ ด้านล่าง จากกำลังการผลิต 10,000 ชิ้น ค่าเริ่มต้นนี้มีชิ้นที่ไม่ผ่านตั้งแต่ครั้งแรกราว 1,426 ชิ้น ลองเลื่อนปรับ ยีลด์ เป็น 98 เปอร์เซ็นต์ หรือ 99 เปอร์เซ็นต์ จะเห็นว่ายังเหลือหลายร้อยชิ้น",
+        "enReference": "In engineering, probability is a number from 0 to 1 that indicates the likelihood of an event of interest, such as a manufactured part meeting specifications. A key factory metric is First Pass Yield (FPY), which means the proportion of parts that pass through the production process from the first step to the final step completely, without any repair, rework, or scrap. For example, 3 independent stations at 95% each give a total FPY of only 85.74%. In the Interactive Simulator below, out of a production volume of 10,000 parts, this default setting leaves about 1,426 parts failing on the first pass. Try sliding the Yield to 98% or 99%, and you will see that several hundred parts still remain."
       },
       "prevScreenId": "M2L1-S05",
       "nextScreenId": "M2L2-S02"
@@ -190,7 +190,7 @@
         "duration": "23 sec",
         "displayScriptTh": "ในโรงงาน หลายเหตุการณ์ไม่เป็นอิสระต่อกัน เช่น โอกาสเกิดของเสียอาจพุ่งสูงขึ้นเฉพาะเมื่อผลิตบนเครื่องจักรเก่า นอกจากนี้ ความน่าจะเป็นยังทำให้เรารู้จักความเสี่ยง 2 ฝั่งของการตรวจ คือ False Alarm หรือเตือนผิดพลาด กับ Escape Risk ที่ของเสียหลุดรอดไปหาลูกค้า",
         "ttsCleanTh": "ในโรงงาน หลายเหตุการณ์ไม่เป็นอิสระต่อกัน เช่น โอกาสเกิดของเสียอาจพุ่งสูงขึ้นเฉพาะเมื่อผลิตบนเครื่องจักรเก่า, นอกจากนี้ ความน่าจะเป็นยังทำให้เรารู้จักความเสี่ยง 2 ฝั่งของการตรวจ คือ ฟอลส์ อลาร์ม หรือเตือนผิดพลาด กับ เอสเคป ริสก์ ที่ของเสียหลุดรอดไปหาลูกค้า",
-        "enReference": "Conditional probability captures dependencies like machine-specific defect rates and introduces the two inspection risks: false alarms and customer escapes."
+        "enReference": "In a factory, many events are not independent—for example, the probability of defects may spike specifically when producing on an older machine. In addition, probability introduces us to the 2 sides of inspection risk: False Alarm, or a false alert, and Escape Risk, where defective parts slip through to the customer."
       },
       "prevScreenId": "M2L2-S01",
       "nextScreenId": "M2L2-S03"
@@ -237,7 +237,7 @@
         "duration": "23 sec",
         "displayScriptTh": "เมื่อเราสุ่มตัวอย่าง จึงต้องแยกสัญลักษณ์ให้ออก Population หรือประชากรทั้งหมด ใช้ตัวอักษรกรีกคือ มิว ($\\mu$) และ ซิกม่า ($\\sigma$) ส่วน Sample หรือกลุ่มตัวอย่าง ที่เราสุ่มมาวัด ใช้ เอ็กซ์บาร์ ($\\bar{x}$) และ เอส ($s$) จำไว้ว่าความคลาดเคลื่อนจากการสุ่มลดได้ด้วยการเพิ่มขนาดตัวอย่าง แต่ถ้าสุ่มแบบลำเอียง เช่น หยิบแต่ชิ้นบนสุด เพิ่มตัวอย่างกี่ชิ้นก็ยังเพี้ยนเหมือนเดิม!",
         "ttsCleanTh": "เมื่อเราสุ่มตัวอย่าง จึงต้องแยกสัญลักษณ์ให้ออก, ประชากรทั้งหมด หรือ ป๊อปปูเลชั่น ใช้ตัวอักษรกรีกคือ มิว และ ซิกม่า, ส่วนกลุ่มตัวอย่าง หรือ แซมเปิล ที่เราสุ่มมาวัด ใช้ เอ็กซ์บาร์ และ เอส, จำไว้ว่าความคลาดเคลื่อนจากการสุ่มลดได้ด้วยการเพิ่มขนาดตัวอย่าง แต่ถ้าสุ่มแบบลำเอียง เช่น หยิบแต่ชิ้นบนสุด เพิ่มตัวอย่างกี่ชิ้นก็ยังเพี้ยนเหมือนเดิม",
-        "enReference": "Distinguish population parameters mu and sigma from sample statistics x-bar and s. Increasing sample size reduces random sampling error, whereas biased sampling requires fixing the sampling method."
+        "enReference": "When we draw a sample, we must clearly distinguish the symbols. Population, or the entire population, uses Greek letters: mu (μ) and sigma (σ). Sample, the subset we randomly measure, uses x-bar (x̄) and s. Remember that sampling error can be reduced by increasing the sample size, but if sampling is biased—such as picking only the top parts—no matter how many more samples you add, the result will still be skewed."
       },
       "prevScreenId": "M2L2-S03",
       "nextScreenId": "M2L2-S05",
@@ -259,9 +259,9 @@
         "audioId": "AUD-M2L2-S05",
         "audioFile": "/audio/module-02/AUD-M2L2-S05.mp3",
         "duration": "13 sec",
-        "displayScriptTh": "ลองปรับ Yield ของแต่ละสถานีในตัวคำนวณ FPY ด้านบน จากนั้นลองกดสุ่มตัวอย่างขนาด 5, 20, และ 50 ชิ้นจากประชากร 1,000 ชิ้น แล้วดูว่าค่าเฉลี่ยตัวอย่างเข้าใกล้ค่าจริงแค่ไหน",
-        "ttsCleanTh": "ลองปรับ ยีลด์ ของแต่ละสถานีในตัวคำนวณ เอฟพีวาย ด้านบน จากนั้นลองกดสุ่มตัวอย่างขนาด 5, 20, และ 50 ชิ้นจากประชากร 1,000 ชิ้น แล้วดูว่าค่าเฉลี่ยตัวอย่างเข้าใกล้ค่าจริงแค่ไหน",
-        "enReference": "Experiment with station yields in the FPY calculator, then draw random samples of 5, 20, and 50 parts to observe sampling error shrink."
+        "displayScriptTh": "ลองปรับ Yield ของแต่ละสถานีในตัวคำนวณ FPY ด้านซ้าย จากนั้นลองกดสุ่มตัวอย่างขนาด 5, 20, และ 50 ชิ้นจากประชากร 1,000 ชิ้น แล้วดูว่าค่าเฉลี่ยตัวอย่างเข้าใกล้ค่าจริงแค่ไหน",
+        "ttsCleanTh": "ลองปรับ ยีลด์ ของแต่ละสถานีในตัวคำนวณ เอฟพีวาย ด้านซ้าย จากนั้นลองกดสุ่มตัวอย่างขนาด 5, 20, และ 50 ชิ้นจากประชากร 1,000 ชิ้น แล้วดูว่าค่าเฉลี่ยตัวอย่างเข้าใกล้ค่าจริงแค่ไหน",
+        "enReference": "Try adjusting the Yield of each station in the FPY calculator on the left, then try drawing samples of size 5, 20, and 50 parts from a population of 1,000 parts and see how close the sample mean gets to the true value."
       },
       "prevScreenId": "M2L2-S04",
       "nextScreenId": "M2L2-S06"
@@ -282,7 +282,7 @@
         "duration": "7 sec",
         "displayScriptTh": "เช็คความเข้าใจเรื่องความน่าจะเป็น FPY และ Population vs Sample ด้วยคำถาม 2 ข้อ",
         "ttsCleanTh": "เช็คความเข้าใจเรื่องความน่าจะเป็น เอฟพีวาย และ ป๊อปปูเลชั่น กับ แซมเปิล ด้วยคำถาม 2 ข้อ",
-        "enReference": "Answer these two check questions on FPY and population versus sample concepts."
+        "enReference": "Check your understanding of probability, FPY, and Population vs Sample with 2 questions."
       },
       "prevScreenId": "M2L2-S05",
       "nextScreenId": "M2L3-S01"
@@ -305,7 +305,7 @@
         "duration": "53 sec",
         "displayScriptTh": "ในโรงงาน ข้อมูลแต่ละชนิดมีพฤติกรรมการแจกแจงที่แตกต่างกัน เราจึงต้องเลือกใช้ Distribution ให้ถูกต้องตาม Roadmap นี้: หนึ่ง Variable Data หรือข้อมูลแบบต่อเนื่อง เช่น ค่าขนาดเส้นผ่านศูนย์กลาง น้ำหนัก หรือแรงบิด มักเริ่มพิจารณา Normal Distribution โดยต้องตรวจ Normality ก่อน ซึ่งจะเชื่อมต่อไปยัง Xbar-R, Xbar-S และ I-MR Chart ใน Module 6 สอง Attribute Data แบบนับชิ้นงานเสีย เช่น จำนวนชิ้นที่เสีย หรือ Defective จากกลุ่มตัวอย่าง n ชิ้น เราใช้ Binomial Distribution ซึ่งจะเชื่อมต่อไปยัง P Chart และ NP Chart และสาม Attribute Data แบบนับจำนวนจุดตำหนิ หรือ Defects เช่น รอยขีดข่วนหรือตามดต่อชิ้นงาน เราใช้ Poisson Distribution ซึ่งจะเชื่อมต่อไปยัง C Chart และ U Chart",
         "ttsCleanTh": "ในโรงงาน ข้อมูลแต่ละชนิดมีพฤติกรรมการแจกแจงที่แตกต่างกัน, เราจึงต้องเลือกใช้ ดิสทริบิวชั่น ให้ถูกต้องตาม โรดแมป นี้, หนึ่ง แวริเอเบิล ดาต้า หรือข้อมูลแบบต่อเนื่อง เช่น ค่าขนาดเส้นผ่านศูนย์กลาง น้ำหนัก หรือแรงบิด มักเริ่มพิจารณา นอร์มอล ดิสทริบิวชั่น โดยต้องตรวจ นอร์มอลิตี้ ก่อน ซึ่งจะเชื่อมต่อไปยัง เอ็กซ์บาร์ อาร์, เอ็กซ์บาร์ เอส และ ไอ เอ็มอาร์ ชาร์ท ใน โมดูล 6, สอง แอตทริบิวต์ ดาต้า แบบนับชิ้นงานเสีย เช่น จำนวนชิ้นที่เสีย หรือ ดีเฟกทีฟ จากกลุ่มตัวอย่าง เอ็น ชิ้น เราใช้ ไบโนเมียล ดิสทริบิวชั่น ซึ่งจะเชื่อมต่อไปยัง พี ชาร์ท และ เอ็นพี ชาร์ท, และสาม แอตทริบิวต์ ดาต้า แบบนับจำนวนจุดตำหนิ หรือ ดีเฟกต์ เช่น รอยขีดข่วนหรือตามดต่อชิ้นงาน เราใช้ ปัวส์ซง ดิสทริบิวชั่น ซึ่งจะเชื่อมต่อไปยัง ซี ชาร์ท และ ยู ชาร์ท",
-        "enReference": "On the shop floor, different data types exhibit distinct distributional behaviors. We select the appropriate distribution following this roadmap: First, Variable or Continuous Data—such as diameter, weight, or torque—uses the Normal Distribution, connecting directly to Xbar-R, Xbar-S, and I-MR charts in Module 6. Second, Attribute Data counting defective units (Pass/Fail) out of n samples uses the Binomial Distribution, leading to P and NP charts. Third, Attribute Data counting defects or blemishes per unit uses the Poisson Distribution, leading to C and U charts."
+        "enReference": "On the shop floor, different data types exhibit distinct distributional behaviors. We select the appropriate distribution following this roadmap: First, Variable or Continuous Data—such as diameter, weight, or torque—typically starts with the Normal Distribution after checking Normality first, connecting directly to Xbar-R, Xbar-S, and I-MR charts in Module 6. Second, Attribute Data counting defective parts out of a sample of n parts uses the Binomial Distribution, leading to P and NP charts. Third, Attribute Data counting defects—such as scratches or pinholes per part—uses the Poisson Distribution, leading to C and U charts."
       },
       "prevScreenId": "M2L2-S06",
       "nextScreenId": "M2L3-S02"
@@ -354,7 +354,7 @@
         "duration": "33 sec",
         "displayScriptTh": "ถ้าอยากรู้ว่ากระบวนการนี้จะมีของเสียหลุด Spec กี่เปอร์เซ็นต์ เราใช้ Z-Score สูตรง่ายๆ คือเอา ขอบ Spec ลบด้วย Mean แล้วหารด้วย Sigma ตัวอย่างเช่น รูเจาะมี Mean 20.04, Sigma 0.03 เทียบกับ USL 20.10 จะได้ค่า Z เท่ากับ +2.00 ซึ่งพื้นที่หางกราฟที่เกิน +2.00 คือ 2.28% หรือประมาณ 22,750 ชิ้นในล้านชิ้น ลองกดคำนวณเองในเครื่องคิดเลข Z-Score ด้านข้างได้เลย",
         "ttsCleanTh": "ถ้าอยากรู้ว่ากระบวนการนี้จะมีของเสียหลุด สเปก กี่เปอร์เซ็นต์ เราใช้ แซด สกอร์, สูตรง่ายๆ คือเอา ขอบ สเปก ลบด้วย มีน แล้วหารด้วย ซิกม่า, ตัวอย่างเช่น รูเจาะมี มีน 20.04, ซิกม่า 0.03 เทียบกับ ยูเอสแอล 20.10 จะได้ค่า แซด เท่ากับ บวก 2.00 ซึ่งพื้นที่หางกราฟที่เกิน บวก 2.00 คือ 2.28 เปอร์เซ็นต์ หรือประมาณ 22,750 ชิ้นในล้านชิ้น ลองกดคำนวณเองในเครื่องคิดเลข แซด สกอร์ ด้านข้างได้เลย",
-        "enReference": "The Z-score standardizes distance from the mean in units of sigma, allowing engineers to convert process centering and spread directly into predicted out-of-spec percentage and PPM."
+        "enReference": "If you want to know what percentage of defects will fall out of Spec in this process, we use the Z-Score. The simple formula is the Spec limit minus the Mean, divided by Sigma. For example, a bore with a Mean of 20.04 and Sigma of 0.03 compared against a USL of 20.10 gives a Z-score of +2.00, where the tail area beyond +2.00 is 2.28%, or approximately 22,750 parts per million. Try calculating it yourself in the Z-Score calculator beside this."
       },
       "prevScreenId": "M2L3-S02",
       "nextScreenId": "M2L3-S04"
@@ -399,7 +399,7 @@
         "duration": "84 sec",
         "displayScriptTh": "สำหรับการตรวจนับชิ้นงาน Pass หรือ Fail เราใช้ Binomial Distribution ภายใต้เงื่อนไข 4 ข้อ: มีจำนวนสุ่ม n ชิ้นคงที่, ผลลัพธ์มีเพียง 2 สถานะ, โอกาสเสีย p คงที่ และแต่ละชิ้นเป็นอิสระต่อกัน การแจกแจงทวินามมีค่าเฉลี่ย มิว เท่ากับ n คูณ p และมีค่าส่วนเบี่ยงเบนมาตรฐาน ซิกม่า เท่ากับ รากที่สองของ n คูณ p คูณ 1 ลบ p ตัวอย่างเช่น หากไลน์ผลิตมีอัตราของเสีย p เท่ากับ 0.05 หรือ 5% และสุ่มตรวจ n เท่ากับ 20 ชิ้น เราคาดว่าจะพบของเสียเฉลี่ย มิว เท่ากับ 20 คูณ 0.05 ได้เฉลี่ย 1 ชิ้น ไม่ได้แปลว่าทุกครั้งจะพบ 1 ชิ้น และมีค่า ซิกม่า ประมาณ 0.975 ชิ้น เมื่อแทนค่าในสูตร โอกาสที่จะไม่พบของเสียเลย หรือ P ของ X เท่ากับ 0 จะเท่ากับ 0.95 ยกกำลัง 20 ได้ 35.85% ซึ่งสะท้อนความจริงว่า การสุ่มตรวจ 20 ชิ้นแล้วผ่านหมด ไม่ได้แปลว่าในล็อตนั้นจะไม่มีของเสียปนอยู่เลย ส่วนโอกาสที่จะพบของเสีย 1 ชิ้นพอดี หรือ P ของ X เท่ากับ 1 คำนวณจาก 20 คูณ 0.05 ได้ 1 คูณกับ 0.95 ยกกำลัง 19 ซึ่งเท่ากับ 0.3774 ได้ผลลัพธ์เท่ากับ 37.74%",
         "ttsCleanTh": "สำหรับการตรวจนับชิ้นงาน พาส หรือ เฟล เราใช้ ไบโนเมียล ดิสทริบิวชั่น, ภายใต้เงื่อนไข 4 ข้อ มีจำนวนสุ่ม เอ็น ชิ้นคงที่, ผลลัพธ์มีเพียง 2 สถานะ, โอกาสเสีย พี คงที่ และแต่ละชิ้นเป็นอิสระต่อกัน, การแจกแจงทวินามมีค่าเฉลี่ย มิว เท่ากับ เอ็น คูณ พี และมีค่าส่วนเบี่ยงเบนมาตรฐาน ซิกม่า เท่ากับ รากที่สองของ เอ็น คูณ พี คูณ หนึ่ง ลบ พี, ตัวอย่างเช่น หากไลน์ผลิตมีอัตราของเสีย พี เท่ากับ 0.05 หรือ 5 เปอร์เซ็นต์ และสุ่มตรวจ เอ็น เท่ากับ 20 ชิ้น, เราคาดว่าจะพบของเสียเฉลี่ย มิว เท่ากับ 20 คูณ 0.05 ได้เฉลี่ย 1 ชิ้น ไม่ได้แปลว่าทุกครั้งจะพบ 1 ชิ้น และมีค่า ซิกม่า ประมาณ 0.975 ชิ้น, เมื่อแทนค่าในสูตร โอกาสที่จะไม่พบของเสียเลย หรือ พี ของ เอ็กซ์ เท่ากับ 0 จะเท่ากับ 0.95 ยกกำลัง 20 ได้ 35.85 เปอร์เซ็นต์, ซึ่งสะท้อนความจริงว่า การสุ่มตรวจ 20 ชิ้นแล้วผ่านหมด ไม่ได้แปลว่าในล็อตนั้นจะไม่มีของเสียปนอยู่เลย, ส่วนโอกาสที่จะพบของเสีย 1 ชิ้นพอดี หรือ พี ของ เอ็กซ์ เท่ากับ 1 คำนวณจาก 20 คูณ 0.05 ได้ 1 คูณกับ 0.95 ยกกำลัง 19 ซึ่งเท่ากับ 0.3774 ได้ผลลัพธ์เท่ากับ 37.74 เปอร์เซ็นต์",
-        "enReference": "For counting Pass/Fail defective items, we utilize the Binomial Distribution under four criteria: a fixed sample size n, mutually exclusive binary outcomes, constant defect probability p, and independent trials. Its mean is mu = n*p and standard deviation is sigma = sqrt(n*p*(1-p)). For instance, with defect rate p = 0.05 (5%) and sample n = 20, the expected average defects is mu = 20 * 0.05 = 1 part, with sigma approx 0.975 parts. Substituting into the formula reveals that the probability of zero defects, P(X=0) = (0.95)^20, is 35.85%, demonstrating why finding zero defects in 20 samples does not guarantee zero lot defects. Meanwhile, finding exactly one defect, P(X=1), evaluates to 20 * 0.05 * 0.3774 = 37.74%."
+        "enReference": "For counting Pass/Fail defective items, we utilize the Binomial Distribution under 4 criteria: a fixed sample size n, only 2 possible outcomes, constant defect probability p, and independent trials. Its mean is mu = n*p and standard deviation is sigma = sqrt(n*p*(1-p)). For instance, with defect rate p = 0.05 (5%) and sample n = 20 parts, the expected average defects is mu = 20 * 0.05 = 1 part on average (which does not mean you will find 1 part every time), with sigma approximately 0.975 parts. Substituting into the formula reveals that the probability of zero defects, P(X=0) = (0.95)^20, is 35.85%, demonstrating why finding zero defects in 20 samples does not guarantee zero defects in the lot. Meanwhile, finding exactly 1 defect, P(X=1), is calculated from 20 * 0.05 = 1 multiplied by (0.95)^19, which equals 0.3774, giving 37.74%."
       },
       "prevScreenId": "M2L3-S04",
       "nextScreenId": "M2L3-S06",
@@ -411,8 +411,8 @@
       "lessonId": "M2-L3",
       "lessonTitle": "Probability Distributions",
       "title": "Poisson Distribution (การแจกแจงปัวส์ซง)",
-      "markdown": "$$\nP(X = k) = \\frac{e^{-\\lambda} \\lambda^k}{k!}\n$$\n\n**ตัวอย่าง:** จุดตำหนิบนแผ่นวงจร เฉลี่ย $\\lambda = 0.5$ จุด/แผ่น\n\n$$\nP(X=0) = \\frac{e^{-0.5}(0.5)^0}{0!}\n$$\n\n$$\n= \\frac{0.6065 \\times 1}{1} = \\mathbf{0.6065}\n$$\n\n- $P(X=0) = \\mathbf{60.65\\%}$ คือโอกาสไม่มีจุดตำหนิเลยบนแผ่นวงจร\n\n$$\nP(X=1) = \\frac{e^{-0.5}(0.5)^1}{1!}\n$$\n\n$$\n= \\frac{0.6065 \\times 0.5}{1} = \\mathbf{0.3033}\n$$\n\n- $P(X=1) = \\mathbf{30.33\\%}$ คือโอกาสพบตำหนิ 1 จุดพอดี",
-      "markdownEn": "$$\nP(X = k) = \\frac{e^{-\\lambda} \\lambda^k}{k!}\n$$\n\n**Example:** Defects on a circuit board, average $\\lambda = 0.5$ defects/board\n\n$$\nP(X=0) = \\frac{e^{-0.5}(0.5)^0}{0!}\n$$\n\n$$\n= \\frac{0.6065 \\times 1}{1} = \\mathbf{0.6065}\n$$\n\n- $P(X=0) = \\mathbf{60.65\\%}$ is the probability of finding zero defects on a circuit board\n\n$$\nP(X=1) = \\frac{e^{-0.5}(0.5)^1}{1!}\n$$\n\n$$\n= \\frac{0.6065 \\times 0.5}{1} = \\mathbf{0.3033}\n$$\n\n- $P(X=1) = \\mathbf{30.33\\%}$ is the probability of finding exactly 1 defect",
+      "markdown": "$$\nP(X = k) = \\frac{e^{-\\lambda} \\lambda^k}{k!}, \\quad \\mu = \\lambda, \\quad \\sigma = \\sqrt{\\lambda}\n$$\n\n**ตัวอย่าง:** จุดตำหนิบนแผ่นวงจร เฉลี่ย $\\lambda = 0.5$ จุด/แผ่น ($\\mu = \\lambda = 0.5$, $\\sigma = \\sqrt{0.5} \\approx \\mathbf{0.707}$)\n\n$$\nP(X=0) = \\frac{e^{-0.5}(0.5)^0}{0!} = 0.6065\n$$\n\n- $P(X=0) = \\mathbf{60.65\\%}$ คือโอกาสไม่มีจุดตำหนิเลยบนแผ่นวงจร\n\n$$\nP(X=1) = \\frac{e^{-0.5}(0.5)^1}{1!} = 0.6065 \\times 0.5 = 0.3033\n$$\n\n- $P(X=1) = \\mathbf{30.33\\%}$ คือโอกาสพบตำหนิ 1 จุดพอดี\n\n$$\nP(X \\ge 2) = 1 - [P(0) + P(1)] = \\mathbf{9.02\\%}\n$$\n\n- $P(X \\ge 2) = \\mathbf{9.02\\%}$ คือโอกาสพบจุดตำหนิตั้งแต่ 2 จุดขึ้นไป",
+      "markdownEn": "$$\nP(X = k) = \\frac{e^{-\\lambda} \\lambda^k}{k!}, \\quad \\mu = \\lambda, \\quad \\sigma = \\sqrt{\\lambda}\n$$\n\n**Example:** Defects on a circuit board, average $\\lambda = 0.5$ defects/board ($\\mu = \\lambda = 0.5$, $\\sigma = \\sqrt{0.5} \\approx \\mathbf{0.707}$)\n\n$$\nP(X=0) = \\frac{e^{-0.5}(0.5)^0}{0!} = 0.6065\n$$\n\n- $P(X=0) = \\mathbf{60.65\\%}$ = chance of zero defects\n\n$$\nP(X=1) = \\frac{e^{-0.5}(0.5)^1}{1!} = 0.6065 \\times 0.5 = 0.3033\n$$\n\n- $P(X=1) = \\mathbf{30.33\\%}$ = chance of exactly 1 defect\n\n$$\nP(X \\ge 2) = 1 - [P(0) + P(1)] = \\mathbf{9.02\\%}\n$$\n\n- $P(X \\ge 2) = \\mathbf{9.02\\%}$ = chance of 2+ defects",
       "interactiveIds": [],
       "assetIds": [],
       "voiceover": {
@@ -445,7 +445,7 @@
         "duration": "10 sec",
         "displayScriptTh": "ลองสลับแท็บทั้ง 3 การแจกแจงในตัวจำลองด้านล่าง สังเกตดูว่าเวลาปรับค่า $n$ ให้ใหญ่ขึ้นใน Binomial รูปกราฟจะค่อยๆ คล้าย Normal Distribution ขึ้นมาเลย",
         "ttsCleanTh": "ลองสลับแท็บทั้ง 3 การแจกแจงในตัวจำลองด้านล่าง สังเกตดูว่าเวลาปรับค่า เอ็น ให้ใหญ่ขึ้นใน ไบโนเมียล รูปกราฟจะค่อยๆ คล้าย นอร์มอล ดิสทริบิวชั่น ขึ้นมาเลย",
-        "enReference": "Explore all three distributions below and notice how Binomial begins resembling a Normal curve as sample size n increases."
+        "enReference": "Try switching between the tabs for all 3 distributions in the simulator below, and notice how as you increase sample size n in the Binomial distribution, the curve gradually begins to resemble a Normal Distribution."
       },
       "prevScreenId": "M2L3-S06",
       "nextScreenId": "M2L3-S08"
@@ -468,7 +468,7 @@
         "duration": "7 sec",
         "displayScriptTh": "ลองจับคู่สถานการณ์จริงจากโรงงาน 6 ข้อด้านล่าง ว่าแต่ละโจทย์ควรใช้การแจกแจงแบบใดจึงจะถูกต้อง",
         "ttsCleanTh": "ลองจับคู่สถานการณ์จริงจากโรงงาน 6 ข้อด้านล่าง ว่าแต่ละโจทย์ควรใช้การแจกแจงแบบใดจึงจะถูกต้อง",
-        "enReference": "Match each of the six factory scenarios to its appropriate probability distribution."
+        "enReference": "Try matching the 6 real factory scenarios below to determine which probability distribution is correct for each case."
       },
       "prevScreenId": "M2L3-S07",
       "nextScreenId": "M2L3-S09"
@@ -489,7 +489,7 @@
         "duration": "9 sec",
         "displayScriptTh": "ทดสอบความเข้าใจเรื่อง Normal, Z-Score, Binomial และ Poisson 3 ข้อ ก่อนเข้าสู่หัวใจสำคัญที่สุดในบทที่ 4",
         "ttsCleanTh": "ทดสอบความเข้าใจเรื่อง นอร์มอล แซด สกอร์ ไบโนเมียล และ ปัวส์ซง 3 ข้อ ก่อนเข้าสู่หัวใจสำคัญที่สุดในบทที่ 4",
-        "enReference": "Answer three check questions on probability distributions before moving to Lesson 4."
+        "enReference": "Test your understanding of Normal, Z-Score, Binomial, and Poisson distributions with 3 questions before moving on to the most important core topic in Lesson 4."
       },
       "prevScreenId": "M2L3-S08",
       "nextScreenId": "M2L4-S01"
@@ -533,9 +533,9 @@
         "audioId": "AUD-M2L4-S02",
         "audioFile": "/audio/module-02/AUD-M2L4-S02.mp3",
         "duration": "38 sec",
-        "displayScriptTh": "และนี่คือมหัศจรรย์ทางสถิติที่ชื่อว่า Central Limit Theorem หรือ CLT ทฤษฎีบทนี้บอกเราว่า ไม่ว่าข้อมูลดิบของประชากรเดิมจะมีรูปร่างการแจกแจงแบบใด จะแบนราบแบบ Uniform หรือแม้กระทั่งเบ้ Skewed อย่างมาก เมื่อเราสุ่มตัวอย่างขนาด n ขึ้นมาหาค่าเฉลี่ย Xbar เมื่อ n ใหญ่พอ การแจกแจงของ Xbar จะเข้าใกล้ Normal และสำหรับข้อมูลในโรงงานส่วนใหญ่ ที่ไม่เบ้รุนแรง ขนาดกลุ่มตัวอย่างเพียง n เท่ากับ 4 หรือ 5 ชิ้น ก็เพียงพอที่จะทำให้กราฟค่าเฉลี่ยลู่เข้าใกล้รูปทรงปกติ",
-        "ttsCleanTh": "และนี่คือมหัศจรรย์ทางสถิติที่ชื่อว่า เซ็นทรัล ลิมิต เธียอเร็ม หรือ ซีแอลที, ทฤษฎีบทนี้บอกเราว่า ไม่ว่าข้อมูลดิบของประชากรเดิมจะมีรูปร่างการแจกแจงแบบใด, จะแบนราบแบบ ยูนิฟอร์ม หรือแม้กระทั่งเบ้ สคิว อย่างมาก, เมื่อเราสุ่มตัวอย่างขนาด เอ็น ขึ้นมาหาค่าเฉลี่ย เอ็กซ์บาร์, เมื่อ เอ็น ใหญ่พอ การแจกแจงของ เอ็กซ์บาร์ จะเข้าใกล้ นอร์มอล, และสำหรับข้อมูลในโรงงานส่วนใหญ่ ที่ไม่เบ้รุนแรง ขนาดกลุ่มตัวอย่างเพียง เอ็น เท่ากับ 4 หรือ 5 ชิ้น ก็เพียงพอที่จะทำให้กราฟค่าเฉลี่ยลู่เข้าใกล้รูปทรงปะกะติ",
-        "enReference": "This brings us to the core statistical miracle: the Central Limit Theorem (CLT). It states that, whatever the population shape, when the sample size n is sufficiently large the distribution of subgroup averages Xbar approaches a Normal distribution. For many manufacturing data sets that are not severely skewed, n = 4 or 5 is often sufficient."
+        "displayScriptTh": "และนี่คือมหัศจรรย์ทางสถิติที่ชื่อว่า Central Limit Theorem หรือ CLT ทฤษฎีบทนี้บอกเราว่า ไม่ว่าข้อมูลดิบของประชากรเดิมจะมีรูปร่างการแจกแจงแบบใด จะแบนราบแบบ Uniform หรือแม้กระทั่งเบ้ Skewed อย่างมาก เมื่อเราสุ่มตัวอย่างขนาด n ขึ้นมาหาค่าเฉลี่ย Xbar เมื่อ n ใหญ่พอ การแจกแจงของ Xbar จะเข้าใกล้ Normal และสำหรับข้อมูลในโรงงานส่วนใหญ่ ที่ไม่เบ้รุนแรง ขนาดกลุ่มตัวอย่างเพียง n เท่ากับ 4 หรือ 5 ชิ้น ก็เพียงพอที่จะทำให้กราฟค่าเฉลี่ยลู่เข้าใกล้รูปทรงปกติ ในตัวจำลองด้านล่าง ลองกดปุ่มเล่น Animation หรือคลิกเลือกขนาดกลุ่มตัวอย่าง n เท่ากับ 1, 5, 15, และ 30 เพื่อเทียบประชากรตั้งต้นทั้ง 3 แบบ คือ เบ้ขวา แบนราบ และ 2 ยอด จะเห็นกราฟค่าเฉลี่ย Xbar บีบแคบลงและลู่เข้าสู่โค้งปกติพร้อมค่า SE ที่ลดลงตามรากที่สองของ n",
+        "ttsCleanTh": "และนี่คือมหัศจรรย์ทางสถิติที่ชื่อว่า เซ็นทรัล ลิมิต เธียอเร็ม หรือ ซีแอลที, ทฤษฎีบทนี้บอกเราว่า ไม่ว่าข้อมูลดิบของประชากรเดิมจะมีรูปร่างการแจกแจงแบบใด, จะแบนราบแบบ ยูนิฟอร์ม หรือแม้กระทั่งเบ้ สคิว อย่างมาก, เมื่อเราสุ่มตัวอย่างขนาด เอ็น ขึ้นมาหาค่าเฉลี่ย เอ็กซ์บาร์, เมื่อ เอ็น ใหญ่พอ การแจกแจงของ เอ็กซ์บาร์ จะเข้าใกล้ นอร์มอล, และสำหรับข้อมูลในโรงงานส่วนใหญ่ ที่ไม่เบ้รุนแรง ขนาดกลุ่มตัวอย่างเพียง เอ็น เท่ากับ 4 หรือ 5 ชิ้น ก็เพียงพอที่จะทำให้กราฟค่าเฉลี่ยลู่เข้าใกล้รูปทรงปะกะติ, ในตัวจำลองด้านล่าง ลองกดปุ่มเล่นแอนิเมชั่น หรือคลิกเลือกขนาดกลุ่มตัวอย่าง เอ็น เท่ากับ หนึ่ง ห้า สิบห้า และ สามสิบ เพื่อเทียบประชากรตั้งต้นทั้งสามแบบ คือ เบ้ขวา แบนราบ และสองยอด จะเห็นกราฟค่าเฉลี่ย เอ็กซ์บาร์ บีบแคบลงและลู่เข้าสู่โค้งปะกะติ พร้อมค่า เอสอี ที่ลดลงตามรากที่สองของ เอ็น",
+        "enReference": "This brings us to a statistical miracle called the Central Limit Theorem, or CLT. This theorem tells us that no matter what distribution shape the raw population data has—whether flat like a Uniform distribution or even heavily Skewed—when we draw a sample of size n and calculate the mean Xbar, once n is large enough, the distribution of Xbar approaches a Normal distribution. For most factory data that are not severely skewed, a subgroup size of just n = 4 or 5 parts is enough for the distribution of means to converge close to a normal shape. In the simulator below, try clicking the Play Animation button or selecting subgroup sizes n = 1, 5, 15, and 30 to compare all 3 starting populations—Right-Skewed, Uniform, and Bimodal—and watch the Xbar distribution narrow and converge toward the normal curve as SE decreases by the square root of n."
       },
       "prevScreenId": "M2L4-S01",
       "nextScreenId": "M2L4-S03"
@@ -582,7 +582,7 @@
         "duration": "14 sec",
         "displayScriptTh": "มาลองพิสูจน์ด้วยตาตัวเองใน CLT Simulator กัน ลองเลือกประชากรแบบเบ้ (Skewed) แล้วเปลี่ยนขนาดตัวอย่าง $n$ จาก 1 เป็น 5, 15, และ 30 ดูกราฟด้านขวาหดแคบลงและเรียงตัวเป็นระฆังคว่ำทันทีเลย",
         "ttsCleanTh": "มาลองพิสูจน์ด้วยตาตัวเองใน ซีแอลที ซิมูเลเตอร์ กัน ลองเลือกประชากรแบบเบ้ แล้วเปลี่ยนขนาดตัวอย่าง เอ็น จาก 1 เป็น 5, 15, และ 30 ดูกราฟด้านขวาหดแคบลงและเรียงตัวเป็นระฆังคว่ำทันทีเลย",
-        "enReference": "Prove it yourself in the live CLT Simulator: pick a skewed population and watch the sampling distribution narrow and turn Normal as n increases."
+        "enReference": "Let's prove it with your own eyes in the CLT Simulator. Try choosing a Skewed population, then change the sample size n from 1 to 5, 15, and 30, and watch the chart on the right narrow and form a bell curve immediately."
       },
       "prevScreenId": "M2L4-S03",
       "nextScreenId": "M2L4-S06"
@@ -605,7 +605,7 @@
         "duration": "23 sec",
         "displayScriptTh": "ถึงเวลา Workshop ประจำ Module 2 เรามีข้อมูลขนาดรูเจาะ CTQ จำนวน 50 ชิ้น แบ่งเป็น 10 Subgroups กลุ่มละ 5 ชิ้น ลองคำนวณค่า Z-Score เทียบ Spec 20.00 ± 0.10 มิลลิเมตร หาว่ามี Subgroup ไหนเกิด Special Cause และดูความต่างระหว่างความกว้างของชิ้นงานจริงเทียบกับ Standard Error ตามกฎ CLT",
         "ttsCleanTh": "ถึงเวลา เวิร์คช็อป ประจำ โมดูล 2, เรามีข้อมูลขนาดรูเจาะ ซีทีคิว จำนวน 50 ชิ้น แบ่งเป็น 10 ซับกรุ๊ป กลุ่มละ 5 ชิ้น, ลองคำนวณค่า แซด สกอร์ เทียบ สเปก 20.00 บวกลบ 0.10 มิลลิเมตร หาว่ามี ซับกรุ๊ป ไหนเกิด สเปเชียล คอส และดูความต่างระหว่างความกว้างของชิ้นงานจริงเทียบกับ สแตนดาร์ด เออร์เรอร์ ตามกฎ ซีแอลที",
-        "enReference": "Analyze the 50-part CTQ bore diameter dataset across 10 subgroups. Compute Z-scores, detect any special-cause subgroup, and verify the CLT standard error reduction."
+        "enReference": "It is time for the Module 2 Workshop. We have CTQ bore diameter data for 50 parts divided into 10 Subgroups of 5 parts each. Try calculating the Z-Score against the Spec of 20.00 ± 0.10 millimeters, identify which Subgroup has a Special Cause, and compare the spread of actual individual parts against the Standard Error under the CLT rule."
       },
       "prevScreenId": "M2L4-S05",
       "nextScreenId": "M2L4-S07",
@@ -629,7 +629,7 @@
         "duration": "33 sec",
         "displayScriptTh": "ดูเฉลยกัน ถ้าเหมารวมทั้งหมด 50 ชิ้น จะได้ตัวเลขคาดการณ์ของเสีย 0.68% ซึ่งเป็น ตัวอย่างว่าใช้ไม่ได้ เพราะเมื่อพล็อตแยกตาม Subgroup จะเห็นชัดว่า SG-09 เกิด Special Cause พุ่งขึ้นไปถึง 20.094 มิลลิเมตร ทำให้ชิ้นงานหลุด Spec และข้อมูลรวมไม่ปกติ ให้รายงานเฉพาะช่วงเสถียร 45 ชิ้น ซึ่งมีค่า Z 4.50 คาดการณ์ของเสียประมาณ 5.8 PPM",
         "ttsCleanTh": "ดูเฉลยกัน, ถ้าเหมารวมทั้งหมด 50 ชิ้น จะได้ตัวเลขคาดการณ์ของเสีย 0.68 เปอร์เซ็นต์ ซึ่งเป็นตัวอย่างว่าใช้ไม่ได้, เพราะเมื่อพล็อตแยกตาม ซับกรุ๊ป จะเห็นชัดว่า เอสจี 09 เกิด สเปเชียล คอส พุ่งขึ้นไปถึง 20.094 มิลลิเมตร ทำให้ชิ้นงานหลุด สเปก และข้อมูลรวมไม่ปกติ ให้รายงานเฉพาะช่วงเสถียร 45 ชิ้น ซึ่งมีค่า แซด 4.50 คาดการณ์ของเสียประมาณ 5.8 พีพีเอ็ม",
-        "enReference": "The 0.68% prediction from all 50 parts is an example of what not to use: subgroup 9 is a special cause and the pooled data are not normal. Report only the stable 45 parts: Z equals 4.50 and about 5.8 PPM."
+        "enReference": "Let's look at the solution. If we pool all 50 parts together, we get a predicted defect rate of 0.68%, which is an example of what not to use. Because when plotted by Subgroup, it is clear that SG-09 has a Special Cause spiking up to 20.094 millimeters, causing parts to fall out of Spec and making the pooled data non-normal. Report only the stable 45-part baseline, which has a Z-score of 4.50 and a predicted defect rate of about 5.8 PPM."
       },
       "prevScreenId": "M2L4-S06",
       "nextScreenId": "M2L4-S08"
@@ -650,7 +650,7 @@
         "duration": "19 sec",
         "displayScriptTh": "ยอดเยี่ยมมาก ตอนนี้คุณเข้าใจทั้ง Common vs Special Cause, ความน่าจะเป็น, การแจกแจง 3 แบบหลัก, และ Central Limit Theorem แล้ว ทำข้อสอบ 20 ข้อ (เกณฑ์ผ่าน 80%) เพื่อปลดล็อก Module 3 เรื่อง Confidence & Hypothesis Testing กันเลย!",
         "ttsCleanTh": "ยอดเยี่ยมมาก ตอนนี้คุณเข้าใจทั้ง คอมม่อน กับ สเปเชียล คอส, ความน่าจะเป็น, การแจกแจง 3 แบบหลัก, และ เซ็นทรัล ลิมิต เธียอเร็ม แล้ว, ทำข้อสอบ 20 ข้อ เกณฑ์ผ่าน 80 เปอร์เซ็นต์ เพื่อปลดล็อก โมดูล 3 เรื่อง คอนฟิเดนซ์ แอนด์ ไฮโพทีซิส เทสติ้ง กันเลย",
-        "enReference": "Congratulations on finishing Module 2. Complete the 20-question final exam (80% pass score) to unlock Module 3: Confidence and Hypothesis Testing."
+        "enReference": "Excellent work! You now understand Common vs Special Cause, probability, the 3 main distributions, and the Central Limit Theorem. Take the 20-question exam (80% passing score) to unlock Module 3: Confidence & Hypothesis Testing."
       },
       "prevScreenId": "M2L4-S07",
       "nextScreenId": null
