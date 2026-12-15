@@ -92,6 +92,16 @@ const INTERACTIVE_SCREENS = new Set([
 // REVIEW batch 3: theory text + simulator merged into one continuously scrolling page
 const SINGLE_PAGE_LAB_SCREENS = new Set(['M3L2-S04', 'M3L3-S06', 'M3L4-S06', 'M4L3-S08', 'M4L4-S05']);
 
+// U6 (2026-12-15): M7 simulator screens merged into a single page (content + simulator together)
+const M7_SINGLE_PAGE_SCREENS = new Set([
+  'M7L1-S04',
+  'M7L1-S05',
+  'M7L2-S05',
+  'M7L3-S04',
+  'M7L4-S04',
+  'M7L4-S06',
+]);
+
 // Screens that have 2 separate interactive steps
 const TWO_STEP_INTERACTIVE_SCREENS = new Set(['M1L3-S06', 'M1L4-S07']);
 
@@ -390,7 +400,7 @@ export const ScreenStage: React.FC<Props> = ({ screen, moduleData }) => {
       return [{ id: 'main', label: 'เนื้อหา & Interactive FPY Simulator', kind: 'visual-content' }];
     }
     // REVIEW batch 3 #5/#6/#8/#24: same single-segment pattern as M2L2-S01 (content + lab on one scrolling page)
-    if (SINGLE_PAGE_LAB_SCREENS.has(sid)) {
+    if (SINGLE_PAGE_LAB_SCREENS.has(sid) || M7_SINGLE_PAGE_SCREENS.has(sid)) {
       return [{ id: 'main', label: 'เนื้อหา & ทดลองจำลอง', kind: 'visual-content' }];
     }
     if (sid === 'M2L3-S03') {
@@ -800,7 +810,7 @@ export const ScreenStage: React.FC<Props> = ({ screen, moduleData }) => {
 
                 {/* หมายเลข 2: Fishbone Diagram หัวปลาคือ "ความแปรปรวน" พร้อมก้างปลาขึ้นตามเสียงบรรยาย */}
                 <div className="w-full">
-                  <FishboneDiagram audioTime={audioTime} isPlaying={audioPlaying} />
+                  <FishboneDiagram audioTime={sceneTime} isPlaying={audioPlaying} />
                 </div>
               </div>
             ) : screen.screenId === 'M1L1-S05' ? (
@@ -1714,7 +1724,7 @@ export const ScreenStage: React.FC<Props> = ({ screen, moduleData }) => {
                         <div className="overflow-x-auto rounded-xl border border-slate-200 bg-white shadow-2xs">
                           <table className="w-full text-[11px] sm:text-xs text-left border-collapse">
                             <thead>
-                              <tr className="bg-white text-slate-900 font-bold">
+                              <tr className="border-b border-slate-300 bg-slate-50/70 text-slate-900 font-bold">
                                 <th className="px-2.5 py-1.5 border-r border-slate-300">{L('สถานการณ์', 'Scenario')}</th>
                                 <th className="px-2 py-1.5 border-r border-slate-300">{L('ข้อมูล (mm)', 'Data (mm)')}</th>
                                 <th className="px-2 py-1.5 border-r border-slate-300 text-center">
@@ -1779,7 +1789,7 @@ export const ScreenStage: React.FC<Props> = ({ screen, moduleData }) => {
               ) : screen.screenId === 'M1L3-S03' ? (
                 <ModeVisualCard />
               ) : screen.screenId === 'M1L3-S04' ? (
-                <DispersionUnifiedCard audioTime={audioTime} />
+                <DispersionUnifiedCard audioTime={sceneTime} />
               ) : screen.screenId === 'M1L3-S05' ? (
                 <div className="flex h-full min-h-0 w-full flex-col gap-3">
                   {cleanMarkdown && (
@@ -1870,6 +1880,39 @@ export const ScreenStage: React.FC<Props> = ({ screen, moduleData }) => {
                     </div>
                   )}
                 </div>
+              ) : screen.screenId === 'M7L1-S04' ? (
+                <div className="grid grid-cols-1 lg:grid-cols-12 gap-2 items-start w-full">
+                  <div className="lg:col-span-5 min-w-0 [&_figure]:!p-2 [&_figure]:!space-y-1 [&_figcaption]:!text-[10.5px] [&_figcaption]:!leading-tight">
+                    <AssetViewer assetIds={screen.assetIds} screenId={screen.screenId} step={activeStep} />
+                  </div>
+                  <div className="lg:col-span-7 min-w-0 flex flex-col gap-1.5">
+                    {cleanMarkdown && (
+                      <div className="w-full rounded-lg border border-slate-200 bg-slate-50/90 px-2.5 py-1 text-[10.5px] leading-tight [&_p]:!mb-0 [&_ul]:!my-0 [&_li]:!my-0 [&_li]:!text-[10.5px] [&_li]:!leading-tight [&_.katex-display]:!my-0.5 [&_.katex]:!text-[11px]">
+                        <MarkdownContent markdown={cleanMarkdown} />
+                      </div>
+                    )}
+                    <div className="w-full">
+                      <InteractiveRouter screen={screen} moduleData={moduleData} stepIndex={0} />
+                    </div>
+                  </div>
+                </div>
+              ) : M7_SINGLE_PAGE_SCREENS.has(screen.screenId) ? (
+                <div className="flex flex-col gap-1.5 w-full">
+                  {cleanMarkdown && (
+                    <div
+                      className={`w-full rounded-lg border border-slate-200 bg-slate-50/90 px-2.5 py-1 leading-tight [&_p]:!mb-0 [&_ul]:!my-0 [&_ol]:!my-0 [&_li]:!my-0 [&_li]:!leading-tight ${
+                        screen.screenId === 'M7L3-S04' || screen.screenId === 'M7L4-S04' || screen.screenId === 'M7L4-S06'
+                          ? 'text-[10.5px] [&_li]:!text-[10.5px]'
+                          : 'text-xs'
+                      }`}
+                    >
+                      <MarkdownContent markdown={cleanMarkdown} />
+                    </div>
+                  )}
+                  <div className="w-full">
+                    <InteractiveRouter screen={screen} moduleData={moduleData} stepIndex={0} />
+                  </div>
+                </div>
               ) : (screen.screenId === 'M2L2-S01' || SINGLE_PAGE_LAB_SCREENS.has(screen.screenId)) ? (
                 <div className="flex flex-col gap-3 w-full">
                   <div className="w-full">
@@ -1895,7 +1938,13 @@ export const ScreenStage: React.FC<Props> = ({ screen, moduleData }) => {
               ) : screen.screenId === 'M2L2-S04' ? (
                 <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch w-full">
                   <div className="lg:col-span-6 flex flex-col [&>div]:h-full [&_figure]:h-full [&_figure]:flex [&_figure]:flex-col [&_figure]:justify-between [&_figure>div]:flex-1">
-                    <AssetViewer assetIds={screen.assetIds} screenId={screen.screenId} step={activeStep} />
+                    <AssetViewer
+                      assetIds={screen.assetIds}
+                      screenId={screen.screenId}
+                      step={activeStep}
+                      audioTime={audioTime}
+                      audioDuration={audioDuration}
+                    />
                   </div>
                   <div className="lg:col-span-6 flex flex-col justify-between rounded-xl border border-slate-200 bg-slate-50/60 p-3 [&_div.my-2\.5]:!my-1 [&_th]:!px-2.5 [&_th]:!py-1.5 [&_th]:!text-xs [&_td]:!px-2.5 [&_td]:!py-1 [&_td]:!text-xs [&_td]:!leading-snug [&_p]:!mb-0.5 [&_ul]:!my-0.5 [&_li]:!text-xs [&_li]:!leading-snug">
                     {cleanMarkdown && <MarkdownContent markdown={cleanMarkdown} />}

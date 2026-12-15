@@ -322,47 +322,47 @@ export const DispersionUnifiedCard: React.FC<{ audioTime?: number }> = ({
   const sd = Math.sqrt(variance);
 
   return (
-    <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start w-full">
+    <div className="grid grid-cols-1 lg:grid-cols-12 gap-2.5 items-stretch w-full">
       {/* Left 6 cols: 3 Dispersion Formulas & Calculations */}
-      <div className="lg:col-span-5 space-y-3">
+      <div className="lg:col-span-6 space-y-1.5">
         {/* Card 1: Range */}
-        <div className="rounded-xl border border-sky-200 bg-sky-50/60 p-3.5 shadow-2xs">
-          <div className="flex items-center justify-between">
-            <span className="text-xs font-bold text-sky-950">{L('1. พิสัย (Range: R)', '1. Range (R)')}</span>
-            <span className="rounded bg-sky-200/80 px-2 py-0.5 text-[11px] font-mono font-bold text-sky-900">
+        <div className="rounded-xl border border-sky-200 bg-sky-50/60 p-2 shadow-2xs">
+          <div className="flex items-center justify-between gap-2">
+            <span className="text-[11px] font-bold text-sky-950">{L('1. พิสัย (Range: R)', '1. Range (R)')}</span>
+            <span className="rounded bg-sky-200/80 px-1.5 py-0.5 text-[10px] font-mono font-bold text-sky-900">
               R = Max − Min
             </span>
           </div>
-          <div className="mt-2 text-xs text-slate-800 flex items-center justify-between">
+          <div className="mt-1 text-[11px] leading-tight text-slate-800 flex items-center justify-between gap-2">
             <span>{L('คำนวณ:', 'Calc:')} {Math.max(...data).toFixed(2)} − {Math.min(...data).toFixed(2)}</span>
-            <span className="font-mono font-bold text-sm text-sky-950">R = {range.toFixed(3)} mm</span>
+            <span className="font-mono font-bold text-xs text-sky-950">R = {range.toFixed(3)} mm</span>
           </div>
-          <div className="text-[11px] text-slate-600 mt-1">
+          <div className="text-[10px] leading-tight text-slate-600 mt-0.5">
             {L('⚡ คำนวณเร็วมาก เหมาะกับกลุ่มย่อยเล็กหน้างาน (', '⚡ Very fast to compute; ideal for small shop-floor subgroups (')}
             <InlineMarkdown text="$n \le 10$" /> {L('ใน', 'in')} <InlineMarkdown text="$\bar{X}\text{-}R$" /> Chart)
           </div>
         </div>
 
         {/* Card 2: Variance */}
-        <div className="rounded-xl border border-indigo-200 bg-indigo-50/60 p-3.5 shadow-2xs">
-          <div className="flex items-center justify-between">
-            <span className="text-xs font-bold text-indigo-950">{L('2. ความแปรปรวน (Variance: s²)', '2. Variance (s²)')}</span>
-            <span className="rounded bg-indigo-200/80 px-2 py-0.5 text-[11px] font-mono font-bold text-indigo-900">
+        <div className="rounded-xl border border-indigo-200 bg-indigo-50/60 p-2 shadow-2xs">
+          <div className="flex items-center justify-between gap-2">
+            <span className="text-[11px] font-bold text-indigo-950">{L('2. ความแปรปรวน (Variance: s²)', '2. Variance (s²)')}</span>
+            <span className="rounded bg-indigo-200/80 px-1.5 py-0.5 text-[10px] font-mono font-bold text-indigo-900">
               s² = Σ(x − x̄)² / (n − 1)
             </span>
           </div>
-          <div className="mt-2 text-xs text-slate-800 flex items-center justify-between">
+          <div className="mt-1 text-[11px] leading-tight text-slate-800 flex items-center justify-between gap-2">
             <span>{L('ผลรวมกำลังสองหารด้วย n−1:', 'Sum of squares divided by n−1:')}</span>
-            <span className="font-mono font-bold text-sm text-indigo-950">s² = {variance.toFixed(6)} mm²</span>
+            <span className="font-mono font-bold text-xs text-indigo-950">s² = {variance.toFixed(6)} mm²</span>
           </div>
-          <div className="text-[11px] text-slate-700 mt-1 leading-relaxed">
+          <div className="text-[10px] text-slate-700 mt-0.5 leading-tight">
             <strong>{L('ทำไมหารด้วย n−1:', 'Why divide by n−1:')}</strong>{' '}
             {L(
               'การประมาณค่าเฉลี่ย (x̄) จากข้อมูลตัวอย่างทำให้เสียองศาอิสระ (Degrees of Freedom) ไป 1 ระดับ การหารด้วย n−1 จึงชดเชยส่วนนี้และได้ตัวประมาณค่าความแปรปรวนที่ไม่เอนเอียง (Unbiased Estimator)',
               'Estimating the mean (x̄) from sample data uses 1 degree of freedom. Dividing by n−1 compensates for this to produce an unbiased variance estimator.'
             )}
           </div>
-          <div className="text-[11px] text-slate-600 mt-1">
+          <div className="text-[10px] leading-tight text-slate-600 mt-0.5">
             {L('📐 นำข้อมูลทุกจุดมาคิด แต่หน่วยเป็นกำลังสอง (', '📐 Uses every data point, but units are squared (')}
             <InlineMarkdown text="$\text{mm}^2$" />
             {L(') ทำให้อ่านเทียบสเปกจริงยาก', '), making direct spec comparison harder')}
@@ -370,27 +370,49 @@ export const DispersionUnifiedCard: React.FC<{ audioTime?: number }> = ({
         </div>
 
         {/* Card 3: Standard Deviation */}
-        <div className="rounded-xl border border-emerald-200 bg-emerald-50/60 p-3.5 shadow-2xs">
-          <div className="flex items-center justify-between">
-            <span className="text-xs font-bold text-emerald-950">{L('3. ส่วนเบี่ยงเบนมาตรฐาน (SD: s / σ)', '3. Standard Deviation (SD: s / σ)')}</span>
-            <span className="rounded bg-emerald-200/80 px-2 py-0.5 text-[11px] font-mono font-bold text-emerald-900">
+        <div className="rounded-xl border border-emerald-200 bg-emerald-50/60 p-2 shadow-2xs">
+          <div className="flex items-center justify-between gap-2">
+            <span className="text-[11px] font-bold text-emerald-950">{L('3. ส่วนเบี่ยงเบนมาตรฐาน (SD: s / σ)', '3. Standard Deviation (SD: s / σ)')}</span>
+            <span className="rounded bg-emerald-200/80 px-1.5 py-0.5 text-[10px] font-mono font-bold text-emerald-900">
               s = √s²
             </span>
           </div>
-          <div className="mt-2 text-xs text-slate-800 flex items-center justify-between">
+          <div className="mt-1 text-[11px] leading-tight text-slate-800 flex items-center justify-between gap-2">
             <span>{L('ถอดรากที่สองกลับสู่หน่วยจริง:', 'Square root back to original units:')}</span>
-            <span className="font-mono font-bold text-sm text-emerald-950">s = {sd.toFixed(4)} mm</span>
+            <span className="font-mono font-bold text-xs text-emerald-950">s = {sd.toFixed(4)} mm</span>
           </div>
-          <div className="text-[11px] text-emerald-800 font-semibold mt-1">
+          <div className="text-[10px] leading-tight text-emerald-800 font-semibold mt-0.5">
             {L('🎯 หน่วยเดียวกับชิ้นงานจริง เป็นรากฐานของเส้น Control Limit ใน SPC!', '🎯 Same unit as the actual part—the foundation of SPC control limits!')}
           </div>
         </div>
       </div>
 
-      {/* Right 7 cols: Normal curve only; the highlighted band follows the narration */}
-      <div className="flex flex-col gap-2 rounded-2xl border border-sky-200 bg-white p-3 shadow-sm lg:col-span-7 lg:self-stretch">
+      {/* Right 6 cols: Normal curve with clickable ±1σ / ±2σ / ±3σ controls + narration sync */}
+      <div className="flex flex-col justify-between gap-1.5 rounded-2xl border border-sky-200 bg-white p-2 shadow-sm lg:col-span-6">
+        <div className="flex flex-wrap items-center justify-between gap-1">
+          <span className="text-[11px] font-bold text-sky-900">
+            {L('กฎโค้งปกติ (Empirical Rule)', 'Normal Curve (Empirical Rule)')}
+          </span>
+          <div className="flex gap-1">
+            {SIGMA_BANDS.map((band) => (
+              <button
+                key={band.k}
+                type="button"
+                aria-pressed={activeSigma === band.k}
+                onClick={() => setActiveSigma(band.k)}
+                className={`rounded-md px-1.5 py-0.5 text-[10px] font-bold transition cursor-pointer ${
+                  activeSigma === band.k
+                    ? 'bg-sky-700 text-white shadow-2xs'
+                    : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
+                }`}
+              >
+                ±{band.k}σ ({band.pct}%)
+              </button>
+            ))}
+          </div>
+        </div>
         {/* SVG Normal Distribution Curve: only the selected ±kσ band is highlighted */}
-        <div className="relative min-h-0 flex-1 overflow-hidden rounded-xl border border-sky-200 bg-sky-50 p-2" data-sigma-active={activeSigma}>
+        <div className="relative h-[160px] shrink-0 overflow-hidden rounded-xl border border-sky-200 bg-sky-50 p-1" data-sigma-active={activeSigma}>
           <svg viewBox="0 0 320 225" preserveAspectRatio="xMidYMid meet" className="block h-full w-full" role="img" aria-label={L(`กราฟ Normal ไฮไลต์ช่วงบวกลบ ${activeSigma} ซิกมา ครอบคลุม ${SIGMA_BANDS[activeSigma - 1].pct} เปอร์เซ็นต์`, `Normal curve highlighting ±${activeSigma} sigma covering ${SIGMA_BANDS[activeSigma - 1].pct}%`)}>
             <title>{L(`กราฟ Normal: ช่วง ±${activeSigma}σ = ${SIGMA_BANDS[activeSigma - 1].pct}%`, `Normal Curve: ±${activeSigma}σ = ${SIGMA_BANDS[activeSigma - 1].pct}%`)}</title>
             <path d={sigmaArea(-3.4, 3.4)} fill="#e0f2fe" />
@@ -423,7 +445,7 @@ export const DispersionUnifiedCard: React.FC<{ audioTime?: number }> = ({
           </svg>
         </div>
 
-        <div className="text-xs leading-snug text-slate-700" data-sigma-caption>
+        <div className="text-[10.5px] leading-tight text-slate-700" data-sigma-caption>
           {activeSigma === 1 && (
             <span>
               <strong>{L('ช่วง ±1σ:', '±1σ Range:')}</strong> {L('ครอบคลุมชิ้นงานประมาณ', 'covers about')} <strong>68.27%</strong>{' '}

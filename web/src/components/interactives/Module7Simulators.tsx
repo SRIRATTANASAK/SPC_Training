@@ -87,93 +87,94 @@ export const RationalSubgroupingPlan: React.FC<WorkshopProps> = ({ rows }) => {
   };
 
   return (
-    <div className="rounded-xl border border-slate-200 bg-white p-3 shadow-sm text-xs space-y-2.5">
+    <div className="rounded-xl border border-slate-200 bg-white p-2 shadow-sm text-[11px] leading-tight space-y-1">
       <div className="flex items-center justify-between gap-2">
         <div className="font-bold text-slate-800">{uiT('ออกแบบแผน Rational Subgrouping และความถี่สุ่ม (STN-40)')}</div>
-        <span className="rounded-full bg-indigo-50 px-2 py-0.5 text-[11px] font-semibold text-indigo-700">{uiT('+10 คะแนน')}</span>
+        <span className="shrink-0 rounded-full bg-indigo-50 px-2 py-0.5 text-[10px] font-semibold text-indigo-700">{uiT('+10 คะแนน')}</span>
       </div>
 
-      <div className="space-y-1">
-        <div className="font-semibold text-slate-700">{uiT('1. เลือกวิธีหยิบตัวอย่าง (5 ชิ้นต่อกลุ่ม):')}</div>
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-1.5">
-          {[
-            { id: 'consecutive' as const, label: uiT('Consecutive 5 pcs (ต่อเนื่อง ณ เวลาเดียวกัน)') },
-            { id: 'scattered' as const, label: uiT('1 pc per 10 min (กระจายข้ามชั่วโมง)') },
-          ].map((opt) => (
-            <button
-              key={opt.id}
-              type="button"
-              aria-label={opt.label}
-              aria-pressed={method === opt.id}
-              onClick={() => {
-                setMethod(opt.id);
-                setFeedback(null);
-              }}
-              className={`rounded-lg border px-2.5 py-1.5 text-left font-medium transition ${
-                method === opt.id
-                  ? 'border-indigo-600 bg-indigo-50 text-indigo-900'
-                  : 'border-slate-200 bg-slate-50 text-slate-700 hover:bg-slate-100'
-              }`}
-            >
-              {opt.label}
-            </button>
-          ))}
-        </div>
-      </div>
-
-      <div className="space-y-1">
-        <div className="font-semibold text-slate-700">
-          {uiT('2. เลือกช่วงเวลาสุ่มสำหรับ STN-40 ({0} pcs/hr):').replace('{0}', String(stn40Rate))}
-        </div>
-        <div className="grid grid-cols-3 gap-1.5">
-          {([120, 60, 30] as const).map((minVal) => {
-            const risk = Math.round((stn40Rate * minVal) / 60);
-            const lbl = uiT('{0} min ({1} ชิ้น)')
-              .replace('{0}', String(minVal))
-              .replace('{1}', risk.toLocaleString());
-            return (
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-1.5 items-start">
+        <div className="space-y-1">
+          <div className="font-semibold text-slate-700 text-[10.5px]">{uiT('1. เลือกวิธีหยิบตัวอย่าง (5 ชิ้นต่อกลุ่ม):')}</div>
+          <div className="space-y-1">
+            {[
+              { id: 'consecutive' as const, label: uiT('Consecutive 5 pcs (ต่อเนื่อง ณ เวลาเดียวกัน)') },
+              { id: 'scattered' as const, label: uiT('1 pc per 10 min (กระจายข้ามชั่วโมง)') },
+            ].map((opt) => (
               <button
-                key={minVal}
+                key={opt.id}
                 type="button"
-                aria-label={lbl}
-                aria-pressed={interval === minVal}
+                aria-label={opt.label}
+                aria-pressed={method === opt.id}
                 onClick={() => {
-                  setInterval(minVal);
+                  setMethod(opt.id);
                   setFeedback(null);
                 }}
-                className={`rounded-lg border px-2 py-1.5 text-center font-medium transition ${
-                  interval === minVal
+                className={`block w-full rounded-lg border px-2 py-1 text-left text-[10.5px] font-medium leading-tight transition ${
+                  method === opt.id
                     ? 'border-indigo-600 bg-indigo-50 text-indigo-900'
                     : 'border-slate-200 bg-slate-50 text-slate-700 hover:bg-slate-100'
                 }`}
               >
-                {lbl}
+                {opt.label}
               </button>
-            );
-          })}
+            ))}
+          </div>
         </div>
-      </div>
 
-      <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg bg-slate-50 px-2.5 py-1.5 border border-slate-200">
-        <div>
-          <span className="text-slate-600">{uiT('Parts at Risk:')} </span>
-          <span className={`font-bold ${partsAtRisk !== null && partsAtRisk <= 300 ? 'text-emerald-700' : 'text-rose-700'}`}>
-            {partsAtRisk !== null ? uiT('{0} ชิ้น').replace('{0}', partsAtRisk.toLocaleString()) : uiT('ยังไม่ได้เลือก')}
-          </span>
+        <div className="space-y-1">
+          <div className="font-semibold text-slate-700 text-[10.5px]">
+            {uiT('2. เลือกช่วงเวลาสุ่มสำหรับ STN-40 ({0} pcs/hr):').replace('{0}', String(stn40Rate))}
+          </div>
+          <div className="grid grid-cols-3 gap-1">
+            {([120, 60, 30] as const).map((minVal) => {
+              const risk = Math.round((stn40Rate * minVal) / 60);
+              const lbl = uiT('{0} min ({1} ชิ้น)')
+                .replace('{0}', String(minVal))
+                .replace('{1}', risk.toLocaleString());
+              return (
+                <button
+                  key={minVal}
+                  type="button"
+                  aria-label={lbl}
+                  aria-pressed={interval === minVal}
+                  onClick={() => {
+                    setInterval(minVal);
+                    setFeedback(null);
+                  }}
+                  className={`rounded-lg border px-1 py-1 text-center text-[10px] font-medium leading-tight transition ${
+                    interval === minVal
+                      ? 'border-indigo-600 bg-indigo-50 text-indigo-900'
+                      : 'border-slate-200 bg-slate-50 text-slate-700 hover:bg-slate-100'
+                  }`}
+                >
+                  {lbl}
+                </button>
+              );
+            })}
+          </div>
+          <div className="flex flex-wrap items-center justify-between gap-1.5 rounded-lg bg-slate-50 px-2 py-1 border border-slate-200">
+            <div className="text-[10.5px]">
+              <span className="text-slate-600">{uiT('Parts at Risk:')} </span>
+              <span className={`font-bold ${partsAtRisk !== null && partsAtRisk <= 300 ? 'text-emerald-700' : 'text-rose-700'}`}>
+                {partsAtRisk !== null ? uiT('{0} ชิ้น').replace('{0}', partsAtRisk.toLocaleString()) : uiT('ยังไม่ได้เลือก')}
+              </span>
+            </div>
+            <button
+              type="button"
+              aria-label={uiT('ตรวจคำตอบ')}
+              onClick={handleCheck}
+              className="rounded-lg bg-indigo-600 px-2.5 py-0.5 text-[10.5px] font-semibold text-white hover:bg-indigo-700"
+            >
+              {uiT('ตรวจคำตอบ')}
+            </button>
+          </div>
         </div>
-        <button
-          type="button"
-          aria-label={uiT('ตรวจคำตอบ')}
-          onClick={handleCheck}
-          className="rounded-lg bg-indigo-600 px-3 py-1 font-semibold text-white hover:bg-indigo-700"
-        >
-          {uiT('ตรวจคำตอบ')}
-        </button>
       </div>
 
       {feedback && (
         <div
-          className={`rounded-lg px-2.5 py-1.5 font-medium ${
+          className={`rounded-lg px-2 py-0.5 text-[10.5px] font-medium leading-tight ${
             passed ? 'bg-emerald-50 text-emerald-800 border border-emerald-200' : 'bg-amber-50 text-amber-800 border border-amber-200'
           }`}
         >
@@ -570,18 +571,28 @@ export const EscalationFlowchartSim: React.FC<WorkshopProps> = ({ rows }) => {
   };
 
   return (
-    <div className="rounded-xl border border-slate-200 bg-white p-3 shadow-sm text-xs space-y-2">
-      <div className="flex items-center justify-between gap-2">
+    <div className="rounded-xl border border-slate-200 bg-white p-2 shadow-sm text-[11px] leading-tight space-y-1.5">
+      <div className="flex flex-wrap items-center justify-between gap-2">
         <div className="font-bold text-slate-800">{uiT('จำลองการตัดสินใจตาม Escalation Flowchart (4 เหตุการณ์)')}</div>
-        <span className="rounded-full bg-indigo-50 px-2 py-0.5 text-[11px] font-semibold text-indigo-700">{uiT('+10 คะแนน')}</span>
+        <div className="flex items-center gap-1.5">
+          <span className="rounded-full bg-indigo-50 px-2 py-0.5 text-[10px] font-semibold text-indigo-700">{uiT('+10 คะแนน')}</span>
+          <button
+            type="button"
+            aria-label={uiT('ตรวจคำตอบ')}
+            onClick={handleCheck}
+            className="rounded-lg bg-indigo-600 px-2.5 py-0.5 text-[11px] font-semibold text-white hover:bg-indigo-700"
+          >
+            {uiT('ตรวจคำตอบ')}
+          </button>
+        </div>
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-2">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-1.5">
         {events.map((ev) => (
-          <div key={ev.id} className="rounded-lg border border-slate-200 bg-slate-50 p-2 space-y-1.5">
-            <div className="font-semibold text-slate-800">{ev.title}</div>
+          <div key={ev.id} className="rounded-lg border border-slate-200 bg-slate-50 p-1.5 space-y-1 flex flex-col">
+            <div className="font-semibold text-slate-800 text-[10.5px] leading-tight">{ev.title}</div>
             <div className="flex items-center gap-1">
-              <span className="text-slate-600 mr-1">{uiT('Tier:')}</span>
+              <span className="text-slate-600 text-[10px]">{uiT('Tier:')}</span>
               {[1, 2, 3].map((t) => (
                 <button
                   key={t}
@@ -592,7 +603,7 @@ export const EscalationFlowchartSim: React.FC<WorkshopProps> = ({ rows }) => {
                     setTiers((prev) => ({ ...prev, [ev.id]: t }));
                     setFeedback(null);
                   }}
-                  className={`rounded border px-2 py-0.5 font-semibold ${
+                  className={`rounded border px-1.5 py-0.5 text-[10px] font-semibold ${
                     tiers[ev.id] === t ? 'border-indigo-600 bg-indigo-600 text-white' : 'border-slate-300 bg-white text-slate-700'
                   }`}
                 >
@@ -600,7 +611,7 @@ export const EscalationFlowchartSim: React.FC<WorkshopProps> = ({ rows }) => {
                 </button>
               ))}
             </div>
-            <div className="space-y-1">
+            <div className="space-y-1 flex-1">
               {ev.actions.map((act, idx) => (
                 <button
                   key={idx}
@@ -611,7 +622,7 @@ export const EscalationFlowchartSim: React.FC<WorkshopProps> = ({ rows }) => {
                     setActions((prev) => ({ ...prev, [ev.id]: idx }));
                     setFeedback(null);
                   }}
-                  className={`block w-full rounded border px-2 py-1 text-left transition ${
+                  className={`block w-full rounded border px-1.5 py-0.5 text-left text-[10.5px] leading-tight transition ${
                     actions[ev.id] === idx
                       ? 'border-indigo-600 bg-indigo-50 text-indigo-900 font-medium'
                       : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-100'
@@ -625,20 +636,9 @@ export const EscalationFlowchartSim: React.FC<WorkshopProps> = ({ rows }) => {
         ))}
       </div>
 
-      <div className="flex justify-end">
-        <button
-          type="button"
-          aria-label={uiT('ตรวจคำตอบ')}
-          onClick={handleCheck}
-          className="rounded-lg bg-indigo-600 px-3 py-1 font-semibold text-white hover:bg-indigo-700"
-        >
-          {uiT('ตรวจคำตอบ')}
-        </button>
-      </div>
-
       {feedback && (
         <div
-          className={`rounded-lg px-2.5 py-1.5 font-medium ${
+          className={`rounded-lg px-2 py-1 text-[10.5px] font-medium ${
             passed ? 'bg-emerald-50 text-emerald-800 border border-emerald-200' : 'bg-amber-50 text-amber-800 border border-amber-200'
           }`}
         >
@@ -719,36 +719,49 @@ export const ControlPlanWorkshopPartA: React.FC<WorkshopProps> = ({ rows }) => {
   };
 
   return (
-    <div className="rounded-xl border border-slate-200 bg-white p-3 shadow-sm text-xs space-y-2">
-      <div className="flex items-center justify-between gap-2">
+    <div className="rounded-xl border border-slate-200 bg-white p-2 shadow-sm text-[11px] leading-tight space-y-1">
+      <div className="flex flex-wrap items-center justify-between gap-2">
         <div className="font-bold text-slate-800">{uiT('Workshop Part A: ออกแบบ SPC Monitoring Plan 6 สถานี')}</div>
-        <span className="rounded-full bg-indigo-50 px-2 py-0.5 text-[11px] font-semibold text-indigo-700">{uiT('+15 คะแนน')}</span>
+        <div className="flex items-center gap-2">
+          <span className="text-[10.5px] font-medium text-slate-600">
+            {uiT('Containment ที่คำนวณได้ = ค่าในไฟล์: ตรงกัน {0}/6').replace('{0}', String(matchCount))}
+          </span>
+          <span className="rounded-full bg-indigo-50 px-2 py-0.5 text-[10px] font-semibold text-indigo-700">{uiT('+15 คะแนน')}</span>
+          <button
+            type="button"
+            aria-label={uiT('ตรวจคำตอบ')}
+            onClick={handleCheck}
+            className="rounded-lg bg-indigo-600 px-2.5 py-0.5 text-[11px] font-semibold text-white hover:bg-indigo-700"
+          >
+            {uiT('ตรวจคำตอบ')}
+          </button>
+        </div>
       </div>
 
       <div className="overflow-x-auto">
-        <table className="w-full border-collapse text-left">
+        <table className="w-full border-collapse text-left text-[10.5px] leading-tight">
           <thead>
             <tr className="border-b border-slate-200 bg-slate-50 text-slate-600">
-              <th className="py-1 px-1.5">Station</th>
-              <th className="py-1 px-1.5">CTQ</th>
-              <th className="py-1 px-1.5">Rate</th>
-              <th className="py-1 px-1.5">n</th>
-              <th className="py-1 px-1.5">Int</th>
-              <th className="py-1 px-1.5">{uiT('Containment')}</th>
-              <th className="py-1 px-1.5">{uiT('Chart')}</th>
-              <th className="py-1 px-1.5">{uiT('Subgroup Strategy')}</th>
+              <th className="py-0.5 px-1">Station</th>
+              <th className="py-0.5 px-1">CTQ</th>
+              <th className="py-0.5 px-1">Rate</th>
+              <th className="py-0.5 px-1">n</th>
+              <th className="py-0.5 px-1">Int</th>
+              <th className="py-0.5 px-1">{uiT('Containment')}</th>
+              <th className="py-0.5 px-1">{uiT('Chart')}</th>
+              <th className="py-0.5 px-1">{uiT('Subgroup Strategy')}</th>
             </tr>
           </thead>
           <tbody>
             {stationData.map((s) => (
               <tr key={s.id} className="border-b border-slate-100">
-                <td className="py-1 px-1.5 font-semibold text-slate-800">{s.id}</td>
-                <td className="py-1 px-1.5 text-slate-600">{s.row?.CTQ ?? '-'}</td>
-                <td className="py-1 px-1.5 text-slate-700">{s.row?.Line_Rate_pcs_per_hr ?? '-'}</td>
-                <td className="py-1 px-1.5 font-medium text-slate-800">{s.displayN}</td>
-                <td className="py-1 px-1.5 text-slate-700">{s.row?.Sampling_Interval_min ?? '-'}</td>
-                <td className="py-1 px-1.5 font-semibold text-indigo-700">{s.displayContainment}</td>
-                <td className="py-1 px-1.5">
+                <td className="py-0.5 px-1 font-semibold text-slate-800 whitespace-nowrap">{s.id}</td>
+                <td className="py-0.5 px-1 text-slate-600">{s.row?.CTQ ?? '-'}</td>
+                <td className="py-0.5 px-1 text-slate-700 whitespace-nowrap">{s.row?.Line_Rate_pcs_per_hr ?? '-'}</td>
+                <td className="py-0.5 px-1 font-medium text-slate-800 whitespace-nowrap">{s.displayN}</td>
+                <td className="py-0.5 px-1 text-slate-700 whitespace-nowrap">{s.row?.Sampling_Interval_min ?? '-'}</td>
+                <td className="py-0.5 px-1 font-semibold text-indigo-700 whitespace-nowrap">{s.displayContainment}</td>
+                <td className="py-0.5 px-1">
                   <select
                     aria-label={uiT('เลือก Chart สำหรับ {0}').replace('{0}', s.id)}
                     value={charts[s.id] ?? ''}
@@ -756,7 +769,7 @@ export const ControlPlanWorkshopPartA: React.FC<WorkshopProps> = ({ rows }) => {
                       setCharts((prev) => ({ ...prev, [s.id]: e.target.value }));
                       setFeedback(null);
                     }}
-                    className="w-full rounded border border-slate-300 bg-white px-1 py-0.5 text-[11px]"
+                    className="w-full h-6 rounded border border-slate-300 bg-white px-1 py-0 text-[10.5px]"
                   >
                     <option value="">{uiT('-- Chart --')}</option>
                     {chartOptions.map((c) => (
@@ -766,7 +779,7 @@ export const ControlPlanWorkshopPartA: React.FC<WorkshopProps> = ({ rows }) => {
                     ))}
                   </select>
                 </td>
-                <td className="py-1 px-1.5">
+                <td className="py-0.5 px-1">
                   <select
                     aria-label={uiT('เลือก Subgroup สำหรับ {0}').replace('{0}', s.id)}
                     value={subgroups[s.id] ?? ''}
@@ -774,7 +787,7 @@ export const ControlPlanWorkshopPartA: React.FC<WorkshopProps> = ({ rows }) => {
                       setSubgroups((prev) => ({ ...prev, [s.id]: e.target.value }));
                       setFeedback(null);
                     }}
-                    className="w-full rounded border border-slate-300 bg-white px-1 py-0.5 text-[11px]"
+                    className="w-full h-6 rounded border border-slate-300 bg-white px-1 py-0 text-[10.5px]"
                   >
                     <option value="">{uiT('-- Subgroup --')}</option>
                     {subgroupOptions.map((sub) => (
@@ -790,23 +803,9 @@ export const ControlPlanWorkshopPartA: React.FC<WorkshopProps> = ({ rows }) => {
         </table>
       </div>
 
-      <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg bg-slate-50 px-2.5 py-1.5 border border-slate-200">
-        <span className="font-medium text-slate-700">
-          {uiT('Containment ที่คำนวณได้ = ค่าในไฟล์: ตรงกัน {0}/6').replace('{0}', String(matchCount))}
-        </span>
-        <button
-          type="button"
-          aria-label={uiT('ตรวจคำตอบ')}
-          onClick={handleCheck}
-          className="rounded-lg bg-indigo-600 px-3 py-1 font-semibold text-white hover:bg-indigo-700"
-        >
-          {uiT('ตรวจคำตอบ')}
-        </button>
-      </div>
-
       {feedback && (
         <div
-          className={`rounded-lg px-2.5 py-1.5 font-medium ${
+          className={`rounded-lg px-2 py-1 text-[10.5px] font-medium ${
             passed ? 'bg-emerald-50 text-emerald-800 border border-emerald-200' : 'bg-amber-50 text-amber-800 border border-amber-200'
           }`}
         >
@@ -877,129 +876,133 @@ export const ContainmentReactionWorkshopPartB: React.FC<WorkshopProps> = ({ rows
   };
 
   return (
-    <div className="rounded-xl border border-slate-200 bg-white p-3 shadow-sm text-xs space-y-2.5">
-      <div className="flex items-center justify-between gap-2">
+    <div className="rounded-xl border border-slate-200 bg-white p-2 shadow-sm text-[11px] leading-tight space-y-1.5">
+      <div className="flex flex-wrap items-center justify-between gap-2">
         <div className="font-bold text-slate-800">{uiT('Workshop Part B: ลดความเสี่ยงกักกันและแก้ Reaction Plan')}</div>
-        <span className="rounded-full bg-indigo-50 px-2 py-0.5 text-[11px] font-semibold text-indigo-700">{uiT('+15 คะแนน')}</span>
-      </div>
-
-      {/* Item 1 */}
-      <div className="space-y-1">
-        <div className="font-semibold text-slate-700">
-          {uiT('1. ลดความเสี่ยง STN-40 ({0} pcs/hr) ให้ Parts at Risk ≤ 300 ชิ้น:').replace('{0}', String(stn40Rate))}
-        </div>
-        <div className="flex flex-wrap items-center gap-1.5">
-          {([120, 60, 30] as const).map((m) => {
-            const r = Math.round((stn40Rate * m) / 60);
-            const lbl = uiT('{0} นาที ({1} ชิ้น)').replace('{0}', String(m)).replace('{1}', r.toLocaleString());
-            return (
-              <button
-                key={m}
-                type="button"
-                aria-label={lbl}
-                aria-pressed={interval === m}
-                onClick={() => {
-                  setInterval(m);
-                  setFeedback(null);
-                }}
-                className={`rounded-lg border px-2.5 py-1 font-medium ${
-                  interval === m ? 'border-indigo-600 bg-indigo-50 text-indigo-900' : 'border-slate-200 bg-slate-50 text-slate-700'
-                }`}
-              >
-                {lbl}
-              </button>
-            );
-          })}
+        <div className="flex items-center gap-1.5">
+          <span className="rounded-full bg-indigo-50 px-2 py-0.5 text-[10px] font-semibold text-indigo-700">{uiT('+15 คะแนน')}</span>
+          <button
+            type="button"
+            aria-label={uiT('ตรวจคำตอบ')}
+            onClick={handleCheck}
+            className="rounded-lg bg-indigo-600 px-2.5 py-0.5 text-[11px] font-semibold text-white hover:bg-indigo-700"
+          >
+            {uiT('ตรวจคำตอบ')}
+          </button>
         </div>
       </div>
 
-      {/* Item 2 */}
-      <div className="space-y-1">
-        <div className="flex flex-wrap items-center justify-between gap-1">
-          <span className="font-semibold text-slate-700">{uiT('2. เลือกชุดลำดับ Reaction Plan ที่ถูกต้อง (1 จาก 3) และ Tier:')}</span>
-          <span className="rounded bg-amber-50 border border-amber-200 px-1.5 py-0.5 text-[10px] font-medium text-amber-800">
-            {uiT('ขั้นที่ 4 เป็นแนวปฏิบัติเพิ่มเติม (ไม่อยู่ใน Control Plan)')}
-          </span>
-        </div>
-        <div className="space-y-1">
-          {planSets.map((p) => (
-            <button
-              key={p.id}
-              type="button"
-              aria-label={p.text}
-              aria-pressed={planSet === p.id}
-              onClick={() => {
-                setPlanSet(p.id);
-                setFeedback(null);
-              }}
-              className={`block w-full rounded-lg border px-2.5 py-1 text-left ${
-                planSet === p.id ? 'border-indigo-600 bg-indigo-50 text-indigo-900 font-medium' : 'border-slate-200 bg-slate-50 text-slate-700'
-              }`}
-            >
-              {p.text}
-            </button>
-          ))}
-        </div>
-        <div className="flex items-center gap-1.5 pt-0.5">
-          <span className="text-slate-600">{uiT('เลือก Tier:')}</span>
-          {([1, 2, 3] as const).map((t) => (
-            <button
-              key={t}
-              type="button"
-              aria-label={uiT('Tier {0}').replace('{0}', String(t))}
-              aria-pressed={tier === t}
-              onClick={() => {
-                setTier(t);
-                setFeedback(null);
-              }}
-              className={`rounded border px-2.5 py-0.5 font-semibold ${
-                tier === t ? 'border-indigo-600 bg-indigo-600 text-white' : 'border-slate-300 bg-white text-slate-700'
-              }`}
-            >
-              {uiT('Tier {0}').replace('{0}', String(t))}
-            </button>
-          ))}
-        </div>
-      </div>
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-2 items-start">
+        {/* Left column: Items 1 & 2 */}
+        <div className="lg:col-span-7 space-y-1.5">
+          {/* Item 1 */}
+          <div className="flex flex-wrap items-center gap-1.5">
+            <span className="font-semibold text-slate-700 text-[10.5px]">
+              {uiT('1. ลดความเสี่ยง STN-40 ({0} pcs/hr) ให้ Parts at Risk ≤ 300 ชิ้น:').replace('{0}', String(stn40Rate))}
+            </span>
+            <div className="flex flex-wrap items-center gap-1">
+              {([120, 60, 30] as const).map((m) => {
+                const r = Math.round((stn40Rate * m) / 60);
+                const lbl = uiT('{0} นาที ({1} ชิ้น)').replace('{0}', String(m)).replace('{1}', r.toLocaleString());
+                return (
+                  <button
+                    key={m}
+                    type="button"
+                    aria-label={lbl}
+                    aria-pressed={interval === m}
+                    onClick={() => {
+                      setInterval(m);
+                      setFeedback(null);
+                    }}
+                    className={`rounded-lg border px-2 py-0.5 text-[10.5px] font-medium ${
+                      interval === m ? 'border-indigo-600 bg-indigo-50 text-indigo-900' : 'border-slate-200 bg-slate-50 text-slate-700'
+                    }`}
+                  >
+                    {lbl}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
 
-      {/* Item 3 */}
-      <div className="space-y-1">
-        <div className="font-semibold text-slate-700">{uiT('3. จับผิด LPA เลือกเฉพาะข้อที่ผิด 2 ข้อ:')}</div>
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-1.5">
-          {lpaItems.map((item, idx) => {
-            const selected = lpaPicks.includes(idx);
-            return (
-              <button
-                key={idx}
-                type="button"
-                aria-label={item}
-                aria-pressed={selected}
-                onClick={() => toggleLpa(idx)}
-                className={`rounded-lg border px-2 py-1 text-left ${
-                  selected ? 'border-indigo-600 bg-indigo-50 text-indigo-900 font-medium' : 'border-slate-200 bg-slate-50 text-slate-700'
-                }`}
-              >
-                {item}
-              </button>
-            );
-          })}
+          {/* Item 2 */}
+          <div className="space-y-1">
+            <div className="flex flex-wrap items-center justify-between gap-1">
+              <span className="font-semibold text-slate-700 text-[10.5px]">{uiT('2. เลือกชุดลำดับ Reaction Plan ที่ถูกต้อง (1 จาก 3) และ Tier:')}</span>
+              <span className="rounded bg-amber-50 border border-amber-200 px-1.5 py-0.5 text-[10px] font-medium text-amber-800">
+                {uiT('ขั้นที่ 4 เป็นแนวปฏิบัติเพิ่มเติม (ไม่อยู่ใน Control Plan)')}
+              </span>
+            </div>
+            <div className="space-y-1">
+              {planSets.map((p) => (
+                <button
+                  key={p.id}
+                  type="button"
+                  aria-label={p.text}
+                  aria-pressed={planSet === p.id}
+                  onClick={() => {
+                    setPlanSet(p.id);
+                    setFeedback(null);
+                  }}
+                  className={`block w-full rounded-lg border px-2 py-0.5 text-left text-[10.5px] leading-tight ${
+                    planSet === p.id ? 'border-indigo-600 bg-indigo-50 text-indigo-900 font-medium' : 'border-slate-200 bg-slate-50 text-slate-700'
+                  }`}
+                >
+                  {p.text}
+                </button>
+              ))}
+            </div>
+            <div className="flex items-center gap-1">
+              <span className="text-slate-600 text-[10.5px]">{uiT('เลือก Tier:')}</span>
+              {([1, 2, 3] as const).map((t) => (
+                <button
+                  key={t}
+                  type="button"
+                  aria-label={uiT('Tier {0}').replace('{0}', String(t))}
+                  aria-pressed={tier === t}
+                  onClick={() => {
+                    setTier(t);
+                    setFeedback(null);
+                  }}
+                  className={`rounded border px-2 py-0.5 text-[10.5px] font-semibold ${
+                    tier === t ? 'border-indigo-600 bg-indigo-600 text-white' : 'border-slate-300 bg-white text-slate-700'
+                  }`}
+                >
+                  {uiT('Tier {0}').replace('{0}', String(t))}
+                </button>
+              ))}
+            </div>
+          </div>
         </div>
-      </div>
 
-      <div className="flex justify-end">
-        <button
-          type="button"
-          aria-label={uiT('ตรวจคำตอบ')}
-          onClick={handleCheck}
-          className="rounded-lg bg-indigo-600 px-3 py-1 font-semibold text-white hover:bg-indigo-700"
-        >
-          {uiT('ตรวจคำตอบ')}
-        </button>
+        {/* Right column: Item 3 */}
+        <div className="lg:col-span-5 space-y-1">
+          <div className="font-semibold text-slate-700 text-[10.5px]">{uiT('3. จับผิด LPA เลือกเฉพาะข้อที่ผิด 2 ข้อ:')}</div>
+          <div className="space-y-1">
+            {lpaItems.map((item, idx) => {
+              const selected = lpaPicks.includes(idx);
+              return (
+                <button
+                  key={idx}
+                  type="button"
+                  aria-label={item}
+                  aria-pressed={selected}
+                  onClick={() => toggleLpa(idx)}
+                  className={`block w-full rounded-lg border px-2 py-0.5 text-left text-[10.5px] leading-tight ${
+                    selected ? 'border-indigo-600 bg-indigo-50 text-indigo-900 font-medium' : 'border-slate-200 bg-slate-50 text-slate-700'
+                  }`}
+                >
+                  {item}
+                </button>
+              );
+            })}
+          </div>
+        </div>
       </div>
 
       {feedback && (
         <div
-          className={`rounded-lg px-2.5 py-1.5 font-medium ${
+          className={`rounded-lg px-2 py-1 text-[10.5px] font-medium ${
             passed ? 'bg-emerald-50 text-emerald-800 border border-emerald-200' : 'bg-amber-50 text-amber-800 border border-amber-200'
           }`}
         >

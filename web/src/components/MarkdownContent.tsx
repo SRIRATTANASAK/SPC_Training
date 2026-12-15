@@ -22,21 +22,21 @@ export const MarkdownContent: React.FC<Props> = ({ markdown, className = '' }) =
             </div>
           ),
           thead: ({ children }) => (
-            <thead className="bg-white text-slate-900 font-bold">{children}</thead>
+            <thead className="bg-slate-50/70 text-slate-900 font-bold border-b border-slate-300">{children}</thead>
           ),
           tbody: ({ children }) => (
-            <tbody className="divide-y divide-slate-200 bg-white">{children}</tbody>
+            <tbody className="divide-y divide-slate-200 bg-white [&_tr:last-child_td]:border-b-0">{children}</tbody>
           ),
           tr: ({ children }) => (
             <tr className="hover:bg-slate-50 transition-colors">{children}</tr>
           ),
           th: ({ children }) => (
-            <th className="px-3 sm:px-4 py-2.5 sm:py-3 font-bold text-slate-900 border-r border-slate-300 last:border-r-0 text-center first:text-left text-xs sm:text-sm">
+            <th className="px-3 sm:px-4 py-2.5 sm:py-3 font-bold text-slate-900 border-b border-r border-slate-300 last:border-r-0 text-center first:text-left text-xs sm:text-sm">
               {children}
             </th>
           ),
           td: ({ children }) => (
-            <td className="px-3 sm:px-4 py-2.5 sm:py-3 text-slate-700 border-r border-slate-200 last:border-r-0 leading-relaxed align-middle text-xs sm:text-sm">
+            <td className="px-3 sm:px-4 py-2.5 sm:py-3 text-slate-700 border-b border-r border-slate-200 last:border-r-0 leading-relaxed align-middle text-xs sm:text-sm">
               {children}
             </td>
           ),

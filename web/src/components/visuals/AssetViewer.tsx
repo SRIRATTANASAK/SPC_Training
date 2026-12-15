@@ -76,9 +76,14 @@ interface Props {
   assetIds: string[];
   screenId: string;
   step?: number;
+  audioTime?: number;
+  audioDuration?: number;
 }
 
-const MODULE2_VISUAL_MAP: Record<string, { Component: React.FC; caption: string }> = {
+const MODULE2_VISUAL_MAP: Record<
+  string,
+  { Component: React.FC<{ audioTime?: number; audioDuration?: number }>; caption: string }
+> = {
   'AST-M2-001': {
     Component: AstM2001VariationHero,
     caption: 'จากความแปรปรวนของขนาดชิ้นงาน (Histogram) สู่โค้งความน่าจะเป็น (Probability Curve)',
@@ -375,7 +380,7 @@ const M1L1_S02_HOTSPOTS = [
   },
 ];
 
-export const AssetViewer: React.FC<Props> = ({ assetIds, screenId, step }) => {
+export const AssetViewer: React.FC<Props> = ({ assetIds, screenId, step, audioTime, audioDuration }) => {
   const [activeHotspot, setActiveHotspot] = useState<number | null>(null);
   const lang = useLang();
   const L = (th: string, en: string) => (lang === 'en' ? en : th);
@@ -585,12 +590,14 @@ export const AssetViewer: React.FC<Props> = ({ assetIds, screenId, step }) => {
           return <Component key={id} caption={uiT(caption)} step={step} />;
         }
 
-        if (MODULE2_VISUAL_MAP[id] || MODULE4_VISUAL_MAP[id]) {
-          const { Component, caption } = MODULE2_VISUAL_MAP[id] ?? MODULE4_VISUAL_MAP[id];
-          if (id === 'AST-M2-019') {
+        const m2Entry = MODULE2_VISUAL_MAP[id];
+        const m4Entry = MODULE4_VISUAL_MAP[id];
+        if (m2Entry || m4Entry) {
+          const caption = m2Entry ? m2Entry.caption : m4Entry.caption;
+          if (id === 'AST-M2-019' && m2Entry) {
             return (
               <figure key={id} className="space-y-1.5 w-full">
-                <Component />
+                <m2Entry.Component />
                 <figcaption className="rounded-lg bg-white px-3 py-1.5 text-xs text-slate-800 text-center">
                   {uiT(caption)}
                 </figcaption>
@@ -603,7 +610,11 @@ export const AssetViewer: React.FC<Props> = ({ assetIds, screenId, step }) => {
               className="flex flex-col justify-between gap-1 sm:h-full sm:min-h-0 w-full"
             >
               <div className="sm:flex-1 sm:min-h-0 flex flex-col [&>div]:flex-1 sm:[&>div]:min-h-0 [&>div]:flex [&>div]:flex-col [&>div]:justify-between [&>div]:!p-2.5 [&>div]:!space-y-1.5">
-                <Component />
+                {m2Entry ? (
+                  <m2Entry.Component audioTime={audioTime} audioDuration={audioDuration} />
+                ) : (
+                  <m4Entry.Component />
+                )}
               </div>
               <figcaption className="rounded-lg bg-white px-3 py-1 text-[11px] text-slate-800 text-center shrink-0">
                 {uiT(caption)}

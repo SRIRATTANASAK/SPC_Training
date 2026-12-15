@@ -1,5 +1,6 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { uiT } from '../../lib/uiI18n';
+import { useLang } from '../../lib/langContext';
 
 // Helper to generate SVG polyline/path points from exact Normal PDF
 function buildNormalCurvePoints(
@@ -573,8 +574,18 @@ export const AstM2007WhySamplingCards: React.FC = () => {
 // AST-M2-008: Population vs Sample (M2L2-S04)
 // Lot bin N (mu, sigma) extracting random sample n (xbar, s) vs biased top-layer grab
 // ---------------------------------------------------------------------------
-export const AstM2008PopulationVsSample: React.FC = () => {
-  const [biased, setBiased] = useState(false);
+export const AstM2008PopulationVsSample: React.FC<{ audioTime?: number; audioDuration?: number }> = ({
+  audioTime = 0,
+  audioDuration = 0,
+}) => {
+  const progress = audioDuration > 0 ? audioTime / audioDuration : 0;
+  // Auto-switch to Biased when narration reaches the Biased explanation (~68% of track, both TH and EN)
+  const cuedBiased = progress >= 0.68;
+  const [manualBiased, setManualBiased] = useState<boolean | null>(null);
+  useEffect(() => {
+    setManualBiased(null);
+  }, [cuedBiased]);
+  const biased = manualBiased ?? cuedBiased;
 
   return (
     <div className="rounded-xl border border-slate-200 bg-slate-50 p-3.5 text-slate-900 shadow-sm space-y-2.5">
@@ -585,18 +596,20 @@ export const AstM2008PopulationVsSample: React.FC = () => {
         <div className="flex gap-1">
           <button
             type="button"
-            onClick={() => setBiased(false)}
+            aria-pressed={!biased}
+            onClick={() => setManualBiased(false)}
             className={`rounded px-2.5 py-1 text-[10px] font-bold transition cursor-pointer ${
-              !biased ? 'bg-emerald-600 text-white' : 'bg-slate-100 text-slate-700'
+              !biased ? 'bg-emerald-600 text-white shadow-2xs' : 'bg-slate-200 text-slate-700 hover:bg-slate-300'
             }`}
           >
             {uiT('✓ สุ่มแบบตัวแทนที่ดี (Random)')}
           </button>
           <button
             type="button"
-            onClick={() => setBiased(true)}
+            aria-pressed={biased}
+            onClick={() => setManualBiased(true)}
             className={`rounded px-2.5 py-1 text-[10px] font-bold transition cursor-pointer ${
-              biased ? 'bg-rose-600 text-white' : 'bg-slate-100 text-slate-700'
+              biased ? 'bg-rose-600 text-white shadow-2xs' : 'bg-slate-200 text-slate-700 hover:bg-slate-300'
             }`}
           >
             {uiT('⚠️ สุ่มเฉพาะผิวบน (Biased)')}
@@ -607,7 +620,7 @@ export const AstM2008PopulationVsSample: React.FC = () => {
       <svg viewBox="0 0 440 165" className="w-full flex-1 min-h-0 mx-auto">
         {/* Population Bin */}
         <rect x="20" y="22" width="175" height="125" rx="8" fill="#0f172a" stroke="#38bdf8" strokeWidth="1.8" />
-        <text x="107" y="16" textAnchor="middle" className="fill-sky-300 text-[10px] font-bold">
+        <text x="107" y="16" textAnchor="middle" className="fill-sky-800 text-[10px] font-bold">
           Population Lot (N = 1,000 • μ, σ, p)
         </text>
 
@@ -647,12 +660,12 @@ export const AstM2008PopulationVsSample: React.FC = () => {
         })}
 
         {/* Arrow */}
-        <line x1="205" y1="84" x2="255" y2="84" stroke={biased ? '#fb7185' : '#34d399'} strokeWidth="2.5" />
+        <line x1="205" y1="84" x2="255" y2="84" stroke={biased ? '#e11d48' : '#059669'} strokeWidth="2.5" />
         <polygon
           points="255,79 266,84 255,89"
-          fill={biased ? '#fb7185' : '#34d399'}
+          fill={biased ? '#e11d48' : '#059669'}
         />
-        <text x="235" y="72" textAnchor="middle" className="fill-slate-300 text-[9px] font-bold">
+        <text x="235" y="72" textAnchor="middle" className={`${biased ? 'fill-rose-700' : 'fill-emerald-700'} text-[9px] font-bold`}>
           {biased ? uiT('หยิบแต่ชั้นบน') : uiT('สุ่มกระจายทั่วถัง')}
         </text>
 
@@ -667,7 +680,7 @@ export const AstM2008PopulationVsSample: React.FC = () => {
           stroke={biased ? '#fb7185' : '#34d399'}
           strokeWidth="1.8"
         />
-        <text x="347" y="28" textAnchor="middle" className="fill-emerald-300 text-[10px] font-bold">
+        <text x="347" y="28" textAnchor="middle" className={`${biased ? 'fill-rose-700' : 'fill-emerald-700'} text-[10px] font-bold`}>
           Sample (n = 5 • x̄, s, p̂)
         </text>
         {[0, 1, 2, 3, 4].map((k) => (
@@ -801,8 +814,8 @@ const SixSigmaMini: React.FC<{ k: number; pct: string; color: string; fill: stri
   const W = 150;
   const cx = W / 2;
   const u = (W - 12) / 13; // px per sigma, axis ±6.5σ
-  const base = 62;
-  const y = (z: number) => base - 50 * Math.exp(-0.5 * z * z);
+  const base = 44;
+  const y = (z: number) => base - 38 * Math.exp(-0.5 * z * z);
   const curve = Array.from({ length: 105 }, (_, i) => {
     const z = -6.5 + (13 * i) / 104;
     return `${(cx + z * u).toFixed(1)},${y(z).toFixed(1)}`;
@@ -813,26 +826,33 @@ const SixSigmaMini: React.FC<{ k: number; pct: string; color: string; fill: stri
     return `${(cx + z * u).toFixed(1)},${y(z).toFixed(1)}`;
   }).join(' ');
   return (
-    <svg viewBox={`0 0 ${W} 115`} className="block h-auto w-full" role="img">
-      <title>{uiT('ช่วง ±{0}σ ครอบคลุม {1} เปอร์เซ็นต์ของข้อมูล', k, pct)}</title>
-      <polygon points={`${(cx - k * u).toFixed(1)},${base} ${band} ${(cx + k * u).toFixed(1)},${base}`} fill={fill} />
-      <polyline points={curve} fill="none" stroke="#0369a1" strokeWidth="1.8" />
-      <line x1="4" y1={base} x2={W - 4} y2={base} stroke="#94a3b8" />
-      <line x1={cx - k * u} x2={cx - k * u} y1={y(k) - 4} y2={base} stroke={color} strokeWidth="1.5" />
-      <line x1={cx + k * u} x2={cx + k * u} y1={y(k) - 4} y2={base} stroke={color} strokeWidth="1.5" />
-      <text x={cx} y="77" textAnchor="middle" fontSize="13" fill="#475569">μ</text>
-      <text x={cx} y="93" textAnchor="middle" fontSize="14" fontWeight="700" fill={color}>{`±${k}σ`}</text>
-      <text x={cx} y="108" textAnchor="middle" fontSize="14" fontWeight="700" fill={color}>{`${pct}%`}</text>
-    </svg>
+    <div className="flex flex-col items-center">
+      <svg viewBox={`0 0 ${W} 56`} className="block h-[42px] w-full" role="img">
+        <title>{uiT('ช่วง ±{0}σ ครอบคลุม {1} เปอร์เซ็นต์ของข้อมูล', k, pct)}</title>
+        <polygon points={`${(cx - k * u).toFixed(1)},${base} ${band} ${(cx + k * u).toFixed(1)},${base}`} fill={fill} />
+        <polyline points={curve} fill="none" stroke="#0369a1" strokeWidth="1.8" />
+        <line x1="4" y1={base} x2={W - 4} y2={base} stroke="#94a3b8" />
+        <line x1={cx - k * u} x2={cx - k * u} y1={y(k) - 3} y2={base} stroke={color} strokeWidth="1.5" />
+        <line x1={cx + k * u} x2={cx + k * u} y1={y(k) - 3} y2={base} stroke={color} strokeWidth="1.5" />
+        <text x={cx} y="54" textAnchor="middle" fontSize="11" fill="#475569">μ</text>
+      </svg>
+      <div className="text-center text-[10px] font-bold leading-tight" style={{ color }}>
+        <span>{`±${k}σ`}</span> · <span>{`${pct}%`}</span>
+      </div>
+    </div>
   );
 };
-const SixSigmaStrip: React.FC = () => (
-  <div className="rounded-lg border border-violet-200 bg-white p-1.5" data-six-strip>
-    <div className="grid grid-cols-2 gap-1.5 sm:grid-cols-4">
+const SixSigmaStrip: React.FC<{ activeBand?: 1 | 2 | 3 | null }> = ({ activeBand = null }) => (
+  <div className="rounded-lg border border-violet-200 bg-white p-1" data-six-strip>
+    <div className="grid grid-cols-2 gap-1">
       {SIGMA_LEVELS.map((l) => (
         <figure
           key={l.k}
-          className="m-0 rounded-md border border-slate-200 bg-slate-50/60 p-0.5"
+          className={`m-0 rounded-md border px-1 py-0.5 transition ${
+            activeBand === l.k
+              ? 'border-sky-600 bg-sky-50 ring-2 ring-sky-300'
+              : 'border-slate-200 bg-slate-50/60'
+          }`}
           data-sigma-mini={l.k}
           {...(l.k === 6 ? { 'data-six-sigma': '' } : {})}
         >
@@ -840,12 +860,15 @@ const SixSigmaStrip: React.FC = () => (
         </figure>
       ))}
     </div>
-    <p className="mt-1.5 text-center text-xs leading-snug text-slate-600">{uiT('หางนอก ±6σ (สองข้างรวม) ≈ 0.002 ppm · ประมาณ 2 ใน 1 พันล้านชิ้น')}</p>
+    <p className="mt-1 text-center text-[10px] leading-tight text-slate-600">{uiT('หางนอก ±6σ (สองข้างรวม) ≈ 0.002 ppm · ประมาณ 2 ใน 1 พันล้านชิ้น')}</p>
   </div>
 );
 
 export const AstM2010NormalBellCurve: React.FC = () => {
+  const lang = useLang();
+  const L = (th: string, en: string) => (lang === 'en' ? en : th);
   const [preset, setPreset] = useState<'baseline' | 'shifted' | 'widened'>('baseline');
+  const [selectedBand, setSelectedBand] = useState<1 | 2 | 3 | null>(null);
   const baseY = 143;
   const mu0 = 230;
   const sigma0 = 55; // matches tick spacing 230 + k * 55
@@ -854,27 +877,47 @@ export const AstM2010NormalBellCurve: React.FC = () => {
   const baselinePts = buildNormalCurvePoints(25, 435, 3, mu0, sigma0, baseY, peakH0, sigma0);
   const shiftedPts = buildNormalCurvePoints(25, 445, 3, mu0 + 55, sigma0, baseY, peakH0, sigma0);
   const widenedPts = buildNormalCurvePoints(15, 445, 3, mu0, sigma0 * 1.45, baseY, peakH0, sigma0);
+  const shiftedArea = `25,${baseY} ${shiftedPts} 445,${baseY}`;
+  const widenedArea = `15,${baseY} ${widenedPts} 445,${baseY}`;
+  const baselineArea = `25,${baseY} ${baselinePts} 435,${baseY}`;
+
+  const presetSummary =
+    preset === 'baseline'
+      ? L(
+          'โหมดตรงเป้า (μ₀, σ₀): โค้งสมมาตรที่จุดกึ่งกลาง μ — พื้นที่ ±1σ = 68.27%, ±2σ = 95.45%, ±3σ = 99.73%',
+          'On-Target (μ₀, σ₀): Symmetric bell centered at μ — ±1σ = 68.27%, ±2σ = 95.45%, ±3σ = 99.73%'
+        )
+      : preset === 'shifted'
+        ? L(
+            'Shifted Mean (μ เลื่อน +1σ): ค่าเฉลี่ยขยับไปทางขวา +1σ (เส้นสีส้ม) ทำให้หางฝั่งขวาเกินขอบ +3σ₀ เพิ่มขึ้นชัดเจน',
+            'Shifted Mean (μ +1σ): The center shifts right by +1σ (amber curve), pushing more of the right tail beyond +3σ₀'
+          )
+        : L(
+            'Widened Sigma (σ กว้างขึ้น 1.45×): ความแปรปรวนขยายตัว (เส้นสีแดง) ยอดโค้งเตี้ยลงและหางทั้งสองข้างล้นออกนอก ±3σ₀',
+            'Widened Sigma (1.45× σ): Increased spread (red curve) flattens the peak and pushes both tails outside ±3σ₀'
+          );
 
   return (
-    <div className="rounded-xl border border-sky-200 bg-gradient-to-b from-sky-50 to-white p-3.5 text-slate-900 shadow-sm space-y-2.5">
-      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-sky-200 pb-2">
+    <div className="rounded-xl border border-sky-200 bg-gradient-to-b from-sky-50 to-white p-2 text-slate-900 shadow-sm space-y-1.5">
+      <div className="flex flex-wrap items-center justify-between gap-1.5 border-b border-sky-200 pb-1 shrink-0">
         <span className="text-[11px] font-extrabold uppercase tracking-wider text-sky-700">
           Normal Distribution (Mean = Median = Mode)
         </span>
-        <div className="flex gap-1">
+        <div className="flex flex-wrap gap-1">
           {(
             [
-              { id: 'baseline', label: 'ตรงเป้า (μ₀, σ₀)' },
-              { id: 'shifted', label: 'Shifted Mean (μ เลื่อน +1σ)' },
-              { id: 'widened', label: 'Widened Sigma (σ กว้างขึ้น)' },
+              { id: 'baseline', label: 'ตรงเป้า (μ₀, σ₀)', activeCls: 'bg-sky-600 text-white shadow-2xs' },
+              { id: 'shifted', label: 'Shifted Mean (μ เลื่อน +1σ)', activeCls: 'bg-amber-600 text-white shadow-2xs' },
+              { id: 'widened', label: 'Widened Sigma (σ กว้างขึ้น)', activeCls: 'bg-rose-600 text-white shadow-2xs' },
             ] as const
           ).map((p) => (
             <button
               key={p.id}
               type="button"
+              aria-pressed={preset === p.id}
               onClick={() => setPreset(p.id)}
               className={`rounded px-2 py-0.5 text-[10px] font-bold transition cursor-pointer ${
-                preset === p.id ? 'bg-sky-600 text-white' : 'bg-slate-200 text-slate-700 hover:bg-slate-300'
+                preset === p.id ? p.activeCls : 'bg-slate-200 text-slate-700 hover:bg-slate-300'
               }`}
             >
               {uiT(p.label)}
@@ -883,63 +926,152 @@ export const AstM2010NormalBellCurve: React.FC = () => {
         </div>
       </div>
 
-      <svg viewBox="0 0 460 175" className="w-full flex-1 min-h-0 mx-auto">
-        {/* Empirical bands matching +-3sigma (65..395), +-2sigma (120..340), +-1sigma (175..285) */}
-        <rect x="65" y="25" width="330" height="118" fill="#e0f2fe" opacity="0.9" rx="4" />
-        <rect x="120" y="25" width="220" height="118" fill="#bae6fd" opacity="0.9" rx="4" />
-        <rect x="175" y="25" width="110" height="118" fill="#7dd3fc" opacity="0.85" rx="4" />
-
-        {/* Baseline Curve */}
-        <polyline
-          points={baselinePts}
-          fill="none"
-          stroke={preset === 'baseline' ? '#0284c7' : '#94a3b8'}
-          strokeWidth={preset === 'baseline' ? '3' : '1.5'}
-          strokeDasharray={preset === 'baseline' ? undefined : '4 3'}
-        />
-
-        {/* Shifted Mean Curve */}
-        {preset === 'shifted' && (
-          <polyline points={shiftedPts} fill="none" stroke="#d97706" strokeWidth="3" />
-        )}
-
-        {/* Widened Sigma Curve */}
-        {preset === 'widened' && (
-          <polyline points={widenedPts} fill="none" stroke="#e11d48" strokeWidth="3" />
-        )}
-
-        {/* Centerline */}
-        <line x1="230" y1="22" x2="230" y2="143" stroke="#047857" strokeWidth="1.5" strokeDasharray="3 3" />
-        <text x="230" y="16" textAnchor="middle" className="fill-emerald-700 text-[9.5px] font-bold">
-          Mean = Median = Mode (μ)
-        </text>
-
-        <line x1="20" y1="143" x2="440" y2="143" stroke="#94a3b8" strokeWidth="1.5" />
-        {[-3, -2, -1, 0, 1, 2, 3].map((k) => (
-          <text
-            key={k}
-            x={230 + k * 55}
-            y="158"
-            textAnchor="middle"
-            className="fill-slate-600 text-[10.5px] font-mono font-bold"
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-2 flex-1 min-h-0 items-stretch">
+        <div className="lg:col-span-7 flex flex-col justify-between gap-1 min-h-0">
+          <svg
+            viewBox="0 0 460 175"
+            className="w-full flex-1 min-h-[145px] max-h-[190px] mx-auto"
+            data-normal-preset={preset}
           >
-            {k === 0 ? 'μ' : `${k > 0 ? '+' : ''}${k}σ`}
-          </text>
-        ))}
-      </svg>
+            {/* Empirical bands matching +-3sigma (65..395), +-2sigma (120..340), +-1sigma (175..285) */}
+            <rect
+              x="65"
+              y="25"
+              width="330"
+              height="118"
+              fill="#e0f2fe"
+              opacity={selectedBand === null ? 0.9 : selectedBand === 3 ? 0.95 : 0.25}
+              stroke={selectedBand === 3 ? '#059669' : 'none'}
+              strokeWidth={selectedBand === 3 ? '2' : '0'}
+              rx="4"
+            />
+            <rect
+              x="120"
+              y="25"
+              width="220"
+              height="118"
+              fill="#bae6fd"
+              opacity={selectedBand === null ? 0.9 : selectedBand === 2 ? 0.95 : 0.2}
+              stroke={selectedBand === 2 ? '#0891b2' : 'none'}
+              strokeWidth={selectedBand === 2 ? '2' : '0'}
+              rx="4"
+            />
+            <rect
+              x="175"
+              y="25"
+              width="110"
+              height="118"
+              fill="#7dd3fc"
+              opacity={selectedBand === null ? 0.85 : selectedBand === 1 ? 0.95 : 0.2}
+              stroke={selectedBand === 1 ? '#0284c7' : 'none'}
+              strokeWidth={selectedBand === 1 ? '2' : '0'}
+              rx="4"
+            />
 
-      <div className="grid grid-cols-2 sm:grid-cols-3 gap-1.5 text-center text-[11px]">
-        <div className="rounded bg-sky-50 p-1.5 border border-sky-200 text-slate-700">
-          <span className="font-bold text-sky-700">±1σ:</span> 68.27%
+            {/* Active Curve Fill */}
+            {preset === 'baseline' && <polygon points={baselineArea} fill="#0284c7" fillOpacity="0.14" />}
+            {preset === 'shifted' && <polygon points={shiftedArea} fill="#f59e0b" fillOpacity="0.24" />}
+            {preset === 'widened' && <polygon points={widenedArea} fill="#f43f5e" fillOpacity="0.22" />}
+
+            {/* Baseline Curve */}
+            <polyline
+              points={baselinePts}
+              fill="none"
+              stroke={preset === 'baseline' ? '#0284c7' : '#94a3b8'}
+              strokeWidth={preset === 'baseline' ? '3' : '1.6'}
+              strokeDasharray={preset === 'baseline' ? undefined : '4 3'}
+            />
+
+            {/* Shifted Mean Curve + Shift Indicator */}
+            {preset === 'shifted' && (
+              <g>
+                <polyline points={shiftedPts} fill="none" stroke="#d97706" strokeWidth="3.2" />
+                <line x1="285" y1="22" x2="285" y2="143" stroke="#d97706" strokeWidth="2" strokeDasharray="3 2" />
+                <line x1="234" y1="48" x2="281" y2="48" stroke="#b45309" strokeWidth="2" />
+                <polygon points="278,44 285,48 278,52" fill="#b45309" />
+                <text x="318" y="20" textAnchor="middle" className="fill-amber-700 text-[10px] font-extrabold">
+                  μ&apos; = μ + 1σ
+                </text>
+              </g>
+            )}
+
+            {/* Widened Sigma Curve + Spread Indicator */}
+            {preset === 'widened' && (
+              <g>
+                <polyline points={widenedPts} fill="none" stroke="#e11d48" strokeWidth="3.2" />
+                <line x1="150" y1="100" x2="310" y2="100" stroke="#e11d48" strokeWidth="1.8" />
+                <polygon points="154,96 146,100 154,104" fill="#e11d48" />
+                <polygon points="306,96 314,100 306,104" fill="#e11d48" />
+                <text x="230" y="94" textAnchor="middle" className="fill-rose-700 text-[10px] font-extrabold">
+                  σ&apos; = 1.45σ
+                </text>
+              </g>
+            )}
+
+            {/* Centerline */}
+            <line x1="230" y1="22" x2="230" y2="143" stroke="#047857" strokeWidth="1.5" strokeDasharray="3 3" />
+            <text
+              x={preset === 'shifted' ? 195 : 230}
+              y="16"
+              textAnchor="middle"
+              className="fill-emerald-700 text-[9.5px] font-bold"
+            >
+              {preset === 'shifted' ? 'μ₀' : 'Mean = Median = Mode (μ)'}
+            </text>
+
+            <line x1="20" y1="143" x2="440" y2="143" stroke="#94a3b8" strokeWidth="1.5" />
+            {[-3, -2, -1, 0, 1, 2, 3].map((k) => (
+              <text
+                key={k}
+                x={230 + k * 55}
+                y="158"
+                textAnchor="middle"
+                className="fill-slate-600 text-[10.5px] font-mono font-bold"
+              >
+                {k === 0 ? 'μ' : `${k > 0 ? '+' : ''}${k}σ`}
+              </text>
+            ))}
+          </svg>
+
+          <div
+            className={`shrink-0 rounded-md border px-2 py-0.5 text-[10.5px] leading-tight font-semibold ${
+              preset === 'baseline'
+                ? 'border-sky-200 bg-sky-50/80 text-sky-900'
+                : preset === 'shifted'
+                  ? 'border-amber-300 bg-amber-50 text-amber-900'
+                  : 'border-rose-300 bg-rose-50 text-rose-900'
+            }`}
+          >
+            {presetSummary}
+          </div>
         </div>
-        <div className="rounded bg-cyan-50 p-1.5 border border-cyan-200 text-slate-700">
-          <span className="font-bold text-cyan-700">±2σ:</span> 95.45%
-        </div>
-        <div className="rounded bg-emerald-50 p-1.5 border border-emerald-200 text-slate-700">
-          <span className="font-bold text-emerald-700">±3σ:</span> 99.73%
+
+        <div className="lg:col-span-5 flex flex-col justify-between gap-1 min-h-0">
+          <div className="grid grid-cols-3 gap-1 text-center text-[10.5px] shrink-0">
+            {(
+              [
+                { k: 1 as const, pct: '68.27%', base: 'bg-sky-50 border-sky-200 text-sky-800', active: 'bg-sky-600 border-sky-700 text-white shadow-2xs' },
+                { k: 2 as const, pct: '95.45%', base: 'bg-cyan-50 border-cyan-200 text-cyan-800', active: 'bg-cyan-600 border-cyan-700 text-white shadow-2xs' },
+                { k: 3 as const, pct: '99.73%', base: 'bg-emerald-50 border-emerald-200 text-emerald-800', active: 'bg-emerald-600 border-emerald-700 text-white shadow-2xs' },
+              ] as const
+            ).map((b) => {
+              const isSel = selectedBand === b.k;
+              return (
+                <button
+                  key={b.k}
+                  type="button"
+                  aria-pressed={isSel}
+                  onClick={() => setSelectedBand((prev) => (prev === b.k ? null : b.k))}
+                  className={`rounded p-1 border font-semibold transition cursor-pointer ${isSel ? b.active : `${b.base} hover:brightness-95`}`}
+                >
+                  <span className="font-bold">±{b.k}σ:</span> {b.pct}
+                </button>
+              );
+            })}
+          </div>
+          <SixSigmaStrip activeBand={selectedBand} />
         </div>
       </div>
-      <SixSigmaStrip />
     </div>
   );
 };

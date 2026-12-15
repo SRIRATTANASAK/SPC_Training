@@ -148,13 +148,14 @@ export const KnowledgeCheck: React.FC<Props> = ({
   };
 
   // เรนเดอร์ลำดับคงที่ตอน SSR/Hydration เพื่อไม่ให้เกิด React #418 แล้วสุ่มจริงทันทีหลัง mount บนเบราว์เซอร์
+  const fixedIdsKey = fixedQuestionIds ? fixedQuestionIds.join(',') : '';
   const [preparedQuestions, setPreparedQuestions] = useState<PreparedQuestion[]>(() => buildPrepared(false));
 
   useEffect(() => {
     setPreparedQuestions(buildPrepared(true));
     setSelected({});
     setSubmitted(false);
-  }, [lessonId, questions, fixedQuestionIds]);
+  }, [lessonId, questions, fixedIdsKey]);
 
   const score = preparedQuestions.filter(
     (item) => selected[item.question.id] === item.question.correct

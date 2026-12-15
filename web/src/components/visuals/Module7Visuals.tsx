@@ -361,38 +361,38 @@ export const AstM7004Sampling: React.FC<VisualProps> = ({ caption, step }) => {
         wide={COLUMN}
         render={(w) => {
           const PAD = 8;
-          const top = 40;
-          const plotH = 90;
+          const top = 28;
+          const plotH = 62;
           const lo = Math.min(...V4_STREAM);
           const hi = Math.max(...V4_STREAM);
           const sx = (i: number) => PAD + (i / (V4_STREAM.length - 1)) * (w - 2 * PAD);
           const sy = (val: number) => top + plotH - ((val - lo) / (hi - lo)) * plotH;
           const pick = (parts: number[], color: string, key: string) =>
-            parts.map((p) => <circle key={`${key}${p}`} data-pick={key} data-part={p} cx={sx(p - V4_PART0)} cy={sy(V4_STREAM[p - V4_PART0])} r={4.2} fill={color} stroke="#fff" strokeWidth="1" />);
+            parts.map((p) => <circle key={`${key}${p}`} data-pick={key} data-part={p} cx={sx(p - V4_PART0)} cy={sy(V4_STREAM[p - V4_PART0])} r={3.8} fill={color} stroke="#fff" strokeWidth="1" />);
           return (
-            <SvgShell w={w} h={top + plotH + 70} title={uiT('ข้อมูลกระบวนการชุดเดียว 2 วิธีหยิบ หยิบต่อเนื่องชิ้น 101 ถึง 105 เทียบหยิบกระจายทั้งชั่วโมง')} data={{ 'r-consecutive': round(v.rCons, 4), 'r-scattered': round(v.rScat, 4) }}>
-              <text x={PAD} y={14} fontSize={FONT} fontWeight={700} fill="#0f172a">
+            <SvgShell w={w} h={top + plotH + 46} title={uiT('ข้อมูลกระบวนการชุดเดียว 2 วิธีหยิบ หยิบต่อเนื่องชิ้น 101 ถึง 105 เทียบหยิบกระจายทั้งชั่วโมง')} data={{ 'r-consecutive': round(v.rCons, 4), 'r-scattered': round(v.rScat, 4) }}>
+              <text x={PAD} y={12} fontSize={FONT} fontWeight={700} fill="#0f172a">
                 {uiT('ชิ้นงานชุดเดียว 08:00–09:00 (ชิ้น {0}–{1})', V4_PART0, V4_PART0 + V4_STREAM.length - 1)}
               </text>
-              <text x={PAD} y={30} fontSize={FONT} fill="#475569">
+              <text x={PAD} y={24} fontSize={11} fill="#475569">
                 {uiT('มีดสึก → ค่าไหลขึ้นช้า ๆ')}
               </text>
-              {show(1) && V4_STREAM.map((val, i) => <circle key={i} cx={sx(i)} cy={sy(val)} r={1.6} fill="#94a3b8" />)}
+              {show(1) && V4_STREAM.map((val, i) => <circle key={i} cx={sx(i)} cy={sy(val)} r={1.5} fill="#94a3b8" />)}
               {show(2) && pick(V4_CONSEC_PARTS, '#059669', 'c')}
               {show(2) && pick(V4_SCATTER_PARTS, '#e11d48', 's')}
-              <line x1={PAD} x2={w - PAD} y1={top + plotH + 4} y2={top + plotH + 4} stroke="#64748b" />
-              <text x={PAD} y={top + plotH + 18} fontSize={FONT} fill="#334155">
+              <line x1={PAD} x2={w - PAD} y1={top + plotH + 3} y2={top + plotH + 3} stroke="#64748b" />
+              <text x={PAD} y={top + plotH + 14} fontSize={10.5} fill="#334155">
                 08:00
               </text>
-              <text x={w - PAD} y={top + plotH + 18} textAnchor="end" fontSize={FONT} fill="#334155">
+              <text x={w - PAD} y={top + plotH + 14} textAnchor="end" fontSize={10.5} fill="#334155">
                 09:00
               </text>
               {show(2) && (
                 <g data-ranges="">
-                  <text x={PAD} y={top + plotH + 38} fontSize={FONT} fontWeight={700} fill="#047857">
+                  <text x={PAD} y={top + plotH + 28} fontSize={11} fontWeight={700} fill="#047857">
                     {uiT('● ต่อเนื่อง 08:00 ชิ้น 101–105: R = {0}', v.rCons.toFixed(4))}
                   </text>
-                  <text x={PAD} y={top + plotH + 56} fontSize={FONT} fontWeight={700} fill="#be123c">
+                  <text x={PAD} y={top + plotH + 42} fontSize={11} fontWeight={700} fill="#be123c">
                     {uiT('● กระจาย 08:10…08:59: R = {0}', v.rScat.toFixed(4))}
                   </text>
                 </g>
@@ -402,18 +402,18 @@ export const AstM7004Sampling: React.FC<VisualProps> = ({ caption, step }) => {
         }}
       />
       {show(3) && (
-        <div data-containment="" className="space-y-1 rounded-lg border border-slate-300 bg-white px-2 py-1.5">
-          <div className="text-xs font-bold text-slate-900 sm:text-sm">{uiT('Parts at Risk = Line Speed × Interval / 60 (STN-40 จาก CSV: {0} pcs/hr)', v.rate)}</div>
+        <div data-containment="" className="space-y-0.5 rounded-lg border border-slate-300 bg-white px-2 py-1">
+          <div className="text-[10.5px] font-bold leading-tight text-slate-900">{uiT('Parts at Risk = Line Speed × Interval / 60 (STN-40 จาก CSV: {0} pcs/hr)', v.rate)}</div>
           {[
             { key: '120', label: uiT('ทุก 120 นาที'), val: v.before, color: 'bg-rose-500' },
             { key: '30', label: uiT('ทุก {0} นาที', STAMPING_NEW_INTERVAL), val: v.after, color: 'bg-emerald-600' },
           ].map((b) => (
-            <div key={b.key} className="flex items-center gap-2 text-xs sm:text-sm">
+            <div key={b.key} className="flex items-center gap-1.5 text-[10.5px] leading-tight">
               <span className="w-20 shrink-0">{b.label}</span>
-              <div className="h-4 min-w-0 flex-1 rounded bg-slate-100">
-                <div className={`h-4 rounded ${b.color}`} style={{ width: `${(b.val / v.before) * 100}%` }} />
+              <div className="h-3 min-w-0 flex-1 rounded bg-slate-100">
+                <div className={`h-3 rounded ${b.color}`} style={{ width: `${(b.val / v.before) * 100}%` }} />
               </div>
-              <b className="w-14 shrink-0 text-right">{fmtInt(b.val)}</b>
+              <b className="w-12 shrink-0 text-right">{fmtInt(b.val)}</b>
             </div>
           ))}
         </div>
