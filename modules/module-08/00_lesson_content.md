@@ -185,6 +185,7 @@
 - **สรุปหลักฐานจาก 7 QC Tools (`FIX-B Hydraulic Clamp Leak`):**
   - **Control Chart + Stratification:** `FIX-A` เสถียรตลอด 3 กะ (`Clamp_Pressure = 60.4–61.0 bar`), แต่ `FIX-B` แรงดันตกจาก `53.5 → 40.0 bar` ทำให้รูเจาะโต (`X̄ = 40.0146 → 40.0350 mm`) และชิ้นงานสั่น (`R = 0.0440, 0.0480 > 0.0423` + `Max Raw = 40.059 > 40.050 USL`!)
   - **Scatter Proof:** `Clamp Pressure` สัมพันธ์เชิงลบกับ `X̄` ที่ **$r = -0.9955$** และกับ `Range` ที่ **$r = -0.8921$** ขณะที่ `Coolant Temp` ($r = -0.2066$) ไม่ใช่ต้นเหตุ!
+- **Pareto Proof:** `DEF-01` (`Bore Oversize & Chatter` บน `FIX-B`) คิดเป็น `56.0%` ของจำนวนเสีย แต่สร้างความเสียหาย `81.6%` ของ COPQ (`50,400 / 61,740 THB`)
 
 ## M8L4-S06 — Interactive Workshop Part B: 5 Why, Poka-Yoke & PDCA Closure
 `<Interactive id="INT-M8-L4-02" />`

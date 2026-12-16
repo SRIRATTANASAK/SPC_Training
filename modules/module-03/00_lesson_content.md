@@ -112,6 +112,7 @@ $$\text{Margin of Error (ME)} = t_{\alpha/2, \, n-1} \cdot \frac{s}{\sqrt{n}}, \
 ## M3L3-S05 — Statistical vs Practical Significance
 `<Asset id="AST-M3-012" />`
 - **คำเตือนสำหรับวิศวกร:** ถ้าเก็บตัวอย่างเยอะมาก เช่น `n = 10,000` ชิ้น ความต่างเพียง **`0.002 mm`** (สมมติ $\sigma \approx 0.06$ mm) ก็อาจได้ `p-value = 0.001` (Statistically Significant) ทั้งที่ในทางวิศวกรรมไม่มีผลต่อฟังก์ชันชิ้นงานเลย (Not Practically Significant) — **ต้องดู Confidence Interval ของความต่างร่วมกับ Specification เสมอ!**
+- **ในทางกลับกัน:** ถ้ามีตัวอย่างเพียง `n = 5` ชิ้น แม้ความต่างจะถึง **`0.05 mm`** (สมมติ $\sigma \approx 0.06$ mm) จะได้ `p-value ≈ 0.062` (ยังไม่มีนัยสำคัญทางสถิติ)
 
 ## M3L3-S06 — Interactive Alpha–Beta–Power Visualizer
 `<Interactive id="INT-M3-L3-01" />`
@@ -139,6 +140,7 @@ $$t = \frac{\bar{x} - \mu_0}{s / \sqrt{n}}, \qquad df = n - 1$$
 - **ใช้เมื่อไร:** เทียบค่าเฉลี่ยของ **1 กระบวนการ** กับ **Target / Standard ($\mu_0$)**
 - **ตัวอย่างหน้างาน (`MC-A` จาก Workshop):** เป้าหมาย `120.0 N`, วัด 20 ชิ้นได้ $\bar{x} = 119.50\text{ N}, s = 1.581\text{ N}$
   - $t = \frac{119.50 - 120.00}{1.581 / \sqrt{20}} = -1.415$ (`p = 0.173 >= 0.05`) → **Fail to Reject $H_0$** (ค่าเฉลี่ยยังไม่ต่างจากเป้า 120 N อย่างมีนัยสำคัญ)
+  - เขตปฏิเสธ: $|t| > 2.093$ (`df = 19`, $\alpha = 0.05$ สองด้าน) ค่า $t = -1.415$ ไม่อยู่ในเขตนี้ จึงไม่ปฏิเสธ $H_0$
 
 ## M3L4-S03 — 2-Sample T-Test (vs Paired T-Test)
 `<Asset id="AST-M3-015" />`

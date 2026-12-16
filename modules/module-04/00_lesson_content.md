@@ -66,6 +66,7 @@
 ## M4L2-S04 — Interactive VOP-Inside-VOC Explorer
 `<Interactive id="INT-M4-L2-01" />`
 - ปรับตำแหน่ง Mean ($\mu$) และความกว้าง SD ($\sigma$) ของเครื่องจักรภายในกรอบ `LSL = 9.85, Target = 10.00, USL = 10.15` เพื่อสังเกต `% Tolerance Used = (6σ / (USL - LSL)) × 100%` และพื้นที่หลุด Spec
+- เมื่อ Mean อยู่ตรงกลาง งานยานยนต์และงานทั่วไปที่ต้องการ `Cpk 1.67` ควรใช้ `% Tolerance Used` ไม่เกิน `60%` ส่วนงานเซมิคอนดักเตอร์ที่ต้องการ `1.50` ไม่เกินประมาณ `66.7%`
 
 ## M4L2-S05 — Lesson 2 Knowledge Check (`KC-M4-L2`)
 - ทบทวน 2 ข้อ (`M4-Q013`, `M4-Q018`)

@@ -88,7 +88,7 @@
 
 ## M9L2-S06 — Interactive Repeatability vs Reproducibility Lab
 `<Interactive id="INT-M9-L2-01" />`
-- ทดลองสลับ 2 สถานการณ์บน Control Chart (`Range Chart by Appraiser` และ `Xbar Chart by Appraiser`): **`EV > AV`** vs **`AV > AV (Appraiser B กดแรง)`** แล้วเลือกวิธีแก้ไขให้ `%GRR` ลดต่ำกว่า `10%` และ `ndc >= 5` (`+10 pts`)
+- ทดลองสลับ 2 สถานการณ์บน Control Chart (`Range Chart by Appraiser` และ `Xbar Chart by Appraiser`): **`EV > AV`** vs **`AV > EV (Appraiser B กดแรง)`** แล้วเลือกวิธีแก้ไขให้ `%GRR` ลดต่ำกว่า `10%` และ `ndc >= 5` (`+10 pts`)
 
 ## M9L2-S07 — Calculation Methods: `X̄-R` (Average & Range) vs `ANOVA`
 `<Asset id="AST-M9-019" />`
@@ -172,8 +172,9 @@
   1. **Components of Variation Bar:** เทียบ `Repeatability` vs `Reproducibility` vs `Part-to-Part`
   2. **`R` Chart by Appraiser:** มีจุดเกิน `UCL_R` หรือไม่? (ถ้ามี → คนนั้นวัดไม่สม่ำเสมอ)
   3. **`Xbar` Chart by Appraiser:** จุดควร **ออกนอก `UCL/LCL` ให้มากที่สุด** (เพื่อพิสูจน์ว่าเครื่องวัดแยกความต่างระหว่าง Part ได้!)
-  4. **By Part & By Appraiser Plots:** เส้นค่าเฉลี่ยของ A, B, C ขนานทับกันหรือไม่?
-  5. **Part × Appraiser Interaction:** เส้นตัดกันไขว้ไปมาหรือไม่?
+  4. **By Part Plot:** ค่าเฉลี่ยของแต่ละชิ้นงานต่างกันชัดเจนหรือไม่? (ควรต่างกันมาก)
+  5. **By Appraiser Plot:** เส้นค่าเฉลี่ยของ A, B, C ขนานทับกันหรือไม่?
+  6. **Part × Appraiser Interaction:** เส้นตัดกันไขว้ไปมาหรือไม่?
 
 ## M9L4-S02 — Workshop Intro: Pin OD Gage R&R Study (`10 Parts × 3 × 3`)
 `<Asset id="AST-M9-014" />`
