@@ -176,7 +176,7 @@ const MODULE5_VISUAL_MAP: Record<string, { Component: React.FC<VisualProps>; cap
   'AST-M5-001': { Component: AstM5001CapabilityToControl, caption: 'จาก Capability (M4) สู่ Real-Time Control (M5)' },
   'AST-M5-002': { Component: AstM5002Shewhart1924, caption: 'Walter Shewhart (1924): Common Cause vs Special Cause' },
   'AST-M5-003': { Component: AstM5003PreventionVsDetection, caption: 'Prevention (คุมกระบวนการ) vs Detection (ตรวจคัดทิ้ง)' },
-  'AST-M5-004': { Component: AstM5004AiagJedec, caption: 'AIAG SPC Framework & JEDEC JESD557C (Cpk(AIAG) ≥ 1.33)' },
+  'AST-M5-004': { Component: AstM5004AiagJedec, caption: 'AIAG SPC Framework & JEDEC JESD557C (Cpk(AIAG) ≥ 1.67 · Cpk(JEDEC) ≥ 1.50)' },
   'AST-M5-008': { Component: AstM5008Phase1VsPhase2, caption: 'Phase I (Trial Limits) vs Phase II (Ongoing Control)' },
   'AST-M5-009': { Component: AstM5009GoldenReadingOrder, caption: 'Golden Reading Order: อ่านกราฟ R ก่อนอ่านกราฟ X̄' },
   'AST-M5-012': { Component: AstM5012Stratification, caption: 'Stratification (Hugging CL): จุดเกาะชิดเส้นกลาง CL ในโซน C' },
