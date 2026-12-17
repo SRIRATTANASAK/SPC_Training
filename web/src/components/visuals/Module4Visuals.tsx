@@ -192,10 +192,10 @@ export const AstM4009CpkInteractive: React.FC = () => {
     <div className="rounded-xl border border-sky-500/40 bg-slate-50 dark:bg-slate-900/70 p-4 space-y-3">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div className="text-sm font-bold text-sky-700 dark:text-sky-700">
-          {uiT('จำลองผลของการเลื่อนจุดกึ่งกลาง (Off-Center) ต่อค่า Cpk')}
+          {uiT('จำลองผลของการเลื่อนจุดกึ่งกลาง (Off-Center) ต่อค่า Cpk(AIAG)')}
         </div>
         <span className={`px-2.5 py-0.5 rounded-full text-xs font-bold ${cpk >= 1.67 ? 'bg-emerald-100 text-emerald-800' : cpk >= 1.0 ? 'bg-amber-100 text-amber-800' : 'bg-rose-100 text-rose-800'}`}>
-          Cpk = {cpk.toFixed(2)}
+          Cpk(AIAG) = {cpk.toFixed(2)}
         </span>
       </div>
       <svg viewBox="0 0 360 120" className="w-full h-32 bg-white dark:bg-slate-50 rounded-lg border border-slate-200 dark:border-slate-200">
@@ -233,7 +233,7 @@ export const AstM4009CpkInteractive: React.FC = () => {
           <div className="font-bold text-slate-800 dark:text-slate-900">{cpu.toFixed(2)}</div>
         </div>
         <div className="p-2 rounded bg-sky-50 dark:bg-sky-950/50 border border-sky-300 dark:border-sky-300">
-          <div className="text-sky-600 dark:text-sky-700">Cpk = min(Cpl, Cpu)</div>
+          <div className="text-sky-600 dark:text-sky-700">Cpk(AIAG) = min(Cpl, Cpu)</div>
           <div className="font-bold text-sky-700 dark:text-sky-700">{cpk.toFixed(2)}</div>
         </div>
       </div>
@@ -310,7 +310,7 @@ export const AstM4010SigmaWithinVsOverall: React.FC<{ notes?: [React.ReactNode, 
       </div>
       <div className="grid grid-cols-1 gap-3 text-xs md:grid-cols-2 sm:text-sm">
         <div className="min-w-0 rounded-lg border border-sky-300 bg-white p-3 dark:border-sky-300 dark:bg-white">
-          <div className="mb-1 font-bold text-sky-700 dark:text-sky-700">{uiT('1. σ̂_within = R̄ / d₂ (ใช้คำนวณ Cp, Cpk)')}</div>
+          <div className="mb-1 font-bold text-sky-700 dark:text-sky-700">{uiT('1. σ̂_within = R̄ / d₂ (ใช้คำนวณ Cp, Cpk(AIAG))')}</div>
           <div className="mx-auto max-w-sm"><SigmaExample kind="within" shift={hasShift} /></div>
           <p className="text-slate-600 dark:text-slate-700">
             {uiT('วัดความแปรปรวน')} <strong>{uiT('"ภายในแต่ละกลุ่มย่อย"')}</strong> {uiT('เท่านั้น จึงสะท้อนศักยภาพที่ดีที่สุดของเครื่องจักร')}
@@ -319,7 +319,7 @@ export const AstM4010SigmaWithinVsOverall: React.FC<{ notes?: [React.ReactNode, 
           {notes?.[0] && <div className="mt-2 rounded-md border border-sky-200 bg-sky-50 p-2 text-slate-700" data-note="within">{notes[0]}</div>}
         </div>
         <div className="min-w-0 rounded-lg border border-rose-300 bg-white p-3 dark:border-rose-300 dark:bg-white">
-          <div className="mb-1 font-bold text-rose-700 dark:text-rose-700">{uiT('2. s_overall = SD ของข้อมูลดิบทั้งหมด (ใช้คำนวณ Pp, Ppk)')}</div>
+          <div className="mb-1 font-bold text-rose-700 dark:text-rose-700">{uiT('2. s_overall = SD ของข้อมูลดิบทั้งหมด (ใช้คำนวณ Pp, Cpk(JEDEC))')}</div>
           <div className="mx-auto max-w-sm"><SigmaExample kind="overall" shift={hasShift} /></div>
           <p className="text-slate-600 dark:text-slate-700">
             {uiT('รวมความแปรปรวน')} <strong>{uiT('"ภายในกลุ่ม + ระหว่างกลุ่ม (Shift/Drift)"')}</strong> {uiT('ที่ลูกค้าได้รับจริง')}
@@ -343,7 +343,7 @@ const bell = (cx: number, sd: number, h: number, base: number, x0 = 6, x1 = 294)
 const CaseSvg: React.FC<{ kind: 'same' | 'drift' | 'offcenter' }> = ({ kind }) => (
   <svg viewBox="0 0 300 150" className="block h-auto w-full" role="img" data-case={kind}>
     <title>
-      {uiT(kind === 'same' ? 'ตัวอย่าง Cpk ใกล้เคียง Ppk: เส้นโค้งภายในกลุ่มและรวมทุกจุดกว้างเท่ากัน' : kind === 'drift' ? 'ตัวอย่าง Cpk มากกว่า Ppk: ค่าเฉลี่ยของกลุ่มเลื่อนไปมา ทำให้โค้งรวมกว้างกว่าโค้งภายในกลุ่ม' : 'ตัวอย่าง Cp มากกว่า Cpk: โค้งแคบแต่ค่าเฉลี่ยเบี้ยวเข้าใกล้ USL')}
+      {uiT(kind === 'same' ? 'ตัวอย่าง Cpk(AIAG) ใกล้เคียง Cpk(JEDEC): เส้นโค้งภายในกลุ่มและรวมทุกจุดกว้างเท่ากัน' : kind === 'drift' ? 'ตัวอย่าง Cpk(AIAG) มากกว่า Cpk(JEDEC): ค่าเฉลี่ยของกลุ่มเลื่อนไปมา ทำให้โค้งรวมกว้างกว่าโค้งภายในกลุ่ม' : 'ตัวอย่าง Cp มากกว่า Cpk(AIAG): โค้งแคบแต่ค่าเฉลี่ยเบี้ยวเข้าใกล้ USL')}
     </title>
     <line x1="6" y1="104" x2="294" y2="104" stroke="#94a3b8" />
     <line x1="30" y1="14" x2="30" y2="104" stroke="#ef4444" strokeWidth="2" />
@@ -355,7 +355,7 @@ const CaseSvg: React.FC<{ kind: 'same' | 'drift' | 'offcenter' }> = ({ kind }) =
         <polyline points={bell(150, 34, 70, 104)} fill="rgba(16,185,129,0.20)" stroke="#059669" strokeWidth="2.5" />
         <line x1="116" x2="184" y1="60" y2="60" stroke="#047857" strokeWidth="2" />
         <text x="150" y="26" textAnchor="middle" fontSize="12" fontWeight="700" fill="#047857">within = overall</text>
-        <text x="150" y="136" textAnchor="middle" fontSize="12" fill="#334155">Cpk ≈ Ppk</text>
+        <text x="150" y="136" textAnchor="middle" fontSize="11" fill="#334155">Cpk(AIAG) ≈ Cpk(JEDEC)</text>
       </>
     )}
     {kind === 'drift' && (
@@ -365,7 +365,7 @@ const CaseSvg: React.FC<{ kind: 'same' | 'drift' | 'offcenter' }> = ({ kind }) =
         ))}
         <polyline points={bell(150, 52, 54, 104)} fill="rgba(244,63,94,0.12)" stroke="#e11d48" strokeWidth="2.5" strokeDasharray="5 3" />
         <text x="150" y="30" textAnchor="middle" fontSize="12" fontWeight="700" fill="#0369a1">{uiT('within แคบ (กลุ่มเลื่อน)')}</text>
-        <text x="150" y="136" textAnchor="middle" fontSize="12" fill="#be123c">{uiT('overall กว้าง → Ppk ต่ำ')}</text>
+        <text x="150" y="136" textAnchor="middle" fontSize="11" fill="#be123c">{uiT('overall กว้าง → Cpk(JEDEC) ต่ำ')}</text>
       </>
     )}
     {kind === 'offcenter' && (
@@ -375,7 +375,7 @@ const CaseSvg: React.FC<{ kind: 'same' | 'drift' | 'offcenter' }> = ({ kind }) =
         <text x="150" y="18" textAnchor="middle" fontSize="12" fill="#475569">{uiT('กึ่งกลางสเปก')}</text>
         <line x1="150" x2="228" y1="86" y2="86" stroke="#d97706" strokeWidth="2" />
         <text x="172" y="78" textAnchor="middle" fontSize="12" fontWeight="700" fill="#b45309">{uiT('เบี้ยว')}</text>
-        <text x="150" y="136" textAnchor="middle" fontSize="12" fill="#b45309">{uiT('Cp 2.00 แต่ Cpk 0.67')}</text>
+        <text x="150" y="136" textAnchor="middle" fontSize="11" fill="#b45309">{uiT('Cp 2.00 แต่ Cpk(AIAG) 0.67')}</text>
       </>
     )}
   </svg>
@@ -383,28 +383,28 @@ const CaseSvg: React.FC<{ kind: 'same' | 'drift' | 'offcenter' }> = ({ kind }) =
 export const AstM4011PpPpkDiagnosis: React.FC = () => (
   <div className="space-y-3 rounded-xl border border-indigo-500/40 bg-slate-50 p-3 dark:bg-slate-900/70" data-asset-m4-011>
     <div className="rounded-lg bg-indigo-600 px-3 py-2 text-xs font-semibold text-white sm:text-sm">
-      {uiT('ข้อกำหนดโรงงาน: Cpk หมายถึง Cpk(AIAG) [ใช้ σ̂_within] ส่วน Ppk หมายถึง Cpk(JEDEC) [ใช้ s_overall]')}
+      {uiT('ข้อกำหนดโรงงาน: Cpk(AIAG) ใช้ σ̂_within ส่วน Cpk(JEDEC) ใช้ s_overall')}
     </div>
     <div className="grid grid-cols-1 gap-3 text-xs sm:grid-cols-2 lg:grid-cols-3 sm:text-sm">
       <div className="min-w-0 rounded-lg border-2 border-emerald-400 bg-white p-3 dark:bg-slate-100">
-        <div className="font-bold text-emerald-700 dark:text-emerald-700">{uiT('กรณี Cpk ≈ Ppk')}</div>
+        <div className="font-bold text-emerald-700 dark:text-emerald-700">{uiT('กรณี Cpk(AIAG) ≈ Cpk(JEDEC)')}</div>
         <CaseSvg kind="same" />
         <p className="mt-1 text-slate-600 dark:text-slate-700">
           {uiT('กระบวนการเสถียร ไม่มี Shift/Drift ระหว่างกลุ่มย่อย — ใช้ Cpk(AIAG) รายงานได้มั่นใจ')}
         </p>
       </div>
       <div className="min-w-0 rounded-lg border-2 border-rose-400 bg-white p-3 dark:bg-slate-100">
-        <div className="font-bold text-rose-700 dark:text-rose-700">{uiT('กรณี Cpk >> Ppk')}</div>
+        <div className="font-bold text-rose-700 dark:text-rose-700">{uiT('กรณี Cpk(AIAG) >> Cpk(JEDEC)')}</div>
         <CaseSvg kind="drift" />
         <p className="mt-1 text-slate-600 dark:text-slate-700">
-          {uiT('เครื่องจักรดี (Cpk สูง) แต่มี Shift/Drift ระหว่างล็อตหรือกะ (Ppk ต่ำ) — ต้องแก้ Special Cause ก่อน!')}
+          {uiT('เครื่องจักรดี (Cpk(AIAG) สูง) แต่มี Shift/Drift ระหว่างล็อตหรือกะ (Cpk(JEDEC) ต่ำ) — ต้องแก้ Special Cause ก่อน!')}
         </p>
       </div>
       <div className="min-w-0 rounded-lg border-2 border-amber-400 bg-white p-3 sm:col-span-2 lg:col-span-1 dark:bg-slate-100">
-        <div className="font-bold text-amber-700 dark:text-amber-700">{uiT('กรณี Cp >> Cpk')}</div>
+        <div className="font-bold text-amber-700 dark:text-amber-700">{uiT('กรณี Cp >> Cpk(AIAG)')}</div>
         <CaseSvg kind="offcenter" />
         <p className="mt-1 text-slate-600 dark:text-slate-700">
-          {uiT('Cp 2.00 แต่ Cpk 0.67 — ความกว้างผ่าน แต่จุดกึ่งกลางเบี้ยว ต้องจัด Center กระบวนการก่อน')}
+          {uiT('Cp 2.00 แต่ Cpk(AIAG) 0.67 — ความกว้างผ่าน แต่จุดกึ่งกลางเบี้ยว ต้องจัด Center กระบวนการก่อน')}
         </p>
       </div>
     </div>
@@ -423,14 +423,14 @@ export const AstM4013WorkedAnimation: React.FC = () => {
     { title: 'ขั้นที่ 2: หา σ̂_within', detail: 'σ̂_within = R̄ / d₂ = 0.0623 / 2.326 = 0.0268' },
     { title: 'ขั้นที่ 3: คำนวณ Cp', detail: 'Cp = (USL − LSL) / (6 × σ̂_within) = 0.30 / (6 × 0.0268) = 1.87' },
     {
-      title: 'ขั้นที่ 4: คำนวณ Cpk',
-      detail: 'Cpu = (10.15 − 10.0182) / (3 × 0.0268) = 1.64 | Cpl = (10.0182 − 9.85) / (3 × 0.0268) = 2.09 → Cpk = 1.64',
+      title: 'ขั้นที่ 4: คำนวณ Cpk(AIAG)',
+      detail: 'Cpu = (10.15 − 10.0182) / (3 × 0.0268) = 1.64 | Cpl = (10.0182 − 9.85) / (3 × 0.0268) = 2.09 → Cpk(AIAG) = 1.64',
     },
     { title: 'ขั้นที่ 5: คำนวณ Pp', detail: 'Pp = (USL − LSL) / (6 × s_overall) = 0.30 / (6 × 0.0383) = 1.31' },
     {
-      title: 'ขั้นที่ 6: คำนวณ Ppk และวินิจฉัย',
+      title: 'ขั้นที่ 6: คำนวณ Cpk(JEDEC) และวินิจฉัย',
       detail:
-        'Ppk = (10.15 − 10.0182) / (3 × 0.0383) = 1.15 | 20 กลุ่ม < 25 กลุ่มที่แนะนำ → รายงานเป็นค่าเบื้องต้น (Preliminary) · Ppk ต่ำกว่า Cpk แปลว่ามี Drift',
+        'Cpk(JEDEC) = (10.15 − 10.0182) / (3 × 0.0383) = 1.15 | 20 กลุ่ม < 25 กลุ่มที่แนะนำ → รายงานเป็นค่าเบื้องต้น (Preliminary) · Cpk(JEDEC) ต่ำกว่า Cpk(AIAG) แปลว่ามี Drift',
     },
   ];
 
@@ -470,7 +470,7 @@ export const AstM4013WorkedAnimation: React.FC = () => {
 export const AstM4016JedecKeyPoints: React.FC = () => (
   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
     <div className="p-3 rounded-xl border border-sky-400/50 bg-sky-50/60 dark:bg-sky-950/20">
-      <div className="font-bold text-sky-700 dark:text-sky-700">1. Cpk Target</div>
+      <div className="font-bold text-sky-700 dark:text-sky-700">1. Cpk(JEDEC) Target</div>
       <p className="text-slate-600 dark:text-slate-700 mt-1">{uiT('ผู้ผลิตกำหนด Target เองตามระดับความสำคัญ (โรงงานกำหนด ≥ 1.50)')}</p>
     </div>
     <div className="p-3 rounded-xl border border-indigo-400/50 bg-indigo-50/60 dark:bg-indigo-950/20">
@@ -478,8 +478,8 @@ export const AstM4016JedecKeyPoints: React.FC = () => (
       <p className="text-slate-600 dark:text-slate-700 mt-1">{uiT('คำนวณเส้นควบคุมจาก SD ของค่าเฉลี่ยกลุ่มย่อย')}</p>
     </div>
     <div className="p-3 rounded-xl border border-amber-400/50 bg-amber-50/60 dark:bg-amber-950/20">
-      <div className="font-bold text-amber-700 dark:text-amber-700">{uiT('3. นิยาม σ ของ Cp/Cpk')}</div>
-      <p className="text-slate-600 dark:text-slate-700 mt-1">{uiT('ใช้ ST = SD ของข้อมูลดิบทั้งหมด (ในโรงงานนี้เรียกว่า Ppk)')}</p>
+      <div className="font-bold text-amber-700 dark:text-amber-700">{uiT('3. นิยาม σ ของ Cp/Cpk(JEDEC)')}</div>
+      <p className="text-slate-600 dark:text-slate-700 mt-1">{uiT('ใช้ ST = SD ของข้อมูลดิบทั้งหมด')}</p>
     </div>
     <div className="p-3 rounded-xl border border-rose-400/50 bg-rose-50/60 dark:bg-rose-950/20">
       <div className="font-bold text-rose-700 dark:text-rose-700">{uiT('4. OCAP เมื่อออกนอกควบคุม')}</div>
@@ -539,7 +539,7 @@ export const AstM4006BilateralUnilateral: React.FC<{ notes?: React.ReactNode[] }
       title: '2 ด้าน (Bilateral)',
       example: 'ความยาวพิน 10.00 ± 0.15 mm',
       limits: 'มีทั้ง LSL และ USL',
-      use: 'ใช้ Cp + Cpk',
+      use: 'ใช้ Cp + Cpk(AIAG)',
       cpDim: false,
       tone: 'border-emerald-400 bg-emerald-50/50',
     },
@@ -547,7 +547,7 @@ export const AstM4006BilateralUnilateral: React.FC<{ notes?: React.ReactNode[] }
       title: '1 ด้าน ล่าง (LSL only)',
       example: 'Wire Bond Pull Force ≥ 5.0 gf',
       limits: 'มีเฉพาะ LSL (ยิ่งมากยิ่งดี)',
-      use: 'ใช้ Cpl เท่านั้น (Cpk = Cpl)',
+      use: 'ใช้ Cpl เท่านั้น (Cpk(AIAG) = Cpl)',
       cpDim: true,
       tone: 'border-sky-400 bg-sky-50/50',
     },
@@ -555,7 +555,7 @@ export const AstM4006BilateralUnilateral: React.FC<{ notes?: React.ReactNode[] }
       title: '1 ด้าน บน (USL only)',
       example: 'Flatness ≤ 0.05 mm / Leakage',
       limits: 'มีเฉพาะ USL (ยิ่งน้อยยิ่งดี)',
-      use: 'ใช้ Cpu เท่านั้น (Cpk = Cpu)',
+      use: 'ใช้ Cpu เท่านั้น (Cpk(AIAG) = Cpu)',
       cpDim: true,
       tone: 'border-indigo-400 bg-indigo-50/50',
     },
@@ -691,7 +691,7 @@ export const AstM4012PpmLadder: React.FC = () => {
       </div>
       <div className="rounded-lg border border-indigo-300 bg-white p-2.5 text-center dark:border-indigo-300 dark:bg-slate-950/60">
         <div className="text-[11px] text-slate-500 dark:text-slate-500">
-          Cpk {steps[active].cpk} ({steps[active].width})
+          Cpk(AIAG) {steps[active].cpk} ({steps[active].width})
         </div>
         <div className="text-lg font-extrabold text-indigo-700 dark:text-indigo-700">
           {steps[active].ppm} PPM
@@ -790,7 +790,7 @@ export const AstM4014PrerequisiteGates: React.FC = () => {
         })}
       </div>
       <p className={`rounded-lg px-3 py-1.5 text-xs font-semibold sm:text-sm ${unlocked < 3 ? 'bg-amber-100 text-amber-900' : 'bg-emerald-100 text-emerald-900'}`}>
-        {uiT(unlocked < 3 ? 'ยังไม่ครบทุกด่าน — ห้ามรายงาน Cp/Cpk' : 'ครบทั้ง 3 ด่าน — รายงาน Capability ได้')}
+        {uiT(unlocked < 3 ? 'ยังไม่ครบทุกด่าน — ห้ามรายงาน Cp/Cpk(AIAG)' : 'ครบทั้ง 3 ด่าน — รายงาน Capability ได้')}
       </p>
     </div>
   );
@@ -804,12 +804,12 @@ export const AstM4015FactoryCriteria: React.FC = () => (
       <div className="rounded-xl border-2 border-sky-400 bg-white p-4 dark:border-sky-300 dark:bg-slate-800/70">
         <div className="text-sm font-bold text-sky-700 dark:text-sky-700 sm:text-base">{uiT('ยานยนต์ / งานทั่วไป · AIAG')}</div>
         <div className="mt-2 font-mono text-xs text-slate-700 dark:text-slate-800 sm:text-sm">{uiT('σ = R̄/d₂ (ภายในกลุ่ม)')}</div>
-        <div className="mt-3 text-4xl font-extrabold text-sky-700 dark:text-sky-700">Cpk ≥ 1.67</div>
+        <div className="mt-3 text-3xl sm:text-4xl font-extrabold text-sky-700 dark:text-sky-700">Cpk(AIAG) ≥ 1.67</div>
       </div>
       <div className="rounded-xl border-2 border-indigo-400 bg-white p-4 dark:border-indigo-300 dark:bg-slate-800/70">
         <div className="text-sm font-bold text-indigo-700 dark:text-indigo-700 sm:text-base">{uiT('เซมิคอนดักเตอร์ · JEDEC')}</div>
         <div className="mt-2 font-mono text-xs text-slate-700 dark:text-slate-800 sm:text-sm">{uiT('σ = SD ข้อมูลดิบทั้งชุด')}</div>
-        <div className="mt-3 text-4xl font-extrabold text-indigo-700 dark:text-indigo-700">Cpk ≥ 1.50</div>
+        <div className="mt-3 text-3xl sm:text-4xl font-extrabold text-indigo-700 dark:text-indigo-700">Cpk(JEDEC) ≥ 1.50</div>
       </div>
     </div>
   </div>
@@ -821,13 +821,13 @@ export const AstM4017AiagVsJedec: React.FC = () => (
     <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
       <div className="rounded-xl border-2 border-sky-400 bg-white p-4 dark:border-sky-300 dark:bg-slate-800/70">
         <div className="text-base font-bold text-sky-700 dark:text-sky-700">AIAG</div>
-        <div className="mt-2 font-mono text-xs text-slate-700 dark:text-slate-800 sm:text-sm">{uiT('Cp/Cpk ใช้ σ̂_within = R̄/d₂')}</div>
+        <div className="mt-2 font-mono text-xs text-slate-700 dark:text-slate-800 sm:text-sm">{uiT('Cp/Cpk(AIAG) ใช้ σ̂_within = R̄/d₂')}</div>
         <div className="mt-2 text-xs text-slate-600 dark:text-slate-700 sm:text-sm">{uiT('วัดความแปรปรวนภายในกลุ่มย่อย')}</div>
       </div>
       <div className="rounded-xl border-2 border-indigo-400 bg-white p-4 dark:border-indigo-300 dark:bg-slate-800/70">
         <div className="text-base font-bold text-indigo-700 dark:text-indigo-700">JEDEC JESD557C</div>
-        <div className="mt-2 font-mono text-xs text-slate-700 dark:text-slate-800 sm:text-sm">{uiT('Cp/Cpk ใช้ ST = SD ข้อมูลดิบ')}</div>
-        <div className="mt-2 text-xs text-slate-600 dark:text-slate-700 sm:text-sm">{uiT('ใกล้ Pp/Ppk ของ AIAG — ต้องระบุนิยาม')}</div>
+        <div className="mt-2 font-mono text-xs text-slate-700 dark:text-slate-800 sm:text-sm">{uiT('Cp/Cpk(JEDEC) ใช้ ST = SD ข้อมูลดิบ')}</div>
+        <div className="mt-2 text-xs text-slate-600 dark:text-slate-700 sm:text-sm">{uiT('ต้องระบุนิยาม σ ที่ใช้')}</div>
       </div>
     </div>
   </div>
@@ -849,13 +849,13 @@ const SigX: React.FC<{ bar?: boolean }> = ({ bar }) => (
 interface IdxRow { id: string; name: string; basis: string; formula: React.ReactNode; sigma: (t: typeof uiT) => React.ReactNode; avg: (t: typeof uiT) => React.ReactNode }
 const IDX_ROWS: IdxRow[] = [
   {
-    id: 'Cpk', name: 'Process Capability', basis: 'ใช้ within-sample variation · ข้อมูลระยะสั้น',
+    id: 'Cpk(AIAG)', name: 'Process Capability', basis: 'ใช้ within-sample variation · ข้อมูลระยะสั้น',
     formula: <>min[(USL − X̄)/3<SigX />, (X̄ − LSL)/3<SigX />]</>,
     sigma: (t) => <><SigX /> = R̄/d2 {t('หรือ')} s̄/c4</>,
     avg: (t) => <><SigX bar /> = R̄/(d2√n) {t('หรือ')} s̄/(c4√n)</>,
   },
   {
-    id: 'Ppk', name: 'Process Performance', basis: 'ใช้ total variation · ข้อมูลระยะยาว',
+    id: 'Cpk(JEDEC)', name: 'Process Performance', basis: 'ใช้ total variation · ข้อมูลระยะยาว',
     formula: <>min[(USL − X̄)/3<SigX />, (X̄ − LSL)/3<SigX />]</>,
     sigma: (t) => <><SigX /> = s ({t('SD ของข้อมูลดิบทั้งหมด')})</>,
     avg: () => <><SigX bar /> = s<sub>x̄</sub></>,
@@ -875,7 +875,7 @@ const IDX_ROWS: IdxRow[] = [
 ];
 export const AstM4019CapabilityIndices: React.FC = () => (
   <div className="space-y-2 rounded-xl border border-slate-300 bg-slate-50 p-3 text-slate-900 dark:border-slate-300 dark:bg-slate-900/60 dark:text-slate-900" data-asset-m4-019>
-    <div className="text-xs font-bold sm:text-sm">{uiT('นิยามดัชนีความสามารถ Cp / Cpk / Pp / Ppk')}</div>
+    <div className="text-xs font-bold sm:text-sm">{uiT('นิยามดัชนีความสามารถ Cp / Cpk(AIAG) / Pp / Cpk(JEDEC)')}</div>
     {/* phone: one card per index */}
     <div className="space-y-2 md:hidden">
       {IDX_ROWS.map((r) => (
@@ -912,8 +912,8 @@ export const AstM4019CapabilityIndices: React.FC = () => (
       </table>
     </div>
     <div className="rounded-lg border border-violet-300 bg-violet-50 p-2 text-xs text-violet-950 sm:text-sm" data-nonnormal>
-      <b>{uiT('Ppk / Pp สำหรับข้อมูลไม่ปกติ (ใช้เปอร์เซ็นไทล์):')}</b>
-      <div>Ppk% = min[(USL − P50)/(P99.865 − P50), (P50 − LSL)/(P50 − P0.135)]</div>
+      <b>{uiT('Cpk(JEDEC) / Pp สำหรับข้อมูลไม่ปกติ (ใช้เปอร์เซ็นไทล์):')}</b>
+      <div>Cpk(JEDEC)% = min[(USL − P50)/(P99.865 − P50), (P50 − LSL)/(P50 − P0.135)]</div>
       <div>Pp% = (USL − LSL)/(P99.865 − P0.135)</div>
     </div>
     <div className="text-[11px] text-slate-700 dark:text-slate-700 sm:text-xs">

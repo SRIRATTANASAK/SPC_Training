@@ -162,7 +162,7 @@ export const AstM9001Hero: React.FC<VisualProps> = ({ caption, step }) => {
       />
       {show(2) && (
         <div data-rule="" className="rounded-lg border-2 border-violet-500 bg-violet-50 px-3 py-1.5 text-sm font-bold text-violet-950">
-          {uiT('กฎเหล็ก: ตรวจ MSA ให้ผ่านก่อน แล้วจึงเชื่อถือ Control Chart และ Cpk / Ppk')}
+          {uiT('กฎเหล็ก: ตรวจ MSA ให้ผ่านก่อน แล้วจึงเชื่อถือ Control Chart และ Cpk(AIAG) / Cpk(JEDEC)')}
         </div>
       )}
     </SvgFigure>
@@ -172,7 +172,7 @@ export const AstM9001Hero: React.FC<VisualProps> = ({ caption, step }) => {
 /* ========== V2 · M9L1-S02 · AST-M9-002 ========== */
 export const V2_IMPACTS = [
   { k: 'ลิมิตถ่าง / False OOC', t: 'UCL / LCL ถูกปนด้วยความแกว่งของคนวัดและเกจ → เส้นถ่างกว้าง หรือเกิดสัญญาณหลอก' },
-  { k: 'Cpk ถูกกดให้ดูต่ำลง', t: 'Cpk จริง 1.67 อาจถูกกดเหลือ 1.20 → ไม่ผ่านเกณฑ์โรงงาน AIAG (≥ 1.67)' },
+  { k: 'Cpk(AIAG) ถูกกดให้ดูต่ำลง', t: 'Cpk(AIAG) จริง 1.67 อาจถูกกดเหลือ 1.20 → ไม่ผ่านเกณฑ์โรงงาน AIAG (≥ 1.67)' },
   { k: 'ตัดสินใจผิด (Type I / Type II)', t: "ทิ้งของดี (Producer's Risk) หรือปล่อยของเสียหลุด (Consumer's Risk)" },
 ];
 export const AstM9002VarianceStack: React.FC<VisualProps> = ({ caption, step }) => {
@@ -233,7 +233,7 @@ export const V3_PAGE = { s8: 0.01003, s50: 0.01155 };
 export const AstM9003CpkTenToOne: React.FC<VisualProps> = ({ caption, step }) => {
   const show = (k: number) => step === undefined || step >= k;
   return (
-    <SvgFigure caption={caption} teachingData={false} stepCount={3} notes={<p>{uiT('σpart = 0.010 mm ตามตัวอย่างในบท · ความยาวแท่ง Cpk คำนวณจาก σobs = σpart / √(1 − %GRR²) · ข้อความบนแท่งเป็นค่าตามบท')}</p>}>
+    <SvgFigure caption={caption} teachingData={false} stepCount={3} notes={<p>{uiT('σpart = 0.010 mm ตามตัวอย่างในบท · ความยาวแท่ง Cpk(AIAG) คำนวณจาก σobs = σpart / √(1 − %GRR²) · ข้อความบนแท่งเป็นค่าตามบท')}</p>}>
       {show(1) && (
         <div data-sigma="" className="grid grid-cols-2 gap-1.5 text-sm">
           <div className="rounded-lg border-2 border-emerald-400 bg-emerald-50 px-2 py-1 text-emerald-950">
@@ -253,13 +253,13 @@ export const AstM9003CpkTenToOne: React.FC<VisualProps> = ({ caption, step }) =>
             const P = 8;
             const full = w - 2 * P;
             const bars = [
-              { g: 8, label: '%GRR 8% → Cpk แทบไม่เพี้ยน', fill: '#059669' },
-              { g: 70, label: '%GRR 70% → Cpk หดเกือบ 30%', fill: '#e11d48' },
+              { g: 8, label: '%GRR 8% → Cpk(AIAG) แทบไม่เพี้ยน', fill: '#059669' },
+              { g: 70, label: '%GRR 70% → Cpk(AIAG) หดเกือบ 30%', fill: '#e11d48' },
             ];
             return (
-              <SvgShell w={w} h={112} title={uiT('แท่ง Cpk ที่วัดได้ เมื่อเปอร์เซ็นต์จีอาร์อาร์ 8 เปอร์เซ็นต์แทบเท่าเดิม แต่ 70 เปอร์เซ็นต์หดลงเกือบ 30 เปอร์เซ็นต์')} data={{ chart: 'cpk-shrink', share8: cpkShare(8).toFixed(4), share70: cpkShare(70).toFixed(4) }}>
+              <SvgShell w={w} h={112} title={uiT('แท่ง Cpk(AIAG) ที่วัดได้ เมื่อเปอร์เซ็นต์จีอาร์อาร์ 8 เปอร์เซ็นต์แทบเท่าเดิม แต่ 70 เปอร์เซ็นต์หดลงเกือบ 30 เปอร์เซ็นต์')} data={{ chart: 'cpk-shrink', share8: cpkShare(8).toFixed(4), share70: cpkShare(70).toFixed(4) }}>
                 <text x={P} y={14} fontSize={FONT} fontWeight={700} fill="#0f172a">
-                  {uiT('Cpk ที่วัดได้ เทียบ Cpk จริง (เต็มแท่ง)')}
+                  {uiT('Cpk(AIAG) ที่วัดได้ เทียบ Cpk(AIAG) จริง (เต็มแท่ง)')}
                 </text>
                 {bars.map((b, i) => {
                   const y = 26 + i * 42;
@@ -1282,7 +1282,7 @@ export const AstM9016Kappa: React.FC<VisualProps> = ({ caption, step }) => {
 
 /* ========== V20 · M9L4-S06 · AST-M9-017 ========== */
 export const V20_KEYS = ['σ²obs = σ²part + σ²gage', 'Stability', 'Bias / Linearity', 'Gage R&R: EV vs AV (%GRR < 10%, ndc ≥ 5) + เฝ้า Stability', 'Attribute Kappa'];
-export const V20_CASES = ['Machining X̄-R + Cpk', 'Assembly I-MR', 'Defect p/u Chart', 'PPAP Cpk Release Study'];
+export const V20_CASES = ['Machining X̄-R + Cpk(AIAG)', 'Assembly I-MR', 'Defect p/u Chart', 'PPAP Cpk(AIAG) Release Study'];
 export const AstM9017Bridge: React.FC<VisualProps> = ({ caption, step }) => {
   const show = (k: number) => step === undefined || step >= k;
   return (
@@ -1308,7 +1308,7 @@ export const AstM9017Bridge: React.FC<VisualProps> = ({ caption, step }) => {
             <line x1="48" x2="116" y1="18" y2="18" stroke="#e11d48" strokeDasharray="4 3" />
             <line x1="48" x2="116" y1="44" y2="44" stroke="#e11d48" strokeDasharray="4 3" />
           </svg>
-          <div className="min-w-0 text-sm font-bold text-violet-950">{uiT('ระบบวัดผ่าน MSA แล้ว → เชื่อ Control Chart และ Cpk ได้')}</div>
+          <div className="min-w-0 text-sm font-bold text-violet-950">{uiT('ระบบวัดผ่าน MSA แล้ว → เชื่อ Control Chart และ Cpk(AIAG) ได้')}</div>
         </div>
       )}
       {show(3) && (
@@ -1370,7 +1370,7 @@ export const M9_STEP_CUES: Record<string, { cue: string; seg: number }[]> = {
   ],
   'M9L1-S03': [
     { cue: 'σobs ที่ %GRR 8% / 50%', seg: 0 },
-    { cue: 'Cpk หดเกือบ 30% ที่ %GRR 70%', seg: 0 },
+    { cue: 'Cpk(AIAG) หดเกือบ 30% ที่ %GRR 70%', seg: 0 },
     { cue: 'กฎ 10-to-1: เวอร์เนียร์ 0.05 ✕ / ไมโครมิเตอร์ ✓', seg: 1 },
   ],
   'M9L2-S01': [

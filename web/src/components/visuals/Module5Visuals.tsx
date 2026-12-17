@@ -481,7 +481,7 @@ export const AstM5001CapabilityToControl: React.FC<VisualProps> = ({ caption }) 
       caption={caption}
       notes={
         <p>
-          {uiT('Module 4 วัดความสามารถกระบวนการ (')}<span dangerouslySetInnerHTML={tex('C_{pk} \\ge 1.33')} />{uiT(') แบบภาพรวม · Module 5 ใช้')}{' '}
+          {uiT('Module 4 วัดความสามารถกระบวนการ (')}<span dangerouslySetInnerHTML={tex('C_{pk(AIAG)} \\ge 1.33')} />{uiT(') แบบภาพรวม · Module 5 ใช้')}{' '}
           <b>{uiT('SPC แบบ Real-Time')}</b>{uiT(' เพื่อจับสัญญาณผิดปกติทันทีที่เกิด')}
         </p>
       }
@@ -554,7 +554,7 @@ export const AstM5004AiagJedec: React.FC<VisualProps> = ({ caption }) => (
     notes={
       <p>
         <b>{uiT('AIAG SPC & JEDEC JESD557C:')}</b>{uiT(' ต้องพิสูจน์ ')}<b>{uiT('เสถียรภาพ (Stability)')}</b>{uiT(' ก่อนจึงจะรายงาน')}{' '}
-        <span dangerouslySetInnerHTML={tex('C_{pk} \\ge 1.33')} />{uiT(' (หรือ 1.67 สำหรับงานวิกฤต)')}
+        <span dangerouslySetInnerHTML={tex('C_{pk(AIAG)} \\ge 1.33')} />{uiT(' (หรือ 1.67 สำหรับงานวิกฤต)')}
       </p>
     }
   >
@@ -565,8 +565,8 @@ export const AstM5004AiagJedec: React.FC<VisualProps> = ({ caption }) => (
       <text x="32" y="106" fill="#334155" fontSize="13">{uiT('ไม่มี Run Rule ผิดปกติ')}</text>
       <rect x="224" y="20" width="192" height="140" rx="10" fill="#ffffff" stroke="#7dd3fc" strokeWidth="2" />
       <text x="240" y="50" fill="#075985" fontSize="15" fontWeight="700">2. Capability Gate</text>
-      <text x="240" y="82" fill="#334155" fontSize="13">{uiT('Cpk ≥ 1.33 (โรงงาน)')}</text>
-      <text x="240" y="106" fill="#334155" fontSize="13">Cpk ≥ 1.67 (Critical)</text>
+      <text x="240" y="82" fill="#334155" fontSize="12">{uiT('Cpk(AIAG) ≥ 1.33 (โรงงาน)')}</text>
+      <text x="240" y="106" fill="#334155" fontSize="12">Cpk(AIAG) ≥ 1.67 (Critical)</text>
       <rect x="432" y="20" width="192" height="140" rx="10" fill="#ecfdf5" stroke="#6ee7b7" strokeWidth="2" />
       <text x="448" y="50" fill="#065f46" fontSize="15" fontWeight="700">3. Phase II Monitor</text>
       <text x="448" y="82" fill="#334155" fontSize="13">{uiT('เฝ้าระวังต่อเนื่อง')}</text>

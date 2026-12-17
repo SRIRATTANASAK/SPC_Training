@@ -42,7 +42,7 @@ export const VopInsideVocExplorer: React.FC = () => {
     return `${X(v).toFixed(1)},${(base - (base - top) * pdf(v)).toFixed(1)}`;
   });
   const areaPath = `M ${X(x0)},${base} L ${pts.join(' L ')} L ${X(x1)},${base} Z`;
-  const verdict = fits ? uiT('VOP อยู่ใน VOC (Cpk = {0})', cpk.toFixed(2)) : uiT('VOP ล้น VOC! (Cpk = {0})', cpk.toFixed(2));
+  const verdict = fits ? uiT('VOP อยู่ใน VOC (Cpk(AIAG) = {0})', cpk.toFixed(2)) : uiT('VOP ล้น VOC! (Cpk(AIAG) = {0})', cpk.toFixed(2));
   const verdictTone = fits && cpk >= 1.67 ? 'bg-emerald-100 text-emerald-800' : fits ? 'bg-amber-100 text-amber-800' : 'bg-rose-100 text-rose-800';
 
   return (
@@ -102,7 +102,7 @@ export const VopInsideVocExplorer: React.FC = () => {
               <div className="text-[11px] text-slate-500">= 6σ / (USL − LSL) × 100%</div>
             </div>
             <div className="rounded-lg border border-slate-200 bg-white p-2">
-              <div className="text-slate-500">Cpk</div>
+              <div className="text-slate-500">Cpk(AIAG)</div>
               <div className="text-lg font-extrabold text-indigo-700">{cpk.toFixed(2)}</div>
               <div className="text-[11px] text-slate-500">{uiT('เกณฑ์โรงงาน 1.67 / 1.50')}</div>
             </div>
@@ -145,11 +145,11 @@ export const CpVsCpkPlayground: React.FC = () => {
   const reading = uiT(
     cpkRounded < 1.5
       ? needCenter
-        ? 'Cp สูงแต่ Cpk ต่ำ — ความกว้างผ่าน แต่ค่าเฉลี่ยเบี่ยงจากกึ่งกลาง ต้องจัด Center'
-        : 'ทั้ง Cp และ Cpk ต่ำ — ต้องลดความแปรปรวน (σ) ก่อน'
+        ? 'Cp สูงแต่ Cpk(AIAG) ต่ำ — ความกว้างผ่าน แต่ค่าเฉลี่ยเบี่ยงจากกึ่งกลาง ต้องจัด Center'
+        : 'ทั้ง Cp และ Cpk(AIAG) ต่ำ — ต้องลดความแปรปรวน (σ) ก่อน'
       : gap > 0.005
-        ? 'Cpk ผ่านเกณฑ์ แต่ยังต่ำกว่า Cp — จัด Center ให้ใกล้กึ่งกลางจะได้ค่าเพิ่ม'
-        : 'Cp = Cpk — ค่าเฉลี่ยอยู่กึ่งกลางพอดี'
+        ? 'Cpk(AIAG) ผ่านเกณฑ์ แต่ยังต่ำกว่า Cp — จัด Center ให้ใกล้กึ่งกลางจะได้ค่าเพิ่ม'
+        : 'Cp = Cpk(AIAG) — ค่าเฉลี่ยอยู่กึ่งกลางพอดี'
   );
   const side = uiT(cpu < cpl ? 'ฝั่ง USL (Cpu)' : cpl < cpu ? 'ฝั่ง LSL (Cpl)' : 'สมดุลทั้งสองฝั่ง');
 
@@ -175,7 +175,7 @@ export const CpVsCpkPlayground: React.FC = () => {
 
   return (
     <div className="space-y-3 rounded-xl border border-indigo-500/40 bg-slate-50 p-3 sm:p-4" data-playground="cp-cpk">
-      <h4 className="text-sm font-bold text-indigo-700">Cp vs Cpk Live Playground</h4>
+      <h4 className="text-sm font-bold text-indigo-700">Cp vs Cpk(AIAG) Live Playground</h4>
       <div className="grid grid-cols-2 gap-2 text-xs sm:grid-cols-4">
         <label className="block">
           <span className="text-slate-600">LSL</span>
@@ -210,13 +210,13 @@ export const CpVsCpkPlayground: React.FC = () => {
             <text x={X(mean)} y="16" textAnchor="middle" fontSize="14" fontWeight="700" fill="#047857">X̄ = {mean.toFixed(2)}</text>
           </svg>
           <p className="px-1 text-[11px] text-slate-600 sm:text-xs" data-looking>
-            {uiT('กำลังดู: Cp วัดความกว้างสเปกเทียบ 6σ̂ (ไม่สนตำแหน่ง Mean) · Cpk = min(Cpu, Cpl) วัดฝั่งที่ใกล้ขอบสเปกที่สุด — ตอนนี้ฝั่งที่จำกัดคือ')} <strong>{side}</strong>
+            {uiT('กำลังดู: Cp วัดความกว้างสเปกเทียบ 6σ̂ (ไม่สนตำแหน่ง Mean) · Cpk(AIAG) = min(Cpu, Cpl) วัดฝั่งที่ใกล้ขอบสเปกที่สุด — ตอนนี้ฝั่งที่จำกัดคือ')} <strong>{side}</strong>
           </p>
         </div>
         <div className="min-w-0 space-y-2 lg:col-span-6">
           <div className="grid grid-cols-2 gap-2 sm:grid-cols-4" data-metrics>
             {tile('Cp', cp, 'border-indigo-300 bg-white text-indigo-700', uiT('ศักยภาพ (ไม่ดู Mean)'))}
-            {tile('Cpk', cpk, 'border-sky-400 bg-sky-50 text-sky-700', '= min(Cpu, Cpl)')}
+            {tile('Cpk(AIAG)', cpk, 'border-sky-400 bg-sky-50 text-sky-700', '= min(Cpu, Cpl)')}
             {tile('Cpu', cpu, 'border-slate-200 bg-white text-slate-800', '(USL − X̄) / 3σ')}
             {tile('Cpl', cpl, 'border-slate-200 bg-white text-slate-800', '(X̄ − LSL) / 3σ')}
           </div>
@@ -229,7 +229,7 @@ export const CpVsCpkPlayground: React.FC = () => {
             </div>
           </div>
           <p className="rounded-lg border border-amber-300 bg-amber-50 px-2.5 py-1.5 text-xs text-amber-900" data-reading>{reading}</p>
-          <p className="text-[11px] text-slate-500">{uiT('เทียบ Cpk ที่ปัด 2 ตำแหน่ง ({0}) กับเกณฑ์ของโรงงาน · ตัวเลขทั้งหมดคำนวณด้วยสูตรเดิมของหน้านี้', cpkRounded.toFixed(2))}</p>
+          <p className="text-[11px] text-slate-500">{uiT('เทียบ Cpk(AIAG) ที่ปัด 2 ตำแหน่ง ({0}) กับเกณฑ์ของโรงงาน · ตัวเลขทั้งหมดคำนวณด้วยสูตรเดิมของหน้านี้', cpkRounded.toFixed(2))}</p>
         </div>
       </div>
     </div>
@@ -240,24 +240,24 @@ export const CpVsCpkPlayground: React.FC = () => {
 const DIAG_CASES = [
   {
     id: 1,
-    clue: 'Cp = 1.90, Cpk = 1.85, Pp = 1.86, Ppk = 1.82',
+    clue: 'Cp = 1.90, Cpk(AIAG) = 1.85, Pp = 1.86, Cpk(JEDEC) = 1.82',
     options: ['เสถียรและอยู่กึ่งกลางสเปก', 'เครื่องดีแต่ Off-Center', 'มี Shift/Drift ระหว่างกลุ่ม'],
     answer: 0,
-    explain: 'ทั้ง Cp, Cpk, Pp, Ppk ใกล้เคียงกันและสูง แปลว่านิ่งและอยู่กึ่งกลางดีมาก',
+    explain: 'ทั้ง Cp, Cpk(AIAG), Pp, Cpk(JEDEC) ใกล้เคียงกันและสูง แปลว่านิ่งและอยู่กึ่งกลางดีมาก',
   },
   {
     id: 2,
-    clue: 'Cp = 2.00, Cpk = 0.95, Pp = 1.95, Ppk = 0.92',
+    clue: 'Cp = 2.00, Cpk(AIAG) = 0.95, Pp = 1.95, Cpk(JEDEC) = 0.92',
     options: ['เสถียรและอยู่กึ่งกลางสเปก', 'เครื่องดีแต่ Off-Center', 'มี Shift/Drift ระหว่างกลุ่ม'],
     answer: 1,
-    explain: 'Cp สูงแต่ Cpk ต่ำ แปลว่าความแปรปรวนแคบแต่ค่าเฉลี่ยหลุดจากจุดกึ่งกลาง (Off-Center)',
+    explain: 'Cp สูงแต่ Cpk(AIAG) ต่ำ แปลว่าความแปรปรวนแคบแต่ค่าเฉลี่ยหลุดจากจุดกึ่งกลาง (Off-Center)',
   },
   {
     id: 3,
-    clue: 'Cp = 1.85, Cpk = 1.80, Pp = 1.10, Ppk = 1.05',
+    clue: 'Cp = 1.85, Cpk(AIAG) = 1.80, Pp = 1.10, Cpk(JEDEC) = 1.05',
     options: ['เสถียรและอยู่กึ่งกลางสเปก', 'เครื่องดีแต่ Off-Center', 'มี Shift/Drift ระหว่างกลุ่ม'],
     answer: 2,
-    explain: 'Cpk สูงกว่า Ppk มาก แปลว่าภายในกลุ่มนิ่ง แต่ระหว่างกลุ่มมี Shift/Drift',
+    explain: 'Cpk(AIAG) สูงกว่า Cpk(JEDEC) มาก แปลว่าภายในกลุ่มนิ่ง แต่ระหว่างกลุ่มมี Shift/Drift',
   },
 ];
 
@@ -307,7 +307,7 @@ export const CapabilityDiagnosticMatch: React.FC = () => {
     <div className="rounded-xl border border-amber-500/40 bg-slate-50 dark:bg-slate-900/70 p-4 space-y-3">
       <div className="flex items-center justify-between">
         <h4 className="text-sm font-bold text-amber-700 dark:text-amber-700">
-          {uiT('วินิจฉัยอาการกระบวนการจาก Cp / Cpk / Pp / Ppk (ข้อ {0}/{1})', idx + 1, DIAG_CASES.length)}
+          {uiT('วินิจฉัยอาการกระบวนการจาก Cp / Cpk(AIAG) / Pp / Cpk(JEDEC) (ข้อ {0}/{1})', idx + 1, DIAG_CASES.length)}
         </h4>
         <button
           type="button"
@@ -364,7 +364,7 @@ export const ReleaseGateSimulator: React.FC = () => {
   const [cpk, setCpk] = useState(1.72);
 
   const target = industry === 'AIAG' ? 1.67 : 1.5;
-  const idx = industry === 'AIAG' ? 'Cpk' : 'Ppk';
+  const idx = industry === 'AIAG' ? 'Cpk(AIAG)' : 'Cpk(JEDEC)';
   const cpkRounded = Math.round(cpk * 100) / 100;
   const okCap = cpkRounded >= target;
   const okN = subgroups >= 25;
@@ -407,7 +407,7 @@ export const ReleaseGateSimulator: React.FC = () => {
     <div className="min-w-0 space-y-3 rounded-xl border border-teal-500/40 bg-slate-50 p-3 sm:p-4 dark:bg-slate-900/70" data-release-gate>
       <div className="flex flex-wrap items-center gap-2 text-xs" data-release-nav>
         <span className="rounded-full border border-slate-300 bg-white px-2.5 py-1 text-slate-700">
-          {uiT('← ต่อจากหน้า M4L4-S04: Cpk ของ JEDEC เทียบ AIAG')}
+          {uiT('← ต่อจากหน้า M4L4-S04: Cpk(JEDEC) เทียบ Cpk(AIAG)')}
         </span>
         <span className="rounded-full border border-slate-300 bg-white px-2.5 py-1 text-slate-700">
           {uiT('หน้าถัดไป → M4L4-S06: Workshop คำนวณจากข้อมูลจริง')}

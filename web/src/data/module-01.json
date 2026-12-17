@@ -1095,7 +1095,7 @@
         "D": "เพราะข้อมูลแบบ Attribute ไม่สามารถนำมาคำนวณอัตราส่วนหรือเปอร์เซ็นต์ได้"
       },
       "correct": "A",
-      "explanation": "Variable ใช้กราฟเช่น Xbar-R/I-MR และ Cp/Cpk ส่วน Attribute ใช้ P/NP/C/U Chart",
+      "explanation": "Variable ใช้กราฟเช่น Xbar-R/I-MR และ Cp/Cpk(AIAG) ส่วน Attribute ใช้ P/NP/C/U Chart",
       "questionEn": "Why must engineers correctly separate Variable Data and Attribute Data from the start?",
       "choicesEn": {
         "A": "Because each data type requires different statistical tools and charts",
@@ -1103,7 +1103,7 @@
         "C": "Because Variable data cannot be stored or analyzed in spreadsheets",
         "D": "Because Attribute data cannot be used to calculate ratios or percentages"
       },
-      "explanationEn": "Variable data use charts like Xbar-R/I-MR and Cp/Cpk, while Attribute data use P/NP/C/U Charts."
+      "explanationEn": "Variable data use charts like Xbar-R/I-MR and Cp/Cpk(AIAG), while Attribute data use P/NP/C/U Charts."
     },
     {
       "id": "M1-Q016",

@@ -223,7 +223,7 @@ export const Case1MachiningDashboard: React.FC<WorkshopProps> = ({ rows }) => {
       return;
     }
     if (stmtChoice !== 0) {
-      setFeedback(uiT('ข้อสรุปยังไม่ถูกต้อง: ต้องกำจัด Special Cause และทำให้เสถียรก่อนจึงใช้ Cp/Cpk ตัดสินได้'));
+      setFeedback(uiT('ข้อสรุปยังไม่ถูกต้อง: ต้องกำจัด Special Cause และทำให้เสถียรก่อนจึงใช้ Cp/Cpk(AIAG) ตัดสินได้'));
       return;
     }
     if (ocapChoice !== 0) {
@@ -239,7 +239,7 @@ export const Case1MachiningDashboard: React.FC<WorkshopProps> = ({ rows }) => {
     <div className="space-y-3 rounded-xl border border-slate-200 bg-slate-50 p-3 text-slate-900">
       <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
         <span className="font-extrabold text-sky-800">
-          {uiT('Case 1: Machining X̄-R + Cpk (สเปก 30.000 ± 0.050 mm)')}
+          {uiT('Case 1: Machining X̄-R + Cpk(AIAG) (สเปก 30.000 ± 0.050 mm)')}
         </span>
         <span className="rounded bg-sky-100 px-2 py-0.5 font-semibold text-sky-800">
           {uiT('ลิมิตคำนวณจาก 15 subgroup แรก (Phase I) · A2=0.577, D4=2.114')}
@@ -272,10 +272,10 @@ export const Case1MachiningDashboard: React.FC<WorkshopProps> = ({ rows }) => {
         <div className="rounded-lg border border-slate-200 bg-white p-2.5 space-y-1.5">
           <div className="font-bold">{uiT('1. ข้อสรุปใดถูกต้อง?')}</div>
           {[
-            uiT('ต้องกำจัด Special Cause (SG-16…20) และทำให้เสถียรก่อน จึงใช้ Cp/Cpk ตัดสินได้'),
-            uiT('Cpk คำนวณได้แล้ว ปล่อยผ่านได้เลย'),
-            uiT('Cp/Cpk ต่ำกว่า 1.67 จึงต้องปรับเครื่อง'),
-            uiT('ใช้ Ppk แทน Cp/Cpk ได้ทันที'),
+            uiT('ต้องกำจัด Special Cause (SG-16…20) และทำให้เสถียรก่อน จึงใช้ Cp/Cpk(AIAG) ตัดสินได้'),
+            uiT('Cpk(AIAG) คำนวณได้แล้ว ปล่อยผ่านได้เลย'),
+            uiT('Cp/Cpk(AIAG) ต่ำกว่า 1.67 จึงต้องปรับเครื่อง'),
+            uiT('ใช้ Cpk(JEDEC) แทน Cp/Cpk(AIAG) ได้ทันที'),
           ].map((opt, idx) => (
             <button
               key={idx}
@@ -330,7 +330,7 @@ export const Case1MachiningDashboard: React.FC<WorkshopProps> = ({ rows }) => {
       {passed && (
         <div className="rounded-lg border border-emerald-300 bg-emerald-50 p-2.5 text-xs text-emerald-900">
           {uiT(
-            'ค่าอ้างอิงเท่านั้น (ยังไม่เสถียร ห้ามใช้ตัดสิน): Cp = {0} · Cpk = {1} (overall SD = {2}) · +15 pts',
+            'ค่าอ้างอิงเท่านั้น (ยังไม่เสถียร ห้ามใช้ตัดสิน): Cp = {0} · Cpk(AIAG) = {1} (overall SD = {2}) · +15 pts',
             stats.cp.toFixed(2),
             stats.cpk.toFixed(2),
             stats.sdOverall.toFixed(4),
@@ -675,7 +675,7 @@ export const Case4PpapDashboard: React.FC<WorkshopProps> = ({ rows }) => {
       <div className="grid grid-cols-1 gap-2 md:grid-cols-2 text-xs">
         <div className="rounded-lg border border-slate-200 bg-white p-2.5 space-y-1.5">
           <label className="block font-bold" htmlFor="ppap-cpk-input">
-            {uiT('1. ยืนยันค่า Cpk (within-subgroup, σ̂w = {0}):', stats.sigmaWithin.toFixed(5))}
+            {uiT('1. ยืนยันค่า Cpk(AIAG) (within-subgroup, σ̂w = {0}):', stats.sigmaWithin.toFixed(5))}
           </label>
           <input
             id="ppap-cpk-input"
@@ -688,12 +688,12 @@ export const Case4PpapDashboard: React.FC<WorkshopProps> = ({ rows }) => {
           />
           {is247Trap && (
             <p className="text-amber-700 font-semibold">
-              {uiT('2.47 ใช้ overall SD (Ppk) สำหรับอ้างอิงเท่านั้น เกณฑ์ PPAP ต้องใช้ Cpk (within-subgroup) = 2.44')}
+              {uiT('2.47 ใช้ overall SD (Cpk(JEDEC)) สำหรับอ้างอิงเท่านั้น เกณฑ์ PPAP ต้องใช้ Cpk(AIAG) (within-subgroup) = 2.44')}
             </p>
           )}
           {cpkInput.trim() !== '' && !cpkValid && !is247Trap && (
             <p className="text-amber-700 font-semibold">
-              {uiT('ค่า Cpk ยังไม่ตรง (คำนวณ min(Cpu, Cpl) จาก σ̂w = R̄/2.326)')}
+              {uiT('ค่า Cpk(AIAG) ยังไม่ตรง (คำนวณ min(Cpu, Cpl) จาก σ̂w = R̄/2.326)')}
             </p>
           )}
         </div>
@@ -710,7 +710,7 @@ export const Case4PpapDashboard: React.FC<WorkshopProps> = ({ rows }) => {
           </label>
           <label className="flex items-center gap-2">
             <input type="checkbox" checked={g3} onChange={(e) => setG3(e.target.checked)} />
-            <span>{uiT('Cpk ≥ 1.67 (เกณฑ์โรงงาน AIAG)')}</span>
+            <span>{uiT('Cpk(AIAG) ≥ 1.67 (เกณฑ์โรงงาน AIAG)')}</span>
           </label>
         </div>
       </div>
@@ -730,7 +730,7 @@ export const Case4PpapDashboard: React.FC<WorkshopProps> = ({ rows }) => {
         <div className="rounded-lg border border-emerald-300 bg-emerald-50 p-2.5 text-xs text-emerald-900 space-y-0.5">
           <div className="font-bold">{uiT('ส่งขออนุมัติแล้ว · ผ่านเงื่อนไข · +15 pts')}</div>
           <div>
-            {uiT('Case 4 · สเปก 50.000 ± 0.100 mm · Cpk = {0} · 3/3 Gates ผ่านเงื่อนไข', stats.cpk.toFixed(2))}
+            {uiT('Case 4 · สเปก 50.000 ± 0.100 mm · Cpk(AIAG) = {0} · 3/3 Gates ผ่านเงื่อนไข', stats.cpk.toFixed(2))}
           </div>
         </div>
       )}

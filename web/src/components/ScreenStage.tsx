@@ -1477,8 +1477,8 @@ export const ScreenStage: React.FC<Props> = ({ screen, moduleData }) => {
                             💡 <strong className="text-emerald-950 font-bold">{L('ทรงพลังที่สุดในวิศวกรรม', 'Most powerful in engineering')}</strong>
                             <div className="text-xs text-slate-600 mt-0.5">
                               {L(
-                                'มี 0 แท้ คำนวณสัดส่วนกี่เท่าและค่า CV (%) ได้ครบทุกตัว (ส่วน Control Chart และ Cpk ใช้ได้ตั้งแต่ระดับ Interval Scale เช่น อุณหภูมิ °C เป็นต้นไป)',
-                                'True zero allows ratios and CV (%) for all values (Control Charts and Cpk work from Interval scale upward, e.g. °C)'
+                                'มี 0 แท้ คำนวณสัดส่วนกี่เท่าและค่า CV (%) ได้ครบทุกตัว (ส่วน Control Chart และ Cpk(AIAG) ใช้ได้ตั้งแต่ระดับ Interval Scale เช่น อุณหภูมิ °C เป็นต้นไป)',
+                                'True zero allows ratios and CV (%) for all values (Control Charts and Cpk(AIAG) work from Interval scale upward, e.g. °C)'
                               )}
                             </div>
                           </td>

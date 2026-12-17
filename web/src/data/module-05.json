@@ -64,7 +64,7 @@
       "lessonId": "M5-L1",
       "lessonTitle": "Introduction to SPC",
       "title": "Welcome & From Capability to Real-Time Control",
-      "markdown": "- **ภาพต่อจาก Module 4:** แม้เครื่องจักรจะมีศักยภาพสูง ($C_{pk} = 1.83$) แต่ในหน้างานจริงหากไม่มีระบบเฝ้าระวัง ปัญหา **Shift/Drift (เช่นกะดึก `SG-15..20`)** จะทำลายสมรรถนะโดยไม่รู้ตัว!\n- **วัตถุประสงค์การเรียนรู้ประจำ Module 5:**\n  1. เข้าใจแนวคิดต้นกำเนิด **Statistical Process Control (SPC)** ของ Walter Shewhart, กรอบ **AIAG SPC** และ **JEDEC `JESD557C`** (เกณฑ์ผ่าน Cpk: เกณฑ์ของโรงงาน)\n  2. แยกแยะ **Control Limits (`UCL/CL/LCL`)** ออกจาก **Specification Limits (`USL/LSL`)** อย่างเด็ดขาด พร้อมเข้าใจ **Phase I vs Phase II**\n  3. ประเมิน **Process Stability** และอ่านสัญญาณรูปทรง Special Cause บนกราฟได้อย่างแม่นยำ\n  4. ประยุกต์ใช้ **Western Electric Rules (1–4)** และ **Nelson Rules** เพื่อจับปัญหาก่อนเกิดของเสีย โดยไม่สร้าง False Alarm ล้นไลน์",
+      "markdown": "- **ภาพต่อจาก Module 4:** แม้เครื่องจักรจะมีศักยภาพสูง ($C_{pk(AIAG)} = 1.83$) แต่ในหน้างานจริงหากไม่มีระบบเฝ้าระวัง ปัญหา **Shift/Drift (เช่นกะดึก `SG-15..20`)** จะทำลายสมรรถนะโดยไม่รู้ตัว!\n- **วัตถุประสงค์การเรียนรู้ประจำ Module 5:**\n  1. เข้าใจแนวคิดต้นกำเนิด **Statistical Process Control (SPC)** ของ Walter Shewhart, กรอบ **AIAG SPC** และ **JEDEC `JESD557C`** (เกณฑ์ผ่าน Cpk(AIAG) / Cpk(JEDEC): เกณฑ์ของโรงงาน)\n  2. แยกแยะ **Control Limits (`UCL/CL/LCL`)** ออกจาก **Specification Limits (`USL/LSL`)** อย่างเด็ดขาด พร้อมเข้าใจ **Phase I vs Phase II**\n  3. ประเมิน **Process Stability** และอ่านสัญญาณรูปทรง Special Cause บนกราฟได้อย่างแม่นยำ\n  4. ประยุกต์ใช้ **Western Electric Rules (1–4)** และ **Nelson Rules** เพื่อจับปัญหาก่อนเกิดของเสีย โดยไม่สร้าง False Alarm ล้นไลน์",
       "interactiveIds": [],
       "assetIds": [
         "AST-M5-001",
@@ -74,13 +74,13 @@
         "audioId": "AUD-M5L1-S01",
         "audioFile": "/audio/module-05/AUD-M5L1-S01.mp3",
         "duration": "21 sec",
-        "displayScriptTh": "ยินดีต้อนรับเข้าสู่ Module ที่ 5 หัวใจของหลักสูตรนี้คือ SPC Concept and Methodology จาก Module 4 เราเห็นแล้วว่าต่อให้เครื่องมี `Cpk` สูงแค่ไหน ถ้าไม่มีระบบคอยเฝ้าระวัง ปัญหาการไหลระหว่างกะก็แอบเข้ามาพังคุณภาพได้ทันที มาสร้าง \"เรดาร์ตรวจจับความผิดปกติ\" ประจำสายการผลิตกัน",
-        "ttsCleanTh": "ยินดีต้อนรับเข้าสู่ โมดูลที่ห้า หัวใจของหลักสูตรนี้คือ เอสพีซี คอนเซปต์ แอนด์ เมธอดโดโลจี, จาก โมดูลสี่ เราเห็นแล้วว่าต่อให้เครื่องมี ซีพีเค สูงแค่ไหน ถ้าไม่มีระบบคอยเฝ้าระวัง ปัญหาการไหลระหว่างกะก็แอบเข้ามาพังคุณภาพได้ทันที มาสร้าง เรดาร์ตรวจจับความผิดปะกะติ ประจำสายการผลิตกัน",
-        "enReference": "Welcome to Module Five. The heart of this course is SPC Concept and Methodology. From Module Four, we saw that no matter how high a machine's Cpk is, without a monitoring system, shift-to-shift drift can sneak in and ruin quality immediately. Let us build a defect-detection radar for our production line."
+        "displayScriptTh": "ยินดีต้อนรับเข้าสู่ Module ที่ 5 หัวใจของหลักสูตรนี้คือ SPC Concept and Methodology จาก Module 4 เราเห็นแล้วว่าต่อให้เครื่องมี `Cpk(AIAG)` สูงแค่ไหน ถ้าไม่มีระบบคอยเฝ้าระวัง ปัญหาการไหลระหว่างกะก็แอบเข้ามาพังคุณภาพได้ทันที มาสร้าง \"เรดาร์ตรวจจับความผิดปกติ\" ประจำสายการผลิตกัน",
+        "ttsCleanTh": "ยินดีต้อนรับเข้าสู่ โมดูลที่ห้า หัวใจของหลักสูตรนี้คือ เอสพีซี คอนเซปต์ แอนด์ เมธอดโดโลจี, จาก โมดูลสี่ เราเห็นแล้วว่าต่อให้เครื่องมี ซีพีเค เอไอเอจี สูงแค่ไหน ถ้าไม่มีระบบคอยเฝ้าระวัง ปัญหาการไหลระหว่างกะก็แอบเข้ามาพังคุณภาพได้ทันที มาสร้าง เรดาร์ตรวจจับความผิดปะกะติ ประจำสายการผลิตกัน",
+        "enReference": "Welcome to Module Five. The heart of this course is SPC Concept and Methodology. From Module Four, we saw that no matter how high a machine's Cpk(AIAG) is, without a monitoring system, shift-to-shift drift can sneak in and ruin quality immediately. Let us build a defect-detection radar for our production line."
       },
       "prevScreenId": null,
       "nextScreenId": "M5L1-S02",
-      "markdownEn": "- **Continuing from Module 4:** Even when a machine has high capability ($C_{pk} = 1.83$), on the shop floor without a monitoring system, **Shift/Drift (such as night shift `SG-15..20`)** will silently destroy performance!\n- **Module 5 Learning Objectives:**\n  1. Understand the origins of **Statistical Process Control (SPC)** by Walter Shewhart, the **AIAG SPC** framework, and **JEDEC `JESD557C`**\n  2. Strictly distinguish **Control Limits (`UCL/CL/LCL`)** from **Specification Limits (`USL/LSL`)**, and understand **Phase I vs Phase II**\n  3. Assess **Process Stability** and accurately read Special Cause pattern signatures on a chart\n  4. Apply **Western Electric Rules (1–4)** and **Nelson Rules** to catch issues before defects occur without flooding the line with False Alarms"
+      "markdownEn": "- **Continuing from Module 4:** Even when a machine has high capability ($C_{pk(AIAG)} = 1.83$), on the shop floor without a monitoring system, **Shift/Drift (such as night shift `SG-15..20`)** will silently destroy performance!\n- **Module 5 Learning Objectives:**\n  1. Understand the origins of **Statistical Process Control (SPC)** by Walter Shewhart, the **AIAG SPC** framework, and **JEDEC `JESD557C`**\n  2. Strictly distinguish **Control Limits (`UCL/CL/LCL`)** from **Specification Limits (`USL/LSL`)**, and understand **Phase I vs Phase II**\n  3. Assess **Process Stability** and accurately read Special Cause pattern signatures on a chart\n  4. Apply **Western Electric Rules (1–4)** and **Nelson Rules** to catch issues before defects occur without flooding the line with False Alarms"
     },
     {
       "index": 2,
@@ -134,8 +134,8 @@
       "screenId": "M5L1-S04",
       "lessonId": "M5-L1",
       "lessonTitle": "Introduction to SPC",
-      "title": "AIAG SPC Framework & JEDEC `JESD557C` (เกณฑ์ผ่าน Cpk: เกณฑ์ของโรงงาน)",
-      "markdown": "- **AIAG SPC (2nd Edition, July 2005) — มาตรฐานยานยนต์ & IATF 16949:**\n  - เน้น **Continual Improvement & Variation Reduction** ผูก Control Chart เข้ากับ **PFMEA** และ **Control Plan**\n  - วงจร 3 ขั้น: *1) Collect Data → 2) Control (Stability) → 3) Analyze Capability ($C_{pk}/P_{pk}$)*\n- **JEDEC `JESD557C` — เซมิคอนดักเตอร์ & อิเล็กทรอนิกส์:**\n  - ระบบ SPC แบบ **online / real-time**\n  - ตัวอย่างกฎตรวจจับ เช่น **Western Electric rules** และข้อกำหนดให้มี **แผนปฏิบัติการเมื่อหลุดการควบคุม (out-of-control corrective action plan)**",
+      "title": "AIAG SPC Framework & JEDEC `JESD557C` (เกณฑ์ผ่าน Cpk(AIAG) / Cpk(JEDEC): เกณฑ์ของโรงงาน)",
+      "markdown": "- **AIAG SPC (2nd Edition, July 2005) — มาตรฐานยานยนต์ & IATF 16949:**\n  - เน้น **Continual Improvement & Variation Reduction** ผูก Control Chart เข้ากับ **PFMEA** และ **Control Plan**\n  - วงจร 3 ขั้น: *1) Collect Data → 2) Control (Stability) → 3) Analyze Capability ($C_{pk(AIAG)}/C_{pk(JEDEC)}$)*\n- **JEDEC `JESD557C` — เซมิคอนดักเตอร์ & อิเล็กทรอนิกส์:**\n  - ระบบ SPC แบบ **online / real-time**\n  - ตัวอย่างกฎตรวจจับ เช่น **Western Electric rules** และข้อกำหนดให้มี **แผนปฏิบัติการเมื่อหลุดการควบคุม (out-of-control corrective action plan)**",
       "interactiveIds": [],
       "assetIds": [
         "AST-M5-004"
@@ -144,14 +144,14 @@
         "audioId": "AUD-M5L1-S04",
         "audioFile": "/audio/module-05/AUD-M5L1-S04.mp3",
         "duration": "25 sec",
-        "displayScriptTh": "ในโรงงานจริง ปัจจุบันเราใช้กรอบมาตรฐานคู่กัน 2 ค่ายหลัก ฝั่งยานยนต์ใช้ AIAG SPC เชื่อม Control Chart เข้ากับ Control Plan เพื่อควบคุมความเสถียรและต่อยอด $C_{pk}$ ส่วนฝั่งเซมิคอนดักเตอร์และอิเล็กทรอนิกส์มี JEDEC `JESD557C` ซึ่งระบุระบบ SPC แบบ online หรือ real-time ตัวอย่างกฎ Western Electric และการมี OCAP",
-        "ttsCleanTh": "ในโรงงานจริง ปัจจุบันเราใช้กรอบมาตรฐานคู่กัน สองค่ายหลัก ฝั่งยานยนต์ใช้ เอไอเอจี เอสพีซี เชื่อม คอนโทรล ชาร์ท เข้ากับ คอนโทรล แพลน เพื่อควบคุมความเสถียรและต่อยอด ซีพีเค, ส่วนฝั่งเซมิคอนดักเตอร์และอิเล็กทรอนิกส์มี เจเด็ค เจอีเอสดี ห้าห้าเจ็ด ซี ซึ่งระบุระบบ เอสพีซี แบบออนไลน์หรือเรียลไทม์ ตัวอย่างกฎ เวสเทิร์น อิเล็กทริก และการมี โอแค็ป",
-        "enReference": "In real factories today, we use two main standard frameworks side by side. The automotive side uses AIAG SPC, linking control charts to control plans to maintain stability and build toward Cpk. Meanwhile, the semiconductor and electronics side has JEDEC JESD five five seven C, which specifies online or real-time SPC, with Western Electric rules as an example and an OCAP."
+        "displayScriptTh": "ในโรงงานจริง ปัจจุบันเราใช้กรอบมาตรฐานคู่กัน 2 ค่ายหลัก ฝั่งยานยนต์ใช้ AIAG SPC เชื่อม Control Chart เข้ากับ Control Plan เพื่อควบคุมความเสถียรและต่อยอด $C_{pk(AIAG)}$ ส่วนฝั่งเซมิคอนดักเตอร์และอิเล็กทรอนิกส์มี JEDEC `JESD557C` ซึ่งระบุระบบ SPC แบบ online หรือ real-time ตัวอย่างกฎ Western Electric และการมี OCAP",
+        "ttsCleanTh": "ในโรงงานจริง ปัจจุบันเราใช้กรอบมาตรฐานคู่กัน สองค่ายหลัก ฝั่งยานยนต์ใช้ เอไอเอจี เอสพีซี เชื่อม คอนโทรล ชาร์ท เข้ากับ คอนโทรล แพลน เพื่อควบคุมความเสถียรและต่อยอด ซีพีเค เอไอเอจี, ส่วนฝั่งเซมิคอนดักเตอร์และอิเล็กทรอนิกส์มี เจเด็ค เจอีเอสดี ห้าห้าเจ็ด ซี ซึ่งระบุระบบ เอสพีซี แบบออนไลน์หรือเรียลไทม์ ตัวอย่างกฎ เวสเทิร์น อิเล็กทริก และการมี โอแค็ป",
+        "enReference": "In real factories today, we use two main standard frameworks side by side. The automotive side uses AIAG SPC, linking control charts to control plans to maintain stability and build toward Cpk(AIAG). Meanwhile, the semiconductor and electronics side has JEDEC JESD five five seven C, which specifies online or real-time SPC, with Western Electric rules as an example and an OCAP."
       },
       "prevScreenId": "M5L1-S03",
       "nextScreenId": "M5L1-S05",
       "titleEn": "AIAG SPC Framework & JEDEC `JESD557C`",
-      "markdownEn": "- **AIAG SPC (2nd Edition, July 2005) — Automotive & IATF 16949 Standard:**\n  - Emphasizes **Continual Improvement & Variation Reduction**, linking Control Charts with **PFMEA** and **Control Plan**\n  - 3-step cycle: *1) Collect Data → 2) Control (Stability) → 3) Analyze Capability ($C_{pk}/P_{pk}$)*\n- **JEDEC `JESD557C` — Semiconductor & Electronics:**\n  - **Online / real-time** SPC system\n  - Example detection rules such as **Western Electric rules** and a requirement for an **out-of-control corrective action plan (OCAP)**"
+      "markdownEn": "- **AIAG SPC (2nd Edition, July 2005) — Automotive & IATF 16949 Standard:**\n  - Emphasizes **Continual Improvement & Variation Reduction**, linking Control Charts with **PFMEA** and **Control Plan**\n  - 3-step cycle: *1) Collect Data → 2) Control (Stability) → 3) Analyze Capability ($C_{pk(AIAG)}/C_{pk(JEDEC)}$)*\n- **JEDEC `JESD557C` — Semiconductor & Electronics:**\n  - **Online / real-time** SPC system\n  - Example detection rules such as **Western Electric rules** and a requirement for an **out-of-control corrective action plan (OCAP)**"
     },
     {
       "index": 5,
@@ -783,18 +783,18 @@
       "bloom": "Understand",
       "difficulty": "Medium",
       "type": "MC",
-      "question": "เหตุใดแม้เครื่องจักรจะมี **$C_{pk} = 1.83$** สูงมากแล้วใน Module 4 เรายังจำเป็นต้องทำ **SPC (Module 5)** ต่อเนื่อง",
+      "question": "เหตุใดแม้เครื่องจักรจะมี **$C_{pk(AIAG)} = 1.83$** สูงมากแล้วใน Module 4 เรายังจำเป็นต้องทำ **SPC (Module 5)** ต่อเนื่อง",
       "choices": {
-        "A": "เพราะค่า Cpk คำนวณได้เพียงปีละครั้งและไม่สามารถสะท้อนการเปลี่ยนแปลงรายกะ",
+        "A": "เพราะค่า Cpk(AIAG) คำนวณได้เพียงปีละครั้งและไม่สามารถสะท้อนการเปลี่ยนแปลงรายกะ",
         "B": "เพราะกระบวนการอาจเกิด Special Cause เช่น Tool wear หรือ Drift ได้เสมอ",
         "C": "เพราะการทำ SPC ช่วยขยายช่วงความเผื่อ (Tolerance) ของแบบงานลูกค้าให้กว้างขึ้น",
         "D": "เพราะ Control Chart สามารถใช้แทนการสอบเทียบเครื่องมือวัดความละเอียดสูงได้"
       },
       "correct": "B",
       "explanation": "Capability เป็นภาพถ่าย ณ เวลาหนึ่ง แม้เครื่องจักรจะเก่งวันนี้แต่อาจเกิด Special Cause (เช่น Tool wear, Drift กะดึก) ในวันพรุ่งนี้ได้ตลอดเวลา SPC จึงทำหน้าที่เฝ้าระวังแบบ Real-time เพื่อรักษาเสถียรภาพ",
-      "questionEn": "Even when a machine already has a very high **$C_{pk} = 1.83$** in Module 4, why do we still need ongoing **SPC (Module 5)**?",
+      "questionEn": "Even when a machine already has a very high **$C_{pk(AIAG)} = 1.83$** in Module 4, why do we still need ongoing **SPC (Module 5)**?",
       "choicesEn": {
-        "A": "Because Cpk can only be calculated once per year during annual audits",
+        "A": "Because Cpk(AIAG) can only be calculated once per year during annual audits",
         "B": "Because a Special Cause such as tool wear or drift can occur anytime",
         "C": "Because running SPC automatically widens the customer Tolerance band",
         "D": "Because Control Charts replace regular calibration of precision gauges"
@@ -809,21 +809,21 @@
       "type": "MC",
       "question": "ในกรอบมาตรฐาน **AIAG SPC (2nd Edition, July 2005) & IATF 16949** ลำดับวงจรการทำงานที่ถูกต้องคือข้อใด",
       "choices": {
-        "A": "คำนวณค่า Cpk เบื้องต้น → เก็บข้อมูลตัวอย่าง → ลบจุดที่เกินเส้นควบคุมทิ้ง",
+        "A": "คำนวณค่า Cpk(AIAG) เบื้องต้น → เก็บข้อมูลตัวอย่าง → ลบจุดที่เกินเส้นควบคุมทิ้ง",
         "B": "ขยายขีดจำกัดสเปกให้กว้างขึ้น → หยุดการสุ่มตรวจ → ประเมินสมรรถนะปลายปี",
-        "C": "เก็บข้อมูล → ควบคุมเสถียรภาพ → วิเคราะห์สมรรถนะ (`Cpk/Ppk`) และปรับปรุง",
+        "C": "เก็บข้อมูล → ควบคุมเสถียรภาพ → วิเคราะห์สมรรถนะ (`Cpk(AIAG)/Cpk(JEDEC)`) และปรับปรุง",
         "D": "วัดตัวอย่างเดือนละ 1 ชิ้น → ปรับตั้งเครื่องทันที → สรุปรายงานส่งลูกค้า"
       },
       "correct": "C",
-      "explanation": "ต้องเก็บข้อมูล (Collect) และสร้างเสถียรภาพบน Control Chart (Control) ให้ได้ก่อน แล้วจึงประเมินสมรรถนะ (`Cpk/Ppk`) และลดความแปรปรวนต่อเนื่อง",
+      "explanation": "ต้องเก็บข้อมูล (Collect) และสร้างเสถียรภาพบน Control Chart (Control) ให้ได้ก่อน แล้วจึงประเมินสมรรถนะ (`Cpk(AIAG)/Cpk(JEDEC)`) และลดความแปรปรวนต่อเนื่อง",
       "questionEn": "In the **AIAG SPC (2nd Edition, July 2005) & IATF 16949** framework, what is the correct cycle sequence?",
       "choicesEn": {
-        "A": "Calculate initial Cpk → Collect sample data → Delete out-of-control points",
+        "A": "Calculate initial Cpk(AIAG) → Collect sample data → Delete out-of-control points",
         "B": "Widen specification limits → Stop line sampling → Review capability yearly",
-        "C": "Collect → Control stability → Analyze `Cpk/Ppk` and improve",
+        "C": "Collect → Control stability → Analyze `Cpk(AIAG)/Cpk(JEDEC)` and improve",
         "D": "Measure 1 part per month → Adjust machine offset → Issue customer report"
       },
-      "explanationEn": "Data must be collected and stability established on a Control Chart first, before evaluating capability (`Cpk/Ppk`) and continually reducing system variation."
+      "explanationEn": "Data must be collected and stability established on a Control Chart first, before evaluating capability (`Cpk(AIAG)/Cpk(JEDEC)`) and continually reducing system variation."
     },
     {
       "id": "M5-Q006",
@@ -1263,7 +1263,7 @@
       "bloom": "Understand",
       "difficulty": "Medium",
       "type": "TF",
-      "question": "หากกระบวนการมี Capability สูงมาก ($C_{pk} = 2.00$) เส้น `UCL/LCL` บน $\\bar{X}$ Chart จะอยู่ **ข้างในลึกกว่า** เส้น `USL/LSL` อย่างชัดเจน",
+      "question": "หากกระบวนการมี Capability สูงมาก ($C_{pk(AIAG)} = 2.00$) เส้น `UCL/LCL` บน $\\bar{X}$ Chart จะอยู่ **ข้างในลึกกว่า** เส้น `USL/LSL` อย่างชัดเจน",
       "choices": {
         "A": "ถูก (True)",
         "B": "ผิด (False)",
@@ -1271,15 +1271,15 @@
         "D": "-"
       },
       "correct": "A",
-      "explanation": "เมื่อ $C_{pk} = 2.00$ แปลว่า `6σ` ใช้แค่ 50% ของ Spec และ `UCL/LCL` ของ $\\bar{X}$ ยังแคบลงอีก $\\sqrt{n}$ เท่า",
-      "questionEn": "If a process has very high Capability ($C_{pk} = 2.00$), the `UCL/LCL` lines on the $\\bar{X}$ Chart will sit **well inside** the `USL/LSL` lines.",
+      "explanation": "เมื่อ $C_{pk(AIAG)} = 2.00$ แปลว่า `6σ` ใช้แค่ 50% ของ Spec และ `UCL/LCL` ของ $\\bar{X}$ ยังแคบลงอีก $\\sqrt{n}$ เท่า",
+      "questionEn": "If a process has very high Capability ($C_{pk(AIAG)} = 2.00$), the `UCL/LCL` lines on the $\\bar{X}$ Chart will sit **well inside** the `USL/LSL` lines.",
       "choicesEn": {
         "A": "True",
         "B": "False",
         "C": "-",
         "D": "-"
       },
-      "explanationEn": "When $C_{pk} = 2.00$, `6σ` uses only 50% of Spec, and `UCL/LCL` of $\\bar{X}$ are narrower by another factor of $\\sqrt{n}$."
+      "explanationEn": "When $C_{pk(AIAG)} = 2.00$, `6σ` uses only 50% of Spec, and `UCL/LCL` of $\\bar{X}$ are narrower by another factor of $\\sqrt{n}$."
     },
     {
       "id": "M5-Q025",
@@ -1316,7 +1316,7 @@
         "A": "ชิ้นงานทุกชิ้นที่ผลิตออกมาต้องมีขนาดเท่ากันเป๊ะโดยไม่มีความแตกต่างเลย",
         "B": "ชิ้นงานทุกชิ้นที่วัดได้อยู่ในช่วงสเปกของลูกค้าโดยไม่จำเป็นต้องดูแนวโน้ม",
         "C": "มีเฉพาะ Common Cause ไม่มี Special Cause ทำให้คาดการณ์พฤติกรรมได้",
-        "D": "กระบวนการมีค่าดัชนีสมรรถนะ Cpk สูงกว่า 2.00 ต่อเนื่องตลอดทั้งรอบการผลิต"
+        "D": "กระบวนการมีค่าดัชนีสมรรถนะ Cpk(AIAG) สูงกว่า 2.00 ต่อเนื่องตลอดทั้งรอบการผลิต"
       },
       "correct": "C",
       "explanation": "Stability = Predictability (คงเส้นคงวาตามเวลา มีเพียง Common Cause Variation เท่านั้น) แม้ระดับความแกว่งอาจจะยังไม่เก่งพอเทียบ Spec ก็ตาม",
@@ -1325,7 +1325,7 @@
         "A": "Every produced part has the exact same dimension with zero variation",
         "B": "Every measured part stays inside customer specs regardless of time trends",
         "C": "Only Common Cause variation exists, making future behavior predictable",
-        "D": "The process maintains a Cpk capability index above 2.00 every shift"
+        "D": "The process maintains a Cpk(AIAG) capability index above 2.00 every shift"
       },
       "explanationEn": "Stability = Predictability (consistent over time with only Common Cause variation and no Special Causes), even if the spread is not yet capable relative to Spec."
     },
@@ -1481,7 +1481,7 @@
       "type": "MC",
       "question": "การที่หัวหน้าไลน์สั่งปรับ Offset เครื่องทุกครั้งเมื่อเห็นค่าเฉลี่ยแกว่งขึ้นลงปกติ **ทั้งที่จุดยังอยู่ใน `UCL/LCL` (Common Cause)** เรียกว่าอะไรและส่งผลอย่างไร",
       "choices": {
-        "A": "Continuous Improvement — ช่วยลดความแปรปรวนและเพิ่มค่า Cpk ให้สูงขึ้น",
+        "A": "Continuous Improvement — ช่วยลดความแปรปรวนและเพิ่มค่า Cpk(AIAG) ให้สูงขึ้น",
         "B": "Stratification — ช่วยลดค่าพิสัยเฉลี่ย $\\bar{R}$ และทำให้เส้นควบคุมแคบลง",
         "C": "Over-Control / Tampering — เพิ่มความแปรปรวนและเกิดกราฟฟันปลา",
         "D": "Zero-Defect Control — ช่วยตรึงค่าเฉลี่ยชิ้นงานให้อยู่ตรงค่าเป้าหมายเสมอ"
@@ -1490,7 +1490,7 @@
       "explanation": "เหมือนการทดลอง Deming Funnel ใน Module 2: การแทรกแซงระบบที่นิ่งอยู่แล้ว (Over-Control / Tampering) ทำให้ความแปรปรวนของกระบวนการเพิ่มขึ้น (อาจมากถึง 2 เท่า) และเกิดกราฟฟันปลา",
       "questionEn": "When a line supervisor orders an Offset adjustment every time the mean fluctuates normally **even though all points are inside `UCL/LCL` (Common Cause)**, what is this called and what is its effect?",
       "choicesEn": {
-        "A": "Continuous Improvement — reduces process spread and raises Cpk",
+        "A": "Continuous Improvement — reduces process spread and raises Cpk(AIAG)",
         "B": "Stratification — lowers average range $\\bar{R}$ and narrows limits",
         "C": "Over-Control / Tampering — increases variation and sawtooth",
         "D": "Zero-Defect Control — locks every subgroup average exactly on target"
@@ -1601,7 +1601,7 @@
       "type": "MC",
       "question": "ผู้ตรวจสอบพบว่าใน $R$ Chart จุด **`SG-09` พุ่งเกิน `UCL_R`** และใน $\\bar{X}$ Chart จุดอื่นๆ ใกล้ `CL` หมด ควรทำสิ่งใดเป็นอันดับแรก",
       "choices": {
-        "A": "คำนวณประเมินค่าความสามารถกระบวนการ $C_{pk}$ ทันทีเพื่อรายงานลูกค้า",
+        "A": "คำนวณประเมินค่าความสามารถกระบวนการ $C_{pk(AIAG)}$ ทันทีเพื่อรายงานลูกค้า",
         "B": "เพิ่มขนาดกลุ่มตัวอย่าง n จาก 5 เป็น 10 ชิ้นเพื่อให้เส้นควบคุมแคบลง",
         "C": "ปรับย้ายตำแหน่งจุดบน $\\bar{X}$ Chart ให้กลับมาใกล้เคียงกับเส้นกลาง",
         "D": "หาสาเหตุที่ `SG-09` บน $R$ Chart ก่อนว่าทำไมพิสัยกว้างผิดปกติ"
@@ -1610,7 +1610,7 @@
       "explanation": "ความแปรปรวนภายในกลุ่มเป็นพื้นฐานของกราฟทั้งหมด ต้องตรวจสอบ `SG-09` ใน $R$ Chart ก่อนว่าทำไม Range ภายในกลุ่มถึงกว้างผิดปกติ (เช่น จับชิ้นงานไม่แน่น หรือวัดผิด)",
       "questionEn": "An auditor sees that on the $R$ Chart, **`SG-09` spikes above `UCL_R`**, while on the $\\bar{X}$ Chart other points are near `CL`. What should be done first?",
       "choicesEn": {
-        "A": "Calculate process capability $C_{pk}$ immediately for customer reporting",
+        "A": "Calculate process capability $C_{pk(AIAG)}$ immediately for customer reporting",
         "B": "Increase subgroup size n from 5 to 10 parts to tighten control limits",
         "C": "Adjust the corresponding point on the $\\bar{X}$ Chart back near the CL",
         "D": "Investigate `SG-09` on the $R$ Chart first for the wide spread"

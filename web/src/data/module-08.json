@@ -497,7 +497,7 @@
       "lessonId": "M8-L4",
       "lessonTitle": "PDCA / Kaizen / DMAIC / 8D & Production OOC Workshop",
       "title": "Choosing the Right Continuous Improvement Framework (`PDCA, Kaizen, DMAIC, 8D`)",
-      "markdown": "- เครื่องมือปรับปรุงต่อเนื่องทั้ง 4 แบบใช้ต่างสถานการณ์กัน:\n\n| กรอบงาน (Framework) | จุดเด่นและโครงสร้าง | เหมาะกับปัญหาแบบใดในโรงงาน |\n|---|---|---|\n| **PDCA (Deming Wheel)** | `Plan → Do → Check → Act` (หมุนต่อเนื่อง) | ปรับปรุงมาตรฐานงานหน้าไลน์ประจำวัน, ทดสอบการแก้ OOC เบื้องต้นและตั้งมาตรฐานใหม่ |\n| **Kaizen** | ปรับปรุงทีละนิดเร็วๆ ร่วมกันหน้างาน (`Gemba`) | ลดความสูญเปล่า (`Muda`), จัดสถานีวัด, ลดรอบเวลาตรวจ, เพิ่ม Poka-Yoke เล็กๆ |\n| **DMAIC (Six Sigma)** | `Define → Measure → Analyze → Improve → Control` | ปัญหาเรื้อรัง (`Chronic Low Cpk`), ความแปรปรวนหลายตัวแปรที่ต้องใช้สถิติเข้มข้น |\n| **8D (Eight Disciplines)** | `D1 Team → D2 Describe → D3 Contain → D4 RCA → D5–D6 CAPA → D7 Prevent → D8 Congratulate` | **ตอบสนองเหตุการณ์ OOC รุนแรง / Customer Claim** ที่ต้องกักกันด่วน (OCAP) และป้องกันข้ามสาย (`Horizontal Deployment`) |",
+      "markdown": "- เครื่องมือปรับปรุงต่อเนื่องทั้ง 4 แบบใช้ต่างสถานการณ์กัน:\n\n| กรอบงาน (Framework) | จุดเด่นและโครงสร้าง | เหมาะกับปัญหาแบบใดในโรงงาน |\n|---|---|---|\n| **PDCA (Deming Wheel)** | `Plan → Do → Check → Act` (หมุนต่อเนื่อง) | ปรับปรุงมาตรฐานงานหน้าไลน์ประจำวัน, ทดสอบการแก้ OOC เบื้องต้นและตั้งมาตรฐานใหม่ |\n| **Kaizen** | ปรับปรุงทีละนิดเร็วๆ ร่วมกันหน้างาน (`Gemba`) | ลดความสูญเปล่า (`Muda`), จัดสถานีวัด, ลดรอบเวลาตรวจ, เพิ่ม Poka-Yoke เล็กๆ |\n| **DMAIC (Six Sigma)** | `Define → Measure → Analyze → Improve → Control` | ปัญหาเรื้อรัง (`Chronic Low Cpk(AIAG)`), ความแปรปรวนหลายตัวแปรที่ต้องใช้สถิติเข้มข้น |\n| **8D (Eight Disciplines)** | `D1 Team → D2 Describe → D3 Contain → D4 RCA → D5–D6 CAPA → D7 Prevent → D8 Congratulate` | **ตอบสนองเหตุการณ์ OOC รุนแรง / Customer Claim** ที่ต้องกักกันด่วน (OCAP) และป้องกันข้ามสาย (`Horizontal Deployment`) |",
       "interactiveIds": [],
       "assetIds": [
         "AST-M8-013"
@@ -512,7 +512,7 @@
       },
       "prevScreenId": "M8L3-S06",
       "nextScreenId": "M8L4-S02",
-      "markdownEn": "- Each of the 4 continuous improvement frameworks fits different situations:\n\n| Framework | Key Strengths & Structure | Best-Fit Factory Problems |\n|---|---|---|\n| **PDCA (Deming Wheel)** | `Plan → Do → Check → Act` (continuous cycle) | Daily shop-floor standard improvement, testing initial OOC fixes and setting new standards |\n| **Kaizen** | Fast, incremental improvements together on the floor (`Gemba`) | Reducing waste (`Muda`), organizing gage stations, cutting inspection cycle time, adding small Poka-Yokes |\n| **DMAIC (Six Sigma)** | `Define → Measure → Analyze → Improve → Control` | Chronic problems (`Chronic Low Cpk`), multi-variable variation requiring intensive statistics |\n| **8D (Eight Disciplines)** | `D1 Team → D2 Describe → D3 Contain → D4 RCA → D5–D6 CAPA → D7 Prevent → D8 Congratulate` | **Severe OOC events / Customer Claims** requiring urgent containment (OCAP) and cross-line prevention (`Horizontal Deployment`) |"
+      "markdownEn": "- Each of the 4 continuous improvement frameworks fits different situations:\n\n| Framework | Key Strengths & Structure | Best-Fit Factory Problems |\n|---|---|---|\n| **PDCA (Deming Wheel)** | `Plan → Do → Check → Act` (continuous cycle) | Daily shop-floor standard improvement, testing initial OOC fixes and setting new standards |\n| **Kaizen** | Fast, incremental improvements together on the floor (`Gemba`) | Reducing waste (`Muda`), organizing gage stations, cutting inspection cycle time, adding small Poka-Yokes |\n| **DMAIC (Six Sigma)** | `Define → Measure → Analyze → Improve → Control` | Chronic problems (`Chronic Low Cpk(AIAG)`), multi-variable variation requiring intensive statistics |\n| **8D (Eight Disciplines)** | `D1 Team → D2 Describe → D3 Contain → D4 RCA → D5–D6 CAPA → D7 Prevent → D8 Congratulate` | **Severe OOC events / Customer Claims** requiring urgent containment (OCAP) and cross-line prevention (`Horizontal Deployment`) |"
     },
     {
       "index": 21,
@@ -520,7 +520,7 @@
       "lessonId": "M8-L4",
       "lessonTitle": "PDCA / Kaizen / DMAIC / 8D & Production OOC Workshop",
       "title": "Closing the Loop: SPC Before/After Proof & Living PFMEA / Control Plan",
-      "markdown": "- **ห้ามปิด Case เพียงเพราะ *\"เปลี่ยนซีลแล้วจบ\"*!** ก่อนปิด `PDCA / 8D` ต้องผ่าน 4 ด่านยืนยัน:\n  1. **Confirmation Run บน SPC Chart:** เก็บข้อมูลหลังแก้ไขอย่างน้อย `8–20 Subgroups` *(กฎของทีม ปรับตามความเสี่ยงของงาน)* ยืนยันว่า Mean กลับมาชิด Target, Range ลดลง, และ **`0` OOC**\n  2. **After Capability Check:** หลังแก้ไขและยืนยันความเสถียรแล้ว $C_{pk}$ ต้องถึงเกณฑ์โรงงานของอุตสาหกรรมนั้น (เกณฑ์โรงงาน: AIAG $\\ge 1.67$ · JEDEC $\\ge 1.50$)\n  3. **Phase I Limit Update (ถ้าลด Common Cause สำเร็จ):** คำนวณเส้น `UCL/LCL` ใหม่ให้แคบลงตามศักยภาพใหม่ (ห้ามขยายเส้นเพื่อซ่อนปัญหา!)\n  4. **Living Documentation & Horizontal Deployment:** อัปเดต **PFMEA (ลด Occurrence/Detection Rating)**, **Control Plan**, **WI**, และขยายผล **Poka-Yoke** ไปยังเครื่องจักรพี่น้อง (`Machine #2, #3`)!",
+      "markdown": "- **ห้ามปิด Case เพียงเพราะ *\"เปลี่ยนซีลแล้วจบ\"*!** ก่อนปิด `PDCA / 8D` ต้องผ่าน 4 ด่านยืนยัน:\n  1. **Confirmation Run บน SPC Chart:** เก็บข้อมูลหลังแก้ไขอย่างน้อย `8–20 Subgroups` *(กฎของทีม ปรับตามความเสี่ยงของงาน)* ยืนยันว่า Mean กลับมาชิด Target, Range ลดลง, และ **`0` OOC**\n  2. **After Capability Check:** หลังแก้ไขและยืนยันความเสถียรแล้ว $C_{pk(AIAG)}$ / $C_{pk(JEDEC)}$ ต้องถึงเกณฑ์โรงงานของอุตสาหกรรมนั้น (เกณฑ์โรงงาน: AIAG $\\ge 1.67$ · JEDEC $\\ge 1.50$)\n  3. **Phase I Limit Update (ถ้าลด Common Cause สำเร็จ):** คำนวณเส้น `UCL/LCL` ใหม่ให้แคบลงตามศักยภาพใหม่ (ห้ามขยายเส้นเพื่อซ่อนปัญหา!)\n  4. **Living Documentation & Horizontal Deployment:** อัปเดต **PFMEA (ลด Occurrence/Detection Rating)**, **Control Plan**, **WI**, และขยายผล **Poka-Yoke** ไปยังเครื่องจักรพี่น้อง (`Machine #2, #3`)!",
       "interactiveIds": [],
       "assetIds": [
         "AST-M8-014"
@@ -529,13 +529,13 @@
         "audioId": "AUD-M8L4-S02",
         "audioFile": "/audio/module-08/AUD-M8L4-S02.mp3",
         "duration": "21 sec",
-        "displayScriptTh": "กฎเหล็กของการปิด 8D หรือ PDCA คือ ห้ามปิดงานบนกระดาษอย่างเดียว ! ต้องเก็บ Confirmation Run ยืนยันบน Control Chart ว่า `0` OOC, ค่า `Cpk` ผ่านเกณฑ์, อัปเดต PFMEA และ Control Plan, และขยายผล Poka-Yoke ไปเครื่องพี่น้องให้ครบทุกเครื่อง",
-        "ttsCleanTh": "กฎเหล็กของการปิด เอตดี หรือ พีดีซีเอ คือ ห้ามปิดงานบนกระดาษอย่างเดียว, ต้องเก็บ คอนเฟอร์เมชั่น รัน ยืนยันบน คอนโทรล ชาร์ท ว่า ศูนย์ โอโอซี ค่า ซีพีเค ผ่านเกณฑ์ อัปเดต พีเอฟเอ็มอีเอ และ คอนโทรล แพลน และขยายผล โปกะโยเกะ ไปเครื่องพี่น้องให้ครบทุกเครื่อง",
-        "enReference": "The golden rule for closing an Eight-D or PDCA is never close on paperwork alone. You must collect a confirmation run on the control chart showing zero out-of-control points, passing Cpk, update the PFMEA and Control Plan, and deploy the Poka-Yoke to all sister machines."
+        "displayScriptTh": "กฎเหล็กของการปิด 8D หรือ PDCA คือ ห้ามปิดงานบนกระดาษอย่างเดียว ! ต้องเก็บ Confirmation Run ยืนยันบน Control Chart ว่า `0` OOC, ค่า `Cpk(AIAG)` ผ่านเกณฑ์, อัปเดต PFMEA และ Control Plan, และขยายผล Poka-Yoke ไปเครื่องพี่น้องให้ครบทุกเครื่อง",
+        "ttsCleanTh": "กฎเหล็กของการปิด เอตดี หรือ พีดีซีเอ คือ ห้ามปิดงานบนกระดาษอย่างเดียว, ต้องเก็บ คอนเฟอร์เมชั่น รัน ยืนยันบน คอนโทรล ชาร์ท ว่า ศูนย์ โอโอซี ค่า ซีพีเค เอไอเอจี ผ่านเกณฑ์ อัปเดต พีเอฟเอ็มอีเอ และ คอนโทรล แพลน และขยายผล โปกะโยเกะ ไปเครื่องพี่น้องให้ครบทุกเครื่อง",
+        "enReference": "The golden rule for closing an Eight-D or PDCA is never close on paperwork alone. You must collect a confirmation run on the control chart showing zero out-of-control points, passing Cpk(AIAG), update the PFMEA and Control Plan, and deploy the Poka-Yoke to all sister machines."
       },
       "prevScreenId": "M8L4-S01",
       "nextScreenId": "M8L4-S03",
-      "markdownEn": "- **Never close a case just because *\"seal replaced, done\"*!** Before closing `PDCA / 8D`, pass 4 verification gates:\n  1. **Confirmation Run on SPC Chart:** Collect at least `8–20 Subgroups` after the fix *(team rule, adjusted to job risk)* confirming Mean is back near Target, Range is reduced, and **`0` OOC**\n  2. **After Capability Check:** After fixing and confirming stability, $C_{pk}$ must meet the industry's plant threshold (plant benchmarks: AIAG $\\ge 1.67$ · JEDEC $\\ge 1.50$)\n  3. **Phase I Limit Update (if Common Cause was reduced):** Recalculate tighter `UCL/LCL` limits matching the new capability (never widen limits to hide problems!)\n  4. **Living Documentation & Horizontal Deployment:** Update **PFMEA (lower Occurrence/Detection Rating)**, **Control Plan**, **WI**, and deploy the **Poka-Yoke** to sister machines (`Machine #2, #3`)!"
+      "markdownEn": "- **Never close a case just because *\"seal replaced, done\"*!** Before closing `PDCA / 8D`, pass 4 verification gates:\n  1. **Confirmation Run on SPC Chart:** Collect at least `8–20 Subgroups` after the fix *(team rule, adjusted to job risk)* confirming Mean is back near Target, Range is reduced, and **`0` OOC**\n  2. **After Capability Check:** After fixing and confirming stability, $C_{pk(AIAG)}$ / $C_{pk(JEDEC)}$ must meet the industry's plant threshold (plant benchmarks: AIAG $\\ge 1.67$ · JEDEC $\\ge 1.50$)\n  3. **Phase I Limit Update (if Common Cause was reduced):** Recalculate tighter `UCL/LCL` limits matching the new capability (never widen limits to hide problems!)\n  4. **Living Documentation & Horizontal Deployment:** Update **PFMEA (lower Occurrence/Detection Rating)**, **Control Plan**, **WI**, and deploy the **Poka-Yoke** to sister machines (`Machine #2, #3`)!"
     },
     {
       "index": 22,
@@ -612,7 +612,7 @@
       "lessonId": "M8-L4",
       "lessonTitle": "PDCA / Kaizen / DMAIC / 8D & Production OOC Workshop",
       "title": "Interactive Workshop Part B: 5 Why, Poka-Yoke & PDCA Closure",
-      "markdown": "- ต่อห่วงโซ่ **5 Why** ของเหตุการณ์ `FIX-B Clamp Leak` → เลือก **Poka-Yoke (`Hydraulic Pressure Interlock < 55 bar`)** → อัปเดต **Control Plan (Stratify `FIX-A / FIX-B`)** → ตรวจผล **`SG-17..24`** ยืนยัน **`Ppk` พุ่งจาก `0.84` (Incident `0.74`) → `Cpk = 2.04` (`Ppk = 2.64`)** (ค่าเบื้องต้น / ข้อมูลตัวอย่าง)! (`+15 pts`)",
+      "markdown": "- ต่อห่วงโซ่ **5 Why** ของเหตุการณ์ `FIX-B Clamp Leak` → เลือก **Poka-Yoke (`Hydraulic Pressure Interlock < 55 bar`)** → อัปเดต **Control Plan (Stratify `FIX-A / FIX-B`)** → ตรวจผล **`SG-17..24`** ยืนยัน **`Cpk(JEDEC)` พุ่งจาก `0.84` (Incident `0.74`) → `Cpk(AIAG) = 2.04` (`Cpk(JEDEC) = 2.64`)** (ค่าเบื้องต้น / ข้อมูลตัวอย่าง)! (`+15 pts`)",
       "interactiveIds": [
         "INT-M8-L4-02"
       ],
@@ -627,7 +627,7 @@
       },
       "prevScreenId": "M8L4-S05",
       "nextScreenId": "M8L4-S07",
-      "markdownEn": "- Build the **5 Why** chain for `FIX-B Clamp Leak` → select **Poka-Yoke (`Hydraulic Pressure Interlock < 55 bar`)** → update **Control Plan (Stratify `FIX-A / FIX-B`)** → verify **`SG-17..24`** confirming **`Ppk` jumped from `0.84` (Incident `0.74`) → `Cpk = 2.04` (`Ppk = 2.64`)** (preliminary value / sample data)! (`+15 pts`)"
+      "markdownEn": "- Build the **5 Why** chain for `FIX-B Clamp Leak` → select **Poka-Yoke (`Hydraulic Pressure Interlock < 55 bar`)** → update **Control Plan (Stratify `FIX-A / FIX-B`)** → verify **`SG-17..24`** confirming **`Cpk(JEDEC)` jumped from `0.84` (Incident `0.74`) → `Cpk(AIAG) = 2.04` (`Cpk(JEDEC) = 2.64`)** (preliminary value / sample data)! (`+15 pts`)"
     },
     {
       "index": 26,
@@ -635,7 +635,7 @@
       "lessonId": "M8-L4",
       "lessonTitle": "PDCA / Kaizen / DMAIC / 8D & Production OOC Workshop",
       "title": "Workshop Part B Verified Closure: Before vs After SPC Proof",
-      "markdown": "- **Before (`SG-01..16`):** Mean = `40.0102 mm`, $s_{\\text{overall}} = 0.01575$, **`Ppk = 0.843`** (ช่วง Incident `SG-05..16`: **`Ppk = 0.737`**, `6` OOC Subgroups, `Raw > USL`)\n- **After PDCA (`SG-17..24`):** Mean = `40.0000 mm`, $\\bar{R} = 0.01900$, $\\hat{\\sigma}_{\\text{within}} = 0.00817$, **`Cpk = 2.040`** (`Ppk = 2.637`) *(ค่าเบื้องต้น / ข้อมูลตัวอย่าง: 8 กลุ่ม 40 ชิ้น)*, **`0` OOC** — พร้อม Horizontal Deployment ไปยัง CNC เครื่องพี่น้อง!",
+      "markdown": "- **Before (`SG-01..16`):** Mean = `40.0102 mm`, $s_{\\text{overall}} = 0.01575$, **`Cpk(JEDEC) = 0.843`** (ช่วง Incident `SG-05..16`: **`Cpk(JEDEC) = 0.737`**, `6` OOC Subgroups, `Raw > USL`)\n- **After PDCA (`SG-17..24`):** Mean = `40.0000 mm`, $\\bar{R} = 0.01900$, $\\hat{\\sigma}_{\\text{within}} = 0.00817$, **`Cpk(AIAG) = 2.040`** (`Cpk(JEDEC) = 2.637`) *(ค่าเบื้องต้น / ข้อมูลตัวอย่าง: 8 กลุ่ม 40 ชิ้น)*, **`0` OOC** — พร้อม Horizontal Deployment ไปยัง CNC เครื่องพี่น้อง!",
       "interactiveIds": [],
       "assetIds": [
         "AST-M8-017"
@@ -644,13 +644,13 @@
         "audioId": "AUD-M8L4-S07",
         "audioFile": "/audio/module-08/AUD-M8L4-S07.mp3",
         "duration": "23 sec",
-        "displayScriptTh": "ปิดเคสได้อย่างสง่างาม! จากเดิมช่วงเกิดเหตุที่ `Ppk = 0.84` (และช่วงวิกฤต `0.74`) หลังติด Pressure Switch และแยกติดตามตาม Fixture กราฟนิ่งสนิท `0` OOC และค่า `Cpk` พุ่งขึ้นเป็น `2.04` ซึ่งเป็นค่าเบื้องต้น / ข้อมูลตัวอย่าง พร้อมขยายผลไปยังเครื่อง CNC อื่นทุกเครื่อง!",
-        "ttsCleanTh": "ปิดเคสได้อย่างสง่างาม จากเดิมช่วงเกิดเหตุที่ พีพีเค เท่ากับ ศูนย์จุดแปดสี่ และช่วงวิกฤต ศูนย์จุดเจ็ดสี่ หลังติด เพรสเชอร์ สวิตช์ และแยกติดตามตาม ฟิกซ์เจอร์ กราฟนิ่งสนิท ศูนย์ โอโอซี และค่า ซีพีเค พุ่งขึ้นเป็น สองจุดศูนย์สี่ ซึ่งเป็นค่าเบื้องต้นจากข้อมูลตัวอย่าง พร้อมขยายผลไปยังเครื่อง ซีเอ็นซี อื่นทุกเครื่อง",
-        "enReference": "Case closed with proof: from the incident period at Ppk zero point eight four, and zero point seven four during the critical window, after installing the pressure switch and tracking by fixture, the chart stayed completely flat with zero out-of-control signals and Cpk climbed to two point zero four, a preliminary value from sample data, ready for horizontal deployment to every other CNC machine."
+        "displayScriptTh": "ปิดเคสได้อย่างสง่างาม! จากเดิมช่วงเกิดเหตุที่ `Cpk(JEDEC) = 0.84` (และช่วงวิกฤต `0.74`) หลังติด Pressure Switch และแยกติดตามตาม Fixture กราฟนิ่งสนิท `0` OOC และค่า `Cpk(AIAG)` พุ่งขึ้นเป็น `2.04` ซึ่งเป็นค่าเบื้องต้น / ข้อมูลตัวอย่าง พร้อมขยายผลไปยังเครื่อง CNC อื่นทุกเครื่อง!",
+        "ttsCleanTh": "ปิดเคสได้อย่างสง่างาม จากเดิมช่วงเกิดเหตุที่ ซีพีเค เจเดค เท่ากับ ศูนย์จุดแปดสี่ และช่วงวิกฤต ศูนย์จุดเจ็ดสี่ หลังติด เพรสเชอร์ สวิตช์ และแยกติดตามตาม ฟิกซ์เจอร์ กราฟนิ่งสนิท ศูนย์ โอโอซี และค่า ซีพีเค เอไอเอจี พุ่งขึ้นเป็น สองจุดศูนย์สี่ ซึ่งเป็นค่าเบื้องต้นจากข้อมูลตัวอย่าง พร้อมขยายผลไปยังเครื่อง ซีเอ็นซี อื่นทุกเครื่อง",
+        "enReference": "Case closed with proof: from the incident period at Cpk(JEDEC) zero point eight four, and zero point seven four during the critical window, after installing the pressure switch and tracking by fixture, the chart stayed completely flat with zero out-of-control signals and Cpk(AIAG) climbed to two point zero four, a preliminary value from sample data, ready for horizontal deployment to every other CNC machine."
       },
       "prevScreenId": "M8L4-S06",
       "nextScreenId": "M8L4-S08",
-      "markdownEn": "- **Before (`SG-01..16`):** Mean = `40.0102 mm`, $s_{\\text{overall}} = 0.01575$, **`Ppk = 0.843`** (Incident window `SG-05..16`: **`Ppk = 0.737`**, `6` OOC Subgroups, `Raw > USL`)\n- **After PDCA (`SG-17..24`):** Mean = `40.0000 mm`, $\\bar{R} = 0.01900$, $\\hat{\\sigma}_{\\text{within}} = 0.00817$, **`Cpk = 2.040`** (`Ppk = 2.637`) *(preliminary value / sample data: 8 subgroups, 40 parts)*, **`0` OOC** — ready for Horizontal Deployment to sister CNC machines!"
+      "markdownEn": "- **Before (`SG-01..16`):** Mean = `40.0102 mm`, $s_{\\text{overall}} = 0.01575$, **`Cpk(JEDEC) = 0.843`** (Incident window `SG-05..16`: **`Cpk(JEDEC) = 0.737`**, `6` OOC Subgroups, `Raw > USL`)\n- **After PDCA (`SG-17..24`):** Mean = `40.0000 mm`, $\\bar{R} = 0.01900$, $\\hat{\\sigma}_{\\text{within}} = 0.00817$, **`Cpk(AIAG) = 2.040`** (`Cpk(JEDEC) = 2.637`) *(preliminary value / sample data: 8 subgroups, 40 parts)*, **`0` OOC** — ready for Horizontal Deployment to sister CNC machines!"
     },
     {
       "index": 27,
@@ -658,7 +658,7 @@
       "lessonId": "M8-L4",
       "lessonTitle": "PDCA / Kaizen / DMAIC / 8D & Production OOC Workshop",
       "title": "Module 8 Summary & Bridge to Module 9 (`MSA Connection to SPC`)",
-      "markdown": "- **สรุป 4 กุญแจสำคัญของ Module 8:** OCAP 5 ด่าน → 7 QC Tools (Stratify + Pareto + Scatter) → 3-Legged 5 Why + Poka-Yoke → PDCA/8D + Before/After SPC Proof\n- **คำถามชวนคิดสู่ Module 9 (`MSA Connection to SPC`):** ใน Gate 3 ของ OCAP เราต้องตรวจเครื่องวัดก่อนปรับเครื่อง... *แล้วถ้าตัวเลขบน Control Chart แกว่งหลุดเส้น หรือ `Cpk` ต่ำกว่าเกณฑ์โรงงาน เพียงเพราะ \"เครื่องวัด (Gage) และคนวัด\" มีความแปรปรวนปนอยู่ล่ะ?* สมการ $\\sigma^2_{\\text{obs}} = \\sigma^2_{\\text{part}} + \\sigma^2_{\\text{gage}}$ จะพาเราไปเจาะลึก **Gage R&R, Bias, Linearity, และ Stability** ใน **Module 9**!",
+      "markdown": "- **สรุป 4 กุญแจสำคัญของ Module 8:** OCAP 5 ด่าน → 7 QC Tools (Stratify + Pareto + Scatter) → 3-Legged 5 Why + Poka-Yoke → PDCA/8D + Before/After SPC Proof\n- **คำถามชวนคิดสู่ Module 9 (`MSA Connection to SPC`):** ใน Gate 3 ของ OCAP เราต้องตรวจเครื่องวัดก่อนปรับเครื่อง... *แล้วถ้าตัวเลขบน Control Chart แกว่งหลุดเส้น หรือ `Cpk(AIAG)` ต่ำกว่าเกณฑ์โรงงาน เพียงเพราะ \"เครื่องวัด (Gage) และคนวัด\" มีความแปรปรวนปนอยู่ล่ะ?* สมการ $\\sigma^2_{\\text{obs}} = \\sigma^2_{\\text{part}} + \\sigma^2_{\\text{gage}}$ จะพาเราไปเจาะลึก **Gage R&R, Bias, Linearity, และ Stability** ใน **Module 9**!",
       "interactiveIds": [],
       "assetIds": [
         "AST-M8-018"
@@ -673,7 +673,7 @@
       },
       "prevScreenId": "M8L4-S07",
       "nextScreenId": "M8L4-S09",
-      "markdownEn": "- **4 Key Takeaways of Module 8:** 5-Gate OCAP → 7 QC Tools (Stratify + Pareto + Scatter) → 3-Legged 5 Why + Poka-Yoke → PDCA/8D + Before/After SPC Proof\n- **Bridge Question to Module 9 (`MSA Connection to SPC`):** In OCAP Gate 3 we must verify the gage before adjusting the machine... *what if Control Chart points swing out of limits or `Cpk` falls below plant targets simply because \"gage and operator\" variation is mixed in?* The equation $\\sigma^2_{\\text{obs}} = \\sigma^2_{\\text{part}} + \\sigma^2_{\\text{gage}}$ will take us deep into **Gage R&R, Bias, Linearity, and Stability** in **Module 9**!"
+      "markdownEn": "- **4 Key Takeaways of Module 8:** 5-Gate OCAP → 7 QC Tools (Stratify + Pareto + Scatter) → 3-Legged 5 Why + Poka-Yoke → PDCA/8D + Before/After SPC Proof\n- **Bridge Question to Module 9 (`MSA Connection to SPC`):** In OCAP Gate 3 we must verify the gage before adjusting the machine... *what if Control Chart points swing out of limits or `Cpk(AIAG)` falls below plant targets simply because \"gage and operator\" variation is mixed in?* The equation $\\sigma^2_{\\text{obs}} = \\sigma^2_{\\text{part}} + \\sigma^2_{\\text{gage}}$ will take us deep into **Gage R&R, Bias, Linearity, and Stability** in **Module 9**!"
     },
     {
       "index": 28,
@@ -1067,7 +1067,7 @@
       "question": "บทบาทที่แตกต่างและเสริมกันระหว่าง **Control Chart** กับอีก **6 เครื่องมือใน 7 QC Tools** คือข้อใด",
       "choices": {
         "A": "อีก 6 เครื่องมือใน 7 QC Tools สามารถใช้เฝ้าระวังแทน Control Chart ได้โดยตรง",
-        "B": "Control Chart ใช้จัดลำดับมูลค่าความสูญเสีย ส่วน Pareto ใช้คำนวณค่า $C_{pk}$",
+        "B": "Control Chart ใช้จัดลำดับมูลค่าความสูญเสีย ส่วน Pareto ใช้คำนวณค่า $C_{pk(AIAG)}$",
         "C": "Control Chart ใช้เฉพาะการสรุปต้นทุน ส่วนอีก 6 เครื่องมือใช้ตั้งค่าเครื่องจักร",
         "D": "Control Chart บอก \"เมื่อไร\" ส่วนอีก 6 เครื่องมือช่วยสืบหา \"ใคร/ที่ไหน/ทำไม\""
       },
@@ -1076,7 +1076,7 @@
       "questionEn": "How do the **Control Chart** and the other **6 tools of the 7 QC Tools** differ and complement each other?",
       "choicesEn": {
         "A": "The other 6 tools of the 7 QC Tools can directly replace real-time Control Charts",
-        "B": "Control Chart ranks defect costs, while Pareto is used to compute $C_{pk}$",
+        "B": "Control Chart ranks defect costs, while Pareto is used to compute $C_{pk(AIAG)}$",
         "C": "Control Chart summarizes financial loss, while the other 6 tune machine offsets",
         "D": "Control Chart tells \"When\", while the other 6 tools find \"Who / Where / Why\""
       },
@@ -1188,7 +1188,7 @@
       "choices": {
         "A": "เครื่องจักรทำงานเสถียรสูงมากจนไม่มีชิ้นงานใดหลุดเกินขีดจำกัดบนเลย",
         "B": "มีการคัดทิ้ง 100% ชิ้นเกิน `USL` ก่อนพล็อต หรือปัดแต่งตัวเลข",
-        "C": "กระบวนการมีความสามารถสูงถึงระดับ $C_{pk} = 3.0$ โดยไม่ต้องปรับศูนย์กลาง",
+        "C": "กระบวนการมีความสามารถสูงถึงระดับ $C_{pk(AIAG)} = 3.0$ โดยไม่ต้องปรับศูนย์กลาง",
         "D": "ขนาดตัวอย่างที่ใช้พล็อตมีจำนวนน้อยเกินไปจนกราฟเอียงชิดขอบด้านขวา"
       },
       "correct": "B",
@@ -1197,7 +1197,7 @@
       "choicesEn": {
         "A": "The machine is running at peak stability with zero parts exceeding upper spec",
         "B": "100% sorting cut parts above `USL` before plotting, or data was fudged",
-        "C": "The process achieved $C_{pk} = 3.0$ capability without needing recentering",
+        "C": "The process achieved $C_{pk(AIAG)} = 3.0$ capability without needing recentering",
         "D": "The sample size was too small, pushing the histogram bars against the right edge"
       },
       "explanationEn": "A vertical cliff at a spec limit exposes that data is not raw process output — 100% Sorting was done to remove parts exceeding `USL` before plotting (or numbers were rounded/fudged)."
@@ -1740,7 +1740,7 @@
       "choices": {
         "A": "แก้ไม่ตรง Root Cause เพราะ Proximity Sensor ไม่ได้กันหรือจับความแข็งเหล็ก",
         "B": "ช่วยตัด `AND Gate` ได้สมบูรณ์และป้องกันของเสียหลุดไปถึงลูกค้าได้ 100%",
-        "C": "ช่วยเพิ่มค่า $C_{pk}$ ของกระบวนการทันทีแต่เพิ่มเวลารอบการผลิตเล็กน้อย",
+        "C": "ช่วยเพิ่มค่า $C_{pk(AIAG)}$ ของกระบวนการทันทีแต่เพิ่มเวลารอบการผลิตเล็กน้อย",
         "D": "แก้ตรงจุดด้าน Detection แล้วแต่ขาดเพียงการอัปเดตเอกสาร Control Plan เท่านั้น"
       },
       "correct": "A",
@@ -1749,7 +1749,7 @@
       "choicesEn": {
         "A": "Misses the Root Cause; a Proximity Sensor neither stops nor detects hardness",
         "B": "Completely breaks the `AND Gate` and gives 100% protection against escapes",
-        "C": "Immediately improves process $C_{pk}$ with only a minor cycle-time penalty",
+        "C": "Immediately improves process $C_{pk(AIAG)}$ with only a minor cycle-time penalty",
         "D": "Correctly solves Detection and only lacks a Control Plan documentation update"
       },
       "explanationEn": "It does not address the Root Cause! A Proximity Sensor only counts parts and neither prevents nor detects Coil hardness variation. Corrective actions must link directly to a cause node in the 5 Why / FTA."
@@ -1808,7 +1808,7 @@
       "bloom": "Apply",
       "difficulty": "Medium",
       "type": "MC",
-      "question": "เปรียบเทียบ **Kaizen vs Six Sigma DMAIC vs 8D**: หากสายผลิตพบ **ปัญหา `Cpk` ต่ำเรื้อรังมา 6 เดือน (`0.85`) และไม่รู้ว่าเกิดจากพารามิเตอร์ใดจาก 12 ตัวแปร** ควรใช้กรอบใดเป็นหลัก",
+      "question": "เปรียบเทียบ **Kaizen vs Six Sigma DMAIC vs 8D**: หากสายผลิตพบ **ปัญหา `Cpk(AIAG)` ต่ำเรื้อรังมา 6 เดือน (`0.85`) และไม่รู้ว่าเกิดจากพารามิเตอร์ใดจาก 12 ตัวแปร** ควรใช้กรอบใดเป็นหลัก",
       "choices": {
         "A": "Kaizen Event 3 วัน เพื่อจัดระเบียบ 5ส. หน้าเครื่องและปรับป้ายสื่อสาร",
         "B": "DMAIC (Six Sigma) เพื่อวิเคราะห์ทางสถิติเจาะปัญหาเรื้อรังหลายตัวแปร",
@@ -1817,7 +1817,7 @@
       },
       "correct": "B",
       "explanation": "DMAIC (Six Sigma) ออกแบบมาเพื่อวิเคราะห์ทางสถิติเจาะปัญหาเรื้อรังที่ซับซ้อนหลายตัวแปร (`Measure–Analyze–Improve–Control`) จึงเหมาะที่สุดกับโครงการลดความแปรปรวนเชิงสถิติที่ซับซ้อน",
-      "questionEn": "Comparing **Kaizen vs Six Sigma DMAIC vs 8D**: if a line has **chronic low `Cpk` (`0.85`) for 6 months and you don't know which of 12 parameters drives it**, which framework fits best?",
+      "questionEn": "Comparing **Kaizen vs Six Sigma DMAIC vs 8D**: if a line has **chronic low `Cpk(AIAG)` (`0.85`) for 6 months and you don't know which of 12 parameters drives it**, which framework fits best?",
       "choicesEn": {
         "A": "A 3-day Kaizen Event focused on 5S station layout and visual signage",
         "B": "DMAIC (Six Sigma) for statistical analysis of chronic multi-variable issues",
@@ -1885,18 +1885,18 @@
         "A": "ตรวจวัดเพียงชิ้นงานแรกหลังซ่อม 1 ชิ้นว่าขนาดอยู่ในเกณฑ์สเปก `USL/LSL` หรือไม่",
         "B": "ปรับขยายขีดจำกัด `UCL/LCL` ให้กว้างขึ้นเพื่อรองรับช่วงเริ่มต้นหลังเปลี่ยนอะไหล่",
         "C": "ปิดการใช้งาน Control Chart ชั่วคราวเป็นเวลาหนึ่งสัปดาห์เพื่อลดสัญญาณเตือน",
-        "D": "เก็บ `8–20` กลุ่ม ยืนยัน Mean/Range นิ่ง `0 OOC` และ `Cpk` ผ่านเกณฑ์"
+        "D": "เก็บ `8–20` กลุ่ม ยืนยัน Mean/Range นิ่ง `0 OOC` และ `Cpk(AIAG)` ผ่านเกณฑ์"
       },
       "correct": "D",
-      "explanation": "ต้องเก็บ Confirmation Run อย่างน้อย `8–20 Subgroups` ยืนยันว่า Mean กลับมาใกล้ Target, Range ลดลงนิ่ง, ไม่มีจุด OOC (`0 OOC`), และคำนวณ `Cpk` ผ่านเกณฑ์ เพราะต้องมีหลักฐานความเสถียรและความสามารถเชิงสถิติพิสูจน์ใน Phase After",
+      "explanation": "ต้องเก็บ Confirmation Run อย่างน้อย `8–20 Subgroups` ยืนยันว่า Mean กลับมาใกล้ Target, Range ลดลงนิ่ง, ไม่มีจุด OOC (`0 OOC`), และคำนวณ `Cpk(AIAG)` ผ่านเกณฑ์ เพราะต้องมีหลักฐานความเสถียรและความสามารถเชิงสถิติพิสูจน์ใน Phase After",
       "questionEn": "After replacing the seal and installing the Pressure Switch, what must the engineer verify on the **Control Chart** before closing PDCA / 8D?",
       "choicesEn": {
         "A": "Measure only the very first part after repair to verify it sits inside `USL/LSL`",
         "B": "Widen `UCL/LCL` control limits during startup after replacing hydraulic parts",
         "C": "Pause Control Chart monitoring for one week to avoid transitional alarms",
-        "D": "Run `8–20` subgroups verifying stable Mean/Range, `0 OOC`, and `Cpk`"
+        "D": "Run `8–20` subgroups verifying stable Mean/Range, `0 OOC`, and `Cpk(AIAG)`"
       },
-      "explanationEn": "Collect a Confirmation Run of at least `8–20 Subgroups` verifying Mean is back near Target, Range is lower and stable, `0 OOC`, and `Cpk` passes threshold — providing statistical stability and capability proof in the After phase."
+      "explanationEn": "Collect a Confirmation Run of at least `8–20 Subgroups` verifying Mean is back near Target, Range is lower and stable, `0 OOC`, and `Cpk(AIAG)` passes threshold — providing statistical stability and capability proof in the After phase."
     },
     {
       "id": "M8-Q051",
@@ -1978,21 +1978,21 @@
       "type": "MC",
       "question": "ใน **Workshop Part B** ข้อมูล **Before vs After** แสดงผลการแก้ไข `FIX-B` อย่างไร",
       "choices": {
-        "A": "Before `Cpk = 3.00` และ `0` OOC → After ลดลงเหลือ `Cpk = 0.50` และ `6` OOC",
+        "A": "Before `Cpk(AIAG) = 3.00` และ `0` OOC → After ลดลงเหลือ `Cpk(AIAG) = 0.50` และ `6` OOC",
         "B": "Before Mean = `40.000` → After ค่า Mean เลื่อนสูงขึ้นเป็น `41.000` และนิ่งขึ้น",
         "C": "Before `Range = 0.019` → After `Range` เพิ่มขึ้นเป็น `0.060` แต่ไม่มีจุด OOC",
-        "D": "Before `Ppk = 0.843` (`6` OOC) → After `0` OOC, `Cpk = 2.040` (เบื้องต้น)"
+        "D": "Before `Cpk(JEDEC) = 0.843` (`6` OOC) → After `0` OOC, `Cpk(AIAG) = 2.040` (เบื้องต้น)"
       },
       "correct": "D",
-      "explanation": "Before (`SG-01..16`): `Ppk = 0.843` (Incident `0.737`, `6` OOC) → After (`SG-17..24`): `0` OOC, Mean = `40.0000`, `Cpk = 2.040` (`Ppk = 2.637`) ข้อมูลชี้ว่าดีขึ้นและไม่มี OOC แต่ `Cpk/Ppk` หลังแก้มาจาก 8 กลุ่ม 40 ชิ้น จึงเป็นค่าเบื้องต้น / ข้อมูลตัวอย่าง (AIAG p.57; ISQC p.354)",
+      "explanation": "Before (`SG-01..16`): `Cpk(JEDEC) = 0.843` (Incident `0.737`, `6` OOC) → After (`SG-17..24`): `0` OOC, Mean = `40.0000`, `Cpk(AIAG) = 2.040` (`Cpk(JEDEC) = 2.637`) ข้อมูลชี้ว่าดีขึ้นและไม่มี OOC แต่ `Cpk(AIAG)/Cpk(JEDEC)` หลังแก้มาจาก 8 กลุ่ม 40 ชิ้น จึงเป็นค่าเบื้องต้น / ข้อมูลตัวอย่าง (AIAG p.57; ISQC p.354)",
       "questionEn": "In **Workshop Part B**, what does the **Before vs After** comparison show for the `FIX-B` fix?",
       "choicesEn": {
-        "A": "Before `Cpk = 3.00` with `0` OOC → After dropped to `Cpk = 0.50` with `6` OOC",
+        "A": "Before `Cpk(AIAG) = 3.00` with `0` OOC → After dropped to `Cpk(AIAG) = 0.50` with `6` OOC",
         "B": "Before Mean = `40.000` → After Mean shifted up to `41.000` with smaller spread",
         "C": "Before `Range = 0.019` → After `Range` widened to `0.060` with zero OOC points",
-        "D": "Before `Ppk = 0.843` (`6` OOC) → After `0` OOC, prelim `Cpk = 2.040`"
+        "D": "Before `Cpk(JEDEC) = 0.843` (`6` OOC) → After `0` OOC, prelim `Cpk(AIAG) = 2.040`"
       },
-      "explanationEn": "Before (`SG-01..16`): `Ppk = 0.843` (Incident `0.737`, `6` OOC) → After (`SG-17..24`): `0` OOC, Mean = `40.0000`, `Cpk = 2.040` (`Ppk = 2.637`). Data shows improvement and no OOC, but post-fix `Cpk/Ppk` comes from 8 subgroups (40 parts), making it preliminary (AIAG p.57; ISQC p.354)."
+      "explanationEn": "Before (`SG-01..16`): `Cpk(JEDEC) = 0.843` (Incident `0.737`, `6` OOC) → After (`SG-17..24`): `0` OOC, Mean = `40.0000`, `Cpk(AIAG) = 2.040` (`Cpk(JEDEC) = 2.637`). Data shows improvement and no OOC, but post-fix `Cpk(AIAG)/Cpk(JEDEC)` comes from 8 subgroups (40 parts), making it preliminary (AIAG p.57; ISQC p.354)."
     },
     {
       "id": "M8-Q055",
@@ -2647,6 +2647,6 @@
       }
     ]
   },
-  "resourcesMarkdown": "# Module 8 Quick Reference: Cheat Sheet & Glossary\n\nเอกสารสรุปสำหรับปุ่ม **`Resources`** ประจำ Module 8 (`SPC Problem Solving`: `OCAP`, `7 QC Tools`, `5 Why / Is-Is-Not / FTA / Poka-Yoke`, `PDCA / Kaizen / DMAIC / 8D`)\n\n---\n\n## 1. 5-Gate OCAP Checklist (ทำตามลำดับ ห้ามข้าม!)\n1. **Gate 1 — Detection:** จับสัญญาณ OOC (`Rule 1` / `R > UCL_R` / `Trend` / `Shift` / `Raw > Spec`) + ลงเวลา\n2. **Gate 2 — Immediate Containment:** หยุดจ่ายงาน / Hold Lot (แนวปฏิบัติ) → กักกัน **100% Backtrack** ถึงจุดตรวจที่ดีล่าสุด\n3. **Gate 3 — Data & Gage Verify:** ทวนเลขคีย์ + วัดซ้ำ + เช็ก Datum/เกจวัด (*ห้ามหมุน Offset มั่วก่อน Verify!*)\n4. **Gate 4 — Root Cause Investigation:** ใช้ **7 QC Tools + Is/Is-Not + 3-Legged 5 Why + FTA** เจาะให้ถึง Root & Systemic Cause\n5. **Gate 5 — CAPA, SPC Verification & Update:** แก้ด้วย **Preventive Poka-Yoke** → เก็บ Confirmation Run (`0` OOC, $C_{pk}$ ผ่าน) → อัปเดต **PFMEA / Control Plan** & **Yokoten**\n\n---\n\n## 2. คู่มือเลือก 7 QC Tools ร่วมกับ Control Chart\n\n| เครื่องมือ | บทบาทหลักในการแก้ปัญหา SPC | จุดสังเกตหน้างาน (Pro Tip) |\n|---|---|---|\n| **1. Control Chart** | **เข็มทิศ** บอกเวลาเกิดเหตุ & แยก Mean Shift vs Spread | `R` พุ่ง → แก้แคลมป์/Gage/Stream ก่อนปรับ $\\bar{X}$! |\n| **2. Check Sheet** | เก็บบันทึกเหตุการณ์พร้อม Shift/Fixture/Cavity | อย่าเก็บแค่ยอดรวม ต้องเก็บ Tag แยกชั้นให้ได้ |\n| **3. Stratification** | **อาวุธลับแยกชั้น** (`FIX-A vs FIX-B`, `Day vs Night`) | ป้องกันค่าดีของเครื่องหนึ่งมากลบเครื่องที่พัง |\n| **4. Pareto Chart** | คัด **Vital Few (`80/20` (ค่าประมาณเพื่อการสอน))** เพื่อลุยจุดคุ้มค่าสุด | ทำ **Dual Pareto** ทั้ง `Count` และ `COPQ Cost`! |\n| **5. Histogram** | ส่องรูปทรงประชากรของ Lot กักกัน | **2 ยอด (Bimodal)** = 2 แหล่งปนกัน / **หน้าผาตัด** = คัดทิ้งมาแล้ว |\n| **6. Fishbone (`6M`)** | แตกสมมติฐานครบ: *Machine, Material, Method, Man, **Measurement**, Env* | อย่าลืมขา **Measurement** (เตรียมเชื่อม Module 9!) |\n| **7. Scatter Diagram** | วัดสหสัมพันธ์ **`r`** แยกตัวการจริง vs ตัวหลอก | `Correlation != Causation` — ต้องทดสอบปรับยืนยันบน Control Chart |\n\n---\n\n## 3. กรอบการปรับปรุงต่อเนื่อง (`PDCA vs Kaizen vs DMAIC vs 8D`)\n\n| กรอบงาน | เหมาะกับเมื่อไร | จุดเน้น |\n|---|---|---|\n| **PDCA** | คุมมาตรฐานประจำวัน / ทดสอบแก้อาการหน้างาน | `Check` ผลบน SPC + `Act` ตั้งมาตรฐานใหม่ |\n| **Kaizen** | ลด Waste / ปรับสถานีวัด / 5ส. / Poka-Yoke เล็กๆ เร็วๆ | ทำไวที่หน้างานจริง (**Gemba**) ร่วมกับ Operator |\n| **DMAIC** | ปัญหาเรื้อรัง (`Low Cpk` นาน) ซับซ้อนหลายตัวแปร | เน้นสถิติเข้มข้น (`Measure → Analyze → Improve → Control`) |\n| **8D** | **เคส OOC รุนแรง / Lot Hold (แนวปฏิบัติ) / Customer Claim** | เร่ง **`D3` Containment**, **`D4` 3-Legged 5 Why**, **`D7` Yokoten** |\n\n---\n\n## 4. อภิธานศัพท์ (Bilingual Glossary)\n\n| Term (EN) | คำศัพท์ / ความหมาย (TH) |\n|---|---|\n| **OCAP (Out of Control Action Plan)** | แผนผังปฏิบัติการมาตรฐานเมื่อ Control Chart ออกนอกขอบเขตควบคุม |\n| **100% Backtrack Containment** | การกักกันสินค้าทั้งหมดย้อนหลังตั้งแต่จุดปัญหาไปจนถึง Subgroup ที่ดีล่าสุด |\n| **Stratification** | การแยกชั้นข้อมูลตามเครื่องจักร กะ Cavity หรือ Fixture เพื่อไม่ให้ข้อมูลกลบกัน |\n| **Bimodal Distribution** | การแจกแจงรูป 2 ยอดบน Histogram บ่งชี้การปะปนของ 2 แหล่งผลิต |\n| **Spurious Correlation** | ความสัมพันธ์เชิงตัวเลขที่ดูสูงบน Scatter แต่ไม่ใช่เหตุและผลจริง |\n| **3-Legged 5 Why** | การวิเคราะห์ 5 Why ครบ 3 ขา: *การเกิด (Occurrence), การตรวจจับ (Detection), เชิงระบบ (Systemic)* |\n| **Therefore Test** | การทวนคำตอบ 5 Why ย้อนกลับจากล่างขึ้นบนด้วย *\"ดังนั้น... จึงเกิด...\"* เพื่อตรวจตรรกะ |\n| **Is / Is-Not Matrix** | ตารางเปรียบเทียบขอบเขตที่เกิดและไม่เกิดเพื่อตัดตัวแปรที่ไม่เกี่ยวข้องออก |\n| **Fault Tree Analysis (`FTA`)** | แผนภูมิต้นไม้ความผิดพลาดที่ใช้ `AND Gate` และ `OR Gate` ไล่สายเหตุ |\n| **Preventive Poka-Yoke** | ระบบป้องกันความผิดพลาดที่ตัดโอกาสผลิตของเสียตั้งแต่ต้น (เช่น PLC Interlock) |\n| **Yokoten (Horizontal Deployment)** | การนำมาตรการป้องกันจากเครื่องที่มีปัญหาไปขยายผลใช้กับเครื่องพี่น้องทั้งหมด |\n",
-  "resourcesMarkdownEn": "# Module 8 Quick Reference: Cheat Sheet & Glossary\n\nSummary guide for the **`Resources`** button in Module 8 (`SPC Problem Solving`: `OCAP`, `7 QC Tools`, `5 Why / Is-Is-Not / FTA / Poka-Yoke`, `PDCA / Kaizen / DMAIC / 8D`)\n\n---\n\n## 1. 5-Gate OCAP Checklist (Follow in order, never skip!)\n1. **Gate 1 — Detection:** Capture OOC signal (`Rule 1` / `R > UCL_R` / `Trend` / `Shift` / `Raw > Spec`) + log timestamp\n2. **Gate 2 — Immediate Containment:** Stop delivery / Hold Lot (recommended practice) → quarantine **100% Backtrack** to the last good inspection point\n3. **Gate 3 — Data & Gage Verify:** Verify data entry + re-measure + check Datum/gage (*never adjust Offset blindly before verifying!*)\n4. **Gate 4 — Root Cause Investigation:** Use **7 QC Tools + Is/Is-Not + 3-Legged 5 Why + FTA** to drill down to Root & Systemic Cause\n5. **Gate 5 — CAPA, SPC Verification & Update:** Fix with **Preventive Poka-Yoke** → collect Confirmation Run (`0` OOC, $C_{pk}$ passing) → update **PFMEA / Control Plan** & **Yokoten**\n\n---\n\n## 2. Guide to Using the 7 QC Tools with Control Charts\n\n| Tool | Primary Role in SPC Problem Solving | Shop-Floor Pro Tip |\n|---|---|---|\n| **1. Control Chart** | **Compass** telling when the event occurred & separating Mean Shift vs Spread | `R` spikes → fix clamp/Gage/Stream before adjusting $\\bar{X}$! |\n| **2. Check Sheet** | Logs events with Shift/Fixture/Cavity context | Never collect only totals; record Tags so you can stratify later |\n| **3. Stratification** | **Secret weapon for slicing layers** (`FIX-A vs FIX-B`, `Day vs Night`) | Prevents good data from one machine from masking a failing machine |\n| **4. Pareto Chart** | Selects the **Vital Few (`80/20` (illustrative rule of thumb))** for highest impact | Always build a **Dual Pareto** for both `Count` and `COPQ Cost`! |\n| **5. Histogram** | Inspects population shape of the quarantined Lot | **2 peaks (Bimodal)** = 2 mixed sources / **Cliff** = already sorted |\n| **6. Fishbone (`6M`)** | Branches all hypotheses: *Machine, Material, Method, Man, **Measurement**, Env* | Never forget the **Measurement** branch (connects to Module 9!) |\n| **7. Scatter Diagram** | Measures correlation **`r`** to separate true culprits from innocent factors | `Correlation != Causation` — must test and confirm on the Control Chart |\n\n---\n\n## 3. Continuous Improvement Frameworks (`PDCA vs Kaizen vs DMAIC vs 8D`)\n\n| Framework | Best Used When | Focus |\n|---|---|---|\n| **PDCA** | Maintaining daily standards / testing shop-floor fixes | `Check` results on SPC + `Act` to standardize |\n| **Kaizen** | Reducing Waste / organizing gage stations / 5S / quick small Poka-Yokes | Fast action on the actual floor (**Gemba**) with Operators |\n| **DMAIC** | Chronic issues (long-term `Low Cpk`), complex multi-variable problems | Intensive statistics (`Measure → Analyze → Improve → Control`) |\n| **8D** | **Severe OOC / Lot Hold (recommended practice) / Customer Claim** | Rapid **`D3` Containment**, **`D4` 3-Legged 5 Why**, **`D7` Yokoten** |\n\n---\n\n## 4. Glossary\n\n| Term (EN) | Definition |\n|---|---|\n| **OCAP (Out of Control Action Plan)** | Standard action flowchart executed when a Control Chart goes out of control |\n| **100% Backtrack Containment** | Quarantining all product made from the problem point back to the last good subgroup |\n| **Stratification** | Splitting data by machine, shift, Cavity, or Fixture so sources do not mask each other |\n| **Bimodal Distribution** | A 2-peak Histogram shape indicating a mixture of 2 production sources |\n| **Spurious Correlation** | A high numeric correlation on a Scatter Plot that is not a true cause-and-effect relationship |\n| **3-Legged 5 Why** | 5 Why analysis across 3 legs: *Occurrence, Detection, and Systemic* |\n| **Therefore Test** | Reading 5 Why answers backward from bottom to top with *\"Therefore... caused...\"* to verify logic |\n| **Is / Is-Not Matrix** | Comparison table bounding where the problem occurs vs does not occur to eliminate unrelated variables |\n| **Fault Tree Analysis (`FTA`)** | Top-down fault tree using `AND Gate` and `OR Gate` logic to trace failure paths |\n| **Preventive Poka-Yoke** | Error-proofing that eliminates the chance of making defects at the source (e.g., PLC Interlock) |\n| **Yokoten (Horizontal Deployment)** | Replicating preventive fixes from the problem machine across all sister machines |"
+  "resourcesMarkdown": "# Module 8 Quick Reference: Cheat Sheet & Glossary\n\nเอกสารสรุปสำหรับปุ่ม **`Resources`** ประจำ Module 8 (`SPC Problem Solving`: `OCAP`, `7 QC Tools`, `5 Why / Is-Is-Not / FTA / Poka-Yoke`, `PDCA / Kaizen / DMAIC / 8D`)\n\n---\n\n## 1. 5-Gate OCAP Checklist (ทำตามลำดับ ห้ามข้าม!)\n1. **Gate 1 — Detection:** จับสัญญาณ OOC (`Rule 1` / `R > UCL_R` / `Trend` / `Shift` / `Raw > Spec`) + ลงเวลา\n2. **Gate 2 — Immediate Containment:** หยุดจ่ายงาน / Hold Lot (แนวปฏิบัติ) → กักกัน **100% Backtrack** ถึงจุดตรวจที่ดีล่าสุด\n3. **Gate 3 — Data & Gage Verify:** ทวนเลขคีย์ + วัดซ้ำ + เช็ก Datum/เกจวัด (*ห้ามหมุน Offset มั่วก่อน Verify!*)\n4. **Gate 4 — Root Cause Investigation:** ใช้ **7 QC Tools + Is/Is-Not + 3-Legged 5 Why + FTA** เจาะให้ถึง Root & Systemic Cause\n5. **Gate 5 — CAPA, SPC Verification & Update:** แก้ด้วย **Preventive Poka-Yoke** → เก็บ Confirmation Run (`0` OOC, $C_{pk(AIAG)}$ ผ่าน) → อัปเดต **PFMEA / Control Plan** & **Yokoten**\n\n---\n\n## 2. คู่มือเลือก 7 QC Tools ร่วมกับ Control Chart\n\n| เครื่องมือ | บทบาทหลักในการแก้ปัญหา SPC | จุดสังเกตหน้างาน (Pro Tip) |\n|---|---|---|\n| **1. Control Chart** | **เข็มทิศ** บอกเวลาเกิดเหตุ & แยก Mean Shift vs Spread | `R` พุ่ง → แก้แคลมป์/Gage/Stream ก่อนปรับ $\\bar{X}$! |\n| **2. Check Sheet** | เก็บบันทึกเหตุการณ์พร้อม Shift/Fixture/Cavity | อย่าเก็บแค่ยอดรวม ต้องเก็บ Tag แยกชั้นให้ได้ |\n| **3. Stratification** | **อาวุธลับแยกชั้น** (`FIX-A vs FIX-B`, `Day vs Night`) | ป้องกันค่าดีของเครื่องหนึ่งมากลบเครื่องที่พัง |\n| **4. Pareto Chart** | คัด **Vital Few (`80/20` (ค่าประมาณเพื่อการสอน))** เพื่อลุยจุดคุ้มค่าสุด | ทำ **Dual Pareto** ทั้ง `Count` และ `COPQ Cost`! |\n| **5. Histogram** | ส่องรูปทรงประชากรของ Lot กักกัน | **2 ยอด (Bimodal)** = 2 แหล่งปนกัน / **หน้าผาตัด** = คัดทิ้งมาแล้ว |\n| **6. Fishbone (`6M`)** | แตกสมมติฐานครบ: *Machine, Material, Method, Man, **Measurement**, Env* | อย่าลืมขา **Measurement** (เตรียมเชื่อม Module 9!) |\n| **7. Scatter Diagram** | วัดสหสัมพันธ์ **`r`** แยกตัวการจริง vs ตัวหลอก | `Correlation != Causation` — ต้องทดสอบปรับยืนยันบน Control Chart |\n\n---\n\n## 3. กรอบการปรับปรุงต่อเนื่อง (`PDCA vs Kaizen vs DMAIC vs 8D`)\n\n| กรอบงาน | เหมาะกับเมื่อไร | จุดเน้น |\n|---|---|---|\n| **PDCA** | คุมมาตรฐานประจำวัน / ทดสอบแก้อาการหน้างาน | `Check` ผลบน SPC + `Act` ตั้งมาตรฐานใหม่ |\n| **Kaizen** | ลด Waste / ปรับสถานีวัด / 5ส. / Poka-Yoke เล็กๆ เร็วๆ | ทำไวที่หน้างานจริง (**Gemba**) ร่วมกับ Operator |\n| **DMAIC** | ปัญหาเรื้อรัง (`Low Cpk(AIAG)` นาน) ซับซ้อนหลายตัวแปร | เน้นสถิติเข้มข้น (`Measure → Analyze → Improve → Control`) |\n| **8D** | **เคส OOC รุนแรง / Lot Hold (แนวปฏิบัติ) / Customer Claim** | เร่ง **`D3` Containment**, **`D4` 3-Legged 5 Why**, **`D7` Yokoten** |\n\n---\n\n## 4. อภิธานศัพท์ (Bilingual Glossary)\n\n| Term (EN) | คำศัพท์ / ความหมาย (TH) |\n|---|---|\n| **OCAP (Out of Control Action Plan)** | แผนผังปฏิบัติการมาตรฐานเมื่อ Control Chart ออกนอกขอบเขตควบคุม |\n| **100% Backtrack Containment** | การกักกันสินค้าทั้งหมดย้อนหลังตั้งแต่จุดปัญหาไปจนถึง Subgroup ที่ดีล่าสุด |\n| **Stratification** | การแยกชั้นข้อมูลตามเครื่องจักร กะ Cavity หรือ Fixture เพื่อไม่ให้ข้อมูลกลบกัน |\n| **Bimodal Distribution** | การแจกแจงรูป 2 ยอดบน Histogram บ่งชี้การปะปนของ 2 แหล่งผลิต |\n| **Spurious Correlation** | ความสัมพันธ์เชิงตัวเลขที่ดูสูงบน Scatter แต่ไม่ใช่เหตุและผลจริง |\n| **3-Legged 5 Why** | การวิเคราะห์ 5 Why ครบ 3 ขา: *การเกิด (Occurrence), การตรวจจับ (Detection), เชิงระบบ (Systemic)* |\n| **Therefore Test** | การทวนคำตอบ 5 Why ย้อนกลับจากล่างขึ้นบนด้วย *\"ดังนั้น... จึงเกิด...\"* เพื่อตรวจตรรกะ |\n| **Is / Is-Not Matrix** | ตารางเปรียบเทียบขอบเขตที่เกิดและไม่เกิดเพื่อตัดตัวแปรที่ไม่เกี่ยวข้องออก |\n| **Fault Tree Analysis (`FTA`)** | แผนภูมิต้นไม้ความผิดพลาดที่ใช้ `AND Gate` และ `OR Gate` ไล่สายเหตุ |\n| **Preventive Poka-Yoke** | ระบบป้องกันความผิดพลาดที่ตัดโอกาสผลิตของเสียตั้งแต่ต้น (เช่น PLC Interlock) |\n| **Yokoten (Horizontal Deployment)** | การนำมาตรการป้องกันจากเครื่องที่มีปัญหาไปขยายผลใช้กับเครื่องพี่น้องทั้งหมด |\n",
+  "resourcesMarkdownEn": "# Module 8 Quick Reference: Cheat Sheet & Glossary\n\nSummary guide for the **`Resources`** button in Module 8 (`SPC Problem Solving`: `OCAP`, `7 QC Tools`, `5 Why / Is-Is-Not / FTA / Poka-Yoke`, `PDCA / Kaizen / DMAIC / 8D`)\n\n---\n\n## 1. 5-Gate OCAP Checklist (Follow in order, never skip!)\n1. **Gate 1 — Detection:** Capture OOC signal (`Rule 1` / `R > UCL_R` / `Trend` / `Shift` / `Raw > Spec`) + log timestamp\n2. **Gate 2 — Immediate Containment:** Stop delivery / Hold Lot (recommended practice) → quarantine **100% Backtrack** to the last good inspection point\n3. **Gate 3 — Data & Gage Verify:** Verify data entry + re-measure + check Datum/gage (*never adjust Offset blindly before verifying!*)\n4. **Gate 4 — Root Cause Investigation:** Use **7 QC Tools + Is/Is-Not + 3-Legged 5 Why + FTA** to drill down to Root & Systemic Cause\n5. **Gate 5 — CAPA, SPC Verification & Update:** Fix with **Preventive Poka-Yoke** → collect Confirmation Run (`0` OOC, $C_{pk(AIAG)}$ passing) → update **PFMEA / Control Plan** & **Yokoten**\n\n---\n\n## 2. Guide to Using the 7 QC Tools with Control Charts\n\n| Tool | Primary Role in SPC Problem Solving | Shop-Floor Pro Tip |\n|---|---|---|\n| **1. Control Chart** | **Compass** telling when the event occurred & separating Mean Shift vs Spread | `R` spikes → fix clamp/Gage/Stream before adjusting $\\bar{X}$! |\n| **2. Check Sheet** | Logs events with Shift/Fixture/Cavity context | Never collect only totals; record Tags so you can stratify later |\n| **3. Stratification** | **Secret weapon for slicing layers** (`FIX-A vs FIX-B`, `Day vs Night`) | Prevents good data from one machine from masking a failing machine |\n| **4. Pareto Chart** | Selects the **Vital Few (`80/20` (illustrative rule of thumb))** for highest impact | Always build a **Dual Pareto** for both `Count` and `COPQ Cost`! |\n| **5. Histogram** | Inspects population shape of the quarantined Lot | **2 peaks (Bimodal)** = 2 mixed sources / **Cliff** = already sorted |\n| **6. Fishbone (`6M`)** | Branches all hypotheses: *Machine, Material, Method, Man, **Measurement**, Env* | Never forget the **Measurement** branch (connects to Module 9!) |\n| **7. Scatter Diagram** | Measures correlation **`r`** to separate true culprits from innocent factors | `Correlation != Causation` — must test and confirm on the Control Chart |\n\n---\n\n## 3. Continuous Improvement Frameworks (`PDCA vs Kaizen vs DMAIC vs 8D`)\n\n| Framework | Best Used When | Focus |\n|---|---|---|\n| **PDCA** | Maintaining daily standards / testing shop-floor fixes | `Check` results on SPC + `Act` to standardize |\n| **Kaizen** | Reducing Waste / organizing gage stations / 5S / quick small Poka-Yokes | Fast action on the actual floor (**Gemba**) with Operators |\n| **DMAIC** | Chronic issues (long-term `Low Cpk(AIAG)`), complex multi-variable problems | Intensive statistics (`Measure → Analyze → Improve → Control`) |\n| **8D** | **Severe OOC / Lot Hold (recommended practice) / Customer Claim** | Rapid **`D3` Containment**, **`D4` 3-Legged 5 Why**, **`D7` Yokoten** |\n\n---\n\n## 4. Glossary\n\n| Term (EN) | Definition |\n|---|---|\n| **OCAP (Out of Control Action Plan)** | Standard action flowchart executed when a Control Chart goes out of control |\n| **100% Backtrack Containment** | Quarantining all product made from the problem point back to the last good subgroup |\n| **Stratification** | Splitting data by machine, shift, Cavity, or Fixture so sources do not mask each other |\n| **Bimodal Distribution** | A 2-peak Histogram shape indicating a mixture of 2 production sources |\n| **Spurious Correlation** | A high numeric correlation on a Scatter Plot that is not a true cause-and-effect relationship |\n| **3-Legged 5 Why** | 5 Why analysis across 3 legs: *Occurrence, Detection, and Systemic* |\n| **Therefore Test** | Reading 5 Why answers backward from bottom to top with *\"Therefore... caused...\"* to verify logic |\n| **Is / Is-Not Matrix** | Comparison table bounding where the problem occurs vs does not occur to eliminate unrelated variables |\n| **Fault Tree Analysis (`FTA`)** | Top-down fault tree using `AND Gate` and `OR Gate` logic to trace failure paths |\n| **Preventive Poka-Yoke** | Error-proofing that eliminates the chance of making defects at the source (e.g., PLC Interlock) |\n| **Yokoten (Horizontal Deployment)** | Replicating preventive fixes from the problem machine across all sister machines |"
 }

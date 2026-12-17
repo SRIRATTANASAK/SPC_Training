@@ -95,7 +95,7 @@ const WEAK_LESSON_LINKS: Record<string, Record<string, { href: string; label: st
   M4: {
     'LO-M4-01': { href: '/module-04/M4L1-S01', label: "Lesson 1: Understanding Process Variation — VOP vs VOC" },
     'LO-M4-02': { href: '/module-04/M4L2-S01', label: "Lesson 2: Specification vs Process" },
-    'LO-M4-03': { href: '/module-04/M4L3-S01', label: "Lesson 3: Process Capability Indices — Cp, Cpk, Pp, Ppk" },
+    'LO-M4-03': { href: '/module-04/M4L3-S01', label: "Lesson 3: Process Capability Indices — Cp, Cpk(AIAG), Pp, Cpk(JEDEC)" },
     'LO-M4-04': { href: '/module-04/M4L4-S01', label: "Lesson 4: AIAG/VDA & JEDEC JESD557C + Capability Workshop" },
   },
   M7: {
@@ -111,7 +111,7 @@ const WEAK_LESSON_LINKS: Record<string, Record<string, { href: string; label: st
     'LO-M8-04': { href: '/module-08/M8L4-S01', label: "Lesson 4: PDCA / Kaizen / DMAIC / 8D & Production OOC Workshop" },
   },
   M10: {
-    'LO-M10-01': { href: '/module-10/M10L1-S01', label: "Lesson 1: Case 1 — Machining Process (X̄-R Chart + Cp / Cpk)" },
+    'LO-M10-01': { href: '/module-10/M10L1-S01', label: "Lesson 1: Case 1 — Machining Process (X̄-R Chart + Cp / Cpk(AIAG))" },
     'LO-M10-02': { href: '/module-10/M10L2-S01', label: "Lesson 2: Case 2 — Assembly Process (I-MR Torque Monitoring)" },
     'LO-M10-03': { href: '/module-10/M10L3-S01', label: "Lesson 3: Case 3 — Defect Monitoring (p Chart & u Chart)" },
     'LO-M10-04': { href: '/module-10/M10L4-S01', label: "Lesson 4: Case 4 — PPAP Process Release Study & Graduation" },

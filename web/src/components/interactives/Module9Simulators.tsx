@@ -102,12 +102,12 @@ export const GageRrImpactSimulator: React.FC<WorkshopProps> = ({ rows }) => {
 
   const handleCheck = () => {
     if (stats.pctSv < 60) {
-      setFeedback(uiT('ลองเพิ่ม EV หรือ AV ให้ %GRR เกิน 60% เพื่อให้เห็นจุด False Signal และ Cpk ที่ลดลง'));
+      setFeedback(uiT('ลองเพิ่ม EV หรือ AV ให้ %GRR เกิน 60% เพื่อให้เห็นจุด False Signal และ Cpk(AIAG) ที่ลดลง'));
       return;
     }
     awardM9Score('L1', 10);
     setPassed(true);
-    setFeedback(uiT('Cpk ลดจาก 2.00 เหลือ {0}', stats.observedCpk.toFixed(2)));
+    setFeedback(uiT('Cpk(AIAG) ลดจาก 2.00 เหลือ {0}', stats.observedCpk.toFixed(2)));
   };
 
   // SVG chart bounds
@@ -125,7 +125,7 @@ export const GageRrImpactSimulator: React.FC<WorkshopProps> = ({ rows }) => {
     <div className="space-y-3 text-slate-800">
       <div className="rounded-lg border border-slate-200 bg-white p-3 shadow-sm">
         <h3 className="text-sm font-bold text-slate-900">
-          {uiT('จำลองผลกระทบของ Gage R&R ต่อกราฟควบคุมและค่า Cpk')}
+          {uiT('จำลองผลกระทบของ Gage R&R ต่อกราฟควบคุมและค่า Cpk(AIAG)')}
         </h3>
         <div className="mt-1 text-[11px] text-slate-600">
           {uiT('ช่วงพิกัด T = 0.0333 mm | PV = 0.02108 mm | เส้นควบคุมตรึง: UCL 12.04029 / LCL 11.94693 | MR̄ ฐาน = 0.01755')}
@@ -170,7 +170,7 @@ export const GageRrImpactSimulator: React.FC<WorkshopProps> = ({ rows }) => {
             <div className="font-semibold text-rose-700">{aiagStatus}</div>
           </div>
           <div className="rounded border border-slate-200 bg-slate-50 p-2">
-            <div className="font-bold">Observed Cpk: {stats.observedCpk.toFixed(2)}</div>
+            <div className="font-bold">Observed Cpk(AIAG): {stats.observedCpk.toFixed(2)}</div>
             <div className="text-slate-600">{uiT('เทียบค่าจริง')} 2.00</div>
           </div>
           <div className="rounded border border-slate-200 bg-slate-50 p-2">
@@ -208,7 +208,7 @@ export const GageRrImpactSimulator: React.FC<WorkshopProps> = ({ rows }) => {
             onClick={handleCheck}
             className="rounded-md bg-blue-600 px-4 py-1.5 text-xs font-semibold text-white hover:bg-blue-700"
           >
-            {uiT('ดูผลกระทบต่อ Cpk')}
+            {uiT('ดูผลกระทบต่อ Cpk(AIAG)')}
           </button>
           {passed && <span className="text-xs font-bold text-emerald-700">+10</span>}
         </div>

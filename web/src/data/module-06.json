@@ -1002,7 +1002,7 @@
         "D": "ควรเปลี่ยนเป็น `p Chart` เพื่อนับสัดส่วนชิ้นงานที่เกินสเปกจากทั้ง 16 ชิ้น"
       },
       "correct": "A",
-      "explanation": "เมื่อข้อมูลกลุ่มใหญ่ขึ้น (`n = 16 > 10`) การใช้ Range จะทิ้งข้อมูลตรงกลางและเสียประสิทธิภาพ ควรเปลี่ยนเป็น $\\bar{X}$-$S$ Chart เพราะ SD ($S$) แม่นยำกว่า $R$ มากและช่วยประเมิน `Cpk` ได้แม่นขึ้น",
+      "explanation": "เมื่อข้อมูลกลุ่มใหญ่ขึ้น (`n = 16 > 10`) การใช้ Range จะทิ้งข้อมูลตรงกลางและเสียประสิทธิภาพ ควรเปลี่ยนเป็น $\\bar{X}$-$S$ Chart เพราะ SD ($S$) แม่นยำกว่า $R$ มากและช่วยประเมิน `Cpk(AIAG)` ได้แม่นขึ้น",
       "questionEn": "A CNC turning line previously sampled `5` parts/hour with $\\bar{X}$-$R$, but after installing an Auto-gauge it now measures `16` parts/hour. Can it still use $\\bar{X}$-$R$, and what should be done?",
       "choicesEn": {
         "A": "Stop using Range (`n = 16 > 10` loses efficiency) and switch to $\\bar{X}$-$S$",
@@ -1010,7 +1010,7 @@
         "C": "Reduce logging to `n = 1` and switch to `I-MR` to simplify the calculation",
         "D": "Switch to a `p Chart` to track the proportion of out-of-spec parts among the 16"
       },
-      "explanationEn": "For larger subgroups (`n = 16 > 10`), Range loses dispersion efficiency; switch to the $\\bar{X}$-$S$ Chart because SD ($S$) is much more accurate than $R$ and yields a better `Cpk` estimate"
+      "explanationEn": "For larger subgroups (`n = 16 > 10`), Range loses dispersion efficiency; switch to the $\\bar{X}$-$S$ Chart because SD ($S$) is much more accurate than $R$ and yields a better `Cpk(AIAG)` estimate"
     },
     {
       "id": "M6-Q014",
@@ -1069,7 +1069,7 @@
       "question": "เหตุใด **Attribute Control Charts (`p, np, c, u`)** จึงมักต้องการขนาดกลุ่มตัวอย่างต่อจุด **ใหญ่กว่า** Variable Charts มาก (เช่น `n = 50–200+`)",
       "choices": {
         "A": "เพราะสูตรคำนวณค่า $\\bar{p}$ และ $\\bar{u}$ ไม่สามารถหารด้วยขนาดกลุ่มตัวอย่างที่น้อยกว่า 30 ได้",
-        "B": "เพราะข้อมูลแบบนับต้องอาศัยจำนวนชิ้นงานมากเพื่อให้คำนวณค่า $C_{pk}$ ได้พร้อมกัน",
+        "B": "เพราะข้อมูลแบบนับต้องอาศัยจำนวนชิ้นงานมากเพื่อให้คำนวณค่า $C_{pk(AIAG)}$ ได้พร้อมกัน",
         "C": "เพราะข้อมูล Pass/Fail หรือนับตำหนิให้รายละเอียดน้อยกว่า ต้องใช้ `n` ใหญ่จึงเห็นจุดเสียชัด",
         "D": "เพราะเครื่องมือวัดแบบ Go/No-Go มีความคลาดเคลื่อนสูงกว่าไมโครมิเตอร์จึงต้องสุ่มมาก"
       },
@@ -1078,7 +1078,7 @@
       "questionEn": "Why do **Attribute Control Charts (`p, np, c, u`)** typically require a **much larger** sample size per point than Variable Charts (e.g., `n = 50–200+`)?",
       "choicesEn": {
         "A": "Because the formulas for $\\bar{p}$ and $\\bar{u}$ cannot divide by any subgroup size below 30",
-        "B": "Because count data requires large samples to calculate $C_{pk}$ at the same time",
+        "B": "Because count data requires large samples to calculate $C_{pk(AIAG)}$ at the same time",
         "C": "Because Pass/Fail or counts carry less detail, needing large `n` to spot defects clearly",
         "D": "Because Go/No-Go gages have higher measurement error than micrometers and need more samples"
       },
@@ -1429,7 +1429,7 @@
       "question": "คำถาม **Step 1 แรกสุด** บน Master Control Chart Decision Tree คือข้อใด",
       "choices": {
         "A": "ขนาดกลุ่มตัวอย่าง `n` ในแต่ละรอบเท่ากันทุกวันหรือไม่?",
-        "B": "ค่าความสามารถกระบวนการ (`Cpk`) ผ่านเกณฑ์ `1.33` หรือยัง?",
+        "B": "ค่าความสามารถกระบวนการ (`Cpk(AIAG)`) ผ่านเกณฑ์ `1.33` หรือยัง?",
         "C": "เป็นการนับชิ้นงานเสีย (Defective) หรือนับจุดตำหนิ (Defect)?",
         "D": "ข้อมูลที่วัดเป็น Variable (ต่อเนื่อง) หรือ Attribute (นับจำนวน)?"
       },
@@ -1438,7 +1438,7 @@
       "questionEn": "What is the **very first Step 1** question on the Master Control Chart Decision Tree?",
       "choicesEn": {
         "A": "Is the subgroup sample size `n` constant across every day?",
-        "B": "Does the process capability index (`Cpk`) already exceed `1.33`?",
+        "B": "Does the process capability index (`Cpk(AIAG)`) already exceed `1.33`?",
         "C": "Are we counting Defective whole units or individual Defects?",
         "D": "Is the data Variable (continuous) or Attribute (counts/Pass-Fail)?"
       },

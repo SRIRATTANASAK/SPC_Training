@@ -23,14 +23,14 @@ export const UI_DICT_M10: Record<string, string> = {
     'LOT-17: Only 3 defective units (p normal), but 18 defects trigger a u Chart alarm',
   'โจทย์ Case 4: PPAP Run-at-Rate · Bracket Width 50.000 ± 0.100 mm · 20 × 5 = 100 ชิ้น':
     'Case 4 Brief: PPAP Run-at-Rate · Bracket Width 50.000 ± 0.100 mm · 20 × 5 = 100 parts',
-  '3 ด่านบังคับก่อนปล่อย Cpk: MSA · Stability · Normality':
-    '3 mandatory gates before releasing Cpk: MSA · Stability · Normality',
-  'Case 4: Cpk = min(Cpu, Cpl) = 2.44 ≥ AIAG 1.67 → เสนอขออนุมัติ PPAP':
-    'Case 4: Cpk = min(Cpu, Cpl) = 2.44 ≥ AIAG 1.67 → Submit for PPAP approval',
+  '3 ด่านบังคับก่อนปล่อย Cpk(AIAG): MSA · Stability · Normality':
+    '3 mandatory gates before releasing Cpk(AIAG): MSA · Stability · Normality',
+  'Case 4: Cpk(AIAG) = min(Cpu, Cpl) = 2.44 ≥ 1.67 → เสนอขออนุมัติ PPAP':
+    'Case 4: Cpk(AIAG) = min(Cpu, Cpl) = 2.44 ≥ 1.67 → Submit for PPAP approval',
   'แผนที่ความรู้ครบ 10 Modules จากพื้นฐานสถิติถึง 4 กรณีศึกษา AIAG':
     'Complete 10-Module knowledge map from statistical foundations to 4 AIAG case studies',
-  'การ์ดสรุปสูตร 4 เคส: X̄-R · I-MR · p/u · Cpk':
-    '4-Case Formula Summary Card: X̄-R · I-MR · p/u · Cpk',
+  'การ์ดสรุปสูตร 4 เคส: X̄-R · I-MR · p/u · Cpk(AIAG)':
+    '4-Case Formula Summary Card: X̄-R · I-MR · p/u · Cpk(AIAG)',
   'ตัวอย่างใบประกาศ Certificate of Completion ที่จะได้รับเมื่อผ่าน Final Exam':
     'Sample Certificate of Completion awarded upon passing the Final Exam',
 
@@ -121,19 +121,19 @@ export const UI_DICT_M10: Record<string, string> = {
   'ผ่านตามรายงาน MSA แยก — ไม่มีไฟล์ผล MSA ในชุดข้อมูลของ Case 4':
     'Passed per separate MSA report — no MSA result file in Case 4 dataset',
   'ยังไม่มีการทดสอบ normality ในชุดข้อมูล': 'Normality test not yet included in the dataset',
-  'สามด่านบังคับก่อนปล่อยค่า Cpk ด่านเอ็มเอสเอ ด่านความเสถียร และด่านการแจกแจงปกติ':
-    'Three mandatory gates before releasing Cpk: MSA gate, Stability gate, and Normality gate',
+  'สามด่านบังคับก่อนปล่อยค่า Cpk(AIAG) ด่านเอ็มเอสเอ ด่านความเสถียร และด่านการแจกแจงปกติ':
+    'Three mandatory gates before releasing Cpk(AIAG): MSA gate, Stability gate, and Normality gate',
   ' X̄-R ทั้ง {0} กลุ่ม = ': ' X̄-R all {0} subgroups = ',
   'X̄ Chart เคส 4 ทั้ง {0} กลุ่มอยู่ในเส้นควบคุม': 'Case 4 X̄ Chart: all {0} subgroups are within control limits',
   ' {0} ชิ้นแจกแจงใกล้ปกติ (Skew ≈ −0.13, Kurtosis ≈ 0.25)':
     ' {0} parts are approximately normally distributed (Skew ≈ −0.13, Kurtosis ≈ 0.25)',
   'ข้อมูลประกอบ ไม่ใช้ตัดสินงานยานยนต์': 'Reference only, not used for automotive acceptance',
-  'สเกลดัชนี Cpk เดียว ค่า {0} เทียบเกณฑ์ AIAG 1.67 และ JEDEC 1.50':
-    'Single Cpk index scale: {0} vs AIAG 1.67 and JEDEC 1.50 thresholds',
-  'Cpk (σ̂within) — ดัชนีเดียวบนสเกลนี้': 'Cpk (σ̂within) — single index on this scale',
+  'สเกลดัชนี Cpk(AIAG) เดียว ค่า {0} เทียบเกณฑ์ AIAG 1.67 และ JEDEC 1.50':
+    'Single Cpk(AIAG) index scale: {0} vs AIAG 1.67 and JEDEC 1.50 thresholds',
+  'Cpk(AIAG) (σ̂within) — ดัชนีเดียวบนสเกลนี้': 'Cpk(AIAG) (σ̂within) — single index on this scale',
   'เกณฑ์ JEDEC {0} · AIAG {1}': 'JEDEC {0} · AIAG {1} threshold',
-  '{0}: SD ทั้งชุด {1} mm → {2} (ไม่อยู่บนสเกล Cpk)':
-    '{0}: Overall SD {1} mm → {2} (not on Cpk scale)',
+  '{0}: SD ทั้งชุด {1} mm → {2} (ไม่อยู่บนสเกล Cpk(AIAG))':
+    '{0}: Overall SD {1} mm → {2} (not on Cpk(AIAG) scale)',
   'พื้นฐานสถิติ': 'Statistical Foundations',
   'แผนที่ความรู้สิบโมดูล จากพื้นฐานสถิติ ถึงสี่กรณีศึกษาของโมดูล 10':
     'Ten-module knowledge map from statistical foundations to the four case studies of Module 10',
@@ -142,8 +142,8 @@ export const UI_DICT_M10: Record<string, string> = {
   'ลิมิตขั้นบันไดตาม nᵢ · LCL < 0 → 0': 'Step limits by nᵢ · LCL < 0 → 0',
   'เกณฑ์ AIAG ≥ {0} · JEDEC ≥ {1}': 'AIAG ≥ {0} · JEDEC ≥ {1}',
   'เกณฑ์ AIAG ≥ 1.67 · JEDEC ≥ 1.50': 'AIAG ≥ 1.67 · JEDEC ≥ 1.50',
-  'การ์ดสรุปสูตรทั้งสี่เคส เอ็กซ์บาร์อาร์ ไอเอ็มอาร์ พีและยู และซีพีเค':
-    'Four-case formula summary card: X̄-R, I-MR, p and u, and Cpk',
+  'การ์ดสรุปสูตรทั้งสี่เคส เอ็กซ์บาร์อาร์ ไอเอ็มอาร์ พีและยู และซีพีเค เอไอเอจี':
+    'Four-case formula summary card: X̄-R, I-MR, p and u, and Cpk(AIAG)',
   'ตัวอย่างใบประกาศ (ไม่ใช่เอกสารรับรองจริง)': 'Sample Certificate (Not an official certificate)',
   'ตัวอย่างใบประกาศนียบัตร Certificate of Completion หลักสูตร SPC and Manufacturing Statistics ไม่ใช่เอกสารรับรองจริง':
     'Sample Certificate of Completion for SPC and Manufacturing Statistics — not an official certificate',
@@ -151,15 +151,15 @@ export const UI_DICT_M10: Record<string, string> = {
   'Module 1–10 · ผ่าน Final Exam': 'Module 1–10 · Passed Final Exam',
   'ตัวอย่าง · ไม่ใช่เอกสารรับรองจริง': 'Sample · Not an official certificate',
   'เลือกจุด {0} ค่า {1}': 'Select point {0}, value {1}',
-  'Case 1: Machining X̄-R + Cpk (สเปก 30.000 ± 0.050 mm)': 'Case 1: Machining X̄-R + Cpk (Spec 30.000 ± 0.050 mm)',
+  'Case 1: Machining X̄-R + Cpk(AIAG) (สเปก 30.000 ± 0.050 mm)': 'Case 1: Machining X̄-R + Cpk(AIAG) (Spec 30.000 ± 0.050 mm)',
   'ลิมิตคำนวณจาก 15 subgroup แรก (Phase I) · A2=0.577, D4=2.114': 'Limits from first 15 subgroups (Phase I) · A2=0.577, D4=2.114',
   'X̄ Chart (คลิกจุดที่หลุด UCL)': 'X̄ Chart (click points above UCL)',
   'R Chart (ไม่มีจุด OOC)': 'R Chart (0 OOC points)',
   '1. ข้อสรุปใดถูกต้อง?': '1. Which statement is correct?',
-  'ต้องกำจัด Special Cause (SG-16…20) และทำให้เสถียรก่อน จึงใช้ Cp/Cpk ตัดสินได้': 'Eliminate Special Cause (SG-16…20) and stabilize first before using Cp/Cpk',
-  'Cpk คำนวณได้แล้ว ปล่อยผ่านได้เลย': 'Cpk is already calculated, release as is',
-  'Cp/Cpk ต่ำกว่า 1.67 จึงต้องปรับเครื่อง': 'Cp/Cpk is below 1.67, adjust machine',
-  'ใช้ Ppk แทน Cp/Cpk ได้ทันที': 'Use Ppk instead of Cp/Cpk immediately',
+  'ต้องกำจัด Special Cause (SG-16…20) และทำให้เสถียรก่อน จึงใช้ Cp/Cpk(AIAG) ตัดสินได้': 'Eliminate Special Cause (SG-16…20) and stabilize first before using Cp/Cpk(AIAG)',
+  'Cpk(AIAG) คำนวณได้แล้ว ปล่อยผ่านได้เลย': 'Cpk(AIAG) is already calculated, release as is',
+  'Cp/Cpk(AIAG) ต่ำกว่า 1.67 จึงต้องปรับเครื่อง': 'Cp/Cpk(AIAG) is below 1.67, adjust machine',
+  'ใช้ Cpk(JEDEC) แทน Cp/Cpk(AIAG) ได้ทันที': 'Use Cpk(JEDEC) instead of Cp/Cpk(AIAG) immediately',
   '2. มาตรการ OCAP ที่เหมาะสมคือข้อใด?': '2. Which OCAP action is appropriate?',
   'หยุด/กักของ ตรวจ 100% และตรวจมีดกลึงพร้อมชดเชย offset (แนวโน้มไต่ขึ้น)': 'Stop/quarantine, 100% inspect, and check tool wear with offset compensation (upward trend)',
   'เพิ่มความถี่การสุ่มอย่างเดียว': 'Increase sampling frequency only',
@@ -167,10 +167,10 @@ export const UI_DICT_M10: Record<string, string> = {
   'ปล่อยไปเพราะค่ายังอยู่ในสเปก': 'Let it run since values are within spec',
   'ตรวจคำตอบ Case 1': 'Check Case 1 Answers',
   'ยังคลิกจุด OOC บนกราฟ X̄ ไม่ครบ (ตรวจ 5 จุดที่เกิน UCL: SG-16 ถึง SG-20)': 'Select all 5 OOC points above UCL on X̄ chart (SG-16 to SG-20)',
-  'ข้อสรุปยังไม่ถูกต้อง: ต้องกำจัด Special Cause และทำให้เสถียรก่อนจึงใช้ Cp/Cpk ตัดสินได้': 'Incorrect conclusion: eliminate Special Cause and stabilize first before using Cp/Cpk',
+  'ข้อสรุปยังไม่ถูกต้อง: ต้องกำจัด Special Cause และทำให้เสถียรก่อนจึงใช้ Cp/Cpk(AIAG) ตัดสินได้': 'Incorrect conclusion: eliminate Special Cause and stabilize first before using Cp/Cpk(AIAG)',
   'มาตรการ OCAP ยังไม่ตรง: แนวโน้มไต่ขึ้นต้องหยุด/กักของ ตรวจ 100% และตรวจมีดกลึงพร้อมชดเชย offset': 'Incorrect OCAP: upward trend requires stop/quarantine, 100% inspection, and tool offset check',
   'ผ่านครบทั้ง 3 ขั้น! บันทึกคะแนน +15 pts แล้ว': 'All 3 steps passed! +15 pts saved',
-  'ค่าอ้างอิงเท่านั้น (ยังไม่เสถียร ห้ามใช้ตัดสิน): Cp = {0} · Cpk = {1} (overall SD = {2}) · +15 pts': 'Reference only (unstable, do not use for decision): Cp = {0} · Cpk = {1} (overall SD = {2}) · +15 pts',
+  'ค่าอ้างอิงเท่านั้น (ยังไม่เสถียร ห้ามใช้ตัดสิน): Cp = {0} · Cpk(AIAG) = {1} (overall SD = {2}) · +15 pts': 'Reference only (unstable, do not use for decision): Cp = {0} · Cpk(AIAG) = {1} (overall SD = {2}) · +15 pts',
   'Case 2: Assembly I-MR Torque + PLC Interlock (สเปก 25.0 ± 3.0 Nm)': 'Case 2: Assembly I-MR Torque + PLC Interlock (Spec 25.0 ± 3.0 Nm)',
   'ลิมิตจาก PT-01…PT-20 (Phase I) · แสดงผลทศนิยม 2 ตำแหน่ง': 'Limits from PT-01…PT-20 (Phase I) · 2 decimal places displayed',
   'I Chart (คลิกจุด OOC)': 'I Chart (click OOC points)',
@@ -198,14 +198,14 @@ export const UI_DICT_M10: Record<string, string> = {
   'Case 4: Capstone PPAP Release (สเปก 50.000 ± 0.100 mm)': 'Case 4: Capstone PPAP Release (Spec 50.000 ± 0.100 mm)',
   '{0} OOC (X̄ UCL {1} · LCL {2} · R UCL {3})': '{0} OOC (X̄ UCL {1} · LCL {2} · R UCL {3})',
   'X̄ Mini Chart — PPAP Stability Check': 'X̄ Mini Chart — PPAP Stability Check',
-  '1. ยืนยันค่า Cpk (within-subgroup, σ̂w = {0}):': '1. Confirm Cpk (within-subgroup, σ̂w = {0}):',
-  '2.47 ใช้ overall SD (Ppk) สำหรับอ้างอิงเท่านั้น เกณฑ์ PPAP ต้องใช้ Cpk (within-subgroup) = 2.44': '2.47 uses overall SD (Ppk) for reference only; PPAP requires within-subgroup Cpk = 2.44',
-  'ค่า Cpk ยังไม่ตรง (คำนวณ min(Cpu, Cpl) จาก σ̂w = R̄/2.326)': 'Cpk value does not match (compute min(Cpu, Cpl) from σ̂w = R̄/2.326)',
+  '1. ยืนยันค่า Cpk(AIAG) (within-subgroup, σ̂w = {0}):': '1. Confirm Cpk(AIAG) (within-subgroup, σ̂w = {0}):',
+  '2.47 ใช้ overall SD (Cpk(JEDEC)) สำหรับอ้างอิงเท่านั้น เกณฑ์ PPAP ต้องใช้ Cpk(AIAG) (within-subgroup) = 2.44': '2.47 uses overall SD (Cpk(JEDEC)) for reference only; PPAP requires within-subgroup Cpk(AIAG) = 2.44',
+  'ค่า Cpk(AIAG) ยังไม่ตรง (คำนวณ min(Cpu, Cpl) จาก σ̂w = R̄/2.326)': 'Cpk(AIAG) value does not match (compute min(Cpu, Cpl) from σ̂w = R̄/2.326)',
   '2. ตรวจครบ 3 Gates:': '2. Verify all 3 Gates:',
   'MSA %GRR < 10% (ผ่านจากข้อมูลเคส)': 'MSA %GRR < 10% (passed per case brief)',
   'Stability 0 OOC (คำนวณจริง)': 'Stability 0 OOC (computed)',
-  'Cpk ≥ 1.67 (เกณฑ์โรงงาน AIAG)': 'Cpk ≥ 1.67 (AIAG plant target)',
+  'Cpk(AIAG) ≥ 1.67 (เกณฑ์โรงงาน AIAG)': 'Cpk(AIAG) ≥ 1.67 (AIAG plant target)',
   'ส่งขออนุมัติ PPAP Release': 'Submit PPAP Release Request',
   'ส่งขออนุมัติแล้ว · ผ่านเงื่อนไข · +15 pts': 'Request submitted · Criteria met · +15 pts',
-  'Case 4 · สเปก 50.000 ± 0.100 mm · Cpk = {0} · 3/3 Gates ผ่านเงื่อนไข': 'Case 4 · Spec 50.000 ± 0.100 mm · Cpk = {0} · 3/3 Gates met',
+  'Case 4 · สเปก 50.000 ± 0.100 mm · Cpk(AIAG) = {0} · 3/3 Gates ผ่านเงื่อนไข': 'Case 4 · Spec 50.000 ± 0.100 mm · Cpk(AIAG) = {0} · 3/3 Gates met',
 };

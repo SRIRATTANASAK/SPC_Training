@@ -32,8 +32,8 @@ export const UI_DICT_M08: Record<string, string> = {
     'Workshop case card: CNC Housing Bore ID (SG-01..24)',
   'กระดานหลักฐาน Part A: OOC 6 กลุ่ม · อนุกรม FIX-B · FIX-A นิ่ง · Scatter':
     'Part A evidence board: 6 OOC subgroups · FIX-B series · FIX-A stable · Scatter',
-  'Part B: Ppk และ Cpk คนละแถว ก่อน/หลังแก้ไข':
-    'Part B: Ppk and Cpk on separate scales, Before vs After',
+  'Part B: Cpk(JEDEC) และ Cpk(AIAG) คนละแถว ก่อน/หลังแก้ไข':
+    'Part B: Cpk(JEDEC) and Cpk(AIAG) on separate scales, Before vs After',
   'สรุป Module 8 และสะพานสู่ Module 9 (MSA)':
     'Module 8 summary and bridge to Module 9 (MSA)',
 
@@ -217,8 +217,8 @@ export const UI_DICT_M08: Record<string, string> = {
     'Fast, small incremental improvements on the floor (Gemba)',
   'ลด Muda · จัดสถานีวัด · Poka-Yoke เล็ก ๆ':
     'Reduce Muda · organize gage stations · small Poka-Yokes',
-  'ปัญหาเรื้อรัง (Chronic Low Cpk) · หลายตัวแปร':
-    'Chronic problems (Chronic Low Cpk) · multi-variable',
+  'ปัญหาเรื้อรัง (Chronic Low Cpk(AIAG)) · หลายตัวแปร':
+    'Chronic problems (Chronic Low Cpk(AIAG)) · multi-variable',
   'OOC รุนแรง / Customer Claim · กักกันด่วน + Horizontal Deployment':
     'Severe OOC / Customer Claim · urgent containment + Horizontal Deployment',
   'เปรียบเทียบกรอบปรับปรุงสี่แบบ พีดีซีเอ ไคเซ็น ดีเมก และเอตดี':
@@ -232,8 +232,8 @@ export const UI_DICT_M08: Record<string, string> = {
     'Red dots = OOC ({0} subgroups) · After: {1} OOC',
   'อย่างน้อย 8–20 Subgroups (กฎของทีม) · Mean ชิด Target · 0 OOC':
     'At least 8–20 Subgroups (team rule) · Mean near Target · 0 OOC',
-  'Cpk ถึงเกณฑ์โรงงาน (AIAG ≥ 1.67 · JEDEC ≥ 1.50)':
-    'Cpk meets plant target (AIAG ≥ 1.67 · JEDEC ≥ 1.50)',
+  'Cpk(AIAG) / Cpk(JEDEC) ถึงเกณฑ์โรงงาน (AIAG ≥ 1.67 · JEDEC ≥ 1.50)':
+    'Cpk(AIAG) / Cpk(JEDEC) meets plant target (AIAG ≥ 1.67 · JEDEC ≥ 1.50)',
   'เฉพาะเมื่อลด Common Cause สำเร็จ (ห้ามขยายเส้นซ่อนปัญหา)':
     'Only when Common Cause is reduced (never widen limits to hide issues)',
   'PFMEA · Control Plan · WI · ขยายผล Poka-Yoke ไปเครื่องพี่น้อง':
@@ -277,12 +277,12 @@ export const UI_DICT_M08: Record<string, string> = {
 
   // V17 · M8L4-S07
   'เกณฑ์ JEDEC 1.50 · AIAG 1.67': 'JEDEC 1.50 · AIAG 1.67',
-  'แถวดัชนี Ppk ก่อนแก้ {0} ช่วงเกิดเหตุ {1} หลังแก้ {2}':
-    'Ppk scale: Before {0}, Incident {1}, After {2}',
-  'แถว ① Ppk (s overall)': 'Scale ① Ppk (s overall)',
-  'แถวดัชนี Cpk เฉพาะหลังแก้ {0}': 'Cpk scale: After-only {0}',
-  'แถว ② Cpk (After เท่านั้น · σ̂ = R̄/d₂)':
-    'Scale ② Cpk (After only · σ̂ = R̄/d₂)',
+  'แถวดัชนี Cpk(JEDEC) ก่อนแก้ {0} ช่วงเกิดเหตุ {1} หลังแก้ {2}':
+    'Cpk(JEDEC) scale: Before {0}, Incident {1}, After {2}',
+  'แถว ① Cpk(JEDEC) (s overall)': 'Scale ① Cpk(JEDEC) (s overall)',
+  'แถวดัชนี Cpk(AIAG) เฉพาะหลังแก้ {0}': 'Cpk(AIAG) scale: After-only {0}',
+  'แถว ② Cpk(AIAG) (After เท่านั้น · σ̂ = R̄/d₂)':
+    'Scale ② Cpk(AIAG) (After only · σ̂ = R̄/d₂)',
   'ค่าเบื้องต้น / ข้อมูลตัวอย่าง ({0} กลุ่ม {1} ชิ้น)':
     'Preliminary / sample data ({0} subgroups, {1} parts)',
   'ตราสรุปของหลักสูตร ไม่ใช่ผลที่วัด':

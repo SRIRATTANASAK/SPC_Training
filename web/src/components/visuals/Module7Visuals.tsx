@@ -241,13 +241,13 @@ export const AstM7002Roadmap: React.FC<VisualProps> = ({ caption, step }) => (
                 <div className="text-xs sm:text-sm">{uiT(p.line)}</div>
                 {i === 1 && (
                   <div data-grr-gate="" className="mt-1 space-y-1 rounded border border-slate-300 bg-white px-2 py-1">
-                    <div className="text-xs font-bold text-slate-800 sm:text-sm">{uiT('ด่านเครื่องมือวัด (%GRR) — ไม่ใช่เกณฑ์ Cp/Cpk')}</div>
+                    <div className="text-xs font-bold text-slate-800 sm:text-sm">{uiT('ด่านเครื่องมือวัด (%GRR) — ไม่ใช่เกณฑ์ Cp/Cpk(AIAG)')}</div>
                     <div className="flex flex-wrap gap-1 text-xs sm:text-sm">
                       <span className="rounded bg-slate-100 px-1.5 py-0.5">{uiT('< 10% ใช้ได้')}</span>
                       <span className="rounded bg-slate-100 px-1.5 py-0.5">{uiT('10–30% ใช้ได้ตามเงื่อนไข')}</span>
                       <span className="rounded bg-slate-100 px-1.5 py-0.5">{uiT('> 30% ยังไม่ควรใช้ตัดสิน')}</span>
                     </div>
-                    <div className="text-xs font-bold text-amber-800 sm:text-sm">{uiT('เสถียรก่อน แล้วจึง Cp/Cpk')}</div>
+                    <div className="text-xs font-bold text-amber-800 sm:text-sm">{uiT('เสถียรก่อน แล้วจึง Cp/Cpk(AIAG)')}</div>
                   </div>
                 )}
               </div>
@@ -259,7 +259,7 @@ export const AstM7002Roadmap: React.FC<VisualProps> = ({ caption, step }) => (
 );
 
 /* ========== V3 · M7L1-S03 · AST-M7-003 ========== */
-export const V3_FILTERS = ['Safety / Regulatory / Fit & Function (CC / SC)', 'PFMEA High Risk (High Severity / High AP)', 'Unstable / High-Variation: Cpk ต่ำกว่า 1.67 หรือ 1.50 = เข้าเกณฑ์ทบทวน'];
+export const V3_FILTERS = ['Safety / Regulatory / Fit & Function (CC / SC)', 'PFMEA High Risk (High Severity / High AP)', 'Unstable / High-Variation: Cpk(AIAG) / Cpk(JEDEC) ต่ำกว่า 1.67 หรือ 1.50 = เข้าเกณฑ์ทบทวน'];
 export const AstM7003CtqFunnel: React.FC<VisualProps> = ({ caption, step }) => {
   const show = (k: number) => step === undefined || step >= k;
   return (
@@ -278,7 +278,7 @@ export const AstM7003CtqFunnel: React.FC<VisualProps> = ({ caption, step }) => {
             ? [uiT('กับดัก: เปิด SPC 40 จุดในเครื่องเดียว'), '→ Pencil-Whipping']
             : [uiT('กับดัก: เปิด SPC 40 จุดในเครื่องเดียว → Pencil-Whipping')];
           return (
-            <SvgShell w={w} h={yTop + 3 * rowH + 70} title={uiT('กรวยคัด CTQ จาก 40 จุดบนแบบเหลือเฉพาะจุดสำคัญ Critical Few ด้วยเกณฑ์ CC SC PFMEA และ Cpk')}>
+            <SvgShell w={w} h={yTop + 3 * rowH + 70} title={uiT('กรวยคัด CTQ จาก 40 จุดบนแบบเหลือเฉพาะจุดสำคัญ Critical Few ด้วยเกณฑ์ CC SC PFMEA และ Cpk(AIAG)')}>
               {show(1) && (
                 <g data-top="">
                   <rect x={8} y={4} width={w - 16} height={bannerH} rx={4} fill="#fee2e2" stroke="#e11d48" />
@@ -1171,7 +1171,7 @@ export const M7_STEP_CUES: Record<string, { cue: string; seg: number }[]> = {
   'M7L1-S02': V2_PHASES.map((p) => ({ cue: p.title, seg: 0 })),
   'M7L1-S03': [
     { cue: 'กับดัก 40 จุด / Pencil-Whipping', seg: 0 },
-    { cue: 'เกณฑ์คัด CC/SC · PFMEA · Cpk', seg: 1 },
+    { cue: 'เกณฑ์คัด CC/SC · PFMEA · Cpk(AIAG)', seg: 1 },
     { cue: 'Critical Few', seg: 1 },
   ],
   'M7L1-S04': [

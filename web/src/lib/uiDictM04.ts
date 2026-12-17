@@ -10,32 +10,32 @@ export const UI_DICT_M04: Record<string, string> = {
     'VOP vs VOC 4-Quadrant Matrix: Stability × Capability',
   'Goalpost vs Taguchi Loss: ขั้นบันได 0/1 เทียบพาราโบลาขาดทุนรอบ Target':
     'Goalpost vs Taguchi Loss: 0/1 step vs parabolic loss around Target',
-  'Bilateral vs Unilateral: 2 ด้านใช้ Cp+Cpk · ด้านเดียวใช้ Cpl หรือ Cpu':
-    'Bilateral vs Unilateral: 2-sided uses Cp+Cpk · 1-sided uses Cpl or Cpu',
+  'Bilateral vs Unilateral: 2 ด้านใช้ Cp+Cpk(AIAG) · ด้านเดียวใช้ Cpl หรือ Cpu':
+    'Bilateral vs Unilateral: 2-sided uses Cp+Cpk(AIAG) · 1-sided uses Cpl or Cpu',
   'Normal Distribution เส้นเดียว: VOC (USL/LSL) · VOP (μ±3σ) · ±6σ และ UCL/LCL ของค่าเฉลี่ยกลุ่มที่แคบกว่า √n เท่า':
     'Single Normal Distribution: VOC (USL/LSL) · VOP (μ±3σ) · ±6σ and subgroup-mean UCL/LCL narrower by √n',
   'Cp (Potential Capability): วัดเฉพาะความกว้างไม่สนจุดกึ่งกลาง':
     'Cp (Potential Capability): Measures spread width only, ignoring center',
-  'จำลองผลของจุดกึ่งกลางต่อค่า Cpk = min(Cpl, Cpu)':
-    'Simulate the effect of centering on Cpk = min(Cpl, Cpu)',
-  'นิยามดัชนี Cp / Cpk / Pp / Ppk: within-sample เทียบ total variation และสูตรสำหรับข้อมูลไม่ปกติ':
-    'Definitions of Cp / Cpk / Pp / Ppk: within-sample vs total variation and non-normal formulas',
+  'จำลองผลของจุดกึ่งกลางต่อค่า Cpk(AIAG) = min(Cpl, Cpu)':
+    'Simulate the effect of centering on Cpk(AIAG) = min(Cpl, Cpu)',
+  'นิยามดัชนี Cp / Cpk(AIAG) / Pp / Cpk(JEDEC): within-sample เทียบ total variation และสูตรสำหรับข้อมูลไม่ปกติ':
+    'Definitions of Cp / Cpk(AIAG) / Pp / Cpk(JEDEC): within-sample vs total variation and non-normal formulas',
   'เปรียบเทียบ σ̂_within (R̄/d₂) กับ s_overall (SD รวมทุกจุด)':
     'Comparing σ̂_within (R̄/d₂) vs s_overall (overall SD across all points)',
-  'Pp & Ppk วินิจฉัย 3 เคส: Cpk≈Ppk · Cpk>>Ppk · Cp>>Cpk':
-    'Pp & Ppk 3-Case Diagnosis: Cpk≈Ppk · Cpk>>Ppk · Cp>>Cpk',
+  'Pp & Cpk(JEDEC) วินิจฉัย 3 เคส: Cpk(AIAG)≈Cpk(JEDEC) · Cpk(AIAG)>>Cpk(JEDEC) · Cp>>Cpk(AIAG)':
+    'Pp & Cpk(JEDEC) 3-Case Diagnosis: Cpk(AIAG)≈Cpk(JEDEC) · Cpk(AIAG)>>Cpk(JEDEC) · Cp>>Cpk(AIAG)',
   'Capability → PPM บันได 6 ขั้น: 0.67 ถึง 2.00 (รวมขั้น 1.50 → 6.8 PPM)':
     'Capability → PPM 6-Step Ladder: 0.67 to 2.00 (including 1.50 → 6.8 PPM)',
-  'แอนิเมชันการคำนวณ Cp, Cpk, Pp, Ppk ทีละ 6 ขั้นตอน':
-    'Step-by-step animation calculating Cp, Cpk, Pp, and Ppk in 6 steps',
+  'แอนิเมชันการคำนวณ Cp, Cpk(AIAG), Pp, Cpk(JEDEC) ทีละ 6 ขั้นตอน':
+    'Step-by-step animation calculating Cp, Cpk(AIAG), Pp, and Cpk(JEDEC) in 6 steps',
   '3 ด่านก่อนอ้าง Capability: MSA < 10% → แผนภูมิเสถียร → ข้อมูลปกติ':
     '3 Gates Before Claiming Capability: MSA < 10% → Stable Chart → Normal Data',
-  'ตารางเกณฑ์ของโรงงาน: AIAG Cpk ≥ 1.67 · JEDEC Cpk ≥ 1.50':
-    'Factory Criteria Table: AIAG Cpk ≥ 1.67 · JEDEC Cpk ≥ 1.50',
+  'ตารางเกณฑ์ของโรงงาน: Cpk(AIAG) ≥ 1.67 · Cpk(JEDEC) ≥ 1.50':
+    'Factory Criteria Table: Cpk(AIAG) ≥ 1.67 · Cpk(JEDEC) ≥ 1.50',
   'ข้อกำหนดหลักของมาตรฐาน JEDEC JESD557C':
     'Key Requirements of the JEDEC JESD557C Standard',
-  'AIAG vs JEDEC: นิยาม σ (R̄/d₂ เทียบ SD ข้อมูลดิบ) ของ Cp/Cpk':
-    'AIAG vs JEDEC: σ definitions (R̄/d₂ vs overall raw-data SD) for Cp/Cpk',
+  'Cpk(AIAG) vs Cpk(JEDEC): นิยาม σ (R̄/d₂ เทียบ SD ข้อมูลดิบ)':
+    'Cpk(AIAG) vs Cpk(JEDEC): σ definitions (R̄/d₂ vs overall raw-data SD)',
   'แอนิเมชันเฉลย Workshop: เปรียบเทียบก่อนและหลังตัด SG-07':
     'Workshop Solution Animation: Comparing before and after removing out-of-control subgroups',
 
@@ -80,8 +80,8 @@ export const UI_DICT_M04: Record<string, string> = {
     'Horizontal purple line = VOP = 6σ̂ → Process spread (denominator)',
   'Cp = แดง ÷ ม่วง — ถ้าสเปกกว้างกว่ากระบวนการ Cp จะมากกว่า 1':
     'Cp = Red ÷ Purple — if Spec is wider than process spread, Cp > 1',
-  'จำลองผลของการเลื่อนจุดกึ่งกลาง (Off-Center) ต่อค่า Cpk':
-    'Simulate the effect of off-centering on Cpk',
+  'จำลองผลของการเลื่อนจุดกึ่งกลาง (Off-Center) ต่อค่า Cpk(AIAG)':
+    'Simulate the effect of off-centering on Cpk(AIAG)',
   'ค่าเฉลี่ย X̄ = {0}': 'Mean X̄ = {0}',
   'Cpl (ฝั่งซ้าย)': 'Cpl (Left side)',
   'Cpu (ฝั่งขวา)': 'Cpu (Right side)',
@@ -98,39 +98,39 @@ export const UI_DICT_M04: Record<string, string> = {
     'Toggle example data: with or without Shift between subgroups',
   'จำลอง: มี Shift ระหว่างกลุ่ม': 'Simulate: Shift between subgroups',
   'จำลอง: ไม่มี Shift (นิ่ง)': 'Simulate: No Shift (Stable)',
-  '1. σ̂_within = R̄ / d₂ (ใช้คำนวณ Cp, Cpk)': '1. σ̂_within = R̄ / d₂ (used for Cp, Cpk)',
+  '1. σ̂_within = R̄ / d₂ (ใช้คำนวณ Cp, Cpk(AIAG))': '1. σ̂_within = R̄ / d₂ (used for Cp, Cpk(AIAG))',
   'วัดความแปรปรวน': 'Measures variation',
   '"ภายในแต่ละกลุ่มย่อย"': '"within each subgroup"',
   'เท่านั้น จึงสะท้อนศักยภาพที่ดีที่สุดของเครื่องจักร': 'only, reflecting the machine\'s best potential.',
   'σ̂_within ≈ 0.050 (คงที่แม้กลุ่มย่อยจะเลื่อน)': 'σ̂_within ≈ 0.050 (constant even when subgroups shift)',
-  '2. s_overall = SD ของข้อมูลดิบทั้งหมด (ใช้คำนวณ Pp, Ppk)': '2. s_overall = Overall SD of all raw data (used for Pp, Ppk)',
+  '2. s_overall = SD ของข้อมูลดิบทั้งหมด (ใช้คำนวณ Pp, Cpk(JEDEC))': '2. s_overall = Overall SD of all raw data (used for Pp, Cpk(JEDEC))',
   'รวมความแปรปรวน': 'Includes variation',
   '"ภายในกลุ่ม + ระหว่างกลุ่ม (Shift/Drift)"': '"within subgroups + between subgroups (Shift/Drift)"',
   'ที่ลูกค้าได้รับจริง': 'actually experienced by the customer.',
   's_overall ≈ 0.095 (ใหญ่ขึ้นเพราะมี Shift!)': 's_overall ≈ 0.095 (inflated by Shift!)',
   's_overall ≈ 0.052 (ใกล้เคียง σ̂_within)': 's_overall ≈ 0.052 (close to σ̂_within)',
-  'ตัวอย่าง Cpk ใกล้เคียง Ppk: เส้นโค้งภายในกลุ่มและรวมทุกจุดกว้างเท่ากัน':
-    'Cpk ≈ Ppk example: within-subgroup and overall curves have equal width',
-  'ตัวอย่าง Cpk มากกว่า Ppk: ค่าเฉลี่ยของกลุ่มเลื่อนไปมา ทำให้โค้งรวมกว้างกว่าโค้งภายในกลุ่ม':
-    'Cpk >> Ppk example: subgroup means drift, making the overall curve wider than within-subgroup',
-  'ตัวอย่าง Cp มากกว่า Cpk: โค้งแคบแต่ค่าเฉลี่ยเบี้ยวเข้าใกล้ USL':
-    'Cp >> Cpk example: narrow curve but mean is skewed close to USL',
+  'ตัวอย่าง Cpk(AIAG) ใกล้เคียง Cpk(JEDEC): เส้นโค้งภายในกลุ่มและรวมทุกจุดกว้างเท่ากัน':
+    'Cpk(AIAG) ≈ Cpk(JEDEC) example: within-subgroup and overall curves have equal width',
+  'ตัวอย่าง Cpk(AIAG) มากกว่า Cpk(JEDEC): ค่าเฉลี่ยของกลุ่มเลื่อนไปมา ทำให้โค้งรวมกว้างกว่าโค้งภายในกลุ่ม':
+    'Cpk(AIAG) >> Cpk(JEDEC) example: subgroup means drift, making the overall curve wider than within-subgroup',
+  'ตัวอย่าง Cp มากกว่า Cpk(AIAG): โค้งแคบแต่ค่าเฉลี่ยเบี้ยวเข้าใกล้ USL':
+    'Cp >> Cpk(AIAG) example: narrow curve but mean is skewed close to USL',
   'within แคบ (กลุ่มเลื่อน)': 'within is narrow (subgroups shift)',
-  'overall กว้าง → Ppk ต่ำ': 'overall is wide → Ppk drops',
+  'overall กว้าง → Cpk(JEDEC) ต่ำ': 'overall is wide → Cpk(JEDEC) drops',
   'กึ่งกลางสเปก': 'Spec midpoint',
   'เบี้ยว': 'Off-center',
-  'Cp 2.00 แต่ Cpk 0.67': 'Cp 2.00 but Cpk 0.67',
-  'ข้อกำหนดโรงงาน: Cpk หมายถึง Cpk(AIAG) [ใช้ σ̂_within] ส่วน Ppk หมายถึง Cpk(JEDEC) [ใช้ s_overall]':
-    'Factory convention: Cpk refers to Cpk(AIAG) [using σ̂_within], while Ppk refers to Cpk(JEDEC) [using s_overall]',
-  'กรณี Cpk ≈ Ppk': 'Case: Cpk ≈ Ppk',
+  'Cp 2.00 แต่ Cpk(AIAG) 0.67': 'Cp 2.00 but Cpk(AIAG) 0.67',
+  'ข้อกำหนดโรงงาน: Cpk(AIAG) ใช้ σ̂_within ส่วน Cpk(JEDEC) ใช้ s_overall':
+    'Factory convention: Cpk(AIAG) uses σ̂_within, while Cpk(JEDEC) uses s_overall',
+  'กรณี Cpk(AIAG) ≈ Cpk(JEDEC)': 'Case: Cpk(AIAG) ≈ Cpk(JEDEC)',
   'กระบวนการเสถียร ไม่มี Shift/Drift ระหว่างกลุ่มย่อย — ใช้ Cpk(AIAG) รายงานได้มั่นใจ':
     'Process is stable with no between-subgroup Shift/Drift — Cpk(AIAG) can be reported confidently.',
-  'กรณี Cpk >> Ppk': 'Case: Cpk >> Ppk',
-  'เครื่องจักรดี (Cpk สูง) แต่มี Shift/Drift ระหว่างล็อตหรือกะ (Ppk ต่ำ) — ต้องแก้ Special Cause ก่อน!':
-    'Machine is good (high Cpk), but Shift/Drift exists across lots/shifts (low Ppk) — fix Special Causes first!',
-  'กรณี Cp >> Cpk': 'Case: Cp >> Cpk',
-  'Cp 2.00 แต่ Cpk 0.67 — ความกว้างผ่าน แต่จุดกึ่งกลางเบี้ยว ต้องจัด Center กระบวนการก่อน':
-    'Cp 2.00 but Cpk 0.67 — spread passes, but mean is off-center; re-center the process first.',
+  'กรณี Cpk(AIAG) >> Cpk(JEDEC)': 'Case: Cpk(AIAG) >> Cpk(JEDEC)',
+  'เครื่องจักรดี (Cpk(AIAG) สูง) แต่มี Shift/Drift ระหว่างล็อตหรือกะ (Cpk(JEDEC) ต่ำ) — ต้องแก้ Special Cause ก่อน!':
+    'Machine is good (high Cpk(AIAG)), but Shift/Drift exists across lots/shifts (low Cpk(JEDEC)) — fix Special Causes first!',
+  'กรณี Cp >> Cpk(AIAG)': 'Case: Cp >> Cpk(AIAG)',
+  'Cp 2.00 แต่ Cpk(AIAG) 0.67 — ความกว้างผ่าน แต่จุดกึ่งกลางเบี้ยว ต้องจัด Center กระบวนการก่อน':
+    'Cp 2.00 but Cpk(AIAG) 0.67 — spread passes, but mean is off-center; re-center the process first.',
   'แอนิเมชันการคำนวณทีละขั้นตอน (n = 5, d₂ = 2.326)':
     'Step-by-step Calculation Animation (n = 5, d₂ = 2.326)',
   'ขั้นที่ 1: ข้อมูลตั้งต้น': 'Step 1: Initial Data',
@@ -141,22 +141,22 @@ export const UI_DICT_M04: Record<string, string> = {
   'ขั้นที่ 3: คำนวณ Cp': 'Step 3: Calculate Cp',
   'Cp = (USL − LSL) / (6 × σ̂_within) = 0.30 / (6 × 0.0268) = 1.87':
     'Cp = (USL − LSL) / (6 × σ̂_within) = 0.30 / (6 × 0.0268) = 1.87',
-  'ขั้นที่ 4: คำนวณ Cpk': 'Step 4: Calculate Cpk',
-  'Cpu = (10.15 − 10.0182) / (3 × 0.0268) = 1.64 | Cpl = (10.0182 − 9.85) / (3 × 0.0268) = 2.09 → Cpk = 1.64':
-    'Cpu = (10.15 − 10.0182) / (3 × 0.0268) = 1.64 | Cpl = (10.0182 − 9.85) / (3 × 0.0268) = 2.09 → Cpk = 1.64',
+  'ขั้นที่ 4: คำนวณ Cpk(AIAG)': 'Step 4: Calculate Cpk(AIAG)',
+  'Cpu = (10.15 − 10.0182) / (3 × 0.0268) = 1.64 | Cpl = (10.0182 − 9.85) / (3 × 0.0268) = 2.09 → Cpk(AIAG) = 1.64':
+    'Cpu = (10.15 − 10.0182) / (3 × 0.0268) = 1.64 | Cpl = (10.0182 − 9.85) / (3 × 0.0268) = 2.09 → Cpk(AIAG) = 1.64',
   'ขั้นที่ 5: คำนวณ Pp': 'Step 5: Calculate Pp',
   'Pp = (USL − LSL) / (6 × s_overall) = 0.30 / (6 × 0.0383) = 1.31':
     'Pp = (USL − LSL) / (6 × s_overall) = 0.30 / (6 × 0.0383) = 1.31',
-  'ขั้นที่ 6: คำนวณ Ppk และวินิจฉัย': 'Step 6: Calculate Ppk & Diagnose',
-  'Ppk = (10.15 − 10.0182) / (3 × 0.0383) = 1.15 | 20 กลุ่ม < 25 กลุ่มที่แนะนำ → รายงานเป็นค่าเบื้องต้น (Preliminary) · Ppk ต่ำกว่า Cpk แปลว่ามี Drift':
-    'Ppk = (10.15 − 10.0182) / (3 × 0.0383) = 1.15 | 20 subgroups < 25 recommended → report as Preliminary · Ppk < Cpk indicates Drift',
+  'ขั้นที่ 6: คำนวณ Cpk(JEDEC) และวินิจฉัย': 'Step 6: Calculate Cpk(JEDEC) & Diagnose',
+  'Cpk(JEDEC) = (10.15 − 10.0182) / (3 × 0.0383) = 1.15 | 20 กลุ่ม < 25 กลุ่มที่แนะนำ → รายงานเป็นค่าเบื้องต้น (Preliminary) · Cpk(JEDEC) ต่ำกว่า Cpk(AIAG) แปลว่ามี Drift':
+    'Cpk(JEDEC) = (10.15 − 10.0182) / (3 × 0.0383) = 1.15 | 20 subgroups < 25 recommended → report as Preliminary · Cpk(JEDEC) < Cpk(AIAG) indicates Drift',
   'ผู้ผลิตกำหนด Target เองตามระดับความสำคัญ (โรงงานกำหนด ≥ 1.50)':
     'Manufacturers set Target by criticality (Factory sets ≥ 1.50)',
   'คำนวณเส้นควบคุมจาก SD ของค่าเฉลี่ยกลุ่มย่อย':
     'Control limits calculated from SD of subgroup means',
-  '3. นิยาม σ ของ Cp/Cpk': '3. σ Definition for Cp/Cpk',
-  'ใช้ ST = SD ของข้อมูลดิบทั้งหมด (ในโรงงานนี้เรียกว่า Ppk)':
-    'Uses ST = SD of all raw data (called Ppk in this factory)',
+  '3. นิยาม σ ของ Cp/Cpk(JEDEC)': '3. σ Definition for Cp/Cpk(JEDEC)',
+  'ใช้ ST = SD ของข้อมูลดิบทั้งหมด':
+    'Uses ST = SD of all raw data',
   '4. OCAP เมื่อออกนอกควบคุม': '4. OCAP When Out of Control',
   'ต้องมี Out-of-Control Action Plan สืบสาเหตุและแก้ไขทันที':
     'Requires an Out-of-Control Action Plan to investigate and fix immediately',
@@ -175,13 +175,13 @@ export const UI_DICT_M04: Record<string, string> = {
   '2 ด้าน (Bilateral)': '2-Sided (Bilateral)',
   'ความยาวพิน 10.00 ± 0.15 mm': 'Pin length 10.00 ± 0.15 mm',
   'มีทั้ง LSL และ USL': 'Has both LSL and USL',
-  'ใช้ Cp + Cpk': 'Uses Cp + Cpk',
+  'ใช้ Cp + Cpk(AIAG)': 'Uses Cp + Cpk(AIAG)',
   '1 ด้าน ล่าง (LSL only)': '1-Sided Lower (LSL only)',
   'มีเฉพาะ LSL (ยิ่งมากยิ่งดี)': 'Has LSL only (higher is better)',
-  'ใช้ Cpl เท่านั้น (Cpk = Cpl)': 'Uses Cpl only (Cpk = Cpl)',
+  'ใช้ Cpl เท่านั้น (Cpk(AIAG) = Cpl)': 'Uses Cpl only (Cpk(AIAG) = Cpl)',
   '1 ด้าน บน (USL only)': '1-Sided Upper (USL only)',
   'มีเฉพาะ USL (ยิ่งน้อยยิ่งดี)': 'Has USL only (lower is better)',
-  'ใช้ Cpu เท่านั้น (Cpk = Cpu)': 'Uses Cpu only (Cpk = Cpu)',
+  'ใช้ Cpu เท่านั้น (Cpk(AIAG) = Cpu)': 'Uses Cpu only (Cpk(AIAG) = Cpu)',
   'ภาพสเปก {0}': 'Spec diagram: {0}',
   'ใช้ไม่ได้ (ไม่มีขอบ 2 ด้าน)': 'Not applicable (no 2-sided limits)',
   'คำนวณได้': 'Calculable',
@@ -216,31 +216,31 @@ export const UI_DICT_M04: Record<string, string> = {
   '%GRR < 10% ระบบวัดผ่าน': '%GRR < 10% measurement system passes',
   'Control Chart เสถียร ไม่มี Special Cause': 'Control Chart is stable, no Special Cause',
   'ข้อมูลปกติ p ≥ 0.05': 'Normal data p ≥ 0.05',
-  'ยังไม่ครบทุกด่าน — ห้ามรายงาน Cp/Cpk': 'Not all gates passed — do not report Cp/Cpk',
+  'ยังไม่ครบทุกด่าน — ห้ามรายงาน Cp/Cpk(AIAG)': 'Not all gates passed — do not report Cp/Cpk(AIAG)',
   'ครบทั้ง 3 ด่าน — รายงาน Capability ได้': 'All 3 gates passed — ready to report Capability',
   'เกณฑ์ของโรงงานตามอุตสาหกรรม': 'Factory Criteria by Industry',
   'ยานยนต์ / งานทั่วไป · AIAG': 'Automotive / General · AIAG',
   'σ = R̄/d₂ (ภายในกลุ่ม)': 'σ = R̄/d₂ (within-subgroup)',
   'เซมิคอนดักเตอร์ · JEDEC': 'Semiconductor · JEDEC',
   'σ = SD ข้อมูลดิบทั้งชุด': 'σ = overall raw-data SD',
-  'Cp/Cpk ใช้ σ̂_within = R̄/d₂': 'Cp/Cpk uses σ̂_within = R̄/d₂',
+  'Cp/Cpk(AIAG) ใช้ σ̂_within = R̄/d₂': 'Cp/Cpk(AIAG) uses σ̂_within = R̄/d₂',
   'วัดความแปรปรวนภายในกลุ่มย่อย': 'Measures within-subgroup variation',
-  'Cp/Cpk ใช้ ST = SD ข้อมูลดิบ': 'Cp/Cpk uses ST = overall raw-data SD',
-  'ใกล้ Pp/Ppk ของ AIAG — ต้องระบุนิยาม': 'Close to AIAG Pp/Ppk — must state definition',
+  'Cp/Cpk(JEDEC) ใช้ ST = SD ข้อมูลดิบ': 'Cp/Cpk(JEDEC) uses ST = overall raw-data SD',
+  'ต้องระบุนิยาม σ ที่ใช้': 'Must state σ definition used',
   'ใช้ within-sample variation · ข้อมูลระยะสั้น': 'Uses within-sample variation · short-term data',
   'ใช้ total variation · ข้อมูลระยะยาว': 'Uses total variation · long-term data',
   'ใช้ within-sample variation': 'Uses within-sample variation',
   'ใช้ total variation': 'Uses total variation',
   'หรือ': 'or',
   'SD ของข้อมูลดิบทั้งหมด': 'SD of all raw data',
-  'นิยามดัชนีความสามารถ Cp / Cpk / Pp / Ppk': 'Capability Index Definitions: Cp / Cpk / Pp / Ppk',
+  'นิยามดัชนีความสามารถ Cp / Cpk(AIAG) / Pp / Cpk(JEDEC)': 'Capability Index Definitions: Cp / Cpk(AIAG) / Pp / Cpk(JEDEC)',
   'สูตร (raw data):': 'Formula (raw data):',
   'Sigma ที่ใช้:': 'Sigma used:',
   'เมื่อใช้ sample averages:': 'Using sample averages:',
   'สูตร (raw data)': 'Formula (raw data)',
   'Sigma ที่ใช้': 'Sigma used',
   'สูตรเมื่อใช้ sample averages': 'Formula using sample averages',
-  'Ppk / Pp สำหรับข้อมูลไม่ปกติ (ใช้เปอร์เซ็นไทล์):': 'Ppk / Pp for non-normal data (percentile-based):',
+  'Cpk(JEDEC) / Pp สำหรับข้อมูลไม่ปกติ (ใช้เปอร์เซ็นไทล์):': 'Cpk(JEDEC) / Pp for non-normal data (percentile-based):',
   'ขนาดตัวอย่าง': 'sample size',
   'ค่าเฉลี่ย': 'mean',
   'ค่าเฉลี่ยพิสัย': 'average range',
@@ -249,8 +249,8 @@ export const UI_DICT_M04: Record<string, string> = {
   'sigma ประมาณของค่าเฉลี่ยตัวอย่าง': 'estimated sigma of sample means',
 
   // Module4Simulators.tsx
-  'VOP อยู่ใน VOC (Cpk = {0})': 'VOP inside VOC (Cpk = {0})',
-  'VOP ล้น VOC! (Cpk = {0})': 'VOP exceeds VOC! (Cpk = {0})',
+  'VOP อยู่ใน VOC (Cpk(AIAG) = {0})': 'VOP inside VOC (Cpk(AIAG) = {0})',
+  'VOP ล้น VOC! (Cpk(AIAG) = {0})': 'VOP exceeds VOC! (Cpk(AIAG) = {0})',
   'กราฟ Normal Distribution ของกระบวนการเทียบกับขอบเขต LSL และ USL แสดงพื้นที่ที่หลุดสเปกเป็นสีแดง':
     'Process Normal Distribution chart against LSL and USL showing out-of-spec area in red',
   'พื้นที่สีแดง = ชิ้นงานที่หลุด LSL/USL · สีฟ้า = อยู่ในสเปก (ปรับสเกลแนวตั้งให้เห็นรูปร่าง พื้นที่รวมใต้กราฟเท่ากับ 100% เสมอ)':
@@ -263,13 +263,13 @@ export const UI_DICT_M04: Record<string, string> = {
   'หลุดสเปก (PPM)': 'Out-of-Spec (PPM)',
   'ต่ำกว่า LSL {0} · เกิน USL {1}': 'Below LSL {0} · Above USL {1}',
   'ช่วงกระบวนการ': 'Process Range',
-  'Cp สูงแต่ Cpk ต่ำ — ความกว้างผ่าน แต่ค่าเฉลี่ยเบี่ยงจากกึ่งกลาง ต้องจัด Center':
-    'High Cp but low Cpk — spread passes, but mean is off-center; re-centering required',
-  'ทั้ง Cp และ Cpk ต่ำ — ต้องลดความแปรปรวน (σ) ก่อน':
-    'Both Cp and Cpk are low — reduce variation (σ) first',
-  'Cpk ผ่านเกณฑ์ แต่ยังต่ำกว่า Cp — จัด Center ให้ใกล้กึ่งกลางจะได้ค่าเพิ่ม':
-    'Cpk passes criterion, but is still below Cp — centering closer to midpoint will improve it',
-  'Cp = Cpk — ค่าเฉลี่ยอยู่กึ่งกลางพอดี': 'Cp = Cpk — mean is at the exact midpoint',
+  'Cp สูงแต่ Cpk(AIAG) ต่ำ — ความกว้างผ่าน แต่ค่าเฉลี่ยเบี่ยงจากกึ่งกลาง ต้องจัด Center':
+    'High Cp but low Cpk(AIAG) — spread passes, but mean is off-center; re-centering required',
+  'ทั้ง Cp และ Cpk(AIAG) ต่ำ — ต้องลดความแปรปรวน (σ) ก่อน':
+    'Both Cp and Cpk(AIAG) are low — reduce variation (σ) first',
+  'Cpk(AIAG) ผ่านเกณฑ์ แต่ยังต่ำกว่า Cp — จัด Center ให้ใกล้กึ่งกลางจะได้ค่าเพิ่ม':
+    'Cpk(AIAG) passes criterion, but is still below Cp — centering closer to midpoint will improve it',
+  'Cp = Cpk(AIAG) — ค่าเฉลี่ยอยู่กึ่งกลางพอดี': 'Cp = Cpk(AIAG) — mean is at the exact midpoint',
   'ฝั่ง USL (Cpu)': 'USL side (Cpu)',
   'ฝั่ง LSL (Cpl)': 'LSL side (Cpl)',
   'สมดุลทั้งสองฝั่ง': 'Balanced on both sides',
@@ -279,30 +279,30 @@ export const UI_DICT_M04: Record<string, string> = {
   'ค่าเบี่ยงเบนมาตรฐานภายในกลุ่ม σ̂ within': 'Within-subgroup standard deviation σ̂ within',
   'ภาพร่างโค้ง Normal ของกระบวนการระหว่างเส้น LSL และ USL':
     'Normal curve sketch of the process between LSL and USL',
-  'กำลังดู: Cp วัดความกว้างสเปกเทียบ 6σ̂ (ไม่สนตำแหน่ง Mean) · Cpk = min(Cpu, Cpl) วัดฝั่งที่ใกล้ขอบสเปกที่สุด — ตอนนี้ฝั่งที่จำกัดคือ':
-    'Viewing: Cp compares Spec width to 6σ̂ (ignoring Mean) · Cpk = min(Cpu, Cpl) measures the tighter side — currently limited by',
+  'กำลังดู: Cp วัดความกว้างสเปกเทียบ 6σ̂ (ไม่สนตำแหน่ง Mean) · Cpk(AIAG) = min(Cpu, Cpl) วัดฝั่งที่ใกล้ขอบสเปกที่สุด — ตอนนี้ฝั่งที่จำกัดคือ':
+    'Viewing: Cp compares Spec width to 6σ̂ (ignoring Mean) · Cpk(AIAG) = min(Cpu, Cpl) measures the tighter side — currently limited by',
   'ศักยภาพ (ไม่ดู Mean)': 'Potential (ignores Mean)',
   'AIAG ≥ 1.67 (ยานยนต์/ทั่วไป): {0}': 'AIAG ≥ 1.67 (Automotive/General): {0}',
   'JEDEC ≥ 1.50 (เซมิฯ/อิเล็กทรอนิกส์): {0}': 'JEDEC ≥ 1.50 (Semi/Electronics): {0}',
   'ใช้ได้': 'Pass',
   'ต้องจัด Center / ลด σ': 'Re-center / reduce σ',
-  'เทียบ Cpk ที่ปัด 2 ตำแหน่ง ({0}) กับเกณฑ์ของโรงงาน · ตัวเลขทั้งหมดคำนวณด้วยสูตรเดิมของหน้านี้':
-    'Comparing Cpk rounded to 2 decimals ({0}) against factory criteria · all values use the page\'s original formulas',
+  'เทียบ Cpk(AIAG) ที่ปัด 2 ตำแหน่ง ({0}) กับเกณฑ์ของโรงงาน · ตัวเลขทั้งหมดคำนวณด้วยสูตรเดิมของหน้านี้':
+    'Comparing Cpk(AIAG) rounded to 2 decimals ({0}) against factory criteria · all values use the page\'s original formulas',
   'เสถียรและอยู่กึ่งกลางสเปก': 'Stable and centered in Spec',
   'เครื่องดีแต่ Off-Center': 'Good machine, but Off-Center',
   'มี Shift/Drift ระหว่างกลุ่ม': 'Shift/Drift between subgroups',
-  'ทั้ง Cp, Cpk, Pp, Ppk ใกล้เคียงกันและสูง แปลว่านิ่งและอยู่กึ่งกลางดีมาก':
-    'Cp, Cpk, Pp, and Ppk are all close and high, meaning very stable and well-centered.',
-  'Cp สูงแต่ Cpk ต่ำ แปลว่าความแปรปรวนแคบแต่ค่าเฉลี่ยหลุดจากจุดกึ่งกลาง (Off-Center)':
-    'High Cp but low Cpk means narrow variation, but the mean is off-center.',
-  'Cpk สูงกว่า Ppk มาก แปลว่าภายในกลุ่มนิ่ง แต่ระหว่างกลุ่มมี Shift/Drift':
-    'Cpk much higher than Ppk means stable within subgroups, but Shift/Drift between subgroups.',
+  'ทั้ง Cp, Cpk(AIAG), Pp, Cpk(JEDEC) ใกล้เคียงกันและสูง แปลว่านิ่งและอยู่กึ่งกลางดีมาก':
+    'Cp, Cpk(AIAG), Pp, and Cpk(JEDEC) are all close and high, meaning very stable and well-centered.',
+  'Cp สูงแต่ Cpk(AIAG) ต่ำ แปลว่าความแปรปรวนแคบแต่ค่าเฉลี่ยหลุดจากจุดกึ่งกลาง (Off-Center)':
+    'High Cp but low Cpk(AIAG) means narrow variation, but the mean is off-center.',
+  'Cpk(AIAG) สูงกว่า Cpk(JEDEC) มาก แปลว่าภายในกลุ่มนิ่ง แต่ระหว่างกลุ่มมี Shift/Drift':
+    'Cpk(AIAG) much higher than Cpk(JEDEC) means stable within subgroups, but Shift/Drift between subgroups.',
   'กราฟ Normal และเส้นสเปก LSL USL ของเคส {0}': 'Normal curve and LSL/USL limits for case {0}',
   'กราฟ Normal เทียบสเปก: {0}': 'Normal curve vs Spec: {0}',
   '— σ ภายในกลุ่ม': '— σ within-subgroup',
   '- - σ รวมทุกกลุ่ม (กว้างกว่า)': '- - σ overall (wider)',
-  'วินิจฉัยอาการกระบวนการจาก Cp / Cpk / Pp / Ppk (ข้อ {0}/{1})':
-    'Diagnose Process Behavior from Cp / Cpk / Pp / Ppk (Case {0}/{1})',
+  'วินิจฉัยอาการกระบวนการจาก Cp / Cpk(AIAG) / Pp / Cpk(JEDEC) (ข้อ {0}/{1})':
+    'Diagnose Process Behavior from Cp / Cpk(AIAG) / Pp / Cpk(JEDEC) (Case {0}/{1})',
   'ข้อถัดไป': 'Next Case',
   'ถูกต้องค่ะ! ': 'Correct! ',
   'ยังไม่ตรงค่ะ — ': 'Not quite — ',
@@ -320,7 +320,7 @@ export const UI_DICT_M04: Record<string, string> = {
     'Reject release: execute Containment and improve process before re-studying',
   'ผ่าน': 'Pass',
   'กัก': 'Hold',
-  '← ต่อจากหน้า M4L4-S04: Cpk ของ JEDEC เทียบ AIAG': '← Continued from M4L4-S04: JEDEC vs AIAG Cpk',
+  '← ต่อจากหน้า M4L4-S04: Cpk(JEDEC) เทียบ Cpk(AIAG)': '← Continued from M4L4-S04: Cpk(JEDEC) vs Cpk(AIAG)',
   'หน้าถัดไป → M4L4-S06: Workshop คำนวณจากข้อมูลจริง': 'Next → M4L4-S06: Real-Data Workshop',
   'Release Gate: ตัดสินใจปล่อยงานจริงตามเกณฑ์โรงงาน': 'Release Gate: Production Release Decision by Factory Criteria',
   'สถานการณ์: คุณเป็นวิศวกรปล่อยงาน ล็อตรอ sign-off อยู่ ใช้ผล Process Study ที่ได้ตัดสินว่าจะ':
@@ -352,12 +352,12 @@ export const UI_DICT_M04: Record<string, string> = {
   'Cp: ความกว้างสเปกเทียบ 6σ̂': 'Cp: Spec Width vs 6σ̂',
   'เทียบความกว้างสเปกกับความกว้างของกระบวนการ (ไม่สนใจว่าอยู่กลางหรือไม่)':
     'Compare Spec width against process spread (ignoring centering).',
-  'Cpk: วัดจากค่าเฉลี่ยไปด้านที่ใกล้สเปกที่สุด': 'Cpk: Distance from Mean to Nearest Spec Limit',
+  'Cpk(AIAG): วัดจากค่าเฉลี่ยไปด้านที่ใกล้สเปกที่สุด': 'Cpk(AIAG): Distance from Mean to Nearest Spec Limit',
   'ใช้ระยะถึงขอบสเปกที่ใกล้กว่า หารด้วย 3σ̂':
     'Divide the distance to the nearer Spec limit by 3σ̂.',
   'Pp: เหมือน Cp แต่ใช้ s (overall)': 'Pp: Like Cp, Using s (overall)',
   'ใช้ความแปรปรวนระยะยาว s แทน σ̂': 'Use long-term variation s instead of σ̂.',
-  'Ppk: เหมือน Cpk แต่ใช้ s (overall)': 'Ppk: Like Cpk, Using s (overall)',
+  'Cpk(JEDEC): เหมือน Cpk(AIAG) แต่ใช้ s (overall)': 'Cpk(JEDEC): Like Cpk(AIAG), Using s (overall)',
   'ค่าสุดท้ายที่ใช้ตัดสินสมรรถนะระยะยาว': 'Final index for judging long-term performance.',
   'ด้าน {0}': '{0} side',
   'Workshop: คำนวณทีละขั้นจากข้อมูลจริง ({0} กลุ่มย่อย × 5 ชิ้น)':
@@ -406,18 +406,18 @@ export const UI_DICT_M04: Record<string, string> = {
   'Control chart ไม่นิ่ง': 'Control Chart unstable',
   'Cp = (USL - LSL) / 6s    s = SD ของข้อมูลดิบทั้งหมด': 'Cp = (USL - LSL) / 6s    s = overall raw-data SD',
   'Cp สูง': 'High Cp',
-  'Cpk 1.00 → ประมาณ 2,700 ppm': 'Cpk 1.00 → approx. 2,700 ppm',
-  'Cpk 1.33 → ประมาณ 63 ppm': 'Cpk 1.33 → approx. 63 ppm',
-  'Cpk กับ Ppk พอ ๆ กัน': 'Cpk and Ppk are similar',
-  'Cpk สูงลิ่ว': 'Very high Cpk',
-  'Cpk เฉพาะช่วงเสถียร · 14 กลุ่ม · ค่าเบื้องต้น': 'Cpk for stable span · 14 subgroups · preliminary',
-  'Cpk แบบ AIAG · sigma ภายในกลุ่ม': 'AIAG Cpk · within-subgroup sigma',
-  'Cpk แบบ JEDEC · SD ของข้อมูลทั้งชุด': 'JEDEC Cpk · overall raw-data SD',
+  'Cpk(AIAG) 1.00 → ประมาณ 2,700 ppm': 'Cpk(AIAG) 1.00 → approx. 2,700 ppm',
+  'Cpk(AIAG) 1.33 → ประมาณ 63 ppm': 'Cpk(AIAG) 1.33 → approx. 63 ppm',
+  'Cpk(AIAG) กับ Cpk(JEDEC) พอ ๆ กัน': 'Cpk(AIAG) and Cpk(JEDEC) are similar',
+  'Cpk(AIAG) สูงลิ่ว': 'Very high Cpk(AIAG)',
+  'Cpk(AIAG) เฉพาะช่วงเสถียร · 14 กลุ่ม · ค่าเบื้องต้น': 'Cpk(AIAG) for stable span · 14 subgroups · preliminary',
+  'Cpk(AIAG) · sigma ภายในกลุ่ม': 'Cpk(AIAG) · within-subgroup sigma',
+  'Cpk(JEDEC) · SD ของข้อมูลทั้งชุด': 'Cpk(JEDEC) · overall raw-data SD',
   'Cpl หรือ Cpu เท่านั้น': 'Cpl or Cpu only',
   'MSA แม่นพอ': 'MSA accurate enough',
   'Normality ผ่าน': 'Normality passes',
-  'Ppk ต่ำเตี้ย': 'Very low Ppk',
-  'Ppk ร่วงเหลือ 1.15': 'Ppk drops to 1.15',
+  'Cpk(JEDEC) ต่ำเตี้ย': 'Very low Cpk(JEDEC)',
+  'Cpk(JEDEC) ร่วงเหลือ 1.15': 'Cpk(JEDEC) drops to 1.15',
   'SD ของข้อมูลดิบ': 'Overall raw-data SD',
   'mm · ซับกรุ๊ปละ 5 ชิ้น · d2 = 2.326': 'mm · 5 parts/subgroup · d2 = 2.326',
   's = SD(ทุกชิ้นรวมกัน)': 's = SD (all parts combined)',
@@ -438,10 +438,10 @@ export const UI_DICT_M04: Record<string, string> = {
   'ความเสถียร': 'Stability',
   'ความแปรปรวนระยะสั้นในซับกรุ๊ป': 'Short-term within-subgroup variation',
   'คำนวณ Cp': 'Calculate Cp',
-  'คำนวณ Cpk': 'Calculate Cpk',
-  'คำนวณ Pp และ Ppk': 'Calculate Pp and Ppk',
+  'คำนวณ Cpk(AIAG)': 'Calculate Cpk(AIAG)',
+  'คำนวณ Pp และ Cpk(JEDEC)': 'Calculate Pp and Cpk(JEDEC)',
   'ค่าคงที่ สม่ำเสมอ': 'Constant and steady',
-  'ค่าที่ได้ใกล้กับ Ppk แบบ AIAG': 'Close to AIAG Ppk',
+  'ค่าที่ได้ใช้คำนวณ Cpk(JEDEC)': 'Used to calculate Cpk(JEDEC)',
   'ชี้ว่ามีการไหลข้ามกลุ่ม': 'Indicates drift across subgroups',
   'ดัชนีสมรรถนะระยะยาว': 'Long-term performance index',
   'ดูความนิ่งในแต่ละซับกรุ๊ป': 'Check stability within each subgroup',
@@ -452,7 +452,7 @@ export const UI_DICT_M04: Record<string, string> = {
   'ต้องระบุนิยามที่ใช้ทุกครั้งเมื่อรายงาน': 'Must state definition used in every report',
   'ต้องรีบจับ Special Cause': 'Must catch Special Cause promptly',
   'ถ้าค่ากลางไม่ตรงเป้า': 'If the mean is off-target',
-  'ที่ Cpk 1.67 · ทุก 0.33 ลดของเสียราว 10 เท่า': 'At Cpk 1.67 · every +0.33 cuts defects ~10x',
+  'ที่ Cpk(AIAG) 1.67 · ทุก 0.33 ลดของเสียราว 10 เท่า': 'At Cpk(AIAG) 1.67 · every +0.33 cuts defects ~10x',
   'ปัดทศนิยม 2 ตำแหน่งก่อนเทียบ': 'Round to 2 decimals before comparing',
   'ผู้ผลิตกำหนดเป้าตามความสำคัญของคุณลักษณะ': 'Manufacturer sets target by criticality',
   'ยังรายงานว่า Capability': 'Still report Capability',
@@ -467,7 +467,7 @@ export const UI_DICT_M04: Record<string, string> = {
   'ศักยภาพสูงสุดเมื่อตั้งกลางเป๊ะ': 'Max potential when centered',
   'หาสาเหตุที่แท้จริงในข้อมูล': 'Find root cause in the data',
   'ออกนอกการควบคุม → มี OCAP': 'Out of control → requires OCAP',
-  'อ่าน Cpk ด้วย': 'Read Cpk too',
+  'อ่าน Cpk(AIAG) ด้วย': 'Read Cpk(AIAG) too',
   'อ่านว่าเสถียรดี': 'Reads as stable',
   'เกณฑ์ 1.67': 'Criterion 1.67',
   'เกณฑ์ผ่าน': 'Pass criterion',

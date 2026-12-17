@@ -362,7 +362,7 @@ export const V1_CASES = [
   { k: 'Case 1', t: 'Machining', chart: 'X̄-R', tone: 'border-sky-400 bg-sky-50 text-sky-950' },
   { k: 'Case 2', t: 'Assembly', chart: 'I-MR', tone: 'border-violet-400 bg-violet-50 text-violet-950' },
   { k: 'Case 3', t: 'Defects', chart: 'p / u', tone: 'border-amber-400 bg-amber-50 text-amber-950' },
-  { k: 'Case 4', t: 'PPAP', chart: 'Cpk', tone: 'border-emerald-400 bg-emerald-50 text-emerald-950' },
+  { k: 'Case 4', t: 'PPAP', chart: 'Cpk(AIAG)', tone: 'border-emerald-400 bg-emerald-50 text-emerald-950' },
 ];
 export const AstM10001Hero: React.FC<VisualProps> = ({ caption, step }) => {
   const show = (k: number) => step === undefined || step >= k;
@@ -506,7 +506,7 @@ export const AstM10003XbarR: React.FC<VisualProps> = ({ caption, step }) => {
             <b>Tool Wear Drift:</b> {uiT("{0}..{1} X̄ {2} → {3} mm ทะลุ UCL_X · R ยังอยู่ในลิมิต", c.ids[firstOoc], c.ids[last].slice(3), fx(c.xbar[firstOoc], 4), fx(c.xbar[last], 4))}
           </div>
           <div data-capability="" className="rounded-lg border border-emerald-400 bg-emerald-50 px-3 py-1 text-sm text-emerald-950">
-            {uiT("ช่วงเสถียร: σ̂within = R̄ / {0} = {1} mm → ", D2_5, fx(c.sigma, 5))}<b>Cp = {fx(c.cp, 2)} · Cpk = {fx(c.cpk, 2)}</b>
+            {uiT("ช่วงเสถียร: σ̂within = R̄ / {0} = {1} mm → ", D2_5, fx(c.sigma, 5))}<b>Cp = {fx(c.cp, 2)} · Cpk(AIAG) = {fx(c.cpk, 2)}</b>
           </div>
         </div>
       )}
@@ -935,7 +935,7 @@ export const AstM10012Gates: React.FC<VisualProps> = ({ caption, step }) => {
   const xl = { 0: c.ids[0].replace('PPAP-', 'G'), [c.groups - 1]: c.ids[c.groups - 1].replace('PPAP-', 'G') };
   return (
     <SvgFigure caption={caption} stepCount={3}>
-      <A11yTitle title={uiT("สามด่านบังคับก่อนปล่อยค่า Cpk ด่านเอ็มเอสเอ ด่านความเสถียร และด่านการแจกแจงปกติ")} />
+      <A11yTitle title={uiT("สามด่านบังคับก่อนปล่อยค่า Cpk(AIAG) ด่านเอ็มเอสเอ ด่านความเสถียร และด่านการแจกแจงปกติ")} />
       {show(1) && (
         <div data-gate="1" className="rounded-lg border-2 border-amber-400 bg-amber-50 px-3 py-1 text-sm text-amber-950">
           <b>1) MSA Gate:</b> %GRR &lt; 10%
@@ -1001,13 +1001,13 @@ export const AstM10013Scorecard: React.FC<VisualProps> = ({ caption, step }) => 
             render={(w) => (
               <IndexScale
                 w={w}
-                title={uiT("สเกลดัชนี Cpk เดียว ค่า {0} เทียบเกณฑ์ AIAG 1.67 และ JEDEC 1.50", fx(c.cpk, 2))}
-                head={uiT("Cpk (σ̂within) — ดัชนีเดียวบนสเกลนี้")}
+                title={uiT("สเกลดัชนี Cpk(AIAG) เดียว ค่า {0} เทียบเกณฑ์ AIAG 1.67 และ JEDEC 1.50", fx(c.cpk, 2))}
+                head={uiT("Cpk(AIAG) (σ̂within) — ดัชนีเดียวบนสเกลนี้")}
                 max={3}
                 thresholds={[JEDEC, AIAG]}
                 thresholdLabel={uiT("เกณฑ์ JEDEC {0} · AIAG {1}", JEDEC.toFixed(2), AIAG.toFixed(2))}
-                markers={[{ key: 'cpk', v: c.cpk, label: `Cpk ${fx(c.cpk, 2)}`, tone: 'good', above: true }]}
-                data={{ index: 'Cpk' }}
+                markers={[{ key: 'cpk', v: c.cpk, label: `Cpk(AIAG) ${fx(c.cpk, 2)}`, tone: 'good', above: true }]}
+                data={{ index: 'Cpk(AIAG)' }}
               />
             )}
           />
@@ -1022,7 +1022,7 @@ export const AstM10013Scorecard: React.FC<VisualProps> = ({ caption, step }) => 
             Cpl = <b>{fx(c.cpl, 2)}</b>
           </div>
           <div className="col-span-2 rounded-lg border-2 border-emerald-500 bg-emerald-50 px-2 py-1 text-emerald-950">
-            Cpk = min(Cpu, Cpl) = <b>{fx(c.cpk, 2)}</b> ≥ AIAG {AIAG.toFixed(2)}
+            Cpk(AIAG) = min(Cpu, Cpl) = <b>{fx(c.cpk, 2)}</b> ≥ AIAG {AIAG.toFixed(2)}
           </div>
         </div>
       )}
@@ -1032,7 +1032,7 @@ export const AstM10013Scorecard: React.FC<VisualProps> = ({ caption, step }) => 
             {V13_STAMP}
           </div>
           <div data-overall-note="" className="rounded-lg border border-dashed border-slate-400 bg-slate-50 px-3 py-1 text-xs text-slate-700 sm:text-sm">
-            {uiT("{0}: SD ทั้งชุด {1} mm → {2} (ไม่อยู่บนสเกล Cpk)", uiT(V13_NOTE), fx(c.sdAll, 5), fx(c.overallIndex, 2))}
+            {uiT("{0}: SD ทั้งชุด {1} mm → {2} (ไม่อยู่บนสเกล Cpk(AIAG))", uiT(V13_NOTE), fx(c.sdAll, 5), fx(c.overallIndex, 2))}
           </div>
         </>
       )}
@@ -1095,15 +1095,15 @@ export const V15_CARDS = [
     lines: ['UCL_p,i = p̄ + 3√(p̄(1 − p̄)/nᵢ)', 'UCL_u,i = ū + 3√(ū/nᵢ)', 'ลิมิตขั้นบันไดตาม nᵢ · LCL < 0 → 0'],
   },
   {
-    k: 'Case 4 · Cpk',
-    lines: ['Cpu = (USL − X̄)/3σ̂ · Cpl = (X̄ − LSL)/3σ̂', 'Cpk = min(Cpu, Cpl)', `เกณฑ์ AIAG ≥ ${AIAG.toFixed(2)} · JEDEC ≥ ${JEDEC.toFixed(2)}`],
+    k: 'Case 4 · Cpk(AIAG)',
+    lines: ['Cpu = (USL − X̄)/3σ̂ · Cpl = (X̄ − LSL)/3σ̂', 'Cpk(AIAG) = min(Cpu, Cpl)', `เกณฑ์ AIAG ≥ ${AIAG.toFixed(2)} · JEDEC ≥ ${JEDEC.toFixed(2)}`],
   },
 ];
 export const AstM10015FormulaCard: React.FC<VisualProps> = ({ caption, step }) => {
   const show = (k: number) => step === undefined || step >= k;
   return (
     <SvgFigure caption={caption} teachingData={false} stepCount={4}>
-      <A11yTitle title={uiT("การ์ดสรุปสูตรทั้งสี่เคส เอ็กซ์บาร์อาร์ ไอเอ็มอาร์ พีและยู และซีพีเค")} />
+      <A11yTitle title={uiT("การ์ดสรุปสูตรทั้งสี่เคส เอ็กซ์บาร์อาร์ ไอเอ็มอาร์ พีและยู และซีพีเค เอไอเอจี")} />
       <div className="grid grid-cols-1 gap-1.5 md:grid-cols-2">
         {V15_CARDS.map((card, i) =>
           show(i + 1) ? (
@@ -1181,7 +1181,7 @@ export const M10_STEP_CUES: Record<string, { seg: number; cue: string }[]> = {
   'M10L1-S03': [
     { seg: 0, cue: 'X̄ Chart: ลิมิตจาก SG-01..15' },
     { seg: 0, cue: 'R Chart ยังนิ่ง' },
-    { seg: 0, cue: 'SG-16..20 ทะลุ UCL_X · Cp = Cpk 8.08' },
+    { seg: 0, cue: 'SG-16..20 ทะลุ UCL_X · Cp = Cpk(AIAG) 8.08' },
   ],
   'M10L1-S04': [
     { seg: 0, cue: '30.0150 หลุด UCL_X แต่ยังไม่หลุด USL' },
@@ -1227,7 +1227,7 @@ export const M10_STEP_CUES: Record<string, { seg: number; cue: string }[]> = {
     { seg: 0, cue: 'ด่าน 3 Normality' },
   ],
   'M10L4-S03': [
-    { seg: 0, cue: 'สเกล Cpk 2.44 เทียบ 1.67' },
+    { seg: 0, cue: 'สเกล Cpk(AIAG) 2.44 เทียบ 1.67' },
     { seg: 0, cue: 'Cpu 2.44 · Cpl 2.54' },
     { seg: 0, cue: 'ตรา CRITERION MET · หมายเหตุ 2.47' },
   ],
@@ -1239,7 +1239,7 @@ export const M10_STEP_CUES: Record<string, { seg: number; cue: string }[]> = {
     { seg: 0, cue: 'X̄-R' },
     { seg: 0, cue: 'I-MR' },
     { seg: 0, cue: 'p / u ขั้นบันได' },
-    { seg: 0, cue: 'Cpk = min(Cpu, Cpl)' },
+    { seg: 0, cue: 'Cpk(AIAG) = min(Cpu, Cpl)' },
   ],
   'M10L4-S08': [{ seg: 0, cue: 'ใบประกาศตัวอย่าง (เกณฑ์ผ่านแสดงใต้ภาพจากข้อความในหน้า)' }],
 };

@@ -355,8 +355,8 @@ export const UI_DICT_M02: Record<string, string> = {
   'ค่าข้อมูลที่วัดได้ (Sample Quantile)': 'Measured Data (Sample Quantile)',
   'ยังไม่พบหลักฐานว่าไม่ปกติ': 'No evidence of non-normality',
   'ผลตรวจ (p = 0.42):': 'Test result (p = 0.42):',
-  'ยังไม่พบหลักฐานว่าไม่ปกติ (ใช้สูตร Z / Cpk มาตรฐานได้เมื่อกระบวนการเสถียร)':
-    'No evidence of non-normality (standard Z / Cpk formulas valid when stable)',
+  'ยังไม่พบหลักฐานว่าไม่ปกติ (ใช้สูตร Z / Cpk(AIAG) มาตรฐานได้เมื่อกระบวนการเสถียร)':
+    'No evidence of non-normality (standard Z / Cpk(AIAG) formulas valid when stable)',
   '2. Flatness (ความเรียบผิว — เบ้ขวา)': '2. Flatness (Right-skewed)',
   'จุดโค้งหนีเส้นตรง (Non-Normal / Skewed)': 'Points curve away from line (Non-Normal / Skewed)',
   'ผลตรวจ Flatness (p < 0.005):': 'Flatness test (p < 0.005):',

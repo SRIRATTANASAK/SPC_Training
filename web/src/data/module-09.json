@@ -66,7 +66,7 @@
       "lessonId": "M9-L1",
       "lessonTitle": "Why MSA Before SPC",
       "title": "Welcome: Is Your Control Chart Lying to You?",
-      "markdown": "- **จุดเชื่อมสำคัญจาก Module 8 (Gate 3) & Module 7 (Phase 2):** ในโรงงานจริง วิศวกรจำนวนมากรีบตั้ง Control Chart ทันทีโดยไม่เคยตรวจสอบเครื่องมือวัด (**Measurement System Analysis: `MSA`**) — ผลคือเห็นจุด OOC เต็มกราฟ หรือ $C_{pk}$ ตกต่ำ ทั้งที่เครื่องจักรดีอยู่แล้ว!\n- **หลักการของ AIAG MSA 4th Edition & ข้อกำหนดของ IATF 16949:** IATF 16949 กำหนดให้มีระบบ MSA — **ควรประเมิน MSA ให้ผ่านก่อนเชื่อถือ Control Chart และค่า Capability (`Cpk / Ppk`)**\n- **วัตถุประสงค์การเรียนรู้ประจำ Module 9:**\n  1. เข้าใจสมการแยกความแปรปรวน $\\sigma^2_{\\text{obs}} = \\sigma^2_{\\text{part}} + \\sigma^2_{\\text{gage}}$ และผลกระทบต่อ **False Signal & $C_{pk}$**\n  2. แยกแยะและคำนวณ **Gage R&R (`Repeatability` vs `Reproducibility`, `%GRR`, `%Tolerance`, `ndc >= 5`)**\n  3. ตรวจสอบ **Bias, Linearity, และ Stability** ของระบบการวัด\n  4. อ่านและวินิจฉัย **Gage R&R Report** จากข้อมูลโรงงานจริง (`10 Parts × 3 Appraisers × 3 Trials`)",
+      "markdown": "- **จุดเชื่อมสำคัญจาก Module 8 (Gate 3) & Module 7 (Phase 2):** ในโรงงานจริง วิศวกรจำนวนมากรีบตั้ง Control Chart ทันทีโดยไม่เคยตรวจสอบเครื่องมือวัด (**Measurement System Analysis: `MSA`**) — ผลคือเห็นจุด OOC เต็มกราฟ หรือ $C_{pk(AIAG)}$ ตกต่ำ ทั้งที่เครื่องจักรดีอยู่แล้ว!\n- **หลักการของ AIAG MSA 4th Edition & ข้อกำหนดของ IATF 16949:** IATF 16949 กำหนดให้มีระบบ MSA — **ควรประเมิน MSA ให้ผ่านก่อนเชื่อถือ Control Chart และค่า Capability (`Cpk(AIAG) / Cpk(JEDEC)`)**\n- **วัตถุประสงค์การเรียนรู้ประจำ Module 9:**\n  1. เข้าใจสมการแยกความแปรปรวน $\\sigma^2_{\\text{obs}} = \\sigma^2_{\\text{part}} + \\sigma^2_{\\text{gage}}$ และผลกระทบต่อ **False Signal & $C_{pk(AIAG)}$**\n  2. แยกแยะและคำนวณ **Gage R&R (`Repeatability` vs `Reproducibility`, `%GRR`, `%Tolerance`, `ndc >= 5`)**\n  3. ตรวจสอบ **Bias, Linearity, และ Stability** ของระบบการวัด\n  4. อ่านและวินิจฉัย **Gage R&R Report** จากข้อมูลโรงงานจริง (`10 Parts × 3 Appraisers × 3 Trials`)",
       "interactiveIds": [],
       "assetIds": [
         "AST-M9-001",
@@ -76,13 +76,13 @@
         "audioId": "AUD-M9L1-S01",
         "audioFile": "/audio/module-09/AUD-M9L1-S01.mp3",
         "duration": "20 sec",
-        "displayScriptTh": "ยินดีต้อนรับสู่ Module 9 ! เคยสงสัยไหมว่าทำไมบางครั้ง Control Chart ถึงร้องเตือนมั่ว หรือค่า $C_{pk}$ ตกต่ำทั้งที่เครื่องจักรยังดีอยู่? คำตอบมักซ่อนอยู่ใน ระบบการวัด หรือ MSA กฎเหล็กคือต้องตรวจ MSA ให้ผ่านก่อนเชื่อถือกราฟ SPC เสมอ",
-        "ttsCleanTh": "ยินดีต้อนรับสู่ โมดูล เก้า, เคยสงสัยไหมว่าทำไมบางครั้ง คอนโทรล ชาร์ท ถึงร้องเตือนมั่ว หรือค่า ซีพีเค ตกต่ำทั้งที่เครื่องจักรยังดีอยู่ คำตอบมักซ่อนอยู่ใน ระบบการวัด หรือ เอ็มเอสเอ กฎเหล็กคือต้องตรวจ เอ็มเอสเอ ให้ผ่านก่อนเชื่อถือกราฟ เอสพีซี เสมอ",
-        "enReference": "Welcome to Module Nine: MSA Connection to SPC. Have you ever wondered why a Control Chart sometimes triggers false alarms or shows low Cpk even when the machine is healthy? The answer often hides in the measurement system, or MSA. The golden rule is to always pass MSA before trusting your SPC charts."
+        "displayScriptTh": "ยินดีต้อนรับสู่ Module 9 ! เคยสงสัยไหมว่าทำไมบางครั้ง Control Chart ถึงร้องเตือนมั่ว หรือค่า $C_{pk(AIAG)}$ ตกต่ำทั้งที่เครื่องจักรยังดีอยู่? คำตอบมักซ่อนอยู่ใน ระบบการวัด หรือ MSA กฎเหล็กคือต้องตรวจ MSA ให้ผ่านก่อนเชื่อถือกราฟ SPC เสมอ",
+        "ttsCleanTh": "ยินดีต้อนรับสู่ โมดูล เก้า, เคยสงสัยไหมว่าทำไมบางครั้ง คอนโทรล ชาร์ท ถึงร้องเตือนมั่ว หรือค่า ซีพีเค เอไอเอจี ตกต่ำทั้งที่เครื่องจักรยังดีอยู่ คำตอบมักซ่อนอยู่ใน ระบบการวัด หรือ เอ็มเอสเอ กฎเหล็กคือต้องตรวจ เอ็มเอสเอ ให้ผ่านก่อนเชื่อถือกราฟ เอสพีซี เสมอ",
+        "enReference": "Welcome to Module Nine: MSA Connection to SPC. Have you ever wondered why a Control Chart sometimes triggers false alarms or shows low Cpk(AIAG) even when the machine is healthy? The answer often hides in the measurement system, or MSA. The golden rule is to always pass MSA before trusting your SPC charts."
       },
       "prevScreenId": null,
       "nextScreenId": "M9L1-S02",
-      "markdownEn": "- **Key Link from Module 8 (Gate 3) & Module 7 (Phase 2):** In real factories, many engineers rush to set up a Control Chart without ever verifying the measuring instrument (**Measurement System Analysis: `MSA`**) — the result is OOC points all over the chart or low $C_{pk}$ even when the machine is actually healthy!\n- **AIAG MSA 4th Edition Principle & IATF 16949 Requirement:** IATF 16949 requires an MSA system — **MSA should be evaluated and passed before trusting Control Charts and Capability (`Cpk / Ppk`)**\n- **Module 9 Learning Objectives:**\n  1. Understand the variance decomposition equation $\\sigma^2_{\\text{obs}} = \\sigma^2_{\\text{part}} + \\sigma^2_{\\text{gage}}$ and its impact on **False Signals & $C_{pk}$**\n  2. Distinguish and calculate **Gage R&R (`Repeatability` vs `Reproducibility`, `%GRR`, `%Tolerance`, `ndc >= 5`)**\n  3. Verify **Bias, Linearity, and Stability** of a measurement system\n  4. Read and diagnose a **Gage R&R Report** from real factory data (`10 Parts × 3 Appraisers × 3 Trials`)"
+      "markdownEn": "- **Key Link from Module 8 (Gate 3) & Module 7 (Phase 2):** In real factories, many engineers rush to set up a Control Chart without ever verifying the measuring instrument (**Measurement System Analysis: `MSA`**) — the result is OOC points all over the chart or low $C_{pk(AIAG)}$ even when the machine is actually healthy!\n- **AIAG MSA 4th Edition Principle & IATF 16949 Requirement:** IATF 16949 requires an MSA system — **MSA should be evaluated and passed before trusting Control Charts and Capability (`Cpk(AIAG) / Cpk(JEDEC)`)**\n- **Module 9 Learning Objectives:**\n  1. Understand the variance decomposition equation $\\sigma^2_{\\text{obs}} = \\sigma^2_{\\text{part}} + \\sigma^2_{\\text{gage}}$ and its impact on **False Signals & $C_{pk(AIAG)}$**\n  2. Distinguish and calculate **Gage R&R (`Repeatability` vs `Reproducibility`, `%GRR`, `%Tolerance`, `ndc >= 5`)**\n  3. Verify **Bias, Linearity, and Stability** of a measurement system\n  4. Read and diagnose a **Gage R&R Report** from real factory data (`10 Parts × 3 Appraisers × 3 Trials`)"
     },
     {
       "index": 2,
@@ -90,7 +90,7 @@
       "lessonId": "M9-L1",
       "lessonTitle": "Why MSA Before SPC",
       "title": "The Observed Variance Equation ($\\sigma^2_{\\text{obs}} = \\sigma^2_{\\text{part}} + \\sigma^2_{\\text{gage}}$)",
-      "markdown": "- **ความจริงที่ซ่อนอยู่ในตัวเลขทุกตัวที่เราวัด:** ค่าที่อ่านได้บนหน้าจอเครื่องวัด ($X_{\\text{obs}}$) ไม่ใช่ขนาดจริงของชิ้นงาน 100% แต่เป็นผลรวมของ:\n  $$\\sigma^2_{\\text{observed}} = \\sigma^2_{\\text{part (จริง)}} + \\sigma^2_{\\text{measurement (gage)}}$$\n- **ผลกระทบ 3 ต่อเมื่อ $\\sigma_{\\text{gage}}$ ใหญ่เกินไป:**\n  1. **Control Limits (`UCL/LCL`) ถ่างกว้างหรือเกิด False OOC Signal:** เส้นควบคุมถูกปนด้วยความแกว่งของคนวัดและเกจ\n  2. **ค่า $C_{pk}$ จริงถูกกดให้ดูต่ำลง (`Artificially Deflated Cpk`):** เช่น กระบวนการจริง $C_{pk} = 1.67$ อาจถูกกดเหลือ `1.20` จนไม่ผ่านเกณฑ์โรงงาน: AIAG (`≥ 1.67`)!\n  3. **การตัดสินใจผิด (`Type I / Type II Error`):** ทิ้งของดี (`Producer's Risk`) หรือปล่อยของเสียหลุด (`Consumer's Risk`)",
+      "markdown": "- **ความจริงที่ซ่อนอยู่ในตัวเลขทุกตัวที่เราวัด:** ค่าที่อ่านได้บนหน้าจอเครื่องวัด ($X_{\\text{obs}}$) ไม่ใช่ขนาดจริงของชิ้นงาน 100% แต่เป็นผลรวมของ:\n  $$\\sigma^2_{\\text{observed}} = \\sigma^2_{\\text{part (จริง)}} + \\sigma^2_{\\text{measurement (gage)}}$$\n- **ผลกระทบ 3 ต่อเมื่อ $\\sigma_{\\text{gage}}$ ใหญ่เกินไป:**\n  1. **Control Limits (`UCL/LCL`) ถ่างกว้างหรือเกิด False OOC Signal:** เส้นควบคุมถูกปนด้วยความแกว่งของคนวัดและเกจ\n  2. **ค่า $C_{pk(AIAG)}$ จริงถูกกดให้ดูต่ำลง (`Artificially Deflated Cpk(AIAG)`):** เช่น กระบวนการจริง $C_{pk(AIAG)} = 1.67$ อาจถูกกดเหลือ `1.20` จนไม่ผ่านเกณฑ์โรงงาน: AIAG (`≥ 1.67`)!\n  3. **การตัดสินใจผิด (`Type I / Type II Error`):** ทิ้งของดี (`Producer's Risk`) หรือปล่อยของเสียหลุด (`Consumer's Risk`)",
       "interactiveIds": [],
       "assetIds": [
         "AST-M9-002"
@@ -99,13 +99,13 @@
         "audioId": "AUD-M9L1-S02",
         "audioFile": "/audio/module-09/AUD-M9L1-S02.mp3",
         "duration": "24 sec",
-        "displayScriptTh": "ตัวเลขทุกตัวที่เราอ่านจากเครื่องวัด ไม่ใช่ขนาดจริงของชิ้นงานร้อยเปอร์เซ็นต์ แต่มาจาก ความแปรปรวนจริงของชิ้นงาน บวกกับ ความแปรปรวนของเครื่องวัด ถ้าความแปรปรวนของเครื่องวัดใหญ่เกินไป มันจะทำให้เส้นควบคุมถ่างออก เกิด False OOC และกดค่า `Cpk` จริงให้ดูต่ำลง จนไม่ผ่านเกณฑ์ Cpk ของโรงงานได้เลย",
-        "ttsCleanTh": "ตัวเลขทุกตัวที่เราอ่านจากเครื่องวัด ไม่ใช่ขนาดจริงของชิ้นงานร้อยเปอร์เซ็นต์ แต่มาจาก ความแปรปรวนจริงของชิ้นงาน บวกกับ ความแปรปรวนของเครื่องวัด ถ้าความแปรปรวนของเครื่องวัดใหญ่เกินไป มันจะทำให้เส้นควบคุมถ่างออก เกิด ฟอลส์ โอโอซี และกดค่า ซีพีเค จริงให้ดูต่ำลง จนไม่ผ่านเกณฑ์ ซีพีเค ของโรงงานได้เลย",
-        "enReference": "Every number we read from a gage is not one hundred percent the true part dimension, but comes from true part variation plus gage variation. If gage variation is too large, it widens control limits, causes false out-of-control signals, and artificially deflates true Cpk so it can even fall below the factory Cpk criterion."
+        "displayScriptTh": "ตัวเลขทุกตัวที่เราอ่านจากเครื่องวัด ไม่ใช่ขนาดจริงของชิ้นงานร้อยเปอร์เซ็นต์ แต่มาจาก ความแปรปรวนจริงของชิ้นงาน บวกกับ ความแปรปรวนของเครื่องวัด ถ้าความแปรปรวนของเครื่องวัดใหญ่เกินไป มันจะทำให้เส้นควบคุมถ่างออก เกิด False OOC และกดค่า `Cpk(AIAG)` จริงให้ดูต่ำลง จนไม่ผ่านเกณฑ์ Cpk(AIAG) ของโรงงานได้เลย",
+        "ttsCleanTh": "ตัวเลขทุกตัวที่เราอ่านจากเครื่องวัด ไม่ใช่ขนาดจริงของชิ้นงานร้อยเปอร์เซ็นต์ แต่มาจาก ความแปรปรวนจริงของชิ้นงาน บวกกับ ความแปรปรวนของเครื่องวัด ถ้าความแปรปรวนของเครื่องวัดใหญ่เกินไป มันจะทำให้เส้นควบคุมถ่างออก เกิด ฟอลส์ โอโอซี และกดค่า ซีพีเค เอไอเอจี จริงให้ดูต่ำลง จนไม่ผ่านเกณฑ์ ซีพีเค เอไอเอจี ของโรงงานได้เลย",
+        "enReference": "Every number we read from a gage is not one hundred percent the true part dimension, but comes from true part variation plus gage variation. If gage variation is too large, it widens control limits, causes false out-of-control signals, and artificially deflates true Cpk(AIAG) so it can even fall below the factory Cpk(AIAG) criterion."
       },
       "prevScreenId": "M9L1-S01",
       "nextScreenId": "M9L1-S03",
-      "markdownEn": "- **The Hidden Truth in Every Number We Measure:** The reading on a gage display ($X_{\\text{obs}}$) is not 100% the true part dimension, but the sum of:\n  $$\\sigma^2_{\\text{observed}} = \\sigma^2_{\\text{part (true)}} + \\sigma^2_{\\text{measurement (gage)}}$$\n- **3-Fold Impact When $\\sigma_{\\text{gage}}$ Is Too Large:**\n  1. **Control Limits (`UCL/LCL`) Widen or Trigger False OOC Signals:** Control limits become contaminated by appraiser and gage variation\n  2. **True $C_{pk}$ Is Artificially Deflated:** For example, a true process $C_{pk} = 1.67$ can be pushed down to `1.20` and fail the factory AIAG target (`≥ 1.67`)!\n  3. **Decision Errors (`Type I / Type II Error`):** Rejecting good parts (`Producer's Risk`) or letting defective parts escape (`Consumer's Risk`)"
+      "markdownEn": "- **The Hidden Truth in Every Number We Measure:** The reading on a gage display ($X_{\\text{obs}}$) is not 100% the true part dimension, but the sum of:\n  $$\\sigma^2_{\\text{observed}} = \\sigma^2_{\\text{part (true)}} + \\sigma^2_{\\text{measurement (gage)}}$$\n- **3-Fold Impact When $\\sigma_{\\text{gage}}$ Is Too Large:**\n  1. **Control Limits (`UCL/LCL`) Widen or Trigger False OOC Signals:** Control limits become contaminated by appraiser and gage variation\n  2. **True $C_{pk(AIAG)}$ Is Artificially Deflated:** For example, a true process $C_{pk(AIAG)} = 1.67$ can be pushed down to `1.20` and fail the factory AIAG target (`≥ 1.67`)!\n  3. **Decision Errors (`Type I / Type II Error`):** Rejecting good parts (`Producer's Risk`) or letting defective parts escape (`Consumer's Risk`)"
     },
     {
       "index": 3,
@@ -113,7 +113,7 @@
       "lessonId": "M9-L1",
       "lessonTitle": "Why MSA Before SPC",
       "title": "How Bad MSA Distorts Control Charts & Capability",
-      "markdown": "- **ตัวอย่างตัวเลขชัดเจน:** สมมติความแปรปรวนจริงของชิ้นงาน $\\sigma_{\\text{part}} = 0.010\\text{ mm}$:\n  - ถ้าใช้เครื่องวัดดี (`%GRR = 8%`): $\\sigma_{\\text{obs}} \\approx 0.01003$ → **แทบไม่เพี้ยน!**\n  - ถ้าใช้เครื่องวัดแย่ (`%GRR = 50%`): $\\sigma_{\\text{obs}}$ พองขึ้นเป็น **`0.01155`** และหาก `%GRR = 70%` ค่า `Cpk` ที่วัดได้จะหดหายไปเกือบ **`30%`**!\n- **กฎ 10-to-1 Resolution Rule (Discrimination):** ที่ใช้กันทั่วไปแนะนำให้ความละเอียดของเครื่องวัด (`Resolution`) ละเอียดอย่างน้อย **1 ใน 10 ของ Tolerance** (หรือ $0.1 \\times 6\\sigma_{\\text{part}}$) — เช่น Spec `±0.05 mm` (Tol `0.10`) ห้ามใช้เวอร์เนียร์ความละเอียด `0.05 mm` เด็ดขาด ต้องใช้ **`0.001–0.01 mm`**!",
+      "markdown": "- **ตัวอย่างตัวเลขชัดเจน:** สมมติความแปรปรวนจริงของชิ้นงาน $\\sigma_{\\text{part}} = 0.010\\text{ mm}$:\n  - ถ้าใช้เครื่องวัดดี (`%GRR = 8%`): $\\sigma_{\\text{obs}} \\approx 0.01003$ → **แทบไม่เพี้ยน!**\n  - ถ้าใช้เครื่องวัดแย่ (`%GRR = 50%`): $\\sigma_{\\text{obs}}$ พองขึ้นเป็น **`0.01155`** และหาก `%GRR = 70%` ค่า `Cpk(AIAG)` ที่วัดได้จะหดหายไปเกือบ **`30%`**!\n- **กฎ 10-to-1 Resolution Rule (Discrimination):** ที่ใช้กันทั่วไปแนะนำให้ความละเอียดของเครื่องวัด (`Resolution`) ละเอียดอย่างน้อย **1 ใน 10 ของ Tolerance** (หรือ $0.1 \\times 6\\sigma_{\\text{part}}$) — เช่น Spec `±0.05 mm` (Tol `0.10`) ห้ามใช้เวอร์เนียร์ความละเอียด `0.05 mm` เด็ดขาด ต้องใช้ **`0.001–0.01 mm`**!",
       "interactiveIds": [],
       "assetIds": [
         "AST-M9-003"
@@ -122,13 +122,13 @@
         "audioId": "AUD-M9L1-S03",
         "audioFile": "/audio/module-09/AUD-M9L1-S03.mp3",
         "duration": "22 sec",
-        "displayScriptTh": "ลองดูตัวอย่างตัวเลข ถ้า `%GRR` สูงถึง 70 เปอร์เซ็นต์ ค่า $C_{pk}$ ที่วัดได้จะหดหายไปเกือบ 30 เปอร์เซ็นต์ เลยทีเดียว! และอย่าลืมกฎ 10 ต่อ 1: ความละเอียดของเครื่องวัดต้องละเอียดอย่างน้อย 1 ใน 10 ของ Tolerance เช่น Tolerance 0.10 มิลลิเมตร ห้ามใช้เวอร์เนียร์ 0.05 มิลลิเมตรเด็ดขาด",
-        "ttsCleanTh": "ลองดูตัวอย่างตัวเลข ถ้า เปอร์เซ็นต์ จีอาร์อาร์ สูงถึง เจ็ดสิบ เปอร์เซ็นต์ ค่า ซีพีเค ที่วัดได้จะหดหายไปเกือบ สามสิบ เปอร์เซ็นต์ เลยทีเดียว, และอย่าลืมกฎ สิบ ต่อ หนึ่ง ความละเอียดของเครื่องวัดต้องละเอียดอย่างน้อย หนึ่งในสิบ ของ ทอเลอแรนซ์ เช่น ทอเลอแรนซ์ ศูนย์จุดหนึ่งศูนย์ มิลลิเมตร ห้ามใช้เวอร์เนียร์ ศูนย์จุดศูนย์ห้า มิลลิเมตรเด็ดขาด",
-        "enReference": "Let us look at a numerical example. If percent GRR reaches seventy percent, the measured Cpk can shrink by nearly thirty percent. And do not forget the ten-to-one rule: gage resolution must be at least one-tenth of tolerance. For example, with a tolerance of zero point one zero millimeters, never use a zero point zero five millimeter vernier caliper."
+        "displayScriptTh": "ลองดูตัวอย่างตัวเลข ถ้า `%GRR` สูงถึง 70 เปอร์เซ็นต์ ค่า $C_{pk(AIAG)}$ ที่วัดได้จะหดหายไปเกือบ 30 เปอร์เซ็นต์ เลยทีเดียว! และอย่าลืมกฎ 10 ต่อ 1: ความละเอียดของเครื่องวัดต้องละเอียดอย่างน้อย 1 ใน 10 ของ Tolerance เช่น Tolerance 0.10 มิลลิเมตร ห้ามใช้เวอร์เนียร์ 0.05 มิลลิเมตรเด็ดขาด",
+        "ttsCleanTh": "ลองดูตัวอย่างตัวเลข ถ้า เปอร์เซ็นต์ จีอาร์อาร์ สูงถึง เจ็ดสิบ เปอร์เซ็นต์ ค่า ซีพีเค เอไอเอจี ที่วัดได้จะหดหายไปเกือบ สามสิบ เปอร์เซ็นต์ เลยทีเดียว, และอย่าลืมกฎ สิบ ต่อ หนึ่ง ความละเอียดของเครื่องวัดต้องละเอียดอย่างน้อย หนึ่งในสิบ ของ ทอเลอแรนซ์ เช่น ทอเลอแรนซ์ ศูนย์จุดหนึ่งศูนย์ มิลลิเมตร ห้ามใช้เวอร์เนียร์ ศูนย์จุดศูนย์ห้า มิลลิเมตรเด็ดขาด",
+        "enReference": "Let us look at a numerical example. If percent GRR reaches seventy percent, the measured Cpk(AIAG) can shrink by nearly thirty percent. And do not forget the ten-to-one rule: gage resolution must be at least one-tenth of tolerance. For example, with a tolerance of zero point one zero millimeters, never use a zero point zero five millimeter vernier caliper."
       },
       "prevScreenId": "M9L1-S02",
       "nextScreenId": "M9L1-S04",
-      "markdownEn": "- **Clear Numerical Example:** Suppose true part variation is $\\sigma_{\\text{part}} = 0.010\\text{ mm}$:\n  - With a good gage (`%GRR = 8%`): $\\sigma_{\\text{obs}} \\approx 0.01003$ → **Virtually undistorted!**\n  - With a poor gage (`%GRR = 50%`): $\\sigma_{\\text{obs}}$ inflates to **`0.01155`**, and if `%GRR = 70%`, measured `Cpk` shrinks by nearly **`30%`**!\n- **10-to-1 Resolution Rule (Discrimination):** Common practice recommends gage `Resolution` be at least **1/10 of Tolerance** (or $0.1 \\times 6\\sigma_{\\text{part}}$) — e.g., for Spec `±0.05 mm` (Tol `0.10`), never use a `0.05 mm` vernier caliper; you must use **`0.001–0.01 mm`**!"
+      "markdownEn": "- **Clear Numerical Example:** Suppose true part variation is $\\sigma_{\\text{part}} = 0.010\\text{ mm}$:\n  - With a good gage (`%GRR = 8%`): $\\sigma_{\\text{obs}} \\approx 0.01003$ → **Virtually undistorted!**\n  - With a poor gage (`%GRR = 50%`): $\\sigma_{\\text{obs}}$ inflates to **`0.01155`**, and if `%GRR = 70%`, measured `Cpk(AIAG)` shrinks by nearly **`30%`**!\n- **10-to-1 Resolution Rule (Discrimination):** Common practice recommends gage `Resolution` be at least **1/10 of Tolerance** (or $0.1 \\times 6\\sigma_{\\text{part}}$) — e.g., for Spec `±0.05 mm` (Tol `0.10`), never use a `0.05 mm` vernier caliper; you must use **`0.001–0.01 mm`**!"
     },
     {
       "index": 4,
@@ -136,7 +136,7 @@
       "lessonId": "M9-L1",
       "lessonTitle": "Why MSA Before SPC",
       "title": "Interactive Gage R&R Impact Simulator",
-      "markdown": "- ลองเลื่อน Slider **`%Repeatability`** และ **`%Reproducibility`** แล้วดูผลกระทบแบบ Real-time ต่อ:\n  - เส้น **Control Chart** (เกิดจุด False Out-of-Control และ `R̄` พุ่ง)\n  - ค่า **$C_{pk}$ ที่วัดได้ (`Observed Cpk`)** ที่ถูกกดต่ำลงจากค่าจริง! (`+10 pts`)",
+      "markdown": "- ลองเลื่อน Slider **`%Repeatability`** และ **`%Reproducibility`** แล้วดูผลกระทบแบบ Real-time ต่อ:\n  - เส้น **Control Chart** (เกิดจุด False Out-of-Control และ `R̄` พุ่ง)\n  - ค่า **$C_{pk(AIAG)}$ ที่วัดได้ (`Observed Cpk(AIAG)`)** ที่ถูกกดต่ำลงจากค่าจริง! (`+10 pts`)",
       "interactiveIds": [
         "INT-M9-L1-01"
       ],
@@ -145,13 +145,13 @@
         "audioId": "AUD-M9L1-S04",
         "audioFile": "/audio/module-09/AUD-M9L1-S04.mp3",
         "duration": "13 sec",
-        "displayScriptTh": "ลองเลื่อน Slider เพิ่มค่า `%Repeatability` และ `%Reproducibility` ด้านล่าง เพื่อดูกราฟ Control Chart เกิด False Signal และค่า `Cpk` ถูกกดต่ำลงแบบ Real-time",
-        "ttsCleanTh": "ลองเลื่อน สไลเดอร์ เพิ่มค่า เปอร์เซ็นต์ รีพีททะบิลิตี้ และ เปอร์เซ็นต์ รีโพรดิวซิบิลิตี้ ด้านล่าง เพื่อดูกราฟ คอนโทรล ชาร์ท เกิด ฟอลส์ ซิกแนล และค่า ซีพีเค ถูกกดต่ำลงแบบ เรียลไทม์",
-        "enReference": "Adjust Repeatability and Reproducibility sliders below to watch false out-of-control signals appear and observed Cpk drop in real time."
+        "displayScriptTh": "ลองเลื่อน Slider เพิ่มค่า `%Repeatability` และ `%Reproducibility` ด้านล่าง เพื่อดูกราฟ Control Chart เกิด False Signal และค่า `Cpk(AIAG)` ถูกกดต่ำลงแบบ Real-time",
+        "ttsCleanTh": "ลองเลื่อน สไลเดอร์ เพิ่มค่า เปอร์เซ็นต์ รีพีททะบิลิตี้ และ เปอร์เซ็นต์ รีโพรดิวซิบิลิตี้ ด้านล่าง เพื่อดูกราฟ คอนโทรล ชาร์ท เกิด ฟอลส์ ซิกแนล และค่า ซีพีเค เอไอเอจี ถูกกดต่ำลงแบบ เรียลไทม์",
+        "enReference": "Adjust Repeatability and Reproducibility sliders below to watch false out-of-control signals appear and observed Cpk(AIAG) drop in real time."
       },
       "prevScreenId": "M9L1-S03",
       "nextScreenId": "M9L1-S05",
-      "markdownEn": "- Try moving the **`%Repeatability`** and **`%Reproducibility`** sliders and watch the real-time impact on:\n  - **Control Chart** lines (False Out-of-Control points appear and `R̄` jumps)\n  - **Observed $C_{pk}$** being pushed down below the true value! (`+10 pts`)"
+      "markdownEn": "- Try moving the **`%Repeatability`** and **`%Reproducibility`** sliders and watch the real-time impact on:\n  - **Control Chart** lines (False Out-of-Control points appear and `R̄` jumps)\n  - **Observed $C_{pk(AIAG)}$** being pushed down below the true value! (`+10 pts`)"
     },
     {
       "index": 5,
@@ -660,7 +660,7 @@
       "lessonId": "M9-L4",
       "lessonTitle": "Gage R&R Report Workshop & Bridge to Module 10",
       "title": "Module 9 Summary & Bridge to Module 10 (`Capstone Industrial Cases`)",
-      "markdown": "- **สรุป 4 กุญแจสำคัญของ Module 9:** $\\sigma^2_{\\text{obs}} = \\sigma^2_{\\text{part}} + \\sigma^2_{\\text{gage}}$ → `Stability` → `Bias / Linearity` → Gage R&R: `EV` vs `AV` (`%GRR < 10%`, `ndc >= 5`) แล้วเฝ้า `Stability` ต่อเนื่อง → Attribute `Kappa`\n- **ก้าวสุดท้ายสู่ Module 10 (`Industrial Case Study`):** เมื่อระบบวัดผ่าน MSA แล้ว เราจะนำความรู้ทั้งหมดตั้งแต่ **Module 1–9** มาลงสนามจริงใน **4 กรณีศึกษาอุตสาหกรรมมาตรฐาน AIAG** (Machining `X̄-R + Cpk`, Assembly `I-MR`, Defect `p/u Chart`, และ PPAP `Cpk` Release Study)!",
+      "markdown": "- **สรุป 4 กุญแจสำคัญของ Module 9:** $\\sigma^2_{\\text{obs}} = \\sigma^2_{\\text{part}} + \\sigma^2_{\\text{gage}}$ → `Stability` → `Bias / Linearity` → Gage R&R: `EV` vs `AV` (`%GRR < 10%`, `ndc >= 5`) แล้วเฝ้า `Stability` ต่อเนื่อง → Attribute `Kappa`\n- **ก้าวสุดท้ายสู่ Module 10 (`Industrial Case Study`):** เมื่อระบบวัดผ่าน MSA แล้ว เราจะนำความรู้ทั้งหมดตั้งแต่ **Module 1–9** มาลงสนามจริงใน **4 กรณีศึกษาอุตสาหกรรมมาตรฐาน AIAG** (Machining `X̄-R + Cpk(AIAG)`, Assembly `I-MR`, Defect `p/u Chart`, และ PPAP `Cpk(AIAG)` Release Study)!",
       "interactiveIds": [],
       "assetIds": [
         "AST-M9-017"
@@ -675,7 +675,7 @@
       },
       "prevScreenId": "M9L4-S05",
       "nextScreenId": "M9L4-S07",
-      "markdownEn": "- **4 Key Takeaways from Module 9:** $\\sigma^2_{\\text{obs}} = \\sigma^2_{\\text{part}} + \\sigma^2_{\\text{gage}}$ → `Stability` → `Bias / Linearity` → Gage R&R: `EV` vs `AV` (`%GRR < 10%`, `ndc >= 5`) then monitor `Stability` continuously → Attribute `Kappa`\n- **Final Step to Module 10 (`Capstone Industrial Cases`):** Once the measurement system passes MSA, we bring everything from **Modules 1–9** into the field across **4 AIAG-standard industrial case studies** (Machining `X̄-R + Cpk`, Assembly `I-MR`, Defect `p/u Chart`, and PPAP `Cpk` Release Study)!"
+      "markdownEn": "- **4 Key Takeaways from Module 9:** $\\sigma^2_{\\text{obs}} = \\sigma^2_{\\text{part}} + \\sigma^2_{\\text{gage}}$ → `Stability` → `Bias / Linearity` → Gage R&R: `EV` vs `AV` (`%GRR < 10%`, `ndc >= 5`) then monitor `Stability` continuously → Attribute `Kappa`\n- **Final Step to Module 10 (`Capstone Industrial Cases`):** Once the measurement system passes MSA, we bring everything from **Modules 1–9** into the field across **4 AIAG-standard industrial case studies** (Machining `X̄-R + Cpk(AIAG)`, Assembly `I-MR`, Defect `p/u Chart`, and PPAP `Cpk(AIAG)` Release Study)!"
     },
     {
       "index": 28,
@@ -750,23 +750,23 @@
       "bloom": "Remember",
       "difficulty": "Easy",
       "type": "MC",
-      "question": "เหตุใดมาตรฐาน **AIAG MSA & IATF 16949** จึงบังคับให้ตรวจสอบระบบการวัด (**MSA**) **ก่อน** นำข้อมูลไปทำ Control Chart และคำนวณ $C_{pk}$",
+      "question": "เหตุใดมาตรฐาน **AIAG MSA & IATF 16949** จึงบังคับให้ตรวจสอบระบบการวัด (**MSA**) **ก่อน** นำข้อมูลไปทำ Control Chart และคำนวณ $C_{pk(AIAG)}$",
       "choices": {
         "A": "เพื่อคำนวณหาค่าพิกัดความเผื่อ (USL/LSL) ใหม่ให้สอดคล้องกับเครื่องจักร",
         "B": "เพื่อใช้แทนการคำนวณเส้นควบคุม `UCL/LCL` บนกราฟ $\\bar{X}$-$R$ ในเฟสแรก",
-        "C": "เพราะความแปรปรวนระบบวัดปะปนในข้อมูล ทำให้เกิด False Signal และกด $C_{pk}$ ต่ำ",
+        "C": "เพราะความแปรปรวนระบบวัดปะปนในข้อมูล ทำให้เกิด False Signal และกด $C_{pk(AIAG)}$ ต่ำ",
         "D": "เพื่อลดจำนวนชิ้นงานตัวอย่างในแต่ละ Subgroup ให้เหลือเพียง 1 ชิ้นต่อรอบ"
       },
       "correct": "C",
-      "explanation": "ข้อมูลที่วัดได้จริงคือผลรวมของความแปรปรวนชิ้นงานและความแปรปรวนระบบวัด (เครื่องวัดและคนวัด) หากระบบวัดแย่ Control Chart จะเกิด False Signal และค่า $C_{pk}$ จะถูกกดต่ำกว่าความจริง",
-      "questionEn": "Why do **AIAG MSA & IATF 16949** require verifying the measurement system (**MSA**) **before** using data for Control Charts and $C_{pk}$?",
+      "explanation": "ข้อมูลที่วัดได้จริงคือผลรวมของความแปรปรวนชิ้นงานและความแปรปรวนระบบวัด (เครื่องวัดและคนวัด) หากระบบวัดแย่ Control Chart จะเกิด False Signal และค่า $C_{pk(AIAG)}$ จะถูกกดต่ำกว่าความจริง",
+      "questionEn": "Why do **AIAG MSA & IATF 16949** require verifying the measurement system (**MSA**) **before** using data for Control Charts and $C_{pk(AIAG)}$?",
       "choicesEn": {
         "A": "To recalculate customer tolerance limits (USL/LSL) to match the machine",
         "B": "To replace calculating `UCL/LCL` control limits on an initial $\\bar{X}$-$R$ chart",
-        "C": "Gage and appraiser variation mix into data, causing False Signals and lower $C_{pk}$",
+        "C": "Gage and appraiser variation mix into data, causing False Signals and lower $C_{pk(AIAG)}$",
         "D": "To reduce the required subgroup sample size down to a single piece per check"
       },
-      "explanationEn": "Observed data equals true part variation plus measurement system variation (gage and appraiser); if the measurement system is poor, Control Charts trigger False Signals and $C_{pk}$ is artificially deflated."
+      "explanationEn": "Observed data equals true part variation plus measurement system variation (gage and appraiser); if the measurement system is poor, Control Charts trigger False Signals and $C_{pk(AIAG)}$ is artificially deflated."
     },
     {
       "id": "M9-Q002",
@@ -798,23 +798,23 @@
       "bloom": "Analyze",
       "difficulty": "Medium",
       "type": "MC",
-      "question": "หากกระบวนการผลิตจริงมีศักยภาพ **$C_{pk} = 1.67$** แต่โรงงานใช้เครื่องวัดที่มี **`%GRR = 70%`** ผลกระทบต่อค่า **$C_{pk}$ ที่วัดได้** คือข้อใด",
+      "question": "หากกระบวนการผลิตจริงมีศักยภาพ **$C_{pk(AIAG)} = 1.67$** แต่โรงงานใช้เครื่องวัดที่มี **`%GRR = 70%`** ผลกระทบต่อค่า **$C_{pk(AIAG)}$ ที่วัดได้** คือข้อใด",
       "choices": {
-        "A": "$C_{pk}$ ที่วัดได้จะพุ่งสูงขึ้นเป็น `2.50` เพราะความแปรปรวนเกจช่วยหักล้างชิ้นงาน",
-        "B": "$C_{pk}$ ที่วัดได้จะคงเดิมที่ `1.67` เพราะระบบการวัดไม่มีผลต่อตัวหารในสูตร",
-        "C": "$C_{pk}$ ที่วัดได้จะถูกปรับเป็น `0` ทันทีเนื่องจากความแปรปรวนระบบวัดเกินครึ่ง",
-        "D": "$C_{pk}$ ที่วัดได้จะถูกกดต่ำลงเกือบ `30%` จนตกเกณฑ์โรงงาน (`≥ 1.67`)"
+        "A": "$C_{pk(AIAG)}$ ที่วัดได้จะพุ่งสูงขึ้นเป็น `2.50` เพราะความแปรปรวนเกจช่วยหักล้างชิ้นงาน",
+        "B": "$C_{pk(AIAG)}$ ที่วัดได้จะคงเดิมที่ `1.67` เพราะระบบการวัดไม่มีผลต่อตัวหารในสูตร",
+        "C": "$C_{pk(AIAG)}$ ที่วัดได้จะถูกปรับเป็น `0` ทันทีเนื่องจากความแปรปรวนระบบวัดเกินครึ่ง",
+        "D": "$C_{pk(AIAG)}$ ที่วัดได้จะถูกกดต่ำลงเกือบ `30%` จนตกเกณฑ์โรงงาน (`≥ 1.67`)"
       },
       "correct": "D",
-      "explanation": "$\\sigma_{\\text{obs}}$ ที่พองขึ้นจากเกจที่มี `%GRR = 70%` ไปอยู่ในตัวหารของสูตร $C_{pk}$ ทำให้ $C_{pk}$ ที่วัดได้หดหายไปเกือบ `30%` จนตกเกณฑ์โรงงานแบบ AIAG (`≥ 1.67`) ทั้งที่เครื่องจักรดีอยู่แล้ว",
-      "questionEn": "If a production process has true capability **$C_{pk} = 1.67$**, but the plant uses a gage with **`%GRR = 70%`**, what happens to the **measured $C_{pk}$**?",
+      "explanation": "$\\sigma_{\\text{obs}}$ ที่พองขึ้นจากเกจที่มี `%GRR = 70%` ไปอยู่ในตัวหารของสูตร $C_{pk(AIAG)}$ ทำให้ $C_{pk(AIAG)}$ ที่วัดได้หดหายไปเกือบ `30%` จนตกเกณฑ์โรงงานแบบ AIAG (`≥ 1.67`) ทั้งที่เครื่องจักรดีอยู่แล้ว",
+      "questionEn": "If a production process has true capability **$C_{pk(AIAG)} = 1.67$**, but the plant uses a gage with **`%GRR = 70%`**, what happens to the **measured $C_{pk(AIAG)}$**?",
       "choicesEn": {
-        "A": "Measured $C_{pk}$ jumps to `2.50` because gage error offsets part variation",
-        "B": "Measured $C_{pk}$ stays at `1.67` because gage variation does not affect the denominator",
-        "C": "Measured $C_{pk}$ immediately becomes `0` whenever gage variation exceeds `50%`",
-        "D": "Measured $C_{pk}$ drops nearly `30%`, failing the plant target (`≥ 1.67`)"
+        "A": "Measured $C_{pk(AIAG)}$ jumps to `2.50` because gage error offsets part variation",
+        "B": "Measured $C_{pk(AIAG)}$ stays at `1.67` because gage variation does not affect the denominator",
+        "C": "Measured $C_{pk(AIAG)}$ immediately becomes `0` whenever gage variation exceeds `50%`",
+        "D": "Measured $C_{pk(AIAG)}$ drops nearly `30%`, failing the plant target (`≥ 1.67`)"
       },
-      "explanationEn": "Inflated $\\sigma_{\\text{obs}}$ sits in the denominator of $C_{pk}$, shrinking measured capability by nearly `30%` so it fails the AIAG-style plant target (`≥ 1.67`) even though the machine is healthy."
+      "explanationEn": "Inflated $\\sigma_{\\text{obs}}$ sits in the denominator of $C_{pk(AIAG)}$, shrinking measured capability by nearly `30%` so it fails the AIAG-style plant target (`≥ 1.67`) even though the machine is healthy."
     },
     {
       "id": "M9-Q004",
@@ -897,7 +897,7 @@
       "question": "ความเสี่ยง **\"Producer's Risk ($\\alpha$)\"** เมื่อระบบวัดมีความแปรปรวนสูงคือข้อใด",
       "choices": {
         "A": "ปล่อยชิ้นงานเสียหลุดรอดไปหาลูกค้า (`False Accept`) เพราะค่าที่วัดเบี่ยงเข้าใน Spec",
-        "B": "ความแปรปรวนของเครื่องจักรลดลงผิดปกติจนค่า $C_{pk}$ ที่รายงานสูงเกินความจริง",
+        "B": "ความแปรปรวนของเครื่องจักรลดลงผิดปกติจนค่า $C_{pk(AIAG)}$ ที่รายงานสูงเกินความจริง",
         "C": "ต้องเพิ่มความถี่ในการสอบเทียบ Master Gage Block บ่อยกว่าแผนประจำปีที่กำหนดไว้",
         "D": "คัดของดีทิ้งเป็นของเสีย (`False Reject`) เพราะค่าที่วัดเพี้ยนออกนอกเกณฑ์"
       },
@@ -906,7 +906,7 @@
       "questionEn": "What is **\"Producer's Risk ($\\alpha$)\"** when a measurement system has high variation?",
       "choicesEn": {
         "A": "Letting defective parts escape to customers (`False Accept`) as readings shift in-spec",
-        "B": "Machine variation appears smaller, causing reported $C_{pk}$ to look higher than reality",
+        "B": "Machine variation appears smaller, causing reported $C_{pk(AIAG)}$ to look higher than reality",
         "C": "Requiring Master Gage Block calibration more frequently than the annual schedule",
         "D": "Rejecting good parts as defective (`False Reject`) due to measurement error"
       },
@@ -1286,7 +1286,7 @@
         "D": "ห้ามใช้ทั้งคัด Spec และทำ SPC เพราะค่า `ndc = 2` แปลว่าเกจมี Bias สูงเกินพิกัด"
       },
       "correct": "B",
-      "explanation": "กรณีนี้เจอบ่อยในกระบวนการที่ $C_{pk}$ สูงมาก (`> 2.0`): เกจพอใช้คัด Spec (Go/No-Go) ได้เพราะ `%Tolerance = 7%` แต่ไม่ไวพอสำหรับทำ SPC Control Chart เพราะกระบวนการจริงแกว่งแคบมากจนเกจกลบ (`%GRR = 42%`, `ndc = 2`)",
+      "explanation": "กรณีนี้เจอบ่อยในกระบวนการที่ $C_{pk(AIAG)}$ สูงมาก (`> 2.0`): เกจพอใช้คัด Spec (Go/No-Go) ได้เพราะ `%Tolerance = 7%` แต่ไม่ไวพอสำหรับทำ SPC Control Chart เพราะกระบวนการจริงแกว่งแคบมากจนเกจกลบ (`%GRR = 42%`, `ndc = 2`)",
       "questionEn": "If a Gage R&R report shows **`%Tolerance = 7%` (Pass!)**, but **`%GRR (%SV) = 42%` (Fail!)** and **`ndc = 2`**, what should the engineer conclude?",
       "choicesEn": {
         "A": "Excellent for SPC Control Charts since `%Tolerance` already passes below `10%`",
@@ -1294,7 +1294,7 @@
         "C": "Stop the line and quarantine all parts because true machine variation is excessive",
         "D": "Unusable for both Spec and SPC because `ndc = 2` indicates excessive gage Bias"
       },
-      "explanationEn": "Common in very high-$C_{pk}$ processes (`> 2.0`): the gage is adequate for Spec screening (`%Tolerance = 7%`), but not sensitive enough for SPC because true process variation is so tight that the gage masks it."
+      "explanationEn": "Common in very high-$C_{pk(AIAG)}$ processes (`> 2.0`): the gage is adequate for Spec screening (`%Tolerance = 7%`), but not sensitive enough for SPC because true process variation is so tight that the gage masks it."
     },
     {
       "id": "M9-Q024",
@@ -1472,7 +1472,7 @@
       "type": "MC",
       "question": "**Gage R&R** วัดเฉพาะด้าน **Precision (ความเกาะกลุ่ม)** เท่านั้น — หากต้องการตรวจด้าน **Accuracy (ความตรงเป้า)** ต้องตรวจตัวใดเพิ่ม",
       "choices": {
-        "A": "`Cp`, `Cpk` และ `Ppk` ของกระบวนการ",
+        "A": "`Cp`, `Cpk(AIAG)` และ `Cpk(JEDEC)` ของกระบวนการ",
         "B": "Bias, Linearity และ Stability",
         "C": "`EV`, `AV` และ `PV` ใน Gage R&R",
         "D": "`p`, `np` และ `u` บนกราฟ Attribute"
@@ -1481,7 +1481,7 @@
       "explanation": "ระบบวัดที่ดีต้องแม่นทั้ง Precision (Gage R&R) และ Accuracy (Bias, Linearity และ Stability)",
       "questionEn": "**Gage R&R** only measures **Precision** — which checks must be added to evaluate **Accuracy (on-target)**?",
       "choicesEn": {
-        "A": "Process `Cp`, `Cpk`, and `Ppk`",
+        "A": "Process `Cp`, `Cpk(AIAG)`, and `Cpk(JEDEC)`",
         "B": "Bias, Linearity, and Stability",
         "C": "Gage R&R `EV`, `AV`, and `PV`",
         "D": "Attribute `p`, `np`, and `u` charts"
@@ -1689,7 +1689,7 @@
       "question": "หากเกจวัดมี **Precision ดีเยี่ยม (`%GRR = 4%`)** แต่มี **Bias สูง (`+0.05 mm`)** ผลต่อการทำ SPC คือข้อใด",
       "choices": {
         "A": "กราฟ `R` Chart จะเกิดสัญญาณทะลุ `UCL_R` ถี่มากเพราะค่าพิสัยในกลุ่มกว้างขึ้น",
-        "B": "ค่า $C_p$ และ $C_{pk}$ ที่คำนวณได้จะพุ่งสูงขึ้นเท่ากันเพราะความเกาะกลุ่มของเกจดีมาก",
+        "B": "ค่า $C_p$ และ $C_{pk(AIAG)}$ ที่คำนวณได้จะพุ่งสูงขึ้นเท่ากันเพราะความเกาะกลุ่มของเกจดีมาก",
         "C": "กราฟ $\\bar{X}$ แสดงค่าเฉลี่ยเลื่อนจาก Target `+0.05 mm` จนปรับ Offset เครื่องผิด",
         "D": "ไม่มีผลกระทบต่อ Control Chart เพราะ Bias คงที่จะหักล้างกันเองเมื่อคำนวณค่าเฉลี่ย"
       },
@@ -1698,7 +1698,7 @@
       "questionEn": "If a gage has **excellent Precision (`%GRR = 4%`)** but **high Bias (`+0.05 mm`)**, how does it affect SPC?",
       "choicesEn": {
         "A": "The `R` Chart triggers frequent `UCL_R` alarms because subgroup ranges expand",
-        "B": "Both calculated $C_p$ and $C_{pk}$ increase equally because gage precision is tight",
+        "B": "Both calculated $C_p$ and $C_{pk(AIAG)}$ increase equally because gage precision is tight",
         "C": "The $\\bar{X}$ chart shifts `+0.05 mm` off Target, causing wrong machine Offsets",
         "D": "No effect on Control Charts because constant Bias cancels out in subgroup means"
       },
@@ -1762,7 +1762,7 @@
       "choices": {
         "A": "Discrimination → Stability → Bias / Linearity → Gage R&R แล้วเฝ้า Stability ต่อ",
         "B": "Gage R&R → Attribute Kappa → Bias / Linearity แล้วหยุดติดตามเมื่อผ่านครั้งแรก",
-        "C": "Bias / Linearity → Gage R&R → คำนวณ $C_{pk}$ โดยไม่ต้องตรวจ Stability ซ้ำ",
+        "C": "Bias / Linearity → Gage R&R → คำนวณ $C_{pk(AIAG)}$ โดยไม่ต้องตรวจ Stability ซ้ำ",
         "D": "Stability → Attribute Kappa → เปลี่ยนเส้น `UCL/LCL` ของกระบวนการทันที"
       },
       "correct": "A",
@@ -1771,7 +1771,7 @@
       "choicesEn": {
         "A": "Discrimination → Stability → Bias / Linearity → Gage R&R, then monitor Stability",
         "B": "Gage R&R → Attribute Kappa → Bias / Linearity, then stop monitoring once passed",
-        "C": "Bias / Linearity → Gage R&R → calculate $C_{pk}$ without checking Stability again",
+        "C": "Bias / Linearity → Gage R&R → calculate $C_{pk(AIAG)}$ without checking Stability again",
         "D": "Stability → Attribute Kappa → immediately recalculate process `UCL/LCL` limits"
       },
       "explanationEn": "Per AIAG MSA (pp.92, 102), verify Discrimination and demonstrate Stability first before evaluating Bias / Linearity and Gage R&R, then continue monitoring Stability."
@@ -1976,7 +1976,7 @@
       "type": "MC",
       "question": "สำหรับงานตรวจด้วยสายตา (**Attribute Inspection: Pass / Fail**) ตัวชี้วัดมาตรฐานที่ใช้วัดความสอดคล้องแทน `%GRR` คือค่าใด",
       "choices": {
-        "A": "$C_p$ และ $C_{pk}$",
+        "A": "$C_p$ และ $C_{pk(AIAG)}$",
         "B": "Kappa ($\\kappa$) และ %Agreement",
         "C": "`ndc` และ `%Tolerance`",
         "D": "Bias และ Linearity"
@@ -1985,7 +1985,7 @@
       "explanation": "Attribute MSA สำหรับงานตรวจแบบ Pass / Fail ใช้ค่า Kappa ($\\kappa$) และ %Agreement วัดความสอดคล้องในการตัดสินใจของผู้ตรวจแทน `%GRR`",
       "questionEn": "For visual inspection (**Attribute Inspection: Pass / Fail**), which standard metric measures agreement instead of `%GRR`?",
       "choicesEn": {
-        "A": "$C_p$ and $C_{pk}$",
+        "A": "$C_p$ and $C_{pk(AIAG)}$",
         "B": "Kappa ($\\kappa$) and %Agreement",
         "C": "`ndc` and `%Tolerance`",
         "D": "Bias and Linearity"
@@ -2121,20 +2121,20 @@
       "question": "ข้อใดคือ **\"Golden Rule\"** ของความสัมพันธ์ระหว่าง **MSA** กับ **SPC**",
       "choices": {
         "A": "ทำ Control Chart ให้เสถียรก่อนอย่างน้อย 6 เดือนแล้วจึงค่อยตรวจ MSA ปลายปี",
-        "B": "ใช้ MSA เฉพาะกับสายการผลิตที่มีค่า $C_{pk} < 1.33$ เท่านั้นเพื่อประหยัดเวลา",
+        "B": "ใช้ MSA เฉพาะกับสายการผลิตที่มีค่า $C_{pk(AIAG)} < 1.33$ เท่านั้นเพื่อประหยัดเวลา",
         "C": "No Valid SPC Without Valid MSA — ต้องมั่นใจระบบวัดผ่านเกณฑ์ก่อนเชื่อกราฟ",
         "D": "หากเกจผ่าน Calibration ประจำปีแล้วสามารถขึ้น SPC ได้ทันทีโดยไม่ต้องทำ MSA"
       },
       "correct": "C",
-      "explanation": "Golden Rule คือ No Valid SPC Without Valid MSA — ต้องมั่นใจว่าระบบวัดผ่านเกณฑ์ก่อนจึงจะเชื่อถือ Control Chart และ $C_{pk}$ ได้ ซึ่งเป็นรากฐานสำคัญก่อนเข้าสู่กรณีศึกษาจริงใน Module 10",
+      "explanation": "Golden Rule คือ No Valid SPC Without Valid MSA — ต้องมั่นใจว่าระบบวัดผ่านเกณฑ์ก่อนจึงจะเชื่อถือ Control Chart และ $C_{pk(AIAG)}$ ได้ ซึ่งเป็นรากฐานสำคัญก่อนเข้าสู่กรณีศึกษาจริงใน Module 10",
       "questionEn": "What is the **\"Golden Rule\"** for the relationship between **MSA** and **SPC**?",
       "choicesEn": {
         "A": "Stabilize Control Charts for at least 6 months first, then run MSA at year-end",
-        "B": "Apply MSA only to production lines with $C_{pk} < 1.33$ to save engineering time",
+        "B": "Apply MSA only to production lines with $C_{pk(AIAG)} < 1.33$ to save engineering time",
         "C": "No Valid SPC Without Valid MSA — verify the gage passes before trusting SPC",
         "D": "Once a gage passes annual Calibration, launch SPC immediately without MSA"
       },
-      "explanationEn": "The Golden Rule is No Valid SPC Without Valid MSA — verify the measurement system passes criteria before trusting Control Charts and $C_{pk}$, forming the foundation for Module 10."
+      "explanationEn": "The Golden Rule is No Valid SPC Without Valid MSA — verify the measurement system passes criteria before trusting Control Charts and $C_{pk(AIAG)}$, forming the foundation for Module 10."
     },
     {
       "id": "M9-Q059",
@@ -2174,7 +2174,7 @@
         "D": "เรียนรู้เฉพาะการคำนวณค่า Attribute Kappa สำหรับงานตรวจสอบด้วยสายตาเท่านั้น"
       },
       "correct": "B",
-      "explanation": "Module 10 ปิดท้ายหลักสูตรด้วยการบูรณาการ Module 1–9 ลงสนามวิเคราะห์ 4 กรณีศึกษาอุตสาหกรรมจริงมาตรฐาน AIAG (`Machining X̄-R + Cpk`, `Assembly I-MR`, `Defect p/u`, `PPAP Cpk Release`) ครบวงจร",
+      "explanation": "Module 10 ปิดท้ายหลักสูตรด้วยการบูรณาการ Module 1–9 ลงสนามวิเคราะห์ 4 กรณีศึกษาอุตสาหกรรมจริงมาตรฐาน AIAG (`Machining X̄-R + Cpk(AIAG)`, `Assembly I-MR`, `Defect p/u`, `PPAP Cpk(AIAG) Release`) ครบวงจร",
       "questionEn": "After completing **Module 9 (MSA)**, what will we do in the final step, **Module 10 (Industrial Case Study)**?",
       "choicesEn": {
         "A": "Review basic descriptive statistics formulas for mean and standard deviation again",
@@ -2182,7 +2182,7 @@
         "C": "Write laboratory calibration manuals and design new Master Gage Blocks from scratch",
         "D": "Focus solely on calculating Attribute Kappa scores for visual inspection lines"
       },
-      "explanationEn": "Module 10 integrates Modules 1–9 end-to-end across 4 AIAG-standard real industrial case studies (`Machining X̄-R + Cpk`, `Assembly I-MR`, `Defect p/u`, `PPAP Cpk Release`)."
+      "explanationEn": "Module 10 integrates Modules 1–9 end-to-end across 4 AIAG-standard real industrial case studies (`Machining X̄-R + Cpk(AIAG)`, `Assembly I-MR`, `Defect p/u`, `PPAP Cpk(AIAG) Release`)."
     }
   ],
   "workshops": {

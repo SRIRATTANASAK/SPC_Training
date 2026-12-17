@@ -1013,7 +1013,7 @@ export const AstM3018Bridge: React.FC<VisualProps> = ({ caption, step }) => (
         { title: '2. CI / ME', lines: [uiT('ช่วงความเชื่อมั่น')], tone: 'sky', step: 2 },
         { title: '3. Assumptions + Test', lines: ['H₀/H₁ · p-value'], tone: 'sky', step: 3 },
         { title: '4. Practical Action', lines: [uiT('เทียบสเปก แล้วลงมือ')], tone: 'amber', step: 4 },
-        { title: 'Module 4: Process Capability', lines: ['Cp · Cpk · Pp · Ppk'], tone: 'emerald', step: 5 },
+        { title: 'Module 4: Process Capability', lines: ['Cp · Cpk(AIAG) · Pp · Cpk(JEDEC)'], tone: 'emerald', step: 5 },
       ]}
     />
     </div>

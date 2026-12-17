@@ -6,7 +6,7 @@
   "lessons": [
     {
       "id": "M10-L1",
-      "title": "Case 1 — Machining Process (X̄-R Chart + Cp / Cpk)",
+      "title": "Case 1 — Machining Process (X̄-R Chart + Cp / Cpk(AIAG))",
       "screens": [
         "M10L1-S01",
         "M10L1-S02",
@@ -58,7 +58,7 @@
       "index": 1,
       "screenId": "M10L1-S01",
       "lessonId": "M10-L1",
-      "lessonTitle": "Case 1 — Machining Process (X̄-R Chart + Cp / Cpk)",
+      "lessonTitle": "Case 1 — Machining Process (X̄-R Chart + Cp / Cpk(AIAG))",
       "title": "Welcome to the Capstone: From Theory to 4 AIAG Industrial Cases",
       "markdown": "- **บทส่งท้ายหลักสูตร (`Module 1–9` Integration):** ตลอด 9 Modules ที่ผ่านมา คุณได้สะสมเครื่องมือครบชุดตั้งแต่ **Data & Probability (M1–2) → Hypothesis Testing (M3) → Capability (M4) → SPC Rules (M5) → Chart Selection (M6) → Shop-Floor Control Plan & LPA (M7) → OCAP & RCA (M8) → MSA (M9)**\n- **ภารกิจใน Module 10:** ลงสนามวิเคราะห์ **4 กรณีศึกษาอุตสาหกรรมมาตรฐาน AIAG** ด้วยชุดข้อมูล CSV จริง พร้อมตัดสินใจเชิงวิศวกรรมครบวงจร!",
       "interactiveIds": [],
@@ -81,7 +81,7 @@
       "index": 2,
       "screenId": "M10L1-S02",
       "lessonId": "M10-L1",
-      "lessonTitle": "Case 1 — Machining Process (X̄-R Chart + Cp / Cpk)",
+      "lessonTitle": "Case 1 — Machining Process (X̄-R Chart + Cp / Cpk(AIAG))",
       "title": "Case 1 Brief: CNC Shaft Turning (`30.000 ± 0.050 mm`)",
       "markdown": "- **โจทย์โรงงาน:** สายการกลึงเพลา CNC (`Shaft OD`) — Spec **`30.000 ± 0.050 mm`** (`LSL = 29.950`, `USL = 30.050`)\n- **ความพร้อม MSA:** ผ่าน Gage R&R ด้วยไมโครมิเตอร์ `0.001 mm` (`%GRR = 6.5% < 10%`, `ndc = 18`) *(ข้อกำหนดสมมติของโจทย์ — ไม่มีไฟล์ผล MSA ของ Case 1 ในชุดข้อมูล)*\n- **แผนสุ่มตัวอย่าง:** เก็บ `n = 5` ชิ้นต่อเนื่องทุก 30 นาที (`20 Subgroups = 100 ชิ้น`) → ใช้ **`X̄-R` Chart** ([data/case1_machining_xbar_r.csv](../../data/case1_machining_xbar_r.csv))",
       "interactiveIds": [],
@@ -104,9 +104,9 @@
       "index": 3,
       "screenId": "M10L1-S03",
       "lessonId": "M10-L1",
-      "lessonTitle": "Case 1 — Machining Process (X̄-R Chart + Cp / Cpk)",
+      "lessonTitle": "Case 1 — Machining Process (X̄-R Chart + Cp / Cpk(AIAG))",
       "title": "Case 1 Analysis: Baseline Limits, Tool Wear Drift & Capability",
-      "markdown": "- **Phase I Baseline (`SG-01..15`):**\n  - $\\bar{\\bar{X}} = 30.0000\\text{ mm}$, $\\bar{R} = 0.0048\\text{ mm}$\n  - `UCL_X` $= 30.0000 + 0.577(0.0048) = \\mathbf{30.0028\\text{ mm}}$ | `LCL_X` $= \\mathbf{29.9972\\text{ mm}}$\n  - `UCL_R` $= 2.114(0.0048) = \\mathbf{0.0101\\text{ mm}}$ | `LCL_R = 0`\n  - **Capability ช่วงเสถียร:** $\\hat{\\sigma}_{\\text{within}} = 0.0048 / 2.326 = 0.00206\\text{ mm}$ → **`Cp = 8.08`, `Cpk = 8.08`**!\n- **สิ่งที่เกิดขึ้นใน `SG-16..20`:** `R` Chart ยังนิ่งอยู่ในเส้นควบคุม แต่ `X̄` ไหลขึ้นต่อเนื่อง (**Tool Wear Drift**) จนทะลุ `UCL_X` ตั้งแต่ `SG-16..20` (`30.0040 → 30.0150 mm`)!",
+      "markdown": "- **Phase I Baseline (`SG-01..15`):**\n  - $\\bar{\\bar{X}} = 30.0000\\text{ mm}$, $\\bar{R} = 0.0048\\text{ mm}$\n  - `UCL_X` $= 30.0000 + 0.577(0.0048) = \\mathbf{30.0028\\text{ mm}}$ | `LCL_X` $= \\mathbf{29.9972\\text{ mm}}$\n  - `UCL_R` $= 2.114(0.0048) = \\mathbf{0.0101\\text{ mm}}$ | `LCL_R = 0`\n  - **Capability ช่วงเสถียร:** $\\hat{\\sigma}_{\\text{within}} = 0.0048 / 2.326 = 0.00206\\text{ mm}$ → **`Cp = 8.08`, `Cpk(AIAG) = 8.08`**!\n- **สิ่งที่เกิดขึ้นใน `SG-16..20`:** `R` Chart ยังนิ่งอยู่ในเส้นควบคุม แต่ `X̄` ไหลขึ้นต่อเนื่อง (**Tool Wear Drift**) จนทะลุ `UCL_X` ตั้งแต่ `SG-16..20` (`30.0040 → 30.0150 mm`)!",
       "interactiveIds": [],
       "assetIds": [
         "AST-M10-003"
@@ -115,19 +115,19 @@
         "audioId": "AUD-M10L1-S03",
         "audioFile": "/audio/module-10/AUD-M10L1-S03.mp3",
         "duration": "21 sec",
-        "displayScriptTh": "จากช่วงเสถียร `SG-01` ถึง `15` ได้ `UCL_X = 30.0028` และ `Cpk = 8.08` แต่พอถึง `SG-16` ถึง `20` แม้ `R` Chart จะยังนิ่ง แต่ `X̄` ไหลขึ้นต่อเนื่องจาก มีดกลึงสึกหรอ จนทะลุ `UCL_X` ชัดเจน",
-        "ttsCleanTh": "จากช่วงเสถียร เอสจี ศูนย์หนึ่ง ถึง สิบห้า ได้ ยูซีแอล เอ็กซ์ สามสิบจุดศูนย์ศูนย์สองแปด และ ซีพีเค แปดจุดศูนย์แปด แต่พอถึง เอสจี สิบหก ถึง ยี่สิบ แม้ อาร์ ชาร์ท จะยังนิ่ง แต่ เอ็กซ์บาร์ ไหลขึ้นต่อเนื่องจาก มีดกลึงสึกหรอ จนทะลุ ยูซีแอล เอ็กซ์ ชัดเจน",
-        "enReference": "From the stable baseline subgroups one through fifteen, UCL X is thirty point zero zero two eight and Cpk is eight point zero eight. In subgroups sixteen through twenty, even though the R chart stays steady, X-bar drifts steadily upward due to progressive tool wear until it clearly breaks above UCL X."
+        "displayScriptTh": "จากช่วงเสถียร `SG-01` ถึง `15` ได้ `UCL_X = 30.0028` และ `Cpk(AIAG) = 8.08` แต่พอถึง `SG-16` ถึง `20` แม้ `R` Chart จะยังนิ่ง แต่ `X̄` ไหลขึ้นต่อเนื่องจาก มีดกลึงสึกหรอ จนทะลุ `UCL_X` ชัดเจน",
+        "ttsCleanTh": "จากช่วงเสถียร เอสจี ศูนย์หนึ่ง ถึง สิบห้า ได้ ยูซีแอล เอ็กซ์ สามสิบจุดศูนย์ศูนย์สองแปด และ ซีพีเค เอไอเอจี แปดจุดศูนย์แปด แต่พอถึง เอสจี สิบหก ถึง ยี่สิบ แม้ อาร์ ชาร์ท จะยังนิ่ง แต่ เอ็กซ์บาร์ ไหลขึ้นต่อเนื่องจาก มีดกลึงสึกหรอ จนทะลุ ยูซีแอล เอ็กซ์ ชัดเจน",
+        "enReference": "From the stable baseline subgroups one through fifteen, UCL X is thirty point zero zero two eight and Cpk(AIAG) is eight point zero eight. In subgroups sixteen through twenty, even though the R chart stays steady, X-bar drifts steadily upward due to progressive tool wear until it clearly breaks above UCL X."
       },
       "prevScreenId": "M10L1-S02",
       "nextScreenId": "M10L1-S04",
-      "markdownEn": "- **Phase I Baseline (`SG-01..15`):**\n  - $\\bar{\\bar{X}} = 30.0000\\text{ mm}$, $\\bar{R} = 0.0048\\text{ mm}$\n  - `UCL_X` $= 30.0000 + 0.577(0.0048) = \\mathbf{30.0028\\text{ mm}}$ | `LCL_X` $= \\mathbf{29.9972\\text{ mm}}$\n  - `UCL_R` $= 2.114(0.0048) = \\mathbf{0.0101\\text{ mm}}$ | `LCL_R = 0`\n  - **Stable-period Capability:** $\\hat{\\sigma}_{\\text{within}} = 0.0048 / 2.326 = 0.00206\\text{ mm}$ → **`Cp = 8.08`, `Cpk = 8.08`**!\n- **What Happens in `SG-16..20`:** The `R` Chart stays stable inside control limits, while `X̄` drifts steadily upward (**Tool Wear Drift**) and breaks above `UCL_X` across `SG-16..20` (`30.0040 → 30.0150 mm`)!"
+      "markdownEn": "- **Phase I Baseline (`SG-01..15`):**\n  - $\\bar{\\bar{X}} = 30.0000\\text{ mm}$, $\\bar{R} = 0.0048\\text{ mm}$\n  - `UCL_X` $= 30.0000 + 0.577(0.0048) = \\mathbf{30.0028\\text{ mm}}$ | `LCL_X` $= \\mathbf{29.9972\\text{ mm}}$\n  - `UCL_R` $= 2.114(0.0048) = \\mathbf{0.0101\\text{ mm}}$ | `LCL_R = 0`\n  - **Stable-period Capability:** $\\hat{\\sigma}_{\\text{within}} = 0.0048 / 2.326 = 0.00206\\text{ mm}$ → **`Cp = 8.08`, `Cpk(AIAG) = 8.08`**!\n- **What Happens in `SG-16..20`:** The `R` Chart stays stable inside control limits, while `X̄` drifts steadily upward (**Tool Wear Drift**) and breaks above `UCL_X` across `SG-16..20` (`30.0040 → 30.0150 mm`)!"
     },
     {
       "index": 4,
       "screenId": "M10L1-S04",
       "lessonId": "M10-L1",
-      "lessonTitle": "Case 1 — Machining Process (X̄-R Chart + Cp / Cpk)",
+      "lessonTitle": "Case 1 — Machining Process (X̄-R Chart + Cp / Cpk(AIAG))",
       "title": "Case 1 OCAP & Tool-Life Preventive Action",
       "markdown": "- **การตัดสินใจเชิงวิศวกรรม:**\n  - แม้ค่าที่ `30.0150 mm` ยังไม่หลุด `USL (30.050)` แต่ `X̄` **หลุด `UCL_X` แล้ว!** → ต้องปฏิบัติตาม **OCAP** เปลี่ยนเม็ดมีดกลึง (`Tool Insert`), ลง **Event Log**, และตั้งรอบเปลี่ยนมีดเชิงป้องกัน (`Tool Life Counter`) ก่อนถึง Subgroup ที่ 16!",
       "interactiveIds": [],
@@ -150,9 +150,9 @@
       "index": 5,
       "screenId": "M10L1-S05",
       "lessonId": "M10-L1",
-      "lessonTitle": "Case 1 — Machining Process (X̄-R Chart + Cp / Cpk)",
-      "title": "Interactive Case 1 Dashboard (`X̄-R + Cpk`)",
-      "markdown": "- โหลดข้อมูล `case1_machining_xbar_r.csv` → ตรวจจุด OOC บน `X̄-R` Chart, เช็ก `Cp/Cpk`, และเลือก OCAP Action ที่ถูกต้อง (`+15 pts`)",
+      "lessonTitle": "Case 1 — Machining Process (X̄-R Chart + Cp / Cpk(AIAG))",
+      "title": "Interactive Case 1 Dashboard (`X̄-R + Cpk(AIAG)`)",
+      "markdown": "- โหลดข้อมูล `case1_machining_xbar_r.csv` → ตรวจจุด OOC บน `X̄-R` Chart, เช็ก `Cp/Cpk(AIAG)`, และเลือก OCAP Action ที่ถูกต้อง (`+15 pts`)",
       "interactiveIds": [
         "INT-M10-L1-01"
       ],
@@ -167,13 +167,13 @@
       },
       "prevScreenId": "M10L1-S04",
       "nextScreenId": "M10L1-S06",
-      "markdownEn": "- Load `case1_machining_xbar_r.csv` → inspect OOC points on the `X̄-R` Chart, check `Cp/Cpk`, and choose the right OCAP Action (`+15 pts`)"
+      "markdownEn": "- Load `case1_machining_xbar_r.csv` → pinpoint OOC points on the `X̄-R` Chart, check `Cp/Cpk(AIAG)`, and choose the right OCAP Action (`+15 pts`)"
     },
     {
       "index": 6,
       "screenId": "M10L1-S06",
       "lessonId": "M10-L1",
-      "lessonTitle": "Case 1 — Machining Process (X̄-R Chart + Cp / Cpk)",
+      "lessonTitle": "Case 1 — Machining Process (X̄-R Chart + Cp / Cpk(AIAG))",
       "title": "Lesson 1 Knowledge Check (`KC-M10-L1`)",
       "markdown": "- ทบทวน 2 ข้อ (`M10-Q001`, `M10-Q008`)",
       "interactiveIds": [],
@@ -444,8 +444,8 @@
       "screenId": "M10L4-S02",
       "lessonId": "M10-L4",
       "lessonTitle": "Case 4 — PPAP Process Release Study & Graduation",
-      "title": "Checking the 3 Prerequisite Gates Before Releasing `Cpk`",
-      "markdown": "- ก่อนคำนวณ $C_{pk}$ และตัดสินผล ต้องผ่าน **3 ด่านบังคับ**:\n  1. **MSA Gate:** `%GRR < 10%` (ผ่านตามรายงาน MSA แยก — ไม่มีไฟล์ผล MSA ในชุดข้อมูลของ Case 4)\n  2. **Stability Gate:** พล็อต `X̄-R` Chart ทั้ง `20` กลุ่มต้อง **`0` OOC** (ผ่าน!)\n  3. **Normality Gate:** ข้อมูล `100` ชิ้นแจกแจงใกล้ปกติ (Skew ≈ −0.13, Kurtosis ≈ 0.25) — *ยังไม่มีการทดสอบ normality ในชุดข้อมูล*",
+      "title": "Checking the 3 Prerequisite Gates Before Releasing `Cpk(AIAG)`",
+      "markdown": "- ก่อนคำนวณ $C_{pk(AIAG)}$ และตัดสินผล ต้องผ่าน **3 ด่านบังคับ**:\n  1. **MSA Gate:** `%GRR < 10%` (ผ่านตามรายงาน MSA แยก — ไม่มีไฟล์ผล MSA ในชุดข้อมูลของ Case 4)\n  2. **Stability Gate:** พล็อต `X̄-R` Chart ทั้ง `20` กลุ่มต้อง **`0` OOC** (ผ่าน!)\n  3. **Normality Gate:** ข้อมูล `100` ชิ้นแจกแจงใกล้ปกติ (Skew ≈ −0.13, Kurtosis ≈ 0.25) — *ยังไม่มีการทดสอบ normality ในชุดข้อมูล*",
       "interactiveIds": [],
       "assetIds": [
         "AST-M10-012"
@@ -454,21 +454,21 @@
         "audioId": "AUD-M10L4-S02",
         "audioFile": "/audio/module-10/AUD-M10L4-S02.mp3",
         "duration": "12 sec",
-        "displayScriptTh": "ก่อนคำนวณ `Cpk` ส่งลูกค้า ต้องผ่าน 3 ด่านบังคับก่อน หนึ่ง MSA `< 10%` ตามรายงาน MSA แยก สอง Stability ต้อง `0` OOC ซึ่งผ่านแล้ว และสาม ข้อมูลต้องแจกแจงใกล้ปกติ ซึ่งดูจากความเบ้และความโด่งแล้วใกล้เคียง แต่ยังไม่ได้ทดสอบ Normality อย่างเป็นทางการ",
-        "ttsCleanTh": "ก่อนคำนวณ ซีพีเค ส่งลูกค้า ต้องผ่าน สาม ด่านบังคับก่อน หนึ่ง เอ็มเอสเอ น้อยกว่า สิบ เปอร์เซ็นต์ ตามรายงาน เอ็มเอสเอ แยก สอง สเตบิลิตี้ ต้อง ศูนย์ โอโอซี ซึ่งผ่านแล้ว และสาม ข้อมูลต้องแจกแจงใกล้ปะกะติ ซึ่งดูจากความเบ้และความโด่งแล้วใกล้เคียง แต่ยังไม่ได้ทดสอบ นอร์มอลลิตี้ อย่างเป็นทางการ",
-        "enReference": "Before calculating Cpk for the customer, pass three mandatory gates first. One, MSA under ten percent, per the separate MSA report. Two, stability with zero out-of-control points, which has passed. And three, the data must be close to normal, which looks close judging from skewness and kurtosis, though no formal normality test has been run."
+        "displayScriptTh": "ก่อนคำนวณ `Cpk(AIAG)` ส่งลูกค้า ต้องผ่าน 3 ด่านบังคับก่อน หนึ่ง MSA `< 10%` ตามรายงาน MSA แยก สอง Stability ต้อง `0` OOC ซึ่งผ่านแล้ว และสาม ข้อมูลต้องแจกแจงใกล้ปกติ ซึ่งดูจากความเบ้และความโด่งแล้วใกล้เคียง แต่ยังไม่ได้ทดสอบ Normality อย่างเป็นทางการ",
+        "ttsCleanTh": "ก่อนคำนวณ ซีพีเค เอไอเอจี ส่งลูกค้า ต้องผ่าน สาม ด่านบังคับก่อน หนึ่ง เอ็มเอสเอ น้อยกว่า สิบ เปอร์เซ็นต์ ตามรายงาน เอ็มเอสเอ แยก สอง สเตบิลิตี้ ต้อง ศูนย์ โอโอซี ซึ่งผ่านแล้ว และสาม ข้อมูลต้องแจกแจงใกล้ปะกะติ ซึ่งดูจากความเบ้และความโด่งแล้วใกล้เคียง แต่ยังไม่ได้ทดสอบ นอร์มอลลิตี้ อย่างเป็นทางการ",
+        "enReference": "Before calculating Cpk(AIAG) for the customer, pass three mandatory gates first. One, MSA under ten percent, per the separate MSA report. Two, stability with zero out-of-control points, which has passed. And three, the data must be close to normal, which looks close judging from skewness and kurtosis, though no formal normality test has been run."
       },
       "prevScreenId": "M10L4-S01",
       "nextScreenId": "M10L4-S03",
-      "markdownEn": "- Before calculating $C_{pk}$ and making a release decision, **3 mandatory gates** must pass:\n  1. **MSA Gate:** `%GRR < 10%` (passed per separate MSA report — no MSA report file in Case 4 dataset)\n  2. **Stability Gate:** All `20` subgroups on the `X̄-R` Chart must have **`0` OOC** (Pass!)\n  3. **Normality Gate:** The `100` parts are approximately normal (Skew ≈ −0.13, Kurtosis ≈ 0.25) — *no formal normality test included in dataset*"
+      "markdownEn": "- Before calculating $C_{pk(AIAG)}$ and making a release decision, **3 mandatory gates** must pass:\n  1. **MSA Gate:** `%GRR < 10%` (passed per separate MSA report — no MSA report file in Case 4 dataset)\n  2. **Stability Gate:** All `20` subgroups on the `X̄-R` Chart must have **`0` OOC** (Pass!)\n  3. **Normality Gate:** The `100` parts are approximately normal (Skew ≈ −0.13, Kurtosis ≈ 0.25) — *no formal normality test included in dataset*"
     },
     {
       "index": 19,
       "screenId": "M10L4-S03",
       "lessonId": "M10-L4",
       "lessonTitle": "Case 4 — PPAP Process Release Study & Graduation",
-      "title": "Case 4 Calculation & Release Decision (`Cpk = 2.44`)",
-      "markdown": "- **ผลคำนวณจาก `100` ชิ้น:**\n  - $\\bar{X} = \\mathbf{50.0019\\text{ mm}}$, $\\bar{R} = \\mathbf{0.031125\\text{ mm}}$, $\\hat{\\sigma}_{\\text{within}} = \\bar{R}/2.326 = \\mathbf{0.01338\\text{ mm}}$\n  - $C_{pu} = \\frac{50.100 - 50.0019}{3 \\times 0.01338} = 2.44$, $\\quad C_{pl} = \\frac{50.0019 - 49.900}{3 \\times 0.01338} = 2.54$\n  - ตัดสินด้วย **เกณฑ์โรงงาน: AIAG $\\ge 1.67$**: **$C_{pk} = \\mathbf{2.44} \\ge 1.67$** → **ผ่านเงื่อนไข Cpk** และเมื่อผ่าน Gate 1–3 แล้ว จึงเสนอขออนุมัติ PPAP Release · เมื่อได้รับอนุมัติจึงผลิตจริง และติดตาม $C_{pk}$ ตามเกณฑ์เดียวกันตาม Control Plan\n  - ข้อมูลประกอบ (ไม่ใช้ตัดสินงานยานยนต์): เมื่อคำนวณด้วย SD ของข้อมูลทั้งชุด (`0.01322 mm`) ซึ่งรวมความแปรปรวนภายในกลุ่มและระหว่างกลุ่ม ได้ `2.47` ใกล้เคียงกับ $C_{pk} = 2.44$",
+      "title": "Case 4 Calculation & Release Decision (`Cpk(AIAG) = 2.44`)",
+      "markdown": "- **ผลคำนวณจาก `100` ชิ้น:**\n  - $\\bar{X} = \\mathbf{50.0019\\text{ mm}}$, $\\bar{R} = \\mathbf{0.031125\\text{ mm}}$, $\\hat{\\sigma}_{\\text{within}} = \\bar{R}/2.326 = \\mathbf{0.01338\\text{ mm}}$\n  - $C_{pu} = \\frac{50.100 - 50.0019}{3 \\times 0.01338} = 2.44$, $\\quad C_{pl} = \\frac{50.0019 - 49.900}{3 \\times 0.01338} = 2.54$\n  - ตัดสินด้วย **เกณฑ์โรงงาน: AIAG $\\ge 1.67$**: **$C_{pk(AIAG)} = \\mathbf{2.44} \\ge 1.67$** → **ผ่านเงื่อนไข Cpk(AIAG)** และเมื่อผ่าน Gate 1–3 แล้ว จึงเสนอขออนุมัติ PPAP Release · เมื่อได้รับอนุมัติจึงผลิตจริง และติดตาม $C_{pk(AIAG)}$ ตามเกณฑ์เดียวกันตาม Control Plan\n  - ข้อมูลประกอบ (ไม่ใช้ตัดสินงานยานยนต์): เมื่อคำนวณด้วย SD ของข้อมูลทั้งชุด (`0.01322 mm`) ซึ่งรวมความแปรปรวนภายในกลุ่มและระหว่างกลุ่ม ได้ `2.47` ใกล้เคียงกับ $C_{pk(AIAG)} = 2.44$",
       "interactiveIds": [],
       "assetIds": [
         "AST-M10-013"
@@ -477,13 +477,13 @@
         "audioId": "AUD-M10L4-S03",
         "audioFile": "/audio/module-10/AUD-M10L4-S03.mp3",
         "duration": "27 sec",
-        "displayScriptTh": "จากข้อมูล 100 ชิ้น ได้ค่าเฉลี่ย `50.0019 mm`, ซิกม่าภายในกลุ่ม `0.01338` ฝั่งบนได้ `Cpu = 2.44` ฝั่งล่างได้ `Cpl = 2.54` เราใช้ค่าที่ต่ำกว่า คำนวณได้ `Cpk = 2.44` ผ่านเกณฑ์งานยานยนต์ที่ `1.67` ขึ้นไป → เสนอขออนุมัติ PPAP Release ได้",
-        "ttsCleanTh": "จากข้อมูล หนึ่งร้อย ชิ้น ได้ค่าเฉลี่ย ห้าสิบจุดศูนย์ศูนย์หนึ่งเก้า มิลลิเมตร ซิกม่า ภายในกลุ่ม ศูนย์จุดศูนย์หนึ่งสามสามแปด ฝั่งบนได้ ซีพียู สองจุดสี่สี่ ฝั่งล่างได้ ซีพีแอล สองจุดห้าสี่ เราใช้ค่าที่ต่ำกว่า คำนวณได้ ซีพีเค เท่ากับ สองจุดสี่สี่ ผ่านเกณฑ์งานยานยนต์ที่ หนึ่งจุดหกเจ็ด ขึ้นไป จึงเสนอขออนุมัติ พีแพป รีลีส ได้",
-        "enReference": "From one hundred parts, the mean is fifty point zero zero one nine millimeters and the within-subgroup sigma is zero point zero one three three eight. The upper side gives Cpu equals two point four four and the lower side gives Cpl equals two point five four. Taking the lower value, Cpk equals two point four four, meeting the automotive target of at least one point six seven, so the study can be submitted for PPAP Release approval."
+        "displayScriptTh": "จากข้อมูล 100 ชิ้น ได้ค่าเฉลี่ย `50.0019 mm`, ซิกม่าภายในกลุ่ม `0.01338` ฝั่งบนได้ `Cpu = 2.44` ฝั่งล่างได้ `Cpl = 2.54` เราใช้ค่าที่ต่ำกว่า คำนวณได้ `Cpk(AIAG) = 2.44` ผ่านเกณฑ์งานยานยนต์ที่ `1.67` ขึ้นไป → เสนอขออนุมัติ PPAP Release ได้",
+        "ttsCleanTh": "จากข้อมูล หนึ่งร้อย ชิ้น ได้ค่าเฉลี่ย ห้าสิบจุดศูนย์ศูนย์หนึ่งเก้า มิลลิเมตร ซิกม่า ภายในกลุ่ม ศูนย์จุดศูนย์หนึ่งสามสามแปด ฝั่งบนได้ ซีพียู สองจุดสี่สี่ ฝั่งล่างได้ ซีพีแอล สองจุดห้าสี่ เราใช้ค่าที่ต่ำกว่า คำนวณได้ ซีพีเค เอไอเอจี เท่ากับ สองจุดสี่สี่ ผ่านเกณฑ์งานยานยนต์ที่ หนึ่งจุดหกเจ็ด ขึ้นไป จึงเสนอขออนุมัติ พีแพป รีลีส ได้",
+        "enReference": "From one hundred parts, the mean is fifty point zero zero one nine millimeters and the within-subgroup sigma is zero point zero one three three eight. The upper side gives Cpu equals two point four four and the lower side gives Cpl equals two point five four. Taking the lower value, Cpk(AIAG) equals two point four four, meeting the automotive target of at least one point six seven, so the study can be submitted for PPAP Release approval."
       },
       "prevScreenId": "M10L4-S02",
       "nextScreenId": "M10L4-S04",
-      "markdownEn": "- **Calculations from `100` Parts:**\n  - $\\bar{X} = \\mathbf{50.0019\\text{ mm}}$, $\\bar{R} = \\mathbf{0.031125\\text{ mm}}$, $\\hat{\\sigma}_{\\text{within}} = \\bar{R}/2.326 = \\mathbf{0.01338\\text{ mm}}$\n  - $C_{pu} = \\frac{50.100 - 50.0019}{3 \\times 0.01338} = 2.44$, $\\quad C_{pl} = \\frac{50.0019 - 49.900}{3 \\times 0.01338} = 2.54$\n  - Evaluated against **Plant Target: AIAG $\\ge 1.67$**: **$C_{pk} = \\mathbf{2.44} \\ge 1.67$** → **passes Cpk criterion**, and after passing Gates 1–3, submit for PPAP Release approval · once approved, start production and monitor $C_{pk}$ against the same target per Control Plan\n  - Reference note (not used for automotive release): using overall dataset SD (`0.01322 mm`), which combines within- and between-subgroup variation, gives `2.47`, close to $C_{pk} = 2.44$"
+      "markdownEn": "- **Calculations from `100` Parts:**\n  - $\\bar{X} = \\mathbf{50.0019\\text{ mm}}$, $\\bar{R} = \\mathbf{0.031125\\text{ mm}}$, $\\hat{\\sigma}_{\\text{within}} = \\bar{R}/2.326 = \\mathbf{0.01338\\text{ mm}}$\n  - $C_{pu} = \\frac{50.100 - 50.0019}{3 \\times 0.01338} = 2.44$, $\\quad C_{pl} = \\frac{50.0019 - 49.900}{3 \\times 0.01338} = 2.54$\n  - Evaluated against **Plant Target: AIAG $\\ge 1.67$**: **$C_{pk(AIAG)} = \\mathbf{2.44} \\ge 1.67$** → **passes Cpk(AIAG) criterion**, and after passing Gates 1–3, submit for PPAP Release approval · once approved, start production and monitor $C_{pk(AIAG)}$ against the same target per Control Plan\n  - Reference note (not used for automotive release): using overall dataset SD (`0.01322 mm`), which combines within- and between-subgroup variation, gives `2.47`, close to $C_{pk(AIAG)} = 2.44$"
     },
     {
       "index": 20,
@@ -491,7 +491,7 @@
       "lessonId": "M10-L4",
       "lessonTitle": "Case 4 — PPAP Process Release Study & Graduation",
       "title": "Interactive Capstone Case 4 Dashboard (`PPAP Release`)",
-      "markdown": "- โหลดข้อมูล `case4_ppap_release_ppk.csv` → ตรวจ 3 Gates, ยืนยัน `Cpk = 2.44`, และกดส่งขออนุมัติ **PPAP Release** (`+15 pts`)",
+      "markdown": "- โหลดข้อมูล `case4_ppap_release_ppk.csv` → ตรวจ 3 Gates, ยืนยัน `Cpk(AIAG) = 2.44`, และกดส่งขออนุมัติ **PPAP Release** (`+15 pts`)",
       "interactiveIds": [
         "INT-M10-L4-01"
       ],
@@ -506,7 +506,7 @@
       },
       "prevScreenId": "M10L4-S03",
       "nextScreenId": "M10L4-S05",
-      "markdownEn": "- Load `case4_ppap_release_ppk.csv` → verify all 3 Gates, confirm `Cpk = 2.44`, and submit for **PPAP Release** approval (`+15 pts`)"
+      "markdownEn": "- Load `case4_ppap_release_ppk.csv` → verify all 3 Gates, confirm `Cpk(AIAG) = 2.44`, and submit for **PPAP Release** approval (`+15 pts`)"
     },
     {
       "index": 21,
@@ -567,9 +567,9 @@
         "audioId": "AUD-M10L4-S07",
         "audioFile": "/audio/module-10/AUD-M10L4-S07.mp3",
         "duration": "7 sec",
-        "displayScriptTh": "ทบทวน 4 Cases: X̄-R, I-MR, p กับ u และ Cpk ก่อนสอบจริง",
-        "ttsCleanTh": "ทบทวนสี่เคส เอ็กซ์บาร์ อาร์, ไอ เอ็มอาร์, พี กับ ยู และ ซีพีเค ก่อนสอบจริง",
-        "enReference": "Before the final exam, review four cases: X-bar R, I-MR, p and u, and Cpk."
+        "displayScriptTh": "ทบทวน 4 Cases: X̄-R, I-MR, p กับ u และ Cpk(AIAG) ก่อนสอบจริง",
+        "ttsCleanTh": "ทบทวนสี่เคส เอ็กซ์บาร์ อาร์, ไอ เอ็มอาร์, พี กับ ยู และ ซีพีเค เอไอเอจี ก่อนสอบจริง",
+        "enReference": "Before the final exam, review four cases: X-bar R, I-MR, p and u, and Cpk(AIAG)."
       },
       "prevScreenId": "M10L4-S06",
       "nextScreenId": "M10L4-S08",
@@ -610,19 +610,19 @@
       "choices": {
         "A": "เพื่อยืนยันว่าเครื่องกลึงมีความเร็วรอบ Spindle คงที่ตลอดกะผลิต",
         "B": "เพื่อใช้ค่าความละเอียดของไมโครมิเตอร์มากำหนดขอบสเปก Drawing ใหม่",
-        "C": "เพื่อให้มั่นใจว่าระบบวัดไม่บิดเบือน Control Limits และค่า `Cpk`",
+        "C": "เพื่อให้มั่นใจว่าระบบวัดไม่บิดเบือน Control Limits และค่า `Cpk(AIAG)`",
         "D": "เพื่อลดจำนวนชิ้นงานในแต่ละ Subgroup จาก 5 ชิ้นให้เหลือ 1 ชิ้น"
       },
       "correct": "C",
-      "explanation": "กฎทอง MSA Before SPC จาก Module 9: ต้องมั่นใจว่าความแปรปรวนจากระบบวัดไม่ปะปนจนบิดเบือน Control Limits และค่า `Cpk`",
+      "explanation": "กฎทอง MSA Before SPC จาก Module 9: ต้องมั่นใจว่าความแปรปรวนจากระบบวัดไม่ปะปนจนบิดเบือน Control Limits และค่า `Cpk(AIAG)`",
       "questionEn": "In **Case 1 (CNC Shaft Turning)**, why must we verify **`%GRR = 6.5% < 10%`** before collecting `X̄-R` Chart data?",
       "choicesEn": {
         "A": "To confirm that the CNC lathe spindle speed stays constant across the shift",
         "B": "To use micrometer resolution to redefine the engineering drawing Spec limits",
-        "C": "To ensure measurement variation does not distort Control Limits and `Cpk`",
+        "C": "To ensure measurement variation does not distort Control Limits and `Cpk(AIAG)`",
         "D": "To reduce the required subgroup sample size from 5 parts down to 1 part"
       },
-      "explanationEn": "Golden rule from Module 9 (MSA Before SPC): measurement system variation must not contaminate and distort Control Limits or `Cpk`."
+      "explanationEn": "Golden rule from Module 9 (MSA Before SPC): measurement system variation must not contaminate and distort Control Limits or `Cpk(AIAG)`."
     },
     {
       "id": "M10-Q002",
@@ -774,7 +774,7 @@
       "bloom": "Remember",
       "difficulty": "Easy",
       "type": "TF",
-      "question": "ใน **Case 1** ค่า `Cp = 8.08` และ `Cpk = 8.08` ช่วง `SG-01..15` เท่ากันเพราะค่าเฉลี่ย $\\bar{\\bar{X}} = 30.0000$ อยู่ตรงกลาง Target พอดี",
+      "question": "ใน **Case 1** ค่า `Cp = 8.08` และ `Cpk(AIAG) = 8.08` ช่วง `SG-01..15` เท่ากันเพราะค่าเฉลี่ย $\\bar{\\bar{X}} = 30.0000$ อยู่ตรงกลาง Target พอดี",
       "choices": {
         "A": "ถูก (True)",
         "B": "ผิด (False)",
@@ -782,15 +782,15 @@
         "D": "-"
       },
       "correct": "A",
-      "explanation": "เมื่อ Process Centered, $C_{pk} = C_p$",
-      "questionEn": "In **Case 1**, `Cp = 8.08` and `Cpk = 8.08` during `SG-01..15` are equal because $\\bar{\\bar{X}} = 30.0000$ is centered right on Target.",
+      "explanation": "เมื่อ Process Centered, $C_{pk(AIAG)} = C_p$",
+      "questionEn": "In **Case 1**, `Cp = 8.08` and `Cpk(AIAG) = 8.08` during `SG-01..15` are equal because $\\bar{\\bar{X}} = 30.0000$ is centered right on Target.",
       "choicesEn": {
         "A": "True",
         "B": "False",
         "C": "-",
         "D": "-"
       },
-      "explanationEn": "When a process is centered, $C_{pk} = C_p$."
+      "explanationEn": "When a process is centered, $C_{pk(AIAG)} = C_p$."
     },
     {
       "id": "M10-Q009",
@@ -825,7 +825,7 @@
       "question": "หากใน **Case 1** พนักงานเก็บตัวอย่างแบบกระจายชั่วโมงละ 1 ชิ้น (`08:10, 08:25, 08:40...`) แทนการหยิบ 5 ชิ้นติดกัน จะเกิดผลเสียใด",
       "choices": {
         "A": "เส้น `UCL_X/LCL_X` จะแคบลงผิดปกติจนเกิดสัญญาณเตือนเท็จตลอดทั้งกะ",
-        "B": "ค่า `Cpk` ที่คำนวณได้จะสูงเกินจริงเพราะความแปรปรวนภายในกลุ่มลดลง",
+        "B": "ค่า `Cpk(AIAG)` ที่คำนวณได้จะสูงเกินจริงเพราะความแปรปรวนภายในกลุ่มลดลง",
         "C": "Tool Wear ระหว่างชั่วโมงจะปนเข้า `R` จน `UCL_X` กว้างและจับการสึกหรอไม่เจอ",
         "D": "ค่าเฉลี่ยรวม $\\bar{\\bar{X}}$ จะไม่สามารถคำนวณได้เนื่องจากช่วงเวลาไม่ต่อเนื่องกัน"
       },
@@ -834,7 +834,7 @@
       "questionEn": "In **Case 1**, if an operator spaces out 1 part per hour (`08:10, 08:25, 08:40...`) instead of picking 5 consecutive parts, what goes wrong?",
       "choicesEn": {
         "A": "`UCL_X/LCL_X` narrows abnormally, causing frequent false alarms all shift",
-        "B": "Calculated `Cpk` becomes artificially inflated as within-group spread shrinks",
+        "B": "Calculated `Cpk(AIAG)` becomes artificially inflated as within-group spread shrinks",
         "C": "Tool Wear leaks into `R`, widening `UCL_X` and hiding cutting-tool wear",
         "D": "Overall mean $\\bar{\\bar{X}}$ cannot be calculated when timestamps are spaced out"
       },
@@ -1686,21 +1686,21 @@
       "bloom": "Remember",
       "difficulty": "Easy",
       "type": "MC",
-      "question": "ใน **Case 4 (PPAP Initial Process Study)** เกณฑ์ `Cpk` ที่ใช้ตัดสินอนุมัติกระบวนการ ต้องยึดจากแหล่งใด",
+      "question": "ใน **Case 4 (PPAP Initial Process Study)** เกณฑ์ `Cpk(AIAG)` ที่ใช้ตัดสินอนุมัติกระบวนการ ต้องยึดจากแหล่งใด",
       "choices": {
-        "A": "ค่า `Cpk` สูงสุดที่เครื่องจักรเคยทำได้ระหว่างการทดลองเดินเครื่องรอบแรก",
+        "A": "ค่า `Cpk(AIAG)` สูงสุดที่เครื่องจักรเคยทำได้ระหว่างการทดลองเดินเครื่องรอบแรก",
         "B": "ตัวเลขเกณฑ์ผ่านที่ฝ่ายผลิตเลือกกำหนดขึ้นเองหลังจากคำนวณผลเสร็จแล้ว",
-        "C": "ค่าขอบเขตพิกัดความเผื่อ `USL` และ `LSL` บนแบบงานนำมาใช้แทนเกณฑ์ `Cpk`",
-        "D": "เกณฑ์ผ่านของโรงงานตามอุตสาหกรรม (ยานยนต์: AIAG `Cpk ≥ 1.67`)"
+        "C": "ค่าขอบเขตพิกัดความเผื่อ `USL` และ `LSL` บนแบบงานนำมาใช้แทนเกณฑ์ `Cpk(AIAG)`",
+        "D": "เกณฑ์ผ่านของโรงงานตามอุตสาหกรรม (ยานยนต์: `Cpk(AIAG) ≥ 1.67`)"
       },
       "correct": "D",
       "explanation": "ต้องทราบเกณฑ์ผ่านของโรงงานตามอุตสาหกรรมของงานก่อนประเมิน: ยานยนต์/งานทั่วไปใช้ AIAG `≥ 1.67` ส่วนเซมิคอนดักเตอร์/อิเล็กทรอนิกส์ใช้ JEDEC `≥ 1.50`",
-      "questionEn": "In **Case 4 (PPAP Initial Process Study)**, what source defines the `Cpk` threshold for process approval?",
+      "questionEn": "In **Case 4 (PPAP Initial Process Study)**, what source defines the `Cpk(AIAG)` threshold for process approval?",
       "choicesEn": {
-        "A": "The highest `Cpk` the machine previously achieved during initial trial runs",
+        "A": "The highest `Cpk(AIAG)` the machine previously achieved during initial trial runs",
         "B": "A pass threshold chosen by production after reviewing the calculated results",
-        "C": "The engineering drawing limits `USL` and `LSL` used in place of a `Cpk` target",
-        "D": "The plant's industry-specific target (automotive: AIAG `Cpk ≥ 1.67`)"
+        "C": "The engineering drawing limits `USL` and `LSL` used in place of a `Cpk(AIAG)` target",
+        "D": "The plant's industry-specific target (automotive: `Cpk(AIAG) ≥ 1.67`)"
       },
       "explanationEn": "The plant's industry-specific threshold must be known before evaluation: automotive/general uses AIAG `≥ 1.67`, while semiconductor/electronics uses JEDEC `≥ 1.50`."
     },
@@ -1710,7 +1710,7 @@
       "bloom": "Understand",
       "difficulty": "Medium",
       "type": "MC",
-      "question": "ก่อนจะคำนวณค่า **`Cpk`** ส่งลูกค้าใน **Case 4** ต้องผ่าน **3 Prerequisite Gates** ใดบ้าง",
+      "question": "ก่อนจะคำนวณค่า **`Cpk(AIAG)`** ส่งลูกค้าใน **Case 4** ต้องผ่าน **3 Prerequisite Gates** ใดบ้าง",
       "choices": {
         "A": "1) Pareto Chart, 2) Fishbone Diagram, และ 3) การวิเคราะห์สาเหตุ 5 Why",
         "B": "1) MSA (`%GRR < 10%`), 2) Stability (`0` OOC), และ 3) Normality",
@@ -1718,15 +1718,15 @@
         "D": "1) First-Piece Setup, 2) 100% Sorting, และ 3) Layered Process Audit"
       },
       "correct": "B",
-      "explanation": "ต้องผ่าน 3 Prerequisite Gates ได้แก่ 1) MSA (`%GRR < 10%`), 2) Stability (`0` OOC บน Control Chart), และ 3) Normality หากไม่เสถียรหรือวัดเพี้ยน ค่า `Cpk` จะไร้ความหมาย",
-      "questionEn": "Before calculating **`Cpk`** for customer submission in **Case 4**, what **3 Prerequisite Gates** must pass?",
+      "explanation": "ต้องผ่าน 3 Prerequisite Gates ได้แก่ 1) MSA (`%GRR < 10%`), 2) Stability (`0` OOC บน Control Chart), และ 3) Normality หากไม่เสถียรหรือวัดเพี้ยน ค่า `Cpk(AIAG)` จะไร้ความหมาย",
+      "questionEn": "Before calculating **`Cpk(AIAG)`** for customer submission in **Case 4**, what **3 Prerequisite Gates** must pass?",
       "choicesEn": {
         "A": "1) Pareto Chart, 2) Fishbone Diagram, and 3) 5 Why root-cause analysis",
         "B": "1) MSA (`%GRR < 10%`), 2) Stability (`0` OOC), and 3) Normality",
         "C": "1) `p` Chart, 2) `np` Chart, and 3) `u` Chart for defect tracking",
         "D": "1) First-Piece Setup, 2) 100% Sorting, and 3) Layered Process Audit"
       },
-      "explanationEn": "All 3 Prerequisite Gates must pass: 1) MSA (`%GRR < 10%`), 2) Stability (`0` OOC on Control Chart), and 3) Normality. If unstable or mis-measured, `Cpk` is meaningless."
+      "explanationEn": "All 3 Prerequisite Gates must pass: 1) MSA (`%GRR < 10%`), 2) Stability (`0` OOC on Control Chart), and 3) Normality. If unstable or mis-measured, `Cpk(AIAG)` is meaningless."
     },
     {
       "id": "M10-Q048",
@@ -1734,7 +1734,7 @@
       "bloom": "Apply",
       "difficulty": "Medium",
       "type": "MC",
-      "question": "จากข้อมูล `100` ชิ้นใน **Case 4** (`50.000 ± 0.100 mm`) ได้ $\\bar{X} = 50.0019$, $\\hat{\\sigma}_{\\text{within}} = 0.01338$ ค่า **`Cpk`** ที่คำนวณได้คือเท่าใด",
+      "question": "จากข้อมูล `100` ชิ้นใน **Case 4** (`50.000 ± 0.100 mm`) ได้ $\\bar{X} = 50.0019$, $\\hat{\\sigma}_{\\text{within}} = 0.01338$ ค่า **`Cpk(AIAG)`** ที่คำนวณได้คือเท่าใด",
       "choices": {
         "A": "`1.20`",
         "B": "`0.85`",
@@ -1743,7 +1743,7 @@
       },
       "correct": "C",
       "explanation": "$\\min((50.100-50.0019)/(3\\times 0.01338), (50.0019-49.900)/(3\\times 0.01338)) = \\min(2.44, 2.54) = 2.44$ · ผ่านเกณฑ์งานยานยนต์ `≥ 1.67`",
-      "questionEn": "From the `100` parts in **Case 4** (`50.000 ± 0.100 mm`), $\\bar{X} = 50.0019$ and $\\hat{\\sigma}_{\\text{within}} = 0.01338$. What is **`Cpk`**?",
+      "questionEn": "From the `100` parts in **Case 4** (`50.000 ± 0.100 mm`), $\\bar{X} = 50.0019$ and $\\hat{\\sigma}_{\\text{within}} = 0.01338$. What is **`Cpk(AIAG)`**?",
       "choicesEn": {
         "A": "`1.20`",
         "B": "`0.85`",
@@ -1758,23 +1758,23 @@
       "bloom": "Evaluate",
       "difficulty": "Medium",
       "type": "MC",
-      "question": "**Case 4** ได้ `Cpk = 2.44` (AIAG) ซึ่งผ่านเกณฑ์โรงงาน `≥ 1.67` และผ่าน 3 ด่าน (MSA, Stability, Normality) การดำเนินการขั้นถัดไปคือข้อใด",
+      "question": "**Case 4** ได้ `Cpk(AIAG) = 2.44` ซึ่งผ่านเกณฑ์โรงงาน `≥ 1.67` และผ่าน 3 ด่าน (MSA, Stability, Normality) การดำเนินการขั้นถัดไปคือข้อใด",
       "choices": {
         "A": "เสนอขออนุมัติ PPAP เมื่อผ่านจึงผลิตจริง และติดตาม SPC ตาม Control Plan",
-        "B": "ยกเลิก Control Plan และการเก็บ Control Chart เพราะค่า `Cpk` สูงกว่าเกณฑ์มาก",
+        "B": "ยกเลิก Control Plan และการเก็บ Control Chart เพราะค่า `Cpk(AIAG)` สูงกว่าเกณฑ์มาก",
         "C": "ปรับลดขอบเขตสเปก `USL/LSL` ให้แคบลงเองโดยไม่ต้องแจ้งให้ลูกค้าทราบล่วงหน้า",
         "D": "เริ่มจัดส่งสินค้าล็อตผลิตจริงทันทีโดยไม่ต้องรอการอนุมัติ PPAP จากลูกค้า"
       },
       "correct": "A",
-      "explanation": "ค่าดัชนีที่ถึงเกณฑ์เป็นหลักฐานประกอบการขออนุมัติ PPAP เมื่อได้รับอนุมัติจึงผลิตจริง และยังคงต้องติดตามความเสถียรและ `Cpk` ต่อเนื่องด้วย SPC ตาม Control Plan",
-      "questionEn": "**Case 4** achieves `Cpk = 2.44` (AIAG), passing the plant target `≥ 1.67` and all 3 gates (MSA, Stability, Normality). What is the next step?",
+      "explanation": "ค่าดัชนีที่ถึงเกณฑ์เป็นหลักฐานประกอบการขออนุมัติ PPAP เมื่อได้รับอนุมัติจึงผลิตจริง และยังคงต้องติดตามความเสถียรและ `Cpk(AIAG)` ต่อเนื่องด้วย SPC ตาม Control Plan",
+      "questionEn": "**Case 4** achieves `Cpk(AIAG) = 2.44`, passing the plant target `≥ 1.67` and all 3 gates (MSA, Stability, Normality). What is the next step?",
       "choicesEn": {
         "A": "Submit for PPAP approval; once approved, produce and monitor SPC per Control Plan",
-        "B": "Cancel the Control Plan and routine SPC charts because `Cpk` exceeds the target",
+        "B": "Cancel the Control Plan and routine SPC charts because `Cpk(AIAG)` exceeds the target",
         "C": "Tighten the `USL/LSL` specification limits internally without notifying the customer",
         "D": "Ship full production lots immediately without waiting for formal PPAP approval"
       },
-      "explanationEn": "Meeting the index supports PPAP approval; once approved, start production and continue monitoring stability and `Cpk` with SPC per the Control Plan."
+      "explanationEn": "Meeting the index supports PPAP approval; once approved, start production and continue monitoring stability and `Cpk(AIAG)` with SPC per the Control Plan."
     },
     {
       "id": "M10-Q050",
@@ -1782,20 +1782,20 @@
       "bloom": "Analyze",
       "difficulty": "Hard",
       "type": "MC",
-      "question": "สมมติ **Case 4** กระบวนการเสถียร ใช้เกณฑ์โรงงานแบบ AIAG แต่ได้ `Cpk = 1.45` ต้องทำอย่างไร",
+      "question": "สมมติ **Case 4** กระบวนการเสถียร ใช้เกณฑ์โรงงานแบบ AIAG แต่ได้ `Cpk(AIAG) = 1.45` ต้องทำอย่างไร",
       "choices": {
-        "A": "อนุมัติ PPAP 100% ได้ทันทีเพราะค่า `Cpk = 1.45` สูงกว่าเกณฑ์ `1.33` แล้ว",
-        "B": "เปลี่ยนไปใช้เกณฑ์ `Cpk ≥ 1.33` แทนเกณฑ์ AIAG เฉพาะล็อตนี้เพื่อให้ผ่านการส่งมอบ",
-        "C": "ตัดจุดข้อมูลที่อยู่ใกล้ขอบสเปกออกบางส่วนแล้วคำนวณค่า `Cpk` ใหม่ให้ถึง `1.67`",
+        "A": "อนุมัติ PPAP 100% ได้ทันทีเพราะค่า `Cpk(AIAG) = 1.45` สูงกว่าเกณฑ์ `1.33` แล้ว",
+        "B": "เปลี่ยนไปใช้เกณฑ์ `Cpk(AIAG) ≥ 1.33` แทนเกณฑ์ AIAG เฉพาะล็อตนี้เพื่อให้ผ่านการส่งมอบ",
+        "C": "ตัดจุดข้อมูลที่อยู่ใกล้ขอบสเปกออกบางส่วนแล้วคำนวณค่า `Cpk(AIAG)` ใหม่ให้ถึง `1.67`",
         "D": "ถือว่าไม่ผ่าน ทำ Containment และเสนอแผนแก้ไข ห้ามถือว่าผ่านเอง"
       },
       "correct": "D",
       "explanation": "`1.45 < 1.67` ถือว่าไม่ผ่านเกณฑ์โรงงานแบบ AIAG ต้องทำ Containment และเสนอแผนแก้ไขปรับปรุงกระบวนการ ห้ามถือว่าผ่านเองหรือเปลี่ยนเกณฑ์",
-      "questionEn": "Suppose **Case 4** is stable under AIAG plant criteria, but gets `Cpk = 1.45`. What must be done?",
+      "questionEn": "Suppose **Case 4** is stable under AIAG plant criteria, but gets `Cpk(AIAG) = 1.45`. What must be done?",
       "choicesEn": {
-        "A": "Approve PPAP unconditionally because `Cpk = 1.45` already exceeds `1.33`",
-        "B": "Switch to a `Cpk ≥ 1.33` criterion for this lot so the submission can pass",
-        "C": "Drop data points near the spec limits and recalculate `Cpk` to reach `1.67`",
+        "A": "Approve PPAP unconditionally because `Cpk(AIAG) = 1.45` already exceeds `1.33`",
+        "B": "Switch to a `Cpk(AIAG) ≥ 1.33` criterion for this lot so the submission can pass",
+        "C": "Drop data points near the spec limits and recalculate `Cpk(AIAG)` to reach `1.67`",
         "D": "Treat as failing, run Containment, and propose a corrective plan — never self-approve"
       },
       "explanationEn": "`1.45 < 1.67` fails the AIAG plant target; Containment and a corrective action plan are required, and self-approval is forbidden."
@@ -1806,18 +1806,18 @@
       "bloom": "Understand",
       "difficulty": "Medium",
       "type": "MC",
-      "question": "เหตุใด **Case 4** จึงตัดสินด้วย `Cpk` แบบ AIAG `≥ 1.67`",
+      "question": "เหตุใด **Case 4** จึงตัดสินด้วย `Cpk(AIAG) ≥ 1.67`",
       "choices": {
-        "A": "เพราะเกณฑ์แบบ AIAG คำนวณแล้วให้ค่า `Cpk` ออกมาสูงกว่ามาตรฐานอื่นเสมอ",
+        "A": "เพราะเกณฑ์แบบ AIAG คำนวณแล้วให้ค่า `Cpk(AIAG)` ออกมาสูงกว่ามาตรฐานอื่นเสมอ",
         "B": "เพราะเป็นงานยานยนต์ ซึ่งโรงงานกำหนดให้ใช้เกณฑ์ AIAG",
         "C": "เพราะชิ้นงานทุกอุตสาหกรรมต้องผ่านทั้งเกณฑ์ AIAG และ JEDEC พร้อมกัน",
         "D": "เพราะข้อมูลตัวอย่างที่ใช้ประเมินความสามารถมีเพียง `100` ชิ้นเท่านั้น"
       },
       "correct": "B",
-      "explanation": "เกณฑ์ `Cpk` เลือกตามอุตสาหกรรมของงานและใช้มาตรฐานเดียวอย่างสม่ำเสมอ งานยานยนต์ใช้ AIAG `≥ 1.67`",
-      "questionEn": "Why does **Case 4** evaluate `Cpk` using AIAG `≥ 1.67`?",
+      "explanation": "เกณฑ์ `Cpk(AIAG)` / `Cpk(JEDEC)` เลือกตามอุตสาหกรรมของงานและใช้มาตรฐานเดียวอย่างสม่ำเสมอ งานยานยนต์ใช้ AIAG `≥ 1.67`",
+      "questionEn": "Why does **Case 4** evaluate `Cpk(AIAG) ≥ 1.67`?",
       "choicesEn": {
-        "A": "Because the AIAG formula always produces higher `Cpk` values than other standards",
+        "A": "Because the AIAG formula always produces higher `Cpk(AIAG)` values than other standards",
         "B": "Because it is an automotive part where the plant specifies AIAG criteria",
         "C": "Because every manufacturing job must satisfy both AIAG and JEDEC simultaneously",
         "D": "Because the initial process capability study contains only `100` sampled parts"
@@ -1830,7 +1830,7 @@
       "bloom": "Remember",
       "difficulty": "Easy",
       "type": "TF",
-      "question": "หากข้อมูลใน **Case 4** เกิดจุด OOC บน `X̄-R` Chart ระหว่างทดสอบ Run-at-Rate จะต้องแก้ไข Special Cause ให้จบก่อนจึงจะคำนวณ `Cpk` ส่ง PPAP ได้",
+      "question": "หากข้อมูลใน **Case 4** เกิดจุด OOC บน `X̄-R` Chart ระหว่างทดสอบ Run-at-Rate จะต้องแก้ไข Special Cause ให้จบก่อนจึงจะคำนวณ `Cpk(AIAG)` ส่ง PPAP ได้",
       "choices": {
         "A": "ถูก (True)",
         "B": "ผิด (False)",
@@ -1839,7 +1839,7 @@
       },
       "correct": "A",
       "explanation": "Stability Gate เป็นข้อบังคับก่อน Capability",
-      "questionEn": "If **Case 4** shows an OOC point on the `X̄-R` Chart during Run-at-Rate, the Special Cause must be resolved before calculating `Cpk` for PPAP.",
+      "questionEn": "If **Case 4** shows an OOC point on the `X̄-R` Chart during Run-at-Rate, the Special Cause must be resolved before calculating `Cpk(AIAG)` for PPAP.",
       "choicesEn": {
         "A": "True",
         "B": "False",
@@ -2000,7 +2000,7 @@
       "type": "MC",
       "question": "ข้อใดคือลำดับที่ถูกต้องที่สุดในการวางระบบ SPC ลงสายการผลิตใหม่ตั้งแต่ศูนย์จนยั่งยืน",
       "choices": {
-        "A": "เลือก Chart & เก็บข้อมูล → คำนวณ `Cpk` → ตรวจ MSA → คัดเลือก CTQ จาก PFMEA",
+        "A": "เลือก Chart & เก็บข้อมูล → คำนวณ `Cpk(AIAG)` → ตรวจ MSA → คัดเลือก CTQ จาก PFMEA",
         "B": "ติดตั้งซอฟต์แวร์ SPC → ตั้งกฎ Optional Rules ทั้ง 8 ข้อ → คัดเลือก CTQ → ตรวจ MSA",
         "C": "ทำ PPAP Run-at-Rate ให้ผ่าน → คำนวณ `UCL/LCL` → เลิกเก็บกราฟเมื่อผลิตจริง",
         "D": "คัด CTQ (PFMEA) → ผ่าน MSA → เลือก Chart/Subgroup → ตั้ง Rules, OCAP & LPA"
@@ -2009,7 +2009,7 @@
       "explanation": "สรุป Roadmap ทั้งหลักสูตร: 1) คัด CTQ (PFMEA) → 2) ตรวจ MSA ผ่าน → 3) เลือก Chart & Rational Subgroup → 4) ตั้ง Rules, Reaction/OCAP & LPA",
       "questionEn": "Which sequence is most accurate for deploying SPC on a new production line from scratch to sustainment?",
       "choicesEn": {
-        "A": "Choose Chart & collect data → compute `Cpk` → verify MSA → select CTQ from PFMEA",
+        "A": "Choose Chart & collect data → compute `Cpk(AIAG)` → verify MSA → select CTQ from PFMEA",
         "B": "Install SPC software → turn on all 8 Optional Rules → select CTQ → run MSA",
         "C": "Pass PPAP Run-at-Rate → calculate `UCL/LCL` → stop charting during full production",
         "D": "Select CTQ (PFMEA) → pass MSA → pick Chart/Subgroup → set Rules, OCAP & LPA"
@@ -2861,6 +2861,6 @@
       }
     ]
   },
-  "resourcesMarkdown": "# Module 10 Quick Reference: Capstone Master Cheat Sheet\n\nเอกสารสรุปสำหรับปุ่ม **`Resources`** ประจำ Module 10 (สรุปรวม 4 กรณีศึกษา AIAG และสูตรสำคัญทั้งหลักสูตร)\n\n---\n\n## 1. ตารางสรุป 4 กรณีศึกษาอุตสาหกรรม (AIAG-Based)\n\n| Case | กระบวนการ | ข้อมูล & ขนาดกลุ่ม | Chart ที่ใช้ | เกณฑ์ / ผลลัพธ์สำคัญ |\n|---|---|---|---|---|\n| **Case 1** | **Machining** (`Shaft OD`) | Variable, `n = 5` | **`X̄-R` + `Cp/Cpk`** | `UCL_X = 30.0028`, `Cpk = 8.08` → จับ Tool Wear `SG-16..20` |\n| **Case 2** | **Assembly** (`Bolt Torque`) | Variable, `n = 1` (PLC) | **`I-MR`** | `LCL_I = 24.19` → จับ Clutch Slippage `PT-21..25` ก่อนหลุด `LSL` |\n| **Case 3** | **Defect Monitoring** | Attribute (`n_i` เปลี่ยน) | **`p` & `u` Chart** | `LOT-13` OOC `p` (`0.0875`), `LOT-17` OOC `u` (`0.1500`) |\n| **Case 4** | **PPAP Release** (`Bracket`) | `100` ชิ้น (`20 × 5`) | **3 Gates + `Cpk`** | `Cpk = 2.44 >= 1.67` (AIAG, ยานยนต์) → **ผ่านเกณฑ์โรงงาน เสนอขออนุมัติ PPAP Release** |\n\n---\n\n## 2. Master SPC Deployment Checklist (10-Module Integration)\n1. **CTQ & MSA First:** คัด CTQ จาก PFMEA → ตรวจ `10-to-1` Resolution, Bias/Linearity, และ Gage R&R (`%GRR < 10%`, `ndc >= 5`)\n2. **Chart & Subgroup:** เลือก Chart ให้ถูก (`I-MR`, `X̄-R`, `X̄-S`, `p, np, c, u`) และเก็บ Rational Subgroup ต่อเนื่องไม่ผสม Stream\n3. **Rules & OCAP:** ตั้ง `Mandatory Rules` + `>= 1 Optional Rule` → เกิด OOC ให้ **Pause → Contain Backtrack → Verify Gage/Data → 7 QC + 5 Why + Poka-Yoke**\n4. **Sustain:** ตรวจวินัยหน้างานด้วย **LPA (`AIAG CQI-8`)** และอัปเดต **PFMEA / Control Plan** แบบวงจรปิด\n",
-  "resourcesMarkdownEn": "# Module 10 Quick Reference: Capstone Master Cheat Sheet\n\nSummary guide for the **`Resources`** button in Module 10 (summary of 4 AIAG case studies and core course formulas)\n\n---\n\n## 1. Summary Table of 4 Industrial Case Studies (AIAG-Based)\n\n| Case | Process | Data & Subgroup Size | Chart Used | Key Criteria / Results |\n|---|---|---|---|---|\n| **Case 1** | **Machining** (`Shaft OD`) | Variable, `n = 5` | **`X̄-R` + `Cp/Cpk`** | `UCL_X = 30.0028`, `Cpk = 8.08` → detects Tool Wear `SG-16..20` |\n| **Case 2** | **Assembly** (`Bolt Torque`) | Variable, `n = 1` (PLC) | **`I-MR`** | `LCL_I = 24.19` → detects Clutch Slippage `PT-21..25` before breaching `LSL` |\n| **Case 3** | **Defect Monitoring** | Attribute (varying `n_i`) | **`p` & `u` Chart** | `LOT-13` OOC `p` (`0.0875`), `LOT-17` OOC `u` (`0.1500`) |\n| **Case 4** | **PPAP Release** (`Bracket`) | `100` parts (`20 × 5`) | **3 Gates + `Cpk`** | `Cpk = 2.44 >= 1.67` (AIAG, automotive) → **passes plant target, submit for PPAP Release approval** |\n\n---\n\n## 2. Master SPC Deployment Checklist (10-Module Integration)\n1. **CTQ & MSA First:** Select CTQ from PFMEA → verify `10-to-1` Resolution, Bias/Linearity, and Gage R&R (`%GRR < 10%`, `ndc >= 5`)\n2. **Chart & Subgroup:** Choose the right chart (`I-MR`, `X̄-R`, `X̄-S`, `p, np, c, u`) and collect Rational Subgroups consecutively without mixing streams\n3. **Rules & OCAP:** Set `Mandatory Rules` + `>= 1 Optional Rule` → on OOC, **Pause → Contain Backtrack → Verify Gage/Data → 7 QC + 5 Why + Poka-Yoke**\n4. **Sustain:** Audit shop-floor discipline with **LPA (`AIAG CQI-8`)** and update **PFMEA / Control Plan** in a closed loop"
+  "resourcesMarkdown": "# Module 10 Quick Reference: Capstone Master Cheat Sheet\n\nเอกสารสรุปสำหรับปุ่ม **`Resources`** ประจำ Module 10 (สรุปรวม 4 กรณีศึกษา AIAG และสูตรสำคัญทั้งหลักสูตร)\n\n---\n\n## 1. ตารางสรุป 4 กรณีศึกษาอุตสาหกรรม (AIAG-Based)\n\n| Case | กระบวนการ | ข้อมูล & ขนาดกลุ่ม | Chart ที่ใช้ | เกณฑ์ / ผลลัพธ์สำคัญ |\n|---|---|---|---|---|\n| **Case 1** | **Machining** (`Shaft OD`) | Variable, `n = 5` | **`X̄-R` + `Cp/Cpk(AIAG)`** | `UCL_X = 30.0028`, `Cpk(AIAG) = 8.08` → จับ Tool Wear `SG-16..20` |\n| **Case 2** | **Assembly** (`Bolt Torque`) | Variable, `n = 1` (PLC) | **`I-MR`** | `LCL_I = 24.19` → จับ Clutch Slippage `PT-21..25` ก่อนหลุด `LSL` |\n| **Case 3** | **Defect Monitoring** | Attribute (`n_i` เปลี่ยน) | **`p` & `u` Chart** | `LOT-13` OOC `p` (`0.0875`), `LOT-17` OOC `u` (`0.1500`) |\n| **Case 4** | **PPAP Release** (`Bracket`) | `100` ชิ้น (`20 × 5`) | **3 Gates + `Cpk(AIAG)`** | `Cpk(AIAG) = 2.44 >= 1.67` (ยานยนต์) → **ผ่านเกณฑ์โรงงาน เสนอขออนุมัติ PPAP Release** |\n\n---\n\n## 2. Master SPC Deployment Checklist (10-Module Integration)\n1. **CTQ & MSA First:** คัด CTQ จาก PFMEA → ตรวจ `10-to-1` Resolution, Bias/Linearity, และ Gage R&R (`%GRR < 10%`, `ndc >= 5`)\n2. **Chart & Subgroup:** เลือก Chart ให้ถูก (`I-MR`, `X̄-R`, `X̄-S`, `p, np, c, u`) และเก็บ Rational Subgroup ต่อเนื่องไม่ผสม Stream\n3. **Rules & OCAP:** ตั้ง `Mandatory Rules` + `>= 1 Optional Rule` → เกิด OOC ให้ **Pause → Contain Backtrack → Verify Gage/Data → 7 QC + 5 Why + Poka-Yoke**\n4. **Sustain:** ตรวจวินัยหน้างานด้วย **LPA (`AIAG CQI-8`)** และอัปเดต **PFMEA / Control Plan** แบบวงจรปิด\n",
+  "resourcesMarkdownEn": "# Module 10 Quick Reference: Capstone Master Cheat Sheet\n\nSummary guide for the **`Resources`** button in Module 10 (summary of 4 AIAG case studies and core course formulas)\n\n---\n\n## 1. Summary Table of 4 Industrial Case Studies (AIAG-Based)\n\n| Case | Process | Data & Subgroup Size | Chart Used | Key Criteria / Results |\n|---|---|---|---|---|\n| **Case 1** | **Machining** (`Shaft OD`) | Variable, `n = 5` | **`X̄-R` + `Cp/Cpk(AIAG)`** | `UCL_X = 30.0028`, `Cpk(AIAG) = 8.08` → detects Tool Wear `SG-16..20` |\n| **Case 2** | **Assembly** (`Bolt Torque`) | Variable, `n = 1` (PLC) | **`I-MR`** | `LCL_I = 24.19` → detects Clutch Slippage `PT-21..25` before breaching `LSL` |\n| **Case 3** | **Defect Monitoring** | Attribute (varying `n_i`) | **`p` & `u` Chart** | `LOT-13` OOC `p` (`0.0875`), `LOT-17` OOC `u` (`0.1500`) |\n| **Case 4** | **PPAP Release** (`Bracket`) | `100` parts (`20 × 5`) | **3 Gates + `Cpk(AIAG)`** | `Cpk(AIAG) = 2.44 >= 1.67` (automotive) → **passes plant target, submit for PPAP Release approval** |\n\n---\n\n## 2. Master SPC Deployment Checklist (10-Module Integration)\n1. **CTQ & MSA First:** Select CTQ from PFMEA → verify `10-to-1` Resolution, Bias/Linearity, and Gage R&R (`%GRR < 10%`, `ndc >= 5`)\n2. **Chart & Subgroup:** Choose the right chart (`I-MR`, `X̄-R`, `X̄-S`, `p, np, c, u`) and collect Rational Subgroups consecutively without mixing streams\n3. **Rules & OCAP:** Set `Mandatory Rules` + `>= 1 Optional Rule` → on OOC, **Pause → Contain Backtrack → Verify Gage/Data → 7 QC + 5 Why + Poka-Yoke**\n4. **Sustain:** Audit shop-floor discipline with **LPA (`AIAG CQI-8`)** and update **PFMEA / Control Plan** in a closed loop"
 }

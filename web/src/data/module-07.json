@@ -62,7 +62,7 @@
       "lessonId": "M7-L1",
       "lessonTitle": "SPC Implementation Roadmap",
       "title": "Welcome & Bridging Statistical Theory to the Shop Floor",
-      "markdown": "- **จากห้องเรียนสู่สายการผลิตจริง:** ใน Module 1–6 คุณเรียนรู้สถิติ $C_{pk}$ กฎ Western Electric และวิธีเลือก Control Chart ทั้ง 7 ชนิดแล้ว — แต่ในโรงงานจริง ความล้มเหลวหลายครั้งไม่ได้เกิดจากการคำนวณสูตรผิด **แต่เกิดจากการวางระบบหน้าไลน์ไม่ถูกต้อง** (เลือก CTQ เยอะจนวัดไม่ไหว, เก็บ Subgroup ผิดจังหวะ, หรือมีกราฟติดผนังไว้สวยๆ แต่ไม่มีคนแก้ปัญหาเมื่อจุดหลุด!)\n- **วัตถุประสงค์การเรียนรู้ประจำ Module 7:**\n  1. วางแผน **4-Phase SPC Implementation Roadmap** ตั้งแต่คัดเลือก CTQ จนถึง Sustain บน Control Plan\n  2. ออกแบบ **Rational Subgroup** และความถี่สุ่มตัวอย่าง (`Sampling Plan`) ที่สมดุลระหว่างต้นทุนตรวจกับปริมาณความเสี่ยง (`Parts at Risk`)\n  3. ประยุกต์ใช้ SPC ให้ตรงธรรมชาติของ 4 กระบวนการหลัก: **Machining, Assembly, Injection Molding, Stamping**\n  4. สร้าง **Reaction Plan, 3-Tier Escalation Process**, และตรวจสอบความยั่งยืนด้วย **Layered Process Audit (LPA)**",
+      "markdown": "- **จากห้องเรียนสู่สายการผลิตจริง:** ใน Module 1–6 คุณเรียนรู้สถิติ $C_{pk(AIAG)}$ กฎ Western Electric และวิธีเลือก Control Chart ทั้ง 7 ชนิดแล้ว — แต่ในโรงงานจริง ความล้มเหลวหลายครั้งไม่ได้เกิดจากการคำนวณสูตรผิด **แต่เกิดจากการวางระบบหน้าไลน์ไม่ถูกต้อง** (เลือก CTQ เยอะจนวัดไม่ไหว, เก็บ Subgroup ผิดจังหวะ, หรือมีกราฟติดผนังไว้สวยๆ แต่ไม่มีคนแก้ปัญหาเมื่อจุดหลุด!)\n- **วัตถุประสงค์การเรียนรู้ประจำ Module 7:**\n  1. วางแผน **4-Phase SPC Implementation Roadmap** ตั้งแต่คัดเลือก CTQ จนถึง Sustain บน Control Plan\n  2. ออกแบบ **Rational Subgroup** และความถี่สุ่มตัวอย่าง (`Sampling Plan`) ที่สมดุลระหว่างต้นทุนตรวจกับปริมาณความเสี่ยง (`Parts at Risk`)\n  3. ประยุกต์ใช้ SPC ให้ตรงธรรมชาติของ 4 กระบวนการหลัก: **Machining, Assembly, Injection Molding, Stamping**\n  4. สร้าง **Reaction Plan, 3-Tier Escalation Process**, และตรวจสอบความยั่งยืนด้วย **Layered Process Audit (LPA)**",
       "interactiveIds": [],
       "assetIds": [
         "AST-M7-001",
@@ -78,7 +78,7 @@
       },
       "prevScreenId": null,
       "nextScreenId": "M7L1-S02",
-      "markdownEn": "- **From Classroom to the Production Line:** In Modules 1–6, you learned $C_{pk}$ statistics, the Western Electric rules, and how to select all 7 types of Control Charts — yet in real factories, many failures do not come from miscalculating formulas, **but from improper shop-floor system setup** (picking so many CTQs that operators cannot measure them all, collecting subgroups at the wrong cadence, or hanging pretty charts on the wall with no one acting when points go out of control!).\n- **Module 7 Learning Objectives:**\n  1. Plan the **4-Phase SPC Implementation Roadmap** from CTQ selection through Sustain on the Control Plan\n  2. Design **Rational Subgroups** and sampling frequencies (`Sampling Plan`) that balance inspection cost against risk exposure (`Parts at Risk`)\n  3. Apply SPC to match the nature of 4 core processes: **Machining, Assembly, Injection Molding, Stamping**\n  4. Build an **Actionable Reaction Plan, 3-Tier Escalation Process**, and sustain discipline with **Layered Process Audits (LPA)**"
+      "markdownEn": "- **From Classroom to the Production Line:** In Modules 1–6, you learned $C_{pk(AIAG)}$ statistics, the Western Electric rules, and how to select all 7 types of Control Charts — yet in real factories, many failures do not come from miscalculating formulas, **but from improper shop-floor system setup** (picking so many CTQs that operators cannot measure them all, collecting subgroups at the wrong cadence, or hanging pretty charts on the wall with no one acting when points go out of control!).\n- **Module 7 Learning Objectives:**\n  1. Plan the **4-Phase SPC Implementation Roadmap** from CTQ selection through Sustain on the Control Plan\n  2. Design **Rational Subgroups** and sampling frequencies (`Sampling Plan`) that balance inspection cost against risk exposure (`Parts at Risk`)\n  3. Apply SPC to match the nature of 4 core processes: **Machining, Assembly, Injection Molding, Stamping**\n  4. Build an **Actionable Reaction Plan, 3-Tier Escalation Process**, and sustain discipline with **Layered Process Audits (LPA)**"
     },
     {
       "index": 2,
@@ -86,7 +86,7 @@
       "lessonId": "M7-L1",
       "lessonTitle": "SPC Implementation Roadmap",
       "title": "The 4-Phase SPC Implementation Roadmap",
-      "markdown": "- **ขั้นตอนวางระบบ SPC ลงสายการผลิตใหม่ตามแนวทาง AIAG / IATF 16949:**\n  1. **Phase 1 — Identify CTQ:** คัดเฉพาะขนาด/ลักษณะสำคัญจาก **Customer Drawing, Special Characteristics (CC/SC), และ PFMEA** (ห้ามทำ SPC ทุกจุดบน Drawing จน Operator วัดไม่ทัน!)\n  2. **Phase 2 — Select Process & Check Readiness:** ตรวจสอบว่าเครื่องมือวัดผ่าน **MSA / Gage R&R** (`%GRR < 10%` ใช้ได้ · `10–30%` ใช้ได้ตามเงื่อนไขของงานหรือต้นทุน · `> 30%` ยังไม่ควรใช้ตัดสิน — เตรียมเจาะลึกใน Module 9) และเลือกชนิด Control Chart ที่ถูกต้องจาก Module 6 · **ลำดับที่ถูกต้อง: ตรวจความเสถียรของกระบวนการด้วย Control Chart (ไม่มีสัญญาณ Special Cause) ก่อน แล้วจึงประเมินความสามารถ (Cp/Cpk) ห้ามสรุปความสามารถจากกระบวนการที่ยังไม่เสถียร**\n  3. **Phase 3 — Data Collection & Sampling Plan:** ออกแบบ **Rational Subgroup** (วิธีหยิบชิ้นงานให้ Within-subgroup เล็กที่สุด) + ความถี่ (`Frequency`) ตามความเร็วสายพานและโอกาสไหลของเครื่อง\n  4. **Phase 4 — Control Rules, Reaction & Sustain:** กำหนด **Mandatory + Optional SPC Rules**, ผูก **Reaction Plan / Escalation**, บรรจุลง **Control Plan**, และตรวจติดตามด้วย **LPA**",
+      "markdown": "- **ขั้นตอนวางระบบ SPC ลงสายการผลิตใหม่ตามแนวทาง AIAG / IATF 16949:**\n  1. **Phase 1 — Identify CTQ:** คัดเฉพาะขนาด/ลักษณะสำคัญจาก **Customer Drawing, Special Characteristics (CC/SC), และ PFMEA** (ห้ามทำ SPC ทุกจุดบน Drawing จน Operator วัดไม่ทัน!)\n  2. **Phase 2 — Select Process & Check Readiness:** ตรวจสอบว่าเครื่องมือวัดผ่าน **MSA / Gage R&R** (`%GRR < 10%` ใช้ได้ · `10–30%` ใช้ได้ตามเงื่อนไขของงานหรือต้นทุน · `> 30%` ยังไม่ควรใช้ตัดสิน — เตรียมเจาะลึกใน Module 9) และเลือกชนิด Control Chart ที่ถูกต้องจาก Module 6 · **ลำดับที่ถูกต้อง: ตรวจความเสถียรของกระบวนการด้วย Control Chart (ไม่มีสัญญาณ Special Cause) ก่อน แล้วจึงประเมินความสามารถ (Cp/Cpk(AIAG)) ห้ามสรุปความสามารถจากกระบวนการที่ยังไม่เสถียร**\n  3. **Phase 3 — Data Collection & Sampling Plan:** ออกแบบ **Rational Subgroup** (วิธีหยิบชิ้นงานให้ Within-subgroup เล็กที่สุด) + ความถี่ (`Frequency`) ตามความเร็วสายพานและโอกาสไหลของเครื่อง\n  4. **Phase 4 — Control Rules, Reaction & Sustain:** กำหนด **Mandatory + Optional SPC Rules**, ผูก **Reaction Plan / Escalation**, บรรจุลง **Control Plan**, และตรวจติดตามด้วย **LPA**",
       "interactiveIds": [],
       "assetIds": [
         "AST-M7-002"
@@ -101,7 +101,7 @@
       },
       "prevScreenId": "M7L1-S01",
       "nextScreenId": "M7L1-S03",
-      "markdownEn": "- **Steps to Deploy SPC on a New Production Line per AIAG / IATF 16949:**\n  1. **Phase 1 — Identify CTQ:** Select only critical dimensions/characteristics from the **Customer Drawing, Special Characteristics (CC/SC), and PFMEA** (never put SPC on every drawing dimension until operators cannot keep up!)\n  2. **Phase 2 — Select Process & Check Readiness:** Verify that measurement gages pass **MSA / Gage R&R** (`%GRR < 10%` acceptable · `10–30%` conditionally acceptable based on application or cost · `> 30%` not yet suitable for decisions — covered in depth in Module 9) and choose the right Control Chart type from Module 6 · **Correct sequence: verify process stability with a Control Chart (no Special Cause signals) first, then evaluate capability (Cp/Cpk); never conclude capability from an unstable process**\n  3. **Phase 3 — Data Collection & Sampling Plan:** Design the **Rational Subgroup** (sampling method that minimizes Within-subgroup variation) + frequency (`Frequency`) matched to line speed and machine drift risk\n  4. **Phase 4 — Control Rules, Reaction & Sustain:** Define **Mandatory + Optional SPC Rules**, link **Reaction Plan / Escalation**, embed into the **Control Plan**, and audit with **LPA**"
+      "markdownEn": "- **Steps to Deploy SPC on a New Production Line per AIAG / IATF 16949:**\n  1. **Phase 1 — Identify CTQ:** Select only critical dimensions/characteristics from the **Customer Drawing, Special Characteristics (CC/SC), and PFMEA** (never put SPC on every drawing dimension until operators cannot keep up!)\n  2. **Phase 2 — Select Process & Check Readiness:** Verify that measurement gages pass **MSA / Gage R&R** (`%GRR < 10%` acceptable · `10–30%` conditionally acceptable based on application or cost · `> 30%` not yet suitable for decisions — covered in depth in Module 9) and choose the right Control Chart type from Module 6 · **Correct sequence: verify process stability with a Control Chart (no Special Cause signals) first, then evaluate capability (Cp/Cpk(AIAG)); never conclude capability from an unstable process**\n  3. **Phase 3 — Data Collection & Sampling Plan:** Design the **Rational Subgroup** (sampling method that minimizes Within-subgroup variation) + frequency (`Frequency`) matched to line speed and machine drift risk\n  4. **Phase 4 — Control Rules, Reaction & Sustain:** Define **Mandatory + Optional SPC Rules**, link **Reaction Plan / Escalation**, embed into the **Control Plan**, and audit with **LPA**"
     },
     {
       "index": 3,
@@ -109,7 +109,7 @@
       "lessonId": "M7-L1",
       "lessonTitle": "SPC Implementation Roadmap",
       "title": "Identifying True CTQs (Focus on Critical Few, Not Trivial Many)",
-      "markdown": "- **กับดักที่พบบ่อย:** โรงงานบางแห่งเปิด Control Chart `40` จุดในเครื่องเดียว จนพนักงานใช้เวลาครึ่งกะนั่งวัดแทนที่จะควบคุมเครื่อง → สุดท้ายเกิดอาการ **จดเลขเดา (Pencil-Whipping)!**\n- **เกณฑ์คัดเลือก CTQ เข้า SPC อย่างชาญฉลาด:**\n  - **Safety / Regulatory / Fit & Function (`CC / SC`):** ขนาดที่ส่งผลต่อความปลอดภัยหรือการประกอบ\n  - **PFMEA High Risk (High Severity / High Action Priority `AP`):** จุดที่มีโอกาสหลุดไปหาลูกค้าหรือเกิด Defect ราคาแพง\n  - **Unstable / High-Variation Processes:** จุดที่ไวต่อการสึกหรอของ Tooling, อุณหภูมิ หรือ Batch Changeover (เช่น จุดที่ Cpk ยังต่ำกว่าเกณฑ์โรงงานของอุตสาหกรรมนั้น: `1.67` หรือ `1.50`)",
+      "markdown": "- **กับดักที่พบบ่อย:** โรงงานบางแห่งเปิด Control Chart `40` จุดในเครื่องเดียว จนพนักงานใช้เวลาครึ่งกะนั่งวัดแทนที่จะควบคุมเครื่อง → สุดท้ายเกิดอาการ **จดเลขเดา (Pencil-Whipping)!**\n- **เกณฑ์คัดเลือก CTQ เข้า SPC อย่างชาญฉลาด:**\n  - **Safety / Regulatory / Fit & Function (`CC / SC`):** ขนาดที่ส่งผลต่อความปลอดภัยหรือการประกอบ\n  - **PFMEA High Risk (High Severity / High Action Priority `AP`):** จุดที่มีโอกาสหลุดไปหาลูกค้าหรือเกิด Defect ราคาแพง\n  - **Unstable / High-Variation Processes:** จุดที่ไวต่อการสึกหรอของ Tooling, อุณหภูมิ หรือ Batch Changeover (เช่น จุดที่ Cpk(AIAG) / Cpk(JEDEC) ยังต่ำกว่าเกณฑ์โรงงานของอุตสาหกรรมนั้น: `1.67` หรือ `1.50`)",
       "interactiveIds": [],
       "assetIds": [
         "AST-M7-003"
@@ -124,7 +124,7 @@
       },
       "prevScreenId": "M7L1-S02",
       "nextScreenId": "M7L1-S04",
-      "markdownEn": "- **Common Trap:** Some plants open `40` Control Charts on a single machine, forcing operators to spend half a shift measuring instead of controlling the machine → ending in **Pencil-Whipping (faking numbers)!**\n- **Smart Criteria for Selecting CTQs for SPC:**\n  - **Safety / Regulatory / Fit & Function (`CC / SC`):** Dimensions affecting safety or assembly fit\n  - **PFMEA High Risk (High Severity / High Action Priority `AP`):** Points likely to escape to customers or cause costly defects\n  - **Unstable / High-Variation Processes:** Points sensitive to tooling wear, temperature, or batch changeover (e.g., points where Cpk is still below that industry's plant target: `1.67` or `1.50`)"
+      "markdownEn": "- **Common Trap:** Some plants open `40` Control Charts on a single machine, forcing operators to spend half a shift measuring instead of controlling the machine → ending in **Pencil-Whipping (faking numbers)!**\n- **Smart Criteria for Selecting CTQs for SPC:**\n  - **Safety / Regulatory / Fit & Function (`CC / SC`):** Dimensions affecting safety or assembly fit\n  - **PFMEA High Risk (High Severity / High Action Priority `AP`):** Points likely to escape to customers or cause costly defects\n  - **Unstable / High-Variation Processes:** Points sensitive to tooling wear, temperature, or batch changeover (e.g., points where Cpk(AIAG) / Cpk(JEDEC) is still below that industry's plant target: `1.67` or `1.50`)"
     },
     {
       "index": 4,
@@ -661,7 +661,7 @@
       "type": "MC",
       "question": "ขั้นตอน **Phase 1 แรกสุด** ของ SPC Implementation Roadmap ตามมาตรฐาน AIAG / IATF 16949 คือข้อใด",
       "choices": {
-        "A": "คำนวณค่า $C_{pk}$ ย้อนหลังจากข้อมูลการผลิตเดิมทุกขนาดบนแบบงาน",
+        "A": "คำนวณค่า $C_{pk(AIAG)}$ ย้อนหลังจากข้อมูลการผลิตเดิมทุกขนาดบนแบบงาน",
         "B": "กำหนดความถี่การสุ่มตัวอย่างและเขียน Reaction Plan สำหรับทุกสถานี",
         "C": "Identify CTQ คัดเลือกลักษณะสำคัญจาก Drawing (`CC/SC`) และ PFMEA",
         "D": "ติดตั้งซอฟต์แวร์บันทึกข้อมูลและอบรมการอ่านกฎควบคุมให้พนักงานหน้าไลน์"
@@ -670,7 +670,7 @@
       "explanation": "Phase 1 เริ่มจากการระบุ CTQ (Critical-to-Quality) จาก Drawing (`CC/SC`) และ PFMEA เพื่อรู้ก่อนว่าพารามิเตอร์ใดสำคัญต่อลูกค้าและมีความเสี่ยงสูง จึงค่อยวางระบบ MSA, Chart และแผนสุ่มในเฟสถัดไป",
       "questionEn": "What is the **very first Phase 1 step** of the SPC Implementation Roadmap per AIAG / IATF 16949?",
       "choicesEn": {
-        "A": "Calculate historical $C_{pk}$ across every dimension listed on the part drawing",
+        "A": "Calculate historical $C_{pk(AIAG)}$ across every dimension listed on the part drawing",
         "B": "Set sampling frequencies and draft Reaction Plans for all production stations",
         "C": "Identify CTQs from Drawing (`CC/SC`) and PFMEA",
         "D": "Install SPC charting software and train shop-floor operators on run rules"
@@ -709,7 +709,7 @@
       "type": "MC",
       "question": "ก่อนเริ่มเก็บข้อมูลทำ Control Chart ใน **Phase 2** ต้องมั่นใจว่าเครื่องมือวัดผ่านการตรวจสอบใดก่อนเสมอ (เตรียมเชื่อม Module 9)",
       "choices": {
-        "A": "การทดสอบความสามารถกระบวนการเบื้องต้น ($P_{pk}$) อย่างน้อย 100 ชิ้นงาน",
+        "A": "การทดสอบความสามารถกระบวนการเบื้องต้น ($C_{pk(JEDEC)}$) อย่างน้อย 100 ชิ้นงาน",
         "B": "การปรับตั้งค่าขีดจำกัดควบคุมให้เท่ากับขีดจำกัดสเปก (`UCL = USL`)",
         "C": "การตรวจรับรองความเร็วรอบสายพานและกำลังการผลิตสูงสุดของเครื่องจักร",
         "D": "MSA / Gage R&R (`%GRR`) เพื่อยืนยันความน่าเชื่อถือของระบบการวัด"
@@ -718,7 +718,7 @@
       "explanation": "ต้องผ่าน MSA / Gage R&R (`%GRR`) ก่อนเสมอเพื่อให้มั่นใจว่าความแปรปรวนจากเครื่องวัดไม่บดบังชิ้นงาน หาก Gage R&R พัง (Error ใหญ่กว่าชิ้นงาน) กราฟ SPC จะเตือนมั่วตลอดเวลา",
       "questionEn": "Before collecting data for Control Charts in **Phase 2**, which verification must the measurement system always pass first (bridging to Module 9)?",
       "choicesEn": {
-        "A": "An initial process performance study ($P_{pk}$) using at least 100 consecutive parts",
+        "A": "An initial process performance study ($C_{pk(JEDEC)}$) using at least 100 consecutive parts",
         "B": "Aligning control limits directly to specification limits (`UCL = USL`)",
         "C": "Certifying maximum conveyor line speed and machine cycle-time capacity",
         "D": "MSA / Gage R&R (`%GRR`) to confirm measurement system reliability"
@@ -783,7 +783,7 @@
       "choices": {
         "A": "ทำให้กราฟหลอกตาว่าเสถียร ทั้งที่ของเสียกำลังไหลผ่านสายผลิตไปหาลูกค้า",
         "B": "ทำให้ค่าพิสัย `R̄` กว้างขึ้นผิดปกติจนเกิดการหยุดเครื่องเพื่อตรวจสอบบ่อยเกินไป",
-        "C": "ช่วยลดความแปรปรวนแบบ Common Cause และเพิ่มค่า $C_{pk}$ ที่แท้จริงของเครื่องจักร",
+        "C": "ช่วยลดความแปรปรวนแบบ Common Cause และเพิ่มค่า $C_{pk(AIAG)}$ ที่แท้จริงของเครื่องจักร",
         "D": "ทำให้จุดบนกราฟ $\\bar{X}$ เกิดแนวโน้มเอียง (Trend) เร็วกว่าการสุ่มแบบต่อเนื่องปกติ"
       },
       "correct": "A",
@@ -792,7 +792,7 @@
       "choicesEn": {
         "A": "The chart falsely looks stable while defects continue flowing to customers",
         "B": "Average range `R̄` inflates artificially and causes excessive line stoppages",
-        "C": "Common-cause variation decreases and the machine's true $C_{pk}$ improves",
+        "C": "Common-cause variation decreases and the machine's true $C_{pk(AIAG)}$ improves",
         "D": "Points on the $\\bar{X}$ chart trigger Trend rules earlier than consecutive sampling"
       },
       "explanationEn": "Sampling must be unbiased to reflect true machine behavior; cherry-picking good parts hides real variation and lets defects escape to the customer"
@@ -853,7 +853,7 @@
       "type": "MC",
       "question": "ปัจจัยใดต่อไปนี้ **ควรเพิ่มความถี่ในการสุ่ม (Sampling Frequency ถี่ขึ้น)** บน Sampling Plan",
       "choices": {
-        "A": "เครื่องจักรทำงานเสถียรต่อเนื่องและมีค่า $C_{pk} = 2.50$ ตลอดทั้งปีที่ผ่านมา",
+        "A": "เครื่องจักรทำงานเสถียรต่อเนื่องและมีค่า $C_{pk(AIAG)} = 2.50$ ตลอดทั้งปีที่ผ่านมา",
         "B": "การทดสอบแบบทำลายชิ้นงานที่มีต้นทุนการผลิตสูงถึงชิ้นละ 50,000 บาท",
         "C": "เพิ่ง Setup / เปลี่ยน Lot วัตถุดิบ สายพานเร็วมาก หรือ Tooling สึกหรอเร็ว",
         "D": "กระบวนการมีระบบตรวจสอบอัตโนมัติ 100% ที่คัดแยกชิ้นงานเสียออกทันที"
@@ -862,7 +862,7 @@
       "explanation": "Risk-based Sampling ใช้ทรัพยากรไปจับจุดที่มีความเสี่ยงเปลี่ยนแปลงสูง เช่น ช่วงหลัง Setup, เปลี่ยน Lot วัตถุดิบ, สายผลิตความเร็วสูง หรือ Tooling สึกหรอเร็ว",
       "questionEn": "Which factor warrants **increasing Sampling Frequency (checking more often)** on the Sampling Plan?",
       "choicesEn": {
-        "A": "A highly stable machine maintaining $C_{pk} = 2.50$ throughout the past year",
+        "A": "A highly stable machine maintaining $C_{pk(AIAG)} = 2.50$ throughout the past year",
         "B": "Destructive testing required on high-value parts costing 50,000 baht each",
         "C": "Recent Setup, lot changeover, very high line speed, or rapid tooling wear",
         "D": "An automated 100% inline inspection system that rejects bad parts immediately"
@@ -947,7 +947,7 @@
       "bloom": "Understand",
       "difficulty": "Easy",
       "type": "TF",
-      "question": "ความถี่ของการสุ่มตรวจ (`Sampling Frequency`) บนไลน์ผลิตไม่ควรตายตัวตลอดกาล แต่สามารถทบทวนปรับห่างขึ้นหรือถี่ลงได้เมื่อความเสถียรและ $C_{pk}$ เปลี่ยนแปลงตามข้อมูลจริง",
+      "question": "ความถี่ของการสุ่มตรวจ (`Sampling Frequency`) บนไลน์ผลิตไม่ควรตายตัวตลอดกาล แต่สามารถทบทวนปรับห่างขึ้นหรือถี่ลงได้เมื่อความเสถียรและ $C_{pk(AIAG)}$ เปลี่ยนแปลงตามข้อมูลจริง",
       "choices": {
         "A": "ถูก (True)",
         "B": "ผิด (False)",
@@ -956,7 +956,7 @@
       },
       "correct": "A",
       "explanation": "เป็นแนวทางการจัดการทรัพยากรอย่างฉลาด (Dynamic/Risk-based Sampling Audit)",
-      "questionEn": "`Sampling Frequency` on a production line should not stay fixed forever, but can be reviewed and adjusted wider or tighter when stability and $C_{pk}$ change based on real data.",
+      "questionEn": "`Sampling Frequency` on a production line should not stay fixed forever, but can be reviewed and adjusted wider or tighter when stability and $C_{pk(AIAG)}$ change based on real data.",
       "choicesEn": {
         "A": "True",
         "B": "False",
@@ -1286,7 +1286,7 @@
       "question": "ในสาย **Multi-Spindle CNC (6 Spindles)** หากมี Spindle #3 เริ่มคลอนและผลิตชิ้นงานโตกว่าอีก 5 Spindles แต่ช่างสุ่มหยิบปนทุก Spindle ลงกราฟเดียว ผลคืออะไร",
       "choices": {
         "A": "กราฟ $\\bar{X}$ จะระบุหมายเลข Spindle #3 ที่ผิดปกติออกมาได้อย่างแม่นยำทันที",
-        "B": "ค่า $C_{pk}$ ที่คำนวณจากกราฟรวมจะพุ่งสูงขึ้นเป็น `3.0` เพราะจุดเฉลี่ยถ่วงดุลกัน",
+        "B": "ค่า $C_{pk(AIAG)}$ ที่คำนวณจากกราฟรวมจะพุ่งสูงขึ้นเป็น `3.0` เพราะจุดเฉลี่ยถ่วงดุลกัน",
         "C": "สัญญาณจาก Spindle #3 ถูกกลบหรือแยกไม่ออกว่าหัวไหนเสีย ต้องแยกตาม Spindle",
         "D": "ค่า Range (`R`) ของแต่ละ Subgroup จะลดลงเข้าใกล้ `0` เพราะมีหัวอื่นช่วยหารเฉลี่ย"
       },
@@ -1295,7 +1295,7 @@
       "questionEn": "On a **Multi-Spindle CNC (6 Spindles)**, if Spindle #3 loosens and makes parts larger than the other 5 spindles, but the technician mixes all spindles into one chart, what happens?",
       "choicesEn": {
         "A": "The $\\bar{X}$ chart immediately identifies Spindle #3 as the faulty head",
-        "B": "Calculated $C_{pk}$ jumps to `3.0` because the other five spindles balance the mean",
+        "B": "Calculated $C_{pk(AIAG)}$ jumps to `3.0` because the other five spindles balance the mean",
         "C": "Spindle #3's signal is masked or unidentifiable — separate charts per spindle are needed",
         "D": "Subgroup Range (`R`) drops near `0` because averaging six heads cancels spread"
       },
@@ -1645,7 +1645,7 @@
       "type": "MC",
       "question": "หากเครื่องจักรติดตั้ง **Auto PLC + MES** ที่สามารถสั่ง **\"Auto-Interlock หยุดสายพานทันที\"** เมื่อ `Raw Data > USL` หรือติด `Rule 1` ข้อได้เปรียบทาง Escalation คืออะไร",
       "choices": {
-        "A": "ทำให้ค่า $C_{pk}$ ของกระบวนการเพิ่มขึ้นโดยอัตโนมัติโดยไม่ต้องปรับปรุงเครื่องจักร",
+        "A": "ทำให้ค่า $C_{pk(AIAG)}$ ของกระบวนการเพิ่มขึ้นโดยอัตโนมัติโดยไม่ต้องปรับปรุงเครื่องจักร",
         "B": "สามารถยกเลิกบทบาทของวิศวกรคุณภาพและหัวหน้าไลน์ในระบบ Escalation ได้ทั้งหมด",
         "C": "ช่วยลดจำนวนพารามิเตอร์ CTQ ที่จำเป็นต้องควบคุมบนแบบวิศวกรรมและ Control Plan",
         "D": "ตัดความเสี่ยงลืมจดหรือลังเลไม่กล้าหยุด และจำกัดของเสียหลุดสายพานถัดไปเป็นศูนย์"
@@ -1654,7 +1654,7 @@
       "explanation": "Digital Interlock และ Lot Hold อัตโนมัติ (แนวปฏิบัติ) ตัดความเสี่ยงจาก Human Forgetfulness (ลืมจด/ไม่กล้าหยุด) และจำกัดจำนวนของเสียที่หลุดเข้าสายพานถัดไปให้เป็นศูนย์ทันทีโดยไม่พึ่งความจำของคน",
       "questionEn": "If a machine has **Auto PLC + MES** that triggers an **\"Auto-Interlock to stop the line immediately\"** when `Raw Data > USL` or `Rule 1` fires, what is the Escalation advantage?",
       "choicesEn": {
-        "A": "Automatically raises process $C_{pk}$ without needing any mechanical improvement",
+        "A": "Automatically raises process $C_{pk(AIAG)}$ without needing any mechanical improvement",
         "B": "Eliminates Quality Engineer and Line Leader roles across all escalation tiers",
         "C": "Reduces the number of CTQ characteristics required on drawings and Control Plans",
         "D": "Eliminates human hesitation or missed logs and cuts downstream escapes to zero"
@@ -1695,7 +1695,7 @@
       "choices": {
         "A": "เพื่อยืนยันทันทีว่าการซ่อมพาเครื่องกลับใกล้ `CL` ได้จริงก่อนผลิตต่อเนื่อง",
         "B": "เพื่อขยายความกว้างของเส้น `UCL/LCL` ให้รองรับความแปรปรวนหลังการปรับตั้ง",
-        "C": "เพื่อเพิ่มจำนวนขนาดตัวอย่างสะสมให้ครบ `100` ชิ้นสำหรับการคำนวณ $C_{pk}$ ทันที",
+        "C": "เพื่อเพิ่มจำนวนขนาดตัวอย่างสะสมให้ครบ `100` ชิ้นสำหรับการคำนวณ $C_{pk(AIAG)}$ ทันที",
         "D": "เพื่อให้สามารถข้ามรอบการสุ่มตรวจตามแผนปกติในชั่วโมงถัดไปได้โดยไม่ผิดกฎ"
       },
       "correct": "A",
@@ -1704,7 +1704,7 @@
       "choicesEn": {
         "A": "To confirm right away that the fix returned output near `CL` before running",
         "B": "To widen `UCL/LCL` limits so they absorb post-adjustment machine variation",
-        "C": "To reach `100` cumulative samples quickly for an immediate $C_{pk}$ release study",
+        "C": "To reach `100` cumulative samples quickly for an immediate $C_{pk(AIAG)}$ release study",
         "D": "To allow skipping the next scheduled hourly check without violating Control Plan"
       },
       "explanationEn": "Measuring a Confirmation Subgroup immediately verifies that the repair actually returned the machine near target (`CL`); resuming without confirmation risks making scrap for 1 full extra hour"
@@ -1720,7 +1720,7 @@
         "A": "การทดสอบ Normality Test ซ้ำ 10 รอบควบคู่กับการคำนวณค่า `Z-Score` ใหม่",
         "B": "การปรับเปลี่ยนชนิด Control Chart จาก $\\bar{X}$-$R$ เป็น `np Chart` และ `c Chart`",
         "C": "OCAP, 7 QC Tools (Fishbone/Pareto/Scatter), 5 Why และ PDCA/DMAIC",
-        "D": "การลบจุด OOC ออกจากฐานข้อมูลแล้วคำนวณค่า $P_{pk}$ ใหม่จากข้อมูลที่เหลือ"
+        "D": "การลบจุด OOC ออกจากฐานข้อมูลแล้วคำนวณค่า $C_{pk(JEDEC)}$ ใหม่จากข้อมูลที่เหลือ"
       },
       "correct": "C",
       "explanation": "เชื่อมต่อตรงจาก Module 7 Process Monitoring เข้าสู่ Module 8 Problem Solving ซึ่งใช้ชุดเครื่องมือ OCAP, 7 QC Tools (Fishbone/Pareto/Scatter), 5 Why และ PDCA/DMAIC เพื่อสืบหาต้นเหตุและแก้ไขถาวร",
@@ -1729,7 +1729,7 @@
         "A": "Repeating Normality Tests 10 times alongside recalculating new `Z-Score` projections",
         "B": "Switching the station's Control Chart from $\\bar{X}$-$R$ to `np` and `c` Charts",
         "C": "OCAP, 7 QC Tools (Fishbone/Pareto/Scatter), 5 Why, and PDCA/DMAIC",
-        "D": "Deleting OOC points from the database and recomputing $P_{pk}$ on remaining data"
+        "D": "Deleting OOC points from the database and recomputing $C_{pk(JEDEC)}$ on remaining data"
       },
       "explanationEn": "Bridges directly from Module 7 Process Monitoring into Module 8 Problem Solving using OCAP, 7 QC Tools (Fishbone/Pareto/Scatter), 5 Why, and PDCA/DMAIC for root cause elimination"
     },
@@ -1742,7 +1742,7 @@
       "question": "จุดประสงค์หลักของการทำ **Layered Process Audit (LPA ตาม `AIAG CQI-8`)** กับระบบ SPC คือข้อใด",
       "choices": {
         "A": "ใช้แทนกระบวนการสอบเทียบเครื่องมือวัดและการศึกษา Gage R&R ประจำปี",
-        "B": "ใช้คำนวณเส้นควบคุม `UCL/LCL` และค่า $C_{pk}$ ใหม่ให้ทุกสถานีทุกสัปดาห์",
+        "B": "ใช้คำนวณเส้นควบคุม `UCL/LCL` และค่า $C_{pk(AIAG)}$ ใหม่ให้ทุกสถานีทุกสัปดาห์",
         "C": "ใช้จับผิดเพื่อประเมินตัดโบนัสพนักงานหน้าเครื่องที่รายงานจุดหลุดขอบเขต",
         "D": "รักษาวินัยการปฏิบัติตาม Control Plan และ SPC หน้างานผ่านการตรวจหลายชั้น"
       },
@@ -1751,7 +1751,7 @@
       "questionEn": "What is the primary purpose of conducting **Layered Process Audits (LPA per `AIAG CQI-8`)** on an SPC system?",
       "choicesEn": {
         "A": "Replacing annual gage calibration schedules and Gage R&R studies on the line",
-        "B": "Recalculating fresh `UCL/LCL` limits and $C_{pk}$ indices across stations weekly",
+        "B": "Recalculating fresh `UCL/LCL` limits and $C_{pk(AIAG)}$ indices across stations weekly",
         "C": "Catching individual mistakes to deduct bonuses from operators reporting OOC",
         "D": "Sustaining Control Plan and shop-floor SPC discipline via multi-level audits"
       },
@@ -1839,7 +1839,7 @@
       "choices": {
         "A": "ตรวจสอบเฉพาะความสะอาดเรียบร้อยของแฟ้มเอกสารและลายเซ็นปิดกะท้ายตาราง",
         "B": "ตรวจนับจำนวนแผ่นกราฟย้อนหลังในแฟ้มเอกสารทั้งหมดว่าครบตามจำนวนวันทำงานของเดือนที่ผ่านมา",
-        "C": "ขอดูรายงานสรุปค่า $C_{pk}$ รายเดือนที่ฝ่ายวิศวกรรมคุณภาพส่งเข้าห้องประชุม",
+        "C": "ขอดูรายงานสรุปค่า $C_{pk(AIAG)}$ รายเดือนที่ฝ่ายวิศวกรรมคุณภาพส่งเข้าห้องประชุม",
         "D": "ดูวิธีวัดจริงเทียบ Event Log และถามกฎเสริมนอกเหนือ `Rule 1` กับวิธีทำเมื่อ OOC"
       },
       "correct": "D",
@@ -1848,7 +1848,7 @@
       "choicesEn": {
         "A": "Checking only binder neatness and supervisor sign-off signatures at shift end",
         "B": "Counting archived chart sheets to confirm every workday of the month is filed",
-        "C": "Reviewing monthly $C_{pk}$ summary slides prepared by Quality Engineering",
+        "C": "Reviewing monthly $C_{pk(AIAG)}$ summary slides prepared by Quality Engineering",
         "D": "Observing live measurement vs Event Log and asking optional rules and OOC steps"
       },
       "explanationEn": "Gemba observation — watching the operator measure live against the Event Log and asking orally which optional rules apply beyond `Rule 1` and what to do on OOC — immediately reveals true understanding"

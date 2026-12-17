@@ -1813,7 +1813,7 @@
       "lessonId": "M3-L4",
       "lessonTitle": "Practical Tests & Machine A vs B Workshop",
       "title": "Practical Summary & Bridge to Module 4",
-      "markdown": "- ทบทวน Workflow: `Sample Strategy → CI → Assumptions Check → Hypothesis Test → Practical Action` และเชื่อมต่อไป **Module 4 (Process Capability: Cp/Cpk/Pp/Ppk)**",
+      "markdown": "- ทบทวน Workflow: `Sample Strategy → CI → Assumptions Check → Hypothesis Test → Practical Action` และเชื่อมต่อไป **Module 4 (Process Capability: Cp/Cpk(AIAG)/Pp/Cpk(JEDEC))**",
       "interactiveIds": [],
       "assetIds": [
         "AST-M3-018"
@@ -1863,7 +1863,7 @@
           "duration": 10.6,
           "visual": "big-number",
           "visualParams": {
-            "value": "Cpk",
+            "value": "Cpk(AIAG)",
             "label": "โมดูล 4: Process Capability"
           },
           "caption": "โมดูลหน้า: Process Capability เทียบสเปกลูกค้า",
@@ -1872,7 +1872,7 @@
           "enReference": "Next module we look at whether the process is good enough against the customer specification, in process capability."
         }
       ],
-      "markdownEn": "- Review workflow: `Sample Strategy → CI → Assumptions Check → Hypothesis Test → Practical Action` and bridge to **Module 4 (Process Capability: Cp/Cpk/Pp/Ppk)**."
+      "markdownEn": "- Review workflow: `Sample Strategy → CI → Assumptions Check → Hypothesis Test → Practical Action` and bridge to **Module 4 (Process Capability: Cp/Cpk(AIAG)/Pp/Cpk(JEDEC))**."
     },
     {
       "index": 27,
@@ -2700,7 +2700,7 @@
         "A": "Consumer's Risk (Escape)",
         "B": "Rational Subgroup Sampling",
         "C": "Producer's Risk (False Alarm)",
-        "D": "Process Capability Index (Cpk)"
+        "D": "Process Capability Index (Cpk(AIAG))"
       },
       "correct": "C",
       "explanation": "Producer's Risk ($\\alpha$) คือความเสี่ยงที่ผู้ผลิตทิ้ง/หยุดงานดีโดยเข้าใจผิดว่าเป็นของเสีย",
@@ -2709,7 +2709,7 @@
         "A": "Consumer's Risk (Escape)",
         "B": "Rational Subgroup Sampling",
         "C": "Producer's Risk (False Alarm)",
-        "D": "Process Capability Index (Cpk)"
+        "D": "Process Capability Index (Cpk(AIAG))"
       },
       "explanationEn": "Producer's Risk ($\\alpha$) is the risk of rejecting or stopping a good process by mistake."
     },
@@ -3322,20 +3322,20 @@
       "question": "หลังจากใช้ Module 3 ยืนยันแล้วว่าเครื่อง B มีค่าเฉลี่ยแรงดึง `125.15 N` สูงกว่าเครื่อง A คำถามสำคัญถัดไปใน **Module 4 (Process Capability)** คือข้อใด",
       "choices": {
         "A": "ต้องเปลี่ยนวิธีสุ่มตัวอย่างจาก Random เป็น Convenience หรือไม่",
-        "B": "เครื่อง B มีความสามารถ (`Cp/Cpk`) และเสถียรพอทำ SPC หรือไม่",
+        "B": "เครื่อง B มีความสามารถ (`Cp/Cpk(AIAG)`) และเสถียรพอทำ SPC หรือไม่",
         "C": "ต้องปรับเพิ่มระดับนัยสำคัญ $\\alpha$ จาก 0.05 เป็น 0.20 หรือไม่",
         "D": "สามารถยกเลิกการตรวจวัดระบบเครื่องมือวัด (MSA) ได้หรือไม่"
       },
       "correct": "B",
-      "explanation": "T-test ดูแค่ค่าเฉลี่ย แต่ Capability ($C_p/C_{pk}$) ดูทั้งตำแหน่งและความกว้างของความแปรปรวนเทียบ USL/LSL ของลูกค้า รวมถึงความเสถียรก่อนเข้า SPC",
+      "explanation": "T-test ดูแค่ค่าเฉลี่ย แต่ Capability ($C_p/C_{pk(AIAG)}$) ดูทั้งตำแหน่งและความกว้างของความแปรปรวนเทียบ USL/LSL ของลูกค้า รวมถึงความเสถียรก่อนเข้า SPC",
       "questionEn": "After Module 3 confirms Machine B has a higher mean pull force of `125.15 N` than Machine A, what is the key next question in **Module 4 (Process Capability)**?",
       "choicesEn": {
         "A": "Should we switch from Random to Convenience sampling next?",
-        "B": "Is Machine B capable (`Cp/Cpk`) and stable for SPC?",
+        "B": "Is Machine B capable (`Cp/Cpk(AIAG)`) and stable for SPC?",
         "C": "Should we raise significance level $\\alpha$ from 0.05 to 0.20?",
         "D": "Can we skip Measurement System Analysis (MSA) for Machine B?"
       },
-      "explanationEn": "T-tests only check the mean, whereas Capability ($C_p/C_{pk}$) evaluates both centering and spread against customer USL/LSL and stability for SPC."
+      "explanationEn": "T-tests only check the mean, whereas Capability ($C_p/C_{pk(AIAG)}$) evaluates both centering and spread against customer USL/LSL and stability for SPC."
     },
     {
       "id": "M3-Q061",

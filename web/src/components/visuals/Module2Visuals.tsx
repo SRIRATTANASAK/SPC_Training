@@ -1148,7 +1148,7 @@ export const AstM2012NormalityQQComparison: React.FC = () => {
           </svg>
 
           <div className="text-[11px] text-slate-800 leading-snug">
-            <strong className="text-emerald-700">{uiT('ผลตรวจ (p = 0.42):')}</strong> {uiT('ยังไม่พบหลักฐานว่าไม่ปกติ (ใช้สูตร Z / Cpk มาตรฐานได้เมื่อกระบวนการเสถียร)')}
+            <strong className="text-emerald-700">{uiT('ผลตรวจ (p = 0.42):')}</strong> {uiT('ยังไม่พบหลักฐานว่าไม่ปกติ (ใช้สูตร Z / Cpk(AIAG) มาตรฐานได้เมื่อกระบวนการเสถียร)')}
           </div>
         </div>
 

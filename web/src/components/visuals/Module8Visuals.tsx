@@ -996,7 +996,7 @@ export const V13_8D = ['D1 Team', 'D2 Describe', 'D3 Contain', 'D4 RCA', 'D5–D
 export const V13_FRAMES = [
   { name: 'PDCA (Deming Wheel)', flow: 'Plan → Do → Check → Act (หมุนต่อเนื่อง)', fit: 'มาตรฐานงานหน้าไลน์ประจำวัน · ทดสอบการแก้ OOC เบื้องต้น' },
   { name: 'Kaizen', flow: 'ปรับทีละนิดเร็ว ๆ ร่วมกันหน้างาน (Gemba)', fit: 'ลด Muda · จัดสถานีวัด · Poka-Yoke เล็ก ๆ' },
-  { name: 'DMAIC (Six Sigma)', flow: 'Define → Measure → Analyze → Improve → Control', fit: 'ปัญหาเรื้อรัง (Chronic Low Cpk) · หลายตัวแปร' },
+  { name: 'DMAIC (Six Sigma)', flow: 'Define → Measure → Analyze → Improve → Control', fit: 'ปัญหาเรื้อรัง (Chronic Low Cpk(AIAG)) · หลายตัวแปร' },
   { name: '8D (Eight Disciplines)', flow: '', fit: 'OOC รุนแรง / Customer Claim · กักกันด่วน + Horizontal Deployment' },
 ];
 export const AstM8013Frameworks: React.FC<VisualProps> = ({ caption, step }) => (
@@ -1084,7 +1084,7 @@ const CaseXbarChart: React.FC<{ w: number; title: string; upto: number }> = ({ w
 /* ========== V14 · M8L4-S02 · AST-M8-014 ========== */
 export const V14_GATES = [
   { name: 'Confirmation Run', text: 'อย่างน้อย 8–20 Subgroups (กฎของทีม) · Mean ชิด Target · 0 OOC' },
-  { name: 'After Capability', text: 'Cpk ถึงเกณฑ์โรงงาน (AIAG ≥ 1.67 · JEDEC ≥ 1.50)' },
+  { name: 'After Capability', text: 'Cpk(AIAG) / Cpk(JEDEC) ถึงเกณฑ์โรงงาน (AIAG ≥ 1.67 · JEDEC ≥ 1.50)' },
   { name: 'Phase I Limit Update', text: 'เฉพาะเมื่อลด Common Cause สำเร็จ (ห้ามขยายเส้นซ่อนปัญหา)' },
   { name: 'Living Documentation', text: 'PFMEA · Control Plan · WI · ขยายผล Poka-Yoke ไปเครื่องพี่น้อง' },
 ];
@@ -1316,8 +1316,8 @@ export const AstM8017Closure: React.FC<VisualProps> = ({ caption, step }) => {
           render={(w) => (
             <IndexScale
               w={w}
-              title={uiT('แถวดัชนี Ppk ก่อนแก้ {0} ช่วงเกิดเหตุ {1} หลังแก้ {2}', f3(n.ppkBefore), f3(n.ppkIncident), f3(n.ppkAfter))}
-              head={uiT('แถว ① Ppk (s overall)')}
+              title={uiT('แถวดัชนี Cpk(JEDEC) ก่อนแก้ {0} ช่วงเกิดเหตุ {1} หลังแก้ {2}', f3(n.ppkBefore), f3(n.ppkIncident), f3(n.ppkAfter))}
+              head={uiT('แถว ① Cpk(JEDEC) (s overall)')}
               max={3}
               thresholds={V17_THRESHOLDS}
               thresholdLabel={uiT(thr)}
@@ -1327,7 +1327,7 @@ export const AstM8017Closure: React.FC<VisualProps> = ({ caption, step }) => {
                 ...(show(2) ? [{ key: 'after', v: n.ppkAfter, label: `After ${f3(n.ppkAfter)}`, tone: 'good' as const, above: true }] : []),
               ]}
               arrow={show(2) ? ['before', 'after'] : undefined}
-              data={{ index: 'Ppk' }}
+              data={{ index: 'Cpk(JEDEC)' }}
             />
           )}
         />
@@ -1338,13 +1338,13 @@ export const AstM8017Closure: React.FC<VisualProps> = ({ caption, step }) => {
           render={(w) => (
             <IndexScale
               w={w}
-              title={uiT('แถวดัชนี Cpk เฉพาะหลังแก้ {0}', f3(n.cpkAfter))}
-              head={uiT('แถว ② Cpk (After เท่านั้น · σ̂ = R̄/d₂)')}
+              title={uiT('แถวดัชนี Cpk(AIAG) เฉพาะหลังแก้ {0}', f3(n.cpkAfter))}
+              head={uiT('แถว ② Cpk(AIAG) (After เท่านั้น · σ̂ = R̄/d₂)')}
               max={3}
               thresholds={V17_THRESHOLDS}
               thresholdLabel={uiT(thr)}
               markers={[{ key: 'after', v: n.cpkAfter, label: `After ${f3(n.cpkAfter)}`, tone: 'good', above: true }]}
-              data={{ index: 'Cpk' }}
+              data={{ index: 'Cpk(AIAG)' }}
             />
           )}
         />
@@ -1469,8 +1469,8 @@ export const M8_STEP_CUES: Record<string, { cue: string; seg: number }[]> = {
     { cue: 'Scatter r', seg: 0 },
   ],
   'M8L4-S07': [
-    { cue: 'Ppk Before / Incident', seg: 0 },
-    { cue: 'Ppk After + Cpk After', seg: 0 },
+    { cue: 'Cpk(JEDEC) Before / Incident', seg: 0 },
+    { cue: 'Cpk(JEDEC) After + Cpk(AIAG) After', seg: 0 },
     { cue: 'ตราสรุปของหลักสูตร', seg: 0 },
   ],
   'M8L4-S08': [

@@ -20,9 +20,9 @@ const STEPS = [
   { cue: 'ws_rbar', sym: 'R̄', title: 'พิสัยเฉลี่ย R̄ และ σ̂ (within)', say: 'หาพิสัย (สูง−ต่ำ) ของแต่ละกลุ่ม เฉลี่ยเป็น R̄ แล้วหารด้วย d2 ได้ σ̂' },
   { cue: 'ws_s', sym: 's', title: 'ส่วนเบี่ยงเบนมาตรฐานรวม s (overall)', say: 'ใช้ข้อมูลดิบทุกชิ้นคำนวณ s ซึ่งรวมความแปรปรวนระหว่างกลุ่มด้วย' },
   { cue: 'ws_cp', sym: 'Cp', title: 'Cp: ความกว้างสเปกเทียบ 6σ̂', say: 'เทียบความกว้างสเปกกับความกว้างของกระบวนการ (ไม่สนใจว่าอยู่กลางหรือไม่)' },
-  { cue: 'ws_cpk', sym: 'Cpk', title: 'Cpk: วัดจากค่าเฉลี่ยไปด้านที่ใกล้สเปกที่สุด', say: 'ใช้ระยะถึงขอบสเปกที่ใกล้กว่า หารด้วย 3σ̂' },
+  { cue: 'ws_cpk', sym: 'Cpk(AIAG)', title: 'Cpk(AIAG): วัดจากค่าเฉลี่ยไปด้านที่ใกล้สเปกที่สุด', say: 'ใช้ระยะถึงขอบสเปกที่ใกล้กว่า หารด้วย 3σ̂' },
   { cue: 'ws_pp', sym: 'Pp', title: 'Pp: เหมือน Cp แต่ใช้ s (overall)', say: 'ใช้ความแปรปรวนระยะยาว s แทน σ̂' },
-  { cue: 'ws_ppk', sym: 'Ppk', title: 'Ppk: เหมือน Cpk แต่ใช้ s (overall)', say: 'ค่าสุดท้ายที่ใช้ตัดสินสมรรถนะระยะยาว' },
+  { cue: 'ws_ppk', sym: 'Cpk(JEDEC)', title: 'Cpk(JEDEC): เหมือน Cpk(AIAG) แต่ใช้ s (overall)', say: 'ค่าสุดท้ายที่ใช้ตัดสินสมรรถนะระยะยาว' },
 ] as const;
 
 const f2 = (v: number) => (Math.round(v * 100) / 100).toFixed(2);
@@ -171,11 +171,11 @@ export const WorkshopAnimation: React.FC<{ rows?: WorkshopRow[] }> = ({ rows = [
       case 3:
         return `Cp = (USL − LSL) / (6 × σ̂) = ${f2(USL - LSL)} / (6 × ${f4(st.sw)}) = ${f2(st.cp)}`;
       case 4:
-        return `Cpk = min(USL − X̿, X̿ − LSL) / (3 × σ̂) = ${f4(st.near)} / (3 × ${f4(st.sw)}) = ${f2(st.cpk)}  (${uiT('ด้าน {0}', st.side)})`;
+        return `Cpk(AIAG) = min(USL − X̿, X̿ − LSL) / (3 × σ̂) = ${f4(st.near)} / (3 × ${f4(st.sw)}) = ${f2(st.cpk)}  (${uiT('ด้าน {0}', st.side)})`;
       case 5:
         return `Pp = (USL − LSL) / (6 × s) = ${f2(USL - LSL)} / (6 × ${f4(st.s)}) = ${f2(st.pp)}`;
       default:
-        return `Ppk = min(USL − X̿, X̿ − LSL) / (3 × s) = ${f4(st.near)} / (3 × ${f4(st.s)}) = ${f2(st.ppk)}  (${uiT('ด้าน {0}', st.side)})`;
+        return `Cpk(JEDEC) = min(USL − X̿, X̿ − LSL) / (3 × s) = ${f4(st.near)} / (3 × ${f4(st.s)}) = ${f2(st.ppk)}  (${uiT('ด้าน {0}', st.side)})`;
     }
   })();
 
@@ -184,9 +184,9 @@ export const WorkshopAnimation: React.FC<{ rows?: WorkshopRow[] }> = ({ rows = [
     ['R̄', f4(st.rbar), 1],
     ['s', f4(st.s), 2],
     ['Cp', f2(st.cp), 3],
-    ['Cpk', f2(st.cpk), 4],
+    ['Cpk(AIAG)', f2(st.cpk), 4],
     ['Pp', f2(st.pp), 5],
-    ['Ppk', f2(st.ppk), 6],
+    ['Cpk(JEDEC)', f2(st.ppk), 6],
   ] as const;
 
   const btn =

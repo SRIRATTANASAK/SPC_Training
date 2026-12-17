@@ -47,21 +47,21 @@ export const UI_DICT_M07: Record<string, string> = {
   'Rational Subgroup + ความถี่': 'Rational Subgroup + Frequency',
   'แผนวางระบบ SPC 4 เฟส พร้อมด่านเครื่องมือวัด Gage R&R':
     '4-phase SPC deployment plan with Gage R&R measurement gate',
-  'ด่านเครื่องมือวัด (%GRR) — ไม่ใช่เกณฑ์ Cp/Cpk':
-    'Measurement Gage Gate (%GRR) — not a Cp/Cpk criterion',
+  'ด่านเครื่องมือวัด (%GRR) — ไม่ใช่เกณฑ์ Cp/Cpk(AIAG)':
+    'Measurement Gage Gate (%GRR) — not a Cp/Cpk(AIAG) criterion',
   '< 10% ใช้ได้': '< 10% Acceptable',
   '10–30% ใช้ได้ตามเงื่อนไข': '10–30% Conditional',
   '> 30% ยังไม่ควรใช้ตัดสิน': '> 30% Not Suitable',
-  'เสถียรก่อน แล้วจึง Cp/Cpk': 'Stability First, Then Cp/Cpk',
+  'เสถียรก่อน แล้วจึง Cp/Cpk(AIAG)': 'Stability First, Then Cp/Cpk(AIAG)',
 
   // V3 · M7L1-S03 · AST-M7-003
-  'Unstable / High-Variation: Cpk ต่ำกว่า 1.67 หรือ 1.50 = เข้าเกณฑ์ทบทวน':
-    'Unstable / High-Variation: Cpk below 1.67 or 1.50 = Review Trigger',
+  'Unstable / High-Variation: Cpk(AIAG) / Cpk(JEDEC) ต่ำกว่า 1.67 หรือ 1.50 = เข้าเกณฑ์ทบทวน':
+    'Unstable / High-Variation: Cpk(AIAG) / Cpk(JEDEC) below 1.67 or 1.50 = Review Trigger',
   'กับดัก: เปิด SPC 40 จุดในเครื่องเดียว': 'Trap: Opening 40 SPC charts on 1 machine',
   'กับดัก: เปิด SPC 40 จุดในเครื่องเดียว → Pencil-Whipping':
     'Trap: Opening 40 SPC charts on 1 machine → Pencil-Whipping',
-  'กรวยคัด CTQ จาก 40 จุดบนแบบเหลือเฉพาะจุดสำคัญ Critical Few ด้วยเกณฑ์ CC SC PFMEA และ Cpk':
-    'CTQ funnel filtering 40 drawing points down to the Critical Few using CC/SC, PFMEA, and Cpk criteria',
+  'กรวยคัด CTQ จาก 40 จุดบนแบบเหลือเฉพาะจุดสำคัญ Critical Few ด้วยเกณฑ์ CC SC PFMEA และ Cpk(AIAG)':
+    'CTQ funnel filtering 40 drawing points down to the Critical Few using CC/SC, PFMEA, and Cpk(AIAG) criteria',
   'คัดให้งานวัดคุมได้จริง': 'Filtered so shop-floor measurement is practical',
 
   // V4 · M7L1-S04 · AST-M7-004
