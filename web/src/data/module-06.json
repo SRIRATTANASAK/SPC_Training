@@ -1594,7 +1594,7 @@
       "bloom": "Apply",
       "difficulty": "Medium",
       "type": "MC",
-      "question": "สำหรับร้านเบเกอรี่/โรงงานบรรจุภัณฑ์ที่ตรวจ **\"จำนวนจุดรั่วต่อม้วนฟิล์มขนาด 500 เมตรเท่ากันทุกม้วน\"** ควรเลือก Control Chart ใด",
+      "question": "สำหรับโรงงานบรรจุภัณฑ์ที่ตรวจ **\"จำนวนจุดรั่วต่อม้วนฟิล์มขนาด 500 เมตรเท่ากันทุกม้วน\"** ควรเลือก Control Chart ใด",
       "choices": {
         "A": "`p` Chart",
         "B": "`np` Chart",
@@ -1978,7 +1978,7 @@
       "bloom": "Apply",
       "difficulty": "Medium",
       "type": "MC",
-      "question": "จากข้อมูลจริง **Workshop Part B** (`workshop_m6_attribute_inspection.csv`, `20 Lots`, `∑n = 2,835`, `∑d = 80`) ค่า Center Line **`p̄`** และ **`UCL_p` ที่ `LOT-12` (`n = 150`)** เท่ากับเท่าใด",
+      "question": "จากข้อมูลสาธิต **Workshop Part B** (`workshop_m6_attribute_inspection.csv`, `20 Lots`, `∑n = 2,835`, `∑d = 80`) ค่า Center Line **`p̄`** และ **`UCL_p` ที่ `LOT-12` (`n = 150`)** เท่ากับเท่าใด",
       "choices": {
         "A": "`p̄ = 0.06455`, `UCL_p = 0.1290`",
         "B": "`p̄ = 0.09333`, `UCL_p = 0.1500`",
@@ -2074,7 +2074,7 @@
       "bloom": "Evaluate",
       "difficulty": "Medium",
       "type": "MC",
-      "question": "บน **`u` Chart ของ Workshop Part B** (`ū = 0.06455`) ทำไม Lot เล็ก (`n <= 135` เช่น `LOT-03` `n=100`) ถึงได้ **`LCL_u = 0`** แต่ Lot ใหญ่ (`LOT-04` `n=180`) ถึงมี **`LCL_u = 0.0077 > 0`**",
+      "question": "บน **`u` Chart ของ Workshop Part B** (`ū = 0.06455`) ทำไม Lot เล็ก (`n <= 139` เช่น `LOT-03` `n=100`) ถึงได้ **`LCL_u = 0`** แต่ Lot ใหญ่ (`LOT-04` `n=180`) ถึงมี **`LCL_u = 0.0077 > 0`**",
       "choices": {
         "A": "เพราะ `n` ใหญ่ขึ้นทำให้ $\\pm 3\\sqrt{\\bar{u}/n_i}$ แคบลงจนเส้น `LCL` ยกตัวพ้น `0`",
         "B": "เพราะ `LOT-04` มีจำนวนจุดตำหนิเป็นศูนย์ ทำให้ซอฟต์แวร์ยกเส้น `LCL` ขึ้นอัตโนมัติ",
@@ -2083,7 +2083,7 @@
       },
       "correct": "A",
       "explanation": "กลไกสำคัญของ Staircase limits: เมื่อขนาด `n` ใหญ่ขึ้นตัวหาร $n_i$ จะโตขึ้น ขอบเขต $\\pm 3\\sqrt{\\bar{u}/n_i}$ จึงแคบเข้าจนเส้น `LCL` ยกตัวพ้น `0` ขึ้นมาได้",
-      "questionEn": "On the **`u` Chart of Workshop Part B** (`ū = 0.06455`), why do smaller Lots (`n <= 135`, e.g., `LOT-03` `n=100`) have **`LCL_u = 0`**, while larger Lots (`LOT-04` `n=180`) have **`LCL_u = 0.0077 > 0`**?",
+      "questionEn": "On the **`u` Chart of Workshop Part B** (`ū = 0.06455`), why do smaller Lots (`n <= 139`, e.g., `LOT-03` `n=100`) have **`LCL_u = 0`**, while larger Lots (`LOT-04` `n=180`) have **`LCL_u = 0.0077 > 0`**?",
       "choicesEn": {
         "A": "Larger `n` narrows $\\pm 3\\sqrt{\\bar{u}/n_i}$ enough to lift `LCL` above `0`",
         "B": "`LOT-04` recorded zero defects, causing the software to raise `LCL` automatically",

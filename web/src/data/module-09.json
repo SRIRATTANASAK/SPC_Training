@@ -1878,7 +1878,7 @@
       "bloom": "Apply",
       "difficulty": "Medium",
       "type": "MC",
-      "question": "จากข้อมูลจริงใน **Workshop Pin OD** ([workshop_m9_gage_rr_study.csv](data/workshop_m9_gage_rr_study.csv)) ค่า **`%GRR (Study Var)`** และ **`ndc`** ที่คำนวณได้คือเท่าใด",
+      "question": "จากข้อมูลสาธิตใน **Workshop Pin OD** ([workshop_m9_gage_rr_study.csv](data/workshop_m9_gage_rr_study.csv)) ค่า **`%GRR (Study Var)`** และ **`ndc`** ที่คำนวณได้คือเท่าใด",
       "choices": {
         "A": "`%GRR = 5.2%` (`%Tol = 3.8%`) และ `ndc = 15` (PASS)",
         "B": "`%GRR = 51.25%` (`%Tol = 37.74%`) และ `ndc = 2` (FAIL)",
@@ -1887,7 +1887,7 @@
       },
       "correct": "B",
       "explanation": "จากข้อมูล Workshop Pin OD คำนวณได้ `%GRR = 51.25%` (`%Tol = 37.74%`) และ `ndc = 2` ซึ่งทั้ง `%GRR > 30%` และ `ndc < 5` สอบตกเกณฑ์ AIAG ทั้งหมด",
-      "questionEn": "From the real **Workshop Pin OD** data ([workshop_m9_gage_rr_study.csv](data/workshop_m9_gage_rr_study.csv)), what are the calculated **`%GRR (Study Var)`** and **`ndc`**?",
+      "questionEn": "From the demonstration **Workshop Pin OD** data ([workshop_m9_gage_rr_study.csv](data/workshop_m9_gage_rr_study.csv)), what are the calculated **`%GRR (Study Var)`** and **`ndc`**?",
       "choicesEn": {
         "A": "`%GRR = 5.2%` (`%Tol = 3.8%`) and `ndc = 15` (PASS)",
         "B": "`%GRR = 51.25%` (`%Tol = 37.74%`) and `ndc = 2` (FAIL)",

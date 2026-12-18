@@ -1928,7 +1928,7 @@
       "bloom": "Apply",
       "difficulty": "Medium",
       "type": "MC",
-      "question": "จากข้อมูลจริงใน **Workshop Part A** ([workshop_m8_ooc_case_study.csv](data/workshop_m8_ooc_case_study.csv)) ที่เกณฑ์ฐาน `UCL_X = 40.0113`, `UCL_R = 0.0402`, `USL = 40.050` กลุ่มย่อยใดบ้างที่ **เกิด OOC จริง** และเกิดบน Fixture ใด",
+      "question": "จากข้อมูลสาธิตใน **Workshop Part A** ([workshop_m8_ooc_case_study.csv](data/workshop_m8_ooc_case_study.csv)) ที่เกณฑ์ฐาน `UCL_X = 40.0113`, `UCL_R = 0.0402`, `USL = 40.050` กลุ่มย่อยใดบ้างที่ **เกิด OOC จริง** และเกิดบน Fixture ใด",
       "choices": {
         "A": "`SG-08, 10, 12, 14, 15, 16` บน `FIX-B` (`SG-15, 16` ทะลุ `USL`)",
         "B": "`SG-01, 02, 03, 04` บน `FIX-A` ทั้งหมดในช่วงเดินเครื่องกะเช้าวันแรก",
@@ -1937,7 +1937,7 @@
       },
       "correct": "A",
       "explanation": "`SG-08, SG-10, SG-12, SG-14, SG-15, SG-16` เกิด OOC จริง 100% บน `FIX-B` ทั้งหมด (โดย `SG-15, 16` ทะลุทั้ง `UCL_X`, `UCL_R` และ `USL`) การวิเคราะห์ OOC ราย Subgroup เผยทันทีว่า `FIX-A` นิ่งตลอด ส่วน `FIX-B` ล้มเหลวต่อเนื่อง",
-      "questionEn": "From the real **Workshop Part A** dataset ([workshop_m8_ooc_case_study.csv](data/workshop_m8_ooc_case_study.csv)) with baseline `UCL_X = 40.0113`, `UCL_R = 0.0402`, `USL = 40.050`, which subgroups **went OOC** and on which Fixture?",
+      "questionEn": "From the demonstration **Workshop Part A** dataset ([workshop_m8_ooc_case_study.csv](data/workshop_m8_ooc_case_study.csv)) with baseline `UCL_X = 40.0113`, `UCL_R = 0.0402`, `USL = 40.050`, which subgroups **went OOC** and on which Fixture?",
       "choicesEn": {
         "A": "`SG-08, 10, 12, 14, 15, 16` on `FIX-B` (`SG-15, 16` exceed `USL`)",
         "B": "`SG-01, 02, 03, 04` all on `FIX-A` during the initial day-shift baseline",
