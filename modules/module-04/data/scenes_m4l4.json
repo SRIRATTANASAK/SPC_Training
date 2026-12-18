@@ -100,7 +100,7 @@
       "value": "≥ 1.67",
       "label": "Cpk(AIAG) · sigma ภายในกลุ่ม"
      },
-     "caption": "ยานยนต์/งานทั่วไป: Cpk (AIAG) ≥ 1.67",
+     "caption": "ยานยนต์/งานทั่วไป: Cpk(AIAG) ≥ 1.67",
      "ttsCleanTh": "เกณฑ์ผ่านของโรงงานเลือกตามอุตสาหกรรม, ยานยนต์และงานทั่วไปใช้ ซีพีเค แบบ เอไอเอจี ซึ่งใช้ ซิกม่า ภายในกลุ่ม ต้องได้ 1.67 ขึ้นไป",
      "displayScriptTh": "ยานยนต์/งานทั่วไป: Cpk(AIAG) ≥ 1.67\nThe plant pass criterion depends on the industry. Automotive and general work use Cpk(AIAG), built on within subgroup sigma, and it must reach 1.67 or more.",
      "enReference": "The plant pass criterion depends on the industry. Automotive and general work use Cpk(AIAG), built on within subgroup sigma, and it must reach 1.67 or more."
@@ -115,7 +115,7 @@
       "value": "≥ 1.50",
       "label": "Cpk(JEDEC) · SD ของข้อมูลทั้งชุด"
      },
-     "caption": "เซมิคอนดักเตอร์/อิเล็กทรอนิกส์: Cpk (JEDEC) ≥ 1.50",
+     "caption": "เซมิคอนดักเตอร์/อิเล็กทรอนิกส์: Cpk(JEDEC) ≥ 1.50",
      "ttsCleanTh": "ส่วน เซมิคอนดักเตอร์ และอิเล็กทรอนิกส์ ใช้ ซีพีเค แบบ เจเด็ค ซึ่งใช้ เอสดี ของข้อมูลทั้งชุด ต้องได้ 1.50 ขึ้นไป",
      "displayScriptTh": "เซมิคอนดักเตอร์/อิเล็กทรอนิกส์: Cpk(JEDEC) ≥ 1.50\nSemiconductor and electronics work use Cpk(JEDEC), built on the standard deviation of the whole data set, and it must reach 1.50 or more.",
      "enReference": "Semiconductor and electronics work use Cpk(JEDEC), built on the standard deviation of the whole data set, and it must reach 1.50 or more."
