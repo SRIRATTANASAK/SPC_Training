@@ -1,6 +1,6 @@
 # Module 4 Production Storyboard (Developer & Web/LMS Ready)
 
-**Module:** Module 4 — Process Variation and Capability (VOP/VOC, Cp/Cpk/Pp/Ppk, AIAG/VDA & JEDEC JESD557C) (เกณฑ์ผ่าน Cpk: เกณฑ์ของโรงงาน)  
+**Module:** Module 4 — Process Variation and Capability (VOP/VOC, Cp/Cpk(AIAG)/Pp/Cpk(JEDEC), AIAG/VDA & JEDEC JESD557C) (เกณฑ์ผ่าน Cpk(AIAG)/Cpk(JEDEC): เกณฑ์ของโรงงาน)  
 **Total Lessons:** 4 Lessons | **Total Screens:** 27 Screens (`M4L1-S01` .. `M4L4-S08`)  
 **Estimated Duration:** ~35 minutes (including interactive capability labs & workshop)  
 **Delivery Target:** Web Interactive Training (MDX/React + Thai Audio Sync) & SCORM 2004 Compatible  
@@ -86,7 +86,7 @@
 - **Developer Notes:** Great engineering depth for automotive/semiconductor trainees.
 
 ## Screen M4L2-S02 — Bilateral (2-Sided) vs Unilateral (1-Sided) Specs
-- **Learning Objective:** แยก Spec 2 ด้าน กับ Spec ด้านเดียว (`LSL only` / `USL only`) และผลต่อการคำนวณ Cp vs Cpk
+- **Learning Objective:** แยก Spec 2 ด้าน กับ Spec ด้านเดียว (`LSL only` / `USL only`) และผลต่อการคำนวณ Cp vs Cpk(AIAG)
 - **Duration:** 40s
 - **Layout:** 3-Column Visual (`2-Sided Pin Length` | `LSL-only Bond Pull` | `USL-only Flatness/Leakage`, `AST-M4-006`)
 - **Asset ID:** `AST-M4-006`
@@ -114,7 +114,7 @@
 - **Duration:** 50s
 - **Layout:** Interactive Canvas + Tolerance Bar (`INT-M4-L2-01`)
 - **Asset ID:** N/A | **Interactive ID:** `INT-M4-L2-01`
-- **On Screen Text:** "ลองปรับค่า Mean และ SD เพื่อดู % การใช้พื้นที่ Tolerance ของลูกค้า (เมื่อ Mean อยู่กลาง: ≤ 60% สำหรับ Cpk ≥ 1.67 ยานยนต์/ทั่วไป · ≤ 66.7% สำหรับ ≥ 1.50 เซมิคอนดักเตอร์)"
+- **On Screen Text:** "ลองปรับค่า Mean และ SD เพื่อดู % การใช้พื้นที่ Tolerance ของลูกค้า (เมื่อ Mean อยู่กลาง: ≤ 60% สำหรับ Cpk(AIAG) ≥ 1.67 ยานยนต์/ทั่วไป · ≤ 66.7% สำหรับ Cpk(JEDEC) ≥ 1.50 เซมิคอนดักเตอร์)"
 - **Voice Over Script Ref:** `AUD-M4L2-S04`
 - **Motion Specification:** Live bell curve and tolerance utilization bar resize at 60fps.
 - **Trigger Logic:** Achieve `round(Cp, 2) >= 1.67` (ประมาณ `<= 60%`) tolerance utilization (`+10 pts`).
@@ -135,7 +135,7 @@
 
 ---
 
-# LESSON M4-L3: Process Capability Indices — Cp, Cpk, Pp, Ppk (`4.3`)
+# LESSON M4-L3: Process Capability Indices — Cp, Cpk(AIAG), Pp, Cpk(JEDEC) (`4.3`)
 
 ## Screen M4L3-S01 — $C_p$ (Potential Capability)
 - **Learning Objective:** คำนวณ $C_p$ และตระหนักถึงจุดอ่อนสำคัญที่ $C_p$ ไม่สะท้อนการเยื้องศูนย์ (Centering)
@@ -154,12 +154,12 @@
 - **Duration:** 40s
 - **Layout:** Formula + Asymmetric Distance Arrows (`AST-M4-009`)
 - **Asset ID:** `AST-M4-009`
-- **On Screen Text:** `Cpk = min(Cpu, Cpl)` — "วัดระยะจาก Mean ไปขอบ Spec ที่ใกล้ที่สุดเสมอ (ยิ่งเยื้อง Cpk ยิ่งตก)"
+- **On Screen Text:** `Cpk(AIAG) = min(Cpu, Cpl)` — "วัดระยะจาก Mean ไปขอบ Spec ที่ใกล้ที่สุดเสมอ (ยิ่งเยื้อง Cpk(AIAG) ยิ่งตก)"
 - **Voice Over Script Ref:** `AUD-M4L3-S02`
-- **Motion Specification:** Left (`Cpl`) and right (`Cpu`) arrows highlight; shorter side flashes as `Cpk`.
+- **Motion Specification:** Left (`Cpl`) and right (`Cpu`) arrows highlight; shorter side flashes as `Cpk(AIAG)`.
 - **Trigger Logic:** Narration complete unlocks Next.
-- **Accessibility Notes:** Clear inequality badges (`Cpk <= Cp`).
-- **Developer Notes:** Highlight negative `Cpk` when Mean outside Spec.
+- **Accessibility Notes:** Clear inequality badges (`Cpk(AIAG) <= Cp`).
+- **Developer Notes:** Highlight negative `Cpk(AIAG)` when Mean outside Spec.
 
 ## Screen M4L3-S03 — $\hat{\sigma}_{\text{within}}$ vs $s_{\text{overall}}$
 - **Learning Objective:** เข้าใจความต่างระหว่าง Within-Subgroup SD ($\bar{R}/d_2$) กับ Overall SD ($s_{\text{overall}}$)
@@ -176,9 +176,9 @@
 ## Screen M4L3-S04 — $P_p$ & $P_{pk}$ and Diagnosing $C_{pk}$ vs $P_{pk}$ Gaps
 - **Learning Objective:** คำนวณ $P_p, P_{pk}$ และใช้อัตราส่วน $C_{pk}$ เทียบ $P_{pk}$ วินิจฉัยต้นตอปัญหา (Shift vs Spread vs Off-center)
 - **Duration:** 45s
-- **Layout:** Left `Pp/Ppk` Formulas (`AST-M4-011`) | Right 3-Row Diagnostic Table
+- **Layout:** Left `Pp/Cpk(JEDEC)` Formulas (`AST-M4-011`) | Right 3-Row Diagnostic Table
 - **Asset ID:** `AST-M4-011`
-- **On Screen Text:** "Cpk ≈ Ppk = เสถียร | Cpk >> Ppk = เครื่องไหลข้ามชั่วโมง (Unstable!) | Cp >> Cpk = ตั้ง Center เบี้ยว"
+- **On Screen Text:** "Cpk(AIAG) ≈ Cpk(JEDEC) = เสถียร | Cpk(AIAG) >> Cpk(JEDEC) = เครื่องไหลข้ามชั่วโมง (Unstable!) | Cp >> Cpk(AIAG) = ตั้ง Center เบี้ยว"
 - **Voice Over Script Ref:** `AUD-M4L3-S04`
 - **Motion Specification:** Diagnostic badges highlight matching curve shapes.
 - **Trigger Logic:** Narration complete unlocks Next.
@@ -190,7 +190,7 @@
 - **Duration:** 35s
 - **Layout:** Interactive Conversion Ladder (`AST-M4-012`)
 - **Asset ID:** `AST-M4-012`
-- **On Screen Text:** `Cpk 1.00 = 2,700 PPM` | `1.33 = 63 PPM` | `1.67 = 0.6 PPM` | `2.00 = 0.002 PPM (3.4 PPM w/ 1.5σ shift)`
+- **On Screen Text:** `Cpk(AIAG) 1.00 = 2,700 PPM` | `1.33 = 63 PPM` | `1.67 = 0.6 PPM` | `2.00 = 0.002 PPM (3.4 PPM w/ 1.5σ shift)`
 - **Voice Over Script Ref:** `AUD-M4L3-S05`
 - **Motion Specification:** Ladder steps light up exponentially showing PPM shrinking 1,000× from `1.00` to `1.67`.
 - **Trigger Logic:** Narration complete unlocks Next.
@@ -202,36 +202,36 @@
 - **Duration:** 45s
 - **Layout:** 4-Step Interactive Calculator Walkthrough (`AST-M4-013`)
 - **Asset ID:** `AST-M4-013`
-- **On Screen Text:** "ตัวอย่างจริง (`10.00 ± 0.15 mm`): Cp = 1.87, Cpk = 1.64 vs Pp = 1.31, Ppk = 1.15"
+- **On Screen Text:** "ตัวอย่างจริง (`10.00 ± 0.15 mm`): Cp = 1.87, Cpk(AIAG) = 1.64 vs Pp = 1.31, Cpk(JEDEC) = 1.15"
 - **Voice Over Script Ref:** `AUD-M4L3-S06`
 - **Motion Specification:** Step-by-step equation lines expand on click/audio cue.
 - **Trigger Logic:** Click through Steps 1–4.
 - **Accessibility Notes:** Readable equations.
 - **Developer Notes:** Exact numbers from Workshop 4 CSV.
 
-## Screen M4L3-S07 — Interactive Cp vs Cpk Live Playground
+## Screen M4L3-S07 — Interactive Cp vs Cpk(AIAG) Live Playground
 - **Learning Objective:** ทดลองปรับ Mean Shift และ Sigma เพื่อสังเกตผลต่อ $C_p, C_{pk}$, PPM และ Yield
 - **Duration:** 60s
 - **Layout:** Interactive Curve Canvas + 2 Sliders (`INT-M4-L3-01`)
 - **Asset ID:** N/A | **Interactive ID:** `INT-M4-L3-01`
-- **On Screen Text:** "ลองขยับ Mean ออกจากเป้าแล้วดู Cp นิ่งสนิทแต่ Cpk ร่วง! จากนั้นลองลด Sigma เพื่อเพิ่มทั้ง Cp และ Cpk"
+- **On Screen Text:** "ลองขยับ Mean ออกจากเป้าแล้วดู Cp นิ่งสนิทแต่ Cpk(AIAG) ร่วง! จากนั้นลองลด Sigma เพื่อเพิ่มทั้ง Cp และ Cpk(AIAG)"
 - **Voice Over Script Ref:** `AUD-M4L3-S07`
 - **Motion Specification:** Live curve, LSL/USL tail shading, and KPI cards update smoothly.
-- **Trigger Logic:** Achieve `round(Cpk, 2) >= 1.67` in sandbox (`+10 pts`).
+- **Trigger Logic:** Achieve `round(Cpk(AIAG), 2) >= 1.67` in sandbox (`+10 pts`).
 - **Accessibility Notes:** Live ARIA KPI readouts.
 - **Developer Notes:** Supports 2-sided and 1-sided spec toggle!
 
-## Screen M4L3-S08 — Interactive Cp/Cpk/Pp/Ppk Diagnostic Match
+## Screen M4L3-S08 — Interactive Cp/Cpk(AIAG)/Pp/Cpk(JEDEC) Diagnostic Match
 - **Learning Objective:** จับคู่ผล Capability Report 4 รูปแบบให้ตรงกับสาเหตุรากเหง้า
 - **Duration:** 45s
 - **Layout:** 4-Case Diagnostic Matcher (`INT-M4-L3-02`)
 - **Asset ID:** N/A | **Interactive ID:** `INT-M4-L3-02`
-- **On Screen Text:** "วินิจฉัย 4 สถานการณ์: อ่านค่า Cp, Cpk, Pp, Ppk แล้วระบุสิ่งที่ต้องแก้ไข"
+- **On Screen Text:** "วินิจฉัย 4 สถานการณ์: อ่านค่า Cp, Cpk(AIAG), Pp, Cpk(JEDEC) แล้วระบุสิ่งที่ต้องแก้ไข"
 - **Voice Over Script Ref:** `AUD-M4L3-S08`
 - **Motion Specification:** Immediate rationale cards.
 - **Trigger Logic:** Score `>= 3/4` (`+10 pts`).
 - **Accessibility Notes:** Keyboard dropdown selection.
-- **Developer Notes:** Reinforces `Cpk vs Ppk` and `Cp vs Cpk`.
+- **Developer Notes:** Reinforces `Cpk(AIAG) vs Cpk(JEDEC)` and `Cp vs Cpk(AIAG)`.
 
 ## Screen M4L3-S09 — Lesson 3 Knowledge Check (`KC-M4-L3`)
 - **Learning Objective:** ทดสอบการคำนวณและแปลผล $C_p, C_{pk}, P_p, P_{pk}$ (`M4-Q025`, `M4-Q033`, `M4-Q040`)
@@ -247,26 +247,26 @@
 
 ---
 
-# LESSON M4-L4: AIAG/VDA & JEDEC JESD557C + Capability Workshop (`4.4`) (เกณฑ์ผ่าน Cpk: เกณฑ์ของโรงงาน)
+# LESSON M4-L4: AIAG/VDA & JEDEC JESD557C + Capability Workshop (`4.4`) (เกณฑ์ผ่าน Cpk(AIAG)/Cpk(JEDEC): เกณฑ์ของโรงงาน)
 
 ## Screen M4L4-S01 — Prerequisite Gate: Stability + Normality + MSA
 - **Learning Objective:** ตรวจ 3 เงื่อนไขบังคับ (MSA ผ่าน, Control Chart เสถียร, ข้อมูล Normal) ก่อนประกาศค่า Capability
 - **Duration:** 35s
 - **Layout:** 3-Gate Verification Pipeline (`AST-M4-014`)
 - **Asset ID:** `AST-M4-014`
-- **On Screen Text:** "3 ด่านก่อนรายงาน Cpk: 1) MSA Ready → 2) Stable Process → 3) Normality Check (p ≥ 0.05)"
+- **On Screen Text:** "3 ด่านก่อนรายงาน Cpk(AIAG): 1) MSA Ready → 2) Stable Process → 3) Normality Check (p ≥ 0.05)"
 - **Voice Over Script Ref:** `AUD-M4L4-S01`
 - **Motion Specification:** 3 pipeline gates unlock sequentially.
 - **Trigger Logic:** Narration complete unlocks Next.
 - **Accessibility Notes:** Step list captions.
 - **Developer Notes:** Links directly to Module 5 (SPC) and Module 9 (MSA).
 
-## Screen M4L4-S02 — เกณฑ์ผ่าน Cpk ของโรงงาน
-- **Learning Objective:** เลือกเกณฑ์ผ่านตามอุตสาหกรรม (ยานยนต์/ทั่วไป AIAG `Cpk ≥ 1.67` · เซมิคอนดักเตอร์/อิเล็กทรอนิกส์ JEDEC `Cpk ≥ 1.50`) และแผนรับมือเมื่อไม่ผ่าน
+## Screen M4L4-S02 — เกณฑ์ผ่าน Cpk(AIAG)/Cpk(JEDEC) ของโรงงาน
+- **Learning Objective:** เลือกเกณฑ์ผ่านตามอุตสาหกรรม (ยานยนต์/ทั่วไป AIAG `Cpk(AIAG) ≥ 1.67` · เซมิคอนดักเตอร์/อิเล็กทรอนิกส์ JEDEC `Cpk(JEDEC) ≥ 1.50`) และแผนรับมือเมื่อไม่ผ่าน
 - **Duration:** 40s
 - **Layout:** Automotive Standard Comparison Matrix (`AST-M4-015`)
 - **Asset ID:** `AST-M4-015`
-- **On Screen Text:** `เกณฑ์ผ่านของโรงงาน`: "ยานยนต์/ทั่วไป (AIAG, σ ภายในกลุ่ม): Cpk ≥ 1.67 | เซมิคอนดักเตอร์/อิเล็กทรอนิกส์ (JEDEC, SD รวม): Cpk ≥ 1.50 | ปัด 2 ตำแหน่ง | ต่ำกว่าเกณฑ์: Containment + แผนแก้ไข"
+- **On Screen Text:** `เกณฑ์ผ่านของโรงงาน`: "ยานยนต์/ทั่วไป (AIAG, σ ภายในกลุ่ม): Cpk(AIAG) ≥ 1.67 | เซมิคอนดักเตอร์/อิเล็กทรอนิกส์ (JEDEC, SD รวม): Cpk(JEDEC) ≥ 1.50 | ปัด 2 ตำแหน่ง | ต่ำกว่าเกณฑ์: Containment + แผนแก้ไข"
 - **Voice Over Script Ref:** `AUD-M4L4-S02`
 - **Motion Specification:** Traffic light gates highlight thresholds.
 - **Trigger Logic:** Narration complete unlocks Next.
@@ -274,11 +274,11 @@
 - **Developer Notes:** Include CC/SC (Critical/Special Characteristics) note.
 
 ## Screen M4L4-S03 — JEDEC `JESD557C`: สิ่งที่มาตรฐานระบุ
-- **Learning Objective:** เข้าใจประเด็นที่ JEDEC `JESD557C` ระบุ (นิยาม σ, Cpk target, mean chart, OCAP)
+- **Learning Objective:** เข้าใจประเด็นที่ JEDEC `JESD557C` ระบุ (นิยาม σ, Cpk(JEDEC) target, mean chart, OCAP)
 - **Duration:** 50s
 - **Layout:** JESD557C Key Points Cards (`AST-M4-016`)
 - **Asset ID:** `AST-M4-016`
-- **On Screen Text:** `JEDEC JESD557C`: "p.6 ผู้ผลิตกำหนด Cpk target | p.7 mean chart ใช้ SD ของค่าเฉลี่ยกลุ่ม | p.8 Cp/Cpk ใช้ ST ของข้อมูลดิบทั้งหมด | p.9 OCAP"
+- **On Screen Text:** `JEDEC JESD557C`: "p.6 ผู้ผลิตกำหนด Cpk(JEDEC) target | p.7 mean chart ใช้ SD ของค่าเฉลี่ยกลุ่ม | p.8 Cp/Cpk(JEDEC) ใช้ ST ของข้อมูลดิบทั้งหมด | p.9 OCAP"
 - **Voice Over Script Ref:** `AUD-M4L4-S03`
 - **Motion Specification:** Cards p.6, p.7, p.8, p.9 animate sequentially.
 - **Trigger Logic:** Narration complete unlocks Next.
@@ -290,7 +290,7 @@
 - **Duration:** 45s
 - **Layout:** Top AIAG vs JEDEC σ Definition Table + Bottom Traffic-Light Tree (`AST-M4-017`)
 - **Asset ID:** `AST-M4-017`
-- **On Screen Text:** "Cpk ชื่อเหมือนกัน นิยาม σ ต่างกัน: AIAG ใช้ R̄/d2 | JESD557C p.8 ใช้ ST = SD ของข้อมูลดิบทั้งหมด — ต้องระบุนิยามเมื่อรายงาน"
+- **On Screen Text:** "Cpk(AIAG)/Cpk(JEDEC) ชื่อเหมือนกัน นิยาม σ ต่างกัน: AIAG ใช้ R̄/d2 | JESD557C p.8 ใช้ ST = SD ของข้อมูลดิบทั้งหมด — ต้องระบุนิยามเมื่อรายงาน"
 - **Voice Over Script Ref:** `AUD-M4L4-S04`
 - **Motion Specification:** Two σ definitions appear side by side, then traffic-light flow animates downward.
 - **Trigger Logic:** Narration complete unlocks Next.
@@ -307,14 +307,14 @@
 - **Motion Specification:** Gate stamp (`APPROVED` / `HOLD`) animates on choice.
 - **Trigger Logic:** Score `>= 4/5` (`+10 pts`).
 - **Accessibility Notes:** Keyboard button choices.
-- **Developer Notes:** Includes unstable `Cpk=1.64, Ppk=1.15` & skewed `p=0.002` traps!
+- **Developer Notes:** Includes unstable `Cpk(AIAG)=1.64, Cpk(JEDEC)=1.15` & skewed `p=0.002` traps!
 
 ## Screen M4L4-S06 — Workshop: คำนวณ $C_p / C_{pk} / P_p / P_{pk}$ จากข้อมูลจริง
 - **Learning Objective:** วิเคราะห์ไฟล์ `workshop_m4_capability_subgroups.csv` (100 ชิ้น) และวินิจฉัยปัญหา Drift
 - **Duration:** 120s
 - **Layout:** Interactive Capability Lab (`INT-M4-L4-02`) + CSV Download + 4 Diagnostic Questions
 - **Asset ID:** N/A | **Interactive ID:** `INT-M4-L4-02`
-- **On Screen Text:** "Workshop: ข้อมูล Pin Length 100 ชิ้น (20 Subgroups × 5 ชิ้น | Spec 10.00 ± 0.15 mm) — คำนวณ Cp, Cpk, Pp, Ppk และตัดสิน Release!"
+- **On Screen Text:** "Workshop: ข้อมูล Pin Length 100 ชิ้น (20 Subgroups × 5 ชิ้น | Spec 10.00 ± 0.15 mm) — คำนวณ Cp, Cpk(AIAG), Pp, Cpk(JEDEC) และตัดสิน Release!"
 - **Voice Over Script Ref:** `AUD-M4L4-S06`
 - **Motion Specification:** Histogram + Subgroup Run Plot highlights `SG-15..20` Night shift drift.
 - **Trigger Logic:** Score `>= 3/4` on Workshop diagnostic quiz.
@@ -326,9 +326,9 @@
 - **Duration:** 40s
 - **Layout:** Before/After Drift Fix Dashboard (`AST-M4-018`)
 - **Asset ID:** `AST-M4-018`
-- **On Screen Text:** "เฉลย: รวม 20 กลุ่มได้ Cpk=1.64 แต่ Ppk=1.15 (FAIL!) เพราะกะดึก SG-15..20 ไหลขึ้น +0.060 mm — เมื่อแก้ Drift ได้ Ppk=1.93 (ค่าเบื้องต้น: 14 กลุ่ม)!"
+- **On Screen Text:** "เฉลย: รวม 20 กลุ่มได้ Cpk(AIAG)=1.64 แต่ Cpk(JEDEC)=1.15 (FAIL!) เพราะกะดึก SG-15..20 ไหลขึ้น +0.060 mm — เมื่อแก้ Drift ได้ Cpk(JEDEC)=1.93 (ค่าเบื้องต้น: 14 กลุ่ม)!"
 - **Voice Over Script Ref:** `AUD-M4L4-S07`
-- **Motion Specification:** Highlight `SG-15..20` removal shifting `Ppk` from Red `1.15` to Green `1.93` (labelled preliminary).
+- **Motion Specification:** Highlight `SG-15..20` removal shifting `Cpk(JEDEC)` from Red `1.15` to Green `1.93` (labelled preliminary).
 - **Trigger Logic:** Review solution to unlock Final Exam.
 - **Accessibility Notes:** Structured comparison table.
 - **Developer Notes:** Sets up Module 5 SPC Control Charts directly.

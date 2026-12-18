@@ -177,7 +177,7 @@
 - **Duration:** 40s
 - **Layout:** Split Screen (Left Normal Q-Q Plot `p=0.42` vs Right Skewed Tool Life `p<0.005`)
 - **Asset ID:** `AST-M2-012`
-- **On Screen Text:** `Normality Check: p-value ≥ 0.05` — "ถ้าข้อมูลเบ้ (เช่น Flatness, Tool Life) ห้ามใช้สูตร Z/Cpk แบบ Normal ตรงๆ!"
+- **On Screen Text:** `Normality Check: p-value ≥ 0.05` — "ถ้าข้อมูลเบ้ (เช่น Flatness, Tool Life) ห้ามใช้สูตร Z/Cpk(AIAG) แบบ Normal ตรงๆ!"
 - **Voice Over Script Ref:** `AUD-M2L3-S04`
 - **Motion Specification:** Straight-line fit vs curved Q-Q plot points reveal.
 - **Trigger Logic:** Toggle between Normal Diameter vs Skewed Flatness dataset.
@@ -316,7 +316,7 @@
 - **Motion Specification:** Highlight `SG-09` removal transforming predicted OOS from `0.68%` (ตัวอย่างว่าใช้ไม่ได้: `n=50` มี Special Cause) to ≈ `5.8 PPM` (ช่วงเสถียร `n=45`).
 - **Trigger Logic:** Review solution to unlock Final Exam.
 - **Accessibility Notes:** Semantic comparison table.
-- **Developer Notes:** Bridges directly to Module 3 (Sampling/Hypothesis) & Module 4 (Cp/Cpk).
+- **Developer Notes:** Bridges directly to Module 3 (Sampling/Hypothesis) & Module 4 (Cp/Cpk(AIAG)).
 
 ## Screen M2L4-S08 — Module 2 Final Assessment (`EXAM-M2`)
 - **Learning Objective:** วัดผลสัมฤทธิ์ Module 2 (เกณฑ์ผ่าน 80% = 16/20 ข้อ)

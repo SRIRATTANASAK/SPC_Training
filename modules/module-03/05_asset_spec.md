@@ -22,4 +22,4 @@
 | `AST-M3-015` | 2-Sample vs Paired Diagram | `M3L4-S03` | Animated SVG | Two separate boxes (MC-A vs MC-B) vs linked pre/post pairs on same parts | Pair link arrow draw |
 | `AST-M3-016` | ANOVA 4-Cavity F-Ratio | `M3L4-S04` | Animated SVG | 4 cavity box plots showing Between-group spread vs Within-group spread | Cavity 3 shift highlight |
 | `AST-M3-017` | Workshop Result Dashboard | `M3L4-S07` | SVG Dashboard | `MC-A vs MC-B` Box Plot + Difference CI `[4.73, 6.57]` clearly above `0` | CI bar highlight |
-| `AST-M3-018` | Module 3 to 4 Milestone | `M3L4-S08` | SVG Graphic | Bridge from Hypothesis Testing (`μ`) to Process Capability (`Cp/Cpk`) | Milestone glow |
+| `AST-M3-018` | Module 3 to 4 Milestone | `M3L4-S08` | SVG Graphic | Bridge from Hypothesis Testing (`μ`) to Process Capability (`Cp/Cpk(AIAG)`) | Milestone glow |

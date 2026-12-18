@@ -8,10 +8,10 @@
 
 | Case | กระบวนการ | ข้อมูล & ขนาดกลุ่ม | Chart ที่ใช้ | เกณฑ์ / ผลลัพธ์สำคัญ |
 |---|---|---|---|---|
-| **Case 1** | **Machining** (`Shaft OD`) | Variable, `n = 5` | **`X̄-R` + `Cp/Cpk`** | `UCL_X = 30.0028`, `Cpk = 8.08` → จับ Tool Wear `SG-16..20` |
+| **Case 1** | **Machining** (`Shaft OD`) | Variable, `n = 5` | **`X̄-R` + `Cp/Cpk(AIAG)`** | `UCL_X = 30.0028`, `Cpk(AIAG) = 8.08` → จับ Tool Wear `SG-16..20` |
 | **Case 2** | **Assembly** (`Bolt Torque`) | Variable, `n = 1` (PLC) | **`I-MR`** | `LCL_I = 24.19` → จับ Clutch Slippage `PT-21..25` ก่อนหลุด `LSL` |
 | **Case 3** | **Defect Monitoring** | Attribute (`n_i` เปลี่ยน) | **`p` & `u` Chart** | `LOT-13` OOC `p` (`0.0875`), `LOT-17` OOC `u` (`0.1500`) |
-| **Case 4** | **PPAP Release** (`Bracket`) | `100` ชิ้น (`20 × 5`) | **3 Gates + `Cpk`** | `Cpk = 2.44 >= 1.67` (AIAG, ยานยนต์) → **ผ่านเกณฑ์โรงงาน เสนอขออนุมัติ PPAP Release** |
+| **Case 4** | **PPAP Release** (`Bracket`) | `100` ชิ้น (`20 × 5`) | **3 Gates + `Cpk(AIAG)`** | `Cpk(AIAG) = 2.44 >= 1.67` (AIAG, ยานยนต์) → **ผ่านเกณฑ์โรงงาน เสนอขออนุมัติ PPAP Release** |
 
 ---
 

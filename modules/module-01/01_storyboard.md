@@ -247,7 +247,7 @@
 - **Motion Specification:** Smooth 60fps SVG/Canvas bell curve & histogram bars morphing as slider moves.
 - **Trigger Logic:** Moving `var_sigma_value` updates curve width & out-of-spec %; complete Match Game (≥ 80%).
 - **Accessibility Notes:** Range slider keyboard accessible (`Left`/`Right` arrows).
-- **Developer Notes:** Reuses core curve renderer planned for Module 4 Cp/Cpk playground.
+- **Developer Notes:** Reuses core curve renderer planned for Module 4 Cp/Cpk(AIAG) playground.
 
 ## Screen M1L3-S07 — Lesson 3 Knowledge Check (`KC-M1-L3`)
 - **Learning Objective:** ทดสอบการเลือกใช้และคำนวณ Descriptive Statistics (3 ข้อสุ่ม)

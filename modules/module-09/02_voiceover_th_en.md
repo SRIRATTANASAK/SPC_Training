@@ -14,31 +14,31 @@
 - **TTS Clean Script (TH):**  
   ยินดีต้อนรับสู่ โมดูล เก้า, เคยสงสัยไหมว่าทำไมบางครั้ง คอนโทรล ชาร์ท ถึงร้องเตือนมั่ว หรือค่า ซีพีเค ตกต่ำทั้งที่เครื่องจักรยังดีอยู่ คำตอบมักซ่อนอยู่ใน ระบบการวัด หรือ เอ็มเอสเอ กฎเหล็กคือต้องตรวจ เอ็มเอสเอ ให้ผ่านก่อนเชื่อถือกราฟ เอสพีซี เสมอ
 - **EN Reference:**  
-  Welcome to Module Nine: MSA Connection to SPC. Have you ever wondered why a Control Chart sometimes triggers false alarms or shows low Cpk even when the machine is healthy? The answer often hides in the measurement system, or MSA. The golden rule is to always pass MSA before trusting your SPC charts.
+  Welcome to Module Nine: MSA Connection to SPC. Have you ever wondered why a Control Chart sometimes triggers false alarms or shows low Cpk(AIAG) even when the machine is healthy? The answer often hides in the measurement system, or MSA. The golden rule is to always pass MSA before trusting your SPC charts.
 
 ### AUD-M9L1-S02 (40 sec) — The Observed Variance Equation
 - **Display Script (TH):**  
-  ตัวเลขทุกตัวที่เราอ่านจากเครื่องวัด ไม่ใช่ขนาดจริงของชิ้นงานร้อยเปอร์เซ็นต์ [ANIM: variance_stack] แต่มาจาก **ความแปรปรวนจริงของชิ้นงาน บวกกับ ความแปรปรวนของเครื่องวัด** ถ้าความแปรปรวนของเครื่องวัดใหญ่เกินไป มันจะทำให้เส้นควบคุมถ่างออก เกิด False OOC และกดค่า **`Cpk` จริงให้ดูต่ำลง** จนไม่ผ่านเกณฑ์ Cpk ของโรงงานได้เลย
+  ตัวเลขทุกตัวที่เราอ่านจากเครื่องวัด ไม่ใช่ขนาดจริงของชิ้นงานร้อยเปอร์เซ็นต์ [ANIM: variance_stack] แต่มาจาก **ความแปรปรวนจริงของชิ้นงาน บวกกับ ความแปรปรวนของเครื่องวัด** ถ้าความแปรปรวนของเครื่องวัดใหญ่เกินไป มันจะทำให้เส้นควบคุมถ่างออก เกิด False OOC และกดค่า **`Cpk(AIAG)` จริงให้ดูต่ำลง** จนไม่ผ่านเกณฑ์ Cpk(AIAG) ของโรงงานได้เลย
 - **TTS Clean Script (TH):**  
   ตัวเลขทุกตัวที่เราอ่านจากเครื่องวัด ไม่ใช่ขนาดจริงของชิ้นงานร้อยเปอร์เซ็นต์ แต่มาจาก ความแปรปรวนจริงของชิ้นงาน บวกกับ ความแปรปรวนของเครื่องวัด ถ้าความแปรปรวนของเครื่องวัดใหญ่เกินไป มันจะทำให้เส้นควบคุมถ่างออก เกิด ฟอลส์ โอโอซี และกดค่า ซีพีเค จริงให้ดูต่ำลง จนไม่ผ่านเกณฑ์ ซีพีเค ของโรงงานได้เลย
 - **EN Reference:**  
-  Every number we read from a gage is not one hundred percent the true part dimension, but comes from true part variation plus gage variation. If gage variation is too large, it widens control limits, causes false out-of-control signals, and artificially deflates true Cpk so it can even fall below the factory Cpk criterion.
+  Every number we read from a gage is not one hundred percent the true part dimension, but comes from true part variation plus gage variation. If gage variation is too large, it widens control limits, causes false out-of-control signals, and artificially deflates true Cpk(AIAG) so it can even fall below the factory Cpk(AIAG) criterion.
 
-### AUD-M9L1-S03 (40 sec) — Cpk Distortion & 10-to-1 Resolution Rule
+### AUD-M9L1-S03 (40 sec) — Cpk(AIAG) Distortion & 10-to-1 Resolution Rule
 - **Display Script (TH):**  
   ลองดูตัวอย่างตัวเลข [ANIM: cpk_distortion] ถ้า `%GRR` สูงถึง 70 เปอร์เซ็นต์ ค่า $C_{pk}$ ที่วัดได้จะหดหายไปเกือบ **30 เปอร์เซ็นต์** เลยทีเดียว! [PAUSE-1] และอย่าลืมกฎ **10 ต่อ 1**: ความละเอียดของเครื่องวัดต้องละเอียดอย่างน้อย **1 ใน 10 ของ Tolerance** เช่น Tolerance 0.10 มิลลิเมตร ห้ามใช้เวอร์เนียร์ 0.05 มิลลิเมตรเด็ดขาด
 - **TTS Clean Script (TH):**  
   ลองดูตัวอย่างตัวเลข ถ้า เปอร์เซ็นต์ จีอาร์อาร์ สูงถึง เจ็ดสิบ เปอร์เซ็นต์ ค่า ซีพีเค ที่วัดได้จะหดหายไปเกือบ สามสิบ เปอร์เซ็นต์ เลยทีเดียว, และอย่าลืมกฎ สิบ ต่อ หนึ่ง ความละเอียดของเครื่องวัดต้องละเอียดอย่างน้อย หนึ่งในสิบ ของ ทอเลอแรนซ์ เช่น ทอเลอแรนซ์ ศูนย์จุดหนึ่งศูนย์ มิลลิเมตร ห้ามใช้เวอร์เนียร์ ศูนย์จุดศูนย์ห้า มิลลิเมตรเด็ดขาด
 - **EN Reference:**  
-  Let us look at a numerical example. If percent GRR reaches seventy percent, the measured Cpk can shrink by nearly thirty percent. And do not forget the ten-to-one rule: gage resolution must be at least one-tenth of tolerance. For example, with a tolerance of zero point one zero millimeters, never use a zero point zero five millimeter vernier caliper.
+  Let us look at a numerical example. If percent GRR reaches seventy percent, the measured Cpk(AIAG) can shrink by nearly thirty percent. And do not forget the ten-to-one rule: gage resolution must be at least one-tenth of tolerance. For example, with a tolerance of zero point one zero millimeters, never use a zero point zero five millimeter vernier caliper.
 
 ### AUD-M9L1-S04 (30 sec) — Interactive Gage R&R Impact Simulator
 - **Display Script (TH):**  
-  ลองเลื่อน Slider เพิ่มค่า `%Repeatability` และ `%Reproducibility` ด้านล่าง เพื่อดูกราฟ Control Chart เกิด False Signal และค่า `Cpk` ถูกกดต่ำลงแบบ Real-time
+  ลองเลื่อน Slider เพิ่มค่า `%Repeatability` และ `%Reproducibility` ด้านล่าง เพื่อดูกราฟ Control Chart เกิด False Signal และค่า `Cpk(AIAG)` ถูกกดต่ำลงแบบ Real-time
 - **TTS Clean Script (TH):**  
   ลองเลื่อน สไลเดอร์ เพิ่มค่า เปอร์เซ็นต์ รีพีททะบิลิตี้ และ เปอร์เซ็นต์ รีโพรดิวซิบิลิตี้ ด้านล่าง เพื่อดูกราฟ คอนโทรล ชาร์ท เกิด ฟอลส์ ซิกแนล และค่า ซีพีเค ถูกกดต่ำลงแบบ เรียลไทม์
 - **EN Reference:**  
-  Adjust Repeatability and Reproducibility sliders below to watch false out-of-control signals appear and observed Cpk drop in real time.
+  Adjust Repeatability and Reproducibility sliders below to watch false out-of-control signals appear and observed Cpk(AIAG) drop in real time.
 
 ### AUD-M9L1-S05 (20 sec) — Lesson 1 Knowledge Check
 - **Display Script (TH):**  

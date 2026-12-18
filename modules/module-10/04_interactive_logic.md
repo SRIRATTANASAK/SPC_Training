@@ -27,7 +27,7 @@
 
 ### INT-M10-L1-01 — Case 1 Machining Dashboard (`M10L1-S05`)
 - **Data Source:** `data/case1_machining_xbar_r.csv` (`30.000 ± 0.050 mm`, `UCL_X = 30.0028`, `LCL_X = 29.9972`, `UCL_R = 0.0101`)
-- **Tasks (`+15 pts`):** Identify `SG-16..20` OOC on `X̄` (`Cp = 8.08`, `Cpk = 8.08` baseline) and select **Replace Tool Insert + Log Event + Set Preventive Tool-Life Counter**.
+- **Tasks (`+15 pts`):** Identify `SG-16..20` OOC on `X̄` (`Cp = 8.08`, `Cpk(AIAG) = 8.08` baseline) and select **Replace Tool Insert + Log Event + Set Preventive Tool-Life Counter**.
 
 ### INT-M10-L2-01 — Case 2 Assembly Torque Dashboard (`M10L2-S04`)
 - **Data Source:** `data/case2_assembly_imr_torque.csv` (`25.0 ± 3.0 Nm`, `UCL_I = 25.82`, `LCL_I = 24.19`, `UCL_MR = 1.00`)
@@ -39,7 +39,7 @@
 
 ### INT-M10-L4-01 — Case 4 PPAP Release Console (`M10L4-S04`)
 - **Data Source:** `data/case4_ppap_release_ppk.csv` (`50.000 ± 0.100 mm`, `100` parts)
-- **Tasks (`+15 pts`):** Verify 3 Gates (`MSA < 10%`, `Stability 0 OOC`, `Normality`), confirm **`Cpk = 2.44 >= 1.67`** (AIAG, automotive factory criterion), and click **ส่งขออนุมัติ PPAP** (`var_case4_ppap_approved = true`).
+- **Tasks (`+15 pts`):** Verify 3 Gates (`MSA < 10%`, `Stability 0 OOC`, `Normality`), confirm **`Cpk(AIAG) = 2.44 >= 1.67`** (AIAG, automotive factory criterion), and click **ส่งขออนุมัติ PPAP** (`var_case4_ppap_approved = true`).
 
 ---
 

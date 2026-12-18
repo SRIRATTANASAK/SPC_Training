@@ -14,7 +14,7 @@
 - **Duration:** 25s
 - **Layout:** Hero Split (Left Live Chart Transition `AST-M5-001` 60% | Right 4 Objectives 40%)
 - **Asset ID:** `AST-M5-001`
-- **On Screen Text:** `CAPABLE TODAY ≠ CAPABLE TOMORROW` — "มี Cpk สูงแล้วยังต้องใช้ SPC เพื่อจับ Drift ทันที!"
+- **On Screen Text:** `CAPABLE TODAY ≠ CAPABLE TOMORROW` — "มี Cpk(AIAG) สูงแล้วยังต้องใช้ SPC เพื่อจับ Drift ทันที!"
 - **Voice Over Script Ref:** `AUD-M5L1-S01`
 - **Motion Specification:** Green capable bell curve develops sudden upward shift alert caught by red SPC control line.
 - **Trigger Logic:** Narration complete unlocks Next.
@@ -45,7 +45,7 @@
 - **Accessibility Notes:** Accessible comparison table.
 - **Developer Notes:** Connects directly to COPQ reduction from Module 1.
 
-## Screen M5L1-S04 — AIAG SPC Framework & JEDEC `JESD557C` (เกณฑ์ผ่าน Cpk: เกณฑ์ของโรงงาน)
+## Screen M5L1-S04 — AIAG SPC Framework & JEDEC `JESD557C` (เกณฑ์ผ่าน Cpk(AIAG): เกณฑ์ของโรงงาน)
 - **Learning Objective:** เห็นภาพการใช้งานจริงของระบบ SPC ในกรอบ AIAG/IATF 16949 และ JEDEC `JESD557C`
 - **Duration:** 40s
 - **Layout:** Dual Standard Pillar Visual (`AST-M5-004`: AIAG 3-Step Cycle | JEDEC Online / Real-time SPC + OCAP)

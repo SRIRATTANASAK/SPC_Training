@@ -65,7 +65,7 @@
        },
        {
         "title": "ต้องดูตำแหน่งด้วย",
-        "body": "อ่าน Cpk ด้วย",
+        "body": "อ่าน Cpk(AIAG) ด้วย",
         "tone": "sky"
        }
       ]
@@ -79,8 +79,8 @@
   },
   {
    "screenId": "M4L3-S02",
-   "title": "$C_{pk}$ (Actual Capability)",
-   "titleTh": "Cpk (ความสามารถจริง)",
+   "title": "$C_{pk(AIAG)}$ (Actual Capability)",
+   "titleTh": "Cpk(AIAG) (ความสามารถจริง)",
    "scenes": [
     {
      "index": 1,
@@ -89,13 +89,13 @@
      "duration": 10.7,
      "visual": "formula-card",
      "visualParams": {
-      "formula": "Cpk = min(USL - xbar, xbar - LSL) / 3 sigma",
+      "formula": "Cpk(AIAG) = min(USL - xbar, xbar - LSL) / 3 sigma",
       "note": "วัดจากค่าเฉลี่ยถึงขอบที่ใกล้กว่า"
      },
-     "caption": "Cpk = ระยะถึงขอบใกล้สุด ÷ 3σ",
+     "caption": "Cpk(AIAG) = ระยะถึงขอบใกล้สุด ÷ 3σ",
      "ttsCleanTh": "เพื่อไม่ให้โดน ซีพี หลอก เราจึงต้องดู ซีพีเค, สูตรจะวัดระยะจากค่าเฉลี่ยไปยังขอบสเปกฝั่งที่ใกล้กว่า แล้วหารด้วย 3 ซิกม่า",
-     "displayScriptTh": "Cpk = ระยะถึงขอบใกล้สุด ÷ 3σ\nTo avoid being fooled by Cp we look at Cpk: measure the distance from the mean to the nearer spec limit and divide by three sigma.",
-     "enReference": "To avoid being fooled by Cp we look at Cpk: measure the distance from the mean to the nearer spec limit and divide by three sigma."
+     "displayScriptTh": "Cpk(AIAG) = ระยะถึงขอบใกล้สุด ÷ 3σ\nTo avoid being fooled by Cp we look at Cpk(AIAG): measure the distance from the mean to the nearer spec limit and divide by three sigma.",
+     "enReference": "To avoid being fooled by Cp we look at Cpk(AIAG): measure the distance from the mean to the nearer spec limit and divide by three sigma."
     },
     {
      "index": 2,
@@ -111,16 +111,16 @@
         "tone": "sky"
        },
        {
-        "title": "Cpk",
+        "title": "Cpk(AIAG)",
         "body": "ไม่เกิน Cp",
         "tone": "amber"
        }
       ]
      },
-     "caption": "Cpk ≤ Cp เสมอ",
+     "caption": "Cpk(AIAG) ≤ Cp เสมอ",
      "ttsCleanTh": ", ดังนั้น ซีพีเค จะน้อยกว่าหรือเท่ากับ ซีพี เสมอ",
-     "displayScriptTh": "Cpk ≤ Cp เสมอ\nSo Cpk is always less than or equal to Cp.",
-     "enReference": "So Cpk is always less than or equal to Cp."
+     "displayScriptTh": "Cpk(AIAG) ≤ Cp เสมอ\nSo Cpk(AIAG) is always less than or equal to Cp.",
+     "enReference": "So Cpk(AIAG) is always less than or equal to Cp."
     },
     {
      "index": 3,
@@ -135,10 +135,10 @@
       "usl": 1,
       "target": 0
      },
-     "caption": "หลุดนอกสเปก → Cpk ติดลบ",
+     "caption": "หลุดนอกสเปก → Cpk(AIAG) ติดลบ",
      "ttsCleanTh": "และถ้าค่าเฉลี่ยหลุดออกนอกสเปก ค่า ซีพีเค จะติดลบให้เห็นทันที",
-     "displayScriptTh": "หลุดนอกสเปก → Cpk ติดลบ\nAnd if the mean leaves the spec, Cpk turns negative immediately.",
-     "enReference": "And if the mean leaves the spec, Cpk turns negative immediately."
+     "displayScriptTh": "หลุดนอกสเปก → Cpk(AIAG) ติดลบ\nAnd if the mean leaves the spec, Cpk(AIAG) turns negative immediately.",
+     "enReference": "And if the mean leaves the spec, Cpk(AIAG) turns negative immediately."
     }
    ]
   },
@@ -208,8 +208,8 @@
   },
   {
    "screenId": "M4L3-S04",
-   "title": "$P_p$ & $P_{pk}$ (Process Performance) และวิธีวินิจฉัยส่วนต่าง",
-   "titleTh": "Pp / Ppk และวิธีวินิจฉัยส่วนต่าง",
+   "title": "$P_p$ & $C_{pk(JEDEC)}$ (Process Performance) และวิธีวินิจฉัยส่วนต่าง",
+   "titleTh": "Pp / Cpk(JEDEC) และวิธีวินิจฉัยส่วนต่าง",
    "scenes": [
     {
      "index": 1,
@@ -218,13 +218,13 @@
      "duration": 7.1,
      "visual": "formula-card",
      "visualParams": {
-      "formula": "Pp = (USL - LSL) / 6s    Ppk = min(...) / 3s",
+      "formula": "Pp = (USL - LSL) / 6s    Cpk(JEDEC) = min(...) / 3s",
       "note": "ดัชนีสมรรถนะระยะยาว"
      },
-     "caption": "Pp / Ppk = ใช้ s overall แทน sigma",
+     "caption": "Pp / Cpk(JEDEC) = ใช้ s overall แทน sigma",
      "ttsCleanTh": "เมื่อนำ เอส โอเวอร์ออล มาใช้แทน ก็จะได้ พีพี และ พีพีเค หรือดัชนีสมรรถนะระยะยาว",
-     "displayScriptTh": "Pp / Ppk = ใช้ s overall แทน sigma\nWhen we use s overall instead we get Pp and Ppk, the long term performance indices.",
-     "enReference": "When we use s overall instead we get Pp and Ppk, the long term performance indices."
+     "displayScriptTh": "Pp / Cpk(JEDEC) = ใช้ s overall แทน sigma\nWhen we use s overall instead we get Pp and Cpk(JEDEC), the long term performance indices.",
+     "enReference": "When we use s overall instead we get Pp and Cpk(JEDEC), the long term performance indices."
     },
     {
      "index": 2,
@@ -235,7 +235,7 @@
      "visualParams": {
       "items": [
        {
-        "label": "Cpk กับ Ppk พอ ๆ กัน",
+        "label": "Cpk(AIAG) กับ Cpk(JEDEC) พอ ๆ กัน",
         "state": "ok"
        },
        {
@@ -244,10 +244,10 @@
        }
       ]
      },
-     "caption": "Cpk ≈ Ppk → เครื่องเสถียร",
+     "caption": "Cpk(AIAG) ≈ Cpk(JEDEC) → เครื่องเสถียร",
      "ttsCleanTh": ", วิธีอ่านคู่กันง่ายมาก ถ้า ซีพีเค กับ พีพีเค พอๆ กัน แปลว่าเครื่องเสถียรดี",
-     "displayScriptTh": "Cpk ≈ Ppk → เครื่องเสถียร\nReading them together is easy: if Cpk and Ppk are close, the machine is stable.",
-     "enReference": "Reading them together is easy: if Cpk and Ppk are close, the machine is stable."
+     "displayScriptTh": "Cpk(AIAG) ≈ Cpk(JEDEC) → เครื่องเสถียร\nReading them together is easy: if Cpk(AIAG) and Cpk(JEDEC) are close, the machine is stable.",
+     "enReference": "Reading them together is easy: if Cpk(AIAG) and Cpk(JEDEC) are close, the machine is stable."
     },
     {
      "index": 3,
@@ -258,11 +258,11 @@
      "visualParams": {
       "items": [
        {
-        "label": "Cpk สูงลิ่ว",
+        "label": "Cpk(AIAG) สูงลิ่ว",
         "state": "warn"
        },
        {
-        "label": "Ppk ต่ำเตี้ย",
+        "label": "Cpk(JEDEC) ต่ำเตี้ย",
         "state": "fail"
        },
        {
@@ -271,17 +271,17 @@
        }
       ]
      },
-     "caption": "Cpk สูง แต่ Ppk ต่ำ → มี Special Cause",
+     "caption": "Cpk(AIAG) สูง แต่ Cpk(JEDEC) ต่ำ → มี Special Cause",
      "ttsCleanTh": ", แต่ถ้า ซีพีเค สูงลิ่วแต่ พีพีเค ต่ำเตี้ย แปลว่าเครื่องจักรดีนะ แต่คุมไม่อยู่ เกิดการไหลหรือเปลี่ยนค่าระหว่างชั่วโมงหรือระหว่างกะ ต้องรีบจับ สเปเชียล คอส",
-     "displayScriptTh": "Cpk สูง แต่ Ppk ต่ำ → มี Special Cause\nBut if Cpk is high while Ppk is low, the machine is good at short term yet not under control, drifting or changing between hours or shifts, so catch the special cause quickly.",
-     "enReference": "But if Cpk is high while Ppk is low, the machine is good at short term yet not under control, drifting or changing between hours or shifts, so catch the special cause quickly."
+     "displayScriptTh": "Cpk(AIAG) สูง แต่ Cpk(JEDEC) ต่ำ → มี Special Cause\nBut if Cpk(AIAG) is high while Cpk(JEDEC) is low, the machine is good at short term yet not under control, drifting or changing between hours or shifts, so catch the special cause quickly.",
+     "enReference": "But if Cpk(AIAG) is high while Cpk(JEDEC) is low, the machine is good at short term yet not under control, drifting or changing between hours or shifts, so catch the special cause quickly."
     }
    ]
   },
   {
    "screenId": "M4L3-S05",
    "title": "Capability to PPM & Sigma Level Conversion",
-   "titleTh": "แปลง Cpk เป็น PPM และ Sigma Level",
+   "titleTh": "แปลง Cpk(AIAG) เป็น PPM และ Sigma Level",
    "scenes": [
     {
      "index": 1,
@@ -293,10 +293,10 @@
       "value": "PPM",
       "label": "ของเสียต่อล้านชิ้น"
      },
-     "caption": "Cpk แปลงเป็น PPM ได้ทันที",
+     "caption": "Cpk(AIAG) แปลงเป็น PPM ได้ทันที",
      "ttsCleanTh": "ตัวเลข ซีพีเค แปลงเป็นอัตราของเสียต่อล้านชิ้น หรือ พีพีเอ็ม ได้ทันที",
-     "displayScriptTh": "Cpk แปลงเป็น PPM ได้ทันที\nA Cpk number converts directly into defect rate per million, PPM.",
-     "enReference": "A Cpk number converts directly into defect rate per million, PPM."
+     "displayScriptTh": "Cpk(AIAG) แปลงเป็น PPM ได้ทันที\nA Cpk(AIAG) number converts directly into defect rate per million, PPM.",
+     "enReference": "A Cpk(AIAG) number converts directly into defect rate per million, PPM."
     },
     {
      "index": 2,
@@ -307,19 +307,19 @@
      "visualParams": {
       "items": [
        {
-        "label": "Cpk 1.00 → ประมาณ 2,700 ppm",
+        "label": "Cpk(AIAG) 1.00 → ประมาณ 2,700 ppm",
         "state": "warn"
        },
        {
-        "label": "Cpk 1.33 → ประมาณ 63 ppm",
+        "label": "Cpk(AIAG) 1.33 → ประมาณ 63 ppm",
         "state": "ok"
        }
       ]
      },
-     "caption": "Cpk 1.00 ≈ 2,700 ppm · 1.33 ≈ 63 ppm",
+     "caption": "Cpk(AIAG) 1.00 ≈ 2,700 ppm · 1.33 ≈ 63 ppm",
      "ttsCleanTh": ", ซีพีเค 1.00 เสียประมาณ 2,700 พีพีเอ็ม, ซีพีเค 1.33 เหลือเพียง 63 พีพีเอ็ม",
-     "displayScriptTh": "Cpk 1.00 ≈ 2,700 ppm · 1.33 ≈ 63 ppm\nCpk 1.00 is about 2,700 PPM and Cpk 1.33 drops to only 63 PPM.",
-     "enReference": "Cpk 1.00 is about 2,700 PPM and Cpk 1.33 drops to only 63 PPM."
+     "displayScriptTh": "Cpk(AIAG) 1.00 ≈ 2,700 ppm · 1.33 ≈ 63 ppm\nCpk(AIAG) 1.00 is about 2,700 PPM and Cpk(AIAG) 1.33 drops to only 63 PPM.",
+     "enReference": "Cpk(AIAG) 1.00 is about 2,700 PPM and Cpk(AIAG) 1.33 drops to only 63 PPM."
     },
     {
      "index": 3,
@@ -329,12 +329,12 @@
      "visual": "big-number",
      "visualParams": {
       "value": "< 1 ppm",
-      "label": "ที่ Cpk 1.67 · ทุก 0.33 ลดของเสียราว 10 เท่า"
+      "label": "ที่ Cpk(AIAG) 1.67 · ทุก 0.33 ลดของเสียราว 10 เท่า"
      },
-     "caption": "Cpk 1.67 < 1 ppm · เพิ่ม 0.33 ลด 10 เท่า",
+     "caption": "Cpk(AIAG) 1.67 < 1 ppm · เพิ่ม 0.33 ลด 10 เท่า",
      "ttsCleanTh": ", และ ซีพีเค 1.67 ลดลงเหลือไม่ถึง 1 พีพีเอ็ม ยิ่งเพิ่ม ซีพีเค แค่ 0.33 ของเสียลดลงเป็นสิบเท่าเลย",
-     "displayScriptTh": "Cpk 1.67 < 1 ppm · เพิ่ม 0.33 ลด 10 เท่า\nAt Cpk 1.67 it falls below one PPM, and every extra 0.33 cuts defects by roughly ten times.",
-     "enReference": "At Cpk 1.67 it falls below one PPM, and every extra 0.33 cuts defects by roughly ten times."
+     "displayScriptTh": "Cpk(AIAG) 1.67 < 1 ppm · เพิ่ม 0.33 ลด 10 เท่า\nAt Cpk(AIAG) 1.67 it falls below one PPM, and every extra 0.33 cuts defects by roughly ten times.",
+     "enReference": "At Cpk(AIAG) 1.67 it falls below one PPM, and every extra 0.33 cuts defects by roughly ten times."
     }
    ]
   },
@@ -371,7 +371,7 @@
         "state": "ok"
        },
        {
-        "label": "Cpk = 1.64",
+        "label": "Cpk(AIAG) = 1.64",
         "state": "ok"
        },
        {
@@ -380,10 +380,10 @@
        }
       ]
      },
-     "caption": "Cp 1.87 · Cpk 1.64 (ดูเผิน ๆ เก่งมาก)",
+     "caption": "Cp 1.87 · Cpk(AIAG) 1.64 (ดูเผิน ๆ เก่งมาก)",
      "ttsCleanTh": ", จะได้ ซีพี 1.87 ซีพีเค 1.64",
-     "displayScriptTh": "Cp 1.87 · Cpk 1.64 (ดูเผิน ๆ เก่งมาก)\nWe get Cp 1.87 and Cpk 1.64, which at first glance looks excellent.",
-     "enReference": "We get Cp 1.87 and Cpk 1.64, which at first glance looks excellent."
+     "displayScriptTh": "Cp 1.87 · Cpk(AIAG) 1.64 (ดูเผิน ๆ เก่งมาก)\nWe get Cp 1.87 and Cpk(AIAG) 1.64, which at first glance looks excellent.",
+     "enReference": "We get Cp 1.87 and Cpk(AIAG) 1.64, which at first glance looks excellent."
     },
     {
      "index": 3,
@@ -400,23 +400,23 @@
         "tone": "slate"
        },
        {
-        "label": "Cpk 1.64",
+        "label": "Cpk(AIAG) 1.64",
         "value": "ระยะสั้น",
         "w": 88,
         "tone": "sky"
        },
        {
-        "label": "Ppk 1.15",
+        "label": "Cpk(JEDEC) 1.15",
         "value": "ระยะยาว",
         "w": 62,
         "tone": "amber"
        }
       ]
      },
-     "caption": "แต่ Ppk เหลือ 1.15 → มีการไหลระยะยาว",
+     "caption": "แต่ Cpk(JEDEC) เหลือ 1.15 → มีการไหลระยะยาว",
      "ttsCleanTh": "ดูเผินๆ เหมือนเก่งมาก แต่พอหารด้วย เอส โอเวอร์ออล จะเห็นว่า พีพีเค เหลือเพียง 1.15 เท่านั้น",
-     "displayScriptTh": "แต่ Ppk เหลือ 1.15 → มีการไหลระยะยาว\nBut dividing by s overall shows Ppk of only 1.15, so there is long term drift to investigate.",
-     "enReference": "But dividing by s overall shows Ppk of only 1.15, so there is long term drift to investigate."
+     "displayScriptTh": "แต่ Cpk(JEDEC) เหลือ 1.15 → มีการไหลระยะยาว\nBut dividing by s overall shows Cpk(JEDEC) of only 1.15, so there is long term drift to investigate.",
+     "enReference": "But dividing by s overall shows Cpk(JEDEC) of only 1.15, so there is long term drift to investigate."
     }
    ]
   }

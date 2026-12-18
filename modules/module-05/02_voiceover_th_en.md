@@ -10,11 +10,11 @@
 
 ### AUD-M5L1-S01 (25 sec) — Welcome & From Capability to Control
 - **Display Script (TH):**  
-  ยินดีต้อนรับเข้าสู่ Module ที่ 5 หัวใจของหลักสูตรนี้คือ **SPC Concept and Methodology** [PAUSE-1] [ANIM: bridge_alert] จาก Module 4 เราเห็นแล้วว่าต่อให้เครื่องมี `Cpk` สูงแค่ไหน ถ้าไม่มีระบบคอยเฝ้าระวัง ปัญหาการไหลระหว่างกะก็แอบเข้ามาพังคุณภาพได้ทันที มาสร้าง "เรดาร์ตรวจจับความผิดปกติ" ประจำสายการผลิตกัน
+  ยินดีต้อนรับเข้าสู่ Module ที่ 5 หัวใจของหลักสูตรนี้คือ **SPC Concept and Methodology** [PAUSE-1] [ANIM: bridge_alert] จาก Module 4 เราเห็นแล้วว่าต่อให้เครื่องมี `Cpk(AIAG)` สูงแค่ไหน ถ้าไม่มีระบบคอยเฝ้าระวัง ปัญหาการไหลระหว่างกะก็แอบเข้ามาพังคุณภาพได้ทันที มาสร้าง "เรดาร์ตรวจจับความผิดปกติ" ประจำสายการผลิตกัน
 - **TTS Clean Script (TH):**  
   ยินดีต้อนรับเข้าสู่ โมดูลที่ห้า หัวใจของหลักสูตรนี้คือ เอสพีซี คอนเซปต์ แอนด์ เมธอดโดโลจี, จาก โมดูลสี่ เราเห็นแล้วว่าต่อให้เครื่องมี ซีพีเค สูงแค่ไหน ถ้าไม่มีระบบคอยเฝ้าระวัง ปัญหาการไหลระหว่างกะก็แอบเข้ามาพังคุณภาพได้ทันที มาสร้าง เรดาร์ตรวจจับความผิดปะกะติ ประจำสายการผลิตกัน
 - **EN Reference:**  
-  Welcome to Module Five. The heart of this course is SPC Concept and Methodology. From Module Four, we saw that no matter how high a machine's Cpk is, without a monitoring system, shift-to-shift drift can sneak in and ruin quality immediately. Let us build a defect-detection radar for our production line.
+  Welcome to Module Five. The heart of this course is SPC Concept and Methodology. From Module Four, we saw that no matter how high a machine's Cpk(AIAG) is, without a monitoring system, shift-to-shift drift can sneak in and ruin quality immediately. Let us build a defect-detection radar for our production line.
 
 ### AUD-M5L1-S02 (35 sec) — Walter Shewhart & Birth of SPC
 - **Display Script (TH):**  
@@ -32,13 +32,13 @@
 - **EN Reference:**  
   The key difference between end-of-line detection and SPC prevention is timing. End-of-line inspection only tells us how many defective parts have already been made, after money is already wasted. SPC, however, warns us as soon as the chart starts shifting abnormally while every part is still within specification, allowing us to stop and fix the issue before any defects occur.
 
-### AUD-M5L1-S04 (40 sec) — AIAG SPC & JEDEC `JESD557C` (เกณฑ์ผ่าน Cpk: เกณฑ์ของโรงงาน)
+### AUD-M5L1-S04 (40 sec) — AIAG SPC & JEDEC `JESD557C` (เกณฑ์ผ่าน Cpk(AIAG): เกณฑ์ของโรงงาน)
 - **Display Script (TH):**  
   ในโรงงานจริง ปัจจุบันเราใช้กรอบมาตรฐานคู่กัน 2 ค่ายหลัก [ANIM: aiag_jedec_spc] ฝั่งยานยนต์ใช้ **AIAG SPC** เชื่อม Control Chart เข้ากับ Control Plan เพื่อควบคุมความเสถียรและต่อยอด $C_{pk}$ [PAUSE-1] ส่วนฝั่งเซมิคอนดักเตอร์และอิเล็กทรอนิกส์มี **JEDEC `JESD557C`** ซึ่งระบุระบบ SPC แบบ online หรือ real-time ตัวอย่างกฎ Western Electric และการมี OCAP
 - **TTS Clean Script (TH):**  
   ในโรงงานจริง ปัจจุบันเราใช้กรอบมาตรฐานคู่กัน สองค่ายหลัก ฝั่งยานยนต์ใช้ เอไอเอจี เอสพีซี เชื่อม คอนโทรล ชาร์ท เข้ากับ คอนโทรล แพลน เพื่อควบคุมความเสถียรและต่อยอด ซีพีเค, ส่วนฝั่งเซมิคอนดักเตอร์และอิเล็กทรอนิกส์มี เจเด็ค เจอีเอสดี ห้าห้าเจ็ด ซี ซึ่งระบุระบบ เอสพีซี แบบออนไลน์หรือเรียลไทม์ ตัวอย่างกฎ เวสเทิร์น อิเล็กทริก และการมี โอแค็ป
 - **EN Reference:**  
-  In real factories today, we use two main standard frameworks side by side. The automotive side uses AIAG SPC, linking control charts to control plans to maintain stability and build toward Cpk. Meanwhile, the semiconductor and electronics side has JEDEC JESD five five seven C, which specifies online or real-time SPC, with Western Electric rules as an example and an OCAP.
+  In real factories today, we use two main standard frameworks side by side. The automotive side uses AIAG SPC, linking control charts to control plans to maintain stability and build toward Cpk(AIAG). Meanwhile, the semiconductor and electronics side has JEDEC JESD five five seven C, which specifies online or real-time SPC, with Western Electric rules as an example and an OCAP.
 
 ### AUD-M5L1-S05 (20 sec) — Lesson 1 Knowledge Check
 - **Display Script (TH):**  

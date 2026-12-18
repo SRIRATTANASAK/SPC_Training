@@ -176,11 +176,11 @@
 
 ### AUD-M8L4-S02 (40 sec) — SPC Proof & Living PFMEA / Control Plan
 - **Display Script (TH):**  
-  กฎเหล็กของการปิด 8D หรือ PDCA คือ **ห้ามปิดงานบนกระดาษอย่างเดียว** ! [PAUSE-1] [ANIM: closure_loop] ต้องเก็บ **Confirmation Run** ยืนยันบน Control Chart ว่า `0` OOC, ค่า **`Cpk` ผ่านเกณฑ์**, อัปเดต **PFMEA และ Control Plan**, และขยายผล Poka-Yoke ไปเครื่องพี่น้องให้ครบทุกเครื่อง
+  กฎเหล็กของการปิด 8D หรือ PDCA คือ **ห้ามปิดงานบนกระดาษอย่างเดียว** ! [PAUSE-1] [ANIM: closure_loop] ต้องเก็บ **Confirmation Run** ยืนยันบน Control Chart ว่า `0` OOC, ค่า **`Cpk(AIAG)` ผ่านเกณฑ์**, อัปเดต **PFMEA และ Control Plan**, และขยายผล Poka-Yoke ไปเครื่องพี่น้องให้ครบทุกเครื่อง
 - **TTS Clean Script (TH):**  
   กฎเหล็กของการปิด เอตดี หรือ พีดีซีเอ คือ ห้ามปิดงานบนกระดาษอย่างเดียว, ต้องเก็บ คอนเฟอร์เมชั่น รัน ยืนยันบน คอนโทรล ชาร์ท ว่า ศูนย์ โอโอซี ค่า ซีพีเค ผ่านเกณฑ์ อัปเดต พีเอฟเอ็มอีเอ และ คอนโทรล แพลน และขยายผล โปกะโยเกะ ไปเครื่องพี่น้องให้ครบทุกเครื่อง
 - **EN Reference:**  
-  The golden rule for closing an Eight-D or PDCA is never close on paperwork alone. You must collect a confirmation run on the control chart showing zero out-of-control points, passing Cpk, update the PFMEA and Control Plan, and deploy the Poka-Yoke to all sister machines.
+  The golden rule for closing an Eight-D or PDCA is never close on paperwork alone. You must collect a confirmation run on the control chart showing zero out-of-control points, passing Cpk(AIAG), update the PFMEA and Control Plan, and deploy the Poka-Yoke to all sister machines.
 
 ### AUD-M8L4-S03 (35 sec) — Workshop Intro: Housing Bore OOC Case
 - **Display Script (TH):**  
@@ -216,11 +216,11 @@
 
 ### AUD-M8L4-S07 (35 sec) — Workshop Part B Verified Closure
 - **Display Script (TH):**  
-  ปิดเคสได้อย่างสง่างาม! [ANIM: workshop_closure_proof] จากเดิมช่วงเกิดเหตุที่ `Ppk = 0.84` (และช่วงวิกฤต `0.74`) หลังติด Pressure Switch และแยกติดตามตาม Fixture กราฟนิ่งสนิท `0` OOC และค่า **`Cpk` พุ่งขึ้นเป็น `2.04`** ซึ่งเป็นค่าเบื้องต้น / ข้อมูลตัวอย่าง พร้อมขยายผลไปยังเครื่อง CNC อื่นทุกเครื่อง!
+  ปิดเคสได้อย่างสง่างาม! [ANIM: workshop_closure_proof] จากเดิมช่วงเกิดเหตุที่ `Cpk(JEDEC) = 0.84` (และช่วงวิกฤต `0.74`) หลังติด Pressure Switch และแยกติดตามตาม Fixture กราฟนิ่งสนิท `0` OOC และค่า **`Cpk(AIAG)` พุ่งขึ้นเป็น `2.04`** ซึ่งเป็นค่าเบื้องต้น / ข้อมูลตัวอย่าง พร้อมขยายผลไปยังเครื่อง CNC อื่นทุกเครื่อง!
 - **TTS Clean Script (TH):**  
   ปิดเคสได้อย่างสง่างาม จากเดิมช่วงเกิดเหตุที่ พีพีเค เท่ากับ ศูนย์จุดแปดสี่ และช่วงวิกฤต ศูนย์จุดเจ็ดสี่ หลังติด เพรสเชอร์ สวิตช์ และแยกติดตามตาม ฟิกซ์เจอร์ กราฟนิ่งสนิท ศูนย์ โอโอซี และค่า ซีพีเค พุ่งขึ้นเป็น สองจุดศูนย์สี่ ซึ่งเป็นค่าเบื้องต้นจากข้อมูลตัวอย่าง พร้อมขยายผลไปยังเครื่อง ซีเอ็นซี อื่นทุกเครื่อง
 - **EN Reference:**  
-  Case closed with proof: from the incident period at Ppk zero point eight four, and zero point seven four during the critical window, after installing the pressure switch and tracking by fixture, the chart stayed completely flat with zero out-of-control signals and Cpk climbed to two point zero four, a preliminary value from sample data, ready for horizontal deployment to every other CNC machine.
+  Case closed with proof: from the incident period at Cpk(JEDEC) zero point eight four, and zero point seven four during the critical window, after installing the pressure switch and tracking by fixture, the chart stayed completely flat with zero out-of-control signals and Cpk(AIAG) climbed to two point zero four, a preliminary value from sample data, ready for horizontal deployment to every other CNC machine.
 
 ### AUD-M8L4-S08 (35 sec) — Summary & Bridge to Module 9 (`MSA`)
 - **Display Script (TH):**  

@@ -155,7 +155,7 @@
 |---|---|---|
 | **PDCA (Deming Wheel)** | `Plan → Do → Check → Act` (หมุนต่อเนื่อง) | ปรับปรุงมาตรฐานงานหน้าไลน์ประจำวัน, ทดสอบการแก้ OOC เบื้องต้นและตั้งมาตรฐานใหม่ |
 | **Kaizen** | ปรับปรุงทีละนิดเร็วๆ ร่วมกันหน้างาน (`Gemba`) | ลดความสูญเปล่า (`Muda`), จัดสถานีวัด, ลดรอบเวลาตรวจ, เพิ่ม Poka-Yoke เล็กๆ |
-| **DMAIC (Six Sigma)** | `Define → Measure → Analyze → Improve → Control` | ปัญหาเรื้อรัง (`Chronic Low Cpk`), ความแปรปรวนหลายตัวแปรที่ต้องใช้สถิติเข้มข้น |
+| **DMAIC (Six Sigma)** | `Define → Measure → Analyze → Improve → Control` | ปัญหาเรื้อรัง (`Chronic Low Cpk(AIAG)`), ความแปรปรวนหลายตัวแปรที่ต้องใช้สถิติเข้มข้น |
 | **8D (Eight Disciplines)** | `D1 Team → D2 Describe → D3 Contain → D4 RCA → D5–D6 CAPA → D7 Prevent → D8 Congratulate` | **ตอบสนองเหตุการณ์ OOC รุนแรง / Customer Claim** ที่ต้องกักกันด่วน (OCAP) และป้องกันข้ามสาย (`Horizontal Deployment`) |
 
 ## M8L4-S02 — Closing the Loop: SPC Before/After Proof & Living PFMEA / Control Plan
@@ -189,17 +189,17 @@
 
 ## M8L4-S06 — Interactive Workshop Part B: 5 Why, Poka-Yoke & PDCA Closure
 `<Interactive id="INT-M8-L4-02" />`
-- ต่อห่วงโซ่ **5 Why** ของเหตุการณ์ `FIX-B Clamp Leak` → เลือก **Poka-Yoke (`Hydraulic Pressure Interlock < 55 bar`)** → อัปเดต **Control Plan (Stratify `FIX-A / FIX-B`)** → ตรวจผล **`SG-17..24`** ยืนยัน **`Ppk` พุ่งจาก `0.84` (Incident `0.74`) → `Cpk = 2.04` (`Ppk = 2.64`)** (ค่าเบื้องต้น / ข้อมูลตัวอย่าง)! (`+15 pts`)
+- ต่อห่วงโซ่ **5 Why** ของเหตุการณ์ `FIX-B Clamp Leak` → เลือก **Poka-Yoke (`Hydraulic Pressure Interlock < 55 bar`)** → อัปเดต **Control Plan (Stratify `FIX-A / FIX-B`)** → ตรวจผล **`SG-17..24`** ยืนยัน **`Cpk(JEDEC)` พุ่งจาก `0.84` (Incident `0.74`) → `Cpk(AIAG) = 2.04` (`Cpk(JEDEC) = 2.64`)** (ค่าเบื้องต้น / ข้อมูลตัวอย่าง)! (`+15 pts`)
 
 ## M8L4-S07 — Workshop Part B Verified Closure: Before vs After SPC Proof
 `<Asset id="AST-M8-017" />`
-- **Before (`SG-01..16`):** Mean = `40.0102 mm`, $s_{\text{overall}} = 0.01575$, **`Ppk = 0.843`** (ช่วง Incident `SG-05..16`: **`Ppk = 0.737`**, `6` OOC Subgroups, `Raw > USL`)
-- **After PDCA (`SG-17..24`):** Mean = `40.0000 mm`, $\bar{R} = 0.01900$, $\hat{\sigma}_{\text{within}} = 0.00817$, **`Cpk = 2.040`** (`Ppk = 2.637`) *(ค่าเบื้องต้น / ข้อมูลตัวอย่าง: 8 กลุ่ม 40 ชิ้น; AIAG p.57; ISQC p.354)*, **`0` OOC** — พร้อม Horizontal Deployment ไปยัง CNC เครื่องพี่น้อง!
+- **Before (`SG-01..16`):** Mean = `40.0102 mm`, $s_{\text{overall}} = 0.01575$, **`Cpk(JEDEC) = 0.843`** (ช่วง Incident `SG-05..16`: **`Cpk(JEDEC) = 0.737`**, `6` OOC Subgroups, `Raw > USL`)
+- **After PDCA (`SG-17..24`):** Mean = `40.0000 mm`, $\bar{R} = 0.01900$, $\hat{\sigma}_{\text{within}} = 0.00817$, **`Cpk(AIAG) = 2.040`** (`Cpk(JEDEC) = 2.637`) *(ค่าเบื้องต้น / ข้อมูลตัวอย่าง: 8 กลุ่ม 40 ชิ้น; AIAG p.57; ISQC p.354)*, **`0` OOC** — พร้อม Horizontal Deployment ไปยัง CNC เครื่องพี่น้อง!
 
 ## M8L4-S08 — Module 8 Summary & Bridge to Module 9 (`MSA Connection to SPC`)
 `<Asset id="AST-M8-018" />`
 - **สรุป 4 กุญแจสำคัญของ Module 8:** OCAP 5 ด่าน → 7 QC Tools (Stratify + Pareto + Scatter) → 3-Legged 5 Why + Poka-Yoke → PDCA/8D + Before/After SPC Proof
-- **คำถามชวนคิดสู่ Module 9 (`MSA Connection to SPC`):** ใน Gate 3 ของ OCAP เราต้องตรวจเครื่องวัดก่อนปรับเครื่อง... *แล้วถ้าตัวเลขบน Control Chart แกว่งหลุดเส้น หรือ `Cpk` ต่ำกว่าเกณฑ์โรงงาน เพียงเพราะ "เครื่องวัด (Gage) และคนวัด" มีความแปรปรวนปนอยู่ล่ะ?* สมการ $\sigma^2_{\text{obs}} = \sigma^2_{\text{part}} + \sigma^2_{\text{gage}}$ จะพาเราไปเจาะลึก **Gage R&R, Bias, Linearity, และ Stability** ใน **Module 9**!
+- **คำถามชวนคิดสู่ Module 9 (`MSA Connection to SPC`):** ใน Gate 3 ของ OCAP เราต้องตรวจเครื่องวัดก่อนปรับเครื่อง... *แล้วถ้าตัวเลขบน Control Chart แกว่งหลุดเส้น หรือ `Cpk(AIAG)` ต่ำกว่าเกณฑ์โรงงาน เพียงเพราะ "เครื่องวัด (Gage) และคนวัด" มีความแปรปรวนปนอยู่ล่ะ?* สมการ $\sigma^2_{\text{obs}} = \sigma^2_{\text{part}} + \sigma^2_{\text{gage}}$ จะพาเราไปเจาะลึก **Gage R&R, Bias, Linearity, และ Stability** ใน **Module 9**!
 
 ## M8L4-S09 — Module 8 Final Assessment (`EXAM-M8`)
 - แบบทดสอบปลาย Module 8 แบบสุ่มแยกบท **20 ข้อ (`M8-Q001`–`M8-Q060`)** — เกณฑ์ผ่าน **`>= 80%` (`16/20`)**

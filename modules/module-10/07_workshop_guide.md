@@ -4,9 +4,9 @@
 
 ---
 
-## Case 1: Machining Process (`X̄-R` + `Cp/Cpk`)
+## Case 1: Machining Process (`X̄-R` + `Cp/Cpk(AIAG)`)
 - **ไฟล์ข้อมูล:** [data/case1_machining_xbar_r.csv](data/case1_machining_xbar_r.csv) (`30.000 ± 0.050 mm`, `20 Subgroups × 5 = 100` ชิ้น)
-- **Baseline (`SG-01..15`):** $\bar{\bar{X}} = 30.0000$, $\bar{R} = 0.0048$, **`UCL_X = 30.0028`**, **`LCL_X = 29.9972`**, **`UCL_R = 0.0101`**, **`Cp = Cpk = 8.08`**
+- **Baseline (`SG-01..15`):** $\bar{\bar{X}} = 30.0000$, $\bar{R} = 0.0048$, **`UCL_X = 30.0028`**, **`LCL_X = 29.9972`**, **`UCL_R = 0.0101`**, **`Cp = Cpk(AIAG) = 8.08`**
 - **OOC & Action:** `SG-16..20` ไหลขึ้นต่อเนื่องจาก **Tool Wear** จนทะลุ `UCL_X` → เปลี่ยน Tool Insert + ลง Event Log + ตั้ง **Tool Life Counter** ก่อนถึง Subgroup ที่ 16
 
 ## Case 2: Assembly Process (`I-MR` Torque)
@@ -24,4 +24,4 @@
 ## Case 4: PPAP Process Release Study
 - **ไฟล์ข้อมูล:** [data/case4_ppap_release_ppk.csv](data/case4_ppap_release_ppk.csv) (`50.000 ± 0.100 mm`, `20 × 5 = 100` ชิ้น)
 - **3 Gates:** MSA `< 10%` (Pass) + Stability `0` OOC (Pass) + Normality (Pass)
-- **Calculation:** $\bar{X} = 50.0019\text{ mm}$, $\bar{R} = 0.031125\text{ mm}$, $\hat{\sigma}_{\text{within}} = 0.01338\text{ mm}$ → **`Cpk = 2.44 >= 1.67`** (AIAG, ยานยนต์) → **ผ่านเกณฑ์โรงงาน เสนอขออนุมัติ PPAP Release**
+- **Calculation:** $\bar{X} = 50.0019\text{ mm}$, $\bar{R} = 0.031125\text{ mm}$, $\hat{\sigma}_{\text{within}} = 0.01338\text{ mm}$ → **`Cpk(AIAG) = 2.44 >= 1.67`** (AIAG, ยานยนต์) → **ผ่านเกณฑ์โรงงาน เสนอขออนุมัติ PPAP Release**

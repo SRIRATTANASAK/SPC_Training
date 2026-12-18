@@ -1,6 +1,6 @@
 # Module 4 Voice Over Script Package (Thai Primary + TTS-Ready + EN Reference)
 
-**Module:** Module 4 — Process Variation and Capability (AIAG/VDA & JEDEC JESD557C) (เกณฑ์ผ่าน Cpk: เกณฑ์ของโรงงาน)  
+**Module:** Module 4 — Process Variation and Capability (AIAG/VDA & JEDEC JESD557C) (เกณฑ์ผ่าน Cpk(AIAG)/Cpk(JEDEC): เกณฑ์ของโรงงาน)  
 **Total Audio Tracks:** 27 Tracks (`AUD-M4L1-S01` .. `AUD-M4L4-S08`)  
 **Dual Format Ready:** Display Script (TH) สำหรับนักพากย์/Sync Animation + TTS Clean Script (TH) ปลอดสัญลักษณ์ พร้อมป้อน AI Thai TTS ทันที
 
@@ -76,11 +76,11 @@
 
 ### AUD-M4L2-S04 (30 sec) — VOP Inside VOC Explorer
 - **Display Script (TH):**  
-  ลองเลื่อนปรับตำแหน่ง Mean และขนาด Sigma ในหน้าจอด้านล่าง แล้วดูว่าเส้นโค้งของเครื่องจักรกินพื้นที่ Tolerance ของลูกค้าไปกี่เปอร์เซ็นต์ เมื่อค่าเฉลี่ยอยู่ตรงกลาง งานยานยนต์และงานทั่วไปที่ต้องการ Cpk 1.67 ควรใช้ไม่เกิน 60% ส่วนงานเซมิคอนดักเตอร์ที่ต้องการ 1.50 ไม่เกินประมาณ 66.7%
+  ลองเลื่อนปรับตำแหน่ง Mean และขนาด Sigma ในหน้าจอด้านล่าง แล้วดูว่าเส้นโค้งของเครื่องจักรกินพื้นที่ Tolerance ของลูกค้าไปกี่เปอร์เซ็นต์ เมื่อค่าเฉลี่ยอยู่ตรงกลาง งานยานยนต์และงานทั่วไปที่ต้องการ Cpk(AIAG) 1.67 ควรใช้ไม่เกิน 60% ส่วนงานเซมิคอนดักเตอร์ที่ต้องการ 1.50 ไม่เกินประมาณ 66.7%
 - **TTS Clean Script (TH):**  
   ลองเลื่อนปรับตำแหน่ง มีน และขนาด ซิกม่า ในหน้าจอด้านล่าง แล้วดูว่าเส้นโค้งของเครื่องจักรกินพื้นที่ ทอเลอแรนซ์ ของลูกค้าไปกี่เปอร์เซ็นต์ เมื่อค่าเฉลี่ยอยู่ตรงกลาง งานยานยนต์และงานทั่วไปที่ต้องการ ซีพีเค หนึ่งจุดหกเจ็ด ควรใช้ไม่เกิน หกสิบ เปอร์เซ็นต์ ส่วนงาน เซมิคอนดักเตอร์ ที่ต้องการ หนึ่งจุดห้าศูนย์ ไม่เกินประมาณ หกสิบหกจุดเจ็ด เปอร์เซ็นต์
 - **EN Reference:**  
-  Try adjusting the Mean and Sigma below to observe what percentage of customer Tolerance the machine curve consumes. With a centered mean, automotive and general work targeting Cpk one point six seven should use no more than sixty percent, while semiconductor work targeting one point five zero should use no more than about sixty-six point seven percent.
+  Try adjusting the Mean and Sigma below to observe what percentage of customer Tolerance the machine curve consumes. With a centered mean, automotive and general work targeting Cpk(AIAG) one point six seven should use no more than sixty percent, while semiconductor work targeting one point five zero should use no more than about sixty-six point seven percent.
 
 ### AUD-M4L2-S05 (20 sec) — Lesson 2 Knowledge Check
 - **Display Script (TH):**  
@@ -90,7 +90,7 @@
 - **EN Reference:**  
   Review your understanding of one-sided and two-sided specifications and the three types of limits with two questions.
 
-## LESSON M4-L3: Process Capability Indices (Cp, Cpk, Pp, Ppk)
+## LESSON M4-L3: Process Capability Indices (Cp, Cpk(AIAG), Pp, Cpk(JEDEC))
 
 ### AUD-M4L3-S01 (40 sec) — Cp (Potential Capability)
 - **Display Script (TH):**  
@@ -100,13 +100,13 @@
 - **EN Reference:**  
   The first index is Cp. Its formula is customer specification width divided by the six-sigma spread of the machine, indicating maximum potential if centered exactly. But beware: Cp ignores centering completely—even if the machine is offset to the USL edge causing fifty percent defects, Cp can still show a deceptively high number.
 
-### AUD-M4L3-S02 (40 sec) — Cpk (Actual Capability)
+### AUD-M4L3-S02 (40 sec) — Cpk(AIAG) (Actual Capability)
 - **Display Script (TH):**  
-  เพื่อไม่ให้โดน Cp หลอก เราจึงต้องดู **Cpk** [PAUSE-1] [ANIM: cpk_min] สูตรจะวัดระยะจากค่าเฉลี่ยไปยังขอบสเปก **ฝั่งที่ใกล้กว่า** แล้วหารด้วย 3 ซิกม่า [PAUSE-1] ดังนั้น **Cpk จะน้อยกว่าหรือเท่ากับ Cp เสมอ** และถ้าค่าเฉลี่ยหลุดออกนอกสเปก ค่า Cpk จะติดลบให้เห็นทันที
+  เพื่อไม่ให้โดน Cp หลอก เราจึงต้องดู **Cpk(AIAG)** [PAUSE-1] [ANIM: cpk_min] สูตรจะวัดระยะจากค่าเฉลี่ยไปยังขอบสเปก **ฝั่งที่ใกล้กว่า** แล้วหารด้วย 3 ซิกม่า [PAUSE-1] ดังนั้น **Cpk(AIAG) จะน้อยกว่าหรือเท่ากับ Cp เสมอ** และถ้าค่าเฉลี่ยหลุดออกนอกสเปก ค่า Cpk(AIAG) จะติดลบให้เห็นทันที
 - **TTS Clean Script (TH):**  
   เพื่อไม่ให้โดน ซีพี หลอก เราจึงต้องดู ซีพีเค, สูตรจะวัดระยะจากค่าเฉลี่ยไปยังขอบสเปกฝั่งที่ใกล้กว่า แล้วหารด้วย สาม ซิกม่า, ดังนั้น ซีพีเค จะน้อยกว่าหรือเท่ากับ ซีพี เสมอ และถ้าค่าเฉลี่ยหลุดออกนอกสเปก ค่า ซีพีเค จะติดลบให้เห็นทันที
 - **EN Reference:**  
-  To avoid being fooled by Cp, we must look at Cpk. The formula measures the distance from the mean to the nearer specification limit, then divides by three sigma. Therefore, Cpk is always less than or equal to Cp, and if the mean falls outside the specification, Cpk turns negative right away.
+  To avoid being fooled by Cp, we must look at Cpk(AIAG). The formula measures the distance from the mean to the nearer specification limit, then divides by three sigma. Therefore, Cpk(AIAG) is always less than or equal to Cp, and if the mean falls outside the specification, Cpk(AIAG) turns negative right away.
 
 ### AUD-M4L3-S03 (45 sec) — Within vs Overall Sigma
 - **Display Script (TH):**  
@@ -116,87 +116,87 @@
 - **EN Reference:**  
   Now let us look at the point engineers are most confused about at work: the difference between sigma within and s overall. Sigma Within is calculated from the average range within each subgroup, R-bar divided by d two, reflecting short-term machine steadiness. Meanwhile, Sigma Overall is calculated from all parts at once, thus including variation from machine drift or shift changes across hours.
 
-### AUD-M4L3-S04 (45 sec) — Pp, Ppk & Diagnostic Rules
+### AUD-M4L3-S04 (45 sec) — Pp, Cpk(JEDEC) & Diagnostic Rules
 - **Display Script (TH):**  
-  เมื่อนำ Sigma Overall มาใช้แทน ก็จะได้ **Pp และ Ppk** หรือดัชนีสมรรถนะระยะยาว [PAUSE-1] [ANIM: cpk_vs_ppk] วิธีอ่านคู่กันง่ายมาก: ถ้า **Cpk กับ Ppk พอๆ กัน** แปลว่าเครื่องเสถียรดี [PAUSE-1] แต่ถ้า **Cpk สูงลิ่วแต่ Ppk ต่ำเตี้ย** แปลว่าเครื่องจักรดีนะ แต่คุมไม่อยู่ — เกิดการไหลหรือเปลี่ยนค่าระหว่างชั่วโมงหรือระหว่างกะ ต้องรีบจับ Special Cause !
+  เมื่อนำ Sigma Overall มาใช้แทน ก็จะได้ **Pp และ Cpk(JEDEC)** หรือดัชนีสมรรถนะระยะยาว [PAUSE-1] [ANIM: cpk_vs_ppk] วิธีอ่านคู่กันง่ายมาก: ถ้า **Cpk(AIAG) กับ Cpk(JEDEC) พอๆ กัน** แปลว่าเครื่องเสถียรดี [PAUSE-1] แต่ถ้า **Cpk(AIAG) สูงลิ่วแต่ Cpk(JEDEC) ต่ำเตี้ย** แปลว่าเครื่องจักรดีนะ แต่คุมไม่อยู่ — เกิดการไหลหรือเปลี่ยนค่าระหว่างชั่วโมงหรือระหว่างกะ ต้องรีบจับ Special Cause !
 - **TTS Clean Script (TH):**  
   เมื่อนำ ซิกม่า โอเวอร์ออล มาใช้แทน ก็จะได้ พีพี และ พีพีเค หรือดัชนีสมรรถนะระยะยาว, วิธีอ่านคู่กันง่ายมาก ถ้า ซีพีเค กับ พีพีเค พอพอ กัน แปลว่าเครื่องเสถียรดี, แต่ถ้า ซีพีเค สูงลิ่วแต่ พีพีเค ต่ำเตี้ย แปลว่าเครื่องจักรดีนะ แต่คุมไม่อยู่ เกิดการไหลหรือเปลี่ยนค่าระหว่างชั่วโมงหรือระหว่างกะ ต้องรีบจับ สเปเชียล คอส
 - **EN Reference:**  
-  Using Sigma Overall instead gives Pp and Ppk, or long-term performance indices. Reading them together is simple: if Cpk and Ppk are similar, the machine is stable. However, if Cpk is high while Ppk is low, the machine is good but out of control—experiencing drift or shifts between hours or shifts, so catch the Special Cause quickly!
+  Using Sigma Overall instead gives Pp and Cpk(JEDEC), or long-term performance indices. Reading them together is simple: if Cpk(AIAG) and Cpk(JEDEC) are similar, the machine is stable. However, if Cpk(AIAG) is high while Cpk(JEDEC) is low, the machine is good but out of control—experiencing drift or shifts between hours or shifts, so catch the Special Cause quickly!
 
 ### AUD-M4L3-S05 (35 sec) — Capability to PPM Conversion
 - **Display Script (TH):**  
-  ตัวเลข Cpk แปลงเป็นอัตราของเสียต่อล้านชิ้น หรือ PPM ได้ทันที [ANIM: ppm_ladder] `Cpk 1.00` เสีย ~2,700 PPM, `Cpk 1.33` เหลือเพียง **63 PPM**, และ `Cpk 1.67` ลดลงเหลือไม่ถึง **1 PPM** ยิ่งเพิ่ม Cpk แค่ 0.33 ของเสียลดลงหลายสิบเท่าเลย!
+  ตัวเลข Cpk(AIAG) แปลงเป็นอัตราของเสียต่อล้านชิ้น หรือ PPM ได้ทันที [ANIM: ppm_ladder] `Cpk(AIAG) 1.00` เสีย ~2,700 PPM, `Cpk(AIAG) 1.33` เหลือเพียง **63 PPM**, และ `Cpk(AIAG) 1.67` ลดลงเหลือไม่ถึง **1 PPM** ยิ่งเพิ่ม Cpk(AIAG) แค่ 0.33 ของเสียลดลงหลายสิบเท่าเลย!
 - **TTS Clean Script (TH):**  
   ตัวเลข ซีพีเค แปลงเป็นอัตราของเสียต่อล้านชิ้น หรือ พีพีเอ็ม ได้ทันที, ซีพีเค หนึ่งจุดศูนย์ศูนย์ เสียประมาณ สองพันเจ็ดร้อย พีพีเอ็ม, ซีพีเค หนึ่งจุดสามสาม เหลือเพียง หกสิบสาม พีพีเอ็ม, และ ซีพีเค หนึ่งจุดหกเจ็ด ลดลงเหลือไม่ถึง หนึ่ง พีพีเอ็ม ยิ่งเพิ่ม ซีพีเค แค่ ศูนย์จุดสามสาม ของเสียลดลงหลายสิบเท่าเลย
 - **EN Reference:**  
-  The Cpk number converts directly into defect rate per million, or PPM. Cpk one point zero zero yields roughly two thousand seven hundred PPM, Cpk one point three three drops to only sixty-three PPM, and Cpk one point six seven falls below one PPM. Increasing Cpk by just zero point three three cuts defects by tens of times!
+  The Cpk(AIAG) number converts directly into defect rate per million, or PPM. Cpk(AIAG) one point zero zero yields roughly two thousand seven hundred PPM, Cpk(AIAG) one point three three drops to only sixty-three PPM, and Cpk(AIAG) one point six seven falls below one PPM. Increasing Cpk(AIAG) by just zero point three three cuts defects by tens of times!
 
 ### AUD-M4L3-S06 (45 sec) — Worked Calculation
 - **Display Script (TH):**  
-  ลองดูตัวอย่างคำนวณจริง 4 ขั้นตอน [ANIM: calc_steps] สำหรับความยาวพิน `10.00 ± 0.15 mm` กลุ่มละ 5 ชิ้น ใช้ค่าคงที่ `d2 = 2.326` [PAUSE-1] จะได้ `Cp = 1.87, Cpk = 1.64` ดูเผินๆ เหมือนเก่งมาก แต่พอหารด้วย `s_overall` จะเห็นว่า `Ppk` เหลือเพียง **`1.15`** เท่านั้น
+  ลองดูตัวอย่างคำนวณจริง 4 ขั้นตอน [ANIM: calc_steps] สำหรับความยาวพิน `10.00 ± 0.15 mm` กลุ่มละ 5 ชิ้น ใช้ค่าคงที่ `d2 = 2.326` [PAUSE-1] จะได้ `Cp = 1.87, Cpk(AIAG) = 1.64` ดูเผินๆ เหมือนเก่งมาก แต่พอหารด้วย `s_overall` จะเห็นว่า `Cpk(JEDEC)` เหลือเพียง **`1.15`** เท่านั้น
 - **TTS Clean Script (TH):**  
   ลองดูตัวอย่างคำนวณจริง สี่ ขั้นตอน สำหรับความยาวพิน สิบจุดศูนย์ศูนย์ บวกลบ ศูนย์จุดหนึ่งห้า มิลลิเมตร กลุ่มละ ห้า ชิ้น ใช้ค่าคงที่ ดีทู เท่ากับ สองจุดสามสองหก, จะได้ ซีพี หนึ่งจุดแปดเจ็ด ซีพีเค หนึ่งจุดหกสี่ ดูเผินเผิน เหมือนเก่งมาก แต่พอหารด้วย เอส โอเวอร์ออล จะเห็นว่า พีพีเค เหลือเพียง หนึ่งจุดหนึ่งห้า เท่านั้น
 - **EN Reference:**  
-  Let us look at a four-step worked calculation for a pin length of ten point zero zero plus or minus zero point one five millimeters, in subgroups of five, using the constant d two equal to two point three two six. This gives Cp one point eight seven and Cpk one point six four, which looks great at first glance—but dividing by s overall reveals Ppk is only one point one five.
+  Let us look at a four-step worked calculation for a pin length of ten point zero zero plus or minus zero point one five millimeters, in subgroups of five, using the constant d two equal to two point three two six. This gives Cp one point eight seven and Cpk(AIAG) one point six four, which looks great at first glance—but dividing by s overall reveals Cpk(JEDEC) is only one point one five.
 
-### AUD-M4L3-S07 (35 sec) — Cp vs Cpk Live Playground
+### AUD-M4L3-S07 (35 sec) — Cp vs Cpk(AIAG) Live Playground
 - **Display Script (TH):**  
-  มาลองเล่น **Cp vs Cpk Playground** ลองเลื่อน Mean ออกจากเป้าหมายแล้วสังเกตดูว่า Cp ไม่ขยับเลย แต่ Cpk ร่วงลงพร้อมค่า PPM ที่พุ่งสูงขึ้นทันที จากนั้นลองลด Sigma เพื่อให้ถึงเกณฑ์งานยานยนต์และงานทั่วไปที่ 1.67 ดู
+  มาลองเล่น **Cp vs Cpk(AIAG) Playground** ลองเลื่อน Mean ออกจากเป้าหมายแล้วสังเกตดูว่า Cp ไม่ขยับเลย แต่ Cpk(AIAG) ร่วงลงพร้อมค่า PPM ที่พุ่งสูงขึ้นทันที จากนั้นลองลด Sigma เพื่อให้ถึงเกณฑ์งานยานยนต์และงานทั่วไปที่ 1.67 ดู
 - **TTS Clean Script (TH):**  
   มาลองเล่น ซีพี กับ ซีพีเค เพลย์กราวด์ ลองเลื่อน มีน ออกจากเป้าหมายแล้วสังเกตดูว่า ซีพี ไม่ขยับเลย แต่ ซีพีเค ร่วงลงพร้อมค่า พีพีเอ็ม ที่พุ่งสูงขึ้นทันที จากนั้นลองลด ซิกม่า เพื่อให้ถึงเกณฑ์งานยานยนต์และงานทั่วไปที่ หนึ่งจุดหกเจ็ด ดู
 - **EN Reference:**  
-  Try the Cp versus Cpk Playground. Move the Mean away from the target and observe that Cp does not budge, while Cpk drops and PPM shoots up immediately. Then try reducing Sigma to reach the automotive and general work criterion of one point six seven.
+  Try the Cp versus Cpk(AIAG) Playground. Move the Mean away from the target and observe that Cp does not budge, while Cpk(AIAG) drops and PPM shoots up immediately. Then try reducing Sigma to reach the automotive and general work criterion of one point six seven.
 
 ### AUD-M4L3-S08 (25 sec) — Diagnostic Match
 - **Display Script (TH):**  
-  ลองจับคู่รายงานค่า `Cp, Cpk, Pp, Ppk` ทั้ง 4 สถานการณ์ด้านล่างว่าแต่ละเครื่องควรปรับแก้ตรงจุดไหน
+  ลองจับคู่รายงานค่า `Cp, Cpk(AIAG), Pp, Cpk(JEDEC)` ทั้ง 4 สถานการณ์ด้านล่างว่าแต่ละเครื่องควรปรับแก้ตรงจุดไหน
 - **TTS Clean Script (TH):**  
   ลองจับคู่รายงานค่า ซีพี ซีพีเค พีพี พีพีเค ทั้ง สี่ สถานการณ์ด้านล่างว่าแต่ละเครื่องควรปรับแก้ตรงจุดไหน
 - **EN Reference:**  
-  Diagnose these four capability profiles by matching their Cp, Cpk, Pp, and Ppk patterns to the right engineering action.
+  Diagnose these four capability profiles by matching their Cp, Cpk(AIAG), Pp, and Cpk(JEDEC) patterns to the right engineering action.
 
 ### AUD-M4L3-S09 (20 sec) — Lesson 3 Knowledge Check
 - **Display Script (TH):**  
-  ทบทวนความเข้าใจสูตรและการวินิจฉัย Cp, Cpk, Pp, Ppk ด้วยคำถาม 3 ข้อ
+  ทบทวนความเข้าใจสูตรและการวินิจฉัย Cp, Cpk(AIAG), Pp, Cpk(JEDEC) ด้วยคำถาม 3 ข้อ
 - **TTS Clean Script (TH):**  
   ทบทวนความเข้าใจสูตรและการวินิจฉัย ซีพี ซีพีเค พีพี พีพีเค ด้วยคำถาม สาม ข้อ
 - **EN Reference:**  
-  Review your understanding of formulas and diagnosing Cp, Cpk, Pp, and Ppk with three questions.
+  Review your understanding of formulas and diagnosing Cp, Cpk(AIAG), Pp, and Cpk(JEDEC) with three questions.
 
-## LESSON M4-L4: AIAG/VDA & JEDEC JESD557C + Workshop (เกณฑ์ผ่าน Cpk: เกณฑ์ของโรงงาน)
+## LESSON M4-L4: AIAG/VDA & JEDEC JESD557C + Workshop (เกณฑ์ผ่าน Cpk(AIAG)/Cpk(JEDEC): เกณฑ์ของโรงงาน)
 
 ### AUD-M4L4-S01 (35 sec) — 3 Prerequisite Gates
 - **Display Script (TH):**  
-  ก่อนจะส่ง Report ค่า Cpk ให้ลูกค้า ต้องผ่าน 3 ด่านบังคับก่อนเสมอ [PAUSE-1] [ANIM: three_gates] หนึ่ง **ระบบวัด (MSA)** ต้องแม่น สอง **Control Chart** ต้องเสถียรก่อน ถ้ายังไม่นิ่ง ยังไม่รายงานความสามารถ หากลูกค้าบังคับ ให้ติดป้ายว่าเป็น performance ของข้อมูลชุดนั้น ทำนายอนาคตไม่ได้ และสาม **Normality Test** ต้องผ่าน
+  ก่อนจะส่ง Report ค่า Cpk(AIAG)/Cpk(JEDEC) ให้ลูกค้า ต้องผ่าน 3 ด่านบังคับก่อนเสมอ [PAUSE-1] [ANIM: three_gates] หนึ่ง **ระบบวัด (MSA)** ต้องแม่น สอง **Control Chart** ต้องเสถียรก่อน ถ้ายังไม่นิ่ง ยังไม่รายงานความสามารถ หากลูกค้าบังคับ ให้ติดป้ายว่าเป็น performance ของข้อมูลชุดนั้น ทำนายอนาคตไม่ได้ และสาม **Normality Test** ต้องผ่าน
 - **TTS Clean Script (TH):**  
   ก่อนจะส่ง รีพอร์ต ค่า ซีพีเค ให้ลูกค้า ต้องผ่าน สาม ด่านบังคับก่อนเสมอ, หนึ่ง ระบบวัด เอ็มเอสเอ ต้องแม่น สอง คอนโทรล ชาร์ท ต้องเสถียรก่อน ถ้ายังไม่นิ่ง ยังไม่รายงานความสามารถ หากลูกค้าบังคับ ให้ติดป้ายว่าเป็น เพอร์ฟอร์แมนซ์ ของข้อมูลชุดนั้น ทำนายอนาคตไม่ได้ และสาม การทดสอบ นอร์มอลิตี้ ต้องผ่าน
 - **EN Reference:**  
-  Before sending a Cpk report to a customer, it must always pass three mandatory gates first. First, the measurement system, MSA, must be accurate. Second, the Control Chart must be stable first; if not yet stable, do not report capability—if the customer insists, label it as performance of that dataset only, which cannot predict the future. And third, the Normality Test must pass.
+  Before sending a Cpk(AIAG)/Cpk(JEDEC) report to a customer, it must always pass three mandatory gates first. First, the measurement system, MSA, must be accurate. Second, the Control Chart must be stable first; if not yet stable, do not report capability—if the customer insists, label it as performance of that dataset only, which cannot predict the future. And third, the Normality Test must pass.
 
 ### AUD-M4L4-S02 (40 sec) — Factory Acceptance Criteria
 - **Display Script (TH):**  
-  เกณฑ์ผ่านของโรงงานเลือกตามอุตสาหกรรม [PAUSE-1] [ANIM: aiag_table] **ยานยนต์และงานทั่วไป** ใช้ Cpk แบบ AIAG ซึ่งใช้ σ ภายในกลุ่ม ต้องได้ **`1.67` ขึ้นไป** [PAUSE-1] ส่วน **เซมิคอนดักเตอร์และอิเล็กทรอนิกส์** ใช้ Cpk แบบ JEDEC ซึ่งใช้ SD ของข้อมูลทั้งชุด ต้องได้ **`1.50` ขึ้นไป** ปัดเป็นทศนิยมสองตำแหน่งก่อนเทียบ ถ้าต่ำกว่าเกณฑ์คือไม่ผ่าน ต้องกักและคัดกรองของ แล้วทำแผนแก้ไข
+  เกณฑ์ผ่านของโรงงานเลือกตามอุตสาหกรรม [PAUSE-1] [ANIM: aiag_table] **ยานยนต์และงานทั่วไป** ใช้ Cpk(AIAG) ซึ่งใช้ σ ภายในกลุ่ม ต้องได้ **`1.67` ขึ้นไป** [PAUSE-1] ส่วน **เซมิคอนดักเตอร์และอิเล็กทรอนิกส์** ใช้ Cpk(JEDEC) ซึ่งใช้ SD ของข้อมูลทั้งชุด ต้องได้ **`1.50` ขึ้นไป** ปัดเป็นทศนิยมสองตำแหน่งก่อนเทียบ ถ้าต่ำกว่าเกณฑ์คือไม่ผ่าน ต้องกักและคัดกรองของ แล้วทำแผนแก้ไข
 - **TTS Clean Script (TH):**  
   เกณฑ์ผ่านของโรงงานเลือกตามอุตสาหกรรม, ยานยนต์และงานทั่วไปใช้ ซีพีเค แบบ เอไอเอจี ซึ่งใช้ ซิกม่า ภายในกลุ่ม ต้องได้ หนึ่งจุดหกเจ็ด ขึ้นไป ส่วน เซมิคอนดักเตอร์ และอิเล็กทรอนิกส์ ใช้ ซีพีเค แบบ เจเด็ค ซึ่งใช้ เอสดี ของข้อมูลทั้งชุด ต้องได้ หนึ่งจุดห้าศูนย์ ขึ้นไป, ปัดเป็นทศนิยมสองตำแหน่งก่อนเทียบ ถ้าต่ำกว่าเกณฑ์คือไม่ผ่าน ต้องกักและคัดกรองของ แล้วทำแผนแก้ไข
 - **EN Reference:**  
-  Factory acceptance criteria are selected by industry. Automotive and general work uses AIAG-style Cpk, using within-subgroup sigma, which must be one point six seven or higher. Meanwhile, semiconductor and electronics work uses JEDEC-style Cpk, using the standard deviation of all raw data, which must be one point five zero or higher. Round to two decimal places before comparing; anything below the criterion fails and requires containment, screening, and a corrective action plan.
+  Factory acceptance criteria are selected by industry. Automotive and general work uses Cpk(AIAG), using within-subgroup sigma, which must be one point six seven or higher. Meanwhile, semiconductor and electronics work uses Cpk(JEDEC), using the standard deviation of all raw data, which must be one point five zero or higher. Round to two decimal places before comparing; anything below the criterion fails and requires containment, screening, and a corrective action plan.
 
 ### AUD-M4L4-S03 (50 sec) — JEDEC `JESD557C`
 - **Display Script (TH):**  
-  ทีนี้มาดูมาตรฐาน **JEDEC `JESD557C`** [PAUSE-1] [ANIM: jedec_cards] มาตรฐานให้ **ผู้ผลิตกำหนด Cpk target เอง** ตามความสำคัญของคุณลักษณะ ส่วน **Cp และ Cpk ใช้ SD ของข้อมูลดิบทั้งหมด** และต้องระบุนิยามที่ใช้เมื่อรายงาน [PAUSE-1] เส้นควบคุมของกราฟค่าเฉลี่ยใช้ SD ของค่าเฉลี่ยกลุ่ม และเมื่อออกนอกการควบคุมต้องมี **OCAP** และสืบหาสาเหตุ
+  ทีนี้มาดูมาตรฐาน **JEDEC `JESD557C`** [PAUSE-1] [ANIM: jedec_cards] มาตรฐานให้ **ผู้ผลิตกำหนด Cpk(JEDEC) target เอง** ตามความสำคัญของคุณลักษณะ ส่วน **Cp และ Cpk(JEDEC) ใช้ SD ของข้อมูลดิบทั้งหมด** และต้องระบุนิยามที่ใช้เมื่อรายงาน [PAUSE-1] เส้นควบคุมของกราฟค่าเฉลี่ยใช้ SD ของค่าเฉลี่ยกลุ่ม และเมื่อออกนอกการควบคุมต้องมี **OCAP** และสืบหาสาเหตุ
 - **TTS Clean Script (TH):**  
   ทีนี้มาดูมาตรฐาน เจเด็ค เจอีเอสดี ห้าห้าเจ็ด ซี, มาตรฐานให้ผู้ผลิตกำหนดเป้า ซีพีเค เองตามความสำคัญของคุณลักษณะ ส่วน ซีพี และ ซีพีเค ใช้ เอสดี ของข้อมูลดิบทั้งหมด และต้องระบุนิยามที่ใช้เมื่อรายงาน, เส้นควบคุมของกราฟค่าเฉลี่ยใช้ เอสดี ของค่าเฉลี่ยกลุ่ม และเมื่อออกนอกการควบคุมต้องมี โอแค็ป และสืบหาสาเหตุ
 - **EN Reference:**  
-  Now let us look at the JEDEC J E S D five five seven C standard. The standard lets the manufacturer set its own Cpk target based on characteristic criticality, while Cp and Cpk use the standard deviation of all raw data, and the definition used must be stated when reporting. Mean-chart control limits use the standard deviation of subgroup means, and when out of control, an OCAP and cause investigation are required.
+  Now let us look at the JEDEC J E S D five five seven C standard. The standard lets the manufacturer set its own Cpk(JEDEC) target based on characteristic criticality, while Cp and Cpk(JEDEC) use the standard deviation of all raw data, and the definition used must be stated when reporting. Mean-chart control limits use the standard deviation of subgroup means, and when out of control, an OCAP and cause investigation are required.
 
 ### AUD-M4L4-S04 (45 sec) — AIAG vs JEDEC $C_{pk}$: Different Sigma Definitions
 - **Display Script (TH):**  
-  หลายคนสงสัยว่า **Cpk ของ JEDEC ต่างจาก Cpk ของ AIAG อย่างไร?** [PAUSE-1] [ANIM: aiag_jedec_bridge] คำตอบคือ **ชื่อดัชนีเหมือนกัน แต่นิยาม σ ต่างกัน** AIAG ใช้ σ ภายในกลุ่มจาก R̄/d2 ส่วน JESD557C ใช้ SD ของข้อมูลดิบทั้งหมด ซึ่งใกล้กับ Ppk ของ AIAG [PAUSE-1] จึงต้องระบุนิยามทุกครั้งที่รายงาน [PAUSE-1] ส่วนเกณฑ์ของโรงงาน: **ยานยนต์และงานทั่วไป ผ่านเมื่อ `≥ 1.67` แบบ AIAG** และ **เซมิคอนดักเตอร์และอิเล็กทรอนิกส์ ผ่านเมื่อ `≥ 1.50` แบบ JEDEC** ถ้าต่ำกว่านั้นคือไม่ผ่าน ต้องกักคัดกรองและทำแผนแก้ไข
+  หลายคนสงสัยว่า **Cpk(JEDEC) ต่างจาก Cpk(AIAG) อย่างไร?** [PAUSE-1] [ANIM: aiag_jedec_bridge] คำตอบคือ **ชื่อดัชนีเหมือนกัน แต่นิยาม σ ต่างกัน** AIAG ใช้ σ ภายในกลุ่มจาก R̄/d2 ส่วน JESD557C ใช้ SD ของข้อมูลดิบทั้งหมด ซึ่งใกล้กับ Cpk(JEDEC)/Ppk ของ AIAG [PAUSE-1] จึงต้องระบุนิยามทุกครั้งที่รายงาน [PAUSE-1] ส่วนเกณฑ์ของโรงงาน: **ยานยนต์และงานทั่วไป ผ่านเมื่อ `≥ 1.67` แบบ Cpk(AIAG)** และ **เซมิคอนดักเตอร์และอิเล็กทรอนิกส์ ผ่านเมื่อ `≥ 1.50` แบบ Cpk(JEDEC)** ถ้าต่ำกว่านั้นคือไม่ผ่าน ต้องกักคัดกรองและทำแผนแก้ไข
 - **TTS Clean Script (TH):**  
   หลายคนสงสัยว่า ซีพีเค ของ เจเด็ค ต่างจาก ซีพีเค ของ เอไอเอจี อย่างไร, คำตอบคือ ชื่อดัชนีเหมือนกัน แต่นิยาม ซิกม่า ต่างกัน เอไอเอจี ใช้ ซิกม่า ภายในกลุ่มจาก อาร์บาร์ หาร ดีสอง ส่วน เจอีเอสดี ห้าห้าเจ็ด ซี ใช้ เอสดี ของข้อมูลดิบทั้งหมด ซึ่งใกล้กับ พีพีเค ของ เอไอเอจี, จึงต้องระบุนิยามทุกครั้งที่รายงาน, ส่วนเกณฑ์ของโรงงาน ยานยนต์และงานทั่วไป ผ่านเมื่อได้ หนึ่งจุดหกเจ็ด ขึ้นไปแบบ เอไอเอจี และ เซมิคอนดักเตอร์ และอิเล็กทรอนิกส์ ผ่านเมื่อได้ หนึ่งจุดห้าศูนย์ ขึ้นไปแบบ เจเด็ค ถ้าต่ำกว่านั้นคือไม่ผ่าน ต้องกักคัดกรองและทำแผนแก้ไข
 - **EN Reference:**  
-  Many ask how JEDEC Cpk differs from AIAG Cpk. The answer is the same index name, but different sigma definitions: AIAG uses within-subgroup sigma from R-bar over d two, whereas J E S D five five seven C uses the standard deviation of all raw data, which is close to AIAG Ppk. Therefore, state the definition every time when reporting. As for factory criteria, automotive and general work pass at one point six seven or higher using AIAG, and semiconductor and electronics pass at one point five zero or higher using JEDEC; anything lower fails and requires containment, screening, and a corrective action plan.
+  Many ask how Cpk(JEDEC) differs from Cpk(AIAG). The answer is the same index name, but different sigma definitions: AIAG uses within-subgroup sigma from R-bar over d two, whereas J E S D five five seven C uses the standard deviation of all raw data, which is close to AIAG Ppk. Therefore, state the definition every time when reporting. As for factory criteria, automotive and general work pass at one point six seven or higher using Cpk(AIAG), and semiconductor and electronics pass at one point five zero or higher using Cpk(JEDEC); anything lower fails and requires containment, screening, and a corrective action plan.
 
 ### AUD-M4L4-S05 (25 sec) — Release Gate Simulator
 - **Display Script (TH):**  
@@ -208,33 +208,33 @@
 
 ### AUD-M4L4-S06 (45 sec) — Workshop: Capability Calculation
 - **Display Script (TH):**  
-  ถึงเวลา **Workshop ประจำ Module 4** [PAUSE-1] เรามีชุดข้อมูลความยาว Pin 100 ชิ้น แบ่งเป็น 20 Subgroups กลุ่มละ 5 ชิ้น ลองคำนวณค่า `Cp, Cpk, Pp, Ppk` แล้วตัดสินด้วย Cpk ตามเกณฑ์งานทั่วไป 1.67 และหาสาเหตุที่แท้จริงในข้อมูลชุดนี้
+  ถึงเวลา **Workshop ประจำ Module 4** [PAUSE-1] เรามีชุดข้อมูลความยาว Pin 100 ชิ้น แบ่งเป็น 20 Subgroups กลุ่มละ 5 ชิ้น ลองคำนวณค่า `Cp, Cpk(AIAG), Pp, Cpk(JEDEC)` แล้วตัดสินด้วย Cpk(AIAG) ตามเกณฑ์งานทั่วไป 1.67 และหาสาเหตุที่แท้จริงในข้อมูลชุดนี้
 - **TTS Clean Script (TH):**  
   ถึงเวลา เวิร์คช็อป ประจำ โมดูล สี่, เรามีชุดข้อมูลความยาวพิน หนึ่งร้อย ชิ้น แบ่งเป็น ยี่สิบ ซับกรุ๊ป กลุ่มละ ห้า ชิ้น ลองคำนวณค่า ซีพี ซีพีเค พีพี พีพีเค แล้วตัดสินด้วย ซีพีเค ตามเกณฑ์งานทั่วไป หนึ่งจุดหกเจ็ด และหาสาเหตุที่แท้จริงในข้อมูลชุดนี้
 - **EN Reference:**  
-  It is time for the Module Four Workshop. We have a one-hundred-part pin length dataset split into twenty subgroups of five parts. Calculate Cp, Cpk, Pp, and Ppk, then decide using Cpk against the general work criterion of one point six seven, and find the true root cause in this dataset.
+  It is time for the Module Four Workshop. We have a one-hundred-part pin length dataset split into twenty subgroups of five parts. Calculate Cp, Cpk(AIAG), Pp, and Cpk(JEDEC), then decide using Cpk(AIAG) against the general work criterion of one point six seven, and find the true root cause in this dataset.
 
 ### AUD-M4L4-S07 (40 sec) — Workshop Solution
 - **Display Script (TH):**  
-  มาดูเฉลยกัน [ANIM: sg15_drift] รวม 20 กลุ่มได้ `Cp 1.87, Cpk 1.64` โดย Cpk นี้ **ไม่ถึงเกณฑ์ `1.67` จึงไม่ผ่าน!** ส่วน `Ppk` ที่ร่วงลงมาที่ `1.15` ช่วยชี้ว่ามีการไหลข้ามกลุ่ม [PAUSE-1] ต้นเหตุเกิดจากกะดึกช่วง `SG-15` ถึง `20` ขนาดพินไหลขึ้น `+0.060 มิลลิเมตร` เมื่อดูเฉพาะช่วงเสถียร Cpk เป็น **`1.83`** ซึ่งยังเป็น **ค่าเบื้องต้น** เพราะมีเพียง 14 กลุ่ม
+  มาดูเฉลยกัน [ANIM: sg15_drift] รวม 20 กลุ่มได้ `Cp 1.87, Cpk(AIAG) 1.64` โดย Cpk(AIAG) นี้ **ไม่ถึงเกณฑ์ `1.67` จึงไม่ผ่าน!** ส่วน `Cpk(JEDEC)` ที่ร่วงลงมาที่ `1.15` ช่วยชี้ว่ามีการไหลข้ามกลุ่ม [PAUSE-1] ต้นเหตุเกิดจากกะดึกช่วง `SG-15` ถึง `20` ขนาดพินไหลขึ้น `+0.060 มิลลิเมตร` เมื่อดูเฉพาะช่วงเสถียร Cpk(AIAG) เป็น **`1.83`** ซึ่งยังเป็น **ค่าเบื้องต้น** เพราะมีเพียง 14 กลุ่ม
 - **TTS Clean Script (TH):**  
   มาดูเฉลยกัน, รวม ยี่สิบ กลุ่มได้ ซีพี หนึ่งจุดแปดเจ็ด ซีพีเค หนึ่งจุดหกสี่ โดย ซีพีเค นี้ไม่ถึงเกณฑ์ หนึ่งจุดหกเจ็ด จึงไม่ผ่าน, ส่วน พีพีเค ที่ร่วงลงมาที่ หนึ่งจุดหนึ่งห้า ช่วยชี้ว่ามีการไหลข้ามกลุ่ม, ต้นเหตุเกิดจากกะดึกช่วง เอสจี สิบห้า ถึง ยี่สิบ ขนาดพินไหลขึ้น ศูนย์จุดศูนย์หกศูนย์ มิลลิเมตร เมื่อดูเฉพาะช่วงเสถียร ซีพีเค เป็น หนึ่งจุดแปดสาม ซึ่งยังเป็นค่าเบื้องต้น เพราะมีเพียง สิบสี่ กลุ่ม
 - **EN Reference:**  
-  Let us look at the solution. Across twenty subgroups, we get Cp one point eight seven and Cpk one point six four, which is below the one point six seven criterion, so it fails! Meanwhile, Ppk dropping to one point one five points to drift across subgroups. The root cause came from the night shift during S G fifteen to twenty, where pin length drifted up by zero point zero six zero millimeters. Looking only at the stable stretch, Cpk is one point eight three, which is still a preliminary value because there are only fourteen subgroups.
+  Let us look at the solution. Across twenty subgroups, we get Cp one point eight seven and Cpk(AIAG) one point six four, which is below the one point six seven criterion, so it fails! Meanwhile, Cpk(JEDEC) dropping to one point one five points to drift across subgroups. The root cause came from the night shift during S G fifteen to twenty, where pin length drifted up by zero point zero six zero millimeters. Looking only at the stable stretch, Cpk(AIAG) is one point eight three, which is still a preliminary value because there are only fourteen subgroups.
 
 ### AUD-M4L4-S08 (25 sec) — Module 4 Wrap-Up & Exam
 - **Display Script (TH):**  
-  ยินดีด้วย ตอนนี้คุณเชื่อม VOP, VOC, Cp, Cpk, Pp, Ppk และมาตรฐาน AIAG/JEDEC ได้ครบถ้วนแล้ว [PAUSE-1] ทำแบบทดสอบ 20 ข้อให้ผ่าน 80% แล้วไปเข้าสู่หัวใจหลักใน Module 5 เรื่อง SPC Concept กัน!
+  ยินดีด้วย ตอนนี้คุณเชื่อม VOP, VOC, Cp, Cpk(AIAG), Pp, Cpk(JEDEC) และมาตรฐาน AIAG/JEDEC ได้ครบถ้วนแล้ว [PAUSE-1] ทำแบบทดสอบ 20 ข้อให้ผ่าน 80% แล้วไปเข้าสู่หัวใจหลักใน Module 5 เรื่อง SPC Concept กัน!
 - **TTS Clean Script (TH):**  
   ยินดีด้วย ตอนนี้คุณเชื่อม วีโอพี วีโอซี ซีพี ซีพีเค พีพี พีพีเค และมาตรฐาน เอไอเอจี กับ เจเด็ค ได้ครบถ้วนแล้ว, ทำแบบทดสอบ ยี่สิบ ข้อให้ผ่าน แปดสิบ เปอร์เซ็นต์ แล้วไปเข้าสู่หัวใจหลักใน โมดูล ห้า เรื่อง เอสพีซี คอนเซปต์ กัน
 - **EN Reference:**  
-  Congratulations! You have now connected VOP, VOC, Cp, Cpk, Pp, Ppk, and the AIAG and JEDEC standards. Complete the twenty-question exam with eighty percent or higher, then move on to the core topic in Module Five: SPC Concept!
+  Congratulations! You have now connected VOP, VOC, Cp, Cpk(AIAG), Pp, Cpk(JEDEC), and the AIAG and JEDEC standards. Complete the twenty-question exam with eighty percent or higher, then move on to the core topic in Module Five: SPC Concept!
 
 ## Pronunciation Guide (คำอ่านทับศัพท์เพิ่มเติมสำหรับ Module 4)
 | คำศัพท์ | คำอ่านที่แนะนำ |
 |---|---|
 | `VOP / VOC` | วี-โอ-พี / วี-โอ-ซี |
-| `Cp / Cpk / Pp / Ppk` | ซี-พี / ซี-พี-เค / พี-พี / พี-พี-เค |
+| `Cp / Cpk(AIAG) / Pp / Cpk(JEDEC)` | ซี-พี / ซี-พี-เค / พี-พี / พี-พี-เค |
 | `Within / Overall` | วิท-อิน / โอ-เวอร์-ออล |
 | `AIAG / VDA / PPAP` | เอ-ไอ-เอ-จี / วี-ดี-เอ / พี-แพ็ป |
 | `JEDEC` | เจ-เด็ค |

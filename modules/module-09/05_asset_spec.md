@@ -7,7 +7,7 @@
 |---|---|---|---|---|---|
 | `AST-M9-001` | MSA Before SPC Hero | `M9L1-S01` | Animated SVG | Micrometer feeding noisy points onto Control Chart with MSA Shield gate | Magnifier scan & pulse |
 | `AST-M9-002` | Observed Variance Stack Equation | `M9L1-S02` | Animated SVG | $\sigma^2_{\text{obs}} = \sigma^2_{\text{part}} + \sigma^2_{\text{gage}}$ stacked bars + 3 impact cards | Bar stack & expand |
-| `AST-M9-003` | Cpk Distortion & 10-to-1 Rule | `M9L1-S03` | Animated SVG | `8%` vs `70%` GRR Cpk shrinkage + Vernier `0.05` (X) vs Micrometer `0.001` (Check) | Gauge shrink & check |
+| `AST-M9-003` | Cpk(AIAG) Distortion & 10-to-1 Rule | `M9L1-S03` | Animated SVG | `8%` vs `70%` GRR Cpk(AIAG) shrinkage + Vernier `0.05` (X) vs Micrometer `0.001` (Check) | Gauge shrink & check |
 | `AST-M9-004` | Repeatability (`EV`) vs Reproducibility (`AV`) | `M9L2-S01` | Animated SVG | Bullseye targets contrasting tight/loose `EV` vs shifted appraiser means `AV` | Target dot scatter |
 | `AST-M9-005` | Standard `10 × 3 × 3` Blind Study Matrix | `M9L2-S02` | SVG Diagram | `10 Parts × 3 Appraisers × 3 Trials = 90` randomized blind cells | Cell randomize pulse |
 | `AST-M9-006` | Gage R&R Formulas (`%GRR, %Tol, ndc`) | `M9L2-S03` | SVG Infographic | Clean formula cards for `EV, AV, GRR, PV, TV, %GRR, %Tol, ndc` | Formula highlight |

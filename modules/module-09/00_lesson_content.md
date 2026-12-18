@@ -10,7 +10,7 @@
 ## M9L1-S01 — Welcome: Is Your Control Chart Lying to You?
 `<Asset id="AST-M9-001" />`
 - **จุดเชื่อมสำคัญจาก Module 8 (Gate 3) & Module 7 (Phase 2):** ในโรงงานจริง วิศวกรจำนวนมากรีบตั้ง Control Chart ทันทีโดยไม่เคยตรวจสอบเครื่องมือวัด (**Measurement System Analysis: `MSA`**) — ผลคือเห็นจุด OOC เต็มกราฟ หรือ $C_{pk}$ ตกต่ำ ทั้งที่เครื่องจักรดีอยู่แล้ว!
-- **กฎเหล็กของ AIAG MSA 4th Edition & IATF 16949:** **ต้องทำ MSA ให้ผ่านก่อนเชื่อถือ Control Chart และค่า Capability (`Cpk / Ppk`) เสมอ!**
+- **กฎเหล็กของ AIAG MSA 4th Edition & IATF 16949:** **ต้องทำ MSA ให้ผ่านก่อนเชื่อถือ Control Chart และค่า Capability (`Cpk(AIAG) / Cpk(JEDEC)`) เสมอ!**
 - **วัตถุประสงค์การเรียนรู้ประจำ Module 9:**
   1. เข้าใจสมการแยกความแปรปรวน $\sigma^2_{\text{obs}} = \sigma^2_{\text{part}} + \sigma^2_{\text{gage}}$ และผลกระทบต่อ **False Signal & $C_{pk}$**
   2. แยกแยะและคำนวณ **Gage R&R (`Repeatability` vs `Reproducibility`, `%GRR`, `%Tolerance`, `ndc >= 5`)**
@@ -23,21 +23,21 @@
   $$\sigma^2_{\text{observed}} = \sigma^2_{\text{part (จริง)}} + \sigma^2_{\text{measurement (gage)}}$$
 - **ผลกระทบ 3 ต่อเมื่อ $\sigma_{\text{gage}}$ ใหญ่เกินไป:**
   1. **Control Limits (`UCL/LCL`) ถ่างกว้างหรือเกิด False OOC Signal:** เส้นควบคุมถูกปนด้วยความแกว่งของคนวัดและเกจ
-  2. **ค่า $C_{pk}$ จริงถูกกดให้ดูต่ำลง (`Artificially Deflated Cpk`):** เช่น กระบวนการจริง $C_{pk} = 1.67$ อาจถูกกดเหลือ `1.20` จนไม่ผ่านเกณฑ์งานยานยนต์/ทั่วไป (`≥ 1.67`)!
+  2. **ค่า $C_{pk}$ จริงถูกกดให้ดูต่ำลง (`Artificially Deflated Cpk(AIAG)`):** เช่น กระบวนการจริง $C_{pk} = 1.67$ อาจถูกกดเหลือ `1.20` จนไม่ผ่านเกณฑ์งานยานยนต์/ทั่วไป (`≥ 1.67`)!
   3. **การตัดสินใจผิด (`Type I / Type II Error`):** ทิ้งของดี (`Producer's Risk`) หรือปล่อยของเสียหลุด (`Consumer's Risk`)
 
 ## M9L1-S03 — How Bad MSA Distorts Control Charts & Capability
 `<Asset id="AST-M9-003" />`
 - **ตัวอย่างตัวเลขชัดเจน:** สมมติความแปรปรวนจริงของชิ้นงาน $\sigma_{\text{part}} = 0.010\text{ mm}$:
   - ถ้าใช้เครื่องวัดดี (`%GRR = 8%`): $\sigma_{\text{obs}} \approx 0.01003$ → **แทบไม่เพี้ยน!**
-  - ถ้าใช้เครื่องวัดแย่ (`%GRR = 50%`): $\sigma_{\text{obs}}$ พองขึ้นเป็น **`0.01155`** และหาก `%GRR = 70%` ค่า `Cpk` ที่วัดได้จะหดหายไปเกือบ **`30%`**!
+  - ถ้าใช้เครื่องวัดแย่ (`%GRR = 50%`): $\sigma_{\text{obs}}$ พองขึ้นเป็น **`0.01155`** และหาก `%GRR = 70%` ค่า `Cpk(AIAG)` ที่วัดได้จะหดหายไปเกือบ **`30%`**!
 - **กฎ 10-to-1 Resolution Rule (Discrimination):** ความละเอียดของเครื่องวัด (`Resolution`) ต้องละเอียดอย่างน้อย **1 ใน 10 ของ Tolerance** (หรือ $0.1 \times 6\sigma_{\text{part}}$) — เช่น Spec `±0.05 mm` (Tol `0.10`) ห้ามใช้เวอร์เนียร์ความละเอียด `0.05 mm` เด็ดขาด ต้องใช้ **`0.001–0.01 mm`**!
 
 ## M9L1-S04 — Interactive Gage R&R Impact Simulator
 `<Interactive id="INT-M9-L1-01" />`
 - ลองเลื่อน Slider **`%Repeatability`** และ **`%Reproducibility`** แล้วดูผลกระทบแบบ Real-time ต่อ:
   - เส้น **Control Chart** (เกิดจุด False Out-of-Control และ `R̄` พุ่ง)
-  - ค่า **$C_{pk}$ ที่วัดได้ (`Observed Cpk`)** ที่ถูกกดต่ำลงจากค่าจริง! (`+10 pts`)
+  - ค่า **$C_{pk}$ ที่วัดได้ (`Observed Cpk(AIAG)`)** ที่ถูกกดต่ำลงจากค่าจริง! (`+10 pts`)
 
 ## M9L1-S05 — Lesson 1 Knowledge Check (`KC-M9-L1`)
 - ทบทวน 2 ข้อ (`M9-Q001`, `M9-Q008`) จาก [06_assessment_bank.md](06_assessment_bank.md)
@@ -208,7 +208,7 @@
 ## M9L4-S06 — Module 9 Summary & Bridge to Module 10 (`Capstone Industrial Cases`)
 `<Asset id="AST-M9-017" />`
 - **สรุป 4 กุญแจสำคัญของ Module 9:** $\sigma^2_{\text{obs}} = \sigma^2_{\text{part}} + \sigma^2_{\text{gage}}$ → `Stability` → `Bias / Linearity` → Gage R&R: `EV` vs `AV` (`%GRR < 10%`, `ndc >= 5`) แล้วเฝ้า `Stability` ต่อเนื่อง → Attribute `Kappa`
-- **ก้าวสุดท้ายสู่ Module 10 (`Industrial Case Study`):** เมื่อระบบวัดผ่าน MSA แล้ว เราจะนำความรู้ทั้งหมดตั้งแต่ **Module 1–9** มาลงสนามจริงใน **4 กรณีศึกษาอุตสาหกรรมมาตรฐาน AIAG** (Machining `X̄-R + Cpk`, Assembly `I-MR`, Defect `p/u Chart`, และ PPAP `Cpk` Release Study)!
+- **ก้าวสุดท้ายสู่ Module 10 (`Industrial Case Study`):** เมื่อระบบวัดผ่าน MSA แล้ว เราจะนำความรู้ทั้งหมดตั้งแต่ **Module 1–9** มาลงสนามจริงใน **4 กรณีศึกษาอุตสาหกรรมมาตรฐาน AIAG** (Machining `X̄-R + Cpk(AIAG)`, Assembly `I-MR`, Defect `p/u Chart`, และ PPAP `Cpk(AIAG)` Release Study)!
 
 ## M9L4-S07 — Lesson 4 Knowledge Check (`KC-M9-L4`)
 - ทบทวน 2 ข้อ (`M9-Q046`, `M9-Q052`)

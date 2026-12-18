@@ -33,7 +33,7 @@
 |---|---|---|
 | **PDCA** | คุมมาตรฐานประจำวัน / ทดสอบแก้อาการหน้างาน | `Check` ผลบน SPC + `Act` ตั้งมาตรฐานใหม่ |
 | **Kaizen** | ลด Waste / ปรับสถานีวัด / 5ส. / Poka-Yoke เล็กๆ เร็วๆ | ทำไวที่หน้างานจริง (**Gemba**) ร่วมกับ Operator |
-| **DMAIC** | ปัญหาเรื้อรัง (`Low Cpk` นาน) ซับซ้อนหลายตัวแปร | เน้นสถิติเข้มข้น (`Measure → Analyze → Improve → Control`) |
+| **DMAIC** | ปัญหาเรื้อรัง (`Low Cpk(AIAG)` นาน) ซับซ้อนหลายตัวแปร | เน้นสถิติเข้มข้น (`Measure → Analyze → Improve → Control`) |
 | **8D** | **เคส OOC รุนแรง / Lot Hold (แนวปฏิบัติ) / Customer Claim** | เร่ง **`D3` Containment**, **`D4` 3-Legged 5 Why**, **`D7` Yokoten** |
 
 ---

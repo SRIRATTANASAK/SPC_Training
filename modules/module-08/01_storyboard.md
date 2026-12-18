@@ -266,7 +266,7 @@
 - **Duration:** 40s
 - **Layout:** Before/After Control Chart Split + Document Feedback Loop (`AST-M8-014`)
 - **Asset ID:** `AST-M8-014`
-- **On Screen Text:** "อย่าปิดเคสจนกว่ากราฟหลังแก้จะนิ่ง 0 OOC, Cpk ผ่าน, และอัปเดต PFMEA + Control Plan!"
+- **On Screen Text:** "อย่าปิดเคสจนกว่ากราฟหลังแก้จะนิ่ง 0 OOC, Cpk(AIAG) ผ่าน, และอัปเดต PFMEA + Control Plan!"
 - **Voice Over Script Ref:** `AUD-M8L4-S02`
 - **Motion Specification:** Red erratic Before chart transitions into tight After chart; gears update PFMEA AP score & Horizontal Deployment badge.
 - **Trigger Logic:** Narration complete unlocks Next.
@@ -310,23 +310,23 @@
 - **Developer Notes:** Bridges directly to Part B RCA & Poka-Yoke closure.
 
 ## Screen M8L4-S06 — Interactive Workshop Part B: 5 Why, Poka-Yoke & PDCA Closure
-- **Learning Objective:** เขียน 5 Why ของเคส `FIX-B`, เลือก Poka-Yoke Interlock และยืนยันผล `Before vs After Cpk`
+- **Learning Objective:** เขียน 5 Why ของเคส `FIX-B`, เลือก Poka-Yoke Interlock และยืนยันผล `Before vs After Cpk(AIAG)`
 - **Duration:** 75s
 - **Layout:** Interactive CAPA & Closure Workbench (`INT-M8-L4-02`)
 - **Asset ID:** N/A | **Interactive ID:** `INT-M8-L4-02`
 - **On Screen Text:** "Workshop Part B: เลือก 5 Why + ออกแบบ Poka-Yoke + ตรวจผล `SG-17..24` ก่อนปิด 8D!"
 - **Voice Over Script Ref:** `AUD-M8L4-S06`
-- **Motion Specification:** Activating `< 55 bar` Pressure Interlock switches `SG-17..24` trend green and recalculates `Cpk = 2.040` (ค่าเบื้องต้น / ข้อมูลตัวอย่าง).
+- **Motion Specification:** Activating `< 55 bar` Pressure Interlock switches `SG-17..24` trend green and recalculates `Cpk(AIAG) = 2.040` (ค่าเบื้องต้น / ข้อมูลตัวอย่าง).
 - **Trigger Logic:** Complete 3 closure challenges (`+15 pts`).
 - **Accessibility Notes:** Keyboard form steps and clear contrast.
 - **Developer Notes:** Enforces Yokoten horizontal deployment across sister CNC machines.
 
 ## Screen M8L4-S07 — Workshop Part B Verified Closure: Before vs After SPC Proof
-- **Learning Objective:** ยืนยันการปิดเคส 8D ด้วยตัวเลข Before (`Ppk = 0.843`) vs After (`Cpk = 2.040` ค่าเบื้องต้น / ข้อมูลตัวอย่าง, `0 OOC`)
+- **Learning Objective:** ยืนยันการปิดเคส 8D ด้วยตัวเลข Before (`Cpk(JEDEC) = 0.843`) vs After (`Cpk(AIAG) = 2.040` ค่าเบื้องต้น / ข้อมูลตัวอย่าง, `0 OOC`)
 - **Duration:** 35s
 - **Layout:** Executive Before/After Scorecard (`AST-M8-017`)
 - **Asset ID:** `AST-M8-017`
-- **On Screen Text:** "`APPROVED 8D CLOSURE:` `Ppk 0.84` (Incident `0.74`) → **`Cpk 2.04` (`0` OOC)** (ค่าเบื้องต้น / ข้อมูลตัวอย่าง)!"
+- **On Screen Text:** "`APPROVED 8D CLOSURE:` `Cpk(JEDEC) 0.84` (Incident `0.74`) → **`Cpk(AIAG) 2.04` (`0` OOC)** (ค่าเบื้องต้น / ข้อมูลตัวอย่าง)!"
 - **Voice Over Script Ref:** `AUD-M8L4-S07`
 - **Motion Specification:** Capability gauge sweeps from red `0.84` into emerald `2.04` (labelled ค่าเบื้องต้น / ข้อมูลตัวอย่าง) with `8D CLOSED` seal stamp.
 - **Trigger Logic:** Narration complete unlocks Next.

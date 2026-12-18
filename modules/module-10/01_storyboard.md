@@ -1,13 +1,13 @@
 # Module 10 Production Storyboard (Developer & Web/LMS Ready)
 
-**Module:** Module 10 — Industrial Case Study (`AIAG-Based Cases 1–4`: Machining `X̄-R`, Assembly `I-MR`, Defect `p/u`, PPAP `Cpk` Release)  
+**Module:** Module 10 — Industrial Case Study (`AIAG-Based Cases 1–4`: Machining `X̄-R`, Assembly `I-MR`, Defect `p/u`, PPAP `Cpk(AIAG)` Release)  
 **Total Lessons:** 4 Lessons | **Total Screens:** 24 Screens (`M10L1-S01..S06`, `M10L2-S01..S05`, `M10L3-S01..S05`, `M10L4-S01..S08`)  
 **Estimated Duration:** ~45 minutes (including 4 Interactive Case Dashboards + Final Capstone Exam)  
 **Delivery Target:** Web Interactive Training (MDX/React + Thai Audio Sync) & SCORM 2004 Compatible
 
 ---
 
-# LESSON M10-L1: Case 1 — Machining Process (`X̄-R` + `Cp/Cpk`) (`10.1`)
+# LESSON M10-L1: Case 1 — Machining Process (`X̄-R` + `Cp/Cpk(AIAG)`) (`10.1`)
 
 ## Screen M10L1-S01 — Welcome to the Capstone: 4 AIAG Industrial Cases
 - **Learning Objective:** เชื่อมโยงความรู้จาก Module 1–9 เข้าสู่ 4 กรณีศึกษาอุตสาหกรรมจริง
@@ -22,7 +22,7 @@
 - **On Screen Text:** `Case 1:` "Shaft OD `30.000 ± 0.050 mm` | `X̄-R` (`20 × 5 = 100 ชิ้น`)"
 
 ## Screen M10L1-S03 — Case 1 Analysis: Baseline Limits, Tool Wear Drift & Capability
-- **Learning Objective:** วิเคราะห์เส้นควบคุม `UCL_X = 30.0028`, `Cpk = 8.08`, และจับ Tool Wear Drift ใน `SG-16..20`
+- **Learning Objective:** วิเคราะห์เส้นควบคุม `UCL_X = 30.0028`, `Cpk(AIAG) = 8.08`, และจับ Tool Wear Drift ใน `SG-16..20`
 - **Duration:** 40s | **Asset ID:** `AST-M10-003` | **Voice Over:** `AUD-M10L1-S03`
 - **Layout:** Annotated `X̄-R` Chart
 - **On Screen Text:** "`SG-16..20` ไหลขึ้นต่อเนื่องจาก Tool Wear จนทะลุ `UCL_X (30.0028)`!"
@@ -33,7 +33,7 @@
 - **Layout:** OCAP Action Card
 - **On Screen Text:** "เปลี่ยน Insert + ลง Event Log + ตั้ง Tool Life Counter ป้องกันซ้ำ!"
 
-## Screen M10L1-S05 — Interactive Case 1 Dashboard (`X̄-R + Cpk`)
+## Screen M10L1-S05 — Interactive Case 1 Dashboard (`X̄-R + Cpk(AIAG)`)
 - **Learning Objective:** วิเคราะห์ `case1_machining_xbar_r.csv` และเลือก OCAP Action
 - **Duration:** 60s | **Asset ID:** N/A | **Interactive ID:** `INT-M10-L1-01` | **Voice Over:** `AUD-M10L1-S05`
 - **Layout:** Interactive Chart + Action Selector
@@ -117,13 +117,13 @@
 - **Duration:** 30s | **Asset ID:** `AST-M10-011` | **Voice Over:** `AUD-M10L4-S01`
 - **Layout:** PPAP Brief + CSV Preview
 
-## Screen M10L4-S02 — Checking the 3 Prerequisite Gates Before Releasing `Cpk`
-- **Learning Objective:** ตรวจ 3 Gates (`MSA < 10%`, `Stability 0 OOC`, `Normality`) ก่อนคำนวณ `Cpk`
+## Screen M10L4-S02 — Checking the 3 Prerequisite Gates Before Releasing `Cpk(AIAG)`
+- **Learning Objective:** ตรวจ 3 Gates (`MSA < 10%`, `Stability 0 OOC`, `Normality`) ก่อนคำนวณ `Cpk(AIAG)`
 - **Duration:** 35s | **Asset ID:** `AST-M10-012` | **Voice Over:** `AUD-M10L4-S02`
 - **Layout:** 3-Gate Checklist
 
-## Screen M10L4-S03 — Case 4 Calculation & Release Decision (`Cpk = 2.44`)
-- **Learning Objective:** ตัดสินด้วย `Cpk = 2.44 >= 1.67` (AIAG) แล้วส่งขออนุมัติ **PPAP Release**
+## Screen M10L4-S03 — Case 4 Calculation & Release Decision (`Cpk(AIAG) = 2.44`)
+- **Learning Objective:** ตัดสินด้วย `Cpk(AIAG) = 2.44 >= 1.67` (AIAG) แล้วส่งขออนุมัติ **PPAP Release**
 - **Duration:** 35s | **Asset ID:** `AST-M10-013` | **Voice Over:** `AUD-M10L4-S03`
 - **Layout:** PPAP Approval Scorecard
 

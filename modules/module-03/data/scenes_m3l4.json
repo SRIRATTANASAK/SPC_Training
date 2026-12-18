@@ -565,7 +565,7 @@
      "duration": 10.6,
      "visual": "big-number",
      "visualParams": {
-      "value": "Cpk",
+      "value": "Cpk(AIAG)",
       "label": "โมดูล 4: Process Capability"
      },
      "caption": "โมดูลหน้า: Process Capability เทียบสเปกลูกค้า",

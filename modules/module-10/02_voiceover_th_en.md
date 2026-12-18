@@ -1,12 +1,12 @@
 # Module 10 Voice Over Script Package (Thai Primary + TTS-Ready + EN Reference)
 
-**Module:** Module 10 — Industrial Case Study (`AIAG-Based Cases 1–4`: Machining `X̄-R`, Assembly `I-MR`, Defect `p/u`, PPAP `Cpk` Release)  
+**Module:** Module 10 — Industrial Case Study (`AIAG-Based Cases 1–4`: Machining `X̄-R`, Assembly `I-MR`, Defect `p/u`, PPAP `Cpk(AIAG)` Release)  
 **Total Audio Tracks:** 24 Tracks (`AUD-M10L1-S01` .. `AUD-M10L4-S08`)  
 **Dual Format Ready:** Display Script (TH) สำหรับนักพากย์/Sync Animation + TTS Clean Script (TH) ปลอดสัญลักษณ์ พร้อมป้อน AI Thai TTS ทันที
 
 ---
 
-## LESSON M10-L1: Case 1 — Machining Process (`X̄-R` + `Cp/Cpk`)
+## LESSON M10-L1: Case 1 — Machining Process (`X̄-R` + `Cp/Cpk(AIAG)`)
 
 ### AUD-M10L1-S01 (25 sec) — Welcome to the Capstone
 - **Display Script (TH):**  
@@ -26,11 +26,11 @@
 
 ### AUD-M10L1-S03 (40 sec) — Case 1 Analysis: Tool Wear Drift
 - **Display Script (TH):**  
-  จากช่วงเสถียร `SG-01` ถึง `15` ได้ **`UCL_X = 30.0028`** และ **`Cpk = 8.08`** [ANIM: case1_chart] แต่พอถึง `SG-16` ถึง `20` แม้ `R` Chart จะยังนิ่ง แต่ `X̄` ไหลขึ้นต่อเนื่องจาก **มีดกลึงสึกหรอ** จนทะลุ `UCL_X` ชัดเจน
+  จากช่วงเสถียร `SG-01` ถึง `15` ได้ **`UCL_X = 30.0028`** และ **`Cpk(AIAG) = 8.08`** [ANIM: case1_chart] แต่พอถึง `SG-16` ถึง `20` แม้ `R` Chart จะยังนิ่ง แต่ `X̄` ไหลขึ้นต่อเนื่องจาก **มีดกลึงสึกหรอ** จนทะลุ `UCL_X` ชัดเจน
 - **TTS Clean Script (TH):**  
   จากช่วงเสถียร เอสจี ศูนย์หนึ่ง ถึง สิบห้า ได้ ยูซีแอล เอ็กซ์ สามสิบจุดศูนย์ศูนย์สองแปด และ ซีพีเค แปดจุดศูนย์แปด แต่พอถึง เอสจี สิบหก ถึง ยี่สิบ แม้ อาร์ ชาร์ท จะยังนิ่ง แต่ เอ็กซ์บาร์ ไหลขึ้นต่อเนื่องจาก มีดกลึงสึกหรอ จนทะลุ ยูซีแอล เอ็กซ์ ชัดเจน
 - **EN Reference:**  
-  From the stable baseline subgroups one through fifteen, UCL X is thirty point zero zero two eight and Cpk is eight point zero eight. In subgroups sixteen through twenty, even though the R chart stays steady, X-bar drifts steadily upward due to progressive tool wear until it clearly breaks above UCL X.
+  From the stable baseline subgroups one through fifteen, UCL X is thirty point zero zero two eight and Cpk(AIAG) is eight point zero eight. In subgroups sixteen through twenty, even though the R chart stays steady, X-bar drifts steadily upward due to progressive tool wear until it clearly breaks above UCL X.
 
 ### AUD-M10L1-S04 (30 sec) — Case 1 OCAP & Tool-Life Preventive Action
 - **Display Script (TH):**  
@@ -152,19 +152,19 @@
 
 ### AUD-M10L4-S02 (35 sec) — Checking the 3 Prerequisite Gates
 - **Display Script (TH):**  
-  ก่อนคำนวณ `Cpk` ส่งลูกค้า ต้องผ่าน 3 ด่านบังคับก่อน หนึ่ง MSA `< 10%` ตามรายงาน MSA แยก สอง Stability ต้อง `0` OOC ซึ่งผ่านแล้ว และสาม ข้อมูลต้องแจกแจงใกล้ปกติ ซึ่งดูจากความเบ้และความโด่งแล้วใกล้เคียง แต่ยังไม่ได้ทดสอบ Normality อย่างเป็นทางการ
+  ก่อนคำนวณ `Cpk(AIAG)` ส่งลูกค้า ต้องผ่าน 3 ด่านบังคับก่อน หนึ่ง MSA `< 10%` ตามรายงาน MSA แยก สอง Stability ต้อง `0` OOC ซึ่งผ่านแล้ว และสาม ข้อมูลต้องแจกแจงใกล้ปกติ ซึ่งดูจากความเบ้และความโด่งแล้วใกล้เคียง แต่ยังไม่ได้ทดสอบ Normality อย่างเป็นทางการ
 - **TTS Clean Script (TH):**  
   ก่อนคำนวณ ซีพีเค ส่งลูกค้า ต้องผ่าน สาม ด่านบังคับก่อน หนึ่ง เอ็มเอสเอ น้อยกว่า สิบ เปอร์เซ็นต์ ตามรายงาน เอ็มเอสเอ แยก สอง สเตบิลิตี้ ต้อง ศูนย์ โอโอซี ซึ่งผ่านแล้ว และสาม ข้อมูลต้องแจกแจงใกล้ปะกะติ ซึ่งดูจากความเบ้และความโด่งแล้วใกล้เคียง แต่ยังไม่ได้ทดสอบ นอร์มอลลิตี้ อย่างเป็นทางการ
 - **EN Reference:**  
-  Before calculating Cpk for the customer, pass three mandatory gates first. One, MSA under ten percent, per the separate MSA report. Two, stability with zero out-of-control points, which has passed. And three, the data must be close to normal, which looks close judging from skewness and kurtosis, though no formal normality test has been run.
+  Before calculating Cpk(AIAG) for the customer, pass three mandatory gates first. One, MSA under ten percent, per the separate MSA report. Two, stability with zero out-of-control points, which has passed. And three, the data must be close to normal, which looks close judging from skewness and kurtosis, though no formal normality test has been run.
 
 ### AUD-M10L4-S03 (35 sec) — Case 4 Calculation & Release Decision
 - **Display Script (TH):**  
-  จากข้อมูล 100 ชิ้น ได้ค่าเฉลี่ย `50.0019 mm`, ซิกม่าภายในกลุ่ม `0.01338` [ANIM: ppap_approved] คำนวณได้ **`Cpk = 2.44`** ผ่านเกณฑ์งานยานยนต์ที่ `1.67` ขึ้นไป → **เสนอขออนุมัติ PPAP Release ได้**
+  จากข้อมูล 100 ชิ้น ได้ค่าเฉลี่ย `50.0019 mm`, ซิกม่าภายในกลุ่ม `0.01338` [ANIM: ppap_approved] คำนวณได้ **`Cpk(AIAG) = 2.44`** ผ่านเกณฑ์งานยานยนต์ที่ `1.67` ขึ้นไป → **เสนอขออนุมัติ PPAP Release ได้**
 - **TTS Clean Script (TH):**  
   จากข้อมูล หนึ่งร้อย ชิ้น ได้ค่าเฉลี่ย ห้าสิบจุดศูนย์ศูนย์หนึ่งเก้า มิลลิเมตร ซิกม่า ภายในกลุ่ม ศูนย์จุดศูนย์หนึ่งสามสามแปด ฝั่งบนได้ ซีพียู สองจุดสี่สี่ ฝั่งล่างได้ ซีพีแอล สองจุดห้าสี่ เราใช้ค่าที่ต่ำกว่า คำนวณได้ ซีพีเค เท่ากับ สองจุดสี่สี่ ผ่านเกณฑ์งานยานยนต์ที่ หนึ่งจุดหกเจ็ด ขึ้นไป จึงเสนอขออนุมัติ พีแพป รีลีส ได้
 - **EN Reference:**  
-  From one hundred parts, the mean is fifty point zero zero one nine millimeters and the within-subgroup sigma is zero point zero one three three eight. The upper side gives Cpu equals two point four four and the lower side gives Cpl equals two point five four. Taking the lower value, Cpk equals two point four four, meeting the automotive target of at least one point six seven, so the study can be submitted for PPAP Release approval.
+  From one hundred parts, the mean is fifty point zero zero one nine millimeters and the within-subgroup sigma is zero point zero one three three eight. The upper side gives Cpu equals two point four four and the lower side gives Cpl equals two point five four. Taking the lower value, Cpk(AIAG) equals two point four four, meeting the automotive target of at least one point six seven, so the study can be submitted for PPAP Release approval.
 
 ### AUD-M10L4-S04 (30 sec) — Interactive Case 4 Dashboard
 - **Display Script (TH):**  
@@ -196,7 +196,7 @@
 - **TTS Clean Script (TH):**  
   ทบทวนสี่เคส เอ็กซ์บาร์ อาร์, ไอ เอ็มอาร์, พี กับ ยู และ ซีพีเค ก่อนสอบจริง
 - **EN Reference:**  
-  Before the final exam, review four cases: X-bar R, I-MR, p and u, and Cpk.
+  Before the final exam, review four cases: X-bar R, I-MR, p and u, and Cpk(AIAG).
 
 ### AUD-M10L4-S08 (20 sec) — Final Exam & Graduation
 - **Display Script (TH):**  

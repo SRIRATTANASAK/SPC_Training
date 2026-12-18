@@ -26,7 +26,7 @@
 - **Duration:** 40s
 - **Layout:** Variance Stack Equation + 3 Impact Cards (`AST-M9-002`)
 - **Asset ID:** `AST-M9-002`
-- **On Screen Text:** `σ²_obs = σ²_part + σ²_gage` — "ความแกว่งของเครื่องวัดจะไปปนใน Control Chart และกดค่า Cpk!"
+- **On Screen Text:** `σ²_obs = σ²_part + σ²_gage` — "ความแกว่งของเครื่องวัดจะไปปนใน Control Chart และกดค่า Cpk(AIAG)!"
 - **Voice Over Script Ref:** `AUD-M9L1-S02`
 - **Motion Specification:** Blue `Part` bar + Red `Gage` bar stack into wider `Observed` distribution.
 - **Trigger Logic:** Narration complete unlocks Next.
@@ -36,9 +36,9 @@
 ## Screen M9L1-S03 — How Bad MSA Distorts Control Charts & Resolution Rule
 - **Learning Objective:** เห็นตัวเลขการหดตัวของ $C_{pk}$ เมื่อ `%GRR` สูง และใช้กฎความละเอียด `10-to-1`
 - **Duration:** 40s
-- **Layout:** Split Panel (`AST-M9-003`: Good `8%` vs Bad `50%/70%` Cpk Drop | Right `10-to-1` Resolution Rule)
+- **Layout:** Split Panel (`AST-M9-003`: Good `8%` vs Bad `50%/70%` Cpk(AIAG) Drop | Right `10-to-1` Resolution Rule)
 - **Asset ID:** `AST-M9-003`
-- **On Screen Text:** "`%GRR = 70%` กด `Cpk` หายเกือบ 30%! — ความละเอียดเกจต้องได้อย่างน้อย `1/10` ของ Tolerance"
+- **On Screen Text:** "`%GRR = 70%` กด `Cpk(AIAG)` หายเกือบ 30%! — ความละเอียดเกจต้องได้อย่างน้อย `1/10` ของ Tolerance"
 - **Voice Over Script Ref:** `AUD-M9L1-S03`
 - **Motion Specification:** Vernier `0.05 mm` gets red X; Micrometer `0.001 mm` gets green check.
 - **Trigger Logic:** Narration complete unlocks Next.
@@ -46,11 +46,11 @@
 - **Developer Notes:** Reinforces practical gage selection.
 
 ## Screen M9L1-S04 — Interactive Gage R&R Impact Simulator
-- **Learning Objective:** ทดลองปรับ `%Repeatability` และ `%Reproducibility` เพื่อดู False OOC และ `Observed Cpk`
+- **Learning Objective:** ทดลองปรับ `%Repeatability` และ `%Reproducibility` เพื่อดู False OOC และ `Observed Cpk(AIAG)`
 - **Duration:** 50s
-- **Layout:** Dual Sliders + Live Control Chart & Cpk Gauge (`INT-M9-L1-01`)
+- **Layout:** Dual Sliders + Live Control Chart & Cpk(AIAG) Gauge (`INT-M9-L1-01`)
 - **Asset ID:** N/A | **Interactive ID:** `INT-M9-L1-01`
-- **On Screen Text:** "เลื่อน Slider ดูว่า %GRR ที่เพิ่มขึ้นสร้าง False OOC และกด Cpk ต่ำลงอย่างไร!"
+- **On Screen Text:** "เลื่อน Slider ดูว่า %GRR ที่เพิ่มขึ้นสร้าง False OOC และกด Cpk(AIAG) ต่ำลงอย่างไร!"
 - **Voice Over Script Ref:** `AUD-M9L1-S04`
 - **Motion Specification:** Real-time chart dots scatter outward as `%GRR` slider increases.
 - **Trigger Logic:** Test `%GRR < 10%` and `%GRR > 30%` (`+10 pts`).

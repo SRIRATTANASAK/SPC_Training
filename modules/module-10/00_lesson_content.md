@@ -1,11 +1,11 @@
 # Module 10 Full Lesson Content (Web & MDX Ready — 26 Screens)
 
-**Module 10: Industrial Case Study (`AIAG-Based Capstone Cases 1–4`: Machining `X̄-R`, Assembly `I-MR`, Defect `p/u`, PPAP `Cpk` Release)**  
+**Module 10: Industrial Case Study (`AIAG-Based Capstone Cases 1–4`: Machining `X̄-R`, Assembly `I-MR`, Defect `p/u`, PPAP `Cpk(AIAG)` Release)**  
 เอกสารนี้คือ **เนื้อหาบนหน้าจอฉบับสมบูรณ์ (On-Screen Teaching Copy)** สำหรับนักพัฒนาเว็บนำไปสร้างหน้าเว็บ/สไลด์ (MDX/React) คู่กับเสียงบรรยายใน [02_voiceover_th_en.md](02_voiceover_th_en.md) และตัวจำลองใน [04_interactive_logic.md](04_interactive_logic.md)
 
 ---
 
-# LESSON M10-L1: Case 1 — Machining Process (`X̄-R` Chart + `Cp / Cpk`) (`10.1`)
+# LESSON M10-L1: Case 1 — Machining Process (`X̄-R` Chart + `Cp / Cpk(AIAG)`) (`10.1`)
 
 ## M10L1-S01 — Welcome to the Capstone: From Theory to 4 AIAG Industrial Cases
 `<Asset id="AST-M10-001" />`
@@ -24,7 +24,7 @@
   - $\bar{\bar{X}} = 30.0000\text{ mm}$, $\bar{R} = 0.0048\text{ mm}$
   - `UCL_X` $= 30.0000 + 0.577(0.0048) = \mathbf{30.0028\text{ mm}}$ | `LCL_X` $= \mathbf{29.9972\text{ mm}}$
   - `UCL_R` $= 2.114(0.0048) = \mathbf{0.0101\text{ mm}}$ | `LCL_R = 0`
-  - **Capability ช่วงเสถียร:** $\hat{\sigma}_{\text{within}} = 0.0048 / 2.326 = 0.00206\text{ mm}$ → **`Cp = 8.08`, `Cpk = 8.08`**!
+  - **Capability ช่วงเสถียร:** $\hat{\sigma}_{\text{within}} = 0.0048 / 2.326 = 0.00206\text{ mm}$ → **`Cp = 8.08`, `Cpk(AIAG) = 8.08`**!
 - **สิ่งที่เกิดขึ้นใน `SG-16..20`:** `R` Chart ยังนิ่งอยู่ในเส้นควบคุม แต่ `X̄` ไหลขึ้นต่อเนื่อง (**Tool Wear Drift**) จนทะลุ `UCL_X` ตั้งแต่ `SG-16..20` (`30.0040 → 30.0150 mm`)!
 
 ## M10L1-S04 — Case 1 OCAP & Tool-Life Preventive Action
@@ -32,9 +32,9 @@
 - **การตัดสินใจเชิงวิศวกรรม:**
   - แม้ค่าที่ `30.0150 mm` ยังไม่หลุด `USL (30.050)` แต่ `X̄` **หลุด `UCL_X` แล้ว!** → ต้องปฏิบัติตาม **OCAP** เปลี่ยนเม็ดมีดกลึง (`Tool Insert`), ลง **Event Log**, และตั้งรอบเปลี่ยนมีดเชิงป้องกัน (`Tool Life Counter`) ก่อนถึง Subgroup ที่ 16!
 
-## M10L1-S05 — Interactive Case 1 Dashboard (`X̄-R + Cpk`)
+## M10L1-S05 — Interactive Case 1 Dashboard (`X̄-R + Cpk(AIAG)`)
 `<Interactive id="INT-M10-L1-01" />`
-- โหลดข้อมูล `case1_machining_xbar_r.csv` → ตรวจจุด OOC บน `X̄-R` Chart, เช็ก `Cp/Cpk`, และเลือก OCAP Action ที่ถูกต้อง (`+15 pts`)
+- โหลดข้อมูล `case1_machining_xbar_r.csv` → ตรวจจุด OOC บน `X̄-R` Chart, เช็ก `Cp/Cpk(AIAG)`, และเลือก OCAP Action ที่ถูกต้อง (`+15 pts`)
 
 ## M10L1-S06 — Lesson 1 Knowledge Check (`KC-M10-L1`)
 - ทบทวน 2 ข้อ (`M10-Q001`, `M10-Q008`) จาก [06_assessment_bank.md](06_assessment_bank.md)
@@ -105,24 +105,24 @@
 `<Asset id="AST-M10-011" />`
 - **โจทย์โรงงาน:** ทดสอบเดินเครื่องผลิตจริงก่อนส่งมอบลูกค้า (**PPAP Initial Process Study / Run-at-Rate**) งาน `Bracket Width` — Spec **`50.000 ± 0.100 mm`** (`LSL = 49.900`, `USL = 50.100`), เก็บ `20 Subgroups × 5 = 100` ชิ้น ([data/case4_ppap_release_ppk.csv](data/case4_ppap_release_ppk.csv))
 
-## M10L4-S02 — Checking the 3 Prerequisite Gates Before Releasing `Cpk`
+## M10L4-S02 — Checking the 3 Prerequisite Gates Before Releasing `Cpk(AIAG)`
 `<Asset id="AST-M10-012" />`
 - ก่อนคำนวณ $C_{pk}$ และตัดสินผล ต้องผ่าน **3 ด่านบังคับ**:
   1. **MSA Gate:** `%GRR < 10%` (ผ่าน!)
   2. **Stability Gate:** พล็อต `X̄-R` Chart ทั้ง `20` กลุ่มต้อง **`0` OOC** (ผ่าน!)
   3. **Normality Gate:** ข้อมูล `100` ชิ้นแจกแจงปกติ (ผ่าน!)
 
-## M10L4-S03 — Case 4 Calculation & Release Decision (`Cpk = 2.44`)
+## M10L4-S03 — Case 4 Calculation & Release Decision (`Cpk(AIAG) = 2.44`)
 `<Asset id="AST-M10-013" />`
 - **ผลคำนวณจาก `100` ชิ้น:**
   - $\bar{X} = \mathbf{50.0019\text{ mm}}$, $\bar{R} = \mathbf{0.031125\text{ mm}}$, $\hat{\sigma}_{\text{within}} = \bar{R}/2.326 = \mathbf{0.01338\text{ mm}}$
   - $C_{pu} = \frac{50.100 - 50.0019}{3 \times 0.01338} = 2.44$, $\quad C_{pl} = \frac{50.0019 - 49.900}{3 \times 0.01338} = 2.54$
-  - ตัดสินด้วย Cpk แบบ AIAG (งานยานยนต์): **$C_{pk} = \mathbf{2.44} \ge 1.67$** → **ผ่านเกณฑ์ เสนอขออนุมัติ PPAP Release** · เมื่อได้รับอนุมัติจึงผลิตจริง และติดตาม $C_{pk}$ ตามเกณฑ์เดียวกันตาม Control Plan
+  - ตัดสินด้วย Cpk(AIAG) (งานยานยนต์): **$C_{pk}\text{(AIAG)} = \mathbf{2.44} \ge 1.67$** → **ผ่านเกณฑ์ เสนอขออนุมัติ PPAP Release** · เมื่อได้รับอนุมัติจึงผลิตจริง และติดตาม $C_{pk}\text{(AIAG)}$ ตามเกณฑ์เดียวกันตาม Control Plan
   - ข้อมูลประกอบ (ไม่ใช้ตัดสินงานยานยนต์): เมื่อคำนวณด้วย SD ของข้อมูลทั้งชุด (`0.01322 mm`) ซึ่งรวมความแปรปรวนภายในกลุ่มและระหว่างกลุ่ม ได้ `2.47` ใกล้เคียงกับ $C_{pk} = 2.44$
 
 ## M10L4-S04 — Interactive Capstone Case 4 Dashboard (`PPAP Release`)
 `<Interactive id="INT-M10-L4-01" />`
-- โหลดข้อมูล `case4_ppap_release_ppk.csv` → ตรวจ 3 Gates, ยืนยัน `Cpk = 2.44`, และกดส่งขออนุมัติ **PPAP Release** (`+15 pts`)
+- โหลดข้อมูล `case4_ppap_release_ppk.csv` → ตรวจ 3 Gates, ยืนยัน `Cpk(AIAG) = 2.44`, และกดส่งขออนุมัติ **PPAP Release** (`+15 pts`)
 
 ## M10L4-S05 — Capstone Summary: Your Complete 10-Module SPC Playbook
 `<Asset id="AST-M10-014" />`

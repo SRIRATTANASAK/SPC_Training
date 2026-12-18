@@ -29,11 +29,11 @@
 - **M4L3-S04 $P_p$ & $P_{pk}$ Diagnosis:** Formulas (`AST-M4-011`) + 3-Row Diagnostic Table
 - **M4L3-S05 Capability to PPM Ladder:** Interactive Conversion Bar (`AST-M4-012`)
 - **M4L3-S06 Worked Calculation:** 4-Step Interactive Walkthrough (`AST-M4-013`)
-- **M4L3-S07 Cp vs Cpk Playground (`INT-M4-L3-01`):** Dual Sliders + 1-Sided/2-Sided Spec Toggle + Live PPM
+- **M4L3-S07 Cp vs Cpk(AIAG) Playground (`INT-M4-L3-01`):** Dual Sliders + 1-Sided/2-Sided Spec Toggle + Live PPM
 - **M4L3-S08 Diagnostic Match (`INT-M4-L3-02`):** 4-Profile Root Cause Matcher
 - **M4L3-S09 Knowledge Check (`KC-M4-L3`):** 3-Question Card
 
-## M4-L4: AIAG/VDA, JEDEC JESD557C & Workshop (8 Screens) (เกณฑ์ผ่าน Cpk: เกณฑ์ของโรงงาน)
+## M4-L4: AIAG/VDA, JEDEC JESD557C & Workshop (8 Screens) (เกณฑ์ผ่าน Cpk(AIAG)/Cpk(JEDEC): เกณฑ์ของโรงงาน)
 - **M4L4-S01 Prerequisite Gates:** 3-Gate Pipeline (`AST-M4-014`: MSA → Stability → Normality)
 - **M4L4-S02 Factory Acceptance Criteria:** Threshold Table (`AST-M4-015`)
 - **M4L4-S03 JEDEC `JESD557C` Key Points:** JESD557C Key Points (p.6–p.9) (`AST-M4-016`)

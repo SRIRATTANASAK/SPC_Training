@@ -180,7 +180,7 @@ $$F = \frac{\text{Variation Between Groups (MS}_{\text{between}}\text{)}}{\text{
 
 ## M3L4-S08 — Practical Summary & Bridge to Module 4
 `<Asset id="AST-M3-018" />`
-- ทบทวน Workflow: `Sample Strategy → CI → Assumptions Check → Hypothesis Test → Practical Action` และเชื่อมต่อไป **Module 4 (Process Capability: Cp/Cpk/Pp/Ppk)**
+- ทบทวน Workflow: `Sample Strategy → CI → Assumptions Check → Hypothesis Test → Practical Action` และเชื่อมต่อไป **Module 4 (Process Capability: Cp/Cpk(AIAG)/Pp/Cpk(JEDEC))**
 
 ## M3L4-S09 — Module 3 Final Assessment (`EXAM-M3`)
 - สอบประมวลผลสุ่ม **20 ข้อ** (`M3-Q001`–`M3-Q060`) | เกณฑ์ผ่าน **80% (`16/20`)**

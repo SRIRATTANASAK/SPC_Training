@@ -1,6 +1,6 @@
 # Module 4 Interactive Logic Specification (Web-Native & SCORM Ready)
 
-**Module:** Module 4 — Process Variation and Capability (VOP/VOC, Cp/Cpk/Pp/Ppk, AIAG/VDA & JEDEC JESD557C) (เกณฑ์ผ่าน Cpk: เกณฑ์ของโรงงาน)  
+**Module:** Module 4 — Process Variation and Capability (VOP/VOC, Cp/Cpk(AIAG)/Pp/Cpk(JEDEC), AIAG/VDA & JEDEC JESD557C) (เกณฑ์ผ่าน Cpk(AIAG)/Cpk(JEDEC): เกณฑ์ของโรงงาน)  
 **Primary Runtime:** Web App (React / Astro MDX / HTML5 Interactive Components)  
 **Passing Score (`EXAM-M4`):** 80% (`>= 16 / 20`)
 
@@ -46,7 +46,7 @@
 
 ## Lesson M4-L3 Interactions
 
-### INT-M4-L3-01 — Cp vs Cpk Live Playground (`M4L3-S07`)
+### INT-M4-L3-01 — Cp vs Cpk(AIAG) Live Playground (`M4L3-S07`)
 - **Inputs:**
   - `var_spec_mode`: `"two_sided"` | `"lsl_only"` | `"usl_only"`
   - `var_process_mean`: Slider `9.80` .. `10.20 mm` (step `0.002`, default `10.050`)
@@ -57,27 +57,27 @@
     - `Cp = (USL - LSL) / (6 * σ)`
     - `Cpu = (USL - μ) / (3 * σ)`
     - `Cpl = (μ - LSL) / (3 * σ)`
-    - `Cpk = min(Cpu, Cpl)`
+    - `Cpk(AIAG) = min(Cpu, Cpl)`
     - `Defect_Prob = Φ((LSL - μ) / σ) + (1 - Φ((USL - μ) / σ))`
   - **When `"lsl_only"` (Unilateral Minimum, e.g., Bond Pull `LSL = 5.0 gf`, scaled display):**
-    - `Cp = "N/A (1-Sided)"`, `Cpk = Cpl = (μ - LSL) / (3 * σ)`
+    - `Cp = "N/A (1-Sided)"`, `Cpk(AIAG) = Cpl = (μ - LSL) / (3 * σ)`
     - `Defect_Prob = Φ((LSL - μ) / σ)`
   - **When `"usl_only"` (Unilateral Maximum, e.g., Flatness/Leakage):**
-    - `Cp = "N/A (1-Sided)"`, `Cpk = Cpu = (USL - μ) / (3 * σ)`
+    - `Cp = "N/A (1-Sided)"`, `Cpk(AIAG) = Cpu = (USL - μ) / (3 * σ)`
     - `Defect_Prob = 1 - Φ((USL - μ) / σ)`
-  - Live KPI Cards: `Cp`, `Cpk`, `Cpu`, `Cpl`, `Expected PPM = round(Defect_Prob * 1e6, 2)`, `Yield % = (1 - Defect_Prob) * 100`.
-- **Completion Trigger:** Achieve `round(Cpk, 2) >= 1.67` in live mode (`+10 pts`).
+  - Live KPI Cards: `Cp`, `Cpk(AIAG)`, `Cpu`, `Cpl`, `Expected PPM = round(Defect_Prob * 1e6, 2)`, `Yield % = (1 - Defect_Prob) * 100`.
+- **Completion Trigger:** Achieve `round(Cpk(AIAG), 2) >= 1.67` in live mode (`+10 pts`).
 
-### INT-M4-L3-02 — Cp / Cpk / Pp / Ppk Diagnostic Match (`M4L3-S08`)
+### INT-M4-L3-02 — Cp / Cpk(AIAG) / Pp / Cpk(JEDEC) Diagnostic Match (`M4L3-S08`)
 - **Type:** 4-Case Root Cause & Action Matcher (`Passing >= 3/4`, `+10 pts`)
 - **Cases:**
-  1. **`Cp = 1.90, Cpk = 0.85, Pp = 1.85, Ppk = 0.82`**
+  1. **`Cp = 1.90, Cpk(AIAG) = 0.85, Pp = 1.85, Cpk(JEDEC) = 0.82`**
      - *Correct Diagnosis:* เครื่องจักรนิ่งและแคบมาก (`Cp ≈ Pp` เกือบ 1.9) แต่ **ตั้ง Center เบี้ยวออกจาก Target** — ให้ปรับ Tool Offset เข้าหา Target
-  2. **`Cp = 1.87, Cpk = 1.64, Pp = 1.31, Ppk = 1.15`**
-     - *Correct Diagnosis:* ความนิ่งภายใน Subgroup ดีมาก แต่ **ไม่เสถียรข้ามเวลา (`Cpk >> Ppk`)** เกิดการ Drift/Shift ระหว่างกะหรือชั่วโมง — ให้หา Special Cause ก่อน!
-  3. **`Cp = 0.92, Cpk = 0.90, Pp = 0.91, Ppk = 0.89`**
-     - *Correct Diagnosis:* กระบวนการ **เสถียรและอยู่ตรงกลางดีแล้ว (`Cp ≈ Cpk ≈ Pp ≈ Ppk`)** แต่ความแปรปรวนธรรมชาติ (`6σ`) กว้างกว่าสเปกลูกค้า — ปรับ Offset ไม่ช่วย ต้องทำ Engineering Improvement ลด Variation (5M1E)
-  4. **`Cp = 1.78, Cpk = 1.75, Pp = 1.76, Ppk = 1.73`**
+  2. **`Cp = 1.87, Cpk(AIAG) = 1.64, Pp = 1.31, Cpk(JEDEC) = 1.15`**
+     - *Correct Diagnosis:* ความนิ่งภายใน Subgroup ดีมาก แต่ **ไม่เสถียรข้ามเวลา (`Cpk(AIAG) >> Cpk(JEDEC)`)** เกิดการ Drift/Shift ระหว่างกะหรือชั่วโมง — ให้หา Special Cause ก่อน!
+  3. **`Cp = 0.92, Cpk(AIAG) = 0.90, Pp = 0.91, Cpk(JEDEC) = 0.89`**
+     - *Correct Diagnosis:* กระบวนการ **เสถียรและอยู่ตรงกลางดีแล้ว (`Cp ≈ Cpk(AIAG) ≈ Pp ≈ Cpk(JEDEC)`)** แต่ความแปรปรวนธรรมชาติ (`6σ`) กว้างกว่าสเปกลูกค้า — ปรับ Offset ไม่ช่วย ต้องทำ Engineering Improvement ลด Variation (5M1E)
+  4. **`Cp = 1.78, Cpk(AIAG) = 1.75, Pp = 1.76, Cpk(JEDEC) = 1.73`**
      - *Correct Diagnosis:* **Ideal State** ทั้งเสถียร อยู่ตรงกลาง และมีความสามารถเกินเกณฑ์ `1.67` พร้อมอนุมัติเดินผลิตภายใต้ Control Plan
 
 ---
@@ -88,14 +88,14 @@
 - **Type:** 5-Case Release Engineer Console (`Passing >= 4/5`, `+10 pts`)
 - **Choices per Case:** `Approve Release` | `Hold / Reject (Containment + Action Plan; Fix Stability / MSA / Distribution First)`
 - **Cases:**
-  1. **Automotive Initial Study (AIAG):** MSA `%GRR = 7%`, Control Chart เสถียร (`Normality p = 0.42`), `Cpk = 1.78`
-     - *Correct:* `Approve Release` (ผ่านเกณฑ์ 3 ด่าน และ `round(Cpk, 2) = 1.78 >= 1.67`)
-  2. **Stamping Pin Initial Study (Drift Trap):** MSA `%GRR = 8%`, Control Chart พบช่วงท้ายกะ Drift ชัดเจน, ได้ `Cpk = 1.64` แต่ `Ppk = 1.15`
-     - *Correct:* `Hold / Reject` (กระบวนการยังไม่เสถียร ห้ามรายงาน `Cpk = 1.64` เพื่อขอผ่าน — และ `Cpk 1.64 < 1.67`)
-  3. **Automotive Ongoing Production (AIAG):** เสถียร (`Normality p = 0.31`) ได้ `Cpk = 1.48`
-     - *Case Framing in Console:* "งานยานยนต์ เสถียรและ Normal แล้ว ได้ `Cpk = 1.48`" → *Correct:* `Hold / Reject` (ต่ำกว่า `1.67` ต้องมี Containment และแผนแก้ไข)
+  1. **Automotive Initial Study (AIAG):** MSA `%GRR = 7%`, Control Chart เสถียร (`Normality p = 0.42`), `Cpk(AIAG) = 1.78`
+     - *Correct:* `Approve Release` (ผ่านเกณฑ์ 3 ด่าน และ `round(Cpk(AIAG), 2) = 1.78 >= 1.67`)
+  2. **Stamping Pin Initial Study (Drift Trap):** MSA `%GRR = 8%`, Control Chart พบช่วงท้ายกะ Drift ชัดเจน, ได้ `Cpk(AIAG) = 1.64` แต่ `Cpk(JEDEC) = 1.15`
+     - *Correct:* `Hold / Reject` (กระบวนการยังไม่เสถียร ห้ามรายงาน `Cpk(AIAG) = 1.64` เพื่อขอผ่าน — และ `Cpk(AIAG) 1.64 < 1.67`)
+  3. **Automotive Ongoing Production (AIAG):** เสถียร (`Normality p = 0.31`) ได้ `Cpk(AIAG) = 1.48`
+     - *Case Framing in Console:* "งานยานยนต์ เสถียรและ Normal แล้ว ได้ `Cpk(AIAG) = 1.48`" → *Correct:* `Hold / Reject` (ต่ำกว่า `1.67` ต้องมี Containment และแผนแก้ไข)
   4. **Semiconductor Wire Bond Pull (One-Sided LSL only):** `n = 125`, เสถียร, ใช้เกณฑ์ JEDEC สำหรับเซมิคอนดักเตอร์ (SD รวม), `%GRR = 6%`, `Normality p = 0.25`, `Cpl = 1.82` (ไม่มี `Cp`)
-     - *Correct:* `Approve Release` (งาน One-sided LSL แบบ JEDEC ใช้ `Cpk = Cpl = 1.82` (คำนวณด้วย SD รวม) `>= 1.50` ผ่านเกณฑ์โรงงาน)
+     - *Correct:* `Approve Release` (งาน One-sided LSL แบบ JEDEC ใช้ `Cpk(JEDEC) = Cpl = 1.82` (คำนวณด้วย SD รวม) `>= 1.50` ผ่านเกณฑ์โรงงาน)
   5. **Semiconductor Leakage Current Test (Skew Trap):** ข้อมูลเบ้ขวาจัด (`Normality p = 0.002`), มีแต่ `USL`, คำนวณตรงๆ ด้วยสูตร Normal ได้ `Cpu = 1.55`
      - *Correct:* `Hold / Reject (Fix Stability / MSA / Distribution First)` (ข้อมูลไม่เป็น Normal ห้ามใช้สูตร Normal Capability ตรงๆ ต้องแปลงข้อมูล Box-Cox/Log หรือใช้ Percentile Method ก่อน!)
 
@@ -110,20 +110,20 @@
      - `B)` `σ_within = 0.0268 mm`, `Cp = 1.87` ✅
      - `C)` `σ_within = 0.0623 mm`, `Cp = 0.80`
      - `D)` `σ_within = 0.0150 mm`, `Cp = 3.33`
-  2. **Q2:** เมื่อเทียบ **`Cpk = 1.64`** กับ **`Ppk = 1.15`** ของข้อมูลทั้ง 20 Subgroups ควรวินิจฉัยสถานะเครื่องจักรอย่างไร?
+  2. **Q2:** เมื่อเทียบ **`Cpk(AIAG) = 1.64`** กับ **`Cpk(JEDEC) = 1.15`** ของข้อมูลทั้ง 20 Subgroups ควรวินิจฉัยสถานะเครื่องจักรอย่างไร?
      - `A)` เครื่องจักรเสถียรดีเยี่ยม พร้อมผ่าน PPAP ทันที
-     - `B)` ความสามารถภายใน Subgroup ดี (`Cpk = 1.64`) แต่ **ไม่เสถียรข้ามเวลา (`Cpk >> Ppk`)** เพราะมี Shift/Drift เกิดขึ้นในระบบ จึง **ไม่ผ่าน** (`Cpk 1.64 < 1.67`) ✅
+     - `B)` ความสามารถภายใน Subgroup ดี (`Cpk(AIAG) = 1.64`) แต่ **ไม่เสถียรข้ามเวลา (`Cpk(AIAG) >> Cpk(JEDEC)`)** เพราะมี Shift/Drift เกิดขึ้นในระบบ จึง **ไม่ผ่าน** (`Cpk(AIAG) 1.64 < 1.67`) ✅
      - `C)` ระบบวัดพังอย่างเดียว
      - `D)` ต้องขยาย Spec ของลูกค้าเป็น `±0.30 mm`
-  3. **Q3:** ช่วงใดในไฟล์ CSV ที่เป็นต้นตอทำให้ค่า `s_overall` พุ่งจาก `0.0259` เป็น `0.0383 mm` และ `Ppk` ตกเหลือ `1.15`?
+  3. **Q3:** ช่วงใดในไฟล์ CSV ที่เป็นต้นตอทำให้ค่า `s_overall` พุ่งจาก `0.0259` เป็น `0.0383 mm` และ `Cpk(JEDEC)` ตกเหลือ `1.15`?
      - `A)` ช่วงกะเช้า `SG-01..05`
      - `B)` ช่วงกะดึก **`SG-15..20`** ที่ค่าเฉลี่ยไหลขึ้นไปอยู่ที่ ~`10.060 mm` (สูงกว่าช่วงเสถียร `+0.060 mm`) ✅
      - `C)` เฉพาะชิ้นที่ 1 ของทุกกลุ่ม
      - `D)` ไม่มีช่วงไหนเปลี่ยนเลย
-  4. **Q4:** หากทีมวิศวกรพบและแก้ไขต้นเหตุ Drift ในกะดึก (เปรียบเทียบด้วยข้อมูลช่วงเสถียร `SG-01..14`, `70` ชิ้น) ค่า **`Cpk`** และ **`Ppk`** ที่ได้คือเท่าใด และตัดสินใจอย่างไร?
-     - `A)` `Cpk = 1.83`, `Ppk = 1.93` — Cpk ถึงเกณฑ์ `1.67` แต่เป็น **ค่าเบื้องต้น** (14 กลุ่ม) (ยืนยันว่าตัวเครื่องจักรมีศักยภาพสูงจริง เพียงต้องคุม Special Cause กะดึกด้วย SPC ใน Control Plan!) ✅
-     - `B)` `Cpk = 0.95`, `Ppk = 0.90` — ต้องเปลี่ยนเครื่องใหม่
-     - `C)` `Cpk = 1.15`, `Ppk = 1.64` — ปรับ Offset อย่างเดียว
+  4. **Q4:** หากทีมวิศวกรพบและแก้ไขต้นเหตุ Drift ในกะดึก (เปรียบเทียบด้วยข้อมูลช่วงเสถียร `SG-01..14`, `70` ชิ้น) ค่า **`Cpk(AIAG)`** และ **`Cpk(JEDEC)`** ที่ได้คือเท่าใด และตัดสินใจอย่างไร?
+     - `A)` `Cpk(AIAG) = 1.83`, `Cpk(JEDEC) = 1.93` — Cpk(AIAG) ถึงเกณฑ์ `1.67` แต่เป็น **ค่าเบื้องต้น** (14 กลุ่ม) (ยืนยันว่าตัวเครื่องจักรมีศักยภาพสูงจริง เพียงต้องคุม Special Cause กะดึกด้วย SPC ใน Control Plan!) ✅
+     - `B)` `Cpk(AIAG) = 0.95`, `Cpk(JEDEC) = 0.90` — ต้องเปลี่ยนเครื่องใหม่
+     - `C)` `Cpk(AIAG) = 1.15`, `Cpk(JEDEC) = 1.64` — ปรับ Offset อย่างเดียว
      - `D)` คำนวณไม่ได้เพราะ `n < 200`
 
 ---

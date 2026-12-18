@@ -11,8 +11,8 @@
 ## M9-L1: Why MSA Before SPC (5 Screens)
 - **M9L1-S01 Welcome & Bridge:** Gage-to-Chart Distortion Hero (`AST-M9-001`) | 4 Objectives
 - **M9L1-S02 Observed Variance Equation:** $\sigma^2_{\text{obs}} = \sigma^2_{\text{part}} + \sigma^2_{\text{gage}}$ (`AST-M9-002`)
-- **M9L1-S03 Cpk Distortion & 10-to-1 Rule:** Good vs Bad `%GRR` + Resolution (`AST-M9-003`)
-- **M9L1-S04 Gage R&R Impact Simulator (`INT-M9-L1-01`):** `%EV/%AV` Sliders + Live Chart/Cpk
+- **M9L1-S03 Cpk(AIAG) Distortion & 10-to-1 Rule:** Good vs Bad `%GRR` + Resolution (`AST-M9-003`)
+- **M9L1-S04 Gage R&R Impact Simulator (`INT-M9-L1-01`):** `%EV/%AV` Sliders + Live Chart/Cpk(AIAG)
 - **M9L1-S05 Knowledge Check (`KC-M9-L1`):** 2-Question Card
 
 ## M9-L2: Gage R&R (`Repeatability`, `Reproducibility`, `%GRR`, `ndc`) (10 Screens)

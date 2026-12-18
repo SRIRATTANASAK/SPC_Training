@@ -30,10 +30,10 @@
        "Normality ผ่าน"
       ]
      },
-     "caption": "ก่อนส่ง Cpk ให้ลูกค้า: ผ่าน 3 ด่าน",
+     "caption": "ก่อนส่ง Cpk(AIAG) ให้ลูกค้า: ผ่าน 3 ด่าน",
      "ttsCleanTh": "ก่อนจะส่ง รีพอร์ต ค่า ซีพีเค ให้ลูกค้า ต้องผ่าน 3 ด่านบังคับก่อนเสมอ",
-     "displayScriptTh": "ก่อนส่ง Cpk ให้ลูกค้า: ผ่าน 3 ด่าน\nBefore sending a Cpk report to a customer you must always pass three gates first: the measurement system MSA must be accurate, the control chart must be stable before anything else, and the normality test must pass.",
-     "enReference": "Before sending a Cpk report to a customer you must always pass three gates first: the measurement system MSA must be accurate, the control chart must be stable before anything else, and the normality test must pass."
+     "displayScriptTh": "ก่อนส่ง Cpk(AIAG) ให้ลูกค้า: ผ่าน 3 ด่าน\nBefore sending a Cpk(AIAG) report to a customer you must always pass three gates first: the measurement system MSA must be accurate, the control chart must be stable before anything else, and the normality test must pass.",
+     "enReference": "Before sending a Cpk(AIAG) report to a customer you must always pass three gates first: the measurement system MSA must be accurate, the control chart must be stable before anything else, and the normality test must pass."
     },
     {
      "index": 2,
@@ -87,8 +87,8 @@
   },
   {
    "screenId": "M4L4-S02",
-   "title": "เกณฑ์ผ่าน Cpk ของโรงงานตามอุตสาหกรรม (AIAG / JEDEC)",
-   "titleTh": "เกณฑ์ผ่าน Cpk ตามอุตสาหกรรม",
+   "title": "เกณฑ์ผ่าน Cpk(AIAG)/Cpk(JEDEC) ของโรงงานตามอุตสาหกรรม",
+   "titleTh": "เกณฑ์ผ่าน Cpk(AIAG)/Cpk(JEDEC) ตามอุตสาหกรรม",
    "scenes": [
     {
      "index": 1,
@@ -98,12 +98,12 @@
      "visual": "big-number",
      "visualParams": {
       "value": "≥ 1.67",
-      "label": "Cpk แบบ AIAG · sigma ภายในกลุ่ม"
+      "label": "Cpk(AIAG) · sigma ภายในกลุ่ม"
      },
      "caption": "ยานยนต์/งานทั่วไป: Cpk (AIAG) ≥ 1.67",
      "ttsCleanTh": "เกณฑ์ผ่านของโรงงานเลือกตามอุตสาหกรรม, ยานยนต์และงานทั่วไปใช้ ซีพีเค แบบ เอไอเอจี ซึ่งใช้ ซิกม่า ภายในกลุ่ม ต้องได้ 1.67 ขึ้นไป",
-     "displayScriptTh": "ยานยนต์/งานทั่วไป: Cpk (AIAG) ≥ 1.67\nThe plant pass criterion depends on the industry. Automotive and general work use Cpk in the AIAG sense, built on within subgroup sigma, and it must reach 1.67 or more.",
-     "enReference": "The plant pass criterion depends on the industry. Automotive and general work use Cpk in the AIAG sense, built on within subgroup sigma, and it must reach 1.67 or more."
+     "displayScriptTh": "ยานยนต์/งานทั่วไป: Cpk(AIAG) ≥ 1.67\nThe plant pass criterion depends on the industry. Automotive and general work use Cpk(AIAG), built on within subgroup sigma, and it must reach 1.67 or more.",
+     "enReference": "The plant pass criterion depends on the industry. Automotive and general work use Cpk(AIAG), built on within subgroup sigma, and it must reach 1.67 or more."
     },
     {
      "index": 2,
@@ -113,12 +113,12 @@
      "visual": "big-number",
      "visualParams": {
       "value": "≥ 1.50",
-      "label": "Cpk แบบ JEDEC · SD ของข้อมูลทั้งชุด"
+      "label": "Cpk(JEDEC) · SD ของข้อมูลทั้งชุด"
      },
      "caption": "เซมิคอนดักเตอร์/อิเล็กทรอนิกส์: Cpk (JEDEC) ≥ 1.50",
      "ttsCleanTh": "ส่วน เซมิคอนดักเตอร์ และอิเล็กทรอนิกส์ ใช้ ซีพีเค แบบ เจเด็ค ซึ่งใช้ เอสดี ของข้อมูลทั้งชุด ต้องได้ 1.50 ขึ้นไป",
-     "displayScriptTh": "เซมิคอนดักเตอร์/อิเล็กทรอนิกส์: Cpk (JEDEC) ≥ 1.50\nSemiconductor and electronics work use Cpk in the JEDEC sense, built on the standard deviation of the whole data set, and it must reach 1.50 or more.",
-     "enReference": "Semiconductor and electronics work use Cpk in the JEDEC sense, built on the standard deviation of the whole data set, and it must reach 1.50 or more."
+     "displayScriptTh": "เซมิคอนดักเตอร์/อิเล็กทรอนิกส์: Cpk(JEDEC) ≥ 1.50\nSemiconductor and electronics work use Cpk(JEDEC), built on the standard deviation of the whole data set, and it must reach 1.50 or more.",
+     "enReference": "Semiconductor and electronics work use Cpk(JEDEC), built on the standard deviation of the whole data set, and it must reach 1.50 or more."
     },
     {
      "index": 3,
@@ -168,10 +168,10 @@
       "value": "JESD557C",
       "label": "ผู้ผลิตกำหนดเป้าตามความสำคัญของคุณลักษณะ"
      },
-     "caption": "JESD557C: ผู้ผลิตตั้งเป้า Cpk เอง",
+     "caption": "JESD557C: ผู้ผลิตตั้งเป้า Cpk(JEDEC) เอง",
      "ttsCleanTh": "ทีนี้มาดูมาตรฐาน เจเด็ค เจอีเอสดี 557 ซี, มาตรฐานให้ผู้ผลิตกำหนดเป้า ซีพีเค เองตามความสำคัญของคุณลักษณะ",
-     "displayScriptTh": "JESD557C: ผู้ผลิตตั้งเป้า Cpk เอง\nNow the JEDEC standard JESD557C: the manufacturer sets its own Cpk target according to how critical the characteristic is.",
-     "enReference": "Now the JEDEC standard JESD557C: the manufacturer sets its own Cpk target according to how critical the characteristic is."
+     "displayScriptTh": "JESD557C: ผู้ผลิตตั้งเป้า Cpk(JEDEC) เอง\nNow the JEDEC standard JESD557C: the manufacturer sets its own Cpk(JEDEC) target according to how critical the characteristic is.",
+     "enReference": "Now the JEDEC standard JESD557C: the manufacturer sets its own Cpk(JEDEC) target according to how critical the characteristic is."
     },
     {
      "index": 2,
@@ -183,10 +183,10 @@
       "formula": "Cp = (USL - LSL) / 6s    s = SD ของข้อมูลดิบทั้งหมด",
       "note": "ต้องระบุนิยามที่ใช้ทุกครั้งเมื่อรายงาน"
      },
-     "caption": "Cp/Cpk ของ JEDEC ใช้ SD ของข้อมูลดิบทั้งหมด",
+     "caption": "Cp/Cpk(JEDEC) ของ JEDEC ใช้ SD ของข้อมูลดิบทั้งหมด",
      "ttsCleanTh": "ส่วน ซีพี และ ซีพีเค ใช้ เอสดี ของข้อมูลดิบทั้งหมด และต้องระบุนิยามที่ใช้เมื่อรายงาน",
-     "displayScriptTh": "Cp/Cpk ของ JEDEC ใช้ SD ของข้อมูลดิบทั้งหมด\nIts Cp and Cpk use the standard deviation of all raw data, and the definition used must be stated whenever you report.",
-     "enReference": "Its Cp and Cpk use the standard deviation of all raw data, and the definition used must be stated whenever you report."
+     "displayScriptTh": "Cp/Cpk(JEDEC) ของ JEDEC ใช้ SD ของข้อมูลดิบทั้งหมด\nIts Cp and Cpk(JEDEC) use the standard deviation of all raw data, and the definition used must be stated whenever you report.",
+     "enReference": "Its Cp and Cpk(JEDEC) use the standard deviation of all raw data, and the definition used must be stated whenever you report."
     },
     {
      "index": 3,
@@ -220,7 +220,7 @@
   {
    "screenId": "M4L4-S04",
    "title": "$C_{pk}$ ของ JEDEC เทียบ AIAG: ชื่อเหมือนกัน นิยาม σ ต่างกัน",
-   "titleTh": "Cpk ของ JEDEC เทียบ AIAG",
+   "titleTh": "Cpk(JEDEC) เทียบ Cpk(AIAG)",
    "scenes": [
     {
      "index": 1,
@@ -244,8 +244,8 @@
      },
      "caption": "ชื่อดัชนีเหมือนกัน แต่นิยาม σ ต่างกัน",
      "ttsCleanTh": "หลายคนสงสัยว่า ซีพีเค ของ เจเด็ค ต่างจาก ซีพีเค ของ เอไอเอจี อย่างไร, คำตอบคือ ชื่อดัชนีเหมือนกัน แต่นิยาม ซิกม่า ต่างกัน",
-     "displayScriptTh": "ชื่อดัชนีเหมือนกัน แต่นิยาม σ ต่างกัน\nMany people ask how JEDEC Cpk differs from AIAG Cpk. The answer: the index name is the same but the definition of sigma is different.",
-     "enReference": "Many people ask how JEDEC Cpk differs from AIAG Cpk. The answer: the index name is the same but the definition of sigma is different."
+     "displayScriptTh": "ชื่อดัชนีเหมือนกัน แต่นิยาม σ ต่างกัน\nMany people ask how Cpk(JEDEC) differs from Cpk(AIAG). The answer: the index name is the same but the definition of sigma is different.",
+     "enReference": "Many people ask how Cpk(JEDEC) differs from Cpk(AIAG). The answer: the index name is the same but the definition of sigma is different."
     },
     {
      "index": 2,
@@ -270,12 +270,12 @@
      "visual": "formula-card",
      "visualParams": {
       "formula": "s = SD(ทุกชิ้นรวมกัน)",
-      "note": "ค่าที่ได้ใกล้กับ Ppk แบบ AIAG"
+      "note": "ค่าที่ได้ใกล้กับ Cpk(JEDEC) แบบ AIAG"
      },
-     "caption": "JEDEC: SD ของข้อมูลดิบ ≈ Ppk ของ AIAG",
+     "caption": "JEDEC: SD ของข้อมูลดิบ ≈ Cpk(JEDEC) ของ AIAG",
      "ttsCleanTh": "ส่วน เจอีเอสดี 557 ซี ใช้ เอสดี ของข้อมูลดิบทั้งหมด ซึ่งใกล้กับ พีพีเค ของ เอไอเอจี",
-     "displayScriptTh": "JEDEC: SD ของข้อมูลดิบ ≈ Ppk ของ AIAG\nJESD557C uses the standard deviation of all raw data, which is close to AIAG Ppk.",
-     "enReference": "JESD557C uses the standard deviation of all raw data, which is close to AIAG Ppk."
+     "displayScriptTh": "JEDEC: SD ของข้อมูลดิบ ≈ Cpk(JEDEC) ของ AIAG\nJESD557C uses the standard deviation of all raw data, which is close to AIAG Cpk(JEDEC).",
+     "enReference": "JESD557C uses the standard deviation of all raw data, which is close to AIAG Cpk(JEDEC)."
     },
     {
      "index": 4,
@@ -308,7 +308,7 @@
   },
   {
    "screenId": "M4L4-S06",
-   "title": "Workshop: คำนวณ $C_p / C_{pk} / P_p / P_{pk}$ จากข้อมูลจริง",
+   "title": "Workshop: คำนวณ $C_p / C_{pk(AIAG)} / P_p / C_{pk(JEDEC)}$ จากข้อมูลจริง",
    "titleTh": "Workshop: คำนวณจากข้อมูลจริง",
    "scenes": [
     {
@@ -335,15 +335,15 @@
      "visualParams": {
       "steps": [
        "คำนวณ Cp",
-       "คำนวณ Cpk",
-       "คำนวณ Pp และ Ppk",
+       "คำนวณ Cpk(AIAG)",
+       "คำนวณ Pp และ Cpk(JEDEC)",
        "เทียบเกณฑ์ 1.67"
       ]
      },
-     "caption": "คำนวณ Cp Cpk Pp Ppk แล้วตัดสินที่ 1.67",
+     "caption": "คำนวณ Cp Cpk(AIAG) Pp Cpk(JEDEC) แล้วตัดสินที่ 1.67",
      "ttsCleanTh": "ลองคำนวณค่า ซีพี ซีพีเค พีพี พีพีเค แล้วตัดสินด้วย ซีพีเค ตามเกณฑ์งานทั่วไป 1.67",
-     "displayScriptTh": "คำนวณ Cp Cpk Pp Ppk แล้วตัดสินที่ 1.67\nCompute Cp, Cpk, Pp and Ppk, then judge with the general work criterion of 1.67.",
-     "enReference": "Compute Cp, Cpk, Pp and Ppk, then judge with the general work criterion of 1.67."
+     "displayScriptTh": "คำนวณ Cp Cpk(AIAG) Pp Cpk(JEDEC) แล้วตัดสินที่ 1.67\nCompute Cp, Cpk(AIAG), Pp and Cpk(JEDEC), then judge with the general work criterion of 1.67.",
+     "enReference": "Compute Cp, Cpk(AIAG), Pp and Cpk(JEDEC), then judge with the general work criterion of 1.67."
     },
     {
      "index": 3,
@@ -382,7 +382,7 @@
         "tone": "slate"
        },
        {
-        "label": "Cpk 1.64",
+        "label": "Cpk(AIAG) 1.64",
         "value": "ไม่ผ่าน",
         "w": 88,
         "tone": "rose"
@@ -395,10 +395,10 @@
        }
       ]
      },
-     "caption": "Cp 1.87 · Cpk 1.64 < 1.67 → ไม่ผ่าน",
+     "caption": "Cp 1.87 · Cpk(AIAG) 1.64 < 1.67 → ไม่ผ่าน",
      "ttsCleanTh": "มาดูเฉลยกัน, รวม 20 กลุ่มได้ ซีพี 1.87 ซีพีเค 1.64 โดย ซีพีเค นี้ไม่ถึงเกณฑ์ 1.67 จึงไม่ผ่าน",
-     "displayScriptTh": "Cp 1.87 · Cpk 1.64 < 1.67 → ไม่ผ่าน\nHere is the solution. All 20 groups give Cp 1.87 and Cpk 1.64, and since Cpk is below the 1.67 criterion it fails.",
-     "enReference": "Here is the solution. All 20 groups give Cp 1.87 and Cpk 1.64, and since Cpk is below the 1.67 criterion it fails."
+     "displayScriptTh": "Cp 1.87 · Cpk(AIAG) 1.64 < 1.67 → ไม่ผ่าน\nHere is the solution. All 20 groups give Cp 1.87 and Cpk(AIAG) 1.64, and since Cpk(AIAG) is below the 1.67 criterion it fails.",
+     "enReference": "Here is the solution. All 20 groups give Cp 1.87 and Cpk(AIAG) 1.64, and since Cpk(AIAG) is below the 1.67 criterion it fails."
     },
     {
      "index": 2,
@@ -409,7 +409,7 @@
      "visualParams": {
       "items": [
        {
-        "label": "Ppk ร่วงเหลือ 1.15",
+        "label": "Cpk(JEDEC) ร่วงเหลือ 1.15",
         "state": "fail"
        },
        {
@@ -422,10 +422,10 @@
        }
       ]
      },
-     "caption": "Ppk 1.15 ชี้การไหล · กะดึก SG15–20 +0.060 mm",
+     "caption": "Cpk(JEDEC) 1.15 ชี้การไหล · กะดึก SG15–20 +0.060 mm",
      "ttsCleanTh": ", ส่วน พีพีเค ที่ร่วงลงมาที่ 1.15 ช่วยชี้ว่ามีการไหลข้ามกลุ่ม, ต้นเหตุเกิดจากกะดึกช่วง เอสจี 15 ถึง 20 ขนาดพินไหลขึ้น 0.060 มิลลิเมตร",
-     "displayScriptTh": "Ppk 1.15 ชี้การไหล · กะดึก SG15–20 +0.060 mm\nThe Ppk drop to 1.15 points to drift across groups: the night shift from subgroup 15 to 20 drifts up by 0.060 millimetres.",
-     "enReference": "The Ppk drop to 1.15 points to drift across groups: the night shift from subgroup 15 to 20 drifts up by 0.060 millimetres."
+     "displayScriptTh": "Cpk(JEDEC) 1.15 ชี้การไหล · กะดึก SG15–20 +0.060 mm\nThe Cpk(JEDEC) drop to 1.15 points to drift across groups: the night shift from subgroup 15 to 20 drifts up by 0.060 millimetres.",
+     "enReference": "The Cpk(JEDEC) drop to 1.15 points to drift across groups: the night shift from subgroup 15 to 20 drifts up by 0.060 millimetres."
     },
     {
      "index": 3,
@@ -435,12 +435,12 @@
      "visual": "big-number",
      "visualParams": {
       "value": "1.83",
-      "label": "Cpk เฉพาะช่วงเสถียร · 14 กลุ่ม · ค่าเบื้องต้น"
+      "label": "Cpk(AIAG) เฉพาะช่วงเสถียร · 14 กลุ่ม · ค่าเบื้องต้น"
      },
-     "caption": "ช่วงเสถียร Cpk 1.83 (14 กลุ่ม, เบื้องต้น)",
+     "caption": "ช่วงเสถียร Cpk(AIAG) 1.83 (14 กลุ่ม, เบื้องต้น)",
      "ttsCleanTh": "เมื่อดูเฉพาะช่วงเสถียร ซีพีเค เป็น 1.83 ซึ่งยังเป็นค่าเบื้องต้น เพราะมีเพียง 14 กลุ่ม",
-     "displayScriptTh": "ช่วงเสถียร Cpk 1.83 (14 กลุ่ม, เบื้องต้น)\nLooking only at the stable stretch, Cpk is 1.83, and that is still a preliminary figure because it covers only 14 groups.",
-     "enReference": "Looking only at the stable stretch, Cpk is 1.83, and that is still a preliminary figure because it covers only 14 groups."
+     "displayScriptTh": "ช่วงเสถียร Cpk(AIAG) 1.83 (14 กลุ่ม, เบื้องต้น)\nLooking only at the stable stretch, Cpk(AIAG) is 1.83, and that is still a preliminary figure because it covers only 14 groups.",
+     "enReference": "Looking only at the stable stretch, Cpk(AIAG) is 1.83, and that is still a preliminary figure because it covers only 14 groups."
     }
    ]
   }

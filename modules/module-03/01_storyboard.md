@@ -302,7 +302,7 @@
 - **Duration:** 25s
 - **Layout:** Summary Roadmap (`AST-M3-018`)
 - **Asset ID:** `AST-M3-018`
-- **On Screen Text:** "Module 3 จบแล้ว! รู้จักเทียบค่าเฉลี่ยด้วย T-Test/ANOVA → บทหน้าไปดูว่ากระบวนการ 'เก่งพอ' เทียบ Spec ลูกค้าไหม (Cp/Cpk)"
+- **On Screen Text:** "Module 3 จบแล้ว! รู้จักเทียบค่าเฉลี่ยด้วย T-Test/ANOVA → บทหน้าไปดูว่ากระบวนการ 'เก่งพอ' เทียบ Spec ลูกค้าไหม (Cp/Cpk(AIAG))"
 - **Voice Over Script Ref:** `AUD-M3L4-S08`
 - **Motion Specification:** Milestone badge highlights Module 3 → Module 4.
 - **Trigger Logic:** Next opens Final Exam.
