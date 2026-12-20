@@ -928,7 +928,7 @@
           "index": 1,
           "id": "M4L3-S02-SC1",
           "at": 0.0,
-          "duration": 10.7,
+          "duration": 11.9,
           "visual": "formula-card",
           "visualParams": {
             "formula": "Cpk(AIAG) = min(USL - xbar, xbar - LSL) / 3 sigma",
@@ -942,8 +942,8 @@
         {
           "index": 2,
           "id": "M4L3-S02-SC2",
-          "at": 10.7,
-          "duration": 4.3,
+          "at": 11.9,
+          "duration": 5.0,
           "visual": "pair-cards",
           "visualParams": {
             "items": [
@@ -967,8 +967,8 @@
         {
           "index": 3,
           "id": "M4L3-S02-SC3",
-          "at": 15.0,
-          "duration": 5.4,
+          "at": 16.9,
+          "duration": 6.5,
           "visual": "curve-with-spec",
           "visualParams": {
             "mean": 1.2,
@@ -1094,7 +1094,7 @@
           "index": 1,
           "id": "M4L3-S04-SC1",
           "at": 0.0,
-          "duration": 7.1,
+          "duration": 8.2,
           "visual": "formula-card",
           "visualParams": {
             "formula": "Pp = (USL - LSL) / 6s    Cpk(JEDEC) = min(...) / 3s",
@@ -1108,8 +1108,8 @@
         {
           "index": 2,
           "id": "M4L3-S04-SC2",
-          "at": 7.1,
-          "duration": 6.8,
+          "at": 8.2,
+          "duration": 8.7,
           "visual": "checklist-rows",
           "visualParams": {
             "items": [
@@ -1131,8 +1131,8 @@
         {
           "index": 3,
           "id": "M4L3-S04-SC3",
-          "at": 13.9,
-          "duration": 13.8,
+          "at": 16.9,
+          "duration": 16.9,
           "visual": "checklist-rows",
           "visualParams": {
             "items": [
@@ -1185,7 +1185,7 @@
           "index": 1,
           "id": "M4L3-S05-SC1",
           "at": 0.0,
-          "duration": 6.1,
+          "duration": 8.3,
           "visual": "big-number",
           "visualParams": {
             "value": "PPM",
@@ -1199,8 +1199,8 @@
         {
           "index": 2,
           "id": "M4L3-S05-SC2",
-          "at": 6.1,
-          "duration": 6.8,
+          "at": 8.3,
+          "duration": 9.4,
           "visual": "checklist-rows",
           "visualParams": {
             "items": [
@@ -1222,8 +1222,8 @@
         {
           "index": 3,
           "id": "M4L3-S05-SC3",
-          "at": 12.9,
-          "duration": 8.6,
+          "at": 17.7,
+          "duration": 11.8,
           "visual": "big-number",
           "visualParams": {
             "value": "< 1 ppm",
@@ -1263,7 +1263,7 @@
           "index": 1,
           "id": "M4L3-S06-SC1",
           "at": 0.0,
-          "duration": 11.0,
+          "duration": 13.1,
           "visual": "big-number",
           "visualParams": {
             "value": "10.00 ± 0.15",
@@ -1277,8 +1277,8 @@
         {
           "index": 2,
           "id": "M4L3-S06-SC2",
-          "at": 11.0,
-          "duration": 2.6,
+          "at": 13.1,
+          "duration": 3.9,
           "visual": "checklist-rows",
           "visualParams": {
             "items": [
@@ -1304,8 +1304,8 @@
         {
           "index": 3,
           "id": "M4L3-S06-SC3",
-          "at": 13.6,
-          "duration": 8.2,
+          "at": 17.0,
+          "duration": 10.5,
           "visual": "scale-bars",
           "visualParams": {
             "bars": [
@@ -1430,7 +1430,7 @@
           "index": 1,
           "id": "M4L4-S01-SC1",
           "at": 0.0,
-          "duration": 6.1,
+          "duration": 6.5,
           "visual": "steps-list",
           "visualParams": {
             "steps": [
@@ -1447,8 +1447,8 @@
         {
           "index": 2,
           "id": "M4L4-S01-SC2",
-          "at": 6.1,
-          "duration": 16.8,
+          "at": 6.5,
+          "duration": 16.2,
           "visual": "checklist-rows",
           "visualParams": {
             "items": [
@@ -1470,8 +1470,8 @@
         {
           "index": 3,
           "id": "M4L4-S01-SC3",
-          "at": 22.9,
-          "duration": 3.3,
+          "at": 22.7,
+          "duration": 3.1,
           "visual": "pair-cards",
           "visualParams": {
             "items": [
@@ -1521,7 +1521,7 @@
           "index": 1,
           "id": "M4L4-S02-SC1",
           "at": 0.0,
-          "duration": 11.3,
+          "duration": 11.0,
           "visual": "big-number",
           "visualParams": {
             "value": "≥ 1.67",
@@ -1535,8 +1535,8 @@
         {
           "index": 2,
           "id": "M4L4-S02-SC2",
-          "at": 11.3,
-          "duration": 10.0,
+          "at": 11.0,
+          "duration": 9.3,
           "visual": "big-number",
           "visualParams": {
             "value": "≥ 1.50",
@@ -1550,8 +1550,8 @@
         {
           "index": 3,
           "id": "M4L4-S02-SC3",
-          "at": 21.3,
-          "duration": 8.6,
+          "at": 20.3,
+          "duration": 9.0,
           "visual": "checklist-rows",
           "visualParams": {
             "items": [
@@ -1608,7 +1608,7 @@
           "index": 1,
           "id": "M4L4-S03-SC1",
           "at": 0.0,
-          "duration": 9.3,
+          "duration": 9.5,
           "visual": "big-number",
           "visualParams": {
             "value": "JESD557C",
@@ -1622,8 +1622,8 @@
         {
           "index": 2,
           "id": "M4L4-S03-SC2",
-          "at": 9.3,
-          "duration": 7.6,
+          "at": 9.5,
+          "duration": 7.7,
           "visual": "formula-card",
           "visualParams": {
             "formula": "Cp = (USL - LSL) / 6s    s = SD ของข้อมูลดิบทั้งหมด",
@@ -1637,8 +1637,8 @@
         {
           "index": 3,
           "id": "M4L4-S03-SC3",
-          "at": 16.9,
-          "duration": 9.6,
+          "at": 17.2,
+          "duration": 9.4,
           "visual": "checklist-rows",
           "visualParams": {
             "items": [
@@ -1691,7 +1691,7 @@
           "index": 1,
           "id": "M4L4-S04-SC1",
           "at": 0.0,
-          "duration": 10.9,
+          "duration": 7.6,
           "visual": "pair-cards",
           "visualParams": {
             "items": [
@@ -1715,8 +1715,8 @@
         {
           "index": 2,
           "id": "M4L4-S04-SC2",
-          "at": 10.9,
-          "duration": 4.7,
+          "at": 7.6,
+          "duration": 4.4,
           "visual": "formula-card",
           "visualParams": {
             "formula": "sigma = Rbar / d2",
@@ -1730,8 +1730,8 @@
         {
           "index": 3,
           "id": "M4L4-S04-SC3",
-          "at": 15.6,
-          "duration": 7.5,
+          "at": 12.0,
+          "duration": 4.3,
           "visual": "formula-card",
           "visualParams": {
             "formula": "s = SD(ทุกชิ้นรวมกัน)",
@@ -1745,8 +1745,8 @@
         {
           "index": 4,
           "id": "M4L4-S04-SC4",
-          "at": 23.1,
-          "duration": 21.3,
+          "at": 16.3,
+          "duration": 21.2,
           "visual": "checklist-rows",
           "visualParams": {
             "items": [
@@ -1837,7 +1837,7 @@
           "index": 2,
           "id": "M4L4-S06-SC2",
           "at": 9.3,
-          "duration": 7.2,
+          "duration": 9.6,
           "visual": "steps-list",
           "visualParams": {
             "steps": [
@@ -1855,8 +1855,8 @@
         {
           "index": 3,
           "id": "M4L4-S06-SC3",
-          "at": 16.5,
-          "duration": 3.2,
+          "at": 18.9,
+          "duration": 3.6,
           "visual": "big-number",
           "visualParams": {
             "value": "?",
@@ -1897,7 +1897,7 @@
           "index": 1,
           "id": "M4L4-S07-SC1",
           "at": 0.0,
-          "duration": 8.3,
+          "duration": 12.0,
           "visual": "scale-bars",
           "visualParams": {
             "bars": [
@@ -1929,8 +1929,8 @@
         {
           "index": 2,
           "id": "M4L4-S07-SC2",
-          "at": 8.3,
-          "duration": 11.9,
+          "at": 12.0,
+          "duration": 15.7,
           "visual": "checklist-rows",
           "visualParams": {
             "items": [
@@ -1956,8 +1956,8 @@
         {
           "index": 3,
           "id": "M4L4-S07-SC3",
-          "at": 20.2,
-          "duration": 7.6,
+          "at": 27.7,
+          "duration": 10.8,
           "visual": "big-number",
           "visualParams": {
             "value": "1.83",
