@@ -173,12 +173,11 @@ export const AstM9001Hero: React.FC<VisualProps> = ({ caption, step }) => {
 export const V2_IMPACTS = [
   { k: 'ลิมิตถ่าง / False OOC', t: 'UCL / LCL ถูกปนด้วยความแกว่งของคนวัดและเกจ → เส้นถ่างกว้าง หรือเกิดสัญญาณหลอก' },
   { k: 'Cpk(AIAG) ถูกกดให้ดูต่ำลง', t: 'Cpk(AIAG) จริง 1.67 อาจถูกกดเหลือ 1.20 → ไม่ผ่านเกณฑ์โรงงาน AIAG (≥ 1.67)' },
-  { k: 'ตัดสินใจผิด (Type I / Type II)', t: "ทิ้งของดี (Producer's Risk) หรือปล่อยของเสียหลุด (Consumer's Risk)" },
 ];
 export const AstM9002VarianceStack: React.FC<VisualProps> = ({ caption, step }) => {
   const show = (k: number) => step === undefined || step >= k;
   return (
-    <SvgFigure caption={caption} teachingData={false} stepCount={4}>
+    <SvgFigure caption={caption} teachingData={false} stepCount={3}>
       {show(1) && (
         <ResponsiveSvg
           wide={COLUMN}

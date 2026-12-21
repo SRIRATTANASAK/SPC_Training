@@ -991,7 +991,7 @@ export const AstM10013Scorecard: React.FC<VisualProps> = ({ caption, step }) => 
   const show = (k: number) => step === undefined || step >= k;
   const c = N.c4;
   return (
-    <SvgFigure caption={caption} stepCount={3}>
+    <SvgFigure caption={caption} stepCount={5}>
       <div data-inputs="" className="rounded-lg border border-slate-300 bg-slate-50 px-3 py-1 text-xs text-slate-900 sm:text-sm">
         X̄ = {fx(c.xbar, 4)} · R̄ = {fx(c.rbar, 6)} · σ̂within = R̄ / {D2_5} = {fx(c.sigma, 5)} mm
       </div>
@@ -1018,15 +1018,21 @@ export const AstM10013Scorecard: React.FC<VisualProps> = ({ caption, step }) => 
           <div className="rounded-lg border border-slate-300 bg-white px-2 py-1 text-slate-900">
             Cpu = <b>{fx(c.cpu, 2)}</b>
           </div>
-          <div className="rounded-lg border border-slate-300 bg-white px-2 py-1 text-slate-900">
-            Cpl = <b>{fx(c.cpl, 2)}</b>
-          </div>
-          <div className="col-span-2 rounded-lg border-2 border-emerald-500 bg-emerald-50 px-2 py-1 text-emerald-950">
-            Cpk(AIAG) = min(Cpu, Cpl) = <b>{fx(c.cpk, 2)}</b> ≥ AIAG {AIAG.toFixed(2)}
-          </div>
+          {show(3) ? (
+            <div className="rounded-lg border border-slate-300 bg-white px-2 py-1 text-slate-900">
+              Cpl = <b>{fx(c.cpl, 2)}</b>
+            </div>
+          ) : (
+            <div aria-hidden="true" />
+          )}
+          {show(4) && (
+            <div className="col-span-2 rounded-lg border-2 border-emerald-500 bg-emerald-50 px-2 py-1 text-emerald-950">
+              Cpk(AIAG) = min(Cpu, Cpl) = <b>{fx(c.cpk, 2)}</b> ≥ AIAG {AIAG.toFixed(2)}
+            </div>
+          )}
         </div>
       )}
-      {show(3) && (
+      {show(5) && (
         <>
           <div data-stamp="" className="rounded-lg border-4 border-double border-emerald-600 bg-white px-2 py-1 text-center text-sm font-black tracking-wide text-emerald-700">
             {V13_STAMP}
@@ -1228,7 +1234,9 @@ export const M10_STEP_CUES: Record<string, { seg: number; cue: string }[]> = {
   ],
   'M10L4-S03': [
     { seg: 0, cue: 'สเกล Cpk(AIAG) 2.44 เทียบ 1.67' },
-    { seg: 0, cue: 'Cpu 2.44 · Cpl 2.54' },
+    { seg: 0, cue: 'Cpu 2.44' },
+    { seg: 0, cue: 'Cpl 2.54' },
+    { seg: 0, cue: 'Cpk(AIAG) = min(Cpu, Cpl) = 2.44' },
     { seg: 0, cue: 'ตรา CRITERION MET · หมายเหตุ 2.47' },
   ],
   'M10L4-S05': [
