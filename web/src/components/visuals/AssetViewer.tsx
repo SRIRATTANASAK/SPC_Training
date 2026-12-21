@@ -257,7 +257,7 @@ const MODULE8_VISUAL_MAP: Record<string, { Component: React.FC<VisualProps>; cap
 // M9-VISUALS-2026-12-05 (static, step-ready)
 const MODULE9_VISUAL_MAP: Record<string, { Component: React.FC<VisualProps>; caption: string }> = {
   'AST-M9-001': { Component: M9.AstM9001Hero, caption: 'เครื่องวัดส่งค่าที่แกว่งเข้า Control Chart · ต้องผ่านโล่ MSA ก่อนเชื่อกราฟ' },
-  'AST-M9-002': { Component: M9.AstM9002VarianceStack, caption: 'σ²obs = σ²part + σ²gage และผลกระทบ 3 ต่อเมื่อ σgage ใหญ่เกินไป' },
+  'AST-M9-002': { Component: M9.AstM9002VarianceStack, caption: 'σ²obs = σ²part + σ²gage และผลกระทบ 2 ต่อเมื่อ σgage ใหญ่เกินไป' },
   'AST-M9-003': { Component: M9.AstM9003CpkTenToOne, caption: '%GRR สูงทำ σobs พองและ Cpk(AIAG) หด · กฎ 10-to-1 เลือกความละเอียดเครื่องวัด' },
   'AST-M9-004': { Component: M9.AstM9004EvAv, caption: 'Repeatability (EV) เทียบ Reproducibility (AV) บนเป้า' },
   'AST-M9-005': { Component: M9.AstM9005StudyMatrix, caption: 'แผนการทดลอง 10 ชิ้น × 3 ผู้วัด × 3 รอบ = 90 การวัด แบบ Blind & Randomized' },

@@ -1,7 +1,7 @@
 export const UI_DICT_M09: Record<string, string> = {
   // AssetViewer.tsx MODULE9_VISUAL_MAP captions (21)
   'เครื่องวัดส่งค่าที่แกว่งเข้า Control Chart · ต้องผ่านโล่ MSA ก่อนเชื่อกราฟ': 'Gage feeds variation into the Control Chart · must pass the MSA shield before trusting the chart',
-  'σ²obs = σ²part + σ²gage และผลกระทบ 3 ต่อเมื่อ σgage ใหญ่เกินไป': 'σ²obs = σ²part + σ²gage and the 3-fold impact when σgage is too large',
+  'σ²obs = σ²part + σ²gage และผลกระทบ 2 ต่อเมื่อ σgage ใหญ่เกินไป': 'σ²obs = σ²part + σ²gage and the 2-fold impact when σgage is too large',
   '%GRR สูงทำ σobs พองและ Cpk(AIAG) หด · กฎ 10-to-1 เลือกความละเอียดเครื่องวัด': 'High %GRR inflates σobs and shrinks Cpk(AIAG) · 10-to-1 rule for gage resolution',
   'Repeatability (EV) เทียบ Reproducibility (AV) บนเป้า': 'Repeatability (EV) vs Reproducibility (AV) on bullseye targets',
   'แผนการทดลอง 10 ชิ้น × 3 ผู้วัด × 3 รอบ = 90 การวัด แบบ Blind & Randomized': 'Experiment plan: 10 parts × 3 appraisers × 3 trials = 90 measurements, Blind & Randomized',

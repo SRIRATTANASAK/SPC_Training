@@ -90,7 +90,7 @@
       "lessonId": "M9-L1",
       "lessonTitle": "Why MSA Before SPC",
       "title": "The Observed Variance Equation ($\\sigma^2_{\\text{obs}} = \\sigma^2_{\\text{part}} + \\sigma^2_{\\text{gage}}$)",
-      "markdown": "- **ความจริงที่ซ่อนอยู่ในตัวเลขทุกตัวที่เราวัด:** ค่าที่อ่านได้บนหน้าจอเครื่องวัด ($X_{\\text{obs}}$) ไม่ใช่ขนาดจริงของชิ้นงาน 100% แต่เป็นผลรวมของ:\n  $$\\sigma^2_{\\text{observed}} = \\sigma^2_{\\text{part (จริง)}} + \\sigma^2_{\\text{measurement (gage)}}$$\n- **ผลกระทบ 3 ต่อเมื่อ $\\sigma_{\\text{gage}}$ ใหญ่เกินไป:**\n  1. **Control Limits (`UCL/LCL`) ถ่างกว้างหรือเกิด False OOC Signal:** เส้นควบคุมถูกปนด้วยความแกว่งของคนวัดและเกจ\n  2. **ค่า $C_{pk(AIAG)}$ จริงถูกกดให้ดูต่ำลง (`Artificially Deflated Cpk(AIAG)`):** เช่น กระบวนการจริง $C_{pk(AIAG)} = 1.67$ อาจถูกกดเหลือ `1.20` จนไม่ผ่านเกณฑ์โรงงาน: AIAG (`≥ 1.67`)!\n  3. **การตัดสินใจผิด (`Type I / Type II Error`):** ทิ้งของดี (`Producer's Risk`) หรือปล่อยของเสียหลุด (`Consumer's Risk`)",
+      "markdown": "- **ความจริงที่ซ่อนอยู่ในตัวเลขทุกตัวที่เราวัด:** ค่าที่อ่านได้บนหน้าจอเครื่องวัด ($X_{\\text{obs}}$) ไม่ใช่ขนาดจริงของชิ้นงาน 100% แต่เป็นผลรวมของ:\n  $$\\sigma^2_{\\text{observed}} = \\sigma^2_{\\text{part (จริง)}} + \\sigma^2_{\\text{measurement (gage)}}$$\n- **ผลกระทบ 2 ต่อเมื่อ $\\sigma_{\\text{gage}}$ ใหญ่เกินไป:**\n  1. **Control Limits (`UCL/LCL`) ถ่างกว้างหรือเกิด False OOC Signal:** เส้นควบคุมถูกปนด้วยความแกว่งของคนวัดและเกจ\n  2. **ค่า $C_{pk(AIAG)}$ จริงถูกกดให้ดูต่ำลง (`Artificially Deflated Cpk(AIAG)`):** เช่น กระบวนการจริง $C_{pk(AIAG)} = 1.67$ อาจถูกกดเหลือ `1.20` จนไม่ผ่านเกณฑ์โรงงาน: AIAG (`≥ 1.67`)!",
       "interactiveIds": [],
       "assetIds": [
         "AST-M9-002"
@@ -105,7 +105,7 @@
       },
       "prevScreenId": "M9L1-S01",
       "nextScreenId": "M9L1-S03",
-      "markdownEn": "- **The Hidden Truth in Every Number We Measure:** The reading on a gage display ($X_{\\text{obs}}$) is not 100% the true part dimension, but the sum of:\n  $$\\sigma^2_{\\text{observed}} = \\sigma^2_{\\text{part (true)}} + \\sigma^2_{\\text{measurement (gage)}}$$\n- **3-Fold Impact When $\\sigma_{\\text{gage}}$ Is Too Large:**\n  1. **Control Limits (`UCL/LCL`) Widen or Trigger False OOC Signals:** Control limits become contaminated by appraiser and gage variation\n  2. **True $C_{pk(AIAG)}$ Is Artificially Deflated:** For example, a true process $C_{pk(AIAG)} = 1.67$ can be pushed down to `1.20` and fail the factory AIAG target (`≥ 1.67`)!\n  3. **Decision Errors (`Type I / Type II Error`):** Rejecting good parts (`Producer's Risk`) or letting defective parts escape (`Consumer's Risk`)"
+      "markdownEn": "- **The Hidden Truth in Every Number We Measure:** The reading on a gage display ($X_{\\text{obs}}$) is not 100% the true part dimension, but the sum of:\n  $$\\sigma^2_{\\text{observed}} = \\sigma^2_{\\text{part (true)}} + \\sigma^2_{\\text{measurement (gage)}}$$\n- **2-Fold Impact When $\\sigma_{\\text{gage}}$ Is Too Large:**\n  1. **Control Limits (`UCL/LCL`) Widen or Trigger False OOC Signals:** Control limits become contaminated by appraiser and gage variation\n  2. **True $C_{pk(AIAG)}$ Is Artificially Deflated:** For example, a true process $C_{pk(AIAG)} = 1.67$ can be pushed down to `1.20` and fail the factory AIAG target (`≥ 1.67`)!"
     },
     {
       "index": 3,
