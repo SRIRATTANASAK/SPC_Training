@@ -83,7 +83,7 @@
           "index": 1,
           "id": "M3L1-S01-SC1",
           "at": 0.0,
-          "duration": 10.22,
+          "duration": 7.5,
           "visual": "conveyor-magnifier",
           "caption": "การสุ่มผิดวิธี ทำให้ข้อมูลหลอกเราทั้งไลน์",
           "ttsCleanTh": "จากโมดูลที่แล้ว เรารู้ว่าการสุ่มช่วยประหยัดเวลาและค่าใช้จ่าย แต่ถ้าเก็บข้อมูลผิดวิธี ข้อมูลที่ได้จะหลอกเราทั้งไลน์",
@@ -93,8 +93,8 @@
         {
           "index": 2,
           "id": "M3L1-S01-SC2",
-          "at": 10.22,
-          "duration": 12.54,
+          "at": 7.5,
+          "duration": 8.8,
           "visual": "three-icons",
           "caption": "เรียน 4 เรื่อง: เก็บข้อมูล → ช่วงความเชื่อมั่น → ทดสอบสมมติฐาน → ลงมือทดสอบ",
           "ttsCleanTh": "ในโมดูลนี้ เราเรียนสี่เรื่องต่อกัน เริ่มจากการออกแบบการเก็บข้อมูล การหาช่วงความเชื่อมั่น การทดสอบสมมติฐาน และปิดท้ายด้วยการลงมือทดสอบจริง",
@@ -248,7 +248,7 @@
           "index": 1,
           "id": "M3L1-S04-SC1",
           "at": 0.0,
-          "duration": 4.14,
+          "duration": 3.4,
           "visual": "cards-5",
           "caption": "5 เทคนิคที่ใช้กับ SPC ได้",
           "ttsCleanTh": "เทคนิคการสุ่มที่ใช้ได้กับงาน เอสพีซี มีห้าแบบ",
@@ -258,8 +258,8 @@
         {
           "index": 2,
           "id": "M3L1-S04-SC2",
-          "at": 4.14,
-          "duration": 14.51,
+          "at": 3.4,
+          "duration": 12.7,
           "visual": "srs-systematic",
           "caption": "Simple Random · Systematic",
           "ttsCleanTh": "สุ่มอย่างง่าย ทุกชิ้นมีโอกาสถูกเลือกเท่ากัน เหมาะกับการตรวจรับวัตถุดิบ ส่วนสุ่มเป็นระบบ เก็บทุกช่วงคงที่ เช่นทุกห้าสิบชิ้น แต่ต้องระวังรอบของเครื่องจักรตรงกับรอบเก็บ",
@@ -269,8 +269,8 @@
         {
           "index": 3,
           "id": "M3L1-S04-SC3",
-          "at": 18.65,
-          "duration": 19.6,
+          "at": 16.1,
+          "duration": 18.5,
           "visual": "stratified-cluster",
           "caption": "Stratified · Cluster / Multi-stage",
           "ttsCleanTh": "แบ่งชั้น เก็บให้ครบทุกกลุ่มย่อย เช่นทุกคาวิตี้หรือทุกกะ ไม่ให้กลุ่มเล็กหายไป ส่วนคลัสเตอร์ เก็บเป็นชุด เช่นสุ่มสองพาเลทจากหกพาเลท แล้ววัดทุกชิ้นในพาเลท ส่วนแบบหลายขั้นตอน สุ่มพาเลทก่อน แล้วค่อยสุ่มชิ้นงานในพาเลทอีกที",
@@ -280,8 +280,8 @@
         {
           "index": 4,
           "id": "M3L1-S04-SC4",
-          "at": 38.25,
-          "duration": 15.49,
+          "at": 34.6,
+          "duration": 21.8,
           "visual": "nonprob-crossed",
           "caption": "Non-probability 4 วิธี: ไม่ควรใช้กับ SPC เพราะผลอาจเอนเอียง",
           "ttsCleanTh": "ส่วนการเลือกแบบไม่อาศัยความน่าจะเป็น มีสี่วิธี คือ เลือกตามสะดวก เลือกตามดุลพินิจ เลือกตามโควตา และให้ผู้ถูกสัมภาษณ์แนะนำต่อกัน ไม่ควรใช้สรุปผลทางสถิติ เพราะผลอาจเอนเอียง",
@@ -474,7 +474,7 @@
           "index": 1,
           "id": "M3L2-S02-SC1",
           "at": 0.0,
-          "duration": 4.9,
+          "duration": 3.1,
           "visual": "big-number",
           "visualParams": {
             "value": "95%",
@@ -488,8 +488,8 @@
         {
           "index": 2,
           "id": "M3L2-S02-SC2",
-          "at": 4.9,
-          "duration": 12.9,
+          "at": 3.1,
+          "duration": 10.3,
           "visual": "grid-cover",
           "visualParams": {
             "total": 100,
@@ -503,8 +503,8 @@
         {
           "index": 3,
           "id": "M3L2-S02-SC3",
-          "at": 17.8,
-          "duration": 7.6,
+          "at": 13.4,
+          "duration": 6.2,
           "visual": "curve-compare",
           "visualParams": {
             "a": "t",
@@ -774,7 +774,7 @@
           "index": 1,
           "id": "M3L3-S02-SC1",
           "at": 0.0,
-          "duration": 3.4,
+          "duration": 3.0,
           "visual": "pair-cards",
           "visualParams": {
             "items": [
@@ -798,8 +798,8 @@
         {
           "index": 2,
           "id": "M3L3-S02-SC2",
-          "at": 3.4,
-          "duration": 7.8,
+          "at": 3.0,
+          "duration": 6.2,
           "visual": "dist-areas",
           "visualParams": {
             "curve": {
@@ -829,8 +829,8 @@
         {
           "index": 3,
           "id": "M3L3-S02-SC3",
-          "at": 11.2,
-          "duration": 14.6,
+          "at": 9.2,
+          "duration": 11.1,
           "visual": "big-number",
           "visualParams": {
             "value": "0.05",
@@ -1060,7 +1060,7 @@
           "index": 1,
           "id": "M3L3-S05-SC1",
           "at": 0.0,
-          "duration": 5.9,
+          "duration": 5.6,
           "visual": "big-number",
           "visualParams": {
             "value": "0.002 mm",
@@ -1074,8 +1074,8 @@
         {
           "index": 2,
           "id": "M3L3-S05-SC2",
-          "at": 5.9,
-          "duration": 13.1,
+          "at": 5.6,
+          "duration": 20.3,
           "visual": "interval-band",
           "visualParams": {
             "center": 0.002,
@@ -1091,8 +1091,8 @@
         {
           "index": 3,
           "id": "M3L3-S05-SC3",
-          "at": 19.0,
-          "duration": 5.6,
+          "at": 25.9,
+          "duration": 5.3,
           "visual": "pair-cards",
           "visualParams": {
             "items": [
@@ -1405,7 +1405,7 @@
           "index": 1,
           "id": "M3L4-S03-SC1",
           "at": 0.0,
-          "duration": 11.4,
+          "duration": 9.2,
           "visual": "mean-error-bars",
           "visualParams": {
             "groups": [
@@ -1431,8 +1431,8 @@
         {
           "index": 2,
           "id": "M3L4-S03-SC2",
-          "at": 11.4,
-          "duration": 8.8,
+          "at": 9.2,
+          "duration": 6.7,
           "visual": "pair-cards",
           "visualParams": {
             "items": [
@@ -1456,8 +1456,8 @@
         {
           "index": 3,
           "id": "M3L4-S03-SC3",
-          "at": 20.2,
-          "duration": 6.2,
+          "at": 15.9,
+          "duration": 5.4,
           "visual": "pair-cards",
           "visualParams": {
             "items": [
@@ -1502,7 +1502,7 @@
           "index": 1,
           "id": "M3L4-S04-SC1",
           "at": 0.0,
-          "duration": 5.1,
+          "duration": 3.6,
           "visual": "scale-bars",
           "visualParams": {
             "bars": [
@@ -1528,8 +1528,8 @@
         {
           "index": 2,
           "id": "M3L4-S04-SC2",
-          "at": 5.1,
-          "duration": 15.4,
+          "at": 3.6,
+          "duration": 11.5,
           "visual": "dist-areas",
           "visualParams": {
             "curve": {
@@ -1559,8 +1559,8 @@
         {
           "index": 3,
           "id": "M3L4-S04-SC3",
-          "at": 20.5,
-          "duration": 5.8,
+          "at": 15.1,
+          "duration": 5.6,
           "visual": "scale-bars",
           "visualParams": {
             "bars": [
@@ -1578,8 +1578,8 @@
         {
           "index": 4,
           "id": "M3L4-S04-SC4",
-          "at": 26.3,
-          "duration": 13.5,
+          "at": 20.7,
+          "duration": 10.4,
           "visual": "big-number",
           "visualParams": {
             "value": "F",
@@ -1642,7 +1642,7 @@
           "index": 1,
           "id": "M3L4-S06-SC1",
           "at": 0.0,
-          "duration": 9.9,
+          "duration": 7.8,
           "visual": "pair-cards",
           "visualParams": {
             "items": [
@@ -1666,8 +1666,8 @@
         {
           "index": 2,
           "id": "M3L4-S06-SC2",
-          "at": 9.9,
-          "duration": 6.8,
+          "at": 7.8,
+          "duration": 4.6,
           "visual": "checklist-rows",
           "visualParams": {
             "items": [
@@ -1693,8 +1693,8 @@
         {
           "index": 3,
           "id": "M3L4-S06-SC3",
-          "at": 16.7,
-          "duration": 5.5,
+          "at": 12.4,
+          "duration": 4.7,
           "visual": "steps-list",
           "visualParams": {
             "steps": [
@@ -1739,7 +1739,7 @@
           "index": 1,
           "id": "M3L4-S07-SC1",
           "at": 0.0,
-          "duration": 15.3,
+          "duration": 11.6,
           "visual": "mean-error-bars",
           "visualParams": {
             "groups": [
@@ -1765,8 +1765,8 @@
         {
           "index": 2,
           "id": "M3L4-S07-SC2",
-          "at": 15.3,
-          "duration": 16.9,
+          "at": 11.6,
+          "duration": 13.9,
           "visual": "interval-band",
           "visualParams": {
             "center": 5.65,
@@ -1782,8 +1782,8 @@
         {
           "index": 3,
           "id": "M3L4-S07-SC3",
-          "at": 32.2,
-          "duration": 6.1,
+          "at": 25.5,
+          "duration": 3.1,
           "visual": "pair-cards",
           "visualParams": {
             "items": [
@@ -1833,7 +1833,7 @@
           "index": 1,
           "id": "M3L4-S08-SC1",
           "at": 0.0,
-          "duration": 6.3,
+          "duration": 4.6,
           "visual": "checklist-rows",
           "visualParams": {
             "items": [
@@ -1859,8 +1859,8 @@
         {
           "index": 2,
           "id": "M3L4-S08-SC2",
-          "at": 6.3,
-          "duration": 10.6,
+          "at": 4.6,
+          "duration": 8.6,
           "visual": "big-number",
           "visualParams": {
             "value": "Cpk(AIAG)",
