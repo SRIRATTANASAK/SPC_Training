@@ -22,9 +22,9 @@
 - **Developer Notes:** Preload `AST-M9-002`.
 
 ## Screen M9L1-S02 — The Observed Variance Equation ($\sigma^2_{\text{obs}} = \sigma^2_{\text{part}} + \sigma^2_{\text{gage}}$)
-- **Learning Objective:** เข้าใจสมการรวมความแปรปรวนและผลกระทบ 3 ต่อเมื่อ $\sigma_{\text{gage}}$ สูง
+- **Learning Objective:** เข้าใจสมการรวมความแปรปรวนและผลกระทบ 2 ต่อเมื่อ $\sigma_{\text{gage}}$ สูง
 - **Duration:** 40s
-- **Layout:** Variance Stack Equation + 3 Impact Cards (`AST-M9-002`)
+- **Layout:** Variance Stack Equation + 2 Impact Cards (`AST-M9-002`)
 - **Asset ID:** `AST-M9-002`
 - **On Screen Text:** `σ²_obs = σ²_part + σ²_gage` — "ความแกว่งของเครื่องวัดจะไปปนใน Control Chart และกดค่า Cpk(AIAG)!"
 - **Voice Over Script Ref:** `AUD-M9L1-S02`

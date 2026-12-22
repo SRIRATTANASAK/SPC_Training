@@ -21,10 +21,9 @@
 `<Asset id="AST-M9-002" />`
 - **ความจริงที่ซ่อนอยู่ในตัวเลขทุกตัวที่เราวัด:** ค่าที่อ่านได้บนหน้าจอเครื่องวัด ($X_{\text{obs}}$) ไม่ใช่ขนาดจริงของชิ้นงาน 100% แต่เป็นผลรวมของ:
   $$\sigma^2_{\text{observed}} = \sigma^2_{\text{part (จริง)}} + \sigma^2_{\text{measurement (gage)}}$$
-- **ผลกระทบ 3 ต่อเมื่อ $\sigma_{\text{gage}}$ ใหญ่เกินไป:**
+- **ผลกระทบ 2 ต่อเมื่อ $\sigma_{\text{gage}}$ ใหญ่เกินไป:**
   1. **Control Limits (`UCL/LCL`) ถ่างกว้างหรือเกิด False OOC Signal:** เส้นควบคุมถูกปนด้วยความแกว่งของคนวัดและเกจ
   2. **ค่า $C_{pk}$ จริงถูกกดให้ดูต่ำลง (`Artificially Deflated Cpk(AIAG)`):** เช่น กระบวนการจริง $C_{pk} = 1.67$ อาจถูกกดเหลือ `1.20` จนไม่ผ่านเกณฑ์งานยานยนต์/ทั่วไป (`≥ 1.67`)!
-  3. **การตัดสินใจผิด (`Type I / Type II Error`):** ทิ้งของดี (`Producer's Risk`) หรือปล่อยของเสียหลุด (`Consumer's Risk`)
 
 ## M9L1-S03 — How Bad MSA Distorts Control Charts & Capability
 `<Asset id="AST-M9-003" />`
