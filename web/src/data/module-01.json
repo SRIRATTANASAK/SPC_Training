@@ -662,7 +662,7 @@
         "audioId": "AUD-M1L4-S05",
         "audioFile": "/audio/module-01/AUD-M1L4-S05.mp3",
         "duration": "22 sec",
-        "displayScriptTh": "กราฟที่สี่คือ Scatter Plot เอาไว้เช็คว่าตัวแปร X เช่น อุณหภูมิแม่พิมพ์ มีความสัมพันธ์กับตัวแปร Y เช่น ขนาดเส้นผ่านศูนย์กลางเพลาหรือไม่ แต่จำไว้เสมอว่า \"Correlation ไม่เท่ากับ Causation\" เห็นจุดเรียงสวยเป็นเส้นตรง ต้องพิสูจน์ทางวิศวกรรมต่อด้วยเสมอ",
+        "displayScriptTh": "กราฟที่สี่คือ Scatter Plot เอาไว้เช็คว่าตัวแปร X เช่น อุณหภูมิแม่พิมพ์ มีความสัมพันธ์กับตัวแปร Y เช่น ขนาดเส้นผ่านศูนย์กลางเพลาหรือไม่ แต่จำไว้เสมอว่า \"ความสัมพันธ์กัน ไม่ได้แปลว่าเป็นเหตุและผลกันเสมอไป\" เห็นจุดเรียงสวยเป็นเส้นตรง ต้องพิสูจน์ทางวิศวกรรมต่อด้วยเสมอ",
         "ttsCleanTh": "กราฟที่สี่คือ สแก็ตเตอร์ พล็อต, เอาไว้เช็คว่าตัวแปร เอ็กซ์ เช่น อุณหภูมิแม่พิมพ์ มีความสัมพันธ์กับตัวแปร วาย เช่น ขนาดเส้นผ่านศูนย์กลางเพลาหรือไม่, แต่จำไว้เสมอว่า ความสัมพันธ์กัน ไม่ได้แปลว่าเป็นเหตุและผลกันเสมอไป เห็นจุดเรียงสวยเป็นเส้นตรง ต้องพิสูจน์ทางวิศวกรรมต่อด้วยเสมอ",
         "enReference": "The fourth chart is the Scatter Plot. It checks whether variable X, such as mold temperature, has a relationship with variable Y, such as shaft diameter. Always remember, however, that \"Correlation does not equal Causation\"—even when the points line up neatly in a straight line, you must still prove the cause through engineering verification."
       },
