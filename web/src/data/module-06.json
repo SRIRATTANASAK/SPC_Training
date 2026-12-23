@@ -486,7 +486,7 @@
       "voiceover": {
         "audioId": "AUD-M6L3-S04",
         "audioFile": "/audio/module-06/AUD-M6L3-S04.mp3",
-        "duration": "9 sec",
+        "duration": "11 sec",
         "displayScriptTh": "ลองใช้งาน Interactive Chart Selection Wizard เลือกตอบทีละคำถามจากโจทย์โรงงาน แล้วดู Chart สูตร และกฎ LCL ที่ Wizard แนะนำ",
         "ttsCleanTh": "ลองใช้งาน อินเทอร์แอคทีฟ ชาร์ท ซีเลกชั่น วิซาร์ด เลือกตอบทีละคำถามจากโจทย์โรงงาน แล้วดู ชาร์ท สูตร และกฎ แอลซีแอล ที่ วิซาร์ด แนะนำ",
         "enReference": "Step through the interactive chart selection wizard to match real process conditions with the proper control chart, formula, and rule boundaries."

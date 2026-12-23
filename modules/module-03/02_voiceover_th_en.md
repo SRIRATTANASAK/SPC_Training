@@ -86,7 +86,7 @@
 - **Display Script (TH):**  
   ลองปรับระดับความเชื่อมั่นและขนาดตัวอย่างด้านล่าง จากนั้นกดปุ่ม **Simulate 20 Samples** เพื่อดูว่าช่วงไหนคลุมค่าจริงสีเขียว และช่วงไหนพลาดเป้าสีแดง
 - **TTS Clean Script (TH):**  
-  ลองปรับระดับความเชื่อมั่นและขนาดตัวอย่างด้านล่าง จากนั้นกดปุ่มจำลองการสุ่มยี่สิบชุด ช่วงสีเขียวคือช่วงที่คลุมค่าจริง ช่วงสีแดงคือช่วงที่พลาด
+  ลองปรับระดับความเชื่อมั่นและขนาดตัวอย่างด้านล่าง จากนั้นกดปุ่ม ซิมูเลต ยี่สิบ แซมเปิล เพื่อดูว่าช่วงไหนคลุมค่าจริงสีเขียว และช่วงไหนพลาดเป้าสีแดง
 - **EN Reference:**  
   Adjust the confidence level and sample size below, then press Simulate twenty samples to see which green intervals capture the true value and which red intervals miss the target.
 

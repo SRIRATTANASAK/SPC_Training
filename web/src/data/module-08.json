@@ -302,7 +302,7 @@
       "voiceover": {
         "audioId": "AUD-M8L2-S05",
         "audioFile": "/audio/module-08/AUD-M8L2-S05.mp3",
-        "duration": "7 sec",
+        "duration": "8 sec",
         "displayScriptTh": "ลองคลิกสลับเจาะหลักฐานตั้งแต่ Stratify, Pareto, Histogram จนถึง Scatter ใน Explorer ด้านล่าง",
         "ttsCleanTh": "ลองคลิกสลับเจาะหลักฐานตั้งแต่ สตราติฟาย พาเรโต ฮิสโตแกรม จนถึง สแคตเตอร์ ใน เอ็กซ์พลอเรอร์ ด้านล่าง",
         "enReference": "Drill through stratification, dual Pareto, histogram, and scatter tabs below to pinpoint the culprit behind an incident."
@@ -461,7 +461,7 @@
       "voiceover": {
         "audioId": "AUD-M8L3-S05",
         "audioFile": "/audio/module-08/AUD-M8L3-S05.mp3",
-        "duration": "6 sec",
+        "duration": "8 sec",
         "displayScriptTh": "ลองต่อห่วงโซ่ 5 Why ตรวจด้วย Therefore Test และเลือก Poka-Yoke ที่ป้องกันปัญหาถาวรด้านล่าง",
         "ttsCleanTh": "ลองต่อห่วงโซ่ ไฟว์ วาย ตรวจด้วย แดร์ฟอร์ เทสต์ และเลือก โปกะโยเกะ ที่ป้องกันปัญหาถาวรด้านล่าง",
         "enReference": "Assemble a valid Five Why chain, assign AND versus OR fault tree gates, and pick the strongest Poka-Yoke fix below."

@@ -279,7 +279,7 @@
       "voiceover": {
         "audioId": "AUD-M2L2-S06",
         "audioFile": "/audio/module-02/AUD-M2L2-S06.mp3",
-        "duration": "7 sec",
+        "duration": "8 sec",
         "displayScriptTh": "เช็คความเข้าใจเรื่องความน่าจะเป็น FPY และ Population vs Sample ด้วยคำถาม 2 ข้อ",
         "ttsCleanTh": "เช็คความเข้าใจเรื่องความน่าจะเป็น เอฟ พี วาย และ ป๊อปปูเลชั่น กับ แซมเปิล ด้วยคำถาม สอง ข้อ",
         "enReference": "Check your understanding of probability, FPY, and Population vs Sample with two questions."

@@ -211,7 +211,7 @@
       "voiceover": {
         "audioId": "AUD-M5L2-S02",
         "audioFile": "/audio/module-05/AUD-M5L2-S02.mp3",
-        "duration": "25 sec",
+        "duration": "26 sec",
         "displayScriptTh": "ข้อผิดพลาดอันดับหนึ่งของโรงงานคือ เอาเส้น Spec (`USL/LSL`) มาวาดเป็น Control Limit บนกราฟ $\\bar{X}$! จำให้ขึ้นใจ: `USL/LSL` เป็นเสียงลูกค้าใช้ตรวจ ชิ้นงานรายชิ้น ส่วน `UCL/LCL` เป็นเสียงเครื่องจักรใช้ตรวจ ค่าเฉลี่ยของ Subgroup ซึ่งแคบกว่าชิ้นเดี่ยวถึง $\\sqrt{n}$ เท่า! ถ้าเอาเส้น Spec มาวางแทน กว่ากราฟจะเตือน ของเสียก็ล้นสายพานไปแล้ว",
         "ttsCleanTh": "ข้อผิดพลาดอันดับหนึ่งของโรงงานคือ เอาเส้น สเปก มาวาดเป็น คอนโทรล ลิมิต บนกราฟ เอ็กซ์บาร์, จำให้ขึ้นใจ ยูเอสแอล แอลเอสแอล เป็นเสียงลูกค้าใช้ตรวจ ชิ้นงานรายชิ้น ส่วน ยูซีแอล แอลซีแอล เป็นเสียงเครื่องจักรใช้ตรวจ ค่าเฉลี่ยของ ซับกรุ๊ป ซึ่งแคบกว่าชิ้นเดี่ยวถึง รูท เอ็น เท่า, ถ้าเอาเส้น สเปก มาวางแทน กว่ากราฟจะเตือน ของเสียก็ล้นสายพานไปแล้ว",
         "enReference": "The number one mistake in factories is plotting specification limits, USL and LSL, as control limits on an X-bar chart. Remember this clearly: USL and LSL are the voice of the customer used to inspect individual parts, while UCL and LCL are the voice of the machine used to monitor subgroup averages, which are narrower than individual parts by the square root of n. If you put specification limits there instead, by the time the chart warns you, scrap will already be overflowing the conveyor."

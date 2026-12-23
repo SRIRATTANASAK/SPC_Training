@@ -71,7 +71,7 @@
       "voiceover": {
         "audioId": "AUD-M3L1-S01",
         "audioFile": "/audio/module-03/AUD-M3L1-S01.mp3",
-        "duration": "16 sec",
+        "duration": "20 sec",
         "displayScriptTh": "จากโมดูลที่แล้ว เรารู้ว่าการสุ่มช่วยประหยัดเวลาและค่าใช้จ่าย แต่ถ้าเก็บข้อมูลผิดวิธี ข้อมูลที่ได้จะหลอกเราทั้งไลน์ ในโมดูลนี้ เราเรียนสี่เรื่องต่อกัน เริ่มจากการออกแบบการเก็บข้อมูล การหาช่วงความเชื่อมั่น การทดสอบสมมติฐาน และปิดท้ายด้วยการลงมือทดสอบจริง",
         "ttsCleanTh": "จากโมดูลที่แล้ว เรารู้ว่าการสุ่มช่วยประหยัดเวลาและค่าใช้จ่าย แต่ถ้าเก็บข้อมูลผิดวิธี ข้อมูลที่ได้จะหลอกเราทั้งไลน์ ในโมดูลนี้ เราเรียนสี่เรื่องต่อกัน เริ่มจากการออกแบบการเก็บข้อมูล การหาช่วงความเชื่อมั่น การทดสอบสมมติฐาน และปิดท้ายด้วยการลงมือทดสอบจริง",
         "enReference": "From Module Two we know sampling saves time and cost — but the wrong collection method gives data that lies to the whole line. This module covers four topics in order: study design, then confidence intervals, then hypothesis testing, and finally hands-on testing."
@@ -83,7 +83,7 @@
           "index": 1,
           "id": "M3L1-S01-SC1",
           "at": 0.0,
-          "duration": 7.5,
+          "duration": 8.0,
           "visual": "conveyor-magnifier",
           "caption": "การสุ่มผิดวิธี ทำให้ข้อมูลหลอกเราทั้งไลน์",
           "ttsCleanTh": "จากโมดูลที่แล้ว เรารู้ว่าการสุ่มช่วยประหยัดเวลาและค่าใช้จ่าย แต่ถ้าเก็บข้อมูลผิดวิธี ข้อมูลที่ได้จะหลอกเราทั้งไลน์",
@@ -93,8 +93,8 @@
         {
           "index": 2,
           "id": "M3L1-S01-SC2",
-          "at": 7.5,
-          "duration": 8.8,
+          "at": 8.0,
+          "duration": 11.5,
           "visual": "three-icons",
           "caption": "เรียน 4 เรื่อง: เก็บข้อมูล → ช่วงความเชื่อมั่น → ทดสอบสมมติฐาน → ลงมือทดสอบ",
           "ttsCleanTh": "ในโมดูลนี้ เราเรียนสี่เรื่องต่อกัน เริ่มจากการออกแบบการเก็บข้อมูล การหาช่วงความเชื่อมั่น การทดสอบสมมติฐาน และปิดท้ายด้วยการลงมือทดสอบจริง",
@@ -608,9 +608,9 @@
       "voiceover": {
         "audioId": "AUD-M3L2-S04",
         "audioFile": "/audio/module-03/AUD-M3L2-S04.mp3",
-        "duration": "12 sec",
+        "duration": "14 sec",
         "displayScriptTh": "ลองปรับระดับความเชื่อมั่นและขนาดตัวอย่างด้านล่าง จากนั้นกดปุ่ม Simulate 20 Samples เพื่อดูว่าช่วงไหนคลุมค่าจริงสีเขียว และช่วงไหนพลาดเป้าสีแดง",
-        "ttsCleanTh": "ลองปรับระดับความเชื่อมั่นและขนาดตัวอย่างด้านล่าง จากนั้นกดปุ่มจำลองการสุ่มยี่สิบชุด ช่วงสีเขียวคือช่วงที่คลุมค่าจริง ช่วงสีแดงคือช่วงที่พลาด",
+        "ttsCleanTh": "ลองปรับระดับความเชื่อมั่นและขนาดตัวอย่างด้านล่าง จากนั้นกดปุ่ม ซิมูเลต ยี่สิบ แซมเปิล เพื่อดูว่าช่วงไหนคลุมค่าจริงสีเขียว และช่วงไหนพลาดเป้าสีแดง",
         "enReference": "Adjust the confidence level and sample size below, then press Simulate twenty samples to see which green intervals capture the true value and which red intervals miss the target."
       },
       "prevScreenId": "M3L2-S03",
@@ -629,7 +629,7 @@
       "voiceover": {
         "audioId": "AUD-M3L2-S05",
         "audioFile": "/audio/module-03/AUD-M3L2-S05.mp3",
-        "duration": "5 sec",
+        "duration": "6 sec",
         "displayScriptTh": "เช็กความเข้าใจเรื่อง Confidence Interval และ Margin of Error ด้วยคำถาม 2 ข้อ",
         "ttsCleanTh": "เช็กความเข้าใจเรื่อง ช่วงความเชื่อมั่น และ มาร์จิน ออฟ เออร์เรอร์ ด้วยคำถาม สองข้อ",
         "enReference": "Complete these two check questions on confidence intervals and margin of error."
@@ -1048,7 +1048,7 @@
       "voiceover": {
         "audioId": "AUD-M3L3-S05",
         "audioFile": "/audio/module-03/AUD-M3L3-S05.mp3",
-        "duration": "31 sec",
+        "duration": "34 sec",
         "displayScriptTh": "ข้อควรจำสำคัญสำหรับวิศวกร ถ้าเราเก็บตัวอย่างเยอะมากเป็นหมื่นชิ้น ความต่างแค่ 0.002 มิลลิเมตร ก็อาจได้ p-value ต่ำกว่า 0.05 ได้ แต่ตัวอย่างแค่ `5` ชิ้น แม้ต่างถึง `0.05 mm` p-value ยังราว `0.062` ไม่มีนัยสำคัญ ดังนั้น ต้องเอา Confidence Interval ของความต่างมาเทียบกับ Spec เสมอ ว่าความต่างนั้นคุ้มค่าที่จะลงมือแก้ไขในทางวิศวกรรมหรือไม่",
         "ttsCleanTh": "ข้อควรจำสำคัญสำหรับวิศวกร, ถ้าเราเก็บตัวอย่างเยอะมากเป็นหมื่นชิ้น ความต่างแค่ ศูนย์จุดศูนย์ศูนย์สองมิลลิเมตร ก็อาจได้ พีแวลู ต่ำกว่า ศูนย์จุดศูนย์ห้าได้, แต่ตัวอย่างแค่ ห้าชิ้น แม้ต่างถึง ศูนย์จุดศูนย์ห้า มิลลิเมตร พีแวลู ยังราว ศูนย์จุดศูนย์หกสอง ไม่มีนัยสำคัญ ดังนั้น ต้องเอาช่วงความเชื่อมั่นของความต่างมาเทียบกับ สเปก เสมอ ว่าความต่างนั้นคุ้มค่าที่จะลงมือแก้ไขในทางวิศวกรรมหรือไม่",
         "enReference": "An important reminder for engineers: if we collect a huge sample size like ten thousand parts, even a tiny difference of zero point zero zero two millimeters can yield a p-value below zero point zero five. Conversely, with only five parts, even a zero point zero five millimeter difference gives a p-value around zero point zero six two, which is not significant. Therefore, always compare the confidence interval of the difference against the specification to decide whether the difference is worth fixing in engineering terms."
@@ -1060,7 +1060,7 @@
           "index": 1,
           "id": "M3L3-S05-SC1",
           "at": 0.0,
-          "duration": 5.6,
+          "duration": 5.7,
           "visual": "big-number",
           "visualParams": {
             "value": "0.002 mm",
@@ -1074,8 +1074,8 @@
         {
           "index": 2,
           "id": "M3L3-S05-SC2",
-          "at": 5.6,
-          "duration": 20.3,
+          "at": 5.7,
+          "duration": 22.2,
           "visual": "interval-band",
           "visualParams": {
             "center": 0.002,
@@ -1091,8 +1091,8 @@
         {
           "index": 3,
           "id": "M3L3-S05-SC3",
-          "at": 25.9,
-          "duration": 5.3,
+          "at": 27.9,
+          "duration": 5.4,
           "visual": "pair-cards",
           "visualParams": {
             "items": [
@@ -1607,7 +1607,7 @@
       "voiceover": {
         "audioId": "AUD-M3L4-S05",
         "audioFile": "/audio/module-03/AUD-M3L4-S05.mp3",
-        "duration": "6 sec",
+        "duration": "7 sec",
         "displayScriptTh": "มาลองฝึกเลือกชนิดการทดสอบทางสถิติให้ตรงกับสถานการณ์โรงงาน หกข้อด้านล่าง",
         "ttsCleanTh": "มาลองฝึกเลือกชนิดการทดสอบทางสถิติให้ตรงกับสถานการณ์โรงงาน หกข้อด้านล่าง",
         "enReference": "Practice selecting the right hypothesis test across six manufacturing scenarios below."
@@ -1727,7 +1727,7 @@
       "voiceover": {
         "audioId": "AUD-M3L4-S07",
         "audioFile": "/audio/module-03/AUD-M3L4-S07.mp3",
-        "duration": "29 sec",
+        "duration": "36 sec",
         "displayScriptTh": "ผลวิเคราะห์ออกมาชัดเจน เครื่อง B ให้แรงดึงเฉลี่ย 125.15 นิวตัน สูงกว่าเครื่อง A ที่มี 119.50 นิวตัน อยู่ถึง 5.65 นิวตัน ค่า t สูงถึง 12.38 และ p-value ต่ำกว่า 0.0001 แถมช่วงความเชื่อมั่น 95% ของผลต่างอยู่ที่ 4.73 ถึง 6.57 นิวตัน ไม่คร่อมศูนย์เลย สรุปได้ว่า ชิ้นงานจากเครื่อง B มีแรงดึงเฉลี่ยสูงกว่าอย่างมีนัยสำคัญ",
         "ttsCleanTh": "ผลวิเคราะห์ออกมาชัดเจน, เครื่อง บี ให้แรงดึงเฉลี่ย หนึ่งร้อยยี่สิบห้าจุดหนึ่งห้านิวตัน สูงกว่าเครื่อง เอ ที่มี หนึ่งร้อยสิบเก้าจุดห้าศูนย์ นิวตัน อยู่ถึง ห้าจุดหกห้านิวตัน ค่า ที สูงถึง สิบสองจุดสามแปดและ พีแวลู ต่ำกว่า ศูนย์จุดศูนย์ศูนย์ศูนย์หนึ่งแถมช่วงความเชื่อมั่น เก้าสิบห้าเปอร์เซ็นต์ ของผลต่างอยู่ที่ สี่จุดเจ็ดสามถึง หกจุดห้าเจ็ดนิวตัน ไม่คร่อมศูนย์เลย สรุปได้ว่า ชิ้นงานจากเครื่อง บี มีแรงดึงเฉลี่ยสูงกว่าอย่างมีนัยสำคัญ",
         "enReference": "The analysis results are clear. Machine B gives a mean pull force of one hundred twenty-five point one five newtons, higher than Machine A's one hundred nineteen point five zero newtons by five point six five newtons. The t-value is twelve point three eight and the p-value is below zero point zero zero zero one. Moreover, the ninety-five percent confidence interval for the difference is four point seven three to six point five seven newtons, which does not cross zero. We conclude that parts from Machine B have a significantly higher mean pull force."
@@ -1739,7 +1739,7 @@
           "index": 1,
           "id": "M3L4-S07-SC1",
           "at": 0.0,
-          "duration": 11.6,
+          "duration": 12.8,
           "visual": "mean-error-bars",
           "visualParams": {
             "groups": [
@@ -1765,8 +1765,8 @@
         {
           "index": 2,
           "id": "M3L4-S07-SC2",
-          "at": 11.6,
-          "duration": 13.9,
+          "at": 12.8,
+          "duration": 16.6,
           "visual": "interval-band",
           "visualParams": {
             "center": 5.65,
@@ -1782,8 +1782,8 @@
         {
           "index": 3,
           "id": "M3L4-S07-SC3",
-          "at": 25.5,
-          "duration": 3.1,
+          "at": 29.4,
+          "duration": 5.6,
           "visual": "pair-cards",
           "visualParams": {
             "items": [
