@@ -532,7 +532,7 @@
       "voiceover": {
         "audioId": "AUD-M3L2-S03",
         "audioFile": "/audio/module-03/AUD-M3L2-S03.mp3",
-        "duration": "18 sec",
+        "duration": "15 sec",
         "displayScriptTh": "ระยะจากค่าเฉลี่ยถึงขอบของช่วง เรียกว่า Margin of Error ถ้าอยากให้ความกว้างของช่วงเหลือครึ่งเดียว ต้องใช้ตัวอย่างประมาณ 4 เท่า เพราะสูตรหารด้วยรากที่สองของ n นี่คือเหตุผลที่เราต้องคำนวณวางแผนขนาดตัวอย่างล่วงหน้า",
         "ttsCleanTh": "ระยะจากค่าเฉลี่ยถึงขอบของช่วง เรียกว่า มาร์จิน ออฟ เออร์เรอร์ ถ้าอยากให้ความกว้างของช่วงเหลือครึ่งเดียว ต้องใช้ตัวอย่างประมาณสี่เท่า เพราะสูตรหารด้วยรากที่สองของ เอ็น นี่คือเหตุผลที่เราต้องคำนวณวางแผนขนาดตัวอย่างล่วงหน้า",
         "enReference": "The distance from the mean to the edge of the interval is called the Margin of Error. If you want to cut the interval width in half, you need about four times as many samples because the formula divides by the square root of n. This is why we must plan the sample size in advance."
@@ -544,7 +544,7 @@
           "index": 1,
           "id": "M3L2-S03-SC1",
           "at": 0.0,
-          "duration": 5.5,
+          "duration": 4.2,
           "visual": "margin-arrow",
           "visualParams": {
             "center": 119.5,
@@ -559,8 +559,8 @@
         {
           "index": 2,
           "id": "M3L2-S03-SC2",
-          "at": 5.5,
-          "duration": 9.3,
+          "at": 4.2,
+          "duration": 6.9,
           "visual": "scale-bars",
           "visualParams": {
             "bars": [
@@ -582,8 +582,8 @@
         {
           "index": 3,
           "id": "M3L2-S03-SC3",
-          "at": 14.8,
-          "duration": 4.8,
+          "at": 11.1,
+          "duration": 3.8,
           "visual": "plan-calendar",
           "visualParams": {},
           "caption": "จึงต้องวางแผนขนาดตัวอย่างล่วงหน้า",
