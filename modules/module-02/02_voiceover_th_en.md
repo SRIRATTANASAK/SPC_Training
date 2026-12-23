@@ -82,7 +82,7 @@
 - **Display Script (TH):**  
   เช็คความเข้าใจเรื่องความน่าจะเป็น FPY และ Population vs Sample ด้วยคำถาม 2 ข้อ
 - **TTS Clean Script (TH):**  
-  เช็คความเข้าใจเรื่องความน่าจะเป็น เอฟพีวาย และ ป๊อปปูเลชั่น กับ แซมเปิล ด้วยคำถาม สอง ข้อ
+  เช็คความเข้าใจเรื่องความน่าจะเป็น เอฟ พี วาย และ ป๊อปปูเลชั่น กับ แซมเปิล ด้วยคำถาม สอง ข้อ
 - **EN Reference:**  
   Check your understanding of probability, FPY, and Population vs Sample with two questions.
 
