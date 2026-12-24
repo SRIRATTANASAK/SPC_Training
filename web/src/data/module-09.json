@@ -1278,23 +1278,23 @@
       "bloom": "Analyze",
       "difficulty": "Hard",
       "type": "MC",
-      "question": "หากรายงาน Gage R&R ได้ **`%Tolerance = 7%` (ผ่าน!)** แต่ **`%GRR (%SV) = 42%` (ตก!)** และ **`ndc = 2`** วิศวกรควรสรุปอย่างไร",
+      "question": "หากรายงาน Gage R&R ได้ **`%Tolerance = 7%`** แต่ **`%GRR (%SV) = 42%`** และ **`ndc = 3`** วิศวกรควรสรุปอย่างไร",
       "choices": {
         "A": "ใช้คุม SPC Control Chart ได้ดีเยี่ยมเพราะ `%Tolerance` ผ่านเกณฑ์ต่ำกว่า `10%` แล้ว",
-        "B": "พอใช้คัด Spec ได้ แต่ไม่ไวพอสำหรับทำ SPC เพราะความแกว่งกระบวนการแคบมาก",
+        "B": "ห้ามใช้ ติดป้ายห้ามใช้และนำออกจากไลน์ เพราะ ndc < 5 แม้ %Tolerance จะอยู่ในเกณฑ์ผ่าน",
         "C": "ต้องหยุดสายการผลิตและกักกันชิ้นงานทั้งหมดเพราะเครื่องจักรมีความแปรปรวนสูงมาก",
-        "D": "ห้ามใช้ทั้งคัด Spec และทำ SPC เพราะค่า `ndc = 2` แปลว่าเกจมี Bias สูงเกินพิกัด"
+        "D": "พอใช้คัด Spec ได้ เพราะยึด %Tolerance = 7% เป็นหลัก แม้ ndc จะต่ำกว่า 5"
       },
       "correct": "B",
-      "explanation": "กรณีนี้เจอบ่อยในกระบวนการที่ $C_{pk(AIAG)}$ สูงมาก (`> 2.0`): เกจพอใช้คัด Spec (Go/No-Go) ได้เพราะ `%Tolerance = 7%` แต่ไม่ไวพอสำหรับทำ SPC Control Chart เพราะกระบวนการจริงแกว่งแคบมากจนเกจกลบ (`%GRR = 42%`, `ndc = 2`)",
-      "questionEn": "If a Gage R&R report shows **`%Tolerance = 7%` (Pass!)**, but **`%GRR (%SV) = 42%` (Fail!)** and **`ndc = 2`**, what should the engineer conclude?",
+      "explanation": "ยึด %Tolerance เป็นหลัก (7% <= 10% ผ่าน) แต่ ndc = 3 < 5 จึงห้ามใช้ไม่ว่า %GRR หรือ %Tolerance เท่าไร ต้องติดป้าย นำออกจากไลน์ แล้วปรับปรุงระบบวัดและทำ Gage R&R ใหม่",
+      "questionEn": "If a Gage R&R report shows **`%Tolerance = 7%`**, but **`%GRR (%SV) = 42%`** and **`ndc = 3`**, what should the engineer conclude?",
       "choicesEn": {
         "A": "Excellent for SPC Control Charts since `%Tolerance` already passes below `10%`",
-        "B": "Adequate for Spec screening, but not sensitive enough for SPC on this tight process",
+        "B": "Do not use; tag out and remove from the line because ndc < 5, even though %Tolerance passes",
         "C": "Stop the line and quarantine all parts because true machine variation is excessive",
-        "D": "Unusable for both Spec and SPC because `ndc = 2` indicates excessive gage Bias"
+        "D": "Adequate for Spec screening by prioritizing %Tolerance = 7%, even though ndc is below 5"
       },
-      "explanationEn": "Common in very high-$C_{pk(AIAG)}$ processes (`> 2.0`): the gage is adequate for Spec screening (`%Tolerance = 7%`), but not sensitive enough for SPC because true process variation is so tight that the gage masks it."
+      "explanationEn": "Prioritize %Tolerance (7% <= 10%, pass), but because ndc = 3 < 5, the gage must not be used regardless of %GRR or %Tolerance; tag it out, remove it from the line, improve the measurement system, and re-run Gage R&R."
     },
     {
       "id": "M9-Q024",
