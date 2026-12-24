@@ -822,23 +822,23 @@
       "bloom": "Analyze",
       "difficulty": "Medium",
       "type": "MC",
-      "question": "หากใน **Case 1** พนักงานเก็บตัวอย่างแบบกระจายชั่วโมงละ 1 ชิ้น (`08:10, 08:25, 08:40...`) แทนการหยิบ 5 ชิ้นติดกัน จะเกิดผลเสียใด",
+      "question": "หากใน **Case 1** พนักงานเก็บตัวอย่างแบบกระจายทุก 15 นาที ครั้งละ 1 ชิ้น (`08:10, 08:25, 08:40...`) แทนการหยิบ 5 ชิ้นติดกัน จะเกิดผลเสียใด",
       "choices": {
         "A": "เส้น `UCL_X/LCL_X` จะแคบลงผิดปกติจนเกิดสัญญาณเตือนเท็จตลอดทั้งกะ",
         "B": "ค่า `Cpk(AIAG)` ที่คำนวณได้จะสูงเกินจริงเพราะความแปรปรวนภายในกลุ่มลดลง",
-        "C": "Tool Wear ระหว่างชั่วโมงจะปนเข้า `R` จน `UCL_X` กว้างและจับการสึกหรอไม่เจอ",
+        "C": "Tool Wear ระหว่างช่วงเวลาจะปนเข้า `R` จน `UCL_X` กว้างและจับการสึกหรอไม่เจอ",
         "D": "ค่าเฉลี่ยรวม $\\bar{\\bar{X}}$ จะไม่สามารถคำนวณได้เนื่องจากช่วงเวลาไม่ต่อเนื่องกัน"
       },
       "correct": "C",
       "explanation": "ผิดหลัก Rational Subgroup: การเก็บกระจายข้ามเวลาทำให้ Tool Wear ปนเข้าไปขยาย `R` จน `UCL_X` ถ่างกว้างและบดบังการสึกหรอของมีด",
-      "questionEn": "In **Case 1**, if an operator spaces out 1 part per hour (`08:10, 08:25, 08:40...`) instead of picking 5 consecutive parts, what goes wrong?",
+      "questionEn": "In **Case 1**, if an operator spaces out 1 part every 15 minutes (`08:10, 08:25, 08:40...`) instead of picking 5 consecutive parts, what goes wrong?",
       "choicesEn": {
         "A": "`UCL_X/LCL_X` narrows abnormally, causing frequent false alarms all shift",
         "B": "Calculated `Cpk(AIAG)` becomes artificially inflated as within-group spread shrinks",
         "C": "Tool Wear leaks into `R`, widening `UCL_X` and hiding cutting-tool wear",
         "D": "Overall mean $\\bar{\\bar{X}}$ cannot be calculated when timestamps are spaced out"
       },
-      "explanationEn": "Violates the Rational Subgroup principle: hour-to-hour Tool Wear leaks into `R`, inflating `UCL_X` and masking wear."
+      "explanationEn": "Violates the Rational Subgroup principle: interval-to-interval Tool Wear leaks into `R`, inflating `UCL_X` and masking wear."
     },
     {
       "id": "M10-Q011",
@@ -990,7 +990,7 @@
       "bloom": "Apply",
       "difficulty": "Medium",
       "type": "MC",
-      "question": "จากข้อมูลช่วงเสถียร `PT-01..20` ใน **Case 2** ($\\bar{I} = 25.01$, $\\overline{MR} = 0.305$) ค่า **`LCL_I`** ที่คำนวณได้คือเท่าใด",
+      "question": "จากข้อมูลช่วงเสถียร `PT-01..20` ใน **Case 2** ($\\bar{I} = 25.005$, $\\overline{MR} = 0.3053$) ค่า **`LCL_I`** ที่คำนวณได้คือเท่าใด",
       "choices": {
         "A": "`24.19 Nm`",
         "B": "`22.00 Nm`",
@@ -998,15 +998,15 @@
         "D": "`24.71 Nm`"
       },
       "correct": "A",
-      "explanation": "$LCL_I = \\bar{I} - E_2 \\overline{MR} = 25.01 - 2.660(0.305) \\approx 24.19$ Nm",
-      "questionEn": "From stable baseline `PT-01..20` in **Case 2** ($\\bar{I} = 25.01$, $\\overline{MR} = 0.305$), what is **`LCL_I`**?",
+      "explanation": "$LCL_I = \\bar{I} - E_2 \\overline{MR} = 25.005 - 2.660(0.3053) \\approx 24.19$ Nm",
+      "questionEn": "From stable baseline `PT-01..20` in **Case 2** ($\\bar{I} = 25.005$, $\\overline{MR} = 0.3053$), what is **`LCL_I`**?",
       "choicesEn": {
         "A": "`24.19 Nm`",
         "B": "`22.00 Nm`",
         "C": "`25.82 Nm`",
         "D": "`24.71 Nm`"
       },
-      "explanationEn": "$LCL_I = \\bar{I} - E_2 \\overline{MR} = 25.01 - 2.660(0.305) \\approx 24.19$ Nm."
+      "explanationEn": "$LCL_I = \\bar{I} - E_2 \\overline{MR} = 25.005 - 2.660(0.3053) \\approx 24.19$ Nm."
     },
     {
       "id": "M10-Q018",
@@ -1902,7 +1902,7 @@
       "bloom": "Understand",
       "difficulty": "Easy",
       "type": "MC",
-      "question": "เอกสารใดที่เชื่อมโยง **PFMEA → Control Plan → Live SPC → LPA** ให้ทำงานเป็นวงจรปิด (`Closed-Loop`)",
+      "question": "แนวคิดหรือระบบใดที่เชื่อมโยง **PFMEA → Control Plan → Live SPC → LPA** ให้ทำงานเป็นวงจรปิด (`Closed-Loop`)",
       "choices": {
         "A": "ใบรับรองการสอบเทียบเครื่องมือวัดประจำปี (Calibration Certificate)",
         "B": "แผนผังลำดับการผลิตและเวลาในแต่ละสถานีงาน (Process Flow Chart)",

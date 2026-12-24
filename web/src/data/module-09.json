@@ -2094,18 +2094,18 @@
       "bloom": "Evaluate",
       "difficulty": "Hard",
       "type": "MC",
-      "question": "หากวิศวกรพบว่า **ทั้ง `%GRR` ผ่าน (`6%`) และ `ndc = 18`** แต่เมื่อนำเกจไปวัด Master Block พบ **Bias `+0.08 mm`** ควรอนุญาตให้นำเกจไปใช้คุม Control Chart หรือไม่",
+      "question": "หากวิศวกรพบว่า **ทั้ง `%GRR` ผ่าน (`6%`) และ `ndc = 23`** แต่เมื่อนำเกจไปวัด Master Block พบ **Bias `+0.08 mm`** ควรอนุญาตให้นำเกจไปใช้คุม Control Chart หรือไม่",
       "choices": {
-        "A": "อนุญาตทันที เพราะ `%GRR = 6%` และ `ndc = 18` ผ่านเกณฑ์มาตรฐาน AIAG แล้ว",
+        "A": "อนุญาตทันที เพราะ `%GRR = 6%` และ `ndc = 23` ผ่านเกณฑ์มาตรฐาน AIAG แล้ว",
         "B": "ไม่อนุญาต ต้อง Zero / Calibrate แก้ Bias ก่อน ไม่เช่นนั้นกราฟชี้ค่าเฉลี่ยผิด",
         "C": "อนุญาตให้ใช้คุมกราฟ $\\bar{X}$-$R$ ได้ตามปกติ โดยใช้เพียง `R` Chart ไม่ต้องดูค่าเฉลี่ย",
         "D": "อนุญาตชั่วคราวได้ตราบใดที่ค่า Bias คงที่และค่า `ndc` ยังคงสูงกว่า `10`"
       },
       "correct": "B",
       "explanation": "Precision (`%GRR`, `ndc`) ผ่านอย่างเดียวไม่พอ Accuracy (Bias) ต้องผ่านด้วย จึงห้ามอนุญาตและต้อง Zero / Calibrate แก้ Bias ให้ตรงเป้าก่อน ไม่เช่นนั้น Control Chart จะชี้ค่าเฉลี่ยผิดตำแหน่ง",
-      "questionEn": "If an engineer finds **both `%GRR` passes (`6%`) and `ndc = 18`**, but checking against a Master Block reveals **Bias `+0.08 mm`**, should the gage be allowed for SPC Control Charts?",
+      "questionEn": "If an engineer finds **both `%GRR` passes (`6%`) and `ndc = 23`**, but checking against a Master Block reveals **Bias `+0.08 mm`**, should the gage be allowed for SPC Control Charts?",
       "choicesEn": {
-        "A": "Allow immediately since `%GRR = 6%` and `ndc = 18` already pass AIAG criteria",
+        "A": "Allow immediately since `%GRR = 6%` and `ndc = 23` already pass AIAG criteria",
         "B": "Do not allow; Zero / Calibrate out the Bias first or the chart plots off-target",
         "C": "Allow on $\\bar{X}$-$R$ charts as usual by tracking only the `R` Chart without means",
         "D": "Allow temporarily as long as Bias remains constant and `ndc` stays above `10`"
@@ -2142,7 +2142,7 @@
       "bloom": "Analyze",
       "difficulty": "Medium",
       "type": "MC",
-      "question": "ในกราฟ **By Appraiser** ของ Gage R&R Report หากเส้นค่าเฉลี่ยของ Appraiser A, B, C **ไม่ขนานกันและตัดกันไขว้ไปมา** สิ่งนี้บ่งบอกถึงอะไร",
+      "question": "ในกราฟ **Part × Appraiser Interaction** ของ Gage R&R Report หากเส้นค่าเฉลี่ยของ Appraiser A, B, C **ไม่ขนานกันและตัดกันไขว้ไปมา** สิ่งนี้บ่งบอกถึงอะไร",
       "choices": {
         "A": "มี Interaction ระหว่าง Appraiser กับ Part (แต่ละคนจับชิ้นเล็ก-ใหญ่ต่างกัน)",
         "B": "เครื่องวัดมีค่า Bias คงที่เท่ากันทุกขนาดชิ้นงานและไม่มีปัญหา Reproducibility",
@@ -2151,7 +2151,7 @@
       },
       "correct": "A",
       "explanation": "เส้นค่าเฉลี่ยที่ไม่ขนานกันและตัดกันไขว้ไปมาบ่งบอกถึง Part × Appraiser Interaction (คนวัดแต่ละคนจับหรือวัดชิ้นงานขนาดเล็ก-ใหญ่ต่างกัน)",
-      "questionEn": "In the **By Appraiser** plot of a Gage R&R Report, if the average lines of Appraisers A, B, and C **are not parallel and cross over each other**, what does this indicate?",
+      "questionEn": "In the **Part × Appraiser Interaction** plot of a Gage R&R Report, if the average lines of Appraisers A, B, and C **are not parallel and cross over each other**, what does this indicate?",
       "choicesEn": {
         "A": "Appraiser × Part Interaction (appraisers handle small vs large parts differently)",
         "B": "Constant gage Bias across all part sizes with zero Reproducibility variation",

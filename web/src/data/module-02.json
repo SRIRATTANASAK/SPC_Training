@@ -1967,7 +1967,7 @@
         "D": "`0.0492 mm`"
       },
       "correct": "B",
-      "explanation": "$\\sigma_{\\bar{x}} = 0.0220 / \\sqrt{5} \\approx 0.0220 / 2.236 \\approx 0.0099\\text{ mm}$",
+      "explanation": "$\\sigma_{\\bar{x}} = 0.022035 / \\sqrt{5} \\approx 0.00985 \\approx 0.0099\\text{ mm}$ (ใช้ค่า SD ก่อนปัดจากชุดข้อมูล; โจทย์แสดง SD ปัดเป็น `0.0220`)",
       "questionEn": "From the Workshop `Bore_Diameter_mm` stable period (`SD = 0.0220 mm`, `n = 5`), what is the approximate **Standard Error ($\\sigma_{\\bar{x}}$)**?",
       "choicesEn": {
         "A": "`0.0220 mm`",
@@ -1975,7 +1975,7 @@
         "C": "`0.0044 mm`",
         "D": "`0.0492 mm`"
       },
-      "explanationEn": "$\\sigma_{\\bar{x}} = 0.0220 / \\sqrt{5} \\approx 0.0220 / 2.236 \\approx 0.0099\\text{ mm}$"
+      "explanationEn": "$\\sigma_{\\bar{x}} = 0.022035 / \\sqrt{5} \\approx 0.00985 \\approx 0.0099\\text{ mm}$ (using unrounded SD from the dataset; the question displays SD rounded to `0.0220`)"
     },
     {
       "id": "M2-Q056",

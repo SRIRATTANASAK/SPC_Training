@@ -1429,7 +1429,7 @@
       "question": "คำถาม **Step 1 แรกสุด** บน Master Control Chart Decision Tree คือข้อใด",
       "choices": {
         "A": "ขนาดกลุ่มตัวอย่าง `n` ในแต่ละรอบเท่ากันทุกวันหรือไม่?",
-        "B": "ค่าความสามารถกระบวนการ (`Cpk(AIAG)`) ผ่านเกณฑ์ `1.33` หรือยัง?",
+        "B": "ค่าความสามารถกระบวนการ (`Cpk(AIAG)`) ผ่านเกณฑ์ `1.67` หรือยัง?",
         "C": "เป็นการนับชิ้นงานเสีย (Defective) หรือนับจุดตำหนิ (Defect)?",
         "D": "ข้อมูลที่วัดเป็น Variable (ต่อเนื่อง) หรือ Attribute (นับจำนวน)?"
       },
@@ -1438,7 +1438,7 @@
       "questionEn": "What is the **very first Step 1** question on the Master Control Chart Decision Tree?",
       "choicesEn": {
         "A": "Is the subgroup sample size `n` constant across every day?",
-        "B": "Does the process capability index (`Cpk(AIAG)`) already exceed `1.33`?",
+        "B": "Does the process capability index (`Cpk(AIAG)`) already exceed `1.67`?",
         "C": "Are we counting Defective whole units or individual Defects?",
         "D": "Is the data Variable (continuous) or Attribute (counts/Pass-Fail)?"
       },
@@ -1574,7 +1574,7 @@
       "choices": {
         "A": "วัดค่า `pH` ของถังผสมสารเคมีแบบ Batch เพียง `1` ค่าต่อรอบการผลิต",
         "B": "นับจำนวนกล่องบรรจุภัณฑ์ที่บุบเสียในแต่ละ Lot ที่มีขนาดแตกต่างกัน",
-        "C": "วัดความหนาฟิล์มเคลือบ `15` ตำแหน่งบนชิ้นงานทุกชั่วโมง (`n = 15`)",
+        "C": "วัดความหนาฟิล์มเคลือบของชิ้นงานต่อเนื่อง `15` ชิ้นทุกชั่วโมง (`n = 15`)",
         "D": "วัดขนาดความยาวเพลาจากเครื่องกลึง CNC ต่อเนื่อง `4` ชิ้นต่อชั่วโมง"
       },
       "correct": "C",
@@ -1583,7 +1583,7 @@
       "choicesEn": {
         "A": "Measuring chemical mixing tank `pH` at `1` reading per Batch cycle",
         "B": "Counting dented packaging boxes across incoming Lots of varying size",
-        "C": "Measuring coating film thickness at `15` points on a part hourly (`n = 15`)",
+        "C": "Measuring coating film thickness on `15` consecutive parts hourly (`n = 15`)",
         "D": "Measuring shaft length from a CNC lathe on `4` consecutive parts/hour"
       },
       "explanationEn": "`Variable` + `n = 15 > 10` is the exact condition for an $\\bar{X}$-$S$ Chart"

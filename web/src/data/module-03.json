@@ -3127,7 +3127,7 @@
       "bloom": "Apply",
       "difficulty": "Medium",
       "type": "MC",
-      "question": "จากสูตร 1-Sample T-Test: `Mean = 119.50`, `Target = 120.00`, `SE = 0.353` ค่าสถิติ **$t$** เท่ากับเท่าใด",
+      "question": "จากสูตร 1-Sample T-Test: `Mean = 119.50`, `Target = 120.00`, `SE = 0.35348` ค่าสถิติ **$t$** เท่ากับเท่าใด",
       "choices": {
         "A": "`-1.415`",
         "B": "`+1.415`",
@@ -3135,15 +3135,15 @@
         "D": "`+5.650`"
       },
       "correct": "A",
-      "explanation": "$t = (119.50 - 120.00) / 0.353 = -0.50 / 0.353 \\approx -1.415$",
-      "questionEn": "From the 1-Sample T-Test formula: `Mean = 119.50`, `Target = 120.00`, `SE = 0.353`. What is the **$t$** statistic?",
+      "explanation": "$t = (119.50 - 120.00) / 0.35348 = -0.50 / 0.35348 \\approx -1.415$",
+      "questionEn": "From the 1-Sample T-Test formula: `Mean = 119.50`, `Target = 120.00`, `SE = 0.35348`. What is the **$t$** statistic?",
       "choicesEn": {
         "A": "`-1.415`",
         "B": "`+1.415`",
         "C": "`-0.500`",
         "D": "`+5.650`"
       },
-      "explanationEn": "$t = (119.50 - 120.00) / 0.353 = -0.50 / 0.353 \\approx -1.415$"
+      "explanationEn": "$t = (119.50 - 120.00) / 0.35348 = -0.50 / 0.35348 \\approx -1.415$"
     },
     {
       "id": "M3-Q053",

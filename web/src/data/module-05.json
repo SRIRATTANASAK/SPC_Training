@@ -1241,21 +1241,21 @@
       "type": "MC",
       "question": "หากเปรียบเทียบความกว้างของ `UCL - LCL` สำหรับ **Subgroup Mean `n = 4`** เทียบกับความกว้างกระจายของชิ้นงานรายชิ้น (`6σ`) จะมีความสัมพันธ์อย่างไร",
       "choices": {
-        "A": "แคบกว่าครึ่งหนึ่ง ($\\sqrt{4} = 2$)",
+        "A": "กว้างเพียงครึ่งหนึ่ง ($\\sqrt{4} = 2$)",
         "B": "กว้างกว่า 4 เท่าตามจำนวนตัวอย่างในกลุ่ม",
         "C": "กว้างเท่ากันไม่ขึ้นกับขนาดตัวอย่าง",
         "D": "แคบกว่า 4 เท่าตามขนาดตัวอย่าง ($n = 4$)"
       },
       "correct": "A",
-      "explanation": "เพราะ $\\sigma_{\\bar{X}} = \\sigma / \\sqrt{n}$ ดังนั้นเมื่อ `n = 4` เส้นควบคุมของ $\\bar{X}$ แคบกว่าชิ้นเดี่ยว $\\sqrt{4} = 2$ เท่า",
+      "explanation": "เพราะ $\\sigma_{\\bar{X}} = \\sigma / \\sqrt{n}$ ดังนั้นเมื่อ `n = 4` เส้นควบคุมของ $\\bar{X}$ กว้างเพียงครึ่งหนึ่งของชิ้นเดี่ยว ($\\sqrt{4} = 2$)",
       "questionEn": "Comparing the width of `UCL - LCL` for a **Subgroup Mean `n = 4`** against the spread of individual parts (`6σ`), what is their relationship?",
       "choicesEn": {
-        "A": "Half as wide ($\\sqrt{4} = 2$x narrower)",
+        "A": "Half as wide ($\\sqrt{4} = 2$)",
         "B": "4 times wider based on the subgroup sample size",
         "C": "Equal in width regardless of the subgroup size",
         "D": "4 times narrower directly proportional to $n = 4$"
       },
-      "explanationEn": "Because $\\sigma_{\\bar{X}} = \\sigma / \\sqrt{n}$, when `n = 4` the $\\bar{X}$ control limits are $\\sqrt{4} = 2$ times narrower than individual parts."
+      "explanationEn": "Because $\\sigma_{\\bar{X}} = \\sigma / \\sqrt{n}$, when `n = 4` the $\\bar{X}$ control limits are half as wide as individual parts ($\\sqrt{4} = 2$)."
     },
     {
       "id": "M5-Q024",
@@ -2007,7 +2007,7 @@
       "bloom": "Apply",
       "difficulty": "Medium",
       "type": "MC",
-      "question": "จากข้อมูล Workshop 5 (`Shaft_OD_mm`, 25 Subgroups, `n = 5`, `A2 = 0.577, D4 = 2.114`): ได้ $\\bar{\\bar{x}} = 25.0067\\text{ mm}, \\bar{R} = 0.0276\\text{ mm}$ ค่า **Trial `UCL_X` และ `UCL_R`** คือข้อใด",
+      "question": "จากข้อมูล Workshop 5 (`Shaft_OD_mm`, 25 Subgroups, `n = 5`, `A2 = 0.577, D4 = 2.114`): ได้ $\\bar{\\bar{x}} = 25.0067\\text{ mm}, \\bar{R} = 0.02764\\text{ mm}$ ค่า **Trial `UCL_X` และ `UCL_R`** คือข้อใด",
       "choices": {
         "A": "`UCL_X = 25.0800, UCL_R = 0.0800`",
         "B": "`UCL_X = 25.0226, UCL_R = 0.0584`",
@@ -2015,15 +2015,15 @@
         "D": "`UCL_X = 25.0343, UCL_R = 0.0276`"
       },
       "correct": "B",
-      "explanation": "$\\text{UCL}_{\\bar{X}} = 25.0067 + 0.577(0.0276) = 25.0226\\text{ mm}$; $\\text{UCL}_R = 2.114(0.0276) = 0.0584\\text{ mm}$",
-      "questionEn": "From Workshop 5 (`Shaft_OD_mm`, 25 Subgroups, `n = 5`, `A2 = 0.577, D4 = 2.114`), we get $\\bar{\\bar{x}} = 25.0067\\text{ mm}, \\bar{R} = 0.0276\\text{ mm}$. What are **Trial `UCL_X` and `UCL_R`**?",
+      "explanation": "$\\text{UCL}_{\\bar{X}} = 25.0067 + 0.577(0.02764) = 25.0226\\text{ mm}$; $\\text{UCL}_R = 2.114(0.02764) = 0.0584\\text{ mm}$",
+      "questionEn": "From Workshop 5 (`Shaft_OD_mm`, 25 Subgroups, `n = 5`, `A2 = 0.577, D4 = 2.114`), we get $\\bar{\\bar{x}} = 25.0067\\text{ mm}, \\bar{R} = 0.02764\\text{ mm}$. What are **Trial `UCL_X` and `UCL_R`**?",
       "choicesEn": {
         "A": "`UCL_X = 25.0800, UCL_R = 0.0800`",
         "B": "`UCL_X = 25.0226, UCL_R = 0.0584`",
         "C": "`UCL_X = 25.0181, UCL_R = 0.0616`",
         "D": "`UCL_X = 25.0343, UCL_R = 0.0276`"
       },
-      "explanationEn": "$\\text{UCL}_{\\bar{X}} = 25.0067 + 0.577(0.0276) = 25.0226\\text{ mm}$; $\\text{UCL}_R = 2.114(0.0276) = 0.0584\\text{ mm}$"
+      "explanationEn": "$\\text{UCL}_{\\bar{X}} = 25.0067 + 0.577(0.02764) = 25.0226\\text{ mm}$; $\\text{UCL}_R = 2.114(0.02764) = 0.0584\\text{ mm}$"
     },
     {
       "id": "M5-Q056",
