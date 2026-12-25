@@ -166,7 +166,7 @@ export const GageRrImpactSimulator: React.FC<WorkshopProps> = ({ rows }) => {
         <div className="mt-3 grid gap-2 sm:grid-cols-3 text-xs">
           <div className="rounded border border-slate-200 bg-slate-50 p-2">
             <div className="font-bold">%GRR (SV): {stats.pctSv.toFixed(2)}%</div>
-            <div>%GRR (Tol): {stats.pctTol.toFixed(2)}% | ndc: {stats.ndc.toFixed(2)}</div>
+            <div>%GRR (Tol): {stats.pctTol.toFixed(2)}% | ndc: {Math.floor(stats.ndc)}</div>
             <div className="font-semibold text-rose-700">{aiagStatus}</div>
           </div>
           <div className="rounded border border-slate-200 bg-slate-50 p-2">
@@ -325,11 +325,11 @@ export const RepeatabilityVsReproducibilityLab: React.FC = () => {
           </div>
           <div className="text-[11px] text-slate-500">{curScen.note}</div>
           <div className="mt-1.5 font-medium">
-            {uiT('ก่อนแก้')}: %GRR (SV) = {before.pctSv.toFixed(2)}% | %Tol = {before.pctTol.toFixed(2)}% | ndc = {before.ndc.toFixed(2)}
+            {uiT('ก่อนแก้')}: %GRR (SV) = {before.pctSv.toFixed(2)}% | %Tol = {before.pctTol.toFixed(2)}% | ndc = {Math.floor(before.ndc)}
           </div>
           {after && (
             <div className={`mt-1 font-bold ${after.pctTol <= 10 && after.ndc >= 5 ? 'text-emerald-700' : 'text-rose-700'}`}>
-              {uiT('หลังแก้')}: %GRR (SV) = {after.pctSv.toFixed(2)}% | %Tol = {after.pctTol.toFixed(2)}% | ndc = {after.ndc.toFixed(2)}
+              {uiT('หลังแก้')}: %GRR (SV) = {after.pctSv.toFixed(2)}% | %Tol = {after.pctTol.toFixed(2)}% | ndc = {Math.floor(after.ndc)}
               {after.pctTol <= 10 && after.ndc >= 5 ? ` — ${uiT('%Tol ≤ 10% และ ndc ≥ 5')}` : ''}
             </div>
           )}
