@@ -219,7 +219,7 @@ $$\text{CL}_{R} = \bar{R}, \quad \text{UCL}_{R} = D_4\bar{R}, \quad \text{LCL}_{
 ## M5L4-S08 — Workshop Solution: Phase I vs Revised Limits & Diagnosis
 `<Asset id="AST-M5-018" />`
 - **Trial Control Limits (`All 25 Subgroups`):**
-  - $\bar{X}$ Chart: `CL = 25.0067 mm`, `UCL = 25.0226 mm`, `LCL = 24.9907 mm` | $R$ Chart: `CL_R = 0.0276 mm`, `UCL_R = 0.0584 mm`
+  - $\bar{X}$ Chart: `CL = 25.0067 mm`, `UCL = 25.0226 mm`, `LCL = 24.9907 mm` | $R$ Chart: `CL_R = 0.02764 mm`, `UCL_R = 0.0584 mm`
 - **สัญญาณ Special Cause ที่จับได้ (ทั้งที่ชิ้นงานเดี่ยวสูงสุด `25.068 mm` ยังไม่หลุด Spec ช่วง `LSL = 24.920` ถึง `USL = 25.080`!):**
   1. **`SG-11` (`18:00`):** `X̄ = 25.0350 > UCL_X` และ `R = 0.0720 > UCL_R` → **WE Rule 1** ทั้งกราฟ $\bar{X}$ และ $R$ (เช่น มีดกลึงบิ่น/จับยึดหลวม)
   2. **`SG-18` – `SG-25` (`01:00`–`08:00`):** ค่าเฉลี่ยอยู่เหนือ `CL` ต่อเนื่อง → **กฎ 7 จุด (AIAG)** ส่งสัญญาณแรกที่ **`SG-24`** (กฎ 8 จุดของ ISQC ที่ `SG-25`) และ **Rule 2 (2 ใน 3 `> +2σ`)** กับ **Rule 3 (4 ใน 5 `> +1σ`)** ส่งสัญญาณที่ **`SG-24` และ `SG-25`** ทั้งที่ไม่มีจุดใดหลุด `UCL_X` เลย!

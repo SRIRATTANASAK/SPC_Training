@@ -36,11 +36,11 @@ const DIAGNOSTIC_QUESTIONS = [
     options: [
       'A) 0.0220 mm (เท่าเดิม)',
       'B) 0.0220 / 5 = 0.0044 mm',
-      'C) 0.0220 / √5 = 0.0099 mm',
+      'C) 0.022035 / √5 = 0.0099 mm',
       'D) 0.0220 × √5 = 0.0492 mm',
     ],
     correct: 2,
-    exp: 'ตามกฎ CLT: σ_x̄ = s / √n = 0.0220 / √5 ≈ 0.0099 mm',
+    exp: 'ตามกฎ CLT: σ_x̄ = s / √n = 0.022035 / √5 ≈ 0.0099 mm',
   },
   {
     q: 'Q4: จากข้อมูลทั้งหมด 50 ชิ้น หากวัดในมุม Attribute จะได้ค่าประมาณ Binomial Fail Rate (p̂) และ Poisson Defect Rate (λ̂) เท่าใด?',

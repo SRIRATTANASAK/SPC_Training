@@ -1411,7 +1411,7 @@
       "lessonId": "M3-L4",
       "lessonTitle": "Practical Tests & Machine A vs B Workshop",
       "title": "1-Sample T-Test",
-      "markdown": "$$t = \\frac{\\bar{x} - \\mu_0}{s / \\sqrt{n}}, \\qquad df = n - 1$$\n\n- **ใช้เมื่อไร:** เทียบค่าเฉลี่ยของ **1 กระบวนการ** กับ **Target / Standard ($\\mu_0$)**\n- **ตัวอย่างหน้างาน (`MC-A` จาก Workshop):** เป้าหมาย `120.0 N`, วัด 20 ชิ้นได้ $\\bar{x} = 119.50\\text{ N}, s = 1.581\\text{ N}$\n  - $t = \\frac{119.50 - 120.00}{1.581 / \\sqrt{20}} = -1.415$ (`p = 0.173 >= 0.05`) → **Fail to Reject $H_0$** (ค่าเฉลี่ยยังไม่ต่างจากเป้า 120 N อย่างมีนัยสำคัญ)\n  - เขตปฏิเสธ: $|t| > 2.093$ (`df = 19`, $\\alpha = 0.05$ สองด้าน) ค่า $t = -1.415$ ไม่อยู่ในเขตนี้ จึงไม่ปฏิเสธ $H_0$",
+      "markdown": "$$t = \\frac{\\bar{x} - \\mu_0}{s / \\sqrt{n}}, \\qquad df = n - 1$$\n\n- **ใช้เมื่อไร:** เทียบค่าเฉลี่ยของ **1 กระบวนการ** กับ **Target / Standard ($\\mu_0$)**\n- **ตัวอย่างหน้างาน (`MC-A` จาก Workshop):** เป้าหมาย `120.0 N`, วัด 20 ชิ้นได้ $\\bar{x} = 119.50\\text{ N}, s = 1.5808\\text{ N}$\n  - $t = \\frac{119.50 - 120.00}{1.5808 / \\sqrt{20}} = -1.415$ (`p = 0.173 >= 0.05`) → **Fail to Reject $H_0$** (ค่าเฉลี่ยยังไม่ต่างจากเป้า 120 N อย่างมีนัยสำคัญ)\n  - เขตปฏิเสธ: $|t| > 2.093$ (`df = 19`, $\\alpha = 0.05$ สองด้าน) ค่า $t = -1.415$ ไม่อยู่ในเขตนี้ จึงไม่ปฏิเสธ $H_0$",
       "interactiveIds": [],
       "assetIds": [
         "AST-M3-014"
@@ -1496,7 +1496,7 @@
           "enReference": "The t value is minus 1.415 and p is 0.173, above 0.05, so there is not enough evidence that machine A differs from the target."
         }
       ],
-      "markdownEn": "$$t = \\frac{\\bar{x} - \\mu_0}{s / \\sqrt{n}}, \\qquad df = n - 1$$\n\n- **When to use:** Compare the mean of **1 process** against a **Target / Standard ($\\mu_0$)**.\n- **Shop-floor example (`MC-A` from Workshop):** Target `120.0 N`, 20 parts measured give $\\bar{x} = 119.50\\text{ N}, s = 1.581\\text{ N}$\n  - $t = \\frac{119.50 - 120.00}{1.581 / \\sqrt{20}} = -1.415$ (`p = 0.173 >= 0.05`) → **Fail to Reject $H_0$** (the mean is not significantly different from the 120 N target).\n  - Rejection region: $|t| > 2.093$ (`df = 19`, $\\alpha = 0.05$ two-sided). The calculated $t = -1.415$ is inside the acceptance range, so we do not reject $H_0$."
+      "markdownEn": "$$t = \\frac{\\bar{x} - \\mu_0}{s / \\sqrt{n}}, \\qquad df = n - 1$$\n\n- **When to use:** Compare the mean of **1 process** against a **Target / Standard ($\\mu_0$)**.\n- **Shop-floor example (`MC-A` from Workshop):** Target `120.0 N`, 20 parts measured give $\\bar{x} = 119.50\\text{ N}, s = 1.5808\\text{ N}$\n  - $t = \\frac{119.50 - 120.00}{1.5808 / \\sqrt{20}} = -1.415$ (`p = 0.173 >= 0.05`) → **Fail to Reject $H_0$** (the mean is not significantly different from the 120 N target).\n  - Rejection region: $|t| > 2.093$ (`df = 19`, $\\alpha = 0.05$ two-sided). The calculated $t = -1.415$ is inside the acceptance range, so we do not reject $H_0$."
     },
     {
       "index": 22,

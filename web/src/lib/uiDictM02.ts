@@ -181,7 +181,7 @@ export const UI_DICT_M02: Record<string, string> = {
   'Q3: เมื่อแยก SG-09 ออก (Baseline n=45) ได้ SD รายชิ้น = 0.0220 mm ตามกฎ CLT ค่า Standard Error (σ_x̄) ของ Subgroup ละ n = 5 ชิ้นจะเท่ากับเท่าใด?':
     'Q3: After excluding SG-09 (Baseline n=45), individual SD = 0.0220 mm. By CLT, what is the Standard Error (σ_x̄) for subgroups of n = 5?',
   'A) 0.0220 mm (เท่าเดิม)': 'A) 0.0220 mm (unchanged)',
-  'ตามกฎ CLT: σ_x̄ = s / √n = 0.0220 / √5 ≈ 0.0099 mm': 'By CLT: σ_x̄ = s / √n = 0.0220 / √5 ≈ 0.0099 mm',
+  'ตามกฎ CLT: σ_x̄ = s / √n = 0.022035 / √5 ≈ 0.0099 mm': 'By CLT: σ_x̄ = s / √n = 0.022035 / √5 ≈ 0.0099 mm',
   'Q4: จากข้อมูลทั้งหมด 50 ชิ้น หากวัดในมุม Attribute จะได้ค่าประมาณ Binomial Fail Rate (p̂) และ Poisson Defect Rate (λ̂) เท่าใด?':
     'Q4: Across all 50 parts, what are the estimated Binomial Fail Rate (p̂) and Poisson Defect Rate (λ̂)?',
   'มีชิ้นงาน Visual Fail 4 ชิ้นจาก 50 ชิ้น (p̂ = 8.0%) และรวมจำนวนรอยตำหนิทั้งหมด 9 จุดจาก 50 ชิ้น (λ̂ = 0.18 defects/part)':

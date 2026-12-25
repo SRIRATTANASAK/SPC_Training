@@ -21,5 +21,6 @@ export function plainTitle(title: string): string {
     .replace(/\\alpha/g, 'α')
     .replace(/\\beta/g, 'β')
     .replace(/\\sigma/g, 'σ')
-    .replace(/[$\\{}]/g, '');
+    .replace(/[$\\{}]/g, '')
+    .replace(/`/g, '');
 }

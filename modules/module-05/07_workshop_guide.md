@@ -17,11 +17,11 @@
 | ค่าที่คำนวณ | สูตร | ผลลัพธ์จริงจาก CSV |
 |---|---|---|
 | **Grand Mean ($\text{CL}_{\bar{X}} = \bar{\bar{x}}$)** | $\sum \bar{X}_i / 25$ | **`25.0067 mm`** |
-| **Average Range ($\text{CL}_R = \bar{R}$)** | $\sum R_i / 25$ | **`0.0276 mm`** |
-| **Upper Control Limit ($\text{UCL}_{\bar{X}}$)** | $\bar{\bar{x}} + A_2\bar{R} = 25.0067 + 0.577(0.0276)$ | **`25.0226 mm`** |
-| **Lower Control Limit ($\text{LCL}_{\bar{X}}$)** | $\bar{\bar{x}} - A_2\bar{R} = 25.0067 - 0.577(0.0276)$ | **`24.9907 mm`** |
+| **Average Range ($\text{CL}_R = \bar{R}$)** | $\sum R_i / 25$ | **`0.02764 mm`** |
+| **Upper Control Limit ($\text{UCL}_{\bar{X}}$)** | $\bar{\bar{x}} + A_2\bar{R} = 25.0067 + 0.577(0.02764)$ | **`25.0226 mm`** |
+| **Lower Control Limit ($\text{LCL}_{\bar{X}}$)** | $\bar{\bar{x}} - A_2\bar{R} = 25.0067 - 0.577(0.02764)$ | **`24.9907 mm`** |
 | **$1\sigma_{\bar{X}}$ Zone Width** | $(\text{UCL}_{\bar{X}} - \text{CL}_{\bar{X}})/3$ | **`0.0053 mm`** (`+2σ = 25.0173 mm`) |
-| **Upper Control Limit ($\text{UCL}_R$)** | $D_4\bar{R} = 2.114(0.0276)$ | **`0.0584 mm`** (`LCL_R = 0.0000`) |
+| **Upper Control Limit ($\text{UCL}_R$)** | $D_4\bar{R} = 2.114(0.02764)$ | **`0.0584 mm`** (`LCL_R = 0.0000`) |
 
 - **สถิติชิ้นงานรายชิ้นทั้งหมด 125 ชิ้น:** ต่ำสุด `24.960 mm` — สูงสุด `25.068 mm` → **ยังไม่มีแม้แต่ชิ้นเดียวที่หลุด Spec (`24.920 – 25.080 mm`)!**
 

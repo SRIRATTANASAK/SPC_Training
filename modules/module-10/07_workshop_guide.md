@@ -11,7 +11,7 @@
 
 ## Case 2: Assembly Process (`I-MR` Torque)
 - **ไฟล์ข้อมูล:** [data/case2_assembly_imr_torque.csv](data/case2_assembly_imr_torque.csv) (`25.0 ± 3.0 Nm`, `25` จุด)
-- **Baseline (`PT-01..20`):** $\bar{I} = 25.01\text{ Nm}$, $\overline{MR} = 0.305$, **`UCL_I = 25.82`**, **`LCL_I = 24.19`**, **`UCL_MR = 1.00`**
+- **Baseline (`PT-01..20`):** $\bar{I} = 25.005 \approx 25.01\text{ Nm}$, $\overline{MR} = 0.3053$, **`UCL_I = 25.82`**, **`LCL_I = 24.19`**, **`UCL_MR = 1.00`**
 - **OOC & Action:** `PT-21..25` ร่วงเหลือ `22.4–22.8 Nm` ต่ำกว่า `LCL_I` (แต่ยังไม่หลุด `LSL = 22.0`!) → เปลี่ยน **Clutch ปืนขันสกรู** + เปิด **PLC Auto-Interlock** ที่ `LCL_I` (Containment เหลือ `1` ชิ้น)
 
 ## Case 3: Defect Monitoring (`p` & `u` Chart)

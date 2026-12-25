@@ -95,7 +95,7 @@
   - Dual Stacked `X̄` (with Zone A/B/C lines) and `R` Chart (`SG-01..25`)
   - Toggle button: `"Show Trial Limits (25 SG)"` vs `"Show Revised Baseline (16 Stable SG)"` + optional `"Overlay Spec Walls (24.92–25.08)"`
 - **4 Diagnostic Questions (Passing `>= 3/4`):**
-  1. **Q1:** จากข้อมูล Trial Limits ทั้ง 25 Subgroups (`X̄̄ = 25.0067 mm, R̄ = 0.0276 mm, A2 = 0.577, D4 = 2.114`) ค่า **`UCL_X`** และ **`UCL_R`** คือข้อใด?
+  1. **Q1:** จากข้อมูล Trial Limits ทั้ง 25 Subgroups (`X̄̄ = 25.0067 mm, R̄ = 0.02764 mm, A2 = 0.577, D4 = 2.114`) ค่า **`UCL_X`** และ **`UCL_R`** คือข้อใด?
      - `A)` `UCL_X = 25.0800 mm`, `UCL_R = 0.0800 mm`
      - `B)` **`UCL_X = 25.0226 mm`, `UCL_R = 0.0584 mm`** ✅
      - `C)` `UCL_X = 25.0181 mm`, `UCL_R = 0.0616 mm`

@@ -219,7 +219,7 @@
       "lessonId": "M10-L2",
       "lessonTitle": "Case 2 — Assembly Process (I-MR Torque Monitoring)",
       "title": "Case 2 Analysis: Detecting Sudden Clutch Slippage",
-      "markdown": "- **Phase I Baseline (`PT-01..20`):**\n  - $\\bar{I} = 25.01\\text{ Nm}$, $\\overline{MR} = 0.305\\text{ Nm}$\n  - `UCL_I` $= 25.01 + 2.660(0.305) = \\mathbf{25.82\\text{ Nm}}$ | `LCL_I` $= 25.01 - 2.660(0.305) = \\mathbf{24.19\\text{ Nm}}$\n  - `UCL_MR` $= 3.267(0.305) = \\mathbf{1.00\\text{ Nm}}$\n- **สัญญาณ OOC (`PT-21..25`):** ค่าแรงบิดตกลงมาอยู่ที่ **`22.4 – 22.8 Nm` ต่ำกว่า `LCL_I (24.19)`** ถึง `5` จุดติด! (และ `MR` ตรงรอยต่อ `PT-21` พุ่งเป็น `2.30 > 1.00`)",
+      "markdown": "- **Phase I Baseline (`PT-01..20`):**\n  - $\\bar{I} = 25.005 \\approx 25.01\\text{ Nm}$, $\\overline{MR} = 0.3053\\text{ Nm}$\n  - `UCL_I` $= 25.005 + 2.660(0.3053) = \\mathbf{25.82\\text{ Nm}}$ | `LCL_I` $= 25.005 - 2.660(0.3053) = \\mathbf{24.19\\text{ Nm}}$\n  - `UCL_MR` $= 3.267(0.3053) = \\mathbf{1.00\\text{ Nm}}$\n- **สัญญาณ OOC (`PT-21..25`):** ค่าแรงบิดตกลงมาอยู่ที่ **`22.4 – 22.8 Nm` ต่ำกว่า `LCL_I (24.19)`** ถึง `5` จุดติด! (และ `MR` ตรงรอยต่อ `PT-21` พุ่งเป็น `2.30 > 1.00`)",
       "interactiveIds": [],
       "assetIds": [
         "AST-M10-006"
@@ -234,7 +234,7 @@
       },
       "prevScreenId": "M10L2-S01",
       "nextScreenId": "M10L2-S03",
-      "markdownEn": "- **Phase I Baseline (`PT-01..20`):**\n  - $\\bar{I} = 25.01\\text{ Nm}$, $\\overline{MR} = 0.305\\text{ Nm}$\n  - `UCL_I` $= 25.01 + 2.660(0.305) = \\mathbf{25.82\\text{ Nm}}$ | `LCL_I` $= 25.01 - 2.660(0.305) = \\mathbf{24.19\\text{ Nm}}$\n  - `UCL_MR` $= 3.267(0.305) = \\mathbf{1.00\\text{ Nm}}$\n- **OOC Signal (`PT-21..25`):** Torque drops to **`22.4 – 22.8 Nm`, below `LCL_I (24.19)`** for `5` consecutive points! (And `MR` at the transition `PT-21` spikes to `2.30 > 1.00`)"
+      "markdownEn": "- **Phase I Baseline (`PT-01..20`):**\n  - $\\bar{I} = 25.005 \\approx 25.01\\text{ Nm}$, $\\overline{MR} = 0.3053\\text{ Nm}$\n  - `UCL_I` $= 25.005 + 2.660(0.3053) = \\mathbf{25.82\\text{ Nm}}$ | `LCL_I` $= 25.005 - 2.660(0.3053) = \\mathbf{24.19\\text{ Nm}}$\n  - `UCL_MR` $= 3.267(0.3053) = \\mathbf{1.00\\text{ Nm}}$\n- **OOC Signal (`PT-21..25`):** Torque drops to **`22.4 – 22.8 Nm`, below `LCL_I (24.19)`** for `5` consecutive points! (And `MR` at the transition `PT-21` spikes to `2.30 > 1.00`)"
     },
     {
       "index": 9,

@@ -51,9 +51,9 @@
 ## M10L2-S02 — Case 2 Analysis: Detecting Sudden Clutch Slippage
 `<Asset id="AST-M10-006" />`
 - **Phase I Baseline (`PT-01..20`):**
-  - $\bar{I} = 25.01\text{ Nm}$, $\overline{MR} = 0.305\text{ Nm}$
-  - `UCL_I` $= 25.01 + 2.660(0.305) = \mathbf{25.82\text{ Nm}}$ | `LCL_I` $= 25.01 - 2.660(0.305) = \mathbf{24.19\text{ Nm}}$
-  - `UCL_MR` $= 3.267(0.305) = \mathbf{1.00\text{ Nm}}$
+  - $\bar{I} = 25.005 \approx 25.01\text{ Nm}$, $\overline{MR} = 0.3053\text{ Nm}$
+  - `UCL_I` $= 25.005 + 2.660(0.3053) = \mathbf{25.82\text{ Nm}}$ | `LCL_I` $= 25.005 - 2.660(0.3053) = \mathbf{24.19\text{ Nm}}$
+  - `UCL_MR` $= 3.267(0.3053) = \mathbf{1.00\text{ Nm}}$
 - **สัญญาณ OOC (`PT-21..25`):** ค่าแรงบิดตกลงมาอยู่ที่ **`22.4 – 22.8 Nm` ต่ำกว่า `LCL_I (24.19)`** ถึง `5` จุดติด! (และ `MR` ตรงรอยต่อ `PT-21` พุ่งเป็น `2.30 > 1.00`)
 
 ## M10L2-S03 — Case 2 Root Cause & PLC Interlock Solution
