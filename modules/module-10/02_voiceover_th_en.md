@@ -152,11 +152,11 @@
 
 ### AUD-M10L4-S02 (35 sec) — Checking the 3 Prerequisite Gates
 - **Display Script (TH):**  
-  ก่อนคำนวณ `Cpk(AIAG)` ส่งลูกค้า ต้องผ่าน 3 ด่านบังคับก่อน หนึ่ง MSA `< 10%` ตามรายงาน MSA แยก สอง Stability ต้อง `0` OOC ซึ่งผ่านแล้ว และสาม ข้อมูลต้องแจกแจงใกล้ปกติ ซึ่งดูจากความเบ้และความโด่งแล้วใกล้เคียง แต่ยังไม่ได้ทดสอบ Normality อย่างเป็นทางการ
+  ก่อนคำนวณ `Cpk(AIAG)` ส่งลูกค้า ต้องผ่าน 3 ด่านบังคับก่อน หนึ่ง MSA ต้องมี `%GRR` ไม่เกิน `10%` และ `ndc` ไม่น้อยกว่า `5` ซึ่งผ่านตามรายงาน MSA แยก สอง Stability ต้อง `0` OOC ซึ่งผ่านแล้ว และสาม ข้อมูลต้องแจกแจงใกล้ปกติ ซึ่งดูจากความเบ้และความโด่งแล้วใกล้เคียง แต่ยังไม่ได้ทดสอบ Normality อย่างเป็นทางการ
 - **TTS Clean Script (TH):**  
-  ก่อนคำนวณ ซีพีเค ส่งลูกค้า ต้องผ่าน สาม ด่านบังคับก่อน หนึ่ง เอ็มเอสเอ น้อยกว่า สิบ เปอร์เซ็นต์ ตามรายงาน เอ็มเอสเอ แยก สอง สเตบิลิตี้ ต้อง ศูนย์ โอโอซี ซึ่งผ่านแล้ว และสาม ข้อมูลต้องแจกแจงใกล้ปะกะติ ซึ่งดูจากความเบ้และความโด่งแล้วใกล้เคียง แต่ยังไม่ได้ทดสอบ นอร์มอลลิตี้ อย่างเป็นทางการ
+  ก่อนคำนวณ ซีพีเค เอไอเอจี ส่งลูกค้า ต้องผ่าน สาม ด่านบังคับก่อน หนึ่ง เอ็มเอสเอ ต้องมี เปอร์เซ็นต์ จีอาร์อาร์ ไม่เกิน สิบ เปอร์เซ็นต์ และ เอ็นดีซี ไม่น้อยกว่า ห้า ซึ่งผ่านตามรายงาน เอ็มเอสเอ แยก สอง สเตบิลิตี้ ต้อง ศูนย์ โอโอซี ซึ่งผ่านแล้ว และสาม ข้อมูลต้องแจกแจงใกล้ปะกะติ ซึ่งดูจากความเบ้และความโด่งแล้วใกล้เคียง แต่ยังไม่ได้ทดสอบ นอร์มอลลิตี้ อย่างเป็นทางการ
 - **EN Reference:**  
-  Before calculating Cpk(AIAG) for the customer, pass three mandatory gates first. One, MSA under ten percent, per the separate MSA report. Two, stability with zero out-of-control points, which has passed. And three, the data must be close to normal, which looks close judging from skewness and kurtosis, though no formal normality test has been run.
+  Before calculating Cpk(AIAG) for the customer, pass three mandatory gates first. One, MSA: percent GRR of ten percent or less and ndc of at least five, which passed per the separate MSA report. Two, stability with zero out-of-control points, which has passed. And three, the data must be close to normal, which looks close judging from skewness and kurtosis, though no formal normality test has been run.
 
 ### AUD-M10L4-S03 (35 sec) — Case 4 Calculation & Release Decision
 - **Display Script (TH):**  
