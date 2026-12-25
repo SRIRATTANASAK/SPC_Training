@@ -68,19 +68,19 @@
 
 ### AUD-M9L2-S03 (45 sec) — Key Formulas: `%GRR`, `%Tolerance` & `ndc`
 - **Display Script (TH):**  
-  ตัวชี้วัดสำคัญมี 3 ตัว [ANIM: grr_formulas] หนึ่ง **`%GRR` เทียบ Study Variation** ใช้ดูว่าเกจดีพอสำหรับ **ทำ SPC** หรือไม่ สอง **`%Tolerance`** ใช้ดูว่าเกจดีพอสำหรับ **คัด Spec** หรือไม่ และสาม **`ndc`** คือจำนวนกลุ่มข้อมูลที่เครื่องวัดแยกแยะได้
+  ตัวชี้วัดสำคัญมี 3 ตัว [ANIM: grr_formulas] หนึ่ง **`%GRR` เทียบ Study Variation** ใช้ดูว่าเกจดีพอสำหรับ **ทำ SPC** หรือไม่ สอง **`%Tolerance`** ใช้ดูว่าเกจดีพอสำหรับ **คัด Spec** หรือไม่ และสาม **`ndc`** คือจำนวนกลุ่มข้อมูลที่เครื่องวัดแยกแยะได้ ซึ่งต้องไม่น้อยกว่า 5 ถ้ามีทั้ง **`%Tolerance`** และ **`%GRR` เทียบ Study Variation** โรงงานยึด **`%Tolerance`** ตัดสิน
 - **TTS Clean Script (TH):**  
-  ตัวชี้วัดสำคัญมี สาม ตัว หนึ่ง เปอร์เซ็นต์ จีอาร์อาร์ เทียบ สตัดดี้ แวริเอชั่น ใช้ดูว่าเกจดีพอสำหรับ ทำ เอสพีซี หรือไม่ สอง เปอร์เซ็นต์ ทอเลอแรนซ์ ใช้ดูว่าเกจดีพอสำหรับ คัด สเปก หรือไม่ และสาม เอ็นดีซี คือจำนวนกลุ่มข้อมูลที่เครื่องวัดแยกแยะได้
+  ตัวชี้วัดสำคัญมี สาม ตัว หนึ่ง เปอร์เซ็นต์ จีอาร์อาร์ เทียบ สตัดดี้ แวริเอชั่น ใช้ดูว่าเกจดีพอสำหรับ ทำ เอสพีซี หรือไม่ สอง เปอร์เซ็นต์ ทอเลอแรนซ์ ใช้ดูว่าเกจดีพอสำหรับ คัด สเปก หรือไม่ และสาม เอ็นดีซี คือจำนวนกลุ่มข้อมูลที่เครื่องวัดแยกแยะได้ ซึ่งต้องไม่น้อยกว่า ห้า ถ้ามีทั้ง เปอร์เซ็นต์ ทอเลอแรนซ์ และ เปอร์เซ็นต์ จีอาร์อาร์ เทียบ สตัดดี้ แวริเอชั่น โรงงานยึด เปอร์เซ็นต์ ทอเลอแรนซ์ ตัดสิน
 - **EN Reference:**  
-  Evaluate three key metrics: percent GRR of Study Variation for SPC suitability, percent Tolerance for part acceptance, and ndc for distinct category resolution.
+  Evaluate three key metrics: percent GRR of Study Variation for SPC suitability, percent Tolerance for part acceptance, and ndc for distinct category resolution, which must be at least five. When both percent Tolerance and percent GRR of Study Variation are available, the plant uses percent Tolerance to decide.
 
 ### AUD-M9L2-S04 (40 sec) — AIAG Acceptance Criteria
 - **Display Script (TH):**  
-  เกณฑ์ตัดสินของ **AIAG** จำง่ายมาก [ANIM: aiag_criteria] **`< 10%`** ผ่านสมบูรณ์, **`10% ถึง 30%`** ยอมรับแบบมีเงื่อนไข, แต่ถ้า **`> 30%`** ตกทันทีห้ามใช้! [PAUSE-1] และสำหรับงาน SPC ค่า **`ndc` ต้องมากกว่าหรือเท่ากับ `5`** เสมอ
+  เกณฑ์ตัดสินระบบวัดจำง่ายมาก [ANIM: aiag_criteria] ไม่เกิน **`10%`** ผ่าน, มากกว่า **`10%` ถึง `30%`** ใช้ได้แต่ต้องระวังและให้ Management ทวนสอบ, มากกว่า **`30%`** ห้ามใช้ ให้ติดป้ายและนำออกจากไลน์ [PAUSE-1] และ **`ndc`** ต้องมากกว่าหรือเท่ากับ **`5`** ต้องผ่านทั้งสองเกณฑ์ ผ่านตัวใดตัวหนึ่งไม่ได้
 - **TTS Clean Script (TH):**  
-  เกณฑ์ตัดสินของ เอไอเอจี จำง่ายมาก น้อยกว่า สิบ เปอร์เซ็นต์ ผ่านสมบูรณ์, สิบ ถึง สามสิบ เปอร์เซ็นต์ ยอมรับแบบมีเงื่อนไข, แต่ถ้า มากกว่า สามสิบ เปอร์เซ็นต์ ตกทันทีห้ามใช้, และสำหรับงาน เอสพีซี ค่า เอ็นดีซี ต้องมากกว่าหรือเท่ากับ ห้า เสมอ
+  เกณฑ์ตัดสินระบบวัดจำง่ายมาก ไม่เกิน สิบ เปอร์เซ็นต์ ผ่าน, มากกว่า สิบ เปอร์เซ็นต์ ถึง สามสิบ เปอร์เซ็นต์ ใช้ได้แต่ต้องระวังและให้ แมเนจเมนต์ ทวนสอบ, มากกว่า สามสิบ เปอร์เซ็นต์ ห้ามใช้ ให้ติดป้ายและนำออกจากไลน์ และ เอ็นดีซี ต้องมากกว่าหรือเท่ากับ ห้า ต้องผ่านทั้งสองเกณฑ์ ผ่านตัวใดตัวหนึ่งไม่ได้
 - **EN Reference:**  
-  AIAG acceptance rules are clear: under ten percent is acceptable, ten to thirty percent is marginal, over thirty percent is unacceptable and must not be used, and for SPC, ndc must always be at least five.
+  The measurement system criteria are easy to remember: ten percent or less passes; over ten percent up to thirty percent is usable with caution and requires Management verification; over thirty percent must not be used, so tag it out and remove it from the line; and ndc must be five or more. Both criteria must pass. Passing only one of them is not acceptable.
 
 ### AUD-M9L2-S05 (35 sec) — Diagnosing `EV > AV` vs `AV > EV`
 - **Display Script (TH):**  
