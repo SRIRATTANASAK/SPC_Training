@@ -20,7 +20,7 @@
 `<Asset id="AST-M7-002" />`
 - **ขั้นตอนวางระบบ SPC ลงสายการผลิตใหม่ตามแนวทาง AIAG / IATF 16949:**
   1. **Phase 1 — Identify CTQ:** คัดเฉพาะขนาด/ลักษณะสำคัญจาก **Customer Drawing, Special Characteristics (CC/SC), และ PFMEA** (ห้ามทำ SPC ทุกจุดบน Drawing จน Operator วัดไม่ทัน!)
-  2. **Phase 2 — Select Process & Check Readiness:** ตรวจสอบว่าเครื่องมือวัดผ่าน **MSA / Gage R&R (`%GRR < 10%` — เตรียมเจาะลึกใน Module 9)** และเลือกชนิด Control Chart ที่ถูกต้องจาก Module 6
+  2. **Phase 2 — Select Process & Check Readiness:** ตรวจสอบว่าเครื่องมือวัดผ่าน **MSA / Gage R&R** (`%GRR ≤ 10%` ใช้ได้ · `> 10% – 30%` ใช้ได้แต่ต้องระวังและให้ Management ทวนสอบ · `> 30%` ห้ามใช้ · และ `ndc` ต้อง `>= 5` — เตรียมเจาะลึกใน Module 9) และเลือกชนิด Control Chart ที่ถูกต้องจาก Module 6
   3. **Phase 3 — Data Collection & Sampling Plan:** ออกแบบ **Rational Subgroup** (วิธีหยิบชิ้นงานให้ Within-subgroup เล็กที่สุด) + ความถี่ (`Frequency`) ตามความเร็วสายพานและโอกาสไหลของเครื่อง
   4. **Phase 4 — Control Rules, Reaction & Sustain:** กำหนด **Mandatory + Optional SPC Rules**, ผูก **Reaction Plan / Escalation**, บรรจุลง **Control Plan**, และตรวจติดตามด้วย **LPA**
 

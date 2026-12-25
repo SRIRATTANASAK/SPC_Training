@@ -83,7 +83,7 @@
       "lessonId": "M10-L1",
       "lessonTitle": "Case 1 — Machining Process (X̄-R Chart + Cp / Cpk(AIAG))",
       "title": "Case 1 Brief: CNC Shaft Turning (`30.000 ± 0.050 mm`)",
-      "markdown": "- **โจทย์โรงงาน:** สายการกลึงเพลา CNC (`Shaft OD`) — Spec **`30.000 ± 0.050 mm`** (`LSL = 29.950`, `USL = 30.050`)\n- **ความพร้อม MSA:** ผ่าน Gage R&R ด้วยไมโครมิเตอร์ `0.001 mm` (`%GRR = 6.5% < 10%`, `ndc = 18`) *(ข้อกำหนดสมมติของโจทย์ — ไม่มีไฟล์ผล MSA ของ Case 1 ในชุดข้อมูล)*\n- **แผนสุ่มตัวอย่าง:** เก็บ `n = 5` ชิ้นต่อเนื่องทุก 30 นาที (`20 Subgroups = 100 ชิ้น`) → ใช้ **`X̄-R` Chart** ([data/case1_machining_xbar_r.csv](../../data/case1_machining_xbar_r.csv))",
+      "markdown": "- **โจทย์โรงงาน:** สายการกลึงเพลา CNC (`Shaft OD`) — Spec **`30.000 ± 0.050 mm`** (`LSL = 29.950`, `USL = 30.050`)\n- **ความพร้อม MSA:** ผ่าน Gage R&R ด้วยไมโครมิเตอร์ `0.001 mm` (`%GRR = 6.5% ≤ 10%`, `ndc = 18`) *(ข้อกำหนดสมมติของโจทย์ — ไม่มีไฟล์ผล MSA ของ Case 1 ในชุดข้อมูล)*\n- **แผนสุ่มตัวอย่าง:** เก็บ `n = 5` ชิ้นต่อเนื่องทุก 30 นาที (`20 Subgroups = 100 ชิ้น`) → ใช้ **`X̄-R` Chart** ([data/case1_machining_xbar_r.csv](../../data/case1_machining_xbar_r.csv))",
       "interactiveIds": [],
       "assetIds": [
         "AST-M10-002"
@@ -98,7 +98,7 @@
       },
       "prevScreenId": "M10L1-S01",
       "nextScreenId": "M10L1-S03",
-      "markdownEn": "- **Factory Brief:** CNC shaft turning line (`Shaft OD`) — Spec **`30.000 ± 0.050 mm`** (`LSL = 29.950`, `USL = 30.050`)\n- **MSA Readiness:** Passed Gage R&R with a `0.001 mm` micrometer (`%GRR = 6.5% < 10%`, `ndc = 18`) *(illustrative problem spec — no Case 1 MSA report file in the dataset)*\n- **Sampling Plan:** Collect `n = 5` consecutive parts every 30 minutes (`20 Subgroups = 100 parts`) → use **`X̄-R` Chart** ([data/case1_machining_xbar_r.csv](../../data/case1_machining_xbar_r.csv))"
+      "markdownEn": "- **Factory Brief:** CNC shaft turning line (`Shaft OD`) — Spec **`30.000 ± 0.050 mm`** (`LSL = 29.950`, `USL = 30.050`)\n- **MSA Readiness:** Passed Gage R&R with a `0.001 mm` micrometer (`%GRR = 6.5% ≤ 10%`, `ndc = 18`) *(illustrative problem spec — no Case 1 MSA report file in the dataset)*\n- **Sampling Plan:** Collect `n = 5` consecutive parts every 30 minutes (`20 Subgroups = 100 parts`) → use **`X̄-R` Chart** ([data/case1_machining_xbar_r.csv](../../data/case1_machining_xbar_r.csv))"
     },
     {
       "index": 3,
@@ -445,7 +445,7 @@
       "lessonId": "M10-L4",
       "lessonTitle": "Case 4 — PPAP Process Release Study & Graduation",
       "title": "Checking the 3 Prerequisite Gates Before Releasing `Cpk(AIAG)`",
-      "markdown": "- ก่อนคำนวณ $C_{pk(AIAG)}$ และตัดสินผล ต้องผ่าน **3 ด่านบังคับ**:\n  1. **MSA Gate:** `%GRR < 10%` (ผ่านตามรายงาน MSA แยก — ไม่มีไฟล์ผล MSA ในชุดข้อมูลของ Case 4)\n  2. **Stability Gate:** พล็อต `X̄-R` Chart ทั้ง `20` กลุ่มต้อง **`0` OOC** (ผ่าน!)\n  3. **Normality Gate:** ข้อมูล `100` ชิ้นแจกแจงใกล้ปกติ (Skew ≈ −0.13, Kurtosis ≈ 0.25) — *ยังไม่มีการทดสอบ normality ในชุดข้อมูล*",
+      "markdown": "- ก่อนคำนวณ $C_{pk(AIAG)}$ และตัดสินผล ต้องผ่าน **3 ด่านบังคับ**:\n  1. **MSA Gate:** `%GRR ≤ 10%` และ `ndc >= 5` (ผ่านตามรายงาน MSA แยก — ไม่มีไฟล์ผล MSA ในชุดข้อมูลของ Case 4)\n  2. **Stability Gate:** พล็อต `X̄-R` Chart ทั้ง `20` กลุ่มต้อง **`0` OOC** (ผ่าน!)\n  3. **Normality Gate:** ข้อมูล `100` ชิ้นแจกแจงใกล้ปกติ (Skew ≈ −0.13, Kurtosis ≈ 0.25) — *ยังไม่มีการทดสอบ normality ในชุดข้อมูล*",
       "interactiveIds": [],
       "assetIds": [
         "AST-M10-012"
@@ -460,7 +460,7 @@
       },
       "prevScreenId": "M10L4-S01",
       "nextScreenId": "M10L4-S03",
-      "markdownEn": "- Before calculating $C_{pk(AIAG)}$ and making a release decision, **3 mandatory gates** must pass:\n  1. **MSA Gate:** `%GRR < 10%` (passed per separate MSA report — no MSA report file in Case 4 dataset)\n  2. **Stability Gate:** All `20` subgroups on the `X̄-R` Chart must have **`0` OOC** (Pass!)\n  3. **Normality Gate:** The `100` parts are approximately normal (Skew ≈ −0.13, Kurtosis ≈ 0.25) — *no formal normality test included in dataset*"
+      "markdownEn": "- Before calculating $C_{pk(AIAG)}$ and making a release decision, **3 mandatory gates** must pass:\n  1. **MSA Gate:** `%GRR ≤ 10%` and `ndc >= 5` (passed per separate MSA report — no MSA report file in Case 4 dataset)\n  2. **Stability Gate:** All `20` subgroups on the `X̄-R` Chart must have **`0` OOC** (Pass!)\n  3. **Normality Gate:** The `100` parts are approximately normal (Skew ≈ −0.13, Kurtosis ≈ 0.25) — *no formal normality test included in dataset*"
     },
     {
       "index": 19,
@@ -606,7 +606,7 @@
       "bloom": "Understand",
       "difficulty": "Easy",
       "type": "MC",
-      "question": "ใน **Case 1 (CNC Shaft Turning)** เหตุใดจึงต้องตรวจสอบว่า **`%GRR = 6.5% < 10%`** ก่อนเริ่มเก็บข้อมูล `X̄-R` Chart",
+      "question": "ใน **Case 1 (CNC Shaft Turning)** เหตุใดจึงต้องตรวจสอบว่า **`%GRR = 6.5% ≤ 10%` และ `ndc >= 5`** ก่อนเริ่มเก็บข้อมูล `X̄-R` Chart",
       "choices": {
         "A": "เพื่อยืนยันว่าเครื่องกลึงมีความเร็วรอบ Spindle คงที่ตลอดกะผลิต",
         "B": "เพื่อใช้ค่าความละเอียดของไมโครมิเตอร์มากำหนดขอบสเปก Drawing ใหม่",
@@ -615,7 +615,7 @@
       },
       "correct": "C",
       "explanation": "กฎทอง MSA Before SPC จาก Module 9: ต้องมั่นใจว่าความแปรปรวนจากระบบวัดไม่ปะปนจนบิดเบือน Control Limits และค่า `Cpk(AIAG)`",
-      "questionEn": "In **Case 1 (CNC Shaft Turning)**, why must we verify **`%GRR = 6.5% < 10%`** before collecting `X̄-R` Chart data?",
+      "questionEn": "In **Case 1 (CNC Shaft Turning)**, why must we verify **`%GRR = 6.5% ≤ 10%` and `ndc >= 5`** before collecting `X̄-R` Chart data?",
       "choicesEn": {
         "A": "To confirm that the CNC lathe spindle speed stays constant across the shift",
         "B": "To use micrometer resolution to redefine the engineering drawing Spec limits",
@@ -1544,7 +1544,7 @@
       "type": "MC",
       "question": "ก่อนเชื่อถือผล `p` และ `u` Chart ที่ตรวจด้วยสายตาใน **Case 3** ควรทำ MSA แบบใด",
       "choices": {
-        "A": "Crossed `X̄-R` Gage R&R (`%GRR < 10%`) โดยใช้ชิ้นงานสุ่ม 10 ชิ้น",
+        "A": "Crossed `X̄-R` Gage R&R (`%GRR ≤ 10%`) โดยใช้ชิ้นงานสุ่ม 10 ชิ้น",
         "B": "Type 1 Gage Study (`Cg/Cgk`) โดยวัดชิ้นงานมาตรฐานซ้ำ 25 ครั้ง",
         "C": "Attribute MSA (`Kappa >= 0.75`) โดยใช้ชิ้นงาน `50` ชิ้น",
         "D": "Bias & Linearity Study โดยใช้เกจบล็อกสอบเทียบ 5 ระดับขนาด"
@@ -1553,7 +1553,7 @@
       "explanation": "การตรวจด้วยสายตาต้องทำ Attribute MSA (`Kappa >= 0.75`) โดยใช้ชิ้นงาน `50` ชิ้น (Good/Bad/Borderline) เพื่อป้องกันมาตรฐานสายตาคนตรวจไม่ตรงกัน",
       "questionEn": "Before trusting visual `p` and `u` Chart results in **Case 3**, which MSA should be performed?",
       "choicesEn": {
-        "A": "Crossed `X̄-R` Gage R&R (`%GRR < 10%`) using 10 randomly sampled parts",
+        "A": "Crossed `X̄-R` Gage R&R (`%GRR ≤ 10%`) using 10 randomly sampled parts",
         "B": "Type 1 Gage Study (`Cg/Cgk`) measuring a single master part 25 times",
         "C": "Attribute MSA (`Kappa >= 0.75`) using `50` parts (Good/Bad/Borderline)",
         "D": "Bias & Linearity Study using calibrated gage blocks across 5 reference levels"
@@ -1713,20 +1713,20 @@
       "question": "ก่อนจะคำนวณค่า **`Cpk(AIAG)`** ส่งลูกค้าใน **Case 4** ต้องผ่าน **3 Prerequisite Gates** ใดบ้าง",
       "choices": {
         "A": "1) Pareto Chart, 2) Fishbone Diagram, และ 3) การวิเคราะห์สาเหตุ 5 Why",
-        "B": "1) MSA (`%GRR < 10%`), 2) Stability (`0` OOC), และ 3) Normality",
+        "B": "1) MSA (`%GRR ≤ 10%`, `ndc >= 5`), 2) Stability (`0` OOC), และ 3) Normality",
         "C": "1) `p` Chart, 2) `np` Chart, และ 3) `u` Chart สำหรับตรวจนับตำหนิ",
         "D": "1) First-Piece Setup, 2) 100% Sorting, และ 3) Layered Process Audit"
       },
       "correct": "B",
-      "explanation": "ต้องผ่าน 3 Prerequisite Gates ได้แก่ 1) MSA (`%GRR < 10%`), 2) Stability (`0` OOC บน Control Chart), และ 3) Normality หากไม่เสถียรหรือวัดเพี้ยน ค่า `Cpk(AIAG)` จะไร้ความหมาย",
+      "explanation": "ต้องผ่าน 3 Prerequisite Gates ได้แก่ 1) MSA (`%GRR ≤ 10%`, `ndc >= 5`), 2) Stability (`0` OOC บน Control Chart), และ 3) Normality หากไม่เสถียรหรือวัดเพี้ยน ค่า `Cpk(AIAG)` จะไร้ความหมาย",
       "questionEn": "Before calculating **`Cpk(AIAG)`** for customer submission in **Case 4**, what **3 Prerequisite Gates** must pass?",
       "choicesEn": {
         "A": "1) Pareto Chart, 2) Fishbone Diagram, and 3) 5 Why root-cause analysis",
-        "B": "1) MSA (`%GRR < 10%`), 2) Stability (`0` OOC), and 3) Normality",
+        "B": "1) MSA (`%GRR ≤ 10%`, `ndc >= 5`), 2) Stability (`0` OOC), and 3) Normality",
         "C": "1) `p` Chart, 2) `np` Chart, and 3) `u` Chart for defect tracking",
         "D": "1) First-Piece Setup, 2) 100% Sorting, and 3) Layered Process Audit"
       },
-      "explanationEn": "All 3 Prerequisite Gates must pass: 1) MSA (`%GRR < 10%`), 2) Stability (`0` OOC on Control Chart), and 3) Normality. If unstable or mis-measured, `Cpk(AIAG)` is meaningless."
+      "explanationEn": "All 3 Prerequisite Gates must pass: 1) MSA (`%GRR ≤ 10%`, `ndc >= 5`), 2) Stability (`0` OOC on Control Chart), and 3) Normality. If unstable or mis-measured, `Cpk(AIAG)` is meaningless."
     },
     {
       "id": "M10-Q048",
@@ -2861,6 +2861,6 @@
       }
     ]
   },
-  "resourcesMarkdown": "# Module 10 Quick Reference: Capstone Master Cheat Sheet\n\nเอกสารสรุปสำหรับปุ่ม **`Resources`** ประจำ Module 10 (สรุปรวม 4 กรณีศึกษา AIAG และสูตรสำคัญทั้งหลักสูตร)\n\n---\n\n## 1. ตารางสรุป 4 กรณีศึกษาอุตสาหกรรม (AIAG-Based)\n\n| Case | กระบวนการ | ข้อมูล & ขนาดกลุ่ม | Chart ที่ใช้ | เกณฑ์ / ผลลัพธ์สำคัญ |\n|---|---|---|---|---|\n| **Case 1** | **Machining** (`Shaft OD`) | Variable, `n = 5` | **`X̄-R` + `Cp/Cpk(AIAG)`** | `UCL_X = 30.0028`, `Cpk(AIAG) = 8.08` → จับ Tool Wear `SG-16..20` |\n| **Case 2** | **Assembly** (`Bolt Torque`) | Variable, `n = 1` (PLC) | **`I-MR`** | `LCL_I = 24.19` → จับ Clutch Slippage `PT-21..25` ก่อนหลุด `LSL` |\n| **Case 3** | **Defect Monitoring** | Attribute (`n_i` เปลี่ยน) | **`p` & `u` Chart** | `LOT-13` OOC `p` (`0.0875`), `LOT-17` OOC `u` (`0.1500`) |\n| **Case 4** | **PPAP Release** (`Bracket`) | `100` ชิ้น (`20 × 5`) | **3 Gates + `Cpk(AIAG)`** | `Cpk(AIAG) = 2.44 >= 1.67` (ยานยนต์) → **ผ่านเกณฑ์โรงงาน เสนอขออนุมัติ PPAP Release** |\n\n---\n\n## 2. Master SPC Deployment Checklist (10-Module Integration)\n1. **CTQ & MSA First:** คัด CTQ จาก PFMEA → ตรวจ `10-to-1` Resolution, Bias/Linearity, และ Gage R&R (`%GRR < 10%`, `ndc >= 5`)\n2. **Chart & Subgroup:** เลือก Chart ให้ถูก (`I-MR`, `X̄-R`, `X̄-S`, `p, np, c, u`) และเก็บ Rational Subgroup ต่อเนื่องไม่ผสม Stream\n3. **Rules & OCAP:** ตั้ง `Mandatory Rules` + `>= 1 Optional Rule` → เกิด OOC ให้ **Pause → Contain Backtrack → Verify Gage/Data → 7 QC + 5 Why + Poka-Yoke**\n4. **Sustain:** ตรวจวินัยหน้างานด้วย **LPA (`AIAG CQI-8`)** และอัปเดต **PFMEA / Control Plan** แบบวงจรปิด\n",
-  "resourcesMarkdownEn": "# Module 10 Quick Reference: Capstone Master Cheat Sheet\n\nSummary guide for the **`Resources`** button in Module 10 (summary of 4 AIAG case studies and core course formulas)\n\n---\n\n## 1. Summary Table of 4 Industrial Case Studies (AIAG-Based)\n\n| Case | Process | Data & Subgroup Size | Chart Used | Key Criteria / Results |\n|---|---|---|---|---|\n| **Case 1** | **Machining** (`Shaft OD`) | Variable, `n = 5` | **`X̄-R` + `Cp/Cpk(AIAG)`** | `UCL_X = 30.0028`, `Cpk(AIAG) = 8.08` → detects Tool Wear `SG-16..20` |\n| **Case 2** | **Assembly** (`Bolt Torque`) | Variable, `n = 1` (PLC) | **`I-MR`** | `LCL_I = 24.19` → detects Clutch Slippage `PT-21..25` before breaching `LSL` |\n| **Case 3** | **Defect Monitoring** | Attribute (varying `n_i`) | **`p` & `u` Chart** | `LOT-13` OOC `p` (`0.0875`), `LOT-17` OOC `u` (`0.1500`) |\n| **Case 4** | **PPAP Release** (`Bracket`) | `100` parts (`20 × 5`) | **3 Gates + `Cpk(AIAG)`** | `Cpk(AIAG) = 2.44 >= 1.67` (automotive) → **passes plant target, submit for PPAP Release approval** |\n\n---\n\n## 2. Master SPC Deployment Checklist (10-Module Integration)\n1. **CTQ & MSA First:** Select CTQ from PFMEA → verify `10-to-1` Resolution, Bias/Linearity, and Gage R&R (`%GRR < 10%`, `ndc >= 5`)\n2. **Chart & Subgroup:** Choose the right chart (`I-MR`, `X̄-R`, `X̄-S`, `p, np, c, u`) and collect Rational Subgroups consecutively without mixing streams\n3. **Rules & OCAP:** Set `Mandatory Rules` + `>= 1 Optional Rule` → on OOC, **Pause → Contain Backtrack → Verify Gage/Data → 7 QC + 5 Why + Poka-Yoke**\n4. **Sustain:** Audit shop-floor discipline with **LPA (`AIAG CQI-8`)** and update **PFMEA / Control Plan** in a closed loop"
+  "resourcesMarkdown": "# Module 10 Quick Reference: Capstone Master Cheat Sheet\n\nเอกสารสรุปสำหรับปุ่ม **`Resources`** ประจำ Module 10 (สรุปรวม 4 กรณีศึกษา AIAG และสูตรสำคัญทั้งหลักสูตร)\n\n---\n\n## 1. ตารางสรุป 4 กรณีศึกษาอุตสาหกรรม (AIAG-Based)\n\n| Case | กระบวนการ | ข้อมูล & ขนาดกลุ่ม | Chart ที่ใช้ | เกณฑ์ / ผลลัพธ์สำคัญ |\n|---|---|---|---|---|\n| **Case 1** | **Machining** (`Shaft OD`) | Variable, `n = 5` | **`X̄-R` + `Cp/Cpk(AIAG)`** | `UCL_X = 30.0028`, `Cpk(AIAG) = 8.08` → จับ Tool Wear `SG-16..20` |\n| **Case 2** | **Assembly** (`Bolt Torque`) | Variable, `n = 1` (PLC) | **`I-MR`** | `LCL_I = 24.19` → จับ Clutch Slippage `PT-21..25` ก่อนหลุด `LSL` |\n| **Case 3** | **Defect Monitoring** | Attribute (`n_i` เปลี่ยน) | **`p` & `u` Chart** | `LOT-13` OOC `p` (`0.0875`), `LOT-17` OOC `u` (`0.1500`) |\n| **Case 4** | **PPAP Release** (`Bracket`) | `100` ชิ้น (`20 × 5`) | **3 Gates + `Cpk(AIAG)`** | `Cpk(AIAG) = 2.44 >= 1.67` (ยานยนต์) → **ผ่านเกณฑ์โรงงาน เสนอขออนุมัติ PPAP Release** |\n\n---\n\n## 2. Master SPC Deployment Checklist (10-Module Integration)\n1. **CTQ & MSA First:** คัด CTQ จาก PFMEA → ตรวจ `10-to-1` Resolution, Bias/Linearity, และ Gage R&R (`%GRR ≤ 10%`, `ndc >= 5`)\n2. **Chart & Subgroup:** เลือก Chart ให้ถูก (`I-MR`, `X̄-R`, `X̄-S`, `p, np, c, u`) และเก็บ Rational Subgroup ต่อเนื่องไม่ผสม Stream\n3. **Rules & OCAP:** ตั้ง `Mandatory Rules` + `>= 1 Optional Rule` → เกิด OOC ให้ **Pause → Contain Backtrack → Verify Gage/Data → 7 QC + 5 Why + Poka-Yoke**\n4. **Sustain:** ตรวจวินัยหน้างานด้วย **LPA (`AIAG CQI-8`)** และอัปเดต **PFMEA / Control Plan** แบบวงจรปิด\n",
+  "resourcesMarkdownEn": "# Module 10 Quick Reference: Capstone Master Cheat Sheet\n\nSummary guide for the **`Resources`** button in Module 10 (summary of 4 AIAG case studies and core course formulas)\n\n---\n\n## 1. Summary Table of 4 Industrial Case Studies (AIAG-Based)\n\n| Case | Process | Data & Subgroup Size | Chart Used | Key Criteria / Results |\n|---|---|---|---|---|\n| **Case 1** | **Machining** (`Shaft OD`) | Variable, `n = 5` | **`X̄-R` + `Cp/Cpk(AIAG)`** | `UCL_X = 30.0028`, `Cpk(AIAG) = 8.08` → detects Tool Wear `SG-16..20` |\n| **Case 2** | **Assembly** (`Bolt Torque`) | Variable, `n = 1` (PLC) | **`I-MR`** | `LCL_I = 24.19` → detects Clutch Slippage `PT-21..25` before breaching `LSL` |\n| **Case 3** | **Defect Monitoring** | Attribute (varying `n_i`) | **`p` & `u` Chart** | `LOT-13` OOC `p` (`0.0875`), `LOT-17` OOC `u` (`0.1500`) |\n| **Case 4** | **PPAP Release** (`Bracket`) | `100` parts (`20 × 5`) | **3 Gates + `Cpk(AIAG)`** | `Cpk(AIAG) = 2.44 >= 1.67` (automotive) → **passes plant target, submit for PPAP Release approval** |\n\n---\n\n## 2. Master SPC Deployment Checklist (10-Module Integration)\n1. **CTQ & MSA First:** Select CTQ from PFMEA → verify `10-to-1` Resolution, Bias/Linearity, and Gage R&R (`%GRR ≤ 10%`, `ndc >= 5`)\n2. **Chart & Subgroup:** Choose the right chart (`I-MR`, `X̄-R`, `X̄-S`, `p, np, c, u`) and collect Rational Subgroups consecutively without mixing streams\n3. **Rules & OCAP:** Set `Mandatory Rules` + `>= 1 Optional Rule` → on OOC, **Pause → Contain Backtrack → Verify Gage/Data → 7 QC + 5 Why + Poka-Yoke**\n4. **Sustain:** Audit shop-floor discipline with **LPA (`AIAG CQI-8`)** and update **PFMEA / Control Plan** in a closed loop"
 }

@@ -94,11 +94,11 @@ export const GageRrImpactSimulator: React.FC<WorkshopProps> = ({ rows }) => {
   }, [rows, ev, av]);
 
   const aiagStatus =
-    stats.pctSv < 10
-      ? uiT('ผ่าน (<10%)')
-      : stats.pctSv <= 30
-        ? uiT('ใช้ได้ตามเงื่อนไข (10–30%)')
-        : uiT('ไม่ผ่าน (>30%)');
+    stats.ndc < 5 || stats.pctTol > 30
+      ? uiT('ห้ามใช้ (ndc < 5 หรือ %Tol > 30%)')
+      : stats.pctTol <= 10
+        ? uiT('ผ่าน (%Tol ≤ 10% และ ndc ≥ 5)')
+        : uiT('ใช้ได้แต่ต้องระวัง (%Tol > 10–30%)');
 
   const handleCheck = () => {
     if (stats.pctSv < 60) {
@@ -285,7 +285,7 @@ export const RepeatabilityVsReproducibilityLab: React.FC = () => {
     if (okA && okB) {
       awardM9Score('L2', 10);
       setPassed(true);
-      setFeedback(uiT('ถูกต้องทั้ง 2 สถานการณ์! %GRR < 10% และ ndc ≥ 5 (+10 คะแนน)'));
+      setFeedback(uiT('ถูกต้องทั้ง 2 สถานการณ์! %Tol ≤ 10% และ ndc ≥ 5 (+10 คะแนน)'));
     } else if (okA || okB) {
       setPassed(false);
       setFeedback(uiT('ถูก 1 จาก 2 สถานการณ์ — สลับไปอีกสถานการณ์แล้วเลือกวิธีแก้ให้ตรงสาเหตุด้วย'));
@@ -325,12 +325,12 @@ export const RepeatabilityVsReproducibilityLab: React.FC = () => {
           </div>
           <div className="text-[11px] text-slate-500">{curScen.note}</div>
           <div className="mt-1.5 font-medium">
-            {uiT('ก่อนแก้')}: %GRR (SV) = {before.pctSv.toFixed(2)}% | ndc = {before.ndc.toFixed(2)}
+            {uiT('ก่อนแก้')}: %GRR (SV) = {before.pctSv.toFixed(2)}% | %Tol = {before.pctTol.toFixed(2)}% | ndc = {before.ndc.toFixed(2)}
           </div>
           {after && (
-            <div className={`mt-1 font-bold ${after.pctSv < 10 && after.ndc >= 5 ? 'text-emerald-700' : 'text-rose-700'}`}>
-              {uiT('หลังแก้')}: %GRR (SV) = {after.pctSv.toFixed(2)}% | ndc = {after.ndc.toFixed(2)}
-              {after.pctSv < 10 && after.ndc >= 5 ? ` — ${uiT('%GRR < 10% และ ndc ≥ 5')}` : ''}
+            <div className={`mt-1 font-bold ${after.pctTol <= 10 && after.ndc >= 5 ? 'text-emerald-700' : 'text-rose-700'}`}>
+              {uiT('หลังแก้')}: %GRR (SV) = {after.pctSv.toFixed(2)}% | %Tol = {after.pctTol.toFixed(2)}% | ndc = {after.ndc.toFixed(2)}
+              {after.pctTol <= 10 && after.ndc >= 5 ? ` — ${uiT('%Tol ≤ 10% และ ndc ≥ 5')}` : ''}
             </div>
           )}
         </div>

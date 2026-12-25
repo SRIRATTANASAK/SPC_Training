@@ -15,7 +15,7 @@
 ## M10L1-S02 — Case 1 Brief: CNC Shaft Turning (`30.000 ± 0.050 mm`)
 `<Asset id="AST-M10-002" />`
 - **โจทย์โรงงาน:** สายการกลึงเพลา CNC (`Shaft OD`) — Spec **`30.000 ± 0.050 mm`** (`LSL = 29.950`, `USL = 30.050`)
-- **ความพร้อม MSA:** ผ่าน Gage R&R ด้วยไมโครมิเตอร์ `0.001 mm` (`%GRR = 6.5% < 10%`, `ndc = 18`)
+- **ความพร้อม MSA:** ผ่าน Gage R&R ด้วยไมโครมิเตอร์ `0.001 mm` (`%GRR = 6.5% ≤ 10%`, `ndc = 18`)
 - **แผนสุ่มตัวอย่าง:** เก็บ `n = 5` ชิ้นต่อเนื่องทุก 30 นาที (`20 Subgroups = 100 ชิ้น`) → ใช้ **`X̄-R` Chart** ([data/case1_machining_xbar_r.csv](data/case1_machining_xbar_r.csv))
 
 ## M10L1-S03 — Case 1 Analysis: Baseline Limits, Tool Wear Drift & Capability
@@ -108,7 +108,7 @@
 ## M10L4-S02 — Checking the 3 Prerequisite Gates Before Releasing `Cpk(AIAG)`
 `<Asset id="AST-M10-012" />`
 - ก่อนคำนวณ $C_{pk}$ และตัดสินผล ต้องผ่าน **3 ด่านบังคับ**:
-  1. **MSA Gate:** `%GRR < 10%` (ผ่าน!)
+  1. **MSA Gate:** `%GRR ≤ 10%` และ `ndc ≥ 5` (ผ่าน!)
   2. **Stability Gate:** พล็อต `X̄-R` Chart ทั้ง `20` กลุ่มต้อง **`0` OOC** (ผ่าน!)
   3. **Normality Gate:** ข้อมูล `100` ชิ้นแจกแจงปกติ (ผ่าน!)
 

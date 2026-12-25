@@ -702,7 +702,7 @@ export const Case4PpapDashboard: React.FC<WorkshopProps> = ({ rows }) => {
           <div className="font-bold">{uiT('2. ตรวจครบ 3 Gates:')}</div>
           <label className="flex items-center gap-2">
             <input type="checkbox" checked={g1} onChange={(e) => setG1(e.target.checked)} />
-            <span>{uiT('MSA %GRR < 10% (ผ่านจากข้อมูลเคส)')}</span>
+            <span>{uiT('MSA %GRR ≤ 10% (ผ่านจากข้อมูลเคส)')}</span>
           </label>
           <label className="flex items-center gap-2">
             <input type="checkbox" checked={g2} onChange={(e) => setG2(e.target.checked)} />

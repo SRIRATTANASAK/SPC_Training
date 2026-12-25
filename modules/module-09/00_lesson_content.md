@@ -70,15 +70,15 @@
   2. **`%Tolerance`** $= \frac{6 \times \text{GRR}}{\text{USL} - \text{LSL}} \times 100\%$ — **ใช้ดูความเหมาะสมกับการตรวจรับ/คัด Spec!**
   3. **`ndc` (Number of Distinct Categories):** $\text{ndc} = \text{int}\!\left(1.41 \times \frac{\text{PV}}{\text{GRR}}\right)$ — จำนวนกลุ่มข้อมูลที่เครื่องวัดแยกแยะได้
 
-## M9L2-S04 — AIAG Acceptance Criteria (`< 10%`, `10–30%`, `> 30%` & `ndc >= 5`)
+## M9L2-S04 — AIAG Acceptance Criteria (`≤ 10%`, `> 10% – 30%`, `> 30%` & `ndc >= 5`)
 `<Asset id="AST-M9-007" />`
 
 | ตัวชี้วัด | ผ่านสมบูรณ์ (Acceptable) | ยอมรับแบบมีเงื่อนไข (Marginal) | ไม่ผ่าน (Unacceptable — ห้ามใช้!) |
 |---|---|---|---|
-| **`%GRR` & `%Tolerance`** | **`< 10%`** | `10% – 30%` *(ขึ้นอยู่กับความสำคัญ/ต้นทุน)* | **`> 30%`** *(ต้องแก้ไขทันที!)* |
+| **`%GRR` & `%Tolerance`** | **`≤ 10%`** | `> 10% – 30%` *(ใช้ได้แต่ต้องระวังและให้ Management ทวนสอบ)* | **`> 30%`** *(ห้ามใช้ — ต้องแก้ไขทันที!)* |
 | **`ndc`** | **`>= 5`** | `3 – 4` *(แยกได้หยาบ)* | **`< 5`** *(ใช้คุม SPC ไม่ได้!)* |
 
-- **ข้อควรระวัง:** หาก **`%Tolerance < 10%`** แต่ **`%GRR (%SV) > 30%`** แปลว่าเกจพอใช้คัด Spec ได้ แต่ **ไม่ไวพอสำหรับทำ SPC Control Chart** เพราะชิ้นงานจริงดีมากจนความแปรปรวนเกจกลบความแปรปรวนชิ้นงาน!
+- **ข้อควรระวัง:** หาก **`%Tolerance ≤ 10%`** แต่ **`%GRR (%SV) > 30%`** แปลว่าเกจพอใช้คัด Spec ได้ แต่ **ไม่ไวพอสำหรับทำ SPC Control Chart** เพราะชิ้นงานจริงดีมากจนความแปรปรวนเกจกลบความแปรปรวนชิ้นงาน!
 
 ## M9L2-S05 — Diagnosing `EV > AV` vs `AV > EV` (How to Fix)
 `<Asset id="AST-M9-008" />`
@@ -87,7 +87,7 @@
 
 ## M9L2-S06 — Interactive Repeatability vs Reproducibility Lab
 `<Interactive id="INT-M9-L2-01" />`
-- ทดลองสลับ 2 สถานการณ์บน Control Chart (`Range Chart by Appraiser` และ `Xbar Chart by Appraiser`): **`EV > AV`** vs **`AV > EV (Appraiser B กดแรง)`** แล้วเลือกวิธีแก้ไขให้ `%GRR` ลดต่ำกว่า `10%` และ `ndc >= 5` (`+10 pts`)
+- ทดลองสลับ 2 สถานการณ์บน Control Chart (`Range Chart by Appraiser` และ `Xbar Chart by Appraiser`): **`EV > AV`** vs **`AV > EV (Appraiser B กดแรง)`** แล้วเลือกวิธีแก้ไขให้ `%GRR` `≤ 10%` และ `ndc >= 5` (`+10 pts`)
 
 ## M9L2-S07 — Calculation Methods: `X̄-R` (Average & Range) vs `ANOVA`
 `<Asset id="AST-M9-019" />`
@@ -134,7 +134,7 @@
   1. **Step 1 — Discrimination:** เช็กความละเอียด **`10-to-1` Resolution** และสอบเทียบ (**Calibration**)
   2. **Step 2 — ตรวจ `Stability` ก่อน:** ใช้ Control Chart แสดงว่าระบบวัดเสถียรก่อนประเมิน Bias (MSA pp.92, 102)
   3. **Step 3 — ตรวจ Accuracy (`Bias & Linearity`):** เพื่อให้มั่นใจว่าเครื่องวัด **"เล็งตรงเป้า"** (ถ้าเกจชี้ผิดที่ การทำ Gage R&R ต่อให้เกาะกลุ่มดีก็ยังอ่านค่าผิด!)
-  4. **Step 4 — ตรวจ Precision (`Gage R&R`):** ทดสอบ `EV` และ `AV` ให้ผ่าน `< 10%` และ `ndc >= 5` แล้ว **เฝ้า Stability ต่อเนื่อง** ทุกกะ/ทุกวัน
+  4. **Step 4 — ตรวจ Precision (`Gage R&R`):** ทดสอบ `EV` และ `AV` ให้ผ่าน `≤ 10%` และ `ndc >= 5` แล้ว **เฝ้า Stability ต่อเนื่อง** ทุกกะ/ทุกวัน
 
 ## M9L3-S02 — Bias (`9.3`): Systematic Offset From Master Reference
 `<Asset id="AST-M9-010" />`
@@ -206,7 +206,7 @@
 
 ## M9L4-S06 — Module 9 Summary & Bridge to Module 10 (`Capstone Industrial Cases`)
 `<Asset id="AST-M9-017" />`
-- **สรุป 4 กุญแจสำคัญของ Module 9:** $\sigma^2_{\text{obs}} = \sigma^2_{\text{part}} + \sigma^2_{\text{gage}}$ → `Stability` → `Bias / Linearity` → Gage R&R: `EV` vs `AV` (`%GRR < 10%`, `ndc >= 5`) แล้วเฝ้า `Stability` ต่อเนื่อง → Attribute `Kappa`
+- **สรุป 4 กุญแจสำคัญของ Module 9:** $\sigma^2_{\text{obs}} = \sigma^2_{\text{part}} + \sigma^2_{\text{gage}}$ → `Stability` → `Bias / Linearity` → Gage R&R: `EV` vs `AV` (`%GRR ≤ 10%`, `ndc >= 5`) แล้วเฝ้า `Stability` ต่อเนื่อง → Attribute `Kappa`
 - **ก้าวสุดท้ายสู่ Module 10 (`Industrial Case Study`):** เมื่อระบบวัดผ่าน MSA แล้ว เราจะนำความรู้ทั้งหมดตั้งแต่ **Module 1–9** มาลงสนามจริงใน **4 กรณีศึกษาอุตสาหกรรมมาตรฐาน AIAG** (Machining `X̄-R + Cpk(AIAG)`, Assembly `I-MR`, Defect `p/u Chart`, และ PPAP `Cpk(AIAG)` Release Study)!
 
 ## M9L4-S07 — Lesson 4 Knowledge Check (`KC-M9-L4`)

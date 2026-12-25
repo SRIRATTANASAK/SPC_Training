@@ -14,9 +14,11 @@ $$\sigma^2_{\text{observed}} = \sigma^2_{\text{part}} + \sigma^2_{\text{gage}}$$
 
 | ตัวชี้วัด | สูตร | ผ่าน (`Acceptable`) | มีเงื่อนไข (`Marginal`) | ไม่ผ่าน (`Unacceptable`) |
 |---|---|---|---|---|
-| **`%GRR (%SV)`** *(คุม SPC)* | $\frac{\text{GRR}}{\text{TV}} \times 100\%$ | **`< 10%`** | `10% – 30%` | **`> 30%`** |
-| **`%Tolerance`** *(คัด Spec)* | $\frac{6 \times \text{GRR}}{\text{USL} - \text{LSL}} \times 100\%$ | **`< 10%`** | `10% – 30%` | **`> 30%`** |
-| **`ndc`** *(แยกกลุ่ม)* | $\text{int}\!\left(1.41 \times \frac{\text{PV}}{\text{GRR}}\right)$ | **`>= 5`** | `3 – 4` | **`< 5`** |
+| **`%GRR (%SV)`** *(เทียบ TV)* | $\frac{\text{GRR}}{\text{TV}} \times 100\%$ | **`≤ 10%`** | `> 10% – 30%` | **`> 30%`** |
+| **`%Tolerance`** *(เกณฑ์ตัดสินของโรงงาน)* | $\frac{6 \times \text{GRR}}{\text{USL} - \text{LSL}} \times 100\%$ | **`≤ 10%`** | `> 10% – 30%` | **`> 30%`** |
+| **`ndc`** *(แยกกลุ่ม)* | $\text{int}\!\left(1.41 \times \frac{\text{PV}}{\text{GRR}}\right)$ | **`>= 5`** | `—` | **`< 5`** |
+
+- **ต้องผ่านทั้ง `%GRR` และ `ndc`** · เมื่อมีทั้ง `%Tolerance` และ `%SV` ให้ยึด `%Tolerance`
 
 - **ถ้า `EV > AV`:** ซ่อม/ปรับปรุงตัวเครื่องวัด, Fixture วัด, หรือเพิ่มความละเอียดเกจ
 - **ถ้า `AV > EV`:** ปรับมาตรฐานวิธีจับวัด (`WI`), ใช้ **Ratchet Stop Micrometer**, และฝึก Appraiser
@@ -38,7 +40,7 @@ $$\sigma^2_{\text{observed}} = \sigma^2_{\text{part}} + \sigma^2_{\text{gage}}$$
 | **MSA (Measurement Systems Analysis)** | การวิเคราะห์ความสามารถและความน่าเชื่อถือของระบบการวัด |
 | **Repeatability (`EV`)** | ความแปรปรวนเมื่อคนเดิม เกจเดิม วัดชิ้นเดิมซ้ำหลายครั้ง |
 | **Reproducibility (`AV`)** | ความแปรปรวนของค่าเฉลี่ยระหว่างผู้วัดต่างคนกัน |
-| **`ndc` (Number of Distinct Categories)** | จำนวนกลุ่มข้อมูลที่ระบบวัดสามารถแยกแยะออกจากกันได้ (`>= 5` สำหรับ SPC) |
+| **`ndc` (Number of Distinct Categories)** | จำนวนกลุ่มข้อมูลที่ระบบวัดสามารถแยกแยะออกจากกันได้ (ต้อง `>= 5` จึงใช้งานได้) |
 | **Bias** | ผลต่างเชิงระบบระหว่างค่าเฉลี่ยที่วัดได้กับค่ามาตรฐานอ้างอิง |
 | **Linearity** | ความคงที่ของค่า Bias ตลอดช่วงการใช้งานของเครื่องวัด |
 | **Stability** | ความสม่ำเสมอของระบบการวัดเมื่อเวลาผ่านไป |

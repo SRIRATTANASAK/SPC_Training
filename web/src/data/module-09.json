@@ -226,7 +226,7 @@
       "lessonId": "M9-L2",
       "lessonTitle": "Gage R&R (Repeatability, Reproducibility, %GRR, ndc)",
       "title": "Key Formulas: `EV`, `AV`, `GRR`, `%GRR` & `ndc`",
-      "markdown": "- **สูตรคำนวณ (Average & Range Method — AIAG 4th Ed.):**\n  - $\\text{EV} = \\bar{\\bar{R}} \\times K_1$ (เมื่อ $m=3$ Trials: $K_1 = 0.5908$)\n  - $\\text{AV} = \\sqrt{(\\bar{X}_{\\text{diff}} \\times K_2)^2 - \\frac{\\text{EV}^2}{n \\cdot r}}$ (เมื่อ $k=3$ Appraisers: $K_2 = 0.5231$)\n  - $\\text{GRR} = \\sqrt{\\text{EV}^2 + \\text{AV}^2}$, $\\quad \\text{PV} = R_p \\times K_3$ ($n=10 \\rightarrow K_3 = 0.3146$), $\\quad \\text{TV} = \\sqrt{\\text{GRR}^2 + \\text{PV}^2}$\n- **เกณฑ์ตัดสิน 3 ตัวชี้วัดหลัก:**\n  1. **`%GRR (%Study Var)`** $= \\frac{\\text{GRR}}{\\text{TV}} \\times 100\\%$ — **ใช้ดูความเหมาะสมกับ SPC Control Chart!**\n  2. **`%Tolerance`** $= \\frac{6 \\times \\text{GRR}}{\\text{USL} - \\text{LSL}} \\times 100\\%$ — **ใช้ดูความเหมาะสมกับการตรวจรับ/คัด Spec!**\n  3. **`ndc` (Number of Distinct Categories):** $\\text{ndc} = \\text{int}\\!\\left(1.41 \\times \\frac{\\text{PV}}{\\text{GRR}}\\right)$ — จำนวนกลุ่มข้อมูลที่เครื่องวัดแยกแยะได้",
+      "markdown": "- **สูตรคำนวณ (Average & Range Method — AIAG 4th Ed.):**\n  - $\\text{EV} = \\bar{\\bar{R}} \\times K_1$ (เมื่อ $m=3$ Trials: $K_1 = 0.5908$)\n  - $\\text{AV} = \\sqrt{(\\bar{X}_{\\text{diff}} \\times K_2)^2 - \\frac{\\text{EV}^2}{n \\cdot r}}$ (เมื่อ $k=3$ Appraisers: $K_2 = 0.5231$)\n  - $\\text{GRR} = \\sqrt{\\text{EV}^2 + \\text{AV}^2}$, $\\quad \\text{PV} = R_p \\times K_3$ ($n=10 \\rightarrow K_3 = 0.3146$), $\\quad \\text{TV} = \\sqrt{\\text{GRR}^2 + \\text{PV}^2}$\n- **เกณฑ์ตัดสิน 3 ตัวชี้วัดหลัก:**\n  1. **`%GRR (%Study Var)`** $= \\frac{\\text{GRR}}{\\text{TV}} \\times 100\\%$ — เทียบกับความแปรปรวนรวม (TV) ใช้ดูว่าเกจแยกความต่างของกระบวนการได้ดีเพียงใด\n  2. **`%Tolerance`** $= \\frac{6 \\times \\text{GRR}}{\\text{USL} - \\text{LSL}} \\times 100\\%$ — เทียบกับช่วงสเปก **เมื่อมีทั้งสองค่า โรงงานยึด `%Tolerance` ตัดสินผ่าน/ไม่ผ่าน (เกณฑ์ลูกค้า)**\n  3. **`ndc` (Number of Distinct Categories):** $\\text{ndc} = \\text{int}\\!\\left(1.41 \\times \\frac{\\text{PV}}{\\text{GRR}}\\right)$ — จำนวนกลุ่มข้อมูลที่เครื่องวัดแยกแยะได้ และต้อง `>= 5` เสมอ",
       "interactiveIds": [],
       "assetIds": [
         "AST-M9-006"
@@ -241,15 +241,15 @@
       },
       "prevScreenId": "M9L2-S02",
       "nextScreenId": "M9L2-S04",
-      "markdownEn": "- **Formulas (Average & Range Method — AIAG 4th Ed.):**\n  - $\\text{EV} = \\bar{\\bar{R}} \\times K_1$ (for $m=3$ Trials: $K_1 = 0.5908$)\n  - $\\text{AV} = \\sqrt{(\\bar{X}_{\\text{diff}} \\times K_2)^2 - \\frac{\\text{EV}^2}{n \\cdot r}}$ (for $k=3$ Appraisers: $K_2 = 0.5231$)\n  - $\\text{GRR} = \\sqrt{\\text{EV}^2 + \\text{AV}^2}$, $\\quad \\text{PV} = R_p \\times K_3$ ($n=10 \\rightarrow K_3 = 0.3146$), $\\quad \\text{TV} = \\sqrt{\\text{GRR}^2 + \\text{PV}^2}$\n- **3 Core Evaluation Metrics:**\n  1. **`%GRR (%Study Var)`** $= \\frac{\\text{GRR}}{\\text{TV}} \\times 100\\%$ — **Used to judge suitability for SPC Control Charts!**\n  2. **`%Tolerance`** $= \\frac{6 \\times \\text{GRR}}{\\text{USL} - \\text{LSL}} \\times 100\\%$ — **Used to judge suitability for Spec acceptance/screening!**\n  3. **`ndc` (Number of Distinct Categories):** $\\text{ndc} = \\text{int}\\!\\left(1.41 \\times \\frac{\\text{PV}}{\\text{GRR}}\\right)$ — Number of data groups the gage can distinguish"
+      "markdownEn": "- **Formulas (Average & Range Method — AIAG 4th Ed.):**\n  - $\\text{EV} = \\bar{\\bar{R}} \\times K_1$ (for $m=3$ Trials: $K_1 = 0.5908$)\n  - $\\text{AV} = \\sqrt{(\\bar{X}_{\\text{diff}} \\times K_2)^2 - \\frac{\\text{EV}^2}{n \\cdot r}}$ (for $k=3$ Appraisers: $K_2 = 0.5231$)\n  - $\\text{GRR} = \\sqrt{\\text{EV}^2 + \\text{AV}^2}$, $\\quad \\text{PV} = R_p \\times K_3$ ($n=10 \\rightarrow K_3 = 0.3146$), $\\quad \\text{TV} = \\sqrt{\\text{GRR}^2 + \\text{PV}^2}$\n- **3 Core Evaluation Metrics:**\n  1. **`%GRR (%Study Var)`** $= \\frac{\\text{GRR}}{\\text{TV}} \\times 100\\%$ — Compared to total variation (TV); used to see how well the gage distinguishes process variation\n  2. **`%Tolerance`** $= \\frac{6 \\times \\text{GRR}}{\\text{USL} - \\text{LSL}} \\times 100\\%$ — Compared to the specification width; **when both are available, the plant uses `%Tolerance` to decide pass/fail (customer criterion)**\n  3. **`ndc` (Number of Distinct Categories):** $\\text{ndc} = \\text{int}\\!\\left(1.41 \\times \\frac{\\text{PV}}{\\text{GRR}}\\right)$ — Number of data groups the gage can distinguish and must always be `>= 5`"
     },
     {
       "index": 9,
       "screenId": "M9L2-S04",
       "lessonId": "M9-L2",
       "lessonTitle": "Gage R&R (Repeatability, Reproducibility, %GRR, ndc)",
-      "title": "AIAG Acceptance Criteria (`< 10%`, `10–30%`, `> 30%` & `ndc >= 5`)",
-      "markdown": "| ตัวชี้วัด | ผ่านสมบูรณ์ (Acceptable) | ยอมรับแบบมีเงื่อนไข (Marginal) | ไม่ผ่าน (Unacceptable — ห้ามใช้!) |\n|---|---|---|---|\n| **`%GRR` & `%Tolerance`** | **`< 10%`** | `10% – 30%` *(ขึ้นอยู่กับความสำคัญ/ต้นทุน)* | **`> 30%`** *(ต้องแก้ไขทันที!)* |\n| **`ndc`** | **`>= 5`** | `—` *(เกณฑ์ AIAG ใช้ ≥ 5 อย่างเดียว; ค่า 3–4 เป็นเกณฑ์ประมาณการที่บางตำราใช้)* | **`< 5`** *(ใช้คุม SPC ไม่ได้!)* |\n\n- **ข้อควรระวัง:** หาก **`%Tolerance < 10%`** แต่ **`%GRR (%SV) > 30%`** แปลว่าเกจพอใช้คัด Spec ได้ แต่ **ไม่ไวพอสำหรับทำ SPC Control Chart** เพราะชิ้นงานจริงดีมากจนความแปรปรวนเกจกลบความแปรปรวนชิ้นงาน!",
+      "title": "MSA Acceptance Criteria (`≤ 10%`, `> 10–30%`, `> 30%` & `ndc >= 5`)",
+      "markdown": "| ตัวชี้วัด | ผ่าน (Acceptable) | ใช้ได้แต่ต้องระวัง (Marginal) | ห้ามใช้ (Unacceptable) |\n|---|---|---|---|\n| **`%GRR` (ยึด `%Tolerance`)** | **`≤ 10%`** | `> 10% – 30%` *(ให้ Management ทวนสอบ)* | **`> 30%`** *(ติดป้ายและนำออกจากไลน์)* |\n| **`ndc`** | **`>= 5`** | `—` *(ไม่มีช่วงก้ำกึ่ง)* | **`< 5`** *(ห้ามใช้ ไม่ว่า `%GRR` เท่าไร)* |\n\n- **ต้องผ่านทั้งสองเกณฑ์:** `%GRR` และ `ndc` ผ่านตัวใดตัวหนึ่งไม่ได้\n- **เมื่อมีทั้ง `%Tolerance` และ `%SV`:** ยึด `%Tolerance` · ถ้า `%SV` สูง ให้ตรวจว่าชิ้นงานที่ศึกษาครอบคลุมความแปรปรวนจริงของกระบวนการ และดู `ndc` (ถ้า `ndc < 5` ห้ามใช้)",
       "interactiveIds": [],
       "assetIds": [
         "AST-M9-007"
@@ -264,7 +264,7 @@
       },
       "prevScreenId": "M9L2-S03",
       "nextScreenId": "M9L2-S05",
-      "markdownEn": "| Metric | Acceptable | Marginal | Unacceptable (Do Not Use!) |\n|---|---|---|---|\n| **`%GRR` & `%Tolerance`** | **`< 10%`** | `10% – 30%` *(depends on importance/cost)* | **`> 30%`** *(must fix immediately!)* |\n| **`ndc`** | **`>= 5`** | `—` *(AIAG uses ≥ 5 only; 3–4 is an approximate rule used in some textbooks)* | **`< 5`** *(cannot be used for SPC!)* |\n\n- **Caution:** If **`%Tolerance < 10%`** but **`%GRR (%SV) > 30%`**, the gage is adequate for screening against Spec, but **not sensitive enough for an SPC Control Chart** because true part variation is so small that gage variation masks it!"
+      "markdownEn": "| Metric | Acceptable | Marginal | Unacceptable |\n|---|---|---|---|\n| **`%GRR` (use `%Tolerance`)** | **`≤ 10%`** | `> 10% – 30%` *(Management verification required)* | **`> 30%`** *(tag out and remove from line)* |\n| **`ndc`** | **`>= 5`** | `—` *(no marginal zone)* | **`< 5`** *(do not use, regardless of `%GRR`)* |\n\n- **Must pass both criteria:** Passing only one of `%GRR` or `ndc` is not acceptable\n- **When both `%Tolerance` and `%SV` are present:** Use `%Tolerance` · if `%SV` is high, check that the study parts cover the actual process variation and check `ndc` (if `ndc < 5`, do not use)"
     },
     {
       "index": 10,
@@ -295,7 +295,7 @@
       "lessonId": "M9-L2",
       "lessonTitle": "Gage R&R (Repeatability, Reproducibility, %GRR, ndc)",
       "title": "Interactive Repeatability vs Reproducibility Lab",
-      "markdown": "- ทดลองสลับ 2 สถานการณ์บน Control Chart (`Range Chart by Appraiser` และ `Xbar Chart by Appraiser`): **`EV > AV`** vs **`AV > EV (Appraiser B กดแรง)`** แล้วเลือกวิธีแก้ไขให้ `%GRR` ลดต่ำกว่า `10%` และ `ndc >= 5` (`+10 pts`)",
+      "markdown": "- ทดลองสลับ 2 สถานการณ์บน Control Chart (`Range Chart by Appraiser` และ `Xbar Chart by Appraiser`): **`EV > AV`** vs **`AV > EV (Appraiser B กดแรง)`** แล้วเลือกวิธีแก้ไขให้ `%GRR` ไม่เกิน `10%` และ `ndc >= 5` (`+10 pts`)",
       "interactiveIds": [
         "INT-M9-L2-01"
       ],
@@ -310,7 +310,7 @@
       },
       "prevScreenId": "M9L2-S05",
       "nextScreenId": "M9L2-S07",
-      "markdownEn": "- Experiment with toggling 2 scenarios on the Control Charts (`Range Chart by Appraiser` and `Xbar Chart by Appraiser`): **`EV > AV`** vs **`AV > EV (Appraiser B presses harder)`**, then select the fix to bring `%GRR` below `10%` and `ndc >= 5` (`+10 pts`)"
+      "markdownEn": "- Experiment with toggling 2 scenarios on the Control Charts (`Range Chart by Appraiser` and `Xbar Chart by Appraiser`): **`EV > AV`** vs **`AV > EV (Appraiser B presses harder)`**, then select the fix to bring `%GRR` at or below `10%` and `ndc >= 5` (`+10 pts`)"
     },
     {
       "index": 12,
@@ -408,7 +408,7 @@
       "lessonId": "M9-L3",
       "lessonTitle": "Bias, Linearity & Stability",
       "title": "Precision vs Accuracy & Where to Start MSA First?",
-      "markdown": "- **ความหมายที่ต้องแยกให้ขาด:**\n  - **Precision (ความแม่นยำเชิงเกาะกลุ่ม):** วัดซ้ำหลายครั้งแล้วค่า **เกาะกลุ่มชิดกัน** (ประเมินด้วย **Gage R&R: `EV` & `AV`**)\n  - **Accuracy (ความถูกต้องตรงเป้า):** ค่าเฉลี่ยที่วัดได้ **ตรงกับค่าจริงของ Master** (ประเมินด้วย **Bias, Linearity, Stability**)\n- **คำถามสำคัญ: การทำ MSA ควรเริ่มจากส่วนไหนก่อน และระหว่าง Precision กับ Accuracy ควรทำอันไหนก่อน?**\n  1. **Step 1 — Discrimination:** เช็กความละเอียด **`10-to-1` Resolution** และสอบเทียบ (**Calibration**)\n  2. **Step 2 — ตรวจ `Stability` ก่อน:** ใช้ Control Chart แสดงว่าระบบวัดเสถียรก่อนประเมิน Bias (MSA)\n  3. **Step 3 — ตรวจ Accuracy (`Bias & Linearity`):** เพื่อให้มั่นใจว่าเครื่องวัด **\"เล็งตรงเป้า\"** (ถ้าเกจชี้ผิดที่ การทำ Gage R&R ต่อให้เกาะกลุ่มดีก็ยังอ่านค่าผิด!)\n  4. **Step 4 — ตรวจ Precision (`Gage R&R`):** ทดสอบ `EV` และ `AV` ให้ผ่าน `< 10%` และ `ndc >= 5` แล้ว **เฝ้า Stability ต่อเนื่อง** ทุกกะ/ทุกวัน",
+      "markdown": "- **ความหมายที่ต้องแยกให้ขาด:**\n  - **Precision (ความแม่นยำเชิงเกาะกลุ่ม):** วัดซ้ำหลายครั้งแล้วค่า **เกาะกลุ่มชิดกัน** (ประเมินด้วย **Gage R&R: `EV` & `AV`**)\n  - **Accuracy (ความถูกต้องตรงเป้า):** ค่าเฉลี่ยที่วัดได้ **ตรงกับค่าจริงของ Master** (ประเมินด้วย **Bias, Linearity, Stability**)\n- **คำถามสำคัญ: การทำ MSA ควรเริ่มจากส่วนไหนก่อน และระหว่าง Precision กับ Accuracy ควรทำอันไหนก่อน?**\n  1. **Step 1 — Discrimination:** เช็กความละเอียด **`10-to-1` Resolution** และสอบเทียบ (**Calibration**)\n  2. **Step 2 — ตรวจ `Stability` ก่อน:** ใช้ Control Chart แสดงว่าระบบวัดเสถียรก่อนประเมิน Bias (MSA)\n  3. **Step 3 — ตรวจ Accuracy (`Bias & Linearity`):** เพื่อให้มั่นใจว่าเครื่องวัด **\"เล็งตรงเป้า\"** (ถ้าเกจชี้ผิดที่ การทำ Gage R&R ต่อให้เกาะกลุ่มดีก็ยังอ่านค่าผิด!)\n  4. **Step 4 — ตรวจ Precision (`Gage R&R`):** ทดสอบ `EV` และ `AV` ให้ผ่าน `%GRR ≤ 10%` และ `ndc >= 5` แล้ว **เฝ้า Stability ต่อเนื่อง** ทุกกะ/ทุกวัน",
       "interactiveIds": [],
       "assetIds": [
         "AST-M9-009"
@@ -423,7 +423,7 @@
       },
       "prevScreenId": "M9L2-S10",
       "nextScreenId": "M9L3-S02",
-      "markdownEn": "- **Definitions You Must Keep Distinct:**\n  - **Precision (Tight Clustering):** Repeated measurements **cluster closely together** (evaluated by **Gage R&R: `EV` & `AV`**)\n  - **Accuracy (On-Target):** The measured average **matches the true Master value** (evaluated by **Bias, Linearity, Stability**)\n- **Key Question: Where should MSA start, and between Precision and Accuracy which comes first?**\n  1. **Step 1 — Discrimination:** Check **`10-to-1` Resolution** and **Calibration**\n  2. **Step 2 — Check `Stability` First:** Use a Control Chart to show the measurement system is stable before evaluating Bias (MSA)\n  3. **Step 3 — Check Accuracy (`Bias & Linearity`):** Ensure the gage **\"aims on target\"** (if the gage points to the wrong spot, even a tightly clustered Gage R&R still reads wrong!)\n  4. **Step 4 — Check Precision (`Gage R&R`):** Verify `EV` and `AV` pass `< 10%` and `ndc >= 5`, then **monitor Stability continuously** every shift/day"
+      "markdownEn": "- **Definitions You Must Keep Distinct:**\n  - **Precision (Tight Clustering):** Repeated measurements **cluster closely together** (evaluated by **Gage R&R: `EV` & `AV`**)\n  - **Accuracy (On-Target):** The measured average **matches the true Master value** (evaluated by **Bias, Linearity, Stability**)\n- **Key Question: Where should MSA start, and between Precision and Accuracy which comes first?**\n  1. **Step 1 — Discrimination:** Check **`10-to-1` Resolution** and **Calibration**\n  2. **Step 2 — Check `Stability` First:** Use a Control Chart to show the measurement system is stable before evaluating Bias (MSA)\n  3. **Step 3 — Check Accuracy (`Bias & Linearity`):** Ensure the gage **\"aims on target\"** (if the gage points to the wrong spot, even a tightly clustered Gage R&R still reads wrong!)\n  4. **Step 4 — Check Precision (`Gage R&R`):** Verify `EV` and `AV` pass `%GRR ≤ 10%` and `ndc >= 5`, then **monitor Stability continuously** every shift/day"
     },
     {
       "index": 17,
@@ -613,7 +613,7 @@
       "lessonId": "M9-L4",
       "lessonTitle": "Gage R&R Report Workshop & Bridge to Module 10",
       "title": "Workshop Solution: Before vs After Gage R&R Improvement",
-      "markdown": "- **Before:** `%GRR = 51.25%`, `%Tol = 37.74%`, `ndc = 2` (ใช้คุม SPC ไม่ได้!)\n- **ตัวอย่างผลหลัง Standardizing Ratchet Stop (ข้อมูลสมมติเพื่อการสอน — ยังไม่มีชุดข้อมูลจริงในหลักสูตร):** `AV` ลดลงมาก → `%GRR < 8%`, `%Tol < 6%`, `ndc >= 15` → ผ่านเกณฑ์ทุกตัว พร้อมขึ้น Control Chart",
+      "markdown": "- **Before:** `%GRR = 51.25%`, `%Tol = 37.74%`, `ndc = 2` (ห้ามใช้!)\n- **ตัวอย่างผลหลัง Standardizing Ratchet Stop (ข้อมูลสมมติเพื่อการสอน — ยังไม่มีชุดข้อมูลจริงในหลักสูตร):** `AV` ลดลงมาก → `%GRR < 8%`, `%Tol < 6%`, `ndc >= 15` → ผ่านเกณฑ์ทุกตัว พร้อมขึ้น Control Chart",
       "interactiveIds": [],
       "assetIds": [
         "AST-M9-015"
@@ -628,7 +628,7 @@
       },
       "prevScreenId": "M9L4-S03",
       "nextScreenId": "M9L4-S05",
-      "markdownEn": "- **Before:** `%GRR = 51.25%`, `%Tol = 37.74%`, `ndc = 2` (cannot be used for SPC!)\n- **Illustrative Result After Standardizing Ratchet Stop (hypothetical teaching data — no actual post-fix dataset in the course):** `AV` drops sharply → `%GRR < 8%`, `%Tol < 6%`, `ndc >= 15` → passes every criterion, ready for Control Charting"
+      "markdownEn": "- **Before:** `%GRR = 51.25%`, `%Tol = 37.74%`, `ndc = 2` (do not use!)\n- **Illustrative Result After Standardizing Ratchet Stop (hypothetical teaching data — no actual post-fix dataset in the course):** `AV` drops sharply → `%GRR < 8%`, `%Tol < 6%`, `ndc >= 15` → passes every criterion, ready for Control Charting"
     },
     {
       "index": 26,
@@ -660,7 +660,7 @@
       "lessonId": "M9-L4",
       "lessonTitle": "Gage R&R Report Workshop & Bridge to Module 10",
       "title": "Module 9 Summary & Bridge to Module 10 (`Capstone Industrial Cases`)",
-      "markdown": "- **สรุป 4 กุญแจสำคัญของ Module 9:** $\\sigma^2_{\\text{obs}} = \\sigma^2_{\\text{part}} + \\sigma^2_{\\text{gage}}$ → `Stability` → `Bias / Linearity` → Gage R&R: `EV` vs `AV` (`%GRR < 10%`, `ndc >= 5`) แล้วเฝ้า `Stability` ต่อเนื่อง → Attribute `Kappa`\n- **ก้าวสุดท้ายสู่ Module 10 (`Industrial Case Study`):** เมื่อระบบวัดผ่าน MSA แล้ว เราจะนำความรู้ทั้งหมดตั้งแต่ **Module 1–9** มาลงสนามจริงใน **4 กรณีศึกษาอุตสาหกรรมมาตรฐาน AIAG** (Machining `X̄-R + Cpk(AIAG)`, Assembly `I-MR`, Defect `p/u Chart`, และ PPAP `Cpk(AIAG)` Release Study)!",
+      "markdown": "- **สรุป 4 กุญแจสำคัญของ Module 9:** $\\sigma^2_{\\text{obs}} = \\sigma^2_{\\text{part}} + \\sigma^2_{\\text{gage}}$ → `Stability` → `Bias / Linearity` → Gage R&R: `EV` vs `AV` (`%GRR ≤ 10%`, `ndc >= 5`) แล้วเฝ้า `Stability` ต่อเนื่อง → Attribute `Kappa`\n- **ก้าวสุดท้ายสู่ Module 10 (`Industrial Case Study`):** เมื่อระบบวัดผ่าน MSA แล้ว เราจะนำความรู้ทั้งหมดตั้งแต่ **Module 1–9** มาลงสนามจริงใน **4 กรณีศึกษาอุตสาหกรรมมาตรฐาน AIAG** (Machining `X̄-R + Cpk(AIAG)`, Assembly `I-MR`, Defect `p/u Chart`, และ PPAP `Cpk(AIAG)` Release Study)!",
       "interactiveIds": [],
       "assetIds": [
         "AST-M9-017"
@@ -675,7 +675,7 @@
       },
       "prevScreenId": "M9L4-S05",
       "nextScreenId": "M9L4-S07",
-      "markdownEn": "- **4 Key Takeaways from Module 9:** $\\sigma^2_{\\text{obs}} = \\sigma^2_{\\text{part}} + \\sigma^2_{\\text{gage}}$ → `Stability` → `Bias / Linearity` → Gage R&R: `EV` vs `AV` (`%GRR < 10%`, `ndc >= 5`) then monitor `Stability` continuously → Attribute `Kappa`\n- **Final Step to Module 10 (`Capstone Industrial Cases`):** Once the measurement system passes MSA, we bring everything from **Modules 1–9** into the field across **4 AIAG-standard industrial case studies** (Machining `X̄-R + Cpk(AIAG)`, Assembly `I-MR`, Defect `p/u Chart`, and PPAP `Cpk(AIAG)` Release Study)!"
+      "markdownEn": "- **4 Key Takeaways from Module 9:** $\\sigma^2_{\\text{obs}} = \\sigma^2_{\\text{part}} + \\sigma^2_{\\text{gage}}$ → `Stability` → `Bias / Linearity` → Gage R&R: `EV` vs `AV` (`%GRR ≤ 10%`, `ndc >= 5`) then monitor `Stability` continuously → Attribute `Kappa`\n- **Final Step to Module 10 (`Capstone Industrial Cases`):** Once the measurement system passes MSA, we bring everything from **Modules 1–9** into the field across **4 AIAG-standard industrial case studies** (Machining `X̄-R + Cpk(AIAG)`, Assembly `I-MR`, Defect `p/u Chart`, and PPAP `Cpk(AIAG)` Release Study)!"
     },
     {
       "index": 28,
@@ -942,7 +942,7 @@
       "bloom": "Remember",
       "difficulty": "Easy",
       "type": "TF",
-      "question": "หากระบบการวัดมี `%GRR = 8%` ถือว่าความแปรปรวนจากเกจส่งผลต่อ $\\sigma_{\\text{obs}}$ น้อยมากจนสามารถวางใจใช้คุม Control Chart ได้",
+      "question": "หากระบบการวัดมี `%GRR = 8%` และ `ndc = 17` ถือว่าผ่านเกณฑ์ MSA และความแปรปรวนจากเกจส่งผลต่อ $\\sigma_{\\text{obs}}$ น้อยมากจนวางใจใช้คุม Control Chart ได้",
       "choices": {
         "A": "ถูก (True)",
         "B": "ผิด (False)",
@@ -950,15 +950,15 @@
         "D": "-"
       },
       "correct": "A",
-      "explanation": "`%GRR < 10%` คือเกณฑ์ Acceptable ของ AIAG ความแปรปรวนจากเกจส่งผลต่อ $\\sigma_{\\text{obs}}$ น้อยมากจนวางใจใช้คุม Control Chart ได้",
-      "questionEn": "If a measurement system has `%GRR = 8%`, gage variation has very little effect on $\\sigma_{\\text{obs}}$ and can be trusted for Control Charts.",
+      "explanation": "ผ่านทั้งสองเกณฑ์ คือ `%GRR ≤ 10%` และ `ndc >= 5` ความแปรปรวนจากเกจส่งผลต่อ $\\sigma_{\\text{obs}}$ น้อยมาก จึงวางใจใช้คุม Control Chart ได้",
+      "questionEn": "If a measurement system has `%GRR = 8%` and `ndc = 17`, it passes the MSA criteria and gage variation has very little effect on $\\sigma_{\\text{obs}}$, so it can be trusted for Control Charts.",
       "choicesEn": {
         "A": "True",
         "B": "False",
         "C": "-",
         "D": "-"
       },
-      "explanationEn": "`%GRR < 10%` is the AIAG Acceptable criterion, meaning gage variation has minimal impact on $\\sigma_{\\text{obs}}$."
+      "explanationEn": "It passes both criteria (`%GRR ≤ 10%` and `ndc >= 5`), meaning gage variation has minimal impact on $\\sigma_{\\text{obs}}$ and can be trusted for Control Charts."
     },
     {
       "id": "M9-Q010",
@@ -1206,23 +1206,23 @@
       "bloom": "Remember",
       "difficulty": "Easy",
       "type": "MC",
-      "question": "เกณฑ์ยอมรับของ **AIAG MSA** สำหรับค่า **`%GRR`** และ **`%Tolerance`** คือข้อใด",
+      "question": "เมื่อ `ndc >= 5` แล้ว เกณฑ์ยอมรับ MSA ของโรงงานสำหรับค่า **`%GRR`** (ยึด `%Tolerance`) คือข้อใด",
       "choices": {
         "A": "`< 20%` ผ่านสมบูรณ์, `20%–50%` ยอมรับแบบมีเงื่อนไข, `> 50%` ไม่ผ่าน",
         "B": "`> 30%` ผ่านสมบูรณ์, `10%–30%` ยอมรับแบบมีเงื่อนไข, `< 10%` ไม่ผ่าน",
         "C": "`< 5%` ผ่านสมบูรณ์, `5%–15%` ยอมรับแบบมีเงื่อนไข, `> 15%` ไม่ผ่าน",
-        "D": "`< 10%` ผ่านสมบูรณ์, `10%–30%` มีเงื่อนไข, `> 30%` ไม่ผ่าน"
+        "D": "`≤ 10%` ผ่าน, `> 10% – 30%` ใช้ได้แต่ต้องระวัง, `> 30%` ห้ามใช้"
       },
       "correct": "D",
-      "explanation": "กฎทองของ AIAG MSA 4th Edition คือ `< 10%` ผ่านสมบูรณ์ (Acceptable), `10%–30%` ยอมรับแบบมีเงื่อนไข (Marginal), และ `> 30%` ไม่ผ่าน (Unacceptable — ห้ามใช้)",
-      "questionEn": "What are the **AIAG MSA** acceptance criteria for **`%GRR`** and **`%Tolerance`**?",
+      "explanation": "`≤ 10%` ผ่าน, `> 10% – 30%` ใช้ได้แต่ต้องระวัง (ให้ Management ทวนสอบ), `> 30%` ห้ามใช้ และต้องมี `ndc >= 5` ด้วย (หมายเหตุ: AIAG MSA 4th Edition เขียนเกณฑ์ผ่านเป็น `< 10%`)",
+      "questionEn": "When `ndc >= 5`, what are the plant's MSA acceptance criteria for **`%GRR`** (using `%Tolerance`)?",
       "choicesEn": {
         "A": "`< 20%` Acceptable, `20%–50%` Marginal, `> 50%` Unacceptable",
         "B": "`> 30%` Acceptable, `10%–30%` Marginal, `< 10%` Unacceptable",
         "C": "`< 5%` Acceptable, `5%–15%` Marginal, `> 15%` Unacceptable",
-        "D": "`< 10%` Acceptable, `10%–30%` Marginal, `> 30%` Unacceptable"
+        "D": "`≤ 10%` Acceptable, `> 10% – 30%` Marginal, `> 30%` Unacceptable"
       },
-      "explanationEn": "The AIAG MSA golden rule is `< 10%` Acceptable, `10%–30%` Marginal (conditionally acceptable), and `> 30%` Unacceptable (do not use)."
+      "explanationEn": "`≤ 10%` is Acceptable, `> 10% – 30%` is Marginal (Management verification required), `> 30%` is Unacceptable (do not use), and `ndc >= 5` is also required (Note: AIAG MSA 4th Edition writes the pass threshold as `< 10%`)."
     },
     {
       "id": "M9-Q021",
@@ -1230,7 +1230,7 @@
       "bloom": "Remember",
       "difficulty": "Easy",
       "type": "MC",
-      "question": "ค่า **`ndc` (Number of Distinct Categories)** สำหรับระบบวัดที่ใช้คุม **SPC Control Chart** ต้องมีค่าอย่างน้อยเท่าใด",
+      "question": "ค่า **`ndc` (Number of Distinct Categories)** ของระบบวัดต้องมีอย่างน้อยเท่าใดจึงจะใช้งานได้ (ใช้ร่วมกับเกณฑ์ `%GRR`)",
       "choices": {
         "A": "`ndc >= 5`",
         "B": "`ndc >= 2`",
@@ -1238,15 +1238,15 @@
         "D": "`ndc >= 30`"
       },
       "correct": "A",
-      "explanation": "AIAG กำหนด `ndc >= 5` เป็นเกณฑ์ขั้นต่ำ แสดงว่าระบบวัดแยกแยะกลุ่มข้อมูลได้ละเอียดเพียงพอสำหรับการควบคุมกระบวนการด้วย SPC",
-      "questionEn": "What is the minimum **`ndc` (Number of Distinct Categories)** required for a measurement system used on an **SPC Control Chart**?",
+      "explanation": "`ndc >= 5` เป็นเกณฑ์ขั้นต่ำ ต่ำกว่า 5 ห้ามใช้ ไม่ว่า `%GRR` จะเป็นเท่าไร",
+      "questionEn": "What is the minimum **`ndc` (Number of Distinct Categories)** required for a measurement system to be usable (alongside the `%GRR` criterion)?",
       "choicesEn": {
         "A": "`ndc >= 5`",
         "B": "`ndc >= 2`",
         "C": "`ndc >= 10`",
         "D": "`ndc >= 30`"
       },
-      "explanationEn": "AIAG requires `ndc >= 5` at minimum, showing the gage can distinguish enough categories for SPC."
+      "explanationEn": "`ndc >= 5` is the minimum criterion; below 5 must not be used regardless of `%GRR`."
     },
     {
       "id": "M9-Q022",
@@ -1256,21 +1256,21 @@
       "type": "MC",
       "question": "ความแตกต่างระหว่าง **`%GRR (%Study Var)`** กับ **`%Tolerance`** คือข้อใด",
       "choices": {
-        "A": "`%GRR (%SV)` หารด้วย `USL - LSL` สำหรับคัด Spec ส่วน `%Tolerance` หารด้วย `TV`",
+        "A": "`%GRR (%SV)` หารด้วย `USL - LSL` ส่วน `%Tolerance` หารด้วย `TV`",
         "B": "ทั้งสองตัวใช้ตัวหาร `USL - LSL` เหมือนกัน ต่างกันแค่ `%GRR` ใช้กับข้อมูล Attribute",
-        "C": "`%GRR (%SV)` หารด้วย `TV` (ดูความเหมาะ SPC) ส่วน `%Tolerance` หารด้วย `USL - LSL`",
+        "C": "`%GRR (%SV)` หารด้วย `TV` ส่วน `%Tolerance` หารด้วย `USL - LSL`",
         "D": "`%GRR (%SV)` คิดเฉพาะ `EV` ของเกจ ส่วน `%Tolerance` คิดเฉพาะ `AV` ของผู้วัด"
       },
       "correct": "C",
-      "explanation": "เลือกตัวชี้วัดให้ตรงวัตถุประสงค์: `%GRR (%SV)` หารด้วย `TV` เพื่อดูความเหมาะกับ SPC Control Chart ส่วน `%Tolerance` หารด้วย `USL - LSL` เพื่อดูความเหมาะกับการคัด Spec",
+      "explanation": "`%GRR (%SV)` หารด้วย `TV` ส่วน `%Tolerance` หารด้วย `USL - LSL` เมื่อมีทั้งสองค่า โรงงานยึด `%Tolerance` เป็นเกณฑ์ตัดสิน (เกณฑ์ลูกค้า) และต้องมี `ndc >= 5` ด้วย",
       "questionEn": "What is the difference between **`%GRR (%Study Var)`** and **`%Tolerance`**?",
       "choicesEn": {
-        "A": "`%GRR (%SV)` divides by `USL - LSL` for Spec screening; `%Tolerance` divides by `TV`",
+        "A": "`%GRR (%SV)` divides by `USL - LSL`; `%Tolerance` divides by `TV`",
         "B": "Both divide by `USL - LSL`, except `%GRR` is used exclusively for Attribute data",
-        "C": "`%GRR (%SV)` divides by `TV` (for SPC); `%Tolerance` divides by `USL - LSL` (for Spec)",
+        "C": "`%GRR (%SV)` divides by `TV`; `%Tolerance` divides by `USL - LSL`",
         "D": "`%GRR (%SV)` includes only gage `EV`, while `%Tolerance` includes only appraiser `AV`"
       },
-      "explanationEn": "Choose the metric matching the purpose: `%GRR (%SV)` divides by `TV` for SPC suitability, whereas `%Tolerance` divides by `USL - LSL` for Spec screening suitability."
+      "explanationEn": "`%GRR (%SV)` divides by `TV`, while `%Tolerance` divides by `USL - LSL`. When both are available, the plant uses `%Tolerance` as the decision criterion (customer criterion) and also requires `ndc >= 5`."
     },
     {
       "id": "M9-Q023",
@@ -1286,7 +1286,7 @@
         "D": "พอใช้คัด Spec ได้ เพราะยึด %Tolerance = 7% เป็นหลัก แม้ ndc จะต่ำกว่า 5"
       },
       "correct": "B",
-      "explanation": "ยึด %Tolerance เป็นหลัก (7% <= 10% ผ่าน) แต่ ndc = 3 < 5 จึงห้ามใช้ไม่ว่า %GRR หรือ %Tolerance เท่าไร ต้องติดป้าย นำออกจากไลน์ แล้วปรับปรุงระบบวัดและทำ Gage R&R ใหม่",
+      "explanation": "ยึด %Tolerance เป็นหลัก (7% <= 10% ผ่าน) แต่ ndc = 3 < 5 จึงห้ามใช้ไม่ว่า %GRR หรือ %Tolerance เท่าไร ต้องติดป้าย นำออกจากไลน์ แล้วปรับปรุงระบบวัดและทำ Gage R&R ใหม่ ก่อนตัดสิน ให้ตรวจว่าชิ้นงานที่ใช้ศึกษาครอบคลุมความแปรปรวนจริงของกระบวนการ ถ้าชิ้นงานคล้ายกันเกินไป `%SV` จะสูงและ `ndc` จะต่ำเกินจริง ให้เลือกชิ้นงานใหม่แล้วทำ Gage R&R ซ้ำ",
       "questionEn": "If a Gage R&R report shows **`%Tolerance = 7%`**, but **`%GRR (%SV) = 42%`** and **`ndc = 3`**, what should the engineer conclude?",
       "choicesEn": {
         "A": "Excellent for SPC Control Charts since `%Tolerance` already passes below `10%`",
@@ -1294,7 +1294,7 @@
         "C": "Stop the line and quarantine all parts because true machine variation is excessive",
         "D": "Adequate for Spec screening by prioritizing %Tolerance = 7%, even though ndc is below 5"
       },
-      "explanationEn": "Prioritize %Tolerance (7% <= 10%, pass), but because ndc = 3 < 5, the gage must not be used regardless of %GRR or %Tolerance; tag it out, remove it from the line, improve the measurement system, and re-run Gage R&R."
+      "explanationEn": "Prioritize %Tolerance (7% <= 10%, pass), but because ndc = 3 < 5, the gage must not be used regardless of %GRR or %Tolerance; tag it out, remove it from the line, improve the measurement system, and re-run Gage R&R. Before deciding, check that the study parts cover the actual process variation. Parts that are too alike inflate `%SV` and lower `ndc`; select new parts and repeat the Gage R&R."
     },
     {
       "id": "M9-Q024",
@@ -2459,6 +2459,6 @@
       }
     ]
   },
-  "resourcesMarkdown": "# Module 9 Quick Reference: Cheat Sheet & Glossary\n\nเอกสารสรุปสำหรับปุ่ม **`Resources`** ประจำ Module 9 (`MSA Connection to SPC`: `Why MSA Before SPC`, `Gage R&R`, `Bias / Linearity / Stability` & `Attribute Kappa`)\n\n---\n\n## 1. สมการหลัก & กฎความละเอียด\n$$\\sigma^2_{\\text{observed}} = \\sigma^2_{\\text{part}} + \\sigma^2_{\\text{gage}}$$\n- **10-to-1 Resolution Rule:** ความละเอียดเครื่องวัด (`Resolution`) ต้อง $\\le \\frac{1}{10} \\times \\text{Tolerance}$\n\n---\n\n## 2. เกณฑ์ตัดสิน Gage R&R (AIAG MSA 4th Edition)\n\n| ตัวชี้วัด | สูตร | ผ่าน (`Acceptable`) | มีเงื่อนไข (`Marginal`) | ไม่ผ่าน (`Unacceptable`) |\n|---|---|---|---|---|\n| **`%GRR (%SV)`** *(คุม SPC)* | $\\frac{\\text{GRR}}{\\text{TV}} \\times 100\\%$ | **`< 10%`** | `10% – 30%` | **`> 30%`** |\n| **`%Tolerance`** *(คัด Spec)* | $\\frac{6 \\times \\text{GRR}}{\\text{USL} - \\text{LSL}} \\times 100\\%$ | **`< 10%`** | `10% – 30%` | **`> 30%`** |\n| **`ndc`** *(แยกกลุ่ม)* | $\\text{int}\\!\\left(1.41 \\times \\frac{\\text{PV}}{\\text{GRR}}\\right)$ | **`>= 5`** | `3 – 4` | **`< 5`** |\n\n- **ถ้า `EV > AV`:** ซ่อม/ปรับปรุงตัวเครื่องวัด, Fixture วัด, หรือเพิ่มความละเอียดเกจ\n- **ถ้า `AV > EV`:** ปรับมาตรฐานวิธีจับวัด (`WI`), ใช้ **Ratchet Stop Micrometer**, และฝึก Appraiser\n\n---\n\n## 3. Accuracy: Bias, Linearity, Stability & Attribute Kappa\n- **Bias:** $\\bar{X}_{\\text{obs}} - \\text{Reference}$ (เลข `0` ต้องอยู่ใน `95% CI`)\n- **Linearity:** ตรวจ Bias ด้วย Master **5 ขนาด** ครอบคลุม Operating Range (Slope ควรใกล้ `0`)\n- **Stability:** วัด Master Check Standard ทุกกะ/วัน พล็อตลง **$\\bar{X}$-$R$ Control Chart**\n- **Attribute MSA (`Kappa`):** $\\kappa \\ge 0.75$ (Good) | $< 0.40$ (Poor — ใช้ Visual Boundary Samples)\n\n---\n\n## 4. อภิธานศัพท์ (Bilingual Glossary)\n\n| Term (EN) | คำศัพท์ / ความหมาย (TH) |\n|---|---|\n| **MSA (Measurement Systems Analysis)** | การวิเคราะห์ความสามารถและความน่าเชื่อถือของระบบการวัด |\n| **Repeatability (`EV`)** | ความแปรปรวนเมื่อคนเดิม เกจเดิม วัดชิ้นเดิมซ้ำหลายครั้ง |\n| **Reproducibility (`AV`)** | ความแปรปรวนของค่าเฉลี่ยระหว่างผู้วัดต่างคนกัน |\n| **`ndc` (Number of Distinct Categories)** | จำนวนกลุ่มข้อมูลที่ระบบวัดสามารถแยกแยะออกจากกันได้ (`>= 5` สำหรับ SPC) |\n| **Bias** | ผลต่างเชิงระบบระหว่างค่าเฉลี่ยที่วัดได้กับค่ามาตรฐานอ้างอิง |\n| **Linearity** | ความคงที่ของค่า Bias ตลอดช่วงการใช้งานของเครื่องวัด |\n| **Stability** | ความสม่ำเสมอของระบบการวัดเมื่อเวลาผ่านไป |\n| **Kappa ($\\kappa$)** | ดัชนีวัดความเห็นพ้องของการตรวจแบบ Attribute (Pass/Fail) |\n",
-  "resourcesMarkdownEn": "# Module 9 Quick Reference: Cheat Sheet & Glossary\n\nSummary guide for the **`Resources`** button in Module 9 (`MSA Connection to SPC`: `Why MSA Before SPC`, `Gage R&R`, `Bias / Linearity / Stability` & `Attribute Kappa`)\n\n---\n\n## 1. Core Equation & Resolution Rule\n$$\\sigma^2_{\\text{observed}} = \\sigma^2_{\\text{part}} + \\sigma^2_{\\text{gage}}$$\n- **10-to-1 Resolution Rule:** Gage `Resolution` must be $\\le \\frac{1}{10} \\times \\text{Tolerance}$\n\n---\n\n## 2. Gage R&R Acceptance Criteria (AIAG MSA 4th Edition)\n\n| Metric | Formula | Pass (`Acceptable`) | Conditional (`Marginal`) | Fail (`Unacceptable`) |\n|---|---|---|---|---|\n| **`%GRR (%SV)`** *(for SPC)* | $\\frac{\\text{GRR}}{\\text{TV}} \\times 100\\%$ | **`< 10%`** | `10% – 30%` | **`> 30%`** |\n| **`%Tolerance`** *(for Spec)* | $\\frac{6 \\times \\text{GRR}}{\\text{USL} - \\text{LSL}} \\times 100\\%$ | **`< 10%`** | `10% – 30%` | **`> 30%`** |\n| **`ndc`** *(Distinct Categories)* | $\\text{int}\\!\\left(1.41 \\times \\frac{\\text{PV}}{\\text{GRR}}\\right)$ | **`>= 5`** | `3 – 4` | **`< 5`** |\n\n- **If `EV > AV`:** Repair/upgrade the gage, measuring fixture, or increase gage resolution\n- **If `AV > EV`:** Standardize the measurement method (`WI`), use a **Ratchet Stop Micrometer**, and train appraisers\n\n---\n\n## 3. Accuracy: Bias, Linearity, Stability & Attribute Kappa\n- **Bias:** $\\bar{X}_{\\text{obs}} - \\text{Reference}$ (`0` must fall inside the `95% CI`)\n- **Linearity:** Check Bias using **5 Master sizes** covering the Operating Range (Slope should be near `0`)\n- **Stability:** Measure a Master Check Standard every shift/day and plot on an **$\\bar{X}$-$R$ Control Chart**\n- **Attribute MSA (`Kappa`):** $\\kappa \\ge 0.75$ (Good) | $< 0.40$ (Poor — use Visual Boundary Samples)\n\n---\n\n## 4. Glossary\n\n| Term (EN) | Definition |\n|---|---|\n| **MSA (Measurement Systems Analysis)** | Analysis of the capability and reliability of a measurement system |\n| **Repeatability (`EV`)** | Variation when the same person, same gage, measures the same part repeatedly |\n| **Reproducibility (`AV`)** | Variation in average measurements between different appraisers |\n| **`ndc` (Number of Distinct Categories)** | Number of data groups the measurement system can distinguish (`>= 5` for SPC) |\n| **Bias** | Systematic difference between the observed average and the reference standard value |\n| **Linearity** | Consistency of Bias across the gage's operating range |\n| **Stability** | Consistency of the measurement system over time |\n| **Kappa ($\\kappa$)** | Agreement index for Attribute inspection (Pass/Fail) |"
+  "resourcesMarkdown": "# Module 9 Quick Reference: Cheat Sheet & Glossary\n\nเอกสารสรุปสำหรับปุ่ม **`Resources`** ประจำ Module 9 (`MSA Connection to SPC`: `Why MSA Before SPC`, `Gage R&R`, `Bias / Linearity / Stability` & `Attribute Kappa`)\n\n---\n\n## 1. สมการหลัก & กฎความละเอียด\n$$\\sigma^2_{\\text{observed}} = \\sigma^2_{\\text{part}} + \\sigma^2_{\\text{gage}}$$\n- **10-to-1 Resolution Rule:** ความละเอียดเครื่องวัด (`Resolution`) ต้อง $\\le \\frac{1}{10} \\times \\text{Tolerance}$\n\n---\n\n## 2. เกณฑ์ตัดสิน Gage R&R (AIAG MSA 4th Edition)\n\n| ตัวชี้วัด | สูตร | ผ่าน (`Acceptable`) | มีเงื่อนไข (`Marginal`) | ไม่ผ่าน (`Unacceptable`) |\n|---|---|---|---|---|\n| **`%GRR (%SV)`** *(เทียบ TV)* | $\\frac{\\text{GRR}}{\\text{TV}} \\times 100\\%$ | **`≤ 10%`** | `> 10% – 30%` | **`> 30%`** |\n| **`%Tolerance`** *(เกณฑ์ตัดสินของโรงงาน)* | $\\frac{6 \\times \\text{GRR}}{\\text{USL} - \\text{LSL}} \\times 100\\%$ | **`≤ 10%`** | `> 10% – 30%` | **`> 30%`** |\n| **`ndc`** *(แยกกลุ่ม)* | $\\text{int}\\!\\left(1.41 \\times \\frac{\\text{PV}}{\\text{GRR}}\\right)$ | **`>= 5`** | `—` | **`< 5`** |\n\n- **ต้องผ่านทั้ง `%GRR` และ `ndc`** · เมื่อมีทั้ง `%Tolerance` และ `%SV` ให้ยึด `%Tolerance`\n\n\n- **ถ้า `EV > AV`:** ซ่อม/ปรับปรุงตัวเครื่องวัด, Fixture วัด, หรือเพิ่มความละเอียดเกจ\n- **ถ้า `AV > EV`:** ปรับมาตรฐานวิธีจับวัด (`WI`), ใช้ **Ratchet Stop Micrometer**, และฝึก Appraiser\n\n---\n\n## 3. Accuracy: Bias, Linearity, Stability & Attribute Kappa\n- **Bias:** $\\bar{X}_{\\text{obs}} - \\text{Reference}$ (เลข `0` ต้องอยู่ใน `95% CI`)\n- **Linearity:** ตรวจ Bias ด้วย Master **5 ขนาด** ครอบคลุม Operating Range (Slope ควรใกล้ `0`)\n- **Stability:** วัด Master Check Standard ทุกกะ/วัน พล็อตลง **$\\bar{X}$-$R$ Control Chart**\n- **Attribute MSA (`Kappa`):** $\\kappa \\ge 0.75$ (Good) | $< 0.40$ (Poor — ใช้ Visual Boundary Samples)\n\n---\n\n## 4. อภิธานศัพท์ (Bilingual Glossary)\n\n| Term (EN) | คำศัพท์ / ความหมาย (TH) |\n|---|---|\n| **MSA (Measurement Systems Analysis)** | การวิเคราะห์ความสามารถและความน่าเชื่อถือของระบบการวัด |\n| **Repeatability (`EV`)** | ความแปรปรวนเมื่อคนเดิม เกจเดิม วัดชิ้นเดิมซ้ำหลายครั้ง |\n| **Reproducibility (`AV`)** | ความแปรปรวนของค่าเฉลี่ยระหว่างผู้วัดต่างคนกัน |\n| **`ndc` (Number of Distinct Categories)** | จำนวนกลุ่มข้อมูลที่ระบบวัดสามารถแยกแยะออกจากกันได้ (ต้อง `>= 5` จึงใช้งานได้) |\n| **Bias** | ผลต่างเชิงระบบระหว่างค่าเฉลี่ยที่วัดได้กับค่ามาตรฐานอ้างอิง |\n| **Linearity** | ความคงที่ของค่า Bias ตลอดช่วงการใช้งานของเครื่องวัด |\n| **Stability** | ความสม่ำเสมอของระบบการวัดเมื่อเวลาผ่านไป |\n| **Kappa ($\\kappa$)** | ดัชนีวัดความเห็นพ้องของการตรวจแบบ Attribute (Pass/Fail) |\n",
+  "resourcesMarkdownEn": "# Module 9 Quick Reference: Cheat Sheet & Glossary\n\nSummary guide for the **`Resources`** button in Module 9 (`MSA Connection to SPC`: `Why MSA Before SPC`, `Gage R&R`, `Bias / Linearity / Stability` & `Attribute Kappa`)\n\n---\n\n## 1. Core Equation & Resolution Rule\n$$\\sigma^2_{\\text{observed}} = \\sigma^2_{\\text{part}} + \\sigma^2_{\\text{gage}}$$\n- **10-to-1 Resolution Rule:** Gage `Resolution` must be $\\le \\frac{1}{10} \\times \\text{Tolerance}$\n\n---\n\n## 2. Gage R&R Acceptance Criteria (AIAG MSA 4th Edition)\n\n| Metric | Formula | Pass (`Acceptable`) | Conditional (`Marginal`) | Fail (`Unacceptable`) |\n|---|---|---|---|---|\n| **`%GRR (%SV)`** *(vs TV)* | $\\frac{\\text{GRR}}{\\text{TV}} \\times 100\\%$ | **`≤ 10%`** | `> 10% – 30%` | **`> 30%`** |\n| **`%Tolerance`** *(plant decision basis)* | $\\frac{6 \\times \\text{GRR}}{\\text{USL} - \\text{LSL}} \\times 100\\%$ | **`≤ 10%`** | `> 10% – 30%` | **`> 30%`** |\n| **`ndc`** *(Distinct Categories)* | $\\text{int}\\!\\left(1.41 \\times \\frac{\\text{PV}}{\\text{GRR}}\\right)$ | **`>= 5`** | `—` | **`< 5`** |\n\n- **Must pass both `%GRR` and `ndc`** · When both `%Tolerance` and `%SV` exist, use `%Tolerance`\n\n\n- **If `EV > AV`:** Repair/upgrade the gage, measuring fixture, or increase gage resolution\n- **If `AV > EV`:** Standardize the measurement method (`WI`), use a **Ratchet Stop Micrometer**, and train appraisers\n\n---\n\n## 3. Accuracy: Bias, Linearity, Stability & Attribute Kappa\n- **Bias:** $\\bar{X}_{\\text{obs}} - \\text{Reference}$ (`0` must fall inside the `95% CI`)\n- **Linearity:** Check Bias using **5 Master sizes** covering the Operating Range (Slope should be near `0`)\n- **Stability:** Measure a Master Check Standard every shift/day and plot on an **$\\bar{X}$-$R$ Control Chart**\n- **Attribute MSA (`Kappa`):** $\\kappa \\ge 0.75$ (Good) | $< 0.40$ (Poor — use Visual Boundary Samples)\n\n---\n\n## 4. Glossary\n\n| Term (EN) | Definition |\n|---|---|\n| **MSA (Measurement Systems Analysis)** | Analysis of the capability and reliability of a measurement system |\n| **Repeatability (`EV`)** | Variation when the same person, same gage, measures the same part repeatedly |\n| **Reproducibility (`AV`)** | Variation in average measurements between different appraisers |\n| **`ndc` (Number of Distinct Categories)** | Number of data categories the measurement system can distinguish (must be `>= 5` to be usable) |\n| **Bias** | Systematic difference between the observed average and the reference standard value |\n| **Linearity** | Consistency of Bias across the gage's operating range |\n| **Stability** | Consistency of the measurement system over time |\n| **Kappa ($\\kappa$)** | Agreement index for Attribute inspection (Pass/Fail) |"
 }

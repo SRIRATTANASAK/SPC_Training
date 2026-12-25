@@ -152,7 +152,7 @@ $$P_p = \frac{\text{USL} - \text{LSL}}{6 s_{\text{overall}}}, \qquad C_{pk(JEDEC
 ## M4L4-S01 — Prerequisite Gate Before Claiming Capability
 `<Asset id="AST-M4-014" />`
 - **กฎเหล็ก 3 ด่านก่อนรายงาน $C_p/C_{pk(AIAG)}$:**
-  1. **MSA Ready:** ระบบวัดผ่าน Gage R&R (`%GRR < 10%` หรือตามเกณฑ์ AIAG) — มิฉะนั้น Measurement Error จะกด $C_{pk(AIAG)}$ ต่ำปลอม!
+  1. **MSA Ready:** ระบบวัดผ่าน Gage R&R (`%GRR ≤ 10%` และ `ndc >= 5` · ช่วง `> 10% – 30%` ต้องให้ Management ทวนสอบ) — มิฉะนั้น Measurement Error จะกด $C_{pk(AIAG)}$ ต่ำปลอม!
   2. **Statistical Stability:** ตรวจ Control Chart ก่อน! ถ้ายัง **Unstable** ยังไม่รายงานความสามารถ ($C_p/C_{pk(AIAG)}$) และรีบกำจัด Special Cause — ถ้าลูกค้าบังคับ ให้ติดป้ายว่าเป็น performance ของข้อมูลชุดนั้น ทำนายอนาคตไม่ได้ (AIAG p.132, p.127; ISQC p.363)
   3. **Normality Check:** ถ้าข้อมูลเบ้ (`p-value < 0.05`) ห้ามใช้สูตร $\bar{x} \pm 3\sigma$ ตรงๆ (ต้องใช้ Box-Cox/Johnson Transformation หรือ Percentile Non-normal Capability)
 

@@ -243,9 +243,10 @@ export const AstM7002Roadmap: React.FC<VisualProps> = ({ caption, step }) => (
                   <div data-grr-gate="" className="mt-1 space-y-1 rounded border border-slate-300 bg-white px-2 py-1">
                     <div className="text-xs font-bold text-slate-800 sm:text-sm">{uiT('ด่านเครื่องมือวัด (%GRR) — ไม่ใช่เกณฑ์ Cp/Cpk(AIAG)')}</div>
                     <div className="flex flex-wrap gap-1 text-xs sm:text-sm">
-                      <span className="rounded bg-slate-100 px-1.5 py-0.5">{uiT('< 10% ใช้ได้')}</span>
-                      <span className="rounded bg-slate-100 px-1.5 py-0.5">{uiT('10–30% ใช้ได้ตามเงื่อนไข')}</span>
-                      <span className="rounded bg-slate-100 px-1.5 py-0.5">{uiT('> 30% ยังไม่ควรใช้ตัดสิน')}</span>
+                      <span className="rounded bg-slate-100 px-1.5 py-0.5">{uiT('≤ 10% ใช้ได้')}</span>
+                      <span className="rounded bg-slate-100 px-1.5 py-0.5">{uiT('> 10–30% ใช้ได้แต่ต้องระวัง')}</span>
+                      <span className="rounded bg-slate-100 px-1.5 py-0.5">{uiT('> 30% ห้ามใช้')}</span>
+                      <span className="rounded bg-slate-100 px-1.5 py-0.5">{uiT('ndc ≥ 5')}</span>
                     </div>
                     <div className="text-xs font-bold text-amber-800 sm:text-sm">{uiT('เสถียรก่อน แล้วจึง Cp/Cpk(AIAG)')}</div>
                   </div>

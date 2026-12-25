@@ -49,9 +49,10 @@ export const UI_DICT_M07: Record<string, string> = {
     '4-phase SPC deployment plan with Gage R&R measurement gate',
   'ด่านเครื่องมือวัด (%GRR) — ไม่ใช่เกณฑ์ Cp/Cpk(AIAG)':
     'Measurement Gage Gate (%GRR) — not a Cp/Cpk(AIAG) criterion',
-  '< 10% ใช้ได้': '< 10% Acceptable',
-  '10–30% ใช้ได้ตามเงื่อนไข': '10–30% Conditional',
-  '> 30% ยังไม่ควรใช้ตัดสิน': '> 30% Not Suitable',
+  '≤ 10% ใช้ได้': '≤ 10% Acceptable',
+  '> 10–30% ใช้ได้แต่ต้องระวัง': '> 10–30% Use with Caution',
+  '> 30% ห้ามใช้': '> 30% Do Not Use',
+  'ndc ≥ 5': 'ndc ≥ 5',
   'เสถียรก่อน แล้วจึง Cp/Cpk(AIAG)': 'Stability First, Then Cp/Cpk(AIAG)',
 
   // V3 · M7L1-S03 · AST-M7-003

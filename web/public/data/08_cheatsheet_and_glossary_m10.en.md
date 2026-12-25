@@ -16,7 +16,7 @@ Summary document for the **`Resources`** button in Module 10 (Summary of 4 AIAG 
 ---
 
 ## 2. Master SPC Deployment Checklist (10-Module Integration)
-1. **CTQ & MSA First:** Select CTQ from PFMEA → verify `10-to-1` Resolution, Bias/Linearity, and Gage R&R (`%GRR < 10%`, `ndc >= 5`)
+1. **CTQ & MSA First:** Select CTQ from PFMEA → verify `10-to-1` Resolution, Bias/Linearity, and Gage R&R (`%GRR ≤ 10%`, `ndc >= 5`)
 2. **Chart & Subgroup:** Choose the right Chart (`I-MR`, `X̄-R`, `X̄-S`, `p, np, c, u`) and collect Rational Subgroups continuously without mixing Streams
 3. **Rules & OCAP:** Set `Mandatory Rules` + `>= 1 Optional Rule` → on OOC, execute **Pause → Contain Backtrack → Verify Gage/Data → 7 QC + 5 Why + Poka-Yoke**
 4. **Sustain:** Audit shop-floor discipline with **LPA (`AIAG CQI-8`)** and update **PFMEA / Control Plan** in a closed loop

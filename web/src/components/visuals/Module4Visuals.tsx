@@ -715,7 +715,7 @@ const GateIcon: React.FC<{ kind: 'msa' | 'stable' | 'normal' }> = ({ kind }) => 
         <path d="M 30 86 A 70 70 0 0 1 72 28" fill="none" stroke="#10b981" strokeWidth="14" />
         <line x1="100" y1="86" x2="64" y2="40" stroke="#0f172a" strokeWidth="3" strokeLinecap="round" />
         <circle cx="100" cy="86" r="6" fill="#0f172a" />
-        <text x="100" y="106" textAnchor="middle" fontSize="12" fontWeight="700" fill="#047857">%GRR &lt; 10%</text>
+        <text x="100" y="106" textAnchor="middle" fontSize="12" fontWeight="700" fill="#047857">%GRR ≤ 10%</text>
       </>
     )}
     {kind === 'stable' && (
@@ -751,7 +751,7 @@ const GateIcon: React.FC<{ kind: 'msa' | 'stable' | 'normal' }> = ({ kind }) => 
 export const AstM4014PrerequisiteGates: React.FC = () => {
   const [unlocked, setUnlocked] = useState(3);
   const gates = [
-    { title: '1) MSA Ready', detail: '%GRR < 10% ระบบวัดผ่าน', kind: 'msa' as const, tone: 'border-emerald-400' },
+    { title: '1) MSA Ready', detail: '%GRR ≤ 10% และ ndc ≥ 5', kind: 'msa' as const, tone: 'border-emerald-400' },
     { title: '2) Stability', detail: 'Control Chart เสถียร ไม่มี Special Cause', kind: 'stable' as const, tone: 'border-sky-400' },
     { title: '3) Normality', detail: 'ข้อมูลปกติ p ≥ 0.05', kind: 'normal' as const, tone: 'border-indigo-400' },
   ];

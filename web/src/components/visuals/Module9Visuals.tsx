@@ -421,8 +421,8 @@ export const V6_FORMULAS = [
   { k: 'GRR', f: 'GRR = √(EV² + AV²) · PV = Rp × K₃ · TV = √(GRR² + PV²)', n: 'n = 10 Parts → K₃ = 0.3146' },
 ];
 export const V6_METRICS = [
-  { k: '%GRR (%Study Var)', f: '= GRR / TV × 100%', use: 'ใช้ดูความเหมาะสมกับ SPC Control Chart', tone: 'border-violet-400 bg-violet-50 text-violet-950' },
-  { k: '%Tolerance', f: '= 6 × GRR / (USL − LSL) × 100%', use: 'ใช้ดูความเหมาะสมกับการตรวจรับ / คัด Spec', tone: 'border-sky-400 bg-sky-50 text-sky-950' },
+  { k: '%GRR (%Study Var)', f: '= GRR / TV × 100%', use: 'ใช้ดูว่าเกจแยกความต่างของกระบวนการได้ดีเพียงใด', tone: 'border-violet-400 bg-violet-50 text-violet-950' },
+  { k: '%Tolerance', f: '= 6 × GRR / (USL − LSL) × 100%', use: 'เกณฑ์ตัดสินของโรงงาน (เทียบช่วงสเปก)', tone: 'border-sky-400 bg-sky-50 text-sky-950' },
   { k: 'ndc', f: '= int(1.41 × PV / GRR)', use: 'จำนวนกลุ่มข้อมูลที่เครื่องวัดแยกแยะได้', tone: 'border-emerald-400 bg-emerald-50 text-emerald-950' },
 ];
 export const AstM9006Formulas: React.FC<VisualProps> = ({ caption, step }) => {
@@ -458,15 +458,15 @@ export const AstM9006Formulas: React.FC<VisualProps> = ({ caption, step }) => {
 
 /* ========== V7 · M9L2-S04 · AST-M9-007 ========== */
 export const V7_LIGHTS = [
-  { key: 'green', range: '< 10%', label: 'ผ่านสมบูรณ์ (Acceptable)', tone: 'bg-emerald-500', ink: 'text-emerald-950', box: 'border-emerald-400 bg-emerald-50' },
-  { key: 'amber', range: '10% – 30%', label: 'ยอมรับแบบมีเงื่อนไข (Marginal) — ขึ้นกับความสำคัญ / ต้นทุน', tone: 'bg-amber-400', ink: 'text-amber-950', box: 'border-amber-400 bg-amber-50' },
-  { key: 'red', range: '> 30%', label: 'ไม่ผ่าน (Unacceptable) — ห้ามใช้ ต้องแก้ไขทันที', tone: 'bg-rose-600', ink: 'text-rose-950', box: 'border-rose-400 bg-rose-50' },
+  { key: 'green', range: '≤ 10%', label: 'ผ่าน (Acceptable)', tone: 'bg-emerald-500', ink: 'text-emerald-950', box: 'border-emerald-400 bg-emerald-50' },
+  { key: 'amber', range: '> 10% – 30%', label: 'ใช้ได้แต่ต้องระวัง — ให้ Management ทวนสอบ', tone: 'bg-amber-400', ink: 'text-amber-950', box: 'border-amber-400 bg-amber-50' },
+  { key: 'red', range: '> 30%', label: 'ห้ามใช้ — ติดป้ายและนำออกจากไลน์', tone: 'bg-rose-600', ink: 'text-rose-950', box: 'border-rose-400 bg-rose-50' },
 ];
 export const AstM9007TrafficLight: React.FC<VisualProps> = ({ caption, step }) => {
   const show = (k: number) => step === undefined || step >= k;
   return (
     <SvgFigure caption={caption} teachingData={false} stepCount={4}>
-      <A11yTitle title={uiT('ไฟจราจรเกณฑ์ AIAG น้อยกว่า 10 เปอร์เซ็นต์เขียว 10 ถึง 30 เหลือง มากกว่า 30 แดง และ ndc อย่างน้อย 5')} />
+      <A11yTitle title={uiT('ไฟจราจรเกณฑ์ MSA น้อยกว่าหรือเท่ากับ 10 เปอร์เซ็นต์เขียว มากกว่า 10 ถึง 30 เหลือง มากกว่า 30 แดง และ ndc อย่างน้อย 5')} />
       <div className="text-sm font-bold text-slate-900">{uiT('%GRR และ %Tolerance')}</div>
       <ul className="space-y-1">
         {V7_LIGHTS.map(
@@ -484,12 +484,12 @@ export const AstM9007TrafficLight: React.FC<VisualProps> = ({ caption, step }) =
       {show(4) && (
         <>
           <div data-ndc="" className="rounded-lg border-2 border-emerald-500 bg-white px-2 py-1 text-sm text-slate-900">
-            <b>ndc ≥ 5</b> {uiT('ผ่าน ·')} <b>ndc &lt; 5</b> {uiT('ใช้คุม SPC ไม่ได้')} <span className="text-xs text-slate-600 sm:text-sm">{uiT('(เกณฑ์ AIAG ใช้ ≥ 5 อย่างเดียว)')}</span>
+            <b>ndc ≥ 5</b> {uiT('ผ่าน ·')} <b>ndc &lt; 5</b> {uiT('ห้ามใช้')} <span className="text-xs text-slate-600 sm:text-sm">{uiT('(เกณฑ์ AIAG ใช้ ≥ 5 อย่างเดียว)')}</span>
           </div>
           <div data-warning="" className="rounded-lg border-2 border-amber-500 bg-amber-50 px-2 py-1 text-amber-950">
             <div className="text-sm font-bold">{uiT('⚠ ข้อควรระวัง')}</div>
             <div className="text-xs leading-snug sm:text-sm">
-              {uiT('%Tolerance < 10% แต่ %GRR (%SV) > 30% = เกจพอใช้คัด Spec ได้ แต่')} <b>{uiT('ใช้ทำ SPC Control Chart ไม่ได้')}</b> {uiT('เพราะความแปรปรวนเกจกลบความแปรปรวนชิ้นงาน')}
+              {uiT('ต้องผ่านทั้ง %GRR และ ndc · มีทั้ง %Tolerance และ %SV ให้ยึด %Tolerance')}
             </div>
           </div>
         </>
@@ -682,7 +682,7 @@ export const V12_TARGETS = [
   { key: 'noacc-prec', acc: false, prec: true, label: 'คลาดเป้า + เกาะกลุ่ม', dots: spread(0.45, -0.4, 0.12) },
   { key: 'noacc-noprec', acc: false, prec: false, label: 'คลาดเป้า + กระจาย', dots: spread(0.35, -0.3, 0.5) },
 ];
-export const V12_STEPS = ['Discrimination (10-to-1 + Calibration)', 'Stability', 'Accuracy (Bias & Linearity)', 'Precision (Gage R&R < 10% · ndc ≥ 5)'];
+export const V12_STEPS = ['Discrimination (10-to-1 + Calibration)', 'Stability', 'Accuracy (Bias & Linearity)', 'Precision (Gage R&R ≤ 10% · ndc ≥ 5)'];
 export const AstM9009AccPrec: React.FC<VisualProps> = ({ caption, step }) => {
   const show = (k: number) => step === undefined || step >= k;
   const mark = (ok: boolean) => (ok ? '✓' : '✕');
@@ -1188,7 +1188,7 @@ export const AstM9015BeforeAfter: React.FC<VisualProps> = ({ caption, step }) =>
                   { k: '%GRR', v: n.pctGRR, text: `${f2(n.pctGRR)}%` },
                   { k: '%Tol', v: n.pctTol, text: `${f2(n.pctTol)}%` },
                 ]}
-                foot={uiT('ndc = {0} → ใช้คุม SPC ไม่ได้ ✕', n.ndc)}
+                foot={uiT('ndc = {0} → ห้ามใช้ ✕', n.ndc)}
                 data={{ grr: f2(n.pctGRR), tol: f2(n.pctTol), ndc: n.ndc }}
               />
             )}
@@ -1280,7 +1280,7 @@ export const AstM9016Kappa: React.FC<VisualProps> = ({ caption, step }) => {
 };
 
 /* ========== V20 · M9L4-S06 · AST-M9-017 ========== */
-export const V20_KEYS = ['σ²obs = σ²part + σ²gage', 'Stability', 'Bias / Linearity', 'Gage R&R: EV vs AV (%GRR < 10%, ndc ≥ 5) + เฝ้า Stability', 'Attribute Kappa'];
+export const V20_KEYS = ['σ²obs = σ²part + σ²gage', 'Stability', 'Bias / Linearity', 'Gage R&R: EV vs AV (%GRR ≤ 10%, ndc ≥ 5) + เฝ้า Stability', 'Attribute Kappa'];
 export const V20_CASES = ['Machining X̄-R + Cpk(AIAG)', 'Assembly I-MR', 'Defect p/u Chart', 'PPAP Cpk(AIAG) Release Study'];
 export const AstM9017Bridge: React.FC<VisualProps> = ({ caption, step }) => {
   const show = (k: number) => step === undefined || step >= k;
@@ -1329,8 +1329,8 @@ export const AstM9017Bridge: React.FC<VisualProps> = ({ caption, step }) => {
 /* ========== V21 · M9L4-S08 · AST-M9-018 ========== */
 /** every value below must appear verbatim (token) in module-09.json — checked by the test script (P10) */
 export const V21_ITEMS = [
-  { show: '%GRR & %Tol < 10% (10–30% มีเงื่อนไข · > 30% ห้ามใช้)', tokens: ['< 10%', '10% – 30%', '> 30%'], src: 'M9L2-S04' },
-  { show: 'ndc ≥ 5 สำหรับงาน SPC', tokens: ['ndc >= 5'], src: 'M9L2-S04' },
+  { show: '%GRR ≤ 10% (> 10–30% ระวัง · > 30% ห้ามใช้)', tokens: ['≤ 10%', '> 10% – 30%', '> 30%'], src: 'M9L2-S04' },
+  { show: 'ndc ≥ 5 (ต่ำกว่า 5 ห้ามใช้)', tokens: ['>= 5'], src: 'M9L2-S04' },
   { show: 'กฎ 10-to-1: ความละเอียด ≥ 1 ใน 10 ของ Tolerance', tokens: ['10-to-1', '1 ใน 10 ของ Tolerance'], src: 'M9L1-S03' },
   { show: 'Attribute: Kappa ≥ 0.75 ดี · < 0.40 แย่', tokens: ['0.75', '0.40'], src: 'M9L4-S05' },
   { show: 'EV > AV → ซ่อมเกจ · AV > EV → WI / Ratchet Stop', tokens: ['EV > AV', 'AV > EV', 'Ratchet Stop'], src: 'M9L2-S05' },
@@ -1382,8 +1382,8 @@ export const M9_STEP_CUES: Record<string, { cue: string; seg: number }[]> = {
     { cue: '%GRR · %Tol · ndc', seg: 0 },
   ],
   'M9L2-S04': [
-    { cue: '< 10% ผ่านสมบูรณ์', seg: 0 },
-    { cue: '10–30% มีเงื่อนไข', seg: 1 },
+    { cue: '≤ 10% ผ่าน', seg: 0 },
+    { cue: '> 10–30% ใช้ได้แต่ต้องระวัง', seg: 1 },
     { cue: '> 30% ห้ามใช้', seg: 2 },
     { cue: 'ndc ≥ 5 + กล่องเตือน', seg: 3 },
   ],

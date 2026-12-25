@@ -421,7 +421,7 @@ export const AstM10002Case1Brief: React.FC<VisualProps> = ({ caption, step }) =>
         <div data-msa="" className="rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-sm text-slate-900">
           <b>{uiT("MSA ผ่าน Gage R&R")}</b> · {uiT("ไมโครมิเตอร์ 0.001 mm")}
           <div>
-            %GRR = 6.5% &lt; 10% · ndc = 18
+            %GRR = 6.5% ≤ 10% · ndc = 18
             <Assumed>{uiT(ASSUMED_LABEL)}</Assumed>
           </div>
           <div className="text-xs text-slate-700">{uiT("ไม่มีไฟล์ผล MSA ของ Case 1 ในชุดข้อมูล")}</div>
@@ -938,7 +938,7 @@ export const AstM10012Gates: React.FC<VisualProps> = ({ caption, step }) => {
       <A11yTitle title={uiT("สามด่านบังคับก่อนปล่อยค่า Cpk(AIAG) ด่านเอ็มเอสเอ ด่านความเสถียร และด่านการแจกแจงปกติ")} />
       {show(1) && (
         <div data-gate="1" className="rounded-lg border-2 border-amber-400 bg-amber-50 px-3 py-1 text-sm text-amber-950">
-          <b>1) MSA Gate:</b> %GRR &lt; 10%
+          <b>1) MSA Gate:</b> %GRR ≤ 10%, ndc ≥ 5
           <Assumed>{uiT(ASSUMED_LABEL)}</Assumed>
           <div className="text-xs">{uiT(V12_MSA_NOTE)}</div>
         </div>

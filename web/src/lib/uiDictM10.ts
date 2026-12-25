@@ -202,7 +202,7 @@ export const UI_DICT_M10: Record<string, string> = {
   '2.47 ใช้ overall SD (Cpk(JEDEC)) สำหรับอ้างอิงเท่านั้น เกณฑ์ PPAP ต้องใช้ Cpk(AIAG) (within-subgroup) = 2.44': '2.47 uses overall SD (Cpk(JEDEC)) for reference only; PPAP requires within-subgroup Cpk(AIAG) = 2.44',
   'ค่า Cpk(AIAG) ยังไม่ตรง (คำนวณ min(Cpu, Cpl) จาก σ̂w = R̄/2.326)': 'Cpk(AIAG) value does not match (compute min(Cpu, Cpl) from σ̂w = R̄/2.326)',
   '2. ตรวจครบ 3 Gates:': '2. Verify all 3 Gates:',
-  'MSA %GRR < 10% (ผ่านจากข้อมูลเคส)': 'MSA %GRR < 10% (passed per case brief)',
+  'MSA %GRR ≤ 10% (ผ่านจากข้อมูลเคส)': 'MSA %GRR ≤ 10% (passed per case brief)',
   'Stability 0 OOC (คำนวณจริง)': 'Stability 0 OOC (computed)',
   'Cpk(AIAG) ≥ 1.67 (เกณฑ์โรงงาน AIAG)': 'Cpk(AIAG) ≥ 1.67 (AIAG plant target)',
   'ส่งขออนุมัติ PPAP Release': 'Submit PPAP Release Request',

@@ -28,8 +28,9 @@ export const UI_DICT_M04: Record<string, string> = {
     'Capability → PPM 6-Step Ladder: 0.67 to 2.00 (including 1.50 → 6.8 PPM)',
   'แอนิเมชันการคำนวณ Cp, Cpk(AIAG), Pp, Cpk(JEDEC) ทีละ 6 ขั้นตอน':
     'Step-by-step animation calculating Cp, Cpk(AIAG), Pp, and Cpk(JEDEC) in 6 steps',
-  '3 ด่านก่อนอ้าง Capability: MSA < 10% → แผนภูมิเสถียร → ข้อมูลปกติ':
-    '3 Gates Before Claiming Capability: MSA < 10% → Stable Chart → Normal Data',
+  '3 ด่านก่อนอ้าง Capability: MSA ผ่าน (%GRR ≤ 10%, ndc ≥ 5) → แผนภูมิเสถียร → ข้อมูลปกติ':
+    '3 Gates Before Claiming Capability: MSA Pass (%GRR ≤ 10%, ndc ≥ 5) → Stable Chart → Normal Data',
+  '%GRR ≤ 10% และ ndc ≥ 5': '%GRR ≤ 10% and ndc ≥ 5',
   'ตารางเกณฑ์ของโรงงาน: Cpk(AIAG) ≥ 1.67 · Cpk(JEDEC) ≥ 1.50':
     'Factory Criteria Table: Cpk(AIAG) ≥ 1.67 · Cpk(JEDEC) ≥ 1.50',
   'ข้อกำหนดหลักของมาตรฐาน JEDEC JESD557C':
@@ -213,7 +214,6 @@ export const UI_DICT_M04: Record<string, string> = {
   'ปลดล็อกด่านถัดไป หรือเริ่มปลดล็อกใหม่': 'Unlock next gate or reset gates',
   'เริ่มปลดล็อกใหม่': 'Reset Gates',
   'ปลดล็อกด่านถัดไป': 'Unlock Next Gate',
-  '%GRR < 10% ระบบวัดผ่าน': '%GRR < 10% measurement system passes',
   'Control Chart เสถียร ไม่มี Special Cause': 'Control Chart is stable, no Special Cause',
   'ข้อมูลปกติ p ≥ 0.05': 'Normal data p ≥ 0.05',
   'ยังไม่ครบทุกด่าน — ห้ามรายงาน Cp/Cpk(AIAG)': 'Not all gates passed — do not report Cp/Cpk(AIAG)',
