@@ -175,7 +175,7 @@
 
 ## Screen M3L3-S04B — Borderline p-value: Two JMP Examples
 - **Learning Objective:** เข้าใจการตัดสินใจเมื่อ `p-value` แสดง `0.0500` แบบก้ำกึ่ง โดยดูช่วงความเชื่อมั่น (CI95) ทศนิยมเพิ่ม และหลีกเลี่ยงการเปลี่ยนกฎหลังเห็นผล
-- **Duration:** 45s
+- **Duration:** 49s
 - **Layout:** Big Number (`0.0500`) → Pair Cards comparing Example 1 (`0.0500*`, Reject $H_0$) vs Example 2 (`0.0500`, Fail to Reject $H_0$) → Action Checklist
 - **Asset ID:** N/A
 - **On Screen Text:** "โปรแกรมแสดง `p = 0.0500` เหมือนกัน แต่ตัดสินต่างกัน — ดูช่วงความเชื่อมั่น ไม่ใช่แค่เลข p"

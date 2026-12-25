@@ -1047,7 +1047,7 @@
       "voiceover": {
         "audioId": "AUD-M3L3-S04B",
         "audioFile": "/audio/module-03/AUD-M3L3-S04B.mp3",
-        "duration": "45 sec",
+        "duration": "49 sec",
         "displayScriptTh": "ดูตัวอย่างจากโปรแกรม JMP สองชุด ค่า p-value แสดง 0.0500 เหมือนกัน แต่ผลตัดสินต่างกัน ชุดแรกมีเครื่องหมายดอกจัน ช่วงความเชื่อมั่น 95% ไม่รวมค่าเป้า 181.65 แปลว่า p ต่ำกว่า 0.05 เล็กน้อย จึงปฏิเสธ H0 ชุดที่สองไม่มีดอกจัน ช่วงความเชื่อมั่นของผลต่างรวมศูนย์ แปลว่า p สูงกว่า 0.05 เล็กน้อย จึงยังไม่ปฏิเสธ H0 ทั้งสองชุดเป็นผลก้ำกึ่ง อย่าตัดสินจาก p-value เพียงอย่างเดียว และห้ามเปลี่ยนเป็นการทดสอบทางเดียวหลังเห็นผลแล้ว ให้ตรวจข้อมูลผิดปกติและระบบวัด เทียบขนาดผลต่างกับสเปก แล้วยืนยันด้วยข้อมูลชุดใหม่ที่กำหนดจำนวนตัวอย่างไว้ล่วงหน้า",
         "ttsCleanTh": "ดูตัวอย่างจากโปรแกรม เจเอ็มพี สองชุด ค่า พีแวลู แสดง ศูนย์จุดศูนย์ห้าศูนย์ศูนย์ เหมือนกัน แต่ผลตัดสินต่างกัน ชุดแรกมีเครื่องหมายดอกจัน ช่วงความเชื่อมั่น เก้าสิบห้าเปอร์เซ็นต์ ไม่รวมค่าเป้า หนึ่งร้อยแปดสิบเอ็ดจุดหกห้า แปลว่า ค่า พี ต่ำกว่า ศูนย์จุดศูนย์ห้า เล็กน้อย จึงปฏิเสธ เอชศูนย์, ชุดที่สองไม่มีดอกจัน ช่วงความเชื่อมั่นของผลต่างรวมศูนย์ แปลว่า ค่า พี สูงกว่า ศูนย์จุดศูนย์ห้า เล็กน้อย จึงยังไม่ปฏิเสธ เอชศูนย์ ทั้งสองชุดเป็นผลก้ำกึ่ง อย่าตัดสินจาก พีแวลู เพียงอย่างเดียว และห้ามเปลี่ยนเป็นการทดสอบทางเดียวหลังเห็นผลแล้ว ให้ตรวจข้อมูลผิดปกติและระบบวัด เทียบขนาดผลต่างกับสเปก แล้วยืนยันด้วยข้อมูลชุดใหม่ที่กำหนดจำนวนตัวอย่างไว้ล่วงหน้า",
         "enReference": "Look at two examples from JMP. Both show a p-value of zero point zero five zero zero, yet the decisions differ. The first has an asterisk. Its ninety five percent confidence interval does not include the target of one hundred eighty one point six five, so p is slightly below zero point zero five and we reject H zero. The second has no asterisk. Its interval for the difference includes zero, so p is slightly above zero point zero five and we fail to reject H zero. Both results are borderline. Do not decide from the p-value alone, and never switch to a one-sided test after seeing the result. Check for unusual data and the measurement system, compare the size of the difference with the specification, then confirm with new data using a sample size fixed in advance."
@@ -1059,7 +1059,7 @@
           "index": 1,
           "id": "M3L3-S04B-SC1",
           "at": 0.0,
-          "duration": 7.0,
+          "duration": 9.1,
           "visual": "big-number",
           "visualParams": {
             "value": "0.0500",
@@ -1073,8 +1073,8 @@
         {
           "index": 2,
           "id": "M3L3-S04B-SC2",
-          "at": 7.0,
-          "duration": 19.0,
+          "at": 9.1,
+          "duration": 23.1,
           "visual": "pair-cards",
           "visualParams": {
             "items": [
@@ -1098,8 +1098,8 @@
         {
           "index": 3,
           "id": "M3L3-S04B-SC3",
-          "at": 26.0,
-          "duration": 9.0,
+          "at": 32.2,
+          "duration": 7.8,
           "visual": "pair-cards",
           "visualParams": {
             "items": [
@@ -1128,8 +1128,8 @@
         {
           "index": 4,
           "id": "M3L3-S04B-SC4",
-          "at": 35.0,
-          "duration": 10.0,
+          "at": 40.0,
+          "duration": 9.2,
           "visual": "pair-cards",
           "visualParams": {
             "items": [

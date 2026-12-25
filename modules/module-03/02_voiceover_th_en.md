@@ -132,7 +132,7 @@
 - **EN Reference:**  
   The decision aid reported by statistical software is the p-value. Remember the simple rule: if the p is low, the null must go. If the p-value is below zero point zero five, reject H zero, meaning there is enough evidence of a difference. If the p-value is greater than or equal to zero point zero five, there is not enough evidence to conclude a difference.
 
-### AUD-M3L3-S04B (45 sec) — Borderline p-value: Two JMP Examples
+### AUD-M3L3-S04B (49 sec) — Borderline p-value: Two JMP Examples
 - **Display Script (TH):**  
   ดูตัวอย่างจากโปรแกรม JMP สองชุด ค่า p-value แสดง 0.0500 เหมือนกัน แต่ผลตัดสินต่างกัน ชุดแรกมีเครื่องหมายดอกจัน ช่วงความเชื่อมั่น 95% ไม่รวมค่าเป้า 181.65 แปลว่า p ต่ำกว่า 0.05 เล็กน้อย จึงปฏิเสธ H0 ชุดที่สองไม่มีดอกจัน ช่วงความเชื่อมั่นของผลต่างรวมศูนย์ แปลว่า p สูงกว่า 0.05 เล็กน้อย จึงยังไม่ปฏิเสธ H0 ทั้งสองชุดเป็นผลก้ำกึ่ง อย่าตัดสินจาก p-value เพียงอย่างเดียว และห้ามเปลี่ยนเป็นการทดสอบทางเดียวหลังเห็นผลแล้ว ให้ตรวจข้อมูลผิดปกติและระบบวัด เทียบขนาดผลต่างกับสเปก แล้วยืนยันด้วยข้อมูลชุดใหม่ที่กำหนดจำนวนตัวอย่างไว้ล่วงหน้า
 - **TTS Clean Script (TH):**  
