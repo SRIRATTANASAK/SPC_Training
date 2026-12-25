@@ -421,7 +421,7 @@ export const AstM10002Case1Brief: React.FC<VisualProps> = ({ caption, step }) =>
         <div data-msa="" className="rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-sm text-slate-900">
           <b>{uiT("MSA ผ่าน Gage R&R")}</b> · {uiT("ไมโครมิเตอร์ 0.001 mm")}
           <div>
-            %GRR = 6.5% ≤ 10% · ndc = 18
+            %GRR = 6.5% ≤ 10% · ndc = 21
             <Assumed>{uiT(ASSUMED_LABEL)}</Assumed>
           </div>
           <div className="text-xs text-slate-700">{uiT("ไม่มีไฟล์ผล MSA ของ Case 1 ในชุดข้อมูล")}</div>
@@ -1181,7 +1181,7 @@ export const M10_STEP_CUES: Record<string, { seg: number; cue: string }[]> = {
   ],
   'M10L1-S02': [
     { seg: 0, cue: 'Spec 30.000 ± 0.050 mm' },
-    { seg: 0, cue: 'MSA %GRR 6.5% · ndc 18 (ข้อกำหนดสมมติ)' },
+    { seg: 0, cue: 'MSA %GRR 6.5% · ndc 21 (ข้อกำหนดสมมติ)' },
     { seg: 0, cue: 'แผน n = 5 × 20 = 100 ชิ้น → X̄-R' },
   ],
   'M10L1-S03': [

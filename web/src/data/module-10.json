@@ -83,7 +83,7 @@
       "lessonId": "M10-L1",
       "lessonTitle": "Case 1 — Machining Process (X̄-R Chart + Cp / Cpk(AIAG))",
       "title": "Case 1 Brief: CNC Shaft Turning (`30.000 ± 0.050 mm`)",
-      "markdown": "- **โจทย์โรงงาน:** สายการกลึงเพลา CNC (`Shaft OD`) — Spec **`30.000 ± 0.050 mm`** (`LSL = 29.950`, `USL = 30.050`)\n- **ความพร้อม MSA:** ผ่าน Gage R&R ด้วยไมโครมิเตอร์ `0.001 mm` (`%GRR = 6.5% ≤ 10%`, `ndc = 18`) *(ข้อกำหนดสมมติของโจทย์ — ไม่มีไฟล์ผล MSA ของ Case 1 ในชุดข้อมูล)*\n- **แผนสุ่มตัวอย่าง:** เก็บ `n = 5` ชิ้นต่อเนื่องทุก 30 นาที (`20 Subgroups = 100 ชิ้น`) → ใช้ **`X̄-R` Chart** ([data/case1_machining_xbar_r.csv](../../data/case1_machining_xbar_r.csv))",
+      "markdown": "- **โจทย์โรงงาน:** สายการกลึงเพลา CNC (`Shaft OD`) — Spec **`30.000 ± 0.050 mm`** (`LSL = 29.950`, `USL = 30.050`)\n- **ความพร้อม MSA:** ผ่าน Gage R&R ด้วยไมโครมิเตอร์ `0.001 mm` (`%GRR = 6.5% ≤ 10%`, `ndc = 21`) *(ข้อกำหนดสมมติของโจทย์ — ไม่มีไฟล์ผล MSA ของ Case 1 ในชุดข้อมูล)*\n- **แผนสุ่มตัวอย่าง:** เก็บ `n = 5` ชิ้นต่อเนื่องทุก 30 นาที (`20 Subgroups = 100 ชิ้น`) → ใช้ **`X̄-R` Chart** ([data/case1_machining_xbar_r.csv](../../data/case1_machining_xbar_r.csv))",
       "interactiveIds": [],
       "assetIds": [
         "AST-M10-002"
@@ -98,7 +98,7 @@
       },
       "prevScreenId": "M10L1-S01",
       "nextScreenId": "M10L1-S03",
-      "markdownEn": "- **Factory Brief:** CNC shaft turning line (`Shaft OD`) — Spec **`30.000 ± 0.050 mm`** (`LSL = 29.950`, `USL = 30.050`)\n- **MSA Readiness:** Passed Gage R&R with a `0.001 mm` micrometer (`%GRR = 6.5% ≤ 10%`, `ndc = 18`) *(illustrative problem spec — no Case 1 MSA report file in the dataset)*\n- **Sampling Plan:** Collect `n = 5` consecutive parts every 30 minutes (`20 Subgroups = 100 parts`) → use **`X̄-R` Chart** ([data/case1_machining_xbar_r.csv](../../data/case1_machining_xbar_r.csv))"
+      "markdownEn": "- **Factory Brief:** CNC shaft turning line (`Shaft OD`) — Spec **`30.000 ± 0.050 mm`** (`LSL = 29.950`, `USL = 30.050`)\n- **MSA Readiness:** Passed Gage R&R with a `0.001 mm` micrometer (`%GRR = 6.5% ≤ 10%`, `ndc = 21`) *(illustrative problem spec — no Case 1 MSA report file in the dataset)*\n- **Sampling Plan:** Collect `n = 5` consecutive parts every 30 minutes (`20 Subgroups = 100 parts`) → use **`X̄-R` Chart** ([data/case1_machining_xbar_r.csv](../../data/case1_machining_xbar_r.csv))"
     },
     {
       "index": 3,

@@ -15,7 +15,7 @@
 ## M10L1-S02 — Case 1 Brief: CNC Shaft Turning (`30.000 ± 0.050 mm`)
 `<Asset id="AST-M10-002" />`
 - **โจทย์โรงงาน:** สายการกลึงเพลา CNC (`Shaft OD`) — Spec **`30.000 ± 0.050 mm`** (`LSL = 29.950`, `USL = 30.050`)
-- **ความพร้อม MSA:** ผ่าน Gage R&R ด้วยไมโครมิเตอร์ `0.001 mm` (`%GRR = 6.5% ≤ 10%`, `ndc = 18`)
+- **ความพร้อม MSA:** ผ่าน Gage R&R ด้วยไมโครมิเตอร์ `0.001 mm` (`%GRR = 6.5% ≤ 10%`, `ndc = 21`)
 - **แผนสุ่มตัวอย่าง:** เก็บ `n = 5` ชิ้นต่อเนื่องทุก 30 นาที (`20 Subgroups = 100 ชิ้น`) → ใช้ **`X̄-R` Chart** ([data/case1_machining_xbar_r.csv](data/case1_machining_xbar_r.csv))
 
 ## M10L1-S03 — Case 1 Analysis: Baseline Limits, Tool Wear Drift & Capability

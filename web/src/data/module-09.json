@@ -544,7 +544,7 @@
       "lessonId": "M9-L4",
       "lessonTitle": "Gage R&R Report Workshop & Bridge to Module 10",
       "title": "Anatomy of a Standard Gage R&R Report (Minitab / AIAG Format)",
-      "markdown": "- วิธีอ่าน **6 กราฟมาตรฐานใน Gage R&R Report** ภายใน 60 วินาที:\n  1. **Components of Variation Bar:** เทียบ `Repeatability` vs `Reproducibility` vs `Part-to-Part`\n  2. **`R` Chart by Appraiser:** มีจุดเกิน `UCL_R` หรือไม่? (ถ้ามี → คนนั้นวัดไม่สม่ำเสมอ)\n  3. **`Xbar` Chart by Appraiser:** จุดควร **ออกนอก `UCL/LCL` ให้มากที่สุด** (เพื่อพิสูจน์ว่าเครื่องวัดแยกความต่างระหว่าง Part ได้!)\n  4. **By Part Plot:** ค่าเฉลี่ยของแต่ละชิ้นงานต่างกันชัดเจนหรือไม่? (ควรต่างกันมาก)\n  5. **By Appraiser Plot:** เส้นค่าเฉลี่ยของ A, B, C ขนานทับกันหรือไม่?\n  6. **Part × Appraiser Interaction:** เส้นตัดกันไขว้ไปมาหรือไม่?",
+      "markdown": "- วิธีอ่าน **6 กราฟมาตรฐานใน Gage R&R Report** ภายใน 60 วินาที:\n  1. **Components of Variation Bar:** เทียบ `Repeatability` vs `Reproducibility` vs `Part-to-Part`\n  2. **`R` Chart by Appraiser:** มีจุดเกิน `UCL_R` หรือไม่? (ถ้ามี → คนนั้นวัดไม่สม่ำเสมอ)\n  3. **`Xbar` Chart by Appraiser:** จุดควร **ออกนอก `UCL/LCL` ให้มากที่สุด** (เพื่อพิสูจน์ว่าเครื่องวัดแยกความต่างระหว่าง Part ได้!)\n  4. **By Part Plot:** ค่าเฉลี่ยของแต่ละชิ้นงานต่างกันชัดเจนหรือไม่? (ควรต่างกันมาก)\n  5. **By Appraiser Plot:** ค่าเฉลี่ยของ A, B, C อยู่ระดับใกล้เคียงกัน (เส้นเชื่อมแนวราบ) หรือไม่?\n  6. **Part × Appraiser Interaction:** เส้นตัดกันไขว้ไปมาหรือไม่?",
       "interactiveIds": [],
       "assetIds": [
         "AST-M9-013"
@@ -559,7 +559,7 @@
       },
       "prevScreenId": "M9L3-S06",
       "nextScreenId": "M9L4-S02",
-      "markdownEn": "- How to read the **6 standard panels in a Gage R&R Report** in 60 seconds:\n  1. **Components of Variation Bar:** Compare `Repeatability` vs `Reproducibility` vs `Part-to-Part`\n  2. **`R` Chart by Appraiser:** Are any points above `UCL_R`? (If yes → that appraiser is inconsistent)\n  3. **`Xbar` Chart by Appraiser:** Points should **fall outside `UCL/LCL` as much as possible** (proving the gage distinguishes between Parts!)\n  4. **By Part Plot:** Do the part averages differ clearly? (They should differ a lot)\n  5. **By Appraiser Plot:** Do the averages of A, B, and C line up closely?\n  6. **Part × Appraiser Interaction:** Do the lines cross over one another?"
+      "markdownEn": "- How to read the **6 standard panels in a Gage R&R Report** in 60 seconds:\n  1. **Components of Variation Bar:** Compare `Repeatability` vs `Reproducibility` vs `Part-to-Part`\n  2. **`R` Chart by Appraiser:** Are any points above `UCL_R`? (If yes → that appraiser is inconsistent)\n  3. **`Xbar` Chart by Appraiser:** Points should **fall outside `UCL/LCL` as much as possible** (proving the gage distinguishes between Parts!)\n  4. **By Part Plot:** Do the part averages differ clearly? (They should differ a lot)\n  5. **By Appraiser Plot:** Are the averages of A, B, and C at a similar level (is the connecting line flat)?\n  6. **Part × Appraiser Interaction:** Do the lines cross over one another?"
     },
     {
       "index": 23,
