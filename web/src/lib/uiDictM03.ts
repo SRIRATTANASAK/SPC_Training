@@ -456,4 +456,21 @@ export const UI_DICT_M03: Record<string, string> = {
   'ไม่ใช่ที่ p': 'Not by p alone',
   'คลุมค่าจริง ({0}/{1})': 'Covers true μ ({0}/{1})',
   'พลาด ({0}/{1})': 'Missed ({0}/{1})',
+
+  // M3L3-S04B scenes
+  'p จาก JMP ทั้งสองตัวอย่าง': 'p from JMP in both examples',
+  'ตัวอย่าง 1: 0.0500*': 'Example 1: 0.0500*',
+  'CI95 179.45005 ถึง 181.64995 ไม่รวม 181.65 → Reject H0': 'CI95 179.45005 to 181.64995 excludes 181.65 → Reject H0',
+  'ตัวอย่าง 2: 0.0500': 'Example 2: 0.0500',
+  'CI95 -1.1101 ถึง +0.00009 รวม 0 → Fail to Reject H0': 'CI95 -1.1101 to +0.00009 includes 0 → Fail to Reject H0',
+  'ผลก้ำกึ่ง': 'Borderline result',
+  'อย่าตัดสินจาก p อย่างเดียว': 'Do not decide from p alone',
+  'ทดสอบทางเดียว': 'One-sided test',
+  'ห้ามเปลี่ยนหลังเห็นผล': 'Never switch after seeing result',
+  'โปรแกรมอาจต่างกัน': 'Software may differ',
+  'หลักสูตรใช้ p < α · Minitab ใช้ p ≤ α': 'This course: p < α · Minitab: p ≤ α',
+  'ตรวจก่อน': 'Check first',
+  'ข้อมูลผิดปกติ ระบบวัด ผลต่างเทียบสเปก': 'Unusual data, MSA, diff vs spec',
+  'แล้วยืนยัน': 'Then confirm',
+  'ข้อมูลชุดใหม่ กำหนด n ล่วงหน้า': 'New data with n fixed in advance',
 };

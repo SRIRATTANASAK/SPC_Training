@@ -42,7 +42,7 @@ export const CURRICULUM_MODULES: CurriculumModuleConfig[] = [
     slug: 'module-03',
     title: 'Confidence and Hypothesis Testing',
     titleTh: 'ช่วงความเชื่อมั่นและการทดสอบสมมติฐาน',
-    screens: 27,
+    screens: 28,
     webStatus: 'ready',
     startScreen: 'M3L1-S01',
     examScreen: 'M3L4-S09',
@@ -131,10 +131,10 @@ export const CURRICULUM_MODULES: CurriculumModuleConfig[] = [
 const WEB_OPEN_MODULE_IDS = ['M1', 'M2', 'M3', 'M4', 'M5', 'M6', 'M7', 'M8', 'M9', 'M10'];
 
 const totalCurriculumScreens = CURRICULUM_MODULES.reduce((sum, m) => sum + m.screens, 0);
-const SC_DESC_TH = 'หลักสูตร SPC และสถิติสำหรับวิศวกรโรงงาน: 10 โมดูล 271 หน้าจอ เรียนในเบราว์เซอร์ ไม่มีค่าใช้จ่าย';
-const SC_DESC_EN = 'SPC and manufacturing statistics course: 10 modules, 271 screens, in the browser, free of charge';
+const SC_DESC_TH = 'หลักสูตร SPC และสถิติสำหรับวิศวกรโรงงาน: 10 โมดูล 272 หน้าจอ เรียนในเบราว์เซอร์ ไม่มีค่าใช้จ่าย';
+const SC_DESC_EN = 'SPC and manufacturing statistics course: 10 modules, 272 screens, in the browser, free of charge';
 ---
-<BaseLayout title="SPC & Manufacturing Statistics Online Training — Curriculum Hub" description={SC_DESC_TH} descriptionEn={SC_DESC_EN} metaDescription="หลักสูตร SPC และสถิติสำหรับวิศวกรโรงงาน: 10 โมดูล 271 หน้าจอ เรียนในเบราว์เซอร์ ไม่มีค่าใช้จ่าย · SPC course: 10 modules, 271 screens, free of charge">
+<BaseLayout title="SPC & Manufacturing Statistics Online Training — Curriculum Hub" description={SC_DESC_TH} descriptionEn={SC_DESC_EN} metaDescription="หลักสูตร SPC และสถิติสำหรับวิศวกรโรงงาน: 10 โมดูล 272 หน้าจอ เรียนในเบราว์เซอร์ ไม่มีค่าใช้จ่าย · SPC course: 10 modules, 272 screens, free of charge">
   <style is:inline>
     html[data-lang="en"] .lang-th { display: none; }
     html:not([data-lang="en"]) .lang-en { display: none; }

@@ -132,6 +132,14 @@
 - **EN Reference:**  
   The decision aid reported by statistical software is the p-value. Remember the simple rule: if the p is low, the null must go. If the p-value is below zero point zero five, reject H zero, meaning there is enough evidence of a difference. If the p-value is greater than or equal to zero point zero five, there is not enough evidence to conclude a difference.
 
+### AUD-M3L3-S04B (45 sec) — Borderline p-value: Two JMP Examples
+- **Display Script (TH):**  
+  ดูตัวอย่างจากโปรแกรม JMP สองชุด ค่า p-value แสดง 0.0500 เหมือนกัน แต่ผลตัดสินต่างกัน ชุดแรกมีเครื่องหมายดอกจัน ช่วงความเชื่อมั่น 95% ไม่รวมค่าเป้า 181.65 แปลว่า p ต่ำกว่า 0.05 เล็กน้อย จึงปฏิเสธ H0 ชุดที่สองไม่มีดอกจัน ช่วงความเชื่อมั่นของผลต่างรวมศูนย์ แปลว่า p สูงกว่า 0.05 เล็กน้อย จึงยังไม่ปฏิเสธ H0 ทั้งสองชุดเป็นผลก้ำกึ่ง อย่าตัดสินจาก p-value เพียงอย่างเดียว และห้ามเปลี่ยนเป็นการทดสอบทางเดียวหลังเห็นผลแล้ว ให้ตรวจข้อมูลผิดปกติและระบบวัด เทียบขนาดผลต่างกับสเปก แล้วยืนยันด้วยข้อมูลชุดใหม่ที่กำหนดจำนวนตัวอย่างไว้ล่วงหน้า
+- **TTS Clean Script (TH):**  
+  ดูตัวอย่างจากโปรแกรม เจเอ็มพี สองชุด ค่า พีแวลู แสดง ศูนย์จุดศูนย์ห้าศูนย์ศูนย์ เหมือนกัน แต่ผลตัดสินต่างกัน ชุดแรกมีเครื่องหมายดอกจัน ช่วงความเชื่อมั่น เก้าสิบห้าเปอร์เซ็นต์ ไม่รวมค่าเป้า หนึ่งร้อยแปดสิบเอ็ดจุดหกห้า แปลว่า ค่า พี ต่ำกว่า ศูนย์จุดศูนย์ห้า เล็กน้อย จึงปฏิเสธ เอชศูนย์, ชุดที่สองไม่มีดอกจัน ช่วงความเชื่อมั่นของผลต่างรวมศูนย์ แปลว่า ค่า พี สูงกว่า ศูนย์จุดศูนย์ห้า เล็กน้อย จึงยังไม่ปฏิเสธ เอชศูนย์ ทั้งสองชุดเป็นผลก้ำกึ่ง อย่าตัดสินจาก พีแวลู เพียงอย่างเดียว และห้ามเปลี่ยนเป็นการทดสอบทางเดียวหลังเห็นผลแล้ว ให้ตรวจข้อมูลผิดปกติและระบบวัด เทียบขนาดผลต่างกับสเปก แล้วยืนยันด้วยข้อมูลชุดใหม่ที่กำหนดจำนวนตัวอย่างไว้ล่วงหน้า
+- **EN Reference:**  
+  Look at two examples from JMP. Both show a p-value of zero point zero five zero zero, yet the decisions differ. The first has an asterisk. Its ninety five percent confidence interval does not include the target of one hundred eighty one point six five, so p is slightly below zero point zero five and we reject H zero. The second has no asterisk. Its interval for the difference includes zero, so p is slightly above zero point zero five and we fail to reject H zero. Both results are borderline. Do not decide from the p-value alone, and never switch to a one-sided test after seeing the result. Check for unusual data and the measurement system, compare the size of the difference with the specification, then confirm with new data using a sample size fixed in advance.
+
 ### AUD-M3L3-S05 (25 sec) — Statistical vs Practical Significance
 - **Display Script (TH):**  
   ข้อควรจำสำคัญสำหรับวิศวกร [PAUSE-1] [ANIM: stat_vs_prac] ถ้าเราเก็บตัวอย่างเยอะมากเป็นหมื่นชิ้น ความต่างแค่ 0.002 มิลลิเมตร ก็อาจได้ p-value ต่ำกว่า 0.05 ได้ [PAUSE-1] ดังนั้น **ต้องเอา Confidence Interval ของความต่างมาเทียบกับ Spec เสมอ** ว่าความต่างนั้นคุ้มค่าที่จะลงมือแก้ไขในทางวิศวกรรมหรือไม่

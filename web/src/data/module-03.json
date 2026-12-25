@@ -2,7 +2,7 @@
   "moduleId": "M3",
   "moduleTitle": "Confidence and Hypothesis Testing",
   "moduleTitleTh": "ช่วงความเชื่อมั่นและการทดสอบสมมติฐาน",
-  "totalScreens": 27,
+  "totalScreens": 28,
   "lessons": [
     {
       "id": "M3-L1",
@@ -35,6 +35,7 @@
         "M3L3-S02",
         "M3L3-S03",
         "M3L3-S04",
+        "M3L3-S04B",
         "M3L3-S05",
         "M3L3-S06",
         "M3L3-S07"
@@ -958,7 +959,7 @@
         "enReference": "The decision aid reported by statistical software is the p-value. Remember the simple rule: if the p is low, the null must go. If the p-value is below zero point zero five, reject H zero, meaning there is enough evidence of a difference. If the p-value is greater than or equal to zero point zero five, there is not enough evidence to conclude a difference."
       },
       "prevScreenId": "M3L3-S03",
-      "nextScreenId": "M3L3-S05",
+      "nextScreenId": "M3L3-S04B",
       "scenes": [
         {
           "index": 1,
@@ -1036,6 +1037,124 @@
     },
     {
       "index": 16,
+      "screenId": "M3L3-S04B",
+      "lessonId": "M3-L3",
+      "lessonTitle": "Hypothesis Testing",
+      "title": "Borderline p-value: Two JMP Examples",
+      "markdown": "- **โปรแกรมแสดง `p = 0.0500` เหมือนกัน แต่ตัดสินต่างกัน** (ใน JMP เครื่องหมาย `*` หมายถึง `p < 0.05`)\n  - **ตัวอย่าง 1** เทียบค่าเฉลี่ยกับเป้า `181.65` (`n = 20`): ค่าเฉลี่ย `180.55`, CI95 = `179.45005` ถึง `181.64995` **ไม่รวมเป้า** → `p < 0.05` (`0.0500*`) → **Reject $H_0$**\n  - **ตัวอย่าง 2** เทียบ 2 เครื่อง (เครื่องละ `n = 20`): ผลต่าง `-0.555`, CI95 = `-1.1101` ถึง `+0.00009` **รวม 0** → `p > 0.05` (`0.0500`) → **Fail to Reject $H_0$**\n- **ทั้งสองผลก้ำกึ่ง ห้ามตัดสินจาก p-value อย่างเดียว:**\n  1. ดูทศนิยมเพิ่ม และช่วงความเชื่อมั่น (CI95)\n  2. ห้ามเปลี่ยน α หรือเปลี่ยนเป็นทดสอบทางเดียวหลังเห็นผล (ทั้งสองตัวอย่างมี `Prob < t = 0.0250`)\n  3. ตรวจข้อมูลผิดปกติ และระบบวัด\n  4. เทียบขนาดผลต่างกับสเปก\n  5. ยืนยันด้วยข้อมูลชุดใหม่ โดยกำหนด `n` ล่วงหน้า\n- **หมายเหตุ:** หลักสูตรนี้ใช้ `p < α` = Reject $H_0$ · บางโปรแกรม เช่น Minitab ใช้ `p ≤ α`",
+      "interactiveIds": [],
+      "assetIds": [],
+      "voiceover": {
+        "audioId": "AUD-M3L3-S04B",
+        "audioFile": "/audio/module-03/AUD-M3L3-S04B.mp3",
+        "duration": "45 sec",
+        "displayScriptTh": "ดูตัวอย่างจากโปรแกรม JMP สองชุด ค่า p-value แสดง 0.0500 เหมือนกัน แต่ผลตัดสินต่างกัน ชุดแรกมีเครื่องหมายดอกจัน ช่วงความเชื่อมั่น 95% ไม่รวมค่าเป้า 181.65 แปลว่า p ต่ำกว่า 0.05 เล็กน้อย จึงปฏิเสธ H0 ชุดที่สองไม่มีดอกจัน ช่วงความเชื่อมั่นของผลต่างรวมศูนย์ แปลว่า p สูงกว่า 0.05 เล็กน้อย จึงยังไม่ปฏิเสธ H0 ทั้งสองชุดเป็นผลก้ำกึ่ง อย่าตัดสินจาก p-value เพียงอย่างเดียว และห้ามเปลี่ยนเป็นการทดสอบทางเดียวหลังเห็นผลแล้ว ให้ตรวจข้อมูลผิดปกติและระบบวัด เทียบขนาดผลต่างกับสเปก แล้วยืนยันด้วยข้อมูลชุดใหม่ที่กำหนดจำนวนตัวอย่างไว้ล่วงหน้า",
+        "ttsCleanTh": "ดูตัวอย่างจากโปรแกรม เจเอ็มพี สองชุด ค่า พีแวลู แสดง ศูนย์จุดศูนย์ห้าศูนย์ศูนย์ เหมือนกัน แต่ผลตัดสินต่างกัน ชุดแรกมีเครื่องหมายดอกจัน ช่วงความเชื่อมั่น เก้าสิบห้าเปอร์เซ็นต์ ไม่รวมค่าเป้า หนึ่งร้อยแปดสิบเอ็ดจุดหกห้า แปลว่า ค่า พี ต่ำกว่า ศูนย์จุดศูนย์ห้า เล็กน้อย จึงปฏิเสธ เอชศูนย์, ชุดที่สองไม่มีดอกจัน ช่วงความเชื่อมั่นของผลต่างรวมศูนย์ แปลว่า ค่า พี สูงกว่า ศูนย์จุดศูนย์ห้า เล็กน้อย จึงยังไม่ปฏิเสธ เอชศูนย์ ทั้งสองชุดเป็นผลก้ำกึ่ง อย่าตัดสินจาก พีแวลู เพียงอย่างเดียว และห้ามเปลี่ยนเป็นการทดสอบทางเดียวหลังเห็นผลแล้ว ให้ตรวจข้อมูลผิดปกติและระบบวัด เทียบขนาดผลต่างกับสเปก แล้วยืนยันด้วยข้อมูลชุดใหม่ที่กำหนดจำนวนตัวอย่างไว้ล่วงหน้า",
+        "enReference": "Look at two examples from JMP. Both show a p-value of zero point zero five zero zero, yet the decisions differ. The first has an asterisk. Its ninety five percent confidence interval does not include the target of one hundred eighty one point six five, so p is slightly below zero point zero five and we reject H zero. The second has no asterisk. Its interval for the difference includes zero, so p is slightly above zero point zero five and we fail to reject H zero. Both results are borderline. Do not decide from the p-value alone, and never switch to a one-sided test after seeing the result. Check for unusual data and the measurement system, compare the size of the difference with the specification, then confirm with new data using a sample size fixed in advance."
+      },
+      "prevScreenId": "M3L3-S04",
+      "nextScreenId": "M3L3-S05",
+      "scenes": [
+        {
+          "index": 1,
+          "id": "M3L3-S04B-SC1",
+          "at": 0.0,
+          "duration": 7.0,
+          "visual": "big-number",
+          "visualParams": {
+            "value": "0.0500",
+            "label": "p จาก JMP ทั้งสองตัวอย่าง"
+          },
+          "caption": "p = 0.0500 เหมือนกัน แต่ตัดสินต่างกัน",
+          "ttsCleanTh": "ดูตัวอย่างจากโปรแกรม เจเอ็มพี สองชุด ค่า พีแวลู แสดง ศูนย์จุดศูนย์ห้าศูนย์ศูนย์ เหมือนกัน แต่ผลตัดสินต่างกัน",
+          "displayScriptTh": "p = 0.0500 เหมือนกัน แต่ตัดสินต่างกัน\nLook at two examples from JMP. Both show a p-value of zero point zero five zero zero, yet the decisions differ.",
+          "enReference": "Look at two examples from JMP. Both show a p-value of zero point zero five zero zero, yet the decisions differ."
+        },
+        {
+          "index": 2,
+          "id": "M3L3-S04B-SC2",
+          "at": 7.0,
+          "duration": 19.0,
+          "visual": "pair-cards",
+          "visualParams": {
+            "items": [
+              {
+                "title": "ตัวอย่าง 1: 0.0500*",
+                "body": "CI95 179.45005 ถึง 181.64995 ไม่รวม 181.65 → Reject H0",
+                "tone": "rose"
+              },
+              {
+                "title": "ตัวอย่าง 2: 0.0500",
+                "body": "CI95 -1.1101 ถึง +0.00009 รวม 0 → Fail to Reject H0",
+                "tone": "slate"
+              }
+            ]
+          },
+          "caption": "ดูช่วงความเชื่อมั่น ไม่ใช่แค่เลข p",
+          "ttsCleanTh": "ชุดแรกมีเครื่องหมายดอกจัน ช่วงความเชื่อมั่น เก้าสิบห้าเปอร์เซ็นต์ ไม่รวมค่าเป้า หนึ่งร้อยแปดสิบเอ็ดจุดหกห้า แปลว่า ค่า พี ต่ำกว่า ศูนย์จุดศูนย์ห้า เล็กน้อย จึงปฏิเสธ เอชศูนย์, ชุดที่สองไม่มีดอกจัน ช่วงความเชื่อมั่นของผลต่างรวมศูนย์ แปลว่า ค่า พี สูงกว่า ศูนย์จุดศูนย์ห้า เล็กน้อย จึงยังไม่ปฏิเสธ เอชศูนย์",
+          "displayScriptTh": "ดูช่วงความเชื่อมั่น ไม่ใช่แค่เลข p\nThe first has an asterisk. Its ninety five percent confidence interval does not include the target of one hundred eighty one point six five, so p is slightly below zero point zero five and we reject H zero. The second has no asterisk. Its interval for the difference includes zero, so p is slightly above zero point zero five and we fail to reject H zero.",
+          "enReference": "The first has an asterisk. Its ninety five percent confidence interval does not include the target of one hundred eighty one point six five, so p is slightly below zero point zero five and we reject H zero. The second has no asterisk. Its interval for the difference includes zero, so p is slightly above zero point zero five and we fail to reject H zero."
+        },
+        {
+          "index": 3,
+          "id": "M3L3-S04B-SC3",
+          "at": 26.0,
+          "duration": 9.0,
+          "visual": "pair-cards",
+          "visualParams": {
+            "items": [
+              {
+                "title": "ผลก้ำกึ่ง",
+                "body": "อย่าตัดสินจาก p อย่างเดียว",
+                "tone": "rose"
+              },
+              {
+                "title": "ทดสอบทางเดียว",
+                "body": "ห้ามเปลี่ยนหลังเห็นผล",
+                "tone": "slate"
+              },
+              {
+                "title": "โปรแกรมอาจต่างกัน",
+                "body": "หลักสูตรใช้ p < α · Minitab ใช้ p ≤ α",
+                "tone": "sky"
+              }
+            ]
+          },
+          "caption": "ก้ำกึ่งทั้งคู่ ห้ามเปลี่ยนกฎหลังเห็นผล",
+          "ttsCleanTh": "ทั้งสองชุดเป็นผลก้ำกึ่ง อย่าตัดสินจาก พีแวลู เพียงอย่างเดียว และห้ามเปลี่ยนเป็นการทดสอบทางเดียวหลังเห็นผลแล้ว",
+          "displayScriptTh": "ก้ำกึ่งทั้งคู่ ห้ามเปลี่ยนกฎหลังเห็นผล\nBoth results are borderline. Do not decide from the p-value alone, and never switch to a one-sided test after seeing the result.",
+          "enReference": "Both results are borderline. Do not decide from the p-value alone, and never switch to a one-sided test after seeing the result."
+        },
+        {
+          "index": 4,
+          "id": "M3L3-S04B-SC4",
+          "at": 35.0,
+          "duration": 10.0,
+          "visual": "pair-cards",
+          "visualParams": {
+            "items": [
+              {
+                "title": "ตรวจก่อน",
+                "body": "ข้อมูลผิดปกติ ระบบวัด ผลต่างเทียบสเปก",
+                "tone": "slate"
+              },
+              {
+                "title": "แล้วยืนยัน",
+                "body": "ข้อมูลชุดใหม่ กำหนด n ล่วงหน้า",
+                "tone": "sky"
+              }
+            ]
+          },
+          "caption": "ตรวจ เทียบสเปก แล้วยืนยันด้วยข้อมูลใหม่",
+          "ttsCleanTh": "ให้ตรวจข้อมูลผิดปกติและระบบวัด เทียบขนาดผลต่างกับสเปก แล้วยืนยันด้วยข้อมูลชุดใหม่ที่กำหนดจำนวนตัวอย่างไว้ล่วงหน้า",
+          "displayScriptTh": "ตรวจ เทียบสเปก แล้วยืนยันด้วยข้อมูลใหม่\nCheck for unusual data and the measurement system, compare the size of the difference with the specification, then confirm with new data using a sample size fixed in advance.",
+          "enReference": "Check for unusual data and the measurement system, compare the size of the difference with the specification, then confirm with new data using a sample size fixed in advance."
+        }
+      ],
+      "markdownEn": "- **The software shows `p = 0.0500` in both cases, yet the decisions differ** (in JMP, `*` means `p < 0.05`)\n  - **Example 1**, mean against a target of `181.65` (`n = 20`): mean `180.55`, CI95 = `179.45005` to `181.64995` **excludes the target** → `p < 0.05` (`0.0500*`) → **Reject $H_0$**\n  - **Example 2**, two machines (`n = 20` each): difference `-0.555`, CI95 = `-1.1101` to `+0.00009` **includes 0** → `p > 0.05` (`0.0500`) → **Fail to Reject $H_0$**\n- **Both results are borderline. Do not decide from the p-value alone:**\n  1. Look at more decimals and the confidence interval (CI95)\n  2. Do not change α or switch to a one-sided test after seeing the result (both examples show `Prob < t = 0.0250`)\n  3. Check for unusual data and the measurement system\n  4. Compare the size of the difference with the specification\n  5. Confirm with new data, with `n` fixed in advance\n- **Note:** this course uses `p < α` = Reject $H_0$; some software, such as Minitab, uses `p ≤ α`"
+    },
+    {
+      "index": 17,
       "screenId": "M3L3-S05",
       "lessonId": "M3-L3",
       "lessonTitle": "Hypothesis Testing",
@@ -1053,7 +1172,7 @@
         "ttsCleanTh": "ข้อควรจำสำคัญสำหรับวิศวกร, ถ้าเราเก็บตัวอย่างเยอะมากเป็นหมื่นชิ้น ความต่างแค่ ศูนย์จุดศูนย์ศูนย์สองมิลลิเมตร ก็อาจได้ พีแวลู ต่ำกว่า ศูนย์จุดศูนย์ห้าได้, แต่ตัวอย่างแค่ ห้าชิ้น แม้ต่างถึง ศูนย์จุดศูนย์ห้า มิลลิเมตร พีแวลู ยังราว ศูนย์จุดศูนย์หกสอง ไม่มีนัยสำคัญ ดังนั้น ต้องเอาช่วงความเชื่อมั่นของความต่างมาเทียบกับ สเปก เสมอ ว่าความต่างนั้นคุ้มค่าที่จะลงมือแก้ไขในทางวิศวกรรมหรือไม่",
         "enReference": "An important reminder for engineers: if we collect a huge sample size like ten thousand parts, even a tiny difference of zero point zero zero two millimeters can yield a p-value below zero point zero five. Conversely, with only five parts, even a zero point zero five millimeter difference gives a p-value around zero point zero six two, which is not significant. Therefore, always compare the confidence interval of the difference against the specification to decide whether the difference is worth fixing in engineering terms."
       },
-      "prevScreenId": "M3L3-S04",
+      "prevScreenId": "M3L3-S04B",
       "nextScreenId": "M3L3-S06",
       "scenes": [
         {
@@ -1117,7 +1236,7 @@
       "markdownEn": "- **Warning for engineers:** With a huge sample size such as `n = 10,000` parts, a difference of only **`0.002 mm`** (assuming $\\sigma \\approx 0.06$ mm) can yield `p-value = 0.001` (Statistically Significant) even though it has zero engineering impact on part function (Not Practically Significant) — **always evaluate the Confidence Interval of the difference alongside Specification limits!**\n- **Conversely:** with only `n = 5` parts, even a difference of **`0.05 mm`** (assuming $\\sigma \\approx 0.06$ mm) gives `p-value ≈ 0.062` (not statistically significant)."
     },
     {
-      "index": 17,
+      "index": 18,
       "screenId": "M3L3-S06",
       "lessonId": "M3-L3",
       "lessonTitle": "Hypothesis Testing",
@@ -1140,7 +1259,7 @@
       "markdownEn": "- **Key point:** α and β trade off — lowering α alone raises β. Holding α fixed, increasing sample size (n) lowers β, and a larger true difference (Δ) is easier to detect without changing α."
     },
     {
-      "index": 18,
+      "index": 19,
       "screenId": "M3L3-S07",
       "lessonId": "M3-L3",
       "lessonTitle": "Hypothesis Testing",
@@ -1161,7 +1280,7 @@
       "markdownEn": "- Review 3 questions (`M3-Q027`, `M3-Q034`, `M3-Q039`)"
     },
     {
-      "index": 19,
+      "index": 20,
       "screenId": "M3L4-S01",
       "lessonId": "M3-L4",
       "lessonTitle": "Practical Tests & Machine A vs B Workshop",
@@ -1287,7 +1406,7 @@
       "markdownEn": "- **Before running a T-Test or ANOVA, always check 3 items:**\n  1. **Independence:** Data points are randomly and independently sampled without mixing.\n  2. **Normality Check:** Anderson-Darling `p-value >= 0.05` (or CLT helps when $n$ is large; if severely skewed, use Non-parametric tests like Mann-Whitney / Kruskal-Wallis).\n  3. **Equal Variance Check (for 2-Sample / ANOVA):** Levene's / F-test `p-value >= 0.05` → if variances are unequal, use **Welch's T-Test** (the Minitab default!)."
     },
     {
-      "index": 20,
+      "index": 21,
       "screenId": "M3L4-S02",
       "lessonId": "M3-L4",
       "lessonTitle": "Practical Tests & Machine A vs B Workshop",
@@ -1380,7 +1499,7 @@
       "markdownEn": "$$t = \\frac{\\bar{x} - \\mu_0}{s / \\sqrt{n}}, \\qquad df = n - 1$$\n\n- **When to use:** Compare the mean of **1 process** against a **Target / Standard ($\\mu_0$)**.\n- **Shop-floor example (`MC-A` from Workshop):** Target `120.0 N`, 20 parts measured give $\\bar{x} = 119.50\\text{ N}, s = 1.581\\text{ N}$\n  - $t = \\frac{119.50 - 120.00}{1.581 / \\sqrt{20}} = -1.415$ (`p = 0.173 >= 0.05`) → **Fail to Reject $H_0$** (the mean is not significantly different from the 120 N target).\n  - Rejection region: $|t| > 2.093$ (`df = 19`, $\\alpha = 0.05$ two-sided). The calculated $t = -1.415$ is inside the acceptance range, so we do not reject $H_0$."
     },
     {
-      "index": 21,
+      "index": 22,
       "screenId": "M3L4-S03",
       "lessonId": "M3-L4",
       "lessonTitle": "Practical Tests & Machine A vs B Workshop",
@@ -1477,7 +1596,7 @@
       "markdownEn": "$$t = \\frac{\\bar{x}_1 - \\bar{x}_2}{\\sqrt{\\frac{s_1^2}{n_1} + \\frac{s_2^2}{n_2}}}$$\n\n- **2-Sample T-Test (Independent):** Compare 2 independent groups, such as `Machine A` (20 parts) vs `Machine B` (20 other parts).\n- **Distinguish carefully from Paired T-Test:** If measuring the **\"exact same parts\"** before vs after heat treatment or with 2 gages → use **Paired T-Test** (analyzing pairwise differences $d_i$) to remove part-to-part variation!"
     },
     {
-      "index": 22,
+      "index": 23,
       "screenId": "M3L4-S04",
       "lessonId": "M3-L4",
       "lessonTitle": "Practical Tests & Machine A vs B Workshop",
@@ -1594,7 +1713,7 @@
       "markdownEn": "$$F = \\frac{\\text{Variation Between Groups (MS}_{\\text{between}}\\text{)}}{\\text{Variation Within Groups (MS}_{\\text{within}}\\text{)}}$$\n\n- **Why not run multiple pairwise 2-Sample T-Tests instead of ANOVA?** Because with 4 molds (`Cavity 1–4`), you would need 6 pairwise comparisons, inflating overall False Alarm risk from 5% to **`1 - 0.95⁶ = 26.5%`**!\n- **ANOVA** tests all groups simultaneously ($H_0: \\mu_1 = \\mu_2 = \\mu_3 = \\mu_4$): if `p-value < 0.05`, *at least 1 pair differs*, then use a Post-hoc test (Tukey) to pinpoint which pair differs (and check Residual Diagnostics)."
     },
     {
-      "index": 23,
+      "index": 24,
       "screenId": "M3L4-S05",
       "lessonId": "M3-L4",
       "lessonTitle": "Practical Tests & Machine A vs B Workshop",
@@ -1617,7 +1736,7 @@
       "markdownEn": "- Practice choosing the right test (`1-Sample T`, `2-Sample T`, `Paired T`, `One-Way ANOVA`, `Equal Variance / Non-parametric`) across 6 shop-floor scenarios."
     },
     {
-      "index": 24,
+      "index": 25,
       "screenId": "M3L4-S06",
       "lessonId": "M3-L4",
       "lessonTitle": "Practical Tests & Machine A vs B Workshop",
@@ -1714,7 +1833,7 @@
       "markdownEn": "- **Data file:** [data/workshop_m3_machine_a_vs_b.csv](../../data/workshop_m3_machine_a_vs_b.csv) (`Pull_Force_N` for 20 parts of `MC-A` vs 20 parts of `MC-B`, Target = `120.0 N`, `LSL = 105.0 N`)\n- **4-step mission:**\n  1. Check 95% CI for `MC-A` and `MC-B`, and run a **1-Sample T-Test** of `MC-A` against target `120.0 N`.\n  2. Check **Equal Variance (F-Test)** between `MC-A` and `MC-B`.\n  3. Run a **2-Sample T-Test** ($H_0: \\mu_A = \\mu_B$) and read `t-stat`, `p-value`, and `95% CI of the difference`.\n  4. Conclude with an engineering decision (Statistical vs Practical Significance)."
     },
     {
-      "index": 25,
+      "index": 26,
       "screenId": "M3L4-S07",
       "lessonId": "M3-L4",
       "lessonTitle": "Practical Tests & Machine A vs B Workshop",
@@ -1808,7 +1927,7 @@
       "markdownEn": "- **`MC-A`:** Mean = `119.500 N`, SD = `1.581 N`, 95% CI = `[118.760, 120.240] N` → 1-Sample `t = -1.415, p = 0.173` (on target `120 N`)\n- **`MC-B`:** Mean = `125.150 N`, SD = `1.290 N`, 95% CI = `[124.546, 125.754] N`\n- **Variance Check:** `F = 1.501` (`< 2.53`, `p = 0.382 >= 0.05`) → Variances are comparable.\n- **2-Sample T-Test (`MC-B - MC-A`):** Difference = **`+5.650 N`**, `t = 12.383`, `df = 38`, **`p < 0.0001`**, 95% CI of difference = **`[4.726, 6.574] N`** → **Reject $H_0$** (`MC-B` is clearly stronger than `MC-A` both statistically and practically, and its Cycle Time is slightly faster!)"
     },
     {
-      "index": 26,
+      "index": 27,
       "screenId": "M3L4-S08",
       "lessonId": "M3-L4",
       "lessonTitle": "Practical Tests & Machine A vs B Workshop",
@@ -1875,7 +1994,7 @@
       "markdownEn": "- Review workflow: `Sample Strategy → CI → Assumptions Check → Hypothesis Test → Practical Action` and bridge to **Module 4 (Process Capability: Cp/Cpk(AIAG)/Pp/Cpk(JEDEC))**."
     },
     {
-      "index": 27,
+      "index": 28,
       "screenId": "M3L4-S09",
       "lessonId": "M3-L4",
       "lessonTitle": "Practical Tests & Machine A vs B Workshop",

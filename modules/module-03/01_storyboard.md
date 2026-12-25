@@ -173,6 +173,18 @@
 - **Accessibility Notes:** High-contrast decision banner.
 - **Developer Notes:** Clarify `p = 0.173` means insufficient evidence, not proof of equality.
 
+## Screen M3L3-S04B — Borderline p-value: Two JMP Examples
+- **Learning Objective:** เข้าใจการตัดสินใจเมื่อ `p-value` แสดง `0.0500` แบบก้ำกึ่ง โดยดูช่วงความเชื่อมั่น (CI95) ทศนิยมเพิ่ม และหลีกเลี่ยงการเปลี่ยนกฎหลังเห็นผล
+- **Duration:** 45s
+- **Layout:** Big Number (`0.0500`) → Pair Cards comparing Example 1 (`0.0500*`, Reject $H_0$) vs Example 2 (`0.0500`, Fail to Reject $H_0$) → Action Checklist
+- **Asset ID:** N/A
+- **On Screen Text:** "โปรแกรมแสดง `p = 0.0500` เหมือนกัน แต่ตัดสินต่างกัน — ดูช่วงความเชื่อมั่น ไม่ใช่แค่เลข p"
+- **Voice Over Script Ref:** `AUD-M3L3-S04B`
+- **Motion Specification:** Step-by-step scene transitions synced with narration.
+- **Trigger Logic:** Narration complete unlocks Next.
+- **Accessibility Notes:** High-contrast cards with clear EN translations.
+- **Developer Notes:** Note that this course uses `p < α` = Reject $H_0$, while Minitab uses `p ≤ α`.
+
 ## Screen M3L3-S05 — Statistical vs Practical Significance
 - **Learning Objective:** แยกความต่างระหว่าง "มีนัยสำคัญทางสถิติ" กับ "มีนัยสำคัญในงานวิศวกรรมจริง"
 - **Duration:** 35s
