@@ -1766,7 +1766,7 @@
         "D": "Stability → Attribute Kappa → เปลี่ยนเส้น `UCL/LCL` ของกระบวนการทันที"
       },
       "correct": "A",
-      "explanation": "ตาม AIAG MSA (pp.92, 102) ต้องตรวจความละเอียด (Discrimination) และแสดงว่าระบบวัดเสถียร (Stability) ก่อนประเมิน Bias / Linearity และ Gage R&R แล้วเฝ้า Stability ต่อเนื่อง",
+      "explanation": "ตาม AIAG MSA (pp.46, 92, 102) ต้องตรวจความละเอียด (Discrimination) และแสดงว่าระบบวัดเสถียร (Stability) ก่อนประเมิน Bias / Linearity และ Gage R&R แล้วเฝ้า Stability ต่อเนื่อง",
       "questionEn": "When a brand-new gage arrives at the plant, what is the correct MSA check sequence?",
       "choicesEn": {
         "A": "Discrimination → Stability → Bias / Linearity → Gage R&R, then monitor Stability",
@@ -1774,7 +1774,7 @@
         "C": "Bias / Linearity → Gage R&R → calculate $C_{pk(AIAG)}$ without checking Stability again",
         "D": "Stability → Attribute Kappa → immediately recalculate process `UCL/LCL` limits"
       },
-      "explanationEn": "Per AIAG MSA (pp.92, 102), verify Discrimination and demonstrate Stability first before evaluating Bias / Linearity and Gage R&R, then continue monitoring Stability."
+      "explanationEn": "Per AIAG MSA (pp.46, 92, 102), verify Discrimination and demonstrate Stability first before evaluating Bias / Linearity and Gage R&R, then continue monitoring Stability."
     },
     {
       "id": "M9-Q044",

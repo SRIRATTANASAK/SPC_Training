@@ -928,7 +928,7 @@
         "D": "ลบจุดข้อมูลที่เกินเกณฑ์ออกจากฐานข้อมูล SPC แล้วคำนวณเส้นควบคุมใหม่"
       },
       "correct": "C",
-      "explanation": "`JESD557C` p.9: เมื่อ `Raw Data > Spec Limit` หรือเกิด OOC ที่สำคัญ ต้องดำเนินการตามเอกสาร OCAP สืบหา Root Cause และทำ Corrective Action ตามความเหมาะสม",
+      "explanation": "`JESD557C` pp.6, 9: เมื่อ `Raw Data > Spec Limit` หรือเกิด OOC ที่สำคัญ ต้องดำเนินการตามเอกสาร OCAP สืบหา Root Cause และทำ Corrective Action ตามความเหมาะสม",
       "questionEn": "Under **JEDEC `JESD557C`**, when `Raw Data > Spec Limit` or a significant OOC occurs, what must the system do?",
       "choicesEn": {
         "A": "Keep the line running and wait to re-check at the next scheduled subgroup",
@@ -936,7 +936,7 @@
         "C": "Execute the documented OCAP, investigate Root Cause, and take Corrective Action",
         "D": "Delete the out-of-spec point from the SPC database and recalculate limits"
       },
-      "explanationEn": "`JESD557C` p.9: requires executing the documented OCAP, investigating Root Cause, and taking appropriate Corrective Action."
+      "explanationEn": "`JESD557C` pp.6, 9: requires executing the documented OCAP, investigating Root Cause, and taking appropriate Corrective Action."
     },
     {
       "id": "M8-Q011",

@@ -3494,7 +3494,7 @@
         "D": "เพราะขนาดตัวอย่างที่สุ่มได้จะมีจำนวนน้อยกว่าเกณฑ์ขั้นต่ำเสมอ"
       },
       "correct": "C",
-      "explanation": "หากไม่รู้โอกาสในการถูกเลือก ตัวอย่างอาจไม่เป็นตัวแทนของล็อต ผลที่ได้จึงเอนเอียง (biased) และประเมินความคลาดเคลื่อนไม่ได้ (AIAG SPC 2nd p.172: haphazard/convenience sampling ทำให้ผล biased)",
+      "explanation": "หากไม่รู้โอกาสในการถูกเลือก ตัวอย่างอาจไม่เป็นตัวแทนของล็อต ผลที่ได้จึงเอนเอียง (biased) และประเมินความคลาดเคลื่อนไม่ได้ (AIAG SPC 2nd p.161: haphazard/convenience sampling ทำให้ผล biased)",
       "questionEn": "Why can results from **Non-probability Sampling** (such as Convenience) not be used for lot-wide SPC statistics?",
       "choicesEn": {
         "A": "Because it always takes more time to collect and record data",
@@ -3502,7 +3502,7 @@
         "C": "Selection probability is unknown, making results biased",
         "D": "Because the resulting sample size is always below the minimum"
       },
-      "explanationEn": "Without known selection probabilities, the sample may not represent the lot, making results biased and sampling error unquantifiable (AIAG SPC 2nd p.172: haphazard/convenience sampling causes biased results)."
+      "explanationEn": "Without known selection probabilities, the sample may not represent the lot, making results biased and sampling error unquantifiable (AIAG SPC 2nd p.161: haphazard/convenience sampling causes biased results)."
     }
   ],
   "workshops": {
