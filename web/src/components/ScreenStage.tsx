@@ -350,8 +350,10 @@ export const ScreenStage: React.FC<Props> = ({ screen, moduleData }) => {
       : audioTime;
 
   const hasVisibleAsset = useMemo(
-    () => (screen.assetIds ?? []).some((id) => VISIBLE_ASSET_IDS.has(id)),
-    [screen.assetIds]
+    () =>
+      screen.screenId !== 'M9L2-S03' &&
+      (screen.assetIds ?? []).some((id) => VISIBLE_ASSET_IDS.has(id)),
+    [screen.screenId, screen.assetIds]
   );
   const hasInteractive = INTERACTIVE_SCREENS.has(screen.screenId);
   const autoAdvanceBlocked = hasInteractive || PAUSE_AUTO_ADVANCE_SCREENS.has(screen.screenId);

@@ -992,9 +992,20 @@ export const AstM9013ReportPanels: React.FC<VisualProps> = ({ caption, step }) =
       <text x={x0 + pw - 2} y={top + 24} textAnchor="end" fontSize={FONT} fill="#be123c">
         UCL_R
       </text>
-      {[0, 1, 2].map((a) =>
-        V16_RVALS.slice(0, 8).map((v, k) => <circle key={`${a}-${k}`} cx={x0 + 8 + a * (pw / 3) + k * ((pw / 3 - 14) / 7)} cy={top + ph - 4 - v * (ph - 22)} r={2.6} fill={appraiserColor[a]} />),
-      )}
+      {[0, 1, 2].map((a) => {
+        const pts = V16_RVALS.slice(0, 8).map((v, k) => ({
+          x: x0 + 8 + a * (pw / 3) + k * ((pw / 3 - 14) / 7),
+          y: top + ph - 4 - v * (ph - 22),
+        }));
+        return (
+          <g key={a}>
+            <polyline points={pts.map((p) => `${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(' ')} fill="none" stroke={appraiserColor[a]} strokeWidth="1.2" />
+            {pts.map((p, k) => (
+              <circle key={`${a}-${k}`} cx={p.x} cy={p.y} r={2.6} fill={appraiserColor[a]} />
+            ))}
+          </g>
+        );
+      })}
       {verdict(P_H - 25, uiT('✓ ต้องอยู่ในลิมิตทุกจุด'))}
       {verdict(P_H - 8, uiT('= คนวัดสม่ำเสมอ (จุดเกิน = คนนั้นวัดไม่นิ่ง)'), '#334155')}
     </PanelSvg>,
@@ -1002,12 +1013,20 @@ export const AstM9013ReportPanels: React.FC<VisualProps> = ({ caption, step }) =
       {box}
       <line x1={x0} x2={x0 + pw} y1={top + ph / 2 - 8} y2={top + ph / 2 - 8} stroke="#e11d48" strokeDasharray="5 3" />
       <line x1={x0} x2={x0 + pw} y1={top + ph / 2 + 8} y2={top + ph / 2 + 8} stroke="#e11d48" strokeDasharray="5 3" />
-      {[0, 1, 2].map((a) =>
-        V16_PART.slice(0, 8).map((v, k) => {
-          const yy = top + ph - 6 - [0.05, 0.92, 0.15, 0.85, 0.25, 0.75, 0.1, 0.95][k] * (ph - 12);
-          return <circle key={`${a}-${k}`} cx={x0 + 8 + a * (pw / 3) + k * ((pw / 3 - 14) / 7)} cy={yy} r={2.6} fill={appraiserColor[a]} />;
-        }),
-      )}
+      {[0, 1, 2].map((a) => {
+        const pts = V16_PART.slice(0, 8).map((_, k) => ({
+          x: x0 + 8 + a * (pw / 3) + k * ((pw / 3 - 14) / 7),
+          y: top + ph - 6 - [0.05, 0.92, 0.15, 0.85, 0.25, 0.75, 0.1, 0.95][k] * (ph - 12),
+        }));
+        return (
+          <g key={a}>
+            <polyline points={pts.map((p) => `${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(' ')} fill="none" stroke={appraiserColor[a]} strokeWidth="1.2" />
+            {pts.map((p, k) => (
+              <circle key={`${a}-${k}`} cx={p.x} cy={p.y} r={2.6} fill={appraiserColor[a]} />
+            ))}
+          </g>
+        );
+      })}
       {verdict(P_H - 25, uiT('✓ ต้องออกนอกลิมิตให้มากที่สุด'))}
       {verdict(P_H - 8, uiT('= เครื่องวัดแยกความต่างระหว่าง Part ได้'), '#334155')}
     </PanelSvg>,
